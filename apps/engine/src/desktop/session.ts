@@ -170,7 +170,8 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
     if (onPath('hsetroot')) spawn('hsetroot', ['-cover', resolve(ASSETS_DIR, 'wallpaper.png')], options).once('error', () => {})
     const children = [
         spawn('openbox', ['--config-file', writeConfig('openbox.xml', openboxConfig())], themed),
-        spawn('x11vnc', ['-display', display, '-localhost', '-rfbport', String(vncPort), '-forever', '-shared', '-nopw', '-quiet'], options),
+        // -noprimary: only a copy reaches the viewer's clipboard, not every selection made on the screen.
+        spawn('x11vnc', ['-display', display, '-localhost', '-rfbport', String(vncPort), '-forever', '-shared', '-nopw', '-quiet', '-noprimary'], options),
     ]
     for (const child of children) {
         child.once('error', err => logger.warn({ err: String(err), agentId }, 'desktop process failed'))

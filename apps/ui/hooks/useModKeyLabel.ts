@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
+import { isApplePlatform } from '@/lib/platform'
+
 const subscribe = () => () => {}
-const readClient = () => (/Mac|iPhone|iPad/i.test(navigator.userAgent) ? '⌘' : 'Ctrl')
+const readClient = () => (isApplePlatform() ? '⌘' : 'Ctrl')
 const readServer = () => 'Ctrl'
 
 // The modifier a shortcut is printed with. 'Ctrl' on the server and through hydration.

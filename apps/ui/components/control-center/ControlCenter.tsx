@@ -38,6 +38,7 @@ import { useWorkspaceSearch } from './useWorkspaceSearch'
 import { FOREMAN_AGENT_ID, type WorkspaceSearchHit } from '@rerun/contracts'
 import { shortRelativeTime } from '@rerun/ui/time'
 import { openForemanConversation } from '@/lib/notifications/open-inbox-item'
+import { isApplePlatform } from '@/lib/platform'
 
 type Page = { kind: 'root' } | { kind: 'agent'; agentId: string } | { kind: 'box'; spaceId: string } | { kind: 'move'; agentId: string }
 
@@ -87,10 +88,6 @@ function isBadgedStatus(status: AgentStatus): status is BadgedStatus {
 function pageKey(page: Page): string {
     if (page.kind === 'root') return 'root'
     return page.kind === 'box' ? `box:${page.spaceId}` : `${page.kind}:${page.agentId}`
-}
-
-function isMacPlatform(): boolean {
-    return /Mac|iPhone|iPad/i.test(navigator.userAgent)
 }
 
 export function ControlCenter() {
@@ -160,7 +157,7 @@ export function ControlCenter() {
             // Chrome autofill fires keydown events without a key.
             const key = event.key?.toLowerCase()
             if ((key !== 'f' && key !== 'k') || event.shiftKey || event.altKey) return
-            const mac = isMacPlatform()
+            const mac = isApplePlatform()
             if (mac ? !event.metaKey || event.ctrlKey : !event.ctrlKey || event.metaKey) return
             const center = useControlCenterStore.getState()
             if (key === 'k') {

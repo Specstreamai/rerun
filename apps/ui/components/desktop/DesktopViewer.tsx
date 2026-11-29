@@ -6,6 +6,7 @@ import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'reac
 
 import { DesktopScreenLoader } from '@/components/desktop/DesktopScreenLoader'
 import { DEFAULT_SCREEN_ASPECT, panView, SCREEN_VIEW_AT_REST, screenPlacement, zoomView, type Point, type ScreenView, type Size } from '@/components/desktop/screen-zoom'
+import { isApplePlatform } from '@/lib/platform'
 import { cn } from '@/lib/utils'
 
 const GESTURE_EVENTS = ['gesturestart', 'gesturemove', 'gestureend'] as const
@@ -27,8 +28,41 @@ function keysymOf(char: string): number {
     return codePoint <= 0xff ? codePoint : 0x01000000 + codePoint
 }
 
+// The keysym noVNC sends the machine for each modifier of a paste shortcut: on a Mac it turns the left
+// ⌘ into Alt and the right one into Super.
+const HELD_MODIFIER_KEYSYMS: Record<'apple' | 'other', Record<string, number>> = {
+    apple: { MetaLeft: 0xffe9, MetaRight: 0xffeb },
+    other: { ControlLeft: KEYSYM_CONTROL_LEFT, ControlRight: 0xffe4 },
+}
+
+type HeldModifier = { code: string; keysym: number }
+
+// The remote clipboard is not this computer's: the text is pushed there, then pasted with Ctrl+V. The
+// modifiers the person still holds on the machine are put back as they were, so a held Ctrl keeps
+// working and a held ⌘ does not turn the paste into Ctrl+Alt+V.
+function pasteText(rfb: RFB, text: string, held: HeldModifier[] = []) {
+    const isControl = (modifier: HeldModifier) => modifier.code.startsWith('Control')
+    const controlHeld = held.some(isControl)
+    const others = held.filter(modifier => !isControl(modifier))
+    rfb.clipboardPasteFrom(text)
+    for (const { keysym, code } of others) rfb.sendKey(keysym, code, false)
+    if (!controlHeld) rfb.sendKey(KEYSYM_CONTROL_LEFT, 'ControlLeft', true)
+    rfb.sendKey(KEYSYM_V, 'KeyV')
+    if (!controlHeld) rfb.sendKey(KEYSYM_CONTROL_LEFT, 'ControlLeft', false)
+    for (const { keysym, code } of others) rfb.sendKey(keysym, code, true)
+    rfb.focus()
+}
+
+// ⌘V on a Mac, Ctrl+V elsewhere. On a Russian, Greek or Hebrew layout the letter is not a v, so the
+// physical key decides; on a Latin one the letter does, which keeps AZERTY and Dvorak right.
+function isPasteShortcut(event: KeyboardEvent, apple: boolean): boolean {
+    const modifier = apple ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey
+    const isV = event.key.toLowerCase() === 'v' || (event.code === 'KeyV' && event.key > '\u007f')
+    return modifier && !event.altKey && isV
+}
+
 export type DesktopViewerHandle = {
-    // The remote clipboard is not this computer's: a paste has to be pushed there, then typed.
+    // What this computer copied, pasted on the screen.
     paste: (text: string) => void
     // One key pressed and released, for a keyboard that cannot reach the canvas (a phone's).
     key: (keysym: number, code: string) => void
@@ -107,6 +141,43 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
         }
     }, [viewOnly])
 
+    // noVNC sends Ctrl+V to the machine as a bare keystroke, which pastes the machine's own clipboard
+    // (RER-486). Kept from noVNC, the shortcut lets the browser fire its paste, which carries what this
+    // computer copied without asking for the clipboard permission.
+    useEffect(() => {
+        const frame = frameRef.current
+        if (!frame || viewOnly) return
+        const apple = isApplePlatform()
+        const modifierKeysyms = HELD_MODIFIER_KEYSYMS[apple ? 'apple' : 'other']
+        // The modifiers noVNC has pressed on the machine and not released yet.
+        const held = new Map<string, number>()
+        const onKeyDown = (event: KeyboardEvent) => {
+            const keysym = modifierKeysyms[event.code]
+            if (keysym !== undefined) held.set(event.code, keysym)
+            if (isPasteShortcut(event, apple)) event.stopPropagation()
+        }
+        const onKeyUp = (event: KeyboardEvent) => held.delete(event.code)
+        // noVNC releases every key when the window loses the focus.
+        const onBlur = () => held.clear()
+        const onPaste = (event: ClipboardEvent) => {
+            const rfb = rfbRef.current
+            const text = event.clipboardData?.getData('text/plain')
+            if (!rfb || !text || !frame.contains(document.activeElement)) return
+            event.preventDefault()
+            pasteText(rfb, text, [...held].map(([code, keysym]) => ({ code, keysym })))
+        }
+        frame.addEventListener('keydown', onKeyDown, { capture: true })
+        frame.addEventListener('keyup', onKeyUp, { capture: true })
+        window.addEventListener('blur', onBlur)
+        document.addEventListener('paste', onPaste)
+        return () => {
+            frame.removeEventListener('keydown', onKeyDown, { capture: true })
+            frame.removeEventListener('keyup', onKeyUp, { capture: true })
+            window.removeEventListener('blur', onBlur)
+            document.removeEventListener('paste', onPaste)
+        }
+    }, [viewOnly])
+
     useEffect(() => {
         const screen = screenRef.current
         if (!screen) return
@@ -132,6 +203,9 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
                 onCanvasRef.current?.(null)
                 onDisconnectRef.current()
             })
+            // What is copied on the screen comes to this computer's clipboard, so a Ctrl+V on the screen,
+            // which now pastes this computer's, still pastes it.
+            if (!viewOnly) rfb.addEventListener('clipboard', event => void navigator.clipboard?.writeText(event.detail.text).catch(() => {}))
             rfbRef.current = rfb
         })
         return () => {
@@ -147,12 +221,7 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
     useImperativeHandle(ref, () => ({
         paste: text => {
             const rfb = rfbRef.current
-            if (!rfb) return
-            rfb.clipboardPasteFrom(text)
-            rfb.sendKey(KEYSYM_CONTROL_LEFT, 'ControlLeft', true)
-            rfb.sendKey(KEYSYM_V, 'KeyV')
-            rfb.sendKey(KEYSYM_CONTROL_LEFT, 'ControlLeft', false)
-            rfb.focus()
+            if (rfb) pasteText(rfb, text)
         },
         key: (keysym, code) => rfbRef.current?.sendKey(keysym, code),
         type: text => {

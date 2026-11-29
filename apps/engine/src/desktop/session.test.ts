@@ -112,6 +112,13 @@ describe('desktop session', () => {
         expect(session.runningDesktops()).toEqual([{ agentId: 'a1', viewers: 0, dock: false }])
     })
 
+    // A double-click on the screen would otherwise replace what the person copied on their own computer (RER-486).
+    it('sends the viewer what is copied on the screen, not what is only selected there', async () => {
+        const session = await freshModule()
+        await session.ensureDesktop('a1')
+        expect(state.spawns.find(s => s.command === 'x11vnc')!.args).toContain('-noprimary')
+    })
+
     it('starts the screen processes without the engine configuration', async () => {
         vi.stubEnv('RERUN_API_KEY', 'engine-key')
         vi.stubEnv('RERUN_DATA_DIR', '/data')
