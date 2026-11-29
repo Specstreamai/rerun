@@ -94,7 +94,7 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
         if (CHATGPT_SPEND_CAP.test(message)) return { plan: 'chatgpt', scope: 'spend' }
     }
     const codex = m.includes('codex') || m.includes('chatgpt')
-    if (m.includes('requires usage credits')) return { plan: 'claude', scope: 'not_in_plan', modelName: modelNotInPlan(message) }
+    if (m.includes('requires usage credits') || m.includes('usage credits required')) return { plan: 'claude', scope: 'not_in_plan', modelName: modelNotInPlan(message) }
     if (m.includes('not supported when using codex') || m.includes('does not exist or you do not have access')) return { plan: codex ? 'chatgpt' : null, scope: 'not_in_plan', modelName: modelNotInPlan(message) }
     if (m.includes('out of usage credits')) return { plan: 'claude', scope: 'credits' }
     if (m.includes('monthly spend limit')) return { plan: 'claude', scope: 'spend' }

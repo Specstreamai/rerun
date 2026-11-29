@@ -176,6 +176,12 @@ OpenCode turned the model away because of the OpenCode account, not Rerun:
 
 See [Grok](/self-host/models#grok).
 
+## A coworker on Claude stops on "Model not in your Claude plan"
+
+The Claude plan does not serve the model picked: a **1M** variant (such as **Opus 4.6 1M**) that it only serves with usage credits turned on, or a model it does not include, such as Fable. Click **Switch** and pick a model without **1M** (Opus 5.5, Sonnet 5.5, Sonnet 4.6…), or turn on usage credits in your Claude settings. The plan itself is not spent, so the coworker does not move to your backup models nor to the Rerun credit.
+
+See [Your Claude, ChatGPT or Grok plan](/self-host/models#your-claude-chatgpt-or-grok-plan).
+
 ## The Chief of Staff does not answer
 
 With `OPENROUTER_API_KEY` set, the Chief of Staff walks a new workspace through its onboarding on that key: look for `[llm]` or OpenRouter errors in `docker compose logs app`, an empty balance or a spending limit on the key stops it too.

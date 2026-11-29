@@ -8,7 +8,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-backup-'))
 // Each connection answers its own way: the test says which one is out of its subscription.
 const { sent, answers, prompts, signals } = vi.hoisted(() => ({
     sent: [] as Array<Record<string, unknown>>,
-    answers: new Map<string, 'limit' | 'limit-after-text' | 'limit-after-tools' | 'workspace-credits' | 'ok'>(),
+    answers: new Map<string, 'limit' | 'limit-after-text' | 'limit-after-tools' | 'workspace-credits' | 'not-in-plan' | 'ok'>(),
     prompts: [] as Array<{ connectionId: string; prompt: string }>,
     signals: [] as AbortSignal[],
 }))
@@ -55,6 +55,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
             if (answer === 'ok') parts.push({ type: 'text-start', id: '1' }, { type: 'text-delta', id: '1', delta: `answered by ${agent.resolved.model}` }, { type: 'text-end', id: '1' }, finish)
             else if (answer === 'limit-after-text') parts.push({ ...finish, finishReason: { unified: 'other', raw: 'usage_limit_exceeded' } })
             else if (answer === 'workspace-credits') parts.push({ type: 'error', error: new Error('Your workspace is out of credits. Add credits to continue.') })
+            else if (answer === 'not-in-plan') parts.push({ type: 'error', error: new Error('API Error: Usage credits required for 1M context · turn on usage credits at https://claude.ai/settings/usage?from=cc_cli_limit_message (they take effect in a new session)') })
             else parts.push({ type: 'error', error: new Error("You've hit your session limit · resets 4:40pm") })
             return {
                 model: new MockLanguageModelV3({
@@ -290,6 +291,21 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         expect(attempts).toHaveLength(3)
         expect(outcome).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
         expect(sent.filter(n => n.event === 'agent.message.completed')).toHaveLength(1)
+    })
+
+    // RER-485: a Claude plan refusing the 1M-context variant is not a spent plan, and the Rerun credit
+    // it used to fall back on was paused, so the chat ended on the credit notice.
+    it('keeps a model the plan does not include off the backups and the Rerun credit', async () => {
+        await writeBoxBackups({ backups: [{ connectionId: backup, model: 'claude-sonnet-4-8' }], rerunCreditLastResort: true })
+        answers.set(primary, 'not-in-plan')
+
+        const { outcome, run } = await send('draft the report')
+        const attempts = await chain(run)
+
+        expect(outcome).toMatchObject({ kind: 'error', errorCode: 'provider_model_not_in_plan' })
+        expect(attempts).toHaveLength(1)
+        expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary])
+        expect(isPlanLimitLatched(primary)).toBe(false)
     })
 
     it('never spends the Rerun credit unless it is switched on', async () => {

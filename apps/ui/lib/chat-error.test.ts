@@ -8,6 +8,8 @@ const english = englishTranslator('chatErrors')
 const french = createTranslator({ locale: 'fr', messages: await loadMessages('fr'), namespace: 'chatErrors' })
 const friendlyError = (message: string) => friendlyIn(message, english)
 const chatErrorTitle = (kind: ChatErrorKind, message: string) => titleIn(kind, message, english)
+// What a Claude plan without usage credits answers for a `[1m]` model (RER-485).
+const CLAUDE_1M_REFUSED = 'AI_APICallError: API Error: Usage credits required for 1M context · turn on usage credits at https://claude.ai/settings/usage?from=cc_cli_limit_message (they take effect in a new session)'
 
 describe('unwrapChatError', () => {
     it('reads the error field of a JSON envelope', () => {
@@ -204,6 +206,8 @@ describe('describeSubscriptionLimit', () => {
     // The sentences real boxes failed on, none of which the chat used to name.
     it('names a model the plan does not include', () => {
         expect(describeSubscriptionLimit('AI_APICallError: Fable 5.1 requires usage credits. Switch to another model to continue.')).toEqual({ plan: 'claude', scope: 'not_in_plan', modelName: 'Fable 5.1' })
+        expect(classifyChatError(CLAUDE_1M_REFUSED)).toBe('usage_limit')
+        expect(describeSubscriptionLimit(CLAUDE_1M_REFUSED)).toEqual({ plan: 'claude', scope: 'not_in_plan' })
         expect(describeSubscriptionLimit('Error: {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The \'gpt-6-astra\' model is not supported when using Codex with a ChatGPT account."}}')).toEqual({
             plan: 'chatgpt',
             scope: 'not_in_plan',
@@ -414,6 +418,7 @@ describe('chatErrorTitle', () => {
 
     it('names the model a plan does not include', () => {
         expect(titleOf('AI_APICallError: Fable 5.1 requires usage credits. Switch to another model to continue.')).toBe("Fable 5.1 isn't in your Claude plan")
+        expect(titleOf(CLAUDE_1M_REFUSED)).toBe('Model not in your Claude plan')
     })
 
     it('says the model could not answer when its provider refused the request', () => {

@@ -84,6 +84,9 @@ describe('classifyProviderError', () => {
     // the raw text with nothing to click.
     it('matches a model the plan does not include, and a spent plan worded differently', () => {
         expect(classifyProviderError('claude', apiError({ message: 'Fable 5.1 requires usage credits. Switch to another model to continue.' }))).toBe(RUN_ERROR_CODES.modelNotInPlan)
+        expect(
+            classifyProviderError('claude', apiError({ message: 'API Error: Usage credits required for 1M context · turn on usage credits at https://claude.ai/settings/usage?from=cc_cli_limit_message (they take effect in a new session)' })),
+        ).toBe(RUN_ERROR_CODES.modelNotInPlan)
         expect(classifyProviderError('claude', apiError({ message: "You're out of usage credits. Switch to another model to continue." }))).toBe(RUN_ERROR_CODES.usageLimit)
         expect(classifyProviderError('claude', apiError({ message: "You've hit your org's monthly spend limit · ask your admin to raise it at claude.ai/admin-settings/usage" }))).toBe(RUN_ERROR_CODES.usageLimit)
         expect(
