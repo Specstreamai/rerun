@@ -28,5 +28,14 @@
     "screenCard": {
         "openBrowser": "לפתוח דפדפן",
         "takeControl": "להשתלט"
+    },
+    "typing": {
+        "placeholder": "להקליד על המסך",
+        "send": "להקליד",
+        "keys": {
+            "tab": "Tab",
+            "delete": "מחיקה",
+            "return": "Enter"
+        }
     }
 }

@@ -28,5 +28,14 @@
     "screenCard": {
         "openBrowser": "Browser öffnen",
         "takeControl": "Steuerung übernehmen"
+    },
+    "typing": {
+        "placeholder": "Auf dem Bildschirm tippen",
+        "send": "Tippen",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Löschen",
+            "return": "Eingabe"
+        }
     }
 }

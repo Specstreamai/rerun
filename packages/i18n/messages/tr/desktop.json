@@ -28,5 +28,14 @@
     "screenCard": {
         "openBrowser": "Tarayıcıyı aç",
         "takeControl": "Kontrolü al"
+    },
+    "typing": {
+        "placeholder": "Ekrana yazın",
+        "send": "Yaz",
+        "keys": {
+            "tab": "Sekme",
+            "delete": "Sil",
+            "return": "Enter"
+        }
     }
 }

@@ -28,5 +28,14 @@
     "screenCard": {
         "openBrowser": "Abrir navegador",
         "takeControl": "Assumir o controle"
+    },
+    "typing": {
+        "placeholder": "Digite na tela",
+        "send": "Digitar",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Apagar",
+            "return": "Enter"
+        }
     }
 }

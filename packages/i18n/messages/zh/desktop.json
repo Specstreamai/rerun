@@ -28,5 +28,14 @@
     "screenCard": {
         "openBrowser": "打开浏览器",
         "takeControl": "接管控制"
+    },
+    "typing": {
+        "placeholder": "在屏幕上输入",
+        "send": "输入",
+        "keys": {
+            "tab": "Tab",
+            "delete": "删除",
+            "return": "回车"
+        }
     }
 }

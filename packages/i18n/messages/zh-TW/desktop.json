@@ -28,5 +28,14 @@
     "screenCard": {
         "openBrowser": "開啟瀏覽器",
         "takeControl": "接手控制"
+    },
+    "typing": {
+        "placeholder": "在螢幕上輸入",
+        "send": "輸入",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Delete",
+            "return": "Return"
+        }
     }
 }

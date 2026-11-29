@@ -6,7 +6,12 @@
         "screen.wentAway": "The live view of the coworker's computer disconnected.",
         "notch.browser": "Button opening a web browser on the coworker's computer.",
         "notch.done": "Button: the person has finished in the coworker's browser and hands it back.",
-        "screenCard.takeControl": "Shown when hovering the coworker's screen: a click lets the person drive it."
+        "screenCard.takeControl": "Shown when hovering the coworker's screen: a click lets the person drive it.",
+        "typing.placeholder": "Field under the coworker's screen on a phone or a tablet: what is typed there is typed on the coworker's computer.",
+        "typing.send": "Button sending the text of that field to the coworker's computer.",
+        "typing.keys.tab": "Keyboard key Tab, sent to the coworker's computer.",
+        "typing.keys.delete": "Keyboard key Backspace (deletes the character before the cursor), sent to the coworker's computer.",
+        "typing.keys.return": "Keyboard key Return / Enter, sent to the coworker's computer."
     },
     "session": {
         "title": "{name}’s desktop",
@@ -37,5 +42,14 @@
     "screenCard": {
         "openBrowser": "Open browser",
         "takeControl": "Take control"
+    },
+    "typing": {
+        "placeholder": "Type on the screen",
+        "send": "Type",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Delete",
+            "return": "Return"
+        }
     }
 }
