@@ -9,13 +9,35 @@ import { useTranscriptCatchUp } from './useTranscriptCatchUp'
 
 vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: vi.fn() }))
 
-type Message = { id: string; role: 'user' | 'assistant'; parts: { type: 'text'; text: string }[] }
+type Part = { type: string; text?: string; id?: string; data?: unknown; toolCallId?: string; toolName?: string; state?: string; input?: unknown; output?: unknown; errorText?: string }
+type Message = { id: string; role: 'user' | 'assistant'; parts: Part[] }
 type Subscription = { channelId: string; enabled?: boolean; filter?: { column: string; value: string | number }; onUpdate?: () => void; onResync?: () => void }
 
 const say = (id: string, role: Message['role'], text: string): Message => ({ id, role, parts: [{ type: 'text', text }] })
 const onScreen = [say('u1', 'user', 'Render the teaser'), say('a1', 'assistant', 'It runs, I will tell you.')]
 const woken = [...onScreen, say('u2', 'user', '<job_end computer="pc" job="j" state="succeeded">\nDone\n</job_end>'), say('a2', 'assistant', 'The teaser is ready.')]
 const sentElsewhere = [...onScreen, say('u2', 'user', 'Also make a poster'), say('a2', 'assistant', 'Poster done.')]
+
+// RER-467: a Codex coworker's stream that ended before its finish chunk, in the middle of a call to another coworker.
+const asked = say('u1', 'user', 'Make the flyer changes')
+const callCut: Message[] = [
+    asked,
+    {
+        id: 'a1',
+        role: 'assistant',
+        parts: [
+            { type: 'dynamic-tool', toolName: 'mcp__rerun__call_agent', toolCallId: 'item_42', state: 'input-available', input: { agent: 'selling_portal', wait: true } },
+            { type: 'data-call-agent', id: 'call_43f5', data: { agentName: 'selling_portal', status: 'running', steps: 0 } },
+        ],
+    },
+]
+const callAnswered: Message[] = [asked, { id: 'a1', role: 'assistant', parts: [{ type: 'tool-call_agent', toolCallId: 'call_43f5', state: 'output-available', input: { agent: 'selling_portal' }, output: 'Patched and tested.' }, { type: 'text', text: 'The flyer changes are ready.' }] }]
+const callStillRunning: Message[] = [asked, { id: 'a1', role: 'assistant', parts: [{ type: 'tool-call_agent', toolCallId: 'call_43f5', state: 'input-available', input: { agent: 'selling_portal' } }] }]
+const answered = { type: 'tool-call_agent', toolCallId: 'call_43f5', state: 'output-available', input: { agent: 'selling_portal' }, output: 'Patched and tested.' }
+const question = { type: 'tool-ask_user', toolName: 'ask_user', toolCallId: 'call_44a1', state: 'input-available', input: { question: 'Build a new APK?' } }
+const callAsks: Message[] = [asked, { id: 'a1', role: 'assistant', parts: [answered, question] }]
+const askingOnScreen: Message[] = [asked, { id: 'a1', role: 'assistant', parts: [answered, { ...question, type: 'dynamic-tool', toolName: 'mcp__rerun__ask_user' }] }]
+const callStopped: Message[] = [asked, { id: 'a1', role: 'assistant', parts: [{ type: 'tool-call_agent', toolCallId: 'call_43f5', state: 'output-error', input: { agent: 'selling_portal' }, errorText: 'Stopped by the user before the result came back.' }] }]
 
 let root: Root | null = null
 
@@ -29,17 +51,26 @@ type Row = { table: 'sessions' | 'foreman_conversations'; id: string | null; cha
 const sessionRow: Row = { table: 'sessions', id: 'session-1', channelId: 'session-transcript-1', enabled: true }
 
 // The channel's first join is already behind a mounted chat, as it is a moment after a conversation opens.
-async function mount(props: { idle: boolean; messages: Message[]; fetchMessages: () => Promise<unknown[]>; row?: Row }, { joined = true } = {}) {
+type Props = { idle: boolean; messages: Message[]; fetchMessages: () => Promise<unknown[]>; row?: Row }
+
+function Probe({ setMessages, ...props }: Props & { setMessages: (messages: Message[]) => void }) {
+    useTranscriptCatchUp({ row: sessionRow, ...props, setMessages })
+    return null
+}
+
+async function mount(props: Props, { joined = true } = {}) {
     const setMessages = vi.fn()
-    function Probe() {
-        useTranscriptCatchUp({ row: sessionRow, ...props, setMessages })
-        return null
-    }
+    let current = props
+    const render = () => act(async () => root!.render(createElement(Probe, { ...current, setMessages })))
     root = createRoot(document.createElement('div'))
-    await act(async () => root!.render(createElement(Probe)))
+    await render()
     const fire = (event: 'onUpdate' | 'onResync') => act(async () => subscription().options[event]?.())
     if (joined) await fire('onResync')
-    return { rowUpdated: () => fire('onUpdate'), resynced: () => fire('onResync'), setMessages }
+    const rerender = (next: Partial<Props>) => {
+        current = { ...current, ...next }
+        return render()
+    }
+    return { rowUpdated: () => fire('onUpdate'), resynced: () => fire('onResync'), rerender, setMessages }
 }
 
 function deferred() {
@@ -139,6 +170,52 @@ describe('useTranscriptCatchUp', () => {
         const behind = await mount({ idle: true, messages: [...onScreen, say('u3', 'user', 'And the poster?')], fetchMessages: async () => [say('u1', 'user', 'x'), say('a1', 'assistant', 'y'), say('a9', 'assistant', 'z')] })
         await behind.rowUpdated()
         expect(behind.setMessages).not.toHaveBeenCalled()
+    })
+
+    it('puts back the end of a reply whose stream was cut, once the tab comes back', async () => {
+        const { resynced, setMessages } = await mount({ idle: true, messages: callCut, fetchMessages: async () => callAnswered })
+        await resynced()
+        expect(setMessages).toHaveBeenCalledWith(callAnswered)
+    })
+
+    it('reads the transcript back as soon as its own stream ends on a call left without its output', async () => {
+        const fetchMessages = vi.fn(async () => callAnswered)
+        const { rerender, setMessages } = await mount({ idle: false, messages: callCut, fetchMessages })
+        await rerender({ idle: true })
+        expect(fetchMessages).toHaveBeenCalledTimes(1)
+        expect(setMessages).toHaveBeenCalledWith(callAnswered)
+    })
+
+    it('keeps a cut reply on screen while the transcript does not hold its end yet', async () => {
+        const { resynced, setMessages } = await mount({ idle: true, messages: callCut, fetchMessages: async () => callStillRunning })
+        await resynced()
+        expect(setMessages).not.toHaveBeenCalled()
+    })
+
+    it('puts back the question a cut reply ended on once its run was over', async () => {
+        const { resynced, setMessages } = await mount({ idle: true, messages: callCut, fetchMessages: async () => callAsks })
+        await resynced()
+        expect(setMessages).toHaveBeenCalledWith(callAsks)
+    })
+
+    it('leaves a question already on screen as it is, with whatever is being typed in it', async () => {
+        const { rowUpdated, resynced, setMessages } = await mount({ idle: true, messages: askingOnScreen, fetchMessages: async () => callAsks })
+        await rowUpdated()
+        await resynced()
+        expect(setMessages).not.toHaveBeenCalled()
+    })
+
+    it('shows a call the user stopped the way the conversation reads once reloaded', async () => {
+        const { rowUpdated, setMessages } = await mount({ idle: true, messages: callCut, fetchMessages: async () => callStopped })
+        await rowUpdated()
+        expect(setMessages).toHaveBeenCalledWith(callStopped)
+    })
+
+    it('reads nothing more when its own stream ends on a whole reply', async () => {
+        const fetchMessages = vi.fn(async () => callAnswered)
+        const { rerender } = await mount({ idle: false, messages: callAnswered, fetchMessages })
+        await rerender({ idle: true })
+        expect(fetchMessages).not.toHaveBeenCalled()
     })
 
     it('shrugs off a transcript that cannot be read', async () => {

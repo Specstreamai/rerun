@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hasDuplicateToolParts, historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
+import { endsOnUnansweredCall, hasDuplicateToolParts, historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
 
 const user = { role: 'user', parts: [{ type: 'text' }] }
 const assistant = { role: 'assistant', parts: [{ type: 'text' }] }
@@ -76,5 +76,26 @@ describe('needsReconcile', () => {
     it('asks for the transcript when a call is held twice', () => {
         const persisted = { type: 'tool-db_query', toolCallId: 'c1', state: 'output-available' }
         expect(needsReconcile([user, { role: 'assistant', parts: [persisted, done] }])).toBe(true)
+    })
+})
+
+describe('endsOnUnansweredCall', () => {
+    const open = { type: 'dynamic-tool', toolName: 'mcp__rerun__call_agent', toolCallId: 'c1', state: 'input-available' }
+
+    it('flags a reply left on a call without its output', () => {
+        expect(endsOnUnansweredCall([user, { role: 'assistant', parts: [{ type: 'text' }, open] }])).toBe(true)
+        expect(endsOnUnansweredCall([user, { role: 'assistant', parts: [{ ...open, state: 'input-streaming' }] }])).toBe(true)
+    })
+
+    it('counts a card waiting for the human as the end of the turn', () => {
+        expect(endsOnUnansweredCall([user, { role: 'assistant', parts: [{ type: 'tool-ask_user', toolCallId: 'q1', state: 'input-available' }] }])).toBe(false)
+        expect(endsOnUnansweredCall([user, { role: 'assistant', parts: [{ ...open, toolName: 'mcp__rerun__ask_user' }] }])).toBe(false)
+    })
+
+    it('leaves out the quick replies, a whole reply and a conversation that ends on the user', () => {
+        expect(endsOnUnansweredCall([user, { role: 'assistant', parts: [{ type: 'text' }, { type: 'tool-suggest_replies', toolCallId: 'q1', state: 'input-available' }] }])).toBe(false)
+        expect(endsOnUnansweredCall([user, { role: 'assistant', parts: [{ ...open, state: 'output-available' }] }])).toBe(false)
+        expect(endsOnUnansweredCall([user])).toBe(false)
+        expect(endsOnUnansweredCall([])).toBe(false)
     })
 })

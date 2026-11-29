@@ -1,4 +1,4 @@
-import { isToolPart, QUICK_REPLIES_TOOL, toolNameOf } from '@rerun/contracts'
+import { hitlKindOf, isToolPart, QUICK_REPLIES_TOOL, toolNameOf } from '@rerun/contracts'
 
 type PartLike = { type: string; toolCallId?: string; toolName?: string; state?: string }
 type MessageLike = { role: string; parts: readonly PartLike[] }
@@ -6,6 +6,8 @@ type MessageLike = { role: string; parts: readonly PartLike[] }
 // The engine hands the replies over as a call with an input and no output: there is nothing
 // left to wait for on it.
 const isQuickRepliesPart = (part: PartLike) => toolNameOf(part) === QUICK_REPLIES_TOOL
+
+const isOpenCall = (part: PartLike) => isToolPart(part) && !isQuickRepliesPart(part) && (part.state === 'input-streaming' || part.state === 'input-available')
 
 export const userTurns = (messages: readonly MessageLike[]) => messages.filter(message => message.role === 'user').length
 
@@ -49,5 +51,15 @@ export function needsReconcile(live: readonly MessageLike[]): boolean {
     const last = live[live.length - 1]
     if (!last || last.role !== 'assistant') return true
     if (hasDuplicateToolParts(last)) return true
-    return last.parts.some(part => isToolPart(part) && !isQuickRepliesPart(part) && (part.state === 'input-streaming' || part.state === 'input-available'))
+    return last.parts.some(isOpenCall)
+}
+
+/**
+ * Whether the conversation ends on a call still waiting for its output. A card is left out: the
+ * engine stores a turn only once its run is over, so a card the transcript holds open is a question
+ * waiting for the human, which ends the turn.
+ */
+export function endsOnUnansweredCall(messages: readonly MessageLike[]): boolean {
+    const last = messages[messages.length - 1]
+    return last?.role === 'assistant' && last.parts.some(part => isOpenCall(part) && !hitlKindOf(toolNameOf(part)))
 }
