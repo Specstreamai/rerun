@@ -27,6 +27,7 @@ import type { AuthMethodSummary } from '@/lib/services/types'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultStatusBadge } from './VaultPanel'
 import { vaultSetupDriver } from './vault-setup-driver'
+import { neverSignedIn } from './vault-text'
 
 type Props = { entry: VaultEntryView; listing: VaultListing; icon: ReactNode; onBack: () => void; onChanged: () => Promise<void> }
 
@@ -221,7 +222,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged }: Sig
     return (
         <Alert variant={signedOut ? 'warning' : 'default'}>
             <AlertDescription className="space-y-3">
-                {signedOut && <p>{t('detail.signedOut', { name: entry.name })}</p>}
+                {signedOut && <p>{neverSignedIn(entry) ? t('detail.signInRequired', { name: entry.name }) : t('detail.signedOut', { name: entry.name })}</p>}
                 {kind === 'oauth' && entry.oauth ? (
                     <McpOAuthAuthorize
                         url={entry.oauth.url}

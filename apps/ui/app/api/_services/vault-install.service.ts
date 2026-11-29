@@ -5,6 +5,7 @@ import type { SecretVaultTarget, VaultItemSummary } from '@rerun/contracts'
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
 import { appInfo } from '@/lib/apps/catalog'
+import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { attachVaultItem, createVaultItem, getVaultItem, listVaultItems, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { appTarget, getMethod, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts } from '@/lib/services/manifest'
@@ -229,7 +230,8 @@ function entryVariable(server: string, key: string): string {
 }
 
 // A custom MCP server: its secret headers go to the entry's `.env`, and a remote one with no key of
-// its own is offered a browser sign-in, which the server may or may not ask for.
+// its own is offered a browser sign-in. One that turns a call without a token away starts signed out,
+// so the Vault asks for that sign-in instead of calling it connected.
 export async function addVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
     await assertCanAdd(ctx.actor)
@@ -253,13 +255,16 @@ export async function addVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promi
     const headers = toVariables(input.headers)
     const serverEnv = toVariables(input.env)
     const server = { name: serverName, ...(url ? { url, ...(input.transport ? { transport: input.transport } : {}) } : { command, args: input.args ?? [] }), headers, ...(Object.keys(serverEnv).length > 0 ? { env: serverEnv } : {}) }
+    const signInUrl = url && Object.keys(headers).length === 0 ? url : null
+    const signInFirst = signInUrl ? await asksForSignIn(signInUrl) : false
     const createdBy = signerIdOf(ctx.actor)
     return rethrowConflict(ctx, () =>
         createVaultItem(ctx.conn, {
             kind: 'mcp',
             name: input.name,
             mcpServers: [server],
-            ...(url && Object.keys(headers).length === 0 ? { oauth: { serverName, url } } : {}),
+            ...(signInUrl ? { oauth: { serverName, url: signInUrl } } : {}),
+            ...(signInFirst ? { status: 'needs_auth' as const } : {}),
             env,
             agentIds: coworkers.map(c => c.engineAgentId),
             ...(input.sharedWithAll ? { sharedWithAll: true } : {}),

@@ -141,22 +141,37 @@ async function endpointOnSite(value: unknown, label: string, sites: URL[]): Prom
 
 const RESOURCE_METADATA = /\bresource_metadata\s*=\s*(?:"([^"]+)"|([^\s,]+))/i
 
+// A client's first call, with no token: some servers let a bare GET through.
+async function initializeWithoutToken(mcpUrl: string): Promise<Response> {
+    const res = await fetchPublic(mcpUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+        body: JSON.stringify({
+            jsonrpc: '2.0',
+            id: 1,
+            method: 'initialize',
+            params: { protocolVersion: DEFAULT_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'Rerun', version: '1.0.0' } },
+        }),
+    })
+    await res.body?.cancel()
+    return res
+}
+
+// A server that cannot be reached is not said to want a sign-in: the entry keeps working as it would without one.
+export async function asksForSignIn(mcpUrl: string): Promise<boolean> {
+    try {
+        return (await initializeWithoutToken(mcpUrl)).status === 401
+    } catch {
+        return false
+    }
+}
+
 // RFC 9728 §5.1: a server that owns nothing at the root of its domain (a Supabase edge function)
 // names its protected-resource document in the challenge of its 401. Only a document of its own
-// origin is read. The call is a client's first one: some servers let a bare GET through.
+// origin is read.
 async function challengedResourceMetadata(mcpUrl: URL): Promise<Record<string, unknown> | null> {
     try {
-        const res = await fetchPublic(mcpUrl.href, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-            body: JSON.stringify({
-                jsonrpc: '2.0',
-                id: 1,
-                method: 'initialize',
-                params: { protocolVersion: DEFAULT_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'Rerun', version: '1.0.0' } },
-            }),
-        })
-        await res.body?.cancel()
+        const res = await initializeWithoutToken(mcpUrl.href)
         if (res.status !== 401) return null
         const challenge = RESOURCE_METADATA.exec(res.headers.get('www-authenticate') ?? '')
         const named = challenge?.[1] ?? challenge?.[2]

@@ -27,7 +27,7 @@ import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
 import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
 import { VaultAppTile } from './VaultAppTile'
 import { VaultCoworkerFaces, type VaultUsage } from './VaultCoworkerFaces'
-import { matchesVaultQuery, vaultGroupOf } from './vault-text'
+import { matchesVaultQuery, neverSignedIn, vaultGroupOf } from './vault-text'
 import type { AppSlug } from '@/lib/apps/types'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
@@ -219,7 +219,7 @@ function paidUsage(account: VaultPaidAccount, coworkerName: Map<string, string>)
 }
 
 // A secret has no connection to report, so a working one carries no badge.
-export function VaultStatusBadge({ entry }: { entry: Pick<VaultEntryView, 'status' | 'kind'> }) {
+export function VaultStatusBadge({ entry }: { entry: Pick<VaultEntryView, 'status' | 'kind' | 'oauth' | 'tokens'> }) {
     const t = useTranslations('vault')
     if (entry.status === 'active')
         return entry.kind === 'secret' ? null : (
@@ -230,7 +230,7 @@ export function VaultStatusBadge({ entry }: { entry: Pick<VaultEntryView, 'statu
     if (entry.status === 'needs_auth')
         return (
             <Badge size="xs" tone="orange" glow={false}>
-                {t('status.needsAuth')}
+                {neverSignedIn(entry) ? t('status.signInRequired') : t('status.needsAuth')}
             </Badge>
         )
     if (entry.status === 'needs_config')

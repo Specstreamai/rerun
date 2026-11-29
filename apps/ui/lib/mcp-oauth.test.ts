@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { type OAuthContext, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, createPkce, decodeContext, discoverAuthServer, encodeContext, engineClientSecret, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
+import { type OAuthContext, asksForSignIn, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, createPkce, decodeContext, discoverAuthServer, encodeContext, engineClientSecret, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
 
 vi.mock('node:dns/promises', () => ({ lookup: async () => [{ address: '93.184.216.34', family: 4 }] }))
 
@@ -286,6 +286,23 @@ describe('discoverAuthServer', () => {
             await expect(discoverAuthServer('https://mcp.example/mcp')).resolves.toMatchObject({ tokenEndpoint: AUTH_META.token_endpoint })
             expect(calls.filter(call => call.method === 'POST')).toEqual([])
         })
+    })
+})
+
+describe('asksForSignIn', () => {
+    const answering = (status: number) => vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status })))
+
+    it('is true only when a call without a token is turned away', async () => {
+        answering(401)
+        await expect(asksForSignIn('https://api.canva.com/connect/v1/mcp')).resolves.toBe(true)
+        answering(200)
+        await expect(asksForSignIn('https://mcp.deepwiki.com/mcp')).resolves.toBe(false)
+    })
+
+    it('is false for a server it cannot reach, and for a private address', async () => {
+        vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('timeout') }))
+        await expect(asksForSignIn('https://down.example/mcp')).resolves.toBe(false)
+        await expect(asksForSignIn('http://127.0.0.1:8080/mcp')).resolves.toBe(false)
     })
 })
 

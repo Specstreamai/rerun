@@ -19,11 +19,13 @@
     "status": {
         "connected": "מחובר",
         "needsAuth": "מנותק",
+        "signInRequired": "נדרשת התחברות",
         "needsConfig": "לא הוגדר"
     },
     "detail": {
         "back": "חזרה ל-Vault",
         "signedOut": "מנותק: העמיתים לא יכולים להשתמש ב-{name} עד שמישהו יתחבר שוב.",
+        "signInRequired": "התחבר ל-{name} כדי שהעמיתים יוכלו להשתמש בו.",
         "notSetUp": "{name} עדיין לא הוגדר.",
         "reconnect": "להתחבר מחדש",
         "everyone": "כל העמיתים",

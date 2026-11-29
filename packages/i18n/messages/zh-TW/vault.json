@@ -19,11 +19,13 @@
     "status": {
         "connected": "已連線",
         "needsAuth": "已登出",
+        "signInRequired": "需要登入",
         "needsConfig": "尚未設定"
     },
     "detail": {
         "back": "返回 Vault",
         "signedOut": "已登出：在有人重新登入之前，同事都無法使用 {name}。",
+        "signInRequired": "登入 {name}，同事才能使用它。",
         "notSetUp": "{name} 尚未設定。",
         "reconnect": "重新連線",
         "everyone": "所有同事",

@@ -255,6 +255,29 @@ describe('addVaultMcp', () => {
         expect(local.mcpServers).toEqual([{ name: 'local-files', command: 'npx', args: ['-y', 'files-mcp'], headers: {} }])
     })
 
+    it('starts signed out a server that turns away a call without a token, so it never reads as connected', async () => {
+        vi.mocked(fetchPublic).mockResolvedValueOnce(new Response(null, { status: 401, headers: { 'www-authenticate': 'Bearer resource_metadata="https://api.canva.com/.well-known/oauth-protected-resource/connect/v1/mcp"' } }))
+        await addVaultMcp({ name: 'Canva', url: 'https://api.canva.com/connect/v1/mcp' })
+        expect(vi.mocked(createVaultItem).mock.calls[0][1]).toMatchObject({ status: 'needs_auth', oauth: { serverName: 'canva', url: 'https://api.canva.com/connect/v1/mcp' } })
+    })
+
+    it('leaves connected a server that answers without a token, and one that cannot be reached', async () => {
+        vi.mocked(fetchPublic).mockResolvedValueOnce(new Response('{}', { status: 200 }))
+        await addVaultMcp({ name: 'DeepWiki', url: 'https://mcp.deepwiki.com/mcp' })
+        vi.mocked(fetchPublic).mockRejectedValueOnce(new Error('timeout'))
+        await addVaultMcp({ name: 'Down', url: 'https://down.acme.test/mcp' })
+        for (const [, input] of vi.mocked(createVaultItem).mock.calls) {
+            expect(input).not.toHaveProperty('status')
+            expect(input).toHaveProperty('oauth')
+        }
+    })
+
+    it('never dials a server that carries its own key, nor a command', async () => {
+        await addVaultMcp({ name: 'Company docs', url: 'https://docs.acme.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer abc' }] })
+        await addVaultMcp({ name: 'Local files', command: 'npx', args: ['-y', 'files-mcp'] })
+        expect(fetchPublic).not.toHaveBeenCalled()
+    })
+
     it("keeps a command's environment secrets in the entry's variables too", async () => {
         await addVaultMcp({ name: 'github', command: 'npx', args: ['-y', '@modelcontextprotocol/server-github'], env: [{ name: 'GITHUB_PERSONAL_ACCESS_TOKEN', value: 'ghp_secret' }] })
         const input = vi.mocked(createVaultItem).mock.calls[0][1]

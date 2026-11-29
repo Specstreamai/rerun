@@ -30,11 +30,13 @@
     "status": {
         "connected": "Connected",
         "needsAuth": "Signed out",
+        "signInRequired": "Sign-in required",
         "needsConfig": "Not set up"
     },
     "detail": {
         "back": "Back to the Vault",
         "signedOut": "Signed out: its coworkers can't use {name} until someone signs in again.",
+        "signInRequired": "Sign in to {name} so its coworkers can use it.",
         "notSetUp": "{name} is not set up yet.",
         "reconnect": "Reconnect",
         "everyone": "Every coworker",

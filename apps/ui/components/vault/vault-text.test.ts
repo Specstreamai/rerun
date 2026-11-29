@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { coworkerFaces, matchesVaultQuery, usedBySummary, vaultGroupOf, type UsedByText } from './vault-text'
+import { coworkerFaces, matchesVaultQuery, neverSignedIn, usedBySummary, vaultGroupOf, type UsedByText } from './vault-text'
 
 const text: UsedByText = {
     everyone: 'Every coworker',
@@ -57,5 +57,19 @@ describe('matchesVaultQuery', () => {
 
     it('finds an account by the name it was given', () => {
         expect(matchesVaultQuery({ ...entry, customLabel: 'Acme org' }, 'acme org')).toBe(true)
+    })
+})
+
+describe('neverSignedIn', () => {
+    const oauth = { serverName: 'canva', url: 'https://api.canva.com/connect/v1/mcp' }
+
+    it('tells a sign-in never made from one that expired', () => {
+        expect(neverSignedIn({ status: 'needs_auth', oauth, tokens: [] })).toBe(true)
+        expect(neverSignedIn({ status: 'needs_auth', oauth, tokens: ['canva'] })).toBe(false)
+    })
+
+    it('says nothing of a connected entry nor of one with no browser sign-in', () => {
+        expect(neverSignedIn({ status: 'active', oauth, tokens: [] })).toBe(false)
+        expect(neverSignedIn({ status: 'needs_auth', tokens: [] })).toBe(false)
     })
 })

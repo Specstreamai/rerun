@@ -8,6 +8,11 @@ export function vaultGroupOf(entry: Pick<VaultEntryView, 'kind'>): VaultGroup {
     return 'apps'
 }
 
+// A token that can no longer be refreshed stays listed, so only an entry never signed in has none.
+export function neverSignedIn(entry: Pick<VaultEntryView, 'status' | 'oauth' | 'tokens'>): boolean {
+    return entry.status === 'needs_auth' && !!entry.oauth && !entry.tokens.includes(entry.oauth.serverName)
+}
+
 const SHOWN_NAMES = 2
 
 export type UsedByText = {

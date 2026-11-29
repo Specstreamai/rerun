@@ -19,11 +19,13 @@
     "status": {
         "connected": "Bağlı",
         "needsAuth": "Oturum kapalı",
+        "signInRequired": "Oturum açılması gerekiyor",
         "needsConfig": "Kurulmadı"
     },
     "detail": {
         "back": "Vault'a dön",
         "signedOut": "Oturum kapalı: biri yeniden oturum açana kadar coworker'lar {name} uygulamasını kullanamaz.",
+        "signInRequired": "Coworker'ların {name} uygulamasını kullanabilmesi için oturum açın.",
         "notSetUp": "{name} henüz kurulmadı.",
         "reconnect": "Yeniden bağlan",
         "everyone": "Tüm coworker'lar",

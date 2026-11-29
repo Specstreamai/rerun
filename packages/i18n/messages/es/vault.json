@@ -19,11 +19,13 @@
     "status": {
         "connected": "Conectada",
         "needsAuth": "Desconectada",
+        "signInRequired": "Inicio de sesión necesario",
         "needsConfig": "Sin configurar"
     },
     "detail": {
         "back": "Volver al Vault",
         "signedOut": "Desconectada: sus coworkers no pueden usar {name} hasta que alguien vuelva a iniciar sesión.",
+        "signInRequired": "Inicia sesión en {name} para que sus coworkers puedan usarlo.",
         "notSetUp": "{name} todavía no está configurada.",
         "reconnect": "Volver a conectar",
         "everyone": "Todos los coworkers",
