@@ -139,7 +139,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             .then(result => {
                 if (!cancelled && result) applyMe(result)
             })
-            .catch(error => console.warn('[auth] loading the account failed', error))
+            .catch(error => {
+                // The phone's check missed it (it failed, or two-step was turned on after this token was issued): the hub's word wins.
+                if (error instanceof ApiError && error.code === 'twoStepRequired') {
+                    if (!cancelled) setLevel({ userId, owes: true })
+                    return
+                }
+                console.warn('[auth] loading the account failed', error)
+            })
         return () => {
             cancelled = true
         }

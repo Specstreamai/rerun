@@ -6,7 +6,7 @@ import { CLIENT_HEADER, hubErrorSchema, type HubEndpoint, type HubPathParams } f
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { recordBuildDay } from '@/app/api/v1/_lib/build-days'
-import { awaitsSecondStep, readSettledUser } from '@/lib/auth/two-step/gate'
+import { readAccount, readSettledUser } from '@/lib/auth/two-step/gate'
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 
@@ -79,12 +79,12 @@ async function authenticateUser(): Promise<UserContext> {
     return { user, supabase }
 }
 
-// Asked only once a call is refused, to tell a session that still owes its second step from none.
+// Asked only once a call is refused, to tell a session that still owes its second step from none. Read
+// from the account, as the refusal was: a token issued before two-step was turned on does not say so.
 async function awaitsItsSecondStep(): Promise<boolean> {
     try {
         const [supabase, token] = await Promise.all([createClient(), getRequestAccessToken()])
-        const { data } = await supabase.auth.getClaims(token ?? undefined)
-        return !!data?.claims && awaitsSecondStep(data.claims.app_metadata, data.claims.aal)
+        return (await readAccount(supabase, token))?.pending === true
     } catch {
         return false
     }

@@ -2,12 +2,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { hubEndpoint, hubErrorSchema } from '@rerun/contracts'
 import { z } from 'zod'
 
-const mocks = vi.hoisted(() => ({ requireWorkspaceContext: vi.fn(), requireAdminContext: vi.fn(), recordBuildDay: vi.fn() }))
+const mocks = vi.hoisted(() => ({ requireWorkspaceContext: vi.fn(), requireAdminContext: vi.fn(), recordBuildDay: vi.fn(), user: null as Record<string, unknown> | null }))
 
 vi.mock('@/app/api/v1/_lib/build-days', () => ({ recordBuildDay: mocks.recordBuildDay }))
 
 vi.mock('@/supabase/server', () => ({
-    createClient: async () => ({ auth: { getUser: async () => ({ data: { user: null } }) } }),
+    createClient: async () => ({
+        auth: {
+            getUser: async () => ({ data: { user: mocks.user } }),
+            mfa: { getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: 'aal1' } }) },
+        },
+    }),
     getRequestAccessToken: async () => null,
 }))
 
@@ -39,6 +44,7 @@ describe('apiRoute', () => {
         mocks.requireWorkspaceContext.mockResolvedValue({ userId: 'user-1' })
         mocks.requireAdminContext.mockReset()
         mocks.requireAdminContext.mockResolvedValue({ userId: 'user-1', role: 'admin' })
+        mocks.user = null
     })
 
     it('answers 403 to a member on an admin route, without running it', async () => {
@@ -60,6 +66,15 @@ describe('apiRoute', () => {
         const res = await apiRoute({ auth: 'member' }, async () => ({ ok: true }))(post(''), segment)
         expect(res.status).toBe(401)
         expect(await res.json()).toEqual({ error: 'Unauthorized', code: 'notAuthenticated' })
+    })
+
+    // RER-481: the token of a session signed in before two-step was turned on does not carry the flag.
+    it('answers 401 twoStepRequired to a session whose account asks for a second step its token predates', async () => {
+        mocks.user = { id: 'user-1', app_metadata: { two_step: true }, factors: [] }
+        mocks.requireWorkspaceContext.mockRejectedValue(new UnauthenticatedError())
+        const res = await apiRoute({ auth: 'member' }, async () => ({ ok: true }))(post(''), segment)
+        expect(res.status).toBe(401)
+        expect(await res.json()).toMatchObject({ code: 'twoStepRequired' })
     })
 
     it('answers 401 on a user route without a signed-in user', async () => {

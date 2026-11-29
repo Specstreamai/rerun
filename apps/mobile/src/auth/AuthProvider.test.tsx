@@ -40,9 +40,11 @@ jest.mock('@/api/account', () => ({ fetchMe: (caller: { accessToken: string; wor
 jest.mock('@/api/client', () => {
     class ApiError extends Error {
         status: number
-        constructor(httpStatus: number) {
+        code: string | null
+        constructor(httpStatus: number, code: string | null = null) {
             super(`HTTP ${httpStatus}`)
             this.status = httpStatus
+            this.code = code
         }
     }
     return { ApiError }
@@ -181,6 +183,24 @@ describe('the second step of a sign-in', () => {
         expect(seen.slice(before).some(state => state.signedIn)).toBe(false)
         expect(auth.secondStep).toBe(mockSession)
         expect(mockBootstrap).not.toHaveBeenCalled()
+    })
+
+    // RER-481: the phone's own check missed the second step (it failed, or the account turned it on
+    // after this token was issued), and the hub refuses every call: the app stood on an empty Home for good.
+    it('sends a session the hub refuses for its missing second step to the second step', async () => {
+        const { ApiError } = jest.requireMock('@/api/client') as { ApiError: new (status: number, code?: string) => Error }
+        mockBootstrap.mockRejectedValue(new ApiError(401, 'twoStepRequired'))
+        await renderSignedIn()
+        expect(auth.session).toBeNull()
+        expect(auth.secondStep).toBe(mockSession)
+    })
+
+    it('keeps a session the hub refuses for another reason out of the second step', async () => {
+        const { ApiError } = jest.requireMock('@/api/client') as { ApiError: new (status: number, code?: string) => Error }
+        mockBootstrap.mockRejectedValue(new ApiError(401, 'notAuthenticated'))
+        await renderSignedIn()
+        expect(auth.session).toBe(mockSession)
+        expect(auth.secondStep).toBeNull()
     })
 })
 
