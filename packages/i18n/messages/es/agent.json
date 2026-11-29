@@ -162,7 +162,10 @@
         "connected": "Conectado",
         "retry": "Reintentar",
         "waiting": "Esperando la autorización…",
-        "connect": "Conectar"
+        "connect": "Conectar",
+        "askCoworker": "Pedir al coworker",
+        "askNamed": "Pedir a {name}",
+        "useBrowserPrompt": "{app} no deja que {brand} se conecte a su servidor MCP. Abre {app} en tu navegador y pídeme que inicie sesión cuando haga falta."
     },
     "mcpServerEditor": {
         "invalidName": "El nombre debe tener de 1 a 64 caracteres: letras, dígitos, guiones bajos o guiones.",

@@ -382,11 +382,45 @@ describe('registerClient', () => {
         await expect(registerClient('https://auth/register', CTX.redirectUri)).resolves.toEqual({ clientId: 'c', clientSecret: 's' })
     })
 
-    it('throws on a refused registration or a missing client id', async () => {
-        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 400 })))
-        await expect(registerClient('https://auth/register', CTX.redirectUri)).rejects.toThrow('client registration failed (400)')
+    it('throws on a missing client id', async () => {
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({})))
         await expect(registerClient('https://auth/register', CTX.redirectUri)).rejects.toThrow('no client_id')
+    })
+
+    it("says a server that only registers the apps on its own list does not accept Rerun's sign-in address, with its reason", async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn().mockResolvedValue(Response.json({ error: 'invalid_redirect_uri', error_description: 'redirect_uris.* is not a permitted redirect domain.' }, { status: 400 })),
+        )
+        const refused = registerClient('https://mcp.thrivedesk.com/oauth/register', CTX.redirectUri, 'Rerun')
+        await expect(refused).rejects.toMatchObject({ code: 'signInRedirectNotAllowed', params: { server: 'mcp.thrivedesk.com', brand: 'Rerun', reason: 'redirect_uris.* is not a permitted redirect domain.' } })
+        await expect(refused).rejects.toThrow("mcp.thrivedesk.com doesn't let Rerun sign in. A coworker can still use it in its browser.")
+    })
+
+    it('reads the plural error code Taskade answers with the same way', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ error: 'invalid_redirect_uris' }, { status: 400 })))
+        await expect(registerClient('https://www.taskade.com/oauth2/register', CTX.redirectUri, 'Rerun')).rejects.toMatchObject({
+            code: 'signInRedirectNotAllowed',
+            params: { server: 'www.taskade.com', reason: 'invalid_redirect_uris' },
+        })
+    })
+
+    it('keeps the reason of a redirect address refused for another cause than a closed list', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ error: 'invalid_redirect_uri', error_description: 'redirect_uri must use https' }, { status: 400 })))
+        await expect(registerClient('https://auth.example/register', 'http://rerun.lan/api/mcp/oauth/callback')).rejects.toMatchObject({ params: { reason: 'redirect_uri must use https' } })
+    })
+
+    it('passes on the reason a server gives for any other refusal', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ error: 'invalid_request', error_description: 'Registration failed. Please try again.' }, { status: 400 })))
+        await expect(registerClient('https://public-api.wordpress.com/oauth2-1/register', CTX.redirectUri)).rejects.toMatchObject({
+            code: 'clientRegistrationRefused',
+            params: { server: 'public-api.wordpress.com', reason: 'Registration failed. Please try again.' },
+        })
+    })
+
+    it('names the status of a refusal that carries no OAuth error', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<html>Bad gateway</html>', { status: 502, headers: { 'Content-Type': 'text/html' } })))
+        await expect(registerClient('https://auth.example/register', CTX.redirectUri)).rejects.toMatchObject({ code: 'clientRegistrationRefused', params: { server: 'auth.example', reason: 'HTTP 502' } })
     })
 })
 

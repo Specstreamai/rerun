@@ -1,6 +1,8 @@
 {
     "untitledBox": "Untitled Box",
     "_context": {
+        "mcpOAuthAuthorize.useBrowserPrompt": "Sent in the chat as the person's own message to a coworker (an AI agent): informal, addressed to the coworker. {app} is the app's name, {brand} the product name. MCP is a protocol name, kept as is.",
+        "mcpOAuthAuthorize.askNamed": "Button that sends that message to {name}, a coworker or the Chief of Staff.",
         "shareCta.planAdd": "Button adding a coworker shared through a link. {price} is the monthly plan price like \"$49\".",
         "accessSummary.viaBox": "A Box is a group of coworkers; {box} is its name.",
         "agentCard.destinations.memories": "Card button opening what the coworker knows (its memories).",
@@ -258,7 +260,10 @@
         "connected": "Connected",
         "retry": "Retry",
         "waiting": "Waiting for authorization…",
-        "connect": "Connect"
+        "connect": "Connect",
+        "askCoworker": "Ask the coworker",
+        "askNamed": "Ask {name}",
+        "useBrowserPrompt": "{app} doesn't let {brand} connect to its MCP server. Open {app} in your browser instead, and ask me when you need me to sign in."
     },
     "mcpServerEditor": {
         "invalidName": "Name must be 1-64 characters: letters, digits, underscores, or hyphens.",

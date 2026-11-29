@@ -5,6 +5,7 @@
 //
 // Server-only (uses node:crypto). Import from route handlers.
 
+import { AppError } from '@/lib/i18n/action-error'
 import { DEFAULT_PROTOCOL_VERSION } from '@/lib/mcp/hub-rpc'
 import { assertPublicUrl, fetchPublic } from '@/lib/net/public-fetch'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
@@ -250,6 +251,22 @@ export function clientMetadataDocument(req: Request, clientName: string = RERUN_
     }
 }
 
+// ThriveDesk answers `invalid_redirect_uri`, Taskade `invalid_redirect_uris`: both only register the
+// redirect domains on their own list (claude.ai, chatgpt.com, localhost), and Rerun's is not on it.
+// The code names any refused redirect address (an `http://` one on a self-hosted install), so the
+// server's own reason goes along.
+const REDIRECT_REFUSED = /^invalid_redirect_uris?$/
+
+async function registrationRefusal(res: Response, registrationEndpoint: string, brand: string): Promise<AppError> {
+    const body = (await res.json().catch(() => null)) as { error?: unknown; error_description?: unknown } | null
+    const error = typeof body?.error === 'string' ? body.error : undefined
+    const description = typeof body?.error_description === 'string' ? body.error_description : undefined
+    const server = new URL(registrationEndpoint).host
+    const reason = (description || error || `HTTP ${res.status}`).slice(0, 200)
+    if (error && REDIRECT_REFUSED.test(error)) return new AppError('signInRedirectNotAllowed', { server, brand, reason })
+    return new AppError('clientRegistrationRefused', { server, reason })
+}
+
 // Dynamic Client Registration (RFC 7591) as a public PKCE client.
 export async function registerClient(registrationEndpoint: string, redirectUri: string, clientName: string = RERUN_BRAND.name): Promise<ClientInfo> {
     const res = await fetchPublic(registrationEndpoint, {
@@ -263,7 +280,7 @@ export async function registerClient(registrationEndpoint: string, redirectUri: 
             token_endpoint_auth_method: 'none',
         }),
     })
-    if (!res.ok) throw new Error(`client registration failed (${res.status})`)
+    if (!res.ok) throw await registrationRefusal(res, registrationEndpoint, clientName)
     const data = (await res.json()) as { client_id?: string; client_secret?: string }
     if (!data.client_id) throw new Error('client registration returned no client_id')
     return { clientId: data.client_id, clientSecret: data.client_secret }

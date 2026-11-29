@@ -119,6 +119,7 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
                         serverName={name}
                         autoStart
                         pendingPopup={signIn.popup}
+                        askCoworker={{ app: displayName, send: prompt => answer(() => onDone(prompt)) }}
                         onAuthorized={() => {
                             refreshMcpServerStatuses(agentId)
                             answer(() => onDone(serializeMcpSignInResult(name)))

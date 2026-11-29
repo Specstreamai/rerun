@@ -155,6 +155,8 @@ Rerun finds the authorization server in one of three ways, in this order:
 
 The authorization and token endpoints stay on the domain of the server or of the authorization server it names. Rerun names the server to the authorization server by its address (the OAuth `resource` parameter), on the sign-in and again each time it renews the token. When the address you entered differs from the `resource` of its protected-resource document only by a trailing slash, Rerun uses the one in the document.
 
+Some servers only register the apps on their own list, like Claude or ChatGPT. ThriveDesk and Taskade work this way. For these, **Connect** says the server doesn't let Rerun sign in, and offers to ask a coworker: a chat opens and asks it to use the app in the browser of [its own computer](/agents/configure#its-computer), where you sign in once when it asks. In the Vault, it asks the one coworker that uses the server, or the Chief of Staff. If the server gives you a token in its settings, you can also add it with that token in the `Authorization` header, as `Bearer <token>` unless the server's docs say otherwise. Any other refusal shows the reason the server gave.
+
 **Paste its JSON config.** Most servers give their setup as a JSON block for Claude Desktop, Cursor, Claude Code or VS Code. Under **Command** (or **URL**), click **Paste a JSON config** and paste it, or paste it straight into **Name**, **Command** or **URL**. The form fills in at once for you to check:
 
 - the full `{ "mcpServers": { … } }` block, VS Code's `servers`, a single named server or a server on its own (Rerun proposes a name for it);

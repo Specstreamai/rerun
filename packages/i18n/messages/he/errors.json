@@ -544,6 +544,8 @@
     "composioAuthConfigMissing": "{name} צריך auth config של Composio: יש ליצור אחד עבור {toolkit} ב-Composio ולהגדיר את המזהה שלו בשירות.",
     "vaultEntryOtherServer": "הפריט הזה לא מתחבר דרך השרת הזה",
     "noOAuthClient": "אין לקוח OAuth זמין לספק הזה",
+    "signInRedirectNotAllowed": "{server} לא מאפשר ל-{brand} להתחבר. עמית עדיין יכול להשתמש בו בדפדפן שלו.",
+    "clientRegistrationRefused": "{server} דחה את ההתחברות: {reason}",
     "missingUrl": "חסרה כתובת",
     "discoveryFailed": "הגילוי נכשל",
     "unsupportedAudioFormat": "פורמט שמע לא נתמך",

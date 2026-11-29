@@ -544,6 +544,8 @@
     "composioAuthConfigMissing": "يحتاج {name} إلى auth config من Composio: أنشئ واحدًا لـ {toolkit} في Composio وعيّن معرّفه على الخدمة.",
     "vaultEntryOtherServer": "هذا الإدخال لا يسجّل الدخول عبر هذا الخادم",
     "noOAuthClient": "لا يتوفر عميل OAuth لهذا المزوّد",
+    "signInRedirectNotAllowed": "لا يسمح {server} لـ {brand} بتسجيل الدخول. لا يزال بإمكان أحد الزملاء استخدامه في متصفحه.",
+    "clientRegistrationRefused": "رفض {server} تسجيل الدخول: {reason}",
     "missingUrl": "عنوان URL مفقود",
     "discoveryFailed": "فشل الاكتشاف",
     "unsupportedAudioFormat": "تنسيق صوت غير مدعوم",

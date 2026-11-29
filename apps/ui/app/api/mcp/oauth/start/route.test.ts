@@ -251,7 +251,7 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
             const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'wordpress' })
 
             expect(res.status).toBe(400)
-            expect(((await res.json()) as { error: string }).error).toBe('client registration failed (400)')
+            expect(await res.json()).toMatchObject({ code: 'clientRegistrationRefused', params: { server: 'public-api.wordpress.com', reason: 'Registration failed. Please try again.' } })
         })
 
         it("signs in through Rerun's own app on the OAuth 2 endpoints, the secret kept on the hub", async () => {
@@ -295,7 +295,10 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
             const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'dropbox' })
 
             expect(res.status).toBe(400)
-            expect(((await res.json()) as { error: string }).error).toBe('client registration failed (403)')
+            expect(await res.json()).toMatchObject({
+                code: 'clientRegistrationRefused',
+                params: { server: 'www.dropbox.com', reason: 'Dynamic client registration is not supported. Only pre-registered MCP trusted partners are allowed.' },
+            })
         })
 
         it("signs in through Rerun's own Dropbox app, asking for offline access so the engine gets a refresh token", async () => {
@@ -314,6 +317,36 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
             expect(context).toMatchObject({ clientId: 'dropbox-key', tokenEndpoint: 'https://api.dropboxapi.com/oauth2/token', mcpUrl: DROPBOX_MCP })
             expect(context.clientSecret).toBeUndefined()
             expect(fetchMock.mock.calls.map(([url]) => String(url))).not.toContain(DROPBOX_REGISTER)
+        })
+    })
+
+    describe('for ThriveDesk, whose registration only accepts the redirect domains on its own list', () => {
+        const THRIVEDESK_MCP = 'https://mcp.thrivedesk.com'
+        const THRIVEDESK_REGISTER = 'https://mcp.thrivedesk.com/oauth/register'
+
+        beforeEach(() => {
+            vi.mocked(getVaultItem).mockResolvedValue({ ...entry, kind: 'mcp', slug: null, oauth: { serverName: 'thrivedesk', url: THRIVEDESK_MCP } } as never)
+            documents = {
+                'https://mcp.thrivedesk.com/.well-known/oauth-protected-resource': { resource: THRIVEDESK_MCP, authorization_servers: [THRIVEDESK_MCP], scopes_supported: ['mcp:use'] },
+                'https://mcp.thrivedesk.com/.well-known/oauth-authorization-server': {
+                    issuer: THRIVEDESK_MCP,
+                    authorization_endpoint: 'https://api.thrivedesk.com/oauth/authorize',
+                    token_endpoint: 'https://api.thrivedesk.com/oauth/token',
+                    registration_endpoint: THRIVEDESK_REGISTER,
+                    code_challenge_methods_supported: ['S256'],
+                },
+                [THRIVEDESK_REGISTER]: Response.json({ error: 'invalid_redirect_uri', error_description: 'redirect_uris.* is not a permitted redirect domain.' }, { status: 400 }),
+            }
+        })
+
+        it('says the server does not let Rerun sign in, and that a coworker can still use it in its browser', async () => {
+            const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'thrivedesk' })
+
+            expect(res.status).toBe(400)
+            const body = (await res.json()) as { error: string; code: string; params: Record<string, string> }
+            expect(body).toMatchObject({ code: 'signInRedirectNotAllowed', params: { server: 'mcp.thrivedesk.com', reason: 'redirect_uris.* is not a permitted redirect domain.' } })
+            expect(body.error).toBe("mcp.thrivedesk.com doesn't let Rerun sign in. A coworker can still use it in its browser.")
+            expect(res.cookies.getAll()).toEqual([])
         })
     })
 })

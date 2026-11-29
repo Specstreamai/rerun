@@ -544,6 +544,8 @@
     "composioAuthConfigMissing": "{name} için bir Composio auth config gerekiyor: Composio'da {toolkit} için bir tane oluşturun ve id değerini servise girin.",
     "vaultEntryOtherServer": "Bu kayıt bu sunucu üzerinden giriş yapmıyor",
     "noOAuthClient": "Bu sağlayıcı için kullanılabilir OAuth istemcisi yok",
+    "signInRedirectNotAllowed": "{server}, {brand} ile oturum açılmasına izin vermiyor. Bir coworker yine de onu kendi tarayıcısında kullanabilir.",
+    "clientRegistrationRefused": "{server} oturum açmayı reddetti: {reason}",
     "missingUrl": "URL eksik",
     "discoveryFailed": "Keşif başarısız oldu",
     "unsupportedAudioFormat": "Desteklenmeyen ses biçimi",

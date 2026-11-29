@@ -162,7 +162,10 @@
         "connected": "已連結",
         "retry": "重試",
         "waiting": "正在等待授權…",
-        "connect": "連結"
+        "connect": "連結",
+        "askCoworker": "請同事處理",
+        "askNamed": "請 {name} 處理",
+        "useBrowserPrompt": "{app} 不允許 {brand} 連結它的 MCP 伺服器。請改為在你的瀏覽器中開啟 {app}，需要我登入時告訴我。"
     },
     "mcpServerEditor": {
         "invalidName": "名稱須為 1 到 64 個字元：字母、數字、底線或連字號。",

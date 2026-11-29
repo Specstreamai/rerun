@@ -544,6 +544,8 @@
     "composioAuthConfigMissing": "{name} precisa de um auth config do Composio: crie um para {toolkit} no Composio e defina o id dele no serviço.",
     "vaultEntryOtherServer": "Esta entrada não faz login por este servidor",
     "noOAuthClient": "Nenhum cliente OAuth disponível para este provedor",
+    "signInRedirectNotAllowed": "{server} não deixa o {brand} fazer login. Um coworker ainda pode usá-lo no navegador dele.",
+    "clientRegistrationRefused": "{server} recusou o login: {reason}",
     "missingUrl": "Falta a URL",
     "discoveryFailed": "Falha na descoberta",
     "unsupportedAudioFormat": "Formato de áudio não suportado",

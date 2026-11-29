@@ -1,11 +1,12 @@
 'use client'
 
-import { VAULT_ACCOUNT_LABEL_MAX, vaultAccountLabel } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, vaultAccountLabel } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
+import { startKickoffAction } from '@/app/api/_actions/chat.actions'
 import { attachVaultEntryAction, deleteVaultEntryAction, detachVaultEntryAction, markVaultEntryAuthorizedAction, renameVaultEntryAction, shareVaultEntryAction, vaultCatalogAction, vaultEntryUsageAction } from '@/app/api/_actions/vault.actions'
 import type { VaultEntryView, VaultListing } from '@/app/api/_services/vault.service'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
@@ -24,6 +25,9 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { ChevronLeftIcon, PencilIcon, Trash2Icon } from '@/lib/icons'
 import type { AuthMethodSummary } from '@/lib/services/types'
+import { useBoardStore } from '@/stores/board.store'
+import { useForemanStore } from '@/stores/foreman.store'
+import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultStatusBadge } from './VaultPanel'
 import { vaultSetupDriver } from './vault-setup-driver'
@@ -204,6 +208,27 @@ type SignInSectionProps = { entry: VaultEntryView; kind: SignInKind | null; canA
 
 function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged }: SignInSectionProps) {
     const t = useTranslations('vault')
+    const errorText = useErrorText()
+
+    // The one coworker that uses the entry, or else the Chief of Staff, picks the app up in its browser.
+    const coworkers = entry.coworkers.filter(coworker => coworker.id !== FOREMAN_AGENT_ID)
+    const helper = coworkers.length === 1 ? coworkers[0] : null
+    const askHelper = async (prompt: string) => {
+        if (!helper) {
+            useWorkspaceSettingsStore.getState().setPanel(null)
+            useForemanStore.getState().askForeman(prompt)
+            return
+        }
+        const res = await startKickoffAction(helper.id, { kickoff: prompt })
+        if (!res.ok) {
+            toast.error(errorText(res))
+            return
+        }
+        useWorkspaceSettingsStore.getState().setPanel(null)
+        const board = useBoardStore.getState()
+        board.openAgentChat(helper.id)
+        board.setPendingOpenSession({ agentId: helper.id, sessionId: res.sessionId, runId: res.runId })
+    }
 
     if (isNotSetUp(entry)) {
         return (
@@ -229,6 +254,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged }: Sig
                         agentId=""
                         vaultItemId={entry.id}
                         serverName={entry.oauth.serverName}
+                        askCoworker={{ app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) }}
                         onAuthorized={async () => {
                             await markVaultEntryAuthorizedAction(entry.id)
                             onSignIn(null)

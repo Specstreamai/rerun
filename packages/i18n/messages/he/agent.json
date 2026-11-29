@@ -162,7 +162,10 @@
         "connected": "מחובר",
         "retry": "לנסות שוב",
         "waiting": "ממתין להרשאה…",
-        "connect": "להתחבר"
+        "connect": "להתחבר",
+        "askCoworker": "לבקש מהעמית",
+        "askNamed": "לבקש מ-{name}",
+        "useBrowserPrompt": "{app} לא מאפשר ל-{brand} להתחבר לשרת ה-MCP שלו. פתח את {app} בדפדפן שלך במקום, ובקש ממני להתחבר כשצריך."
     },
     "mcpServerEditor": {
         "invalidName": "השם חייב להכיל 1-64 תווים: אותיות, ספרות, קווים תחתונים או מקפים.",

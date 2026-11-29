@@ -544,6 +544,8 @@
     "composioAuthConfigMissing": "{name} 需要一个 Composio auth config：请在 Composio 中为 {toolkit} 创建一个，并在服务上设置其 id。",
     "vaultEntryOtherServer": "此条目不通过此服务器登录",
     "noOAuthClient": "此提供商没有可用的 OAuth 客户端",
+    "signInRedirectNotAllowed": "{server} 不允许 {brand} 登录。同事仍然可以在它的浏览器中使用它。",
+    "clientRegistrationRefused": "{server} 拒绝了登录：{reason}",
     "missingUrl": "缺少 URL",
     "discoveryFailed": "发现失败",
     "unsupportedAudioFormat": "不支持的音频格式",

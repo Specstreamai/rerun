@@ -58,7 +58,9 @@
         "managedWorkspace": "Refusal of anything to buy, in a workspace run by an organization (an agency) for its people.",
         "managedWorkspacePaused": "Same workspace, put away by its organization.",
         "grokSignInOnly": "Grok is xAI's assistant; xAI is the company. A plan is a paid subscription.",
-        "machineDataTooBig": "{used} and {size} are whole numbers of gigabytes: what the machine holds and the disk of the smaller size asked for."
+        "machineDataTooBig": "{used} and {size} are whole numbers of gigabytes: what the machine holds and the disk of the smaller size asked for.",
+        "signInRedirectNotAllowed": "Shown when an MCP server refuses the address its sign-in would come back to. {server} is a host name (mcp.example.com), kept as is. A coworker is an AI agent of the workspace; \"its browser\" is the browser on that coworker's own computer.",
+        "clientRegistrationRefused": "{server} is a host name (mcp.example.com) and {reason} the server's own explanation, in English: both kept as is."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -605,6 +607,8 @@
     "composioAuthConfigMissing": "{name} needs a Composio auth config: create one for {toolkit} in Composio and set its id on the service.",
     "vaultEntryOtherServer": "This entry does not sign in through this server",
     "noOAuthClient": "No OAuth client available for this provider",
+    "signInRedirectNotAllowed": "{server} doesn't let {brand} sign in. A coworker can still use it in its browser.",
+    "clientRegistrationRefused": "{server} refused the sign-in: {reason}",
     "missingUrl": "Missing url",
     "discoveryFailed": "Discovery failed",
     "unsupportedAudioFormat": "Unsupported audio format",

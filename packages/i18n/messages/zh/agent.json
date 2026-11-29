@@ -162,7 +162,10 @@
         "connected": "已连接",
         "retry": "重试",
         "waiting": "正在等待授权…",
-        "connect": "连接"
+        "connect": "连接",
+        "askCoworker": "请同事处理",
+        "askNamed": "请 {name} 处理",
+        "useBrowserPrompt": "{app} 不允许 {brand} 连接它的 MCP 服务器。请改为在你的浏览器中打开 {app}，需要我登录时告诉我。"
     },
     "mcpServerEditor": {
         "invalidName": "名称须为 1 至 64 个字符：字母、数字、下划线或连字符。",

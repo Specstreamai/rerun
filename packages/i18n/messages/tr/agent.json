@@ -162,7 +162,10 @@
         "connected": "Bağlı",
         "retry": "Tekrar dene",
         "waiting": "Yetkilendirme bekleniyor…",
-        "connect": "Bağla"
+        "connect": "Bağla",
+        "askCoworker": "Coworker'a sor",
+        "askNamed": "Sor: {name}",
+        "useBrowserPrompt": "{app}, {brand} uygulamasının MCP sunucusuna bağlanmasına izin vermiyor. Bunun yerine {app} uygulamasını tarayıcında aç ve oturum açmam gerektiğinde bana söyle."
     },
     "mcpServerEditor": {
         "invalidName": "Ad 1 ile 64 karakter arasında olmalı: harf, rakam, alt çizgi veya kısa çizgi.",

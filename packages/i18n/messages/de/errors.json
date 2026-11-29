@@ -544,6 +544,8 @@
     "composioAuthConfigMissing": "{name} braucht eine Composio-Auth-Config: Erstelle eine für {toolkit} in Composio und trag ihre ID beim Dienst ein.",
     "vaultEntryOtherServer": "Dieser Eintrag meldet sich nicht über diesen Server an",
     "noOAuthClient": "Kein OAuth-Client für diesen Anbieter verfügbar",
+    "signInRedirectNotAllowed": "{server} erlaubt {brand} keine Anmeldung. Ein Coworker kann es trotzdem in seinem Browser nutzen.",
+    "clientRegistrationRefused": "{server} hat die Anmeldung abgelehnt: {reason}",
     "missingUrl": "URL fehlt",
     "discoveryFailed": "Erkennung fehlgeschlagen",
     "unsupportedAudioFormat": "Nicht unterstütztes Audioformat",
