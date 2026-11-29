@@ -4,7 +4,7 @@ import { BILLING_ENABLED } from '@rerun/cloud/billing'
 
 vi.mock('server-only', () => ({}))
 
-const { MOBILE_APP_BLOCK, foremanEngineInstructions, foremanSystemPrompt } = await import('./prompt')
+const { MOBILE_APP_BLOCK, firstCoworkersOffer, foremanEngineInstructions, foremanSystemPrompt } = await import('./prompt')
 import type { ForemanPlan, ForemanState } from './phase'
 
 const ASKED = 'Je cherche un worker capable de trouver des décisionnaires capables de me recruter en alternance'
@@ -116,9 +116,31 @@ describe('foremanEngineInstructions on the turn the welcome page leaves owed', (
         })
     })
 
-    it('guesses their language from the browser for the words said before they wrote any', () => {
-        expect(foremanEngineInstructions({ ...welcomed, foreman: {} }, { greeting: true })).toContain('Their browser is set to fr')
-        expect(foremanEngineInstructions({ ...welcomed, foreman: {} })).not.toContain('Their browser is set to')
+    it('writes in the language the app is shown in on the turns the app opens', () => {
+        expect(foremanEngineInstructions({ ...welcomed, foreman: {} }, { greeting: true })).toContain('write in fr, the language the app is shown to them in')
+        expect(foremanEngineInstructions({ ...welcomed, foreman: {} })).toContain('write in fr, the language the app is shown to them in')
+        expect(foremanEngineInstructions({ ...welcomed, foreman: {}, language: null })).not.toContain('the language the app is shown to them in')
+    })
+
+    // RER-463 review: said beside a message they typed in English, the French of the app won one time in two.
+    it('never names the app language on a turn they typed themselves', () => {
+        const typed = foremanEngineInstructions({ ...welcomed, foreman: {} }, { typed: true })
+        expect(typed).toContain('They typed this message themselves: answer in its language')
+        expect(typed).not.toContain('write in fr')
+        expect(typed).not.toContain('the language the app is shown to them in')
+    })
+
+    it('says the card frame tells no language on every turn the app opens, a settled language or not', () => {
+        const frame = 'that frame never tells their language'
+        expect(foremanEngineInstructions({ ...welcomed, foreman: {} })).toContain(frame)
+        expect(foremanEngineInstructions({ ...welcomed, foreman: { language: 'Spanish' } })).toContain(frame)
+        expect(foremanEngineInstructions({ ...welcomed, foreman: { language: 'Spanish' } }, { typed: true })).not.toContain(frame)
+        expect(foremanEngineInstructions({ ...welcomed, foreman: {} }, { typed: true })).not.toContain(frame)
+    })
+
+    // The starter pack's promises are English: copied as they are, the card's options stayed English.
+    it('has the starter pack offered in the language of the conversation', () => {
+        expect(firstCoworkersOffer({ industry: 'saas' })).toContain('write each option in the language of the conversation')
     })
 
     it('says nothing of a greeting on every other turn', () => {

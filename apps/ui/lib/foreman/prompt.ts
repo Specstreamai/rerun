@@ -149,12 +149,18 @@ function agreedPlanBlock(state: ForemanState): string | null {
     return lines.filter(Boolean).join('\n')
 }
 
-// The browser is only a guess for a message written before the user has typed anything, which never
-// happens on the engine: said on every turn, it outweighs the language they actually write in.
-function languageBlock(state: ForemanState, { browserGuess }: { browserGuess: boolean }): string | null {
-    if (state.foreman.language) return `They have been writing in ${state.foreman.language} so far. Keep to it when a message is too short to tell, and switch as soon as they write in another language.`
-    if (browserGuess && state.language) return `Nobody has told you their language yet. Their browser is set to ${state.language}: use it only for a message you write before they have written anything. As soon as they have written, the language of their own messages decides, whatever the browser says.`
-    return null
+const APP_FRAME_NOTE = 'A card answer is framed by the app ("Here are my answers", then the questions and options you wrote): that frame never tells their language.'
+const WORKSPACE_STAYS_ENGLISH = 'Never ask them which language to use. This is about what you say to them: what you write into the workspace (names, handles, SOUL, skills) stays in English.'
+
+// The turns the app opens (the kickoff marker, the answers to its cards, framed in English) carry
+// no word of theirs, so the language the app is shown in stands in until they type. A turn they
+// typed never names it: said beside their own words, it talks the model out of them.
+function languageBlock(state: ForemanState, { typed }: { typed: boolean }): string | null {
+    const settled = state.foreman.language
+    if (settled) return [`They have been writing in ${settled} so far. Keep to it when a message is too short to tell, and switch as soon as they write in another language.`, typed ? null : APP_FRAME_NOTE].filter(Boolean).join(' ')
+    if (!state.language) return null
+    if (typed) return `They typed this message themselves: answer in its language, whatever language the app is shown in, the questions and options of your cards and your quick replies included. ${WORKSPACE_STAYS_ENGLISH}`
+    return `Write in the language of the last sentence they typed themselves, in the chat or in the free field of a card, whatever language the app is shown in. Until they have typed one, write in ${state.language}, the language the app is shown to them in, the questions and options of your cards and your quick replies included. ${APP_FRAME_NOTE} ${WORKSPACE_STAYS_ENGLISH}`
 }
 
 // The app is on the App Store and on Google Play, which both forbid selling a digital service or
@@ -174,7 +180,7 @@ export function foremanSystemPrompt(state: ForemanState): string {
     const phase = phaseSpec(state.phase).instructions(state)
 
     const brand = brandOf(state)
-    const blocks = [brandText(onboardingCharter(state.foreman.name, brand), brand), brandDiscretion(brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, languageBlock(state, { browserGuess: true }), isMobileApp(state) ? mobileAppBlock(brand) : null, foremanProfileBlock(state), intentBlock(state), phase ? `${phase}\n\nThis block describes where things stand now. Anything earlier in this conversation that says otherwise is out of date.` : null, `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: false, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
+    const blocks = [brandText(onboardingCharter(state.foreman.name, brand), brand), brandDiscretion(brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, languageBlock(state, { typed: false }), isMobileApp(state) ? mobileAppBlock(brand) : null, foremanProfileBlock(state), intentBlock(state), phase ? `${phase}\n\nThis block describes where things stand now. Anything earlier in this conversation that says otherwise is out of date.` : null, `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: false, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
 
     return blocks.join('\n\n')
 }
@@ -202,7 +208,7 @@ export function firstCoworkersOffer(answers: ForemanState['answers']): string {
     const pack = starterPack(answers.industry, answers.onboarding?.sector)
         .map(card => `- ${card.promise} (template ${card.template})`)
         .join('\n')
-    return `Offer the first coworkers you would hire for them, out of the starter templates of their line of work:\n${pack}\nCall ask_user with the first three of those coworkers as options, so they pick one in a tap. Install nothing before they answer.`
+    return `Offer the first coworkers you would hire for them, out of the starter templates of their line of work:\n${pack}\nCall ask_user with the first three of those coworkers as options, so they pick one in a tap. The lines above are in English: write each option in the language of the conversation. Install nothing before they answer.`
 }
 
 // Nothing before this conversation asks for the website: the sign-up only asks what they do, and the
@@ -237,10 +243,11 @@ const VAULT_NOTE = `The Vault keeps every app account, custom MCP server and sec
 const VAULT_ON_PHONE_NOTE = 'They are in the mobile app, which cannot show a form that sends a key to the Vault: never call request_secret with its vault option here. Say in one line that they type the key from Rerun on the web, where this conversation is too, and never ask for it in this chat. open_vault does not open anything here either: an entry that waits on a sign-in is finished in the Vault, from Rerun on the web.'
 
 // The engine foreman only ever runs past the onboarding, so there is no phase block and no intent:
-// the charter, who they are, and the board. `greeting` is the turn the welcome page leaves owed.
-export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false }: { greeting?: boolean; vault?: boolean } = {}): string {
+// the charter, who they are, and the board. `greeting` is the turn the welcome page leaves owed,
+// `typed` a turn whose message they wrote themselves rather than the app.
+export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false, typed = false }: { greeting?: boolean; vault?: boolean; typed?: boolean } = {}): string {
     const brand = brandOf(state)
-    const blocks = [brandText(engineCharter(state.foreman.name, brand), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand), languageBlock(state, { browserGuess: greeting }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), !state.foreman.name && !state.isMember ? ASK_FOR_A_NAME_NOTE : null, vault ? VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(VAULT_ON_PHONE_NOTE, brand) : null, checklistBlock(state.gettingStarted), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
+    const blocks = [brandText(engineCharter(state.foreman.name, brand), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), !state.foreman.name && !state.isMember ? ASK_FOR_A_NAME_NOTE : null, vault ? VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(VAULT_ON_PHONE_NOTE, brand) : null, checklistBlock(state.gettingStarted), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
 
     return blocks.join('\n\n')
 }

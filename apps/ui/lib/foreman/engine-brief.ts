@@ -111,7 +111,7 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
     }
 }
 
-export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean } & ForemanBoxFeatures = {}): ForemanBrief {
+export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean } & ForemanBoxFeatures = {}): ForemanBrief {
     const brand = brandOf(state)
     return {
         instructions: foremanEngineInstructions(state, options),

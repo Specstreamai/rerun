@@ -93,6 +93,15 @@ describe('/api/chat/foreman/engine', () => {
         expect(loadForemanState).toHaveBeenCalledOnce()
     })
 
+    // RER-463: the app was in French through the device's cookie, Chrome put English first.
+    it('reads the language the app is shown in, the device choice before the browser', async () => {
+        vi.mocked(isPhoneStepPending).mockResolvedValue(false)
+
+        await POST(new Request(URL, { method: 'POST', headers: { cookie: 'NEXT_LOCALE=fr', 'accept-language': 'en-US,en;q=0.9' }, body: JSON.stringify({ sessionId: 'session', text: 'ship it' }) }))
+
+        expect(vi.mocked(loadForemanState).mock.calls[0][1]).toBe('French')
+    })
+
     it('still reopens the conversation of an account that owes its phone number', async () => {
         vi.mocked(isPhoneStepPending).mockResolvedValue(true)
         vi.mocked(loadForemanConversation).mockResolvedValue(null)
@@ -115,6 +124,17 @@ describe('/api/chat/foreman/engine', () => {
         expect(vi.mocked(startChat).mock.calls[0][2]).toMatchObject({ callableAgentIds: ['engine-open'] })
     })
 
+    // RER-463: the language the app is shown in, said beside a message they typed, outweighed it.
+    it('tells the brief whether they typed the message or the app framed their answers', async () => {
+        onTheEngine()
+        vi.mocked(startChat).mockResolvedValue(new Response('', { status: 500 }))
+
+        await POST(post({ text: 'Can you set it up in English please?' }))
+        await POST(post({ text: 'Here are my answers:\n\n**Which job first?**\nSuivre les prix' }))
+
+        expect(vi.mocked(foremanEngineBrief).mock.calls.map(([, options]) => options?.typed)).toEqual([true, false])
+    })
+
     describe('the first words the welcome page leaves owed', () => {
         const kickoff = () => post({ text: '[[foreman:start]]' })
 
@@ -128,7 +148,7 @@ describe('/api/chat/foreman/engine', () => {
 
             expect(response.status).toBe(200)
             expect(writeAnswers).toHaveBeenCalledWith(expect.anything(), { industry: 'saas', onboarding: { teamDone: true, greetPending: false } }, false)
-            expect(foremanEngineBrief).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ greeting: true }))
+            expect(foremanEngineBrief).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ greeting: true, typed: false }))
             expect(vi.mocked(startChat).mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(writeAnswers).mock.invocationCallOrder[0])
         })
 

@@ -154,13 +154,16 @@ describe('foremanEngineBrief', () => {
         expect(foremanEngineBrief({ ...state, entitled: false }).instructions).toContain('no active plan')
     })
 
-    // Every turn on the engine starts from a message the user wrote, so the browser has nothing to
-    // add, and repeating it there talks the model out of the language they write in.
-    it('never passes the browser language on, only the one they settled on', () => {
-        const guessed = foremanEngineBrief({ ...state, language: 'German' }).instructions
-        expect(guessed).not.toContain('browser is set')
-        expect(guessed).not.toContain('German')
-        expect(foremanEngineBrief({ ...state, foreman: { language: 'French' } }).instructions).toContain('writing in French')
+    // RER-463: the turns after the greeting are card answers the app frames in English, so the app
+    // language is said on each turn the app opens until a language is settled, never beside their words.
+    it('tells the app language on the turns the app opens until a language is settled', () => {
+        const shown = foremanEngineBrief({ ...state, language: 'French' }).instructions
+        expect(shown).toContain('write in French, the language the app is shown to them in')
+        expect(shown).toContain('that frame never tells their language')
+        expect(foremanEngineBrief({ ...state, language: 'French' }, { typed: true }).instructions).not.toContain('the language the app is shown to them in')
+        const settled = foremanEngineBrief({ ...state, language: 'French', foreman: { language: 'Spanish' } }).instructions
+        expect(settled).toContain('writing in Spanish')
+        expect(settled).not.toContain('the language the app is shown to them in')
     })
 
     it('tells it to ask with ask_user and to get an approval before deleting', () => {

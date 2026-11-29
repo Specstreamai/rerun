@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, reasoningEffortSchema, type SessionKind } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, parseHitlReply, reasoningEffortSchema, type SessionKind } from '@rerun/contracts'
 
 import { actorFromContext, assertRunInReach, runSessionsInReach } from '@/app/api/_auth/access'
 import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/chat.service'
@@ -14,6 +14,7 @@ import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, fin
 import { foremanTurnParams } from '@/lib/foreman/engine-turn'
 import { isKickoffText } from '@/lib/foreman/kickoff-marker'
 import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
+import { shownLanguage } from '@/lib/foreman/language'
 import { loadForemanState } from '@/lib/foreman/state'
 import { resolveForemanSurface } from '@/lib/foreman/surface.server'
 import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
@@ -69,7 +70,7 @@ export async function POST(req: Request): Promise<Response> {
     let existing = await engineSessionOf(ctx, sessionId)
     if (existing?.backend === 'hub') return Response.json({ error: 'hub_conversation' }, { status: 409 })
 
-    const state = await loadForemanState(ctx, req.headers.get('accept-language'))
+    const state = await loadForemanState(ctx, shownLanguage(req.headers))
     if (!existing && (await resolveForemanSurface(ctx.workspace.id, state, { canClaim: true })) !== 'engine') return Response.json({ error: 'foreman_unavailable' }, { status: 409 })
 
     // The first words the welcome page left owed: said once, and spent only once the engine took the
@@ -106,7 +107,7 @@ export async function POST(req: Request): Promise<Response> {
         sender: ctx,
         author: await messageAuthorOf(ctx, timezone),
         queued,
-        engine: () => foremanTurnParams(ctx, state, target, { connectionId, model, effort, source: 'dashboard', greeting }),
+        engine: () => foremanTurnParams(ctx, state, target, { connectionId, model, effort, source: 'dashboard', greeting, typed: !greeting && !parseHitlReply(text) }),
         conversationId: sessionId,
         engineSessionId: existing?.engineSessionId ?? undefined,
         log: 'agent=foreman',

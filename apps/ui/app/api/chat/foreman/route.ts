@@ -15,6 +15,7 @@ import { arrivingIntent } from '@/lib/foreman/opening'
 import { forcesFirstPlan, isOnboardingPhase, pinnedPlanBoxes } from '@/lib/foreman/phases'
 import { pinPlanBoxesTransform } from '@/lib/foreman/pin-plan-boxes'
 import { sealPendingWidgets } from '@/lib/foreman/seal-pending'
+import { shownLanguage } from '@/lib/foreman/language'
 import { loadForemanState } from '@/lib/foreman/state'
 import { withoutVoiceMarkers } from '@/lib/foreman/strip-voice'
 import { foremanSystemPrompt } from '@/lib/foreman/prompt'
@@ -97,7 +98,7 @@ export async function POST(req: Request): Promise<Response> {
     // place it cannot be re-asserted at turn 40, and pruneMessages never touches a user text part,
     // so it survives however long the conversation runs.
     const client = foremanClientSchema.catch('web').parse(body.client)
-    const loadState = () => loadForemanState(ctx, req.headers.get('accept-language'), arrivingIntent(messages), client)
+    const loadState = () => loadForemanState(ctx, shownLanguage(req.headers), arrivingIntent(messages), client)
     const state = await loadState()
 
     // No machine to build on and none in the pool: the browser shows the waitlist wall and sends

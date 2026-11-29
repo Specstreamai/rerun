@@ -60,7 +60,7 @@ describe('sendForemanTurnAsMember', () => {
         expect(mocks.startEngineConversation).toHaveBeenCalledWith(CTX, turn.conversationId, 'engine-new', 'Plan my week', 'thread', 'api')
 
         await sent.engine()
-        expect(mocks.foremanTurnParams).toHaveBeenCalledWith(CTX, { phase: 'companion' }, TARGET, { source: 'api' })
+        expect(mocks.foremanTurnParams).toHaveBeenCalledWith(CTX, { phase: 'companion' }, TARGET, { source: 'api', typed: true })
     })
 
     it('continues one of their conversations, and refuses one that is not theirs', async () => {

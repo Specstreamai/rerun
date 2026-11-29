@@ -16,7 +16,7 @@ import { actorFromContext, isAdminActor, spaceAccessMap } from '@/app/api/_auth/
 import { AGENT_COLUMNS, SPACE_COLUMNS } from './board-map'
 import { foremanHubApiKey } from './hub-api-key'
 import type { KickoffIntent } from './kickoff-marker'
-import { accountLanguage, preferredLanguage } from './language'
+import { accountLanguage } from './language'
 import { sanitizeForemanName } from './name'
 import { stampWorkspaceOnboarded } from './profile'
 import { readGettingStartedItems } from '@/app/api/_services/getting-started.service'
@@ -60,7 +60,7 @@ async function describeIntent(ctx: WorkspaceContext, intent: KickoffIntent): Pro
     return preview ? { ...intent, title: preview.agent.name, description: `a shared coworker, "${preview.agent.name}"${preview.agent.role ? ` - ${preview.agent.role}` : ''}` } : intent
 }
 
-export async function loadForemanState(ctx: WorkspaceContext, acceptLanguage: string | null, intent: KickoffIntent | null = null, client: ForemanClient = 'web'): Promise<ForemanState> {
+export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: string | null, intent: KickoffIntent | null = null, client: ForemanClient = 'web'): Promise<ForemanState> {
     const actor = actorFromContext(ctx)
     const [onboarding, { data: spaces }, { data: agents }, reach, firstName, brand] = await Promise.all([
         selectMaybeSingle(ctx.supabase, 'workspace_onboarding', ['answers'] as const, { workspace_id: ctx.workspace.id }),
@@ -116,7 +116,7 @@ export async function loadForemanState(ctx: WorkspaceContext, acceptLanguage: st
         foreman,
         onboardingCompletedAt,
         firstName: ctx.organizationStaff ? brand.name : firstName,
-        language: accountLanguage(ctx.userLocale) ?? foreman.language ?? preferredLanguage(acceptLanguage),
+        language: accountLanguage(ctx.userLocale) ?? foreman.language ?? shownLanguage,
         entitled,
         trialing,
         trialSpent: !!ctx.workspace.trial_ends_at,
