@@ -477,9 +477,13 @@ export async function installService(
         return { status: 'installed', key, slug: manifest.slug, name: manifest.name, toolNames: item.mcpServers.map(server => server.name), message: `${manifest.name} installed. Its tools become available on your next turn.` }
     }
     if (missing.length > 0 || opts?.pending) {
-        if (vault) await rethrowConflict(vault.ctx, () => markVaultNeedsConfig(vault, manifest, method.id, instance))
-        else await markServiceNeedsConfig(agentId, key, method.id, actor, instance ? { instanceId: instance.instanceId, label: instance.label } : undefined)
-        return { status: 'needs_config', key, slug: manifest.slug, name: manifest.name, authMethods: toAuthMethodSummaries(manifest), authMethodId: method.id, message: `${manifest.name} needs configuration. A form has been shown to the user — ask them to fill it in.` }
+        // The recommended method stands in for one nobody named: recorded, the form would open on it
+        // as if the owner had picked it, and never offer the others.
+        const ownerChose = Boolean(authMethodId) || manifest.authMethods.length === 1
+        const chosenMethodId = ownerChose ? method.id : undefined
+        if (vault) await rethrowConflict(vault.ctx, () => markVaultNeedsConfig(vault, manifest, chosenMethodId, instance))
+        else await markServiceNeedsConfig(agentId, key, chosenMethodId, actor, instance ? { instanceId: instance.instanceId, label: instance.label } : undefined)
+        return { status: 'needs_config', key, slug: manifest.slug, name: manifest.name, authMethods: toAuthMethodSummaries(manifest), authMethodId: chosenMethodId, message: `${manifest.name} needs configuration. A form has been shown to the user — ask them to fill it in.` }
     }
     const engine = async () => vault?.conn ?? (await resolveAgentTarget(agentId, 'manage', actor)).conn
     const checked = await checkFileCredentials(manifest, method, await checkShopifyCredentials(manifest.slug, method.id, values), engine)
@@ -589,9 +593,9 @@ async function vaultInstallTarget(agentId: string, key: string, method: AuthMeth
     return { conn, engineAgentId, itemId: entry.vaultItemId, createdBy, ctx }
 }
 
-async function markVaultNeedsConfig(target: VaultInstallTarget, manifest: ServiceManifest, authMethodId: string, instance: ServiceInstanceSeed | null): Promise<void> {
+async function markVaultNeedsConfig(target: VaultInstallTarget, manifest: ServiceManifest, authMethodId: string | undefined, instance: ServiceInstanceSeed | null): Promise<void> {
     if (target.itemId) {
-        await patchVaultItem(target.conn, target.itemId, { status: 'needs_config', authMethodId })
+        await patchVaultItem(target.conn, target.itemId, { status: 'needs_config', authMethodId: authMethodId ?? null })
         if (target.joining) await attachVaultItem(target.conn, target.itemId, target.engineAgentId)
         return
     }

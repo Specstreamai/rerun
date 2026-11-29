@@ -2,7 +2,7 @@ import type { VaultItemSummary } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { compileService, decompileService } from '@/lib/services/compiler'
-import { type RegistryEntry, readOwnRegistry, readRegistry, removeRegistryEntry } from '@/lib/services/registry'
+import { type RegistryEntry, readOwnRegistry, readRegistry, removeRegistryEntry, upsertRegistryEntry } from '@/lib/services/registry'
 import { compileIntoVault } from '@/lib/vault/install'
 import { attachVaultItem, createVaultItem, detachVaultItem, getVaultItem, listVaultItems, patchVaultItem } from '@/lib/engine/vault-client'
 import { deleteConnectorToken } from '@/lib/vault/tokens'
@@ -205,6 +205,24 @@ describe('installService on an app the Vault already holds (RER-438)', () => {
         expect(createVaultItem).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ status: 'needs_config', agentIds: ['engine-agent'] }))
     })
 
+    it('declares an app with several ways to connect without picking one for its owner', async () => {
+        const result = await installService('agent-1', 'linear', {}, undefined, undefined, { pending: true })
+        expect(result).toMatchObject({ status: 'needs_config', authMethodId: undefined })
+        expect(createVaultItem).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ status: 'needs_config', authMethodId: undefined }))
+    })
+
+    it('declares an app with several ways to connect without picking one, on a box without a Vault', async () => {
+        vi.mocked(supportsVault).mockResolvedValueOnce(false)
+        await installService('agent-1', 'linear', {}, undefined, undefined, { pending: true })
+        expect(upsertRegistryEntry).toHaveBeenCalledWith(expect.anything(), 'engine-agent', 'linear', expect.objectContaining({ status: 'needs_config', authMethodId: undefined }))
+    })
+
+    it('declares an app with a single way to connect under that one', async () => {
+        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(table => (table === 'services' ? { data: { manifest: { ...MANIFEST, authMethods: [keyMethod] }, enabled: true } } : undefined)).client)
+        await installService('agent-1', 'linear', {}, undefined, undefined, { pending: true })
+        expect(createVaultItem).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ status: 'needs_config', authMethodId: 'key' }))
+    })
+
     it('makes an entry of its own when the caller may not change the waiting one', async () => {
         vi.mocked(listVaultItems).mockResolvedValue([vaultItem({ id: 'waiting', status: 'needs_config', authMethodId: 'key', agentIds: ['other-agent'] })])
         vi.mocked(canChangeItem).mockResolvedValueOnce(false)
@@ -231,6 +249,14 @@ describe('installService on an app the Vault already holds (RER-438)', () => {
         vi.mocked(listVaultItems).mockResolvedValue([vaultItem({ id: 'waiting', status: 'needs_config', authMethodId: 'key' })])
         await installService('agent-1', 'linear', {}, 'key')
         expect(patchVaultItem).toHaveBeenCalledWith(expect.anything(), 'waiting', { status: 'needs_config', authMethodId: 'key' })
+        expect(attachVaultItem).toHaveBeenCalledWith(expect.anything(), 'waiting', 'engine-agent')
+        expect(createVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('clears the method a waiting entry was declared with when the owner has not picked one yet', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([vaultItem({ id: 'waiting', status: 'needs_config', authMethodId: 'oauth', agentIds: ['other-agent'] })])
+        await installService('agent-1', 'linear', {}, undefined, undefined, { pending: true })
+        expect(patchVaultItem).toHaveBeenCalledWith(expect.anything(), 'waiting', { status: 'needs_config', authMethodId: null })
         expect(attachVaultItem).toHaveBeenCalledWith(expect.anything(), 'waiting', 'engine-agent')
         expect(createVaultItem).not.toHaveBeenCalled()
     })
