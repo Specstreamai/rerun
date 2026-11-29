@@ -392,6 +392,21 @@ describe('a coworker in the mobile app', () => {
             expect(shipped.groups.map(group => group.connectionId)).toEqual(['rerun'])
         })
 
+        it('reads the reasoning effort pinned with the model, and an older build still reads the picker', async () => {
+            engine.getAgent.mockResolvedValue(agentDetailSchema.parse({ ...scoutDetail, config: { ...scoutDetail.config, effort: 'medium' } }))
+            const { GET } = await import('@/app/api/v1/agents/[id]/models/route')
+            const models = (await expectContract(mobileApi.getAgentModels, await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: CURRENT_IOS }))) as z.infer<typeof agentModelsSchema>
+            expect(models.pinned).toEqual({ connectionId: 'cnx-oc', model: 'go/glm-5.3', effort: 'medium' })
+            const res = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
+            expect(shippedIosAgentModelsSchema.parse(await res.json()).pinned).toMatchObject({ connectionId: 'cnx-oc', model: 'go/glm-5.3' })
+        })
+
+        it('pins a model with the reasoning effort picked for it', async () => {
+            const { PUT } = await import('@/app/api/v1/agents/[id]/model/route')
+            expect(await expectContract(mobileApi.setAgentModel, await callRoute(PUT, mobileApi.setAgentModel, { params: { id: SCOUT }, body: { connectionId: 'cnx-oc', model: 'go/deepseek-v4-pro', effort: 'high' } }))).toBeUndefined()
+            expect(engine.patchAgent).toHaveBeenCalledWith(expect.anything(), 'scout', { connectionId: 'cnx-oc', provider: 'opencode', model: 'go/deepseek-v4-pro', effort: 'high' })
+        })
+
         it('pins a model of a connection of the machine', async () => {
             const { PUT } = await import('@/app/api/v1/agents/[id]/model/route')
             expect(await expectContract(mobileApi.setAgentModel, await callRoute(PUT, mobileApi.setAgentModel, { params: { id: SCOUT }, body: { connectionId: 'cnx-oc', model: 'go/deepseek-v4-pro' } }))).toBeUndefined()

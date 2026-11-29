@@ -26,13 +26,11 @@ import { useBoardStore } from '@/stores/board.store'
 import { useModelPickerStore } from '@/stores/model-picker.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { track } from '@rerun/analytics/client'
-import { acceptsReasoningEffort, REASONING_EFFORTS, RERUN_CONNECTION_ID, type ReasoningEffort } from '@rerun/contracts'
+import { acceptsReasoningEffort, REASONING_EFFORT_KEY as EFFORT_KEY, REASONING_EFFORT_LEVELS as EFFORT_LEVELS, RERUN_CONNECTION_ID, type ReasoningEffort } from '@rerun/contracts'
 import { useIsMobile } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'
 
-const EFFORT_LEVELS = [null, ...REASONING_EFFORTS] as const
-const EFFORT_KEY = { default: 'effortDefault', low: 'effortLow', medium: 'effortMedium', high: 'effortHigh' } as const
 const EFFORT_HINT_KEY = { default: 'effortDefaultHint', low: 'effortLowHint', medium: 'effortMediumHint', high: 'effortHighHint' } as const
 
 // The submenu lives in a portal, but React still bubbles its events up to the model row beneath it:

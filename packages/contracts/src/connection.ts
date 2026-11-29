@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { RERUN_MODELS, providerSchema, type Provider } from './agent.js'
 import { OPENCODE_DEFAULT_MODEL, isFreeOpencodeModel, providerModelSchema, type ProviderModel } from './opencode.js'
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
+import { reasoningEffortSchema } from './reasoning-effort.js'
 
 // A named credential held by the box rather than by an agent. Agents point at one through
 // `config.connectionId`, so plugging a subscription once is enough for every agent on the box, and
@@ -323,6 +324,11 @@ export const PROVIDER_LABELS: Record<z.infer<typeof providerSchema>, string> = {
 export const modelChoiceSchema = z.object({ connectionId: z.string(), model: z.string() })
 export type ModelChoice = z.infer<typeof modelChoiceSchema>
 
+// A model pinned on a coworker, with the reasoning effort picked for it. No effort (absent) leaves the
+// one already saved for that model, and moving to another model resets it to the provider's own.
+export const pinnedModelSchema = modelChoiceSchema.extend({ effort: reasoningEffortSchema.nullable().optional() })
+export type PinnedModel = z.infer<typeof pinnedModelSchema>
+
 // One window of a subscription's usage (or the Rerun credit), named and dated in words by the hub.
 export const planWindowViewSchema = z.object({ name: z.string(), usedPercent: z.number(), reset: z.string().nullable() })
 export type PlanWindowView = z.infer<typeof planWindowViewSchema>
@@ -340,7 +346,7 @@ export const agentModelsSchema = z.object({
         })
     ),
     // What the coworker pinned; null when it follows the box.
-    pinned: modelChoiceSchema.nullable(),
+    pinned: pinnedModelSchema.nullable(),
     // What it runs today, pin or box default; null on an engine too old to say.
     resolved: modelChoiceSchema.nullable(),
     boxDefault: modelChoiceSchema.nullable(),
@@ -348,7 +354,7 @@ export const agentModelsSchema = z.object({
 export type AgentModels = z.infer<typeof agentModelsSchema>
 
 // A pin, or both null to follow the box again.
-export const setAgentModelSchema = z.union([modelChoiceSchema, z.object({ connectionId: z.null(), model: z.null() })])
+export const setAgentModelSchema = z.union([pinnedModelSchema, z.object({ connectionId: z.null(), model: z.null() })])
 export type SetAgentModelInput = z.infer<typeof setAgentModelSchema>
 
 // The AI providers screen of the app, shaped by the hub with the web dialog's own rules (catalog,

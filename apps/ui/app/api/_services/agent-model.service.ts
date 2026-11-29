@@ -10,13 +10,18 @@ import { brandConnections, creditWindowView, planWindowView, rerunCreditOf } fro
 import { connectionGroups } from '@/lib/engine/model-groups'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { RERUN_CONNECTION_ID, type AgentModels, type ModelChoice, type SetAgentModelInput } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, type AgentModels, type ModelChoice, type PinnedModel, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
 
 // A coworker's model is part of what it is: setting it takes `manage`. On one whose conversations are
 // each member's own it stays every member's to set, as the web's picker has it.
 const targetOf = (ctx: WorkspaceContext, agentId: string, access: AccessLevel) => resolveRunTarget(agentId, access, actorFromContext(ctx))
 
 const choiceOf = (connectionId: string | null | undefined, model: string | null | undefined): ModelChoice | null => (connectionId && model ? { connectionId, model } : null)
+
+const pinnedOf = (connectionId: string | null | undefined, model: string | null | undefined, effort: ReasoningEffort | null | undefined): PinnedModel | null => {
+    const choice = choiceOf(connectionId, model)
+    return choice && { ...choice, effort: effort ?? null }
+}
 
 // The app's model picker for one coworker: the same groups as the web picker, with what the coworker
 // pinned and what it runs today.
@@ -39,14 +44,16 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
             models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description })),
             planWindows: group.connectionId === RERUN_CONNECTION_ID ? (creditWindow ? [creditWindow] : []) : group.planWindows.map(window => planWindowView(window, t, group.provider, locale)),
         })),
-        pinned: choiceOf(detail.config.connectionId, detail.config.model),
+        pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),
         resolved: choiceOf(detail.resolvedConnectionId, detail.resolvedModel),
         boxDefault: list.default ?? (groups[0] ? { connectionId: groups[0].connectionId, model: groups[0].defaultModel } : null),
     }
 }
 
 // Same patch as the web picker: a pin names its connection's provider, and following the box clears
-// all three fields so no stale connection keeps showing in its usage.
+// all three fields so no stale connection keeps showing in its usage. The effort goes only when the app
+// sends one: a build without the setting leaves it to the engine, and an engine older than the setting
+// refuses the field on the Chief of Staff.
 export async function setAgentModel(ctx: WorkspaceContext, agentId: string, choice: SetAgentModelInput): Promise<void> {
     const { conn, engineAgentId } = await targetOf(ctx, agentId, 'manage')
     if (choice.model === null) {
@@ -55,5 +62,5 @@ export async function setAgentModel(ctx: WorkspaceContext, agentId: string, choi
     }
     const connection = (await listConnections(conn)).connections.find(entry => entry.id === choice.connectionId && entry.connected)
     if (!connection) throw new ApiError(400, refusal('connectionNotOnMachine'))
-    await enginePatchAgent(conn, engineAgentId, { connectionId: connection.id, provider: connection.provider, model: choice.model })
+    await enginePatchAgent(conn, engineAgentId, { connectionId: connection.id, provider: connection.provider, model: choice.model, ...(choice.effort !== undefined ? { effort: choice.effort } : {}) })
 }

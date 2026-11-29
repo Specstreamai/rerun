@@ -3013,6 +3013,15 @@
                                             "connectionId": {
                                                 "type": "string"
                                             },
+                                            "effort": {
+                                                "enum": [
+                                                    "low",
+                                                    "medium",
+                                                    "high"
+                                                ],
+                                                "nullable": true,
+                                                "type": "string"
+                                            },
                                             "model": {
                                                 "type": "string"
                                             }
@@ -3194,6 +3203,15 @@
                                             "nullable": true,
                                             "properties": {
                                                 "connectionId": {
+                                                    "type": "string"
+                                                },
+                                                "effort": {
+                                                    "enum": [
+                                                        "low",
+                                                        "medium",
+                                                        "high"
+                                                    ],
+                                                    "nullable": true,
                                                     "type": "string"
                                                 },
                                                 "model": {

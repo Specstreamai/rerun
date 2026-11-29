@@ -25,7 +25,7 @@ describe('agent models', () => {
     it('lists the connected connections as the web picker does, Rerun first, with the pin and what runs', async () => {
         const models = await readAgentModels(ctx, 'a1')
         expect(models.groups.map(group => group.connectionId)).toEqual(['rerun', 'claude'])
-        expect(models.pinned).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5' })
+        expect(models.pinned).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5', effort: null })
         expect(models.resolved).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5' })
         expect(models.boxDefault).toEqual({ connectionId: 'rerun', model: models.groups[0].defaultModel })
     })
@@ -45,6 +45,23 @@ describe('agent models', () => {
     it('pins a model with the provider of its connection', async () => {
         await setAgentModel(ctx, 'a1', { connectionId: 'rerun', model: 'rerun-fast' })
         expect(mocks.patchAgent).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', { connectionId: 'rerun', provider: 'openrouter', model: 'rerun-fast' })
+    })
+
+    it('reads the reasoning effort the coworker pinned with its model', async () => {
+        mocks.getAgent.mockResolvedValue({ config: { connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' }, resolvedConnectionId: 'claude', resolvedModel: 'claude-opus-5-5' })
+        expect((await readAgentModels(ctx, 'a1')).pinned).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' })
+    })
+
+    it('pins a model with the reasoning effort picked for it, or back to the default one', async () => {
+        await setAgentModel(ctx, 'a1', { connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' })
+        expect(mocks.patchAgent).toHaveBeenLastCalledWith({ host: 'box' }, 'eng-1', { connectionId: 'claude', provider: 'claude-code', model: 'claude-opus-5-5', effort: 'high' })
+        await setAgentModel(ctx, 'a1', { connectionId: 'claude', model: 'claude-opus-5-5', effort: null })
+        expect(mocks.patchAgent).toHaveBeenLastCalledWith({ host: 'box' }, 'eng-1', { connectionId: 'claude', provider: 'claude-code', model: 'claude-opus-5-5', effort: null })
+    })
+
+    it('sends no effort for a build that names none, so the engine keeps or resets it as before', async () => {
+        await setAgentModel(ctx, 'a1', { connectionId: 'claude', model: 'claude-opus-5-5' })
+        expect(mocks.patchAgent.mock.lastCall?.[2]).not.toHaveProperty('effort')
     })
 
     it('refuses a connection the machine does not hold, or holds without its credential', async () => {

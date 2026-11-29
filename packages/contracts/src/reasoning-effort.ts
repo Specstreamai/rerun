@@ -7,6 +7,11 @@ export const REASONING_EFFORTS = ['low', 'medium', 'high'] as const
 export const reasoningEffortSchema = z.enum(REASONING_EFFORTS)
 export type ReasoningEffort = z.infer<typeof reasoningEffortSchema>
 
+// What a Reasoning menu offers, Default first, and the message key of each level: the web picker and
+// the app's model sheet name them the same in their own namespaces.
+export const REASONING_EFFORT_LEVELS = [null, ...REASONING_EFFORTS] as const
+export const REASONING_EFFORT_KEY = { default: 'effortDefault', low: 'effortLow', medium: 'effortMedium', high: 'effortHigh' } as const
+
 // Haiku 4.5 answers 400 to an effort; every later Claude model takes low, medium and high.
 const claudeTakesEffort = (model: string) => !/haiku-4[-.]5/.test(model)
 
