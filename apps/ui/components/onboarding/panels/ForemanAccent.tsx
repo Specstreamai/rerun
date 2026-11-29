@@ -2,7 +2,7 @@
 
 import { Orb } from '@/components/foreman/Orb'
 import { cn } from '@/lib/utils'
-import { motion } from 'motion/react'
+import type { CSSProperties } from 'react'
 
 const SIZE = 84
 // Where the window's top edge crosses the accent: the orb shows from the eyes up and the hands rest
@@ -23,20 +23,18 @@ export function ForemanAccent({ facing = 'left', delay = 0, className }: { facin
     return (
         <>
             <div aria-hidden className={cn(box, 'z-0')} style={{ width: SIZE, height: SIZE }}>
-                <motion.div animate={{ y: [2, -5, 2], rotate: [tilt, tilt * 0.3, tilt] }} transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay }}>
+                <div className="animate-accent-bob motion-reduce:animate-none" style={{ '--accent-tilt': `${tilt}deg`, animationDelay: `${delay}s` } as CSSProperties}>
                     <Orb size={SIZE} state="listening" facing={facing} />
-                </motion.div>
+                </div>
                 {sparks.map(spark => (
-                    <motion.svg
+                    <svg
                         key={spark.beat}
                         viewBox="0 0 24 24"
-                        className="absolute fill-[color-mix(in_oklab,var(--brand),white_55%)]"
-                        style={{ left: spark.x, top: spark.y, width: spark.size, height: spark.size }}
-                        animate={{ opacity: [0.25, 1, 0.25], scale: [0.6, 1.15, 0.6], rotate: [0, 35, 0] }}
-                        transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: delay + spark.beat }}
+                        className="absolute animate-accent-spark fill-[color-mix(in_oklab,var(--brand),white_55%)] motion-reduce:animate-none"
+                        style={{ left: spark.x, top: spark.y, width: spark.size, height: spark.size, animationDelay: `${delay + spark.beat}s` }}
                     >
                         <path d={SPARK} />
-                    </motion.svg>
+                    </svg>
                 ))}
             </div>
             <div aria-hidden className={cn(box, 'z-20')} style={{ width: SIZE, height: SIZE }}>

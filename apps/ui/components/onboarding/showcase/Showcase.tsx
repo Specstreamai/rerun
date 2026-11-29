@@ -3,9 +3,10 @@
 import { PanelCaption } from '@/components/onboarding/panels/OnboardingPanel'
 import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
+import { usePageUnattended } from '@rerun/ui/primitives'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState, type ComponentType } from 'react'
+import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { DoneSlide, TaskSlide } from './ChatSlides'
 import { ConnectSlide } from './ConnectSlide'
 import { CreateSlide } from './CreateSlide'
@@ -54,22 +55,24 @@ export function Showcase() {
 function ChapterTabs({ index, onPick, onEnd }: { index: number; onPick: (index: number) => void; onEnd: () => void }) {
     const t = useTranslations('onboarding.showcase')
     const still = useReducedMotion()
+    const unattended = usePageUnattended()
     const [clock, setClock] = useState({ index, percent: 0 })
+    const shown = useRef({ index, ms: 0 })
     const elapsed = clock.index === index ? clock.percent : 0
 
     useEffect(() => {
-        if (still) return
-        // Only the time spent in sight counts: a chapter left in a hidden tab picks up where it was.
-        let shownMs = 0
+        // Only the time someone spends in front of the page counts: the desktop app keeps
+        // `document.hidden` false, and a chapter left unattended picks up where it was.
+        if (still || unattended) return
+        if (shown.current.index !== index) shown.current = { index, ms: 0 }
         const timer = setInterval(() => {
-            if (document.hidden) return
-            shownMs += TICK_MS
-            const percent = (shownMs / HOLD_MS) * 100
+            shown.current.ms += TICK_MS
+            const percent = (shown.current.ms / HOLD_MS) * 100
             if (percent >= 100) return onEnd()
             setClock({ index, percent })
         }, TICK_MS)
         return () => clearInterval(timer)
-    }, [still, index, onEnd])
+    }, [still, unattended, index, onEnd])
 
     return (
         <div className="flex gap-4">

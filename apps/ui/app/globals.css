@@ -55,6 +55,27 @@
     var(--animation-direction, forwards) linear infinite;
   --animate-gradient-text: gradient-text-pan 6s ease-in-out infinite;
   --animate-link-dot: link-dot 2s linear infinite;
+  --animate-panel-float: panel-float 5s ease-in-out infinite;
+  --animate-accent-bob: accent-bob 3.4s ease-in-out infinite backwards;
+  --animate-accent-spark: accent-spark 2.6s ease-in-out infinite backwards;
+}
+
+/* The onboarding showcase (PanelStage, ForemanAccent). CSS and not motion: motion moves `y`, `rotate`
+   and `scale` from JavaScript on every frame, which the freeze of an unattended page cannot stop
+   (RER-499); these pause under `html[data-unattended]`. */
+@keyframes panel-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes accent-bob {
+  0%, 100% { transform: translateY(2px) rotate(var(--accent-tilt)); }
+  50% { transform: translateY(-5px) rotate(calc(var(--accent-tilt) * 0.3)); }
+}
+
+@keyframes accent-spark {
+  0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(35deg); }
 }
 
 /* Models marquee (ModelsDialog right column). Ported from cloud/apps/landing. */

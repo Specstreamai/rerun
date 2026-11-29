@@ -1,7 +1,6 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { motion } from 'motion/react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 // Room over the window for the Chief of Staff peeking over it.
@@ -31,11 +30,11 @@ export function PanelStage({ width, height, maxScale = 1, accent, controls, floa
                 <div className="relative shrink-0" style={{ width: width * scale, height: height * scale }}>
                     {accent}
                     {controls}
-                    <motion.div inert aria-hidden className="relative z-10" animate={float ? { y: [0, -6, 0] } : undefined} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
+                    <div inert aria-hidden className={cn('relative z-10', float && 'animate-panel-float motion-reduce:animate-none')}>
                         <div className="origin-top-left rtl:origin-top-right" style={{ width, height, transform: `scale(${scale})` }}>
                             {children}
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             )}
         </div>
