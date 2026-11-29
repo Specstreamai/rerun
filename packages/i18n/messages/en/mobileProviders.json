@@ -108,7 +108,14 @@
         "title": "Select model",
         "notAnswering": "The machine of this workspace is not answering. Try again in a moment.",
         "workspaceDefault": "Workspace default",
-        "addProvider": "Add a provider"
+        "addProvider": "Add a provider",
+        "reasoning": "Reasoning",
+        "reasoningOf": "Reasoning of {model}",
+        "effortDefault": "Default",
+        "effortLow": "Low",
+        "effortMedium": "Medium",
+        "effortHigh": "High",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "Your coworkers start again",

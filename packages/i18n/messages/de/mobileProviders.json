@@ -108,7 +108,14 @@
         "title": "Modell auswählen",
         "notAnswering": "Die Maschine dieses Workspace antwortet nicht. Versuch es gleich noch einmal.",
         "workspaceDefault": "Workspace-Standard",
-        "addProvider": "Anbieter hinzufügen"
+        "addProvider": "Anbieter hinzufügen",
+        "reasoning": "Denkaufwand",
+        "reasoningOf": "Denkaufwand von {model}",
+        "effortDefault": "Standard",
+        "effortLow": "Niedrig",
+        "effortMedium": "Mittel",
+        "effortHigh": "Hoch",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "Deine Coworker legen wieder los",

@@ -108,7 +108,14 @@
         "title": "Model seçin",
         "notAnswering": "Bu çalışma alanının makinesi yanıt vermiyor. Birazdan tekrar deneyin.",
         "workspaceDefault": "Çalışma alanı varsayılanı",
-        "addProvider": "Sağlayıcı ekle"
+        "addProvider": "Sağlayıcı ekle",
+        "reasoning": "Akıl yürütme",
+        "reasoningOf": "{model} akıl yürütmesi",
+        "effortDefault": "Varsayılan",
+        "effortLow": "Düşük",
+        "effortMedium": "Orta",
+        "effortHigh": "Yüksek",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "Coworker'larınız yeniden çalışmaya başlıyor",

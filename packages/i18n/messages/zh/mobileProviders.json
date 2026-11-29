@@ -108,7 +108,14 @@
         "title": "选择模型",
         "notAnswering": "此工作区的机器没有响应，请稍后重试。",
         "workspaceDefault": "工作区默认",
-        "addProvider": "添加服务商"
+        "addProvider": "添加服务商",
+        "reasoning": "推理",
+        "reasoningOf": "{model} 的推理",
+        "effortDefault": "默认",
+        "effortLow": "低",
+        "effortMedium": "中",
+        "effortHigh": "高",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "您的同事重新开始工作",

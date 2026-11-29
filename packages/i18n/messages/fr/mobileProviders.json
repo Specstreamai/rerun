@@ -108,7 +108,14 @@
         "title": "Choisir un modèle",
         "notAnswering": "La machine de ce workspace ne répond pas. Réessayez dans un instant.",
         "workspaceDefault": "Défaut du workspace",
-        "addProvider": "Ajouter un fournisseur"
+        "addProvider": "Ajouter un fournisseur",
+        "reasoning": "Raisonnement",
+        "reasoningOf": "Raisonnement de {model}",
+        "effortDefault": "Par défaut",
+        "effortLow": "Faible",
+        "effortMedium": "Moyen",
+        "effortHigh": "Élevé",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "Vos coworkers redémarrent",

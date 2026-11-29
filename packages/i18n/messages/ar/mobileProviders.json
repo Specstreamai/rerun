@@ -108,7 +108,14 @@
         "title": "اختر النموذج",
         "notAnswering": "جهاز مساحة العمل هذه لا يستجيب. حاول مرة أخرى بعد قليل.",
         "workspaceDefault": "افتراضي مساحة العمل",
-        "addProvider": "إضافة مزوّد"
+        "addProvider": "إضافة مزوّد",
+        "reasoning": "الاستدلال",
+        "reasoningOf": "استدلال {model}",
+        "effortDefault": "افتراضي",
+        "effortLow": "منخفض",
+        "effortMedium": "متوسط",
+        "effortHigh": "مرتفع",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "يعود زملاؤك إلى العمل",

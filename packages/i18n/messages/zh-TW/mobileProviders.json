@@ -108,7 +108,14 @@
         "title": "選擇模型",
         "notAnswering": "此工作區的機器沒有回應，請稍後再試。",
         "workspaceDefault": "工作區預設",
-        "addProvider": "新增供應商"
+        "addProvider": "新增供應商",
+        "reasoning": "推理",
+        "reasoningOf": "{model} 的推理",
+        "effortDefault": "預設",
+        "effortLow": "低",
+        "effortMedium": "中",
+        "effortHigh": "高",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "您的同事已重新開始工作",

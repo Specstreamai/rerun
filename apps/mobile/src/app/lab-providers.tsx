@@ -1,10 +1,11 @@
-import type { AddableProvider, AiConnectionsView } from '@rerun/contracts'
+import type { AddableProvider, AgentModels, AiConnectionsView, SetAgentModelInput } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { Alert, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { AI_PROVIDERS_ADMIN_ONLY, type AccessReason } from '@/auth/access'
+import { AI_PROVIDERS_ADMIN_ONLY, OPEN_LOCK, type AccessReason } from '@/auth/access'
+import { AgentModelPicker } from '@/components/chat/AgentModelSheet'
 import { ErrorCard } from '@/components/chat/ErrorCard'
 import { AddProvider } from '@/components/providers/AddProvider'
 import { ApiKeyForm } from '@/components/providers/ApiKeyForm'
@@ -67,6 +68,35 @@ function DetailLab({ id, state, readOnlyReason }: { id?: string; state?: string;
     return <ConnectionDetail connection={connection} view={view} error={null} onBack={back} onRename={rename} onModels={noop} onBaseUrl={noop} onExtraModels={noop} onSignInAgain={noop} replacement={{ key, onKey: setKey, busy: false, error: null, onSave: noop }} onRemove={remove} readOnlyReason={readOnlyReason} />
 }
 
+const CLAUDE_MODELS: AgentModels = {
+    groups: [
+        { connectionId: 'rerun', label: 'Rerun', provider: 'rerun', defaultModel: 'rerun-smart', models: [{ id: 'rerun-smart', label: 'Rerun' }], planWindows: [] },
+        {
+            connectionId: 'cnx-claude',
+            label: 'Claude',
+            provider: 'claude',
+            defaultModel: 'claude-opus-5-5',
+            models: [
+                { id: 'claude-opus-5-5', label: 'Opus 5.5' },
+                { id: 'claude-fable-5-1', label: 'Fable 5.1' },
+                { id: 'claude-sonnet-5-5', label: 'Sonnet 5.5' },
+                { id: 'claude-haiku-4-5', label: 'Haiku 4.5' },
+            ],
+            planWindows: [{ name: 'Weekly', usedPercent: 12, reset: 'resets Dec 4' }],
+        },
+    ],
+    pinned: { connectionId: 'cnx-claude', model: 'claude-opus-5-5', effort: 'high' },
+    resolved: { connectionId: 'cnx-claude', model: 'claude-opus-5-5' },
+    boxDefault: { connectionId: 'cnx-claude', model: 'claude-opus-5-5' },
+}
+
+// The chat's model sheet: picking a row or a reasoning level moves the tick, as the hub would answer.
+function ModelSheetLab({ member }: { member: boolean }) {
+    const [models, setModels] = useState(CLAUDE_MODELS)
+    const pick = (choice: SetAgentModelInput) => setModels(current => ({ ...current, pinned: choice.connectionId === null ? null : { connectionId: choice.connectionId, model: choice.model, effort: choice.effort ?? null } }))
+    return <AgentModelPicker models={models} failed={false} lock={member ? { locked: true, reason: null } : OPEN_LOCK} workspaceAdmin={!member} onPick={pick} onAddProvider={noop} onClose={back} />
+}
+
 const ERRORS = [
     'claude 401: {"type":"error","error":{"type":"authentication_error","message":"OAuth token has expired."}}',
     "You've hit your session limit · resets 4pm",
@@ -109,6 +139,8 @@ export default function ProvidersLab() {
             return <KeyLab key={`${params.provider}-${params.state}`} provider={params.provider} state={params.state} />
         case 'detail':
             return <DetailLab key={`${params.id}-${params.state}-${params.role}`} id={params.id} state={params.state} readOnlyReason={readOnlyReason} />
+        case 'model':
+            return <ModelSheetLab member={member} />
         case 'default':
             return <DefaultModelPicker view={view} onPick={back} onBack={back} />
         case 'errors':

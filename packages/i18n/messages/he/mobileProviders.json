@@ -108,7 +108,14 @@
         "title": "בחירת מודל",
         "notAnswering": "המכונה של סביבת העבודה הזו לא מגיבה. כדאי לנסות שוב בעוד רגע.",
         "workspaceDefault": "ברירת המחדל של סביבת העבודה",
-        "addProvider": "להוסיף ספק"
+        "addProvider": "להוסיף ספק",
+        "reasoning": "חשיבה",
+        "reasoningOf": "החשיבה של {model}",
+        "effortDefault": "ברירת מחדל",
+        "effortLow": "נמוכה",
+        "effortMedium": "בינונית",
+        "effortHigh": "גבוהה",
+        "withEffort": "{description} · {effort}"
     },
     "ending": {
         "coworkersStart": "העמיתים שלך חוזרים לעבוד",

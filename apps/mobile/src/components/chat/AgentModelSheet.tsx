@@ -1,4 +1,4 @@
-import type { AgentModels, SetAgentModelInput } from '@rerun/contracts'
+import { acceptsReasoningEffort, REASONING_EFFORT_KEY, REASONING_EFFORT_LEVELS, type AgentModels, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { Fragment, useCallback, useState } from 'react'
 import { ScrollView, View } from 'react-native'
@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { fetchAgentModels, setAgentModel } from '@/api/models'
-import { AI_PROVIDERS_ADMIN_ONLY, manageLock } from '@/auth/access'
+import { AI_PROVIDERS_ADMIN_ONLY, manageLock, type ManageLock } from '@/auth/access'
 import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
 import { PlanWindowRow, ReadOnlyNote } from '@/components/providers/bits'
 import { AppText } from '@/components/ui/AppText'
@@ -14,6 +14,7 @@ import { GlassButton, GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Card, SectionTitle, Separator } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { ModelRow } from '@/components/ui/ModelRow'
+import { MenuSection, MenuToggle, NativeMenu } from '@/components/ui/NativeMenu'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import { useCoworkerAccess } from '@/data/useCoworkerAccess'
 import { track } from '@/lib/analytics'
@@ -21,13 +22,32 @@ import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
+// The settings icon of a model row that takes an effort, and the Reasoning menu it opens. Picking a
+// level pins the row's model with it, as on the web. The row's own opacity already greys it when locked.
+function ReasoningEffortMenu({ id, modelName, effort, disabled, onPick }: { id: string; modelName: string; effort: ReasoningEffort | null; disabled: boolean; onPick: (effort: ReasoningEffort | null) => void }) {
+    const theme = useTheme()
+    const t = useTranslations('mobileProviders.modelSheet')
+    const icon = (
+        <View testID={id} accessibilityRole="button" accessibilityLabel={t('reasoningOf', { model: modelName })} accessibilityState={{ disabled }} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="settings" size={16} color={theme.mutedForeground} />
+        </View>
+    )
+    if (disabled) return icon
+    return (
+        <NativeMenu label={t('reasoningOf', { model: modelName })} trigger={icon}>
+            <MenuSection title={t('reasoning')}>
+                {REASONING_EFFORT_LEVELS.map(level => (
+                    <MenuToggle key={level ?? 'default'} label={t(REASONING_EFFORT_KEY[level ?? 'default'])} isOn={level === effort} onChange={() => onPick(level)} />
+                ))}
+            </MenuSection>
+        </NativeMenu>
+    )
+}
+
 // The model a coworker runs, pinned on the coworker as the web picker does: every conversation with it
 // follows. The groups come from the hub, built by the web picker's own rules.
 export function AgentModelSheet({ agentId }: { agentId: string }) {
-    const theme = useTheme()
-    const insets = useSafeAreaInsets()
     const { session, me } = useAuth()
-    const t = useTranslations('mobileProviders.modelSheet')
     const [models, setModels] = useState<AgentModels | null>(null)
     const [failed, setFailed] = useState(false)
     // A coworker the caller only uses keeps the model its managers picked; the rows stay greyed until
@@ -60,6 +80,15 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
         router.back()
     }
 
+    return <AgentModelPicker models={models} failed={failed} lock={lock} workspaceAdmin={workspaceAdmin} onPick={pick} onAddProvider={addProvider} onClose={() => router.back()} />
+}
+
+// What the sheet draws, apart from where its models come from, so the lab shows it on mock data.
+export function AgentModelPicker({ models, failed, lock, workspaceAdmin, onPick, onAddProvider, onClose }: { models: AgentModels | null; failed: boolean; lock: ManageLock; workspaceAdmin: boolean; onPick: (choice: SetAgentModelInput) => void; onAddProvider: () => void; onClose: () => void }) {
+    const theme = useTheme()
+    const insets = useSafeAreaInsets()
+    const t = useTranslations('mobileProviders.modelSheet')
+
     const pinned = models?.pinned
     const boxDefault = models?.boxDefault
     const defaultGroup = models?.groups.find(group => group.connectionId === boxDefault?.connectionId)
@@ -68,7 +97,7 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
     return (
         <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <GlassButton symbol="x" label={t('close')} onPress={() => router.back()} />
+                    <GlassButton symbol="x" label={t('close')} onPress={onClose} />
                     <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flex: 1, textAlign: 'center' }}>
                         {t('title')}
                     </AppText>
@@ -85,7 +114,7 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
 
                 {models && boxDefault && (
                     <Card>
-                        <ModelRow id="model-default" label={t('workspaceDefault')} description={defaultGroup?.models.find(model => model.id === boxDefault.model)?.label ?? boxDefault.model} selected={!pinned} disabled={lock.locked} leading={<Icon name="layers" size={16} color={theme.mutedForeground} />} onPress={() => pick({ connectionId: null, model: null })} />
+                        <ModelRow id="model-default" label={t('workspaceDefault')} description={defaultGroup?.models.find(model => model.id === boxDefault.model)?.label ?? boxDefault.model} selected={!pinned} disabled={lock.locked} leading={<Icon name="layers" size={16} color={theme.mutedForeground} />} onPress={() => onPick({ connectionId: null, model: null })} />
                     </Card>
                 )}
 
@@ -103,12 +132,21 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
                                     <Separator inset={0} />
                                 </>
                             ) : null}
-                            {group.models.map((model, index) => (
-                                <Fragment key={model.id}>
-                                    {index > 0 && <Separator inset={spacing.lg + 20 + spacing.md} />}
-                                    <ModelRow id={`model-${group.connectionId}-${model.id}`} label={model.label} description={model.description} locked={model.locked} disabled={lock.locked} selected={pinned?.connectionId === group.connectionId && pinned.model === model.id} leading={<ProviderLogo provider={group.provider} size={18} />} onPress={() => pick({ connectionId: group.connectionId, model: model.id })} />
-                                </Fragment>
-                            ))}
+                            {group.models.map((model, index) => {
+                                const selected = pinned?.connectionId === group.connectionId && pinned.model === model.id
+                                const effort = selected ? (pinned?.effort ?? null) : null
+                                const description = effort ? (model.description ? t('withEffort', { description: model.description, effort: t(REASONING_EFFORT_KEY[effort]) }) : t(REASONING_EFFORT_KEY[effort])) : model.description
+                                // As on the web, the effort goes only when it changes something: an engine older than
+                                // the setting refuses the field on the Chief of Staff.
+                                const pickLevel = (level: ReasoningEffort | null) => onPick({ connectionId: group.connectionId, model: model.id, ...(level || effort ? { effort: level } : {}) })
+                                const effortMenu = acceptsReasoningEffort(group.provider, model.id) ? <ReasoningEffortMenu id={`model-effort-${group.connectionId}-${model.id}`} modelName={model.label} effort={effort} disabled={lock.locked || !!model.locked} onPick={pickLevel} /> : null
+                                return (
+                                    <Fragment key={model.id}>
+                                        {index > 0 && <Separator inset={spacing.lg + 20 + spacing.md} />}
+                                        <ModelRow id={`model-${group.connectionId}-${model.id}`} label={model.label} description={description} locked={model.locked} disabled={lock.locked} selected={selected} leading={<ProviderLogo provider={group.provider} size={18} />} trailing={effortMenu} onPress={() => onPick({ connectionId: group.connectionId, model: model.id })} />
+                                    </Fragment>
+                                )
+                            })}
                         </Card>
                     </View>
                 ))}
@@ -116,7 +154,7 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
                 {models && (
                     <View style={{ gap: spacing.sm }}>
                         <Card>
-                            <ModelRow id="model-add-provider" label={t('addProvider')} selected={false} disabled={!workspaceAdmin} leading={<Icon name="plus" size={15} bold color={theme.foreground} />} onPress={addProvider} />
+                            <ModelRow id="model-add-provider" label={t('addProvider')} selected={false} disabled={!workspaceAdmin} leading={<Icon name="plus" size={15} bold color={theme.foreground} />} onPress={onAddProvider} />
                         </Card>
                         {!workspaceAdmin && <ReadOnlyNote reason={AI_PROVIDERS_ADMIN_ONLY} />}
                     </View>

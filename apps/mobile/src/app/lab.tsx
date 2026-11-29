@@ -168,6 +168,8 @@ const SCREENS: { label: string; href: Href }[] = [
     { label: 'AI providers, member', href: '/lab-providers?state=full&role=member' },
     { label: 'AI providers, member, to reconnect', href: '/lab-providers?state=reconnect&role=member' },
     { label: 'AI providers, member, Rerun only', href: '/lab-providers?state=rerun-only&role=member' },
+    { label: 'Model sheet, reasoning effort', href: '/lab-providers?screen=model' },
+    { label: 'Model sheet, member', href: '/lab-providers?screen=model&role=member' },
     { label: 'Add a provider', href: '/lab-providers?screen=add' },
     { label: 'Claude, start', href: '/lab-providers?screen=claude' },
     { label: 'Claude, code pasted', href: '/lab-providers?screen=claude&state=waiting' },
