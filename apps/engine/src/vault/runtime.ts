@@ -39,13 +39,18 @@ export function vaultServerNote(name: string, agent: VaultHolder): string | null
     return server ? `"${name}" comes from the workspace's Vault and is shared with other coworkers. Ask the user to sign in to it from the Vault (workspace menu, Vault); you cannot sign it in yourself.` : null
 }
 
-// Where the setup of each Vault server stands, in the shape a coworker's own connectors report it.
-// A catalog app always says; a custom server only once it waits on something, otherwise its
-// headers or its token tell the model how it signs in.
+// A custom server of the Vault waiting on its sign-in, never made or refused since: no catalog app
+// stands behind it to suggest, only the Vault signs it in.
+export function vaultServerSignedOut(name: string, agent: VaultHolder): boolean {
+    return attachedVaultItems(agent).some(item => item.config.kind !== 'service' && item.config.status === 'needs_auth' && item.config.mcpServers.some(server => server.name === name))
+}
+
+// Where the setup of each catalog app of the Vault stands, in the shape a coworker's own connectors
+// report it. A custom server is left to its headers, its token or vaultServerSignedOut.
 export function vaultServerStates(agent: VaultHolder): Map<string, ConnectorServerState> {
     const states = new Map<string, ConnectorServerState>()
     for (const item of attachedVaultItems(agent)) {
-        if (item.config.kind !== 'service' && item.config.status === 'active') continue
+        if (item.config.kind !== 'service') continue
         const label = vaultAccountLabel(item.config)
         const state: ConnectorServerState = {
             key: `vault:${item.id}`,

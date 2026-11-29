@@ -395,6 +395,24 @@ describe('what the model is told', () => {
         expect(await buildMcpIndex(await loaded(a))).toContain('- docs (http): authenticated (OAuth)')
     })
 
+    it('sends a custom server of the Vault waiting on its sign-in to the Vault, never to the catalog', async () => {
+        const canva = (agentIds: string[]) => ({ kind: 'mcp', name: 'Canva', status: 'needs_auth', agentIds, oauth: { serverName: 'canva', url: 'https://canva.test/mcp' }, mcpServers: [{ name: 'canva', url: 'https://canva.test/mcp' }] })
+        const vaultStep = "- canva (http): not signed in yet — ask the user to sign in to it from the workspace's Vault (workspace menu, Vault); every call to its tools fails until then"
+        const never = await createAgent('Never signed in')
+        await createItem(canva([never]))
+        const neverIndex = await buildMcpIndex(await loaded(never))
+        expect(neverIndex).toContain(vaultStep)
+        expect(neverIndex).not.toContain('not connected yet')
+        expect(neverIndex).not.toContain('suggest_service')
+
+        const refused = await createAgent('Refused')
+        const id = await createItem(canva([refused]))
+        await saveVaultToken(id, 'canva', { accessToken: 'dead', obtainedAt: 0 })
+        const refusedIndex = await buildMcpIndex(await loaded(refused))
+        expect(refusedIndex).toContain(vaultStep)
+        expect(refusedIndex).not.toContain('authenticated (OAuth)')
+    })
+
     it('answers the live status of a Vault server from the status route', async () => {
         const a = await createAgent('Status')
         await createItem({ kind: 'mcp', name: 'Down', agentIds: [a], mcpServers: [{ name: 'down', command: '/nonexistent/binary' }] })

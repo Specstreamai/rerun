@@ -4,7 +4,7 @@ import { serverCarriesCredential, tokenSlotFor } from './mcp-auth.js'
 import { connectorServerStates, type ConnectorServerState } from '../services/registry.js'
 import type { Provider } from '@rerun/contracts'
 import type { LoadedAgent } from '../agents/types.js'
-import { agentMcpServers, vaultServerStates } from '../vault/runtime.js'
+import { agentMcpServers, vaultServerSignedOut, vaultServerStates } from '../vault/runtime.js'
 
 // Names the app behind a server, and which of its accounts when the agent holds several or the
 // account has a label, so the model can pick the right server for "the support inbox".
@@ -53,6 +53,7 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
             const signInStep = server.vaultItemId ? "ask the user to sign in to it from the workspace's Vault (workspace menu, Vault)" : ownSignInStep
             let auth = transport === 'stdio' ? 'local command' : serverCarriesCredential(server) ? 'authenticated with a key in its url' : `not signed in — if its tools answer that sign-in is required, ${signInStep}`
             if (state) auth = connectorAuth(state, states)
+            else if (server.vaultItemId && vaultServerSignedOut(server.name, agent)) auth = `not signed in yet — ${signInStep}; every call to its tools fails until then`
             else if (Object.keys(server.headers).length > 0) auth = 'authenticated via request headers'
             else if (await tokenSlotFor(agent.id, server).load().catch(() => null)) auth = 'authenticated (OAuth)'
             return `- ${server.name} (${transport}): ${auth}${toolCounts ? `, ${toolCounts.get(server.name) ?? 0} tools` : ''}`

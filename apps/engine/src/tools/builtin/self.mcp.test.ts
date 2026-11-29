@@ -306,6 +306,16 @@ describe('mcp_status', () => {
         }
     })
 
+    it('sends a custom server of the Vault waiting on its sign-in to the Vault without dialing it', async () => {
+        const waiting = await createVaultItem({ kind: 'mcp', name: 'Canva', status: 'needs_auth', agentIds: [id], oauth: { serverName: 'canva', url: 'https://c.example/mcp' }, mcpServers: [{ name: 'canva', url: 'https://c.example/mcp' }] })
+        try {
+            expect(await call('mcp_status', {})).toBe(`needs sign-in canva (http): ${VAULT_NOTE('canva')}`)
+            expect(mocks.probed).toHaveLength(0)
+        } finally {
+            await deleteVaultItem(waiting.id)
+        }
+    })
+
     it('names the tools the way the CLI of the run shows them', async () => {
         await seedServers([{ name: 'dataforseo', command: 'npx' }])
         mocks.probes.set('dataforseo', { ok: true, transport: 'stdio', toolNames: ['api_request'] })

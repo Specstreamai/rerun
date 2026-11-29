@@ -8,10 +8,10 @@ import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME
 import { reloadAgent } from '../../agents/registry.js'
 import { withAgentLock } from '../../agents/lock.js'
 import { writeAgentConfig, mergeMcpServers, ReservedMcpServerNameError, InvalidMcpServerNameError } from '../../agents/config-write.js'
-import { mcpToolNameFor, probeMcp } from '../mcp.js'
+import { mcpToolNameFor, probeMcp, resolveTransport } from '../mcp.js'
 import { agentMcpSpawn } from '../mcp-pool.js'
 import { agentConnectorStates, describeConnectorState } from '../mcp-index.js'
-import { agentMcpServers, vaultServerNote } from '../../vault/runtime.js'
+import { agentMcpServers, vaultServerNote, vaultServerSignedOut } from '../../vault/runtime.js'
 import {
     clearPending,
     discoverDeviceAuth,
@@ -180,6 +180,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                         if (state && state.status !== 'active') {
                             return `not connected yet ${server.name}: ${describeConnectorState(state, states)} is waiting for the user to connect it (suggest_service), every call to its tools fails until then`
                         }
+                        if (vaultServerSignedOut(server.name, ctx.agent)) return `needs sign-in ${server.name} (${resolveTransport(server)}): ${vaultServerNote(server.name, ctx.agent)}`
                         const probe = await probeMcp(id, server, ctx.agent.env, { spawn: agentMcpSpawn(ctx.agent) })
                         if (probe.ok) return `connected ${server.name} (${probe.transport}): ${probe.toolNames.length} tools — ${modelToolNames(server.name, probe.toolNames)}`
                         if (server.url && isAuthError(probe.error) && !serverCarriesCredential(server)) {
