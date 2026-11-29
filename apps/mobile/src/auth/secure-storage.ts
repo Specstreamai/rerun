@@ -5,7 +5,8 @@ import * as SecureStore from 'expo-secure-store'
 // signs the user out on every cold start, so values are split across numbered chunks.
 const CHUNK_SIZE = 1800
 // The session stays on this phone: never in an iCloud backup, never restored onto another device.
-const KEYCHAIN = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY }
+// Readable once the phone was unlocked after booting: a push wakes the app while it is locked.
+export const KEYCHAIN = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY }
 
 function chunkKey(key: string, index: number): string {
     return `${key}.${index}`

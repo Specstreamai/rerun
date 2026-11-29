@@ -1,5 +1,8 @@
 import * as SecureStore from 'expo-secure-store'
 import { useCallback, useEffect, useState } from 'react'
+import { AppState } from 'react-native'
+
+import { KEYCHAIN } from '@/auth/secure-storage'
 
 export type AiConsentState = 'loading' | 'needed' | 'granted'
 
@@ -11,7 +14,7 @@ export async function hasAiConsent(userId: string): Promise<boolean> {
 }
 
 export async function grantAiConsent(userId: string): Promise<void> {
-    await SecureStore.setItemAsync(consentKey(userId), new Date().toISOString())
+    await SecureStore.setItemAsync(consentKey(userId), new Date().toISOString(), KEYCHAIN)
 }
 
 export function useAiConsent(userId: string | null): { state: AiConsentState; grant: () => Promise<void> } {
@@ -20,11 +23,23 @@ export function useAiConsent(userId: string | null): { state: AiConsentState; gr
     useEffect(() => {
         if (!userId) return
         let live = true
-        hasAiConsent(userId)
-            .then(found => live && setGranted({ userId, granted: found }))
-            .catch(() => live && setGranted({ userId, granted: false }))
+        let found = false
+        const read = () =>
+            hasAiConsent(userId)
+                .then(consent => {
+                    found = consent
+                    if (live) setGranted({ userId, granted: consent })
+                })
+                // A push launches the app in the background, where a locked phone refuses the read: that is
+                // not a refusal, it is read again once the person brings the app to the front.
+                .catch(() => live && AppState.currentState === 'active' && setGranted({ userId, granted: false }))
+        void read()
+        const subscription = AppState.addEventListener('change', state => {
+            if (state === 'active' && !found) void read()
+        })
         return () => {
             live = false
+            subscription.remove()
         }
     }, [userId])
 
