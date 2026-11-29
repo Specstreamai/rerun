@@ -1,5 +1,7 @@
 // No paid apps in this build: a service the catalog marks as one never installs.
-export type AppSlug = string
+import type { AppSlug } from '@/lib/apps/types'
+
+export type { AppSlug }
 
 export const APP_SLUGS: readonly AppSlug[] = []
 
