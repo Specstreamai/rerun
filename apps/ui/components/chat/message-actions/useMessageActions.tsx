@@ -338,20 +338,24 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
 
     const changeBlockedReason = busy ? t('busy') : undefined
 
-    const wrap = (message: UIMessage, view: ReactElement): ReactNode => {
-        if (!selectable(message)) return view
-        if (editingId === message.id) {
-            const editable = editableTextOf(message)
-            if (editable) return <InlineMessageEditor key={message.id} initial={editable.text} onSave={text => saveEdit(message.id, text)} onCancel={() => setEditingId(null)} />
-        }
-        const isUser = message.role === 'user'
-        const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined })
-        return (
-            <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={action => run(action, message)}>
-                {view}
-            </SelectableMessage>
-        )
-    }
+    // Stable while nothing it reads changes: the transcript is memoised on it (RER-479).
+    const wrap = useCallback(
+        (message: UIMessage, view: ReactElement): ReactNode => {
+            if (!selectable(message)) return view
+            if (editingId === message.id) {
+                const editable = editableTextOf(message)
+                if (editable) return <InlineMessageEditor key={message.id} initial={editable.text} onSave={text => saveEdit(message.id, text)} onCancel={() => setEditingId(null)} />
+            }
+            const isUser = message.role === 'user'
+            const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined })
+            return (
+                <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={action => run(action, message)}>
+                    {view}
+                </SelectableMessage>
+            )
+        },
+        [editingId, selectedId, leavingId, changeBlockedReason, saveEdit, release, select, run, t]
+    )
 
     const deletingMessage = messages.find(message => message.id === deletingId)
     const dialog = (

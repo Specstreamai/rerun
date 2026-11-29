@@ -1,7 +1,6 @@
 'use client'
 
 import { ModelSelector } from '@/components/agent/ModelSelector'
-import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { Context } from '@/components/ai-elements/context'
 import { Conversation, ConversationContent, ConversationEmptyState, type ConversationHandle, ConversationScrollButton } from '@/components/ai-elements/conversation'
 import { Message, MessageContent } from '@/components/ai-elements/message'
@@ -27,9 +26,7 @@ import type { CatalogEntry } from '@rerun/ui/new-agent'
 import { ChatComposer, type ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { mentionMenuBox, useMentionAutocomplete, type MentionAgent, type MentionMenuBox } from '@/components/chat/MentionAutocomplete'
 import { MessageFeedbackDialog } from '@/components/chat/MessageFeedbackDialog'
-import { AuthoredGroup } from '@/components/chat/AuthoredGroup'
-import { ChatTimeSeparator } from '@/components/chat/ChatTimeSeparator'
-import { MessageView } from '@/components/chat/MessageView'
+import { ChatTranscript } from '@/components/chat/ChatTranscript'
 import { QuoteSelectionPill, useQuoteSelection } from '@/components/chat/quote/QuoteSelectionPill'
 import { QuoteReplyContext, useQuoteReply, type QuoteSide } from '@/components/chat/quote/useQuoteReply'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
@@ -51,7 +48,6 @@ import { refreshWorkspaceConnections, useWorkspaceConnections } from '@/hooks/us
 import { useArriveByTop } from '@/hooks/useArriveByTop'
 import { useMemberProfiles } from '@/hooks/useMemberProfiles'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
-import { useMessageTimes } from '@/hooks/useMessageTimes'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { useRunReconnect } from '@/hooks/useRunReconnect'
 import { useTranscriptCatchUp } from '@/hooks/useTranscriptCatchUp'
@@ -66,11 +62,8 @@ import { stepGroupShowsActivity } from '@/lib/agent-chat-loader'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
 import { contextStatsOf } from '@/lib/chat/context-stats'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
-import { hitlCallBefore, hitlCallKind, isLatestUserMessage, spentAfter } from '@/lib/chat/hitl-receipts'
 import { turnRanOutOfPaidCredit } from '@/lib/chat/paid-data-credit'
 import { authorIdOf, authorShortName, authorTurnsOf, FORMER_MEMBER } from '@/lib/chat/message-author'
-import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { threadsByMessage } from '@/lib/chat/thread-rows'
 import { shouldFlush, shouldKeepQueued } from '@/lib/chat/queued-message'
 import { classifyChatError, installInFlightOf, teammateRunOf, unwrapChatError } from '@/lib/chat-error'
 import { findPendingAlert, findPendingHitl, HITL_CANCELLED, pendingApprovals, pendingFeatureRequest, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingTakeover, serializeApprovalDecisions, serializeSpendDecision, type SpendDecision } from '@/lib/chat-hitl'
@@ -84,13 +77,13 @@ import { isClaudePlanOffered, isLifetimePlan } from '@rerun/cloud/billing'
 import { createClient } from '@/supabase/client'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { useChat } from '@ai-sdk/react'
-import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, paidDataSourcesByTurn, RERUN_CONNECTION_ID, runUsesScreen, screenSite, turnOpenerId } from '@rerun/contracts'
+import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, RERUN_CONNECTION_ID, runUsesScreen, screenSite, turnOpenerId } from '@rerun/contracts'
 import { track } from '@rerun/analytics/client'
 import { AnimatePresence, motion } from 'motion/react'
 import { DefaultChatTransport } from 'ai'
 import { useTranslations } from 'next-intl'
 import type { KeyboardEvent, ReactNode } from 'react'
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { scrollFadeMask, useScrollEdges } from '@rerun/ui/primitives'
 import { toast } from 'sonner'
 
@@ -911,8 +904,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
     const focusComposer = useCallback(() => composerRef.current?.focus(), [])
     const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError })
-    // Inline, this arrow would be a new prop on every render and would defeat MessageView's memo
-    // for every message of the conversation.
+    // Inline, this arrow would be a new prop on every render and would defeat the transcript's memo.
     const { regenerateReply: handleRegenerate, onComposerKeyDown } = messageActions
     const composerTextareaProps = useMemo(
         () => ({
@@ -988,14 +980,13 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         [askNotificationPermission, enqueueMessage]
     )
 
-    const messageTimes = useMessageTimes(messages)
-    const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
-    const timeBreaks = useMemo(() => timeBreaksOf(messageTimes), [messageTimes])
-    const threadRows = useMemo(() => threadsByMessage(messageTimes, threads ?? []), [messageTimes, threads])
-    const threadOwner = useMemo(() => ({ agentId, agentName }), [agentId, agentName])
-    const threadBranches = (rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id, thread.title)} />)
-    const authorTurns = useMemo(() => splitTurnsAtBreaks(authorTurnsOf(messages), timeBreaks), [messages, timeBreaks])
-    const authorIds = useMemo(() => [...new Set(authorTurns.flatMap(turn => (turn.authorId ? [turn.authorId] : [])))], [authorTurns])
+    // Read through a ref: the transcript is memoised, and the board passes a new arrow on each render.
+    const onOpenThreadRef = useRef(onOpenThread)
+    useEffect(() => {
+        onOpenThreadRef.current = onOpenThread
+    })
+    const openThread = useCallback((threadId: string, title: string) => onOpenThreadRef.current?.(threadId, title), [])
+    const authorIds = useMemo(() => [...new Set(authorTurnsOf(messages).flatMap(turn => (turn.authorId ? [turn.authorId] : [])))], [messages])
     const profileOf = useMemberProfiles(workspace?.id, authorIds)
     // A passage of the person is theirs; one of another member of a shared conversation is named.
     const quotedAuthorOf = useCallback(
@@ -1013,7 +1004,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const displayedError = runError || (error && !reconnecting) ? unwrapChatError(runError ?? error?.message) : null
     const errorKind = displayedError === null ? null : classifyChatError(displayedError)
     const outOfPaidCredit = useMemo(() => turnRanOutOfPaidCredit(messages), [messages])
-    const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(messages), [messages])
 
     // The queued message leaves as soon as the conversation is free again. The engine only drops
     // its session claim once the run has torn its provider down, well after this stream closed, so
@@ -1074,8 +1064,38 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
                             <ConversationContent className="mx-auto w-full max-w-[var(--chat-column,none)]">
                                 {historyAwaited && <SkeletonChat className="py-2" />}
-                                {threadRows.leading.length > 0 && !historyAwaited && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
-                                {messages.length === 0 && threadRows.leading.length === 0 && !suppressEmptyState && !historyAwaited && !showInstallGate && (
+                                <ChatTranscript
+                                    messages={messages}
+                                    agentId={agentId}
+                                    agentName={agentName}
+                                    sessionId={sessionId}
+                                    streaming={status === 'streaming' || status === 'submitted'}
+                                    showLoader={showLoader}
+                                    historyAwaited={historyAwaited}
+                                    hitlPending={!!pendingHitl}
+                                    pendingHitlToolCallId={pendingHitl?.toolCallId}
+                                    pendingMcpSignIn={pendingHitl?.kind === 'mcp' ? pendingMcpSignIn(pendingHitl.input).name : undefined}
+                                    pendingAlertToolCallId={pendingAlert?.toolCallId ?? undefined}
+                                    quickRepliesOpen={!showLoader && !pendingHitl && !pendingAlert && displayedError === null}
+                                    activeRunId={activeRunIdRef.current}
+                                    installing={setup?.pending === true}
+                                    wrap={messageActions.wrap}
+                                    selectedId={messageActions.selectedId}
+                                    onSendMessage={sendMessage}
+                                    onDraftReply={draftReply}
+                                    onRegenerate={handleRegenerate}
+                                    onRateMessage={messageFeedback.rate}
+                                    votes={messageFeedback.votes}
+                                    skillProposals={skillProposals.proposals}
+                                    decidingProposalId={skillProposals.pendingId}
+                                    onDecideProposal={skillProposals.decide}
+                                    pinnedProposalIds={skillProposals.pinnedIds}
+                                    mentions={mentionTokens}
+                                    threads={threads}
+                                    onOpenThread={openThread}
+                                    profileOf={profileOf}
+                                />
+                                {messages.length === 0 && !threads?.length && !suppressEmptyState && !historyAwaited && !showInstallGate && (
                                     <ConversationEmptyState>
                                         <AgentBuddy agentId={agentId} mood={buddyMood} size={96} closesEyesAtRest />
                                         <div className="space-y-1">
@@ -1089,61 +1109,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         </Suggestions>
                                     </ConversationEmptyState>
                                 )}
-                                {authorTurns.map(turn => {
-                                    const views = turn.items.map(({ message, index: mi }) => {
-                                        const isLast = mi === messages.length - 1
-                                        const isActive = isLast && (status === 'streaming' || status === 'submitted')
-                                        const hitlCall = hitlCallBefore(messages, mi)
-                                        const spendReply = hitlCallKind(hitlCall) === 'spend'
-                                        const branches = threadBranches(threadRows.after.get(mi))
-                                        const view = messageActions.wrap(
-                                            message,
-                                            <MessageView
-                                                key={message.id}
-                                                message={message}
-                                                isActive={isActive}
-                                                settled={!isLast || !showLoader}
-                                                isLastAssistant={mi === lastAssistant}
-                                                agentId={agentId}
-                                                pendingHitlToolCallId={pendingHitl?.toolCallId}
-                                                pendingMcpSignIn={pendingHitl?.kind === 'mcp' ? pendingMcpSignIn(pendingHitl.input).name : undefined}
-                                                hitlCall={hitlCall}
-                                                spentMicros={spendReply ? spentAfter(messages, mi) : undefined}
-                                                spendRunning={spendReply && (status === 'streaming' || status === 'submitted') && isLatestUserMessage(messages, mi)}
-                                                pendingAlertToolCallId={pendingAlert?.toolCallId ?? undefined}
-                                                activeRunId={activeRunIdRef.current}
-                                                onSendMessage={sendMessage}
-                                                onDraftReply={draftReply}
-                                                showQuickReplies={isLast && !showLoader && !pendingHitl && !pendingAlert && displayedError === null}
-                                                onRegenerate={(isLast && pendingHitl) || messageActions.selectedId === message.id ? undefined : handleRegenerate}
-                                                onRateMessage={sessionId ? messageFeedback.rate : undefined}
-                                                feedbackRating={messageFeedback.votes.get(message.id)?.rating ?? null}
-                                                skillProposals={skillProposals.proposals}
-                                                decidingProposalId={skillProposals.pendingId}
-                                                onDecideProposal={skillProposals.decide}
-                                                pinnedProposalIds={skillProposals.pinnedIds}
-                                                installing={setup?.pending === true}
-                                                mentions={mentionTokens}
-                                                createdAt={messageTimes[mi]}
-                                                paidSources={paidSourcesByTurn.get(message.id)}
-                                            />
-                                        )
-                                        if (!branches?.length) return view
-                                        return (
-                                            <Fragment key={message.id}>
-                                                {view}
-                                                {branches}
-                                            </Fragment>
-                                        )
-                                    })
-                                    const opening = turn.items[0].index
-                                    return (
-                                        <Fragment key={turn.key}>
-                                            {timeBreaks.has(opening) && <ChatTimeSeparator createdAt={messageTimes[opening]} />}
-                                            {turn.authorId ? <AuthoredGroup author={profileOf(turn.authorId)} relayed={turn.relayed}>{views}</AuthoredGroup> : views}
-                                        </Fragment>
-                                    )
-                                })}
                                 {pendingHitl && pendingHitl.kind !== 'takeover' && (
                                     <motion.div key={pendingHitl.toolCallId} ref={pendingHitlRef} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}>
                                         {pendingHitl.kind === 'question' && <QuestionForm inline ref={questionFormRef} target={{ kind: 'agent', agentId }} questions={pendingQuestions(pendingHitl.input)} onSend={text => sendMessage({ text })} onCancel={() => dismissHitl(pendingHitl.toolCallId)} textareaRef={inputRef} textareaProps={mentionTextareaProps} />}
