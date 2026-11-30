@@ -245,5 +245,19 @@
     "site": {
         "title": "{brand} | Vos tâches faites par l'IA, même pendant votre sommeil",
         "description": "Choisissez un agent IA prêt à l'emploi dans la bibliothèque ou créez le vôtre, connectez vos outils, et il tourne 24h/24, 7j/7 sur votre propre machine privée dans le cloud. Essai gratuit de {trialDays} jours."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Le disque de votre machine est plein à {percent}",
+            "canAdd": "{used} Go utilisés sur {total}. Ajoutez du stockage avant qu’il soit plein : le disque grandit tout de suite, rien ne redémarre.",
+            "cannotAdd": "{used} Go utilisés sur {total}. Supprimez les fichiers dont vos coworkers n’ont plus besoin avant qu’il soit plein."
+        },
+        "full": {
+            "title": "Le disque de votre machine est presque plein",
+            "canAdd": "{used} Go utilisés sur {total}. Une fois plein, vos coworkers ne pourront plus enregistrer leur travail. Ajoutez du stockage : le disque grandit tout de suite, rien ne redémarre.",
+            "cannotAdd": "{used} Go utilisés sur {total}. Une fois plein, vos coworkers ne pourront plus enregistrer leur travail. Supprimez les fichiers dont ils n’ont plus besoin."
+        },
+        "addStorage": "Ajouter {gb} Go · {price}/mois",
+        "dismiss": "Masquer l’alerte disque"
     }
 }

@@ -245,5 +245,19 @@
     "site": {
         "title": "{brand} | 让 AI 完成您的任务，即使在您睡觉时",
         "description": "从库中挑选一个开箱即用的 AI 智能体或自行构建，连接您的工具，它会在您云端的专属私有机器上全天候运行。免费试用 {trialDays} 天。"
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "你的机器磁盘已用 {percent}",
+            "canAdd": "已用 {used} GB，共 {total} GB。请在写满前添加存储：磁盘立即扩容，无需重启。",
+            "cannotAdd": "已用 {used} GB，共 {total} GB。请在写满前删除同事不再需要的文件。"
+        },
+        "full": {
+            "title": "你的机器磁盘快满了",
+            "canAdd": "已用 {used} GB，共 {total} GB。写满后，同事将无法保存工作。添加存储：磁盘立即扩容，无需重启。",
+            "cannotAdd": "已用 {used} GB，共 {total} GB。写满后，同事将无法保存工作。请删除他们不再需要的文件。"
+        },
+        "addStorage": "添加 {gb} GB · {price}/月",
+        "dismiss": "关闭磁盘提醒"
     }
 }

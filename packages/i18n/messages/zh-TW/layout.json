@@ -245,5 +245,19 @@
     "site": {
         "title": "{brand} | 讓 AI 幫您完成工作，連睡覺時也不停",
         "description": "從範本庫挑選一個隨時可用的 AI 代理，或自行打造，連結您的工具，它就會在雲端專屬的私人機器上全年無休地執行。免費試用 {trialDays} 天。"
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "你的機器磁碟已使用 {percent}",
+            "canAdd": "已使用 {used} GB，共 {total} GB。請在寫滿前新增儲存空間：磁碟立即擴充，不需重新啟動。",
+            "cannotAdd": "已使用 {used} GB，共 {total} GB。請在寫滿前刪除同事不再需要的檔案。"
+        },
+        "full": {
+            "title": "你的機器磁碟快滿了",
+            "canAdd": "已使用 {used} GB，共 {total} GB。寫滿後，同事將無法儲存工作。新增儲存空間：磁碟立即擴充，不需重新啟動。",
+            "cannotAdd": "已使用 {used} GB，共 {total} GB。寫滿後，同事將無法儲存工作。請刪除他們不再需要的檔案。"
+        },
+        "addStorage": "新增 {gb} GB · {price}/月",
+        "dismiss": "關閉磁碟提醒"
     }
 }

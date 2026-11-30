@@ -245,5 +245,19 @@
     "site": {
         "title": "{brand} | Görevlerinizi yapay zekaya yaptırın, siz uyurken bile",
         "description": "Kütüphaneden çalışmaya hazır bir yapay zeka ajanı seçin veya kendinizinkini oluşturun, araçlarınızı bağlayın; buluttaki size özel makinenizde 7/24 çalışsın. {trialDays} gün ücretsiz deneme."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Makinenizin diski {percent} dolu",
+            "canAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolmadan depolama ekleyin: disk hemen büyür, hiçbir şey yeniden başlamaz.",
+            "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolmadan önce coworker'larınızın artık ihtiyaç duymadığı dosyaları silin."
+        },
+        "full": {
+            "title": "Makinenizin diski neredeyse dolu",
+            "canAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Depolama ekleyin: disk hemen büyür, hiçbir şey yeniden başlamaz.",
+            "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Artık ihtiyaç duymadıkları dosyaları silin."
+        },
+        "addStorage": "{gb} GB ekle · {price}/ay",
+        "dismiss": "Disk uyarısını kapat"
     }
 }

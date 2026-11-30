@@ -294,5 +294,19 @@
     "site": {
         "title": "{brand} | Get your tasks done by AI, even while you sleep",
         "description": "Pick a ready-to-run AI agent from the library or build your own, connect your tools, and it runs 24/7 on your own private machine in the cloud. Free {trialDays}-day trial."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Your machine’s disk is {percent} full",
+            "canAdd": "{used} of {total} GB used. Add storage before it fills up: the disk grows at once, nothing restarts.",
+            "cannotAdd": "{used} of {total} GB used. Delete the files your coworkers no longer need before it fills up."
+        },
+        "full": {
+            "title": "Your machine’s disk is nearly full",
+            "canAdd": "{used} of {total} GB used. Once it is full, your coworkers can no longer save their work. Add storage: the disk grows at once, nothing restarts.",
+            "cannotAdd": "{used} of {total} GB used. Once it is full, your coworkers can no longer save their work. Delete the files they no longer need."
+        },
+        "addStorage": "Add {gb} GB · {price}/mo",
+        "dismiss": "Dismiss the disk warning"
     }
 }

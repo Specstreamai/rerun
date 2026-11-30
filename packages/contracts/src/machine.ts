@@ -67,3 +67,17 @@ export const MACHINE_DISK_FILL_LIMIT = 0.75
 export function fitsOnDisk(usedDiskGib: number | null, diskGib: number): boolean {
     return usedDiskGib === null || usedDiskGib <= diskGib * MACHINE_DISK_FILL_LIMIT
 }
+
+// The share of its disk at which the app tells the workspace its machine is filling up, then nearly
+// full. Measured against the disk the machine has, the system it runs on included.
+export const DISK_ALERT_WARN_SHARE = 0.8
+export const DISK_ALERT_FULL_SHARE = 0.9
+
+export type DiskAlertLevel = 'warn' | 'full'
+
+export function diskAlertLevel(usedDiskGib: number | null, diskGib: number): DiskAlertLevel | null {
+    if (usedDiskGib === null || diskGib <= 0) return null
+    const share = usedDiskGib / diskGib
+    if (share >= DISK_ALERT_FULL_SHARE) return 'full'
+    return share >= DISK_ALERT_WARN_SHARE ? 'warn' : null
+}

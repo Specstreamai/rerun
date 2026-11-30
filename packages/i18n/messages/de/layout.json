@@ -245,5 +245,19 @@
     "site": {
         "title": "{brand} | Lass KI deine Aufgaben erledigen, sogar im Schlaf",
         "description": "Wähle einen startklaren KI-Agenten aus der Bibliothek oder bau deinen eigenen, verbinde deine Tools, und er läuft rund um die Uhr auf deiner eigenen privaten Maschine in der Cloud. {trialDays} Tage gratis testen."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Die Festplatte deiner Maschine ist zu {percent} voll",
+            "canAdd": "{used} von {total} GB belegt. Füge Speicher hinzu, bevor sie voll ist: Die Festplatte wächst sofort, nichts startet neu.",
+            "cannotAdd": "{used} von {total} GB belegt. Lösche die Dateien, die deine Coworker nicht mehr brauchen, bevor sie voll ist."
+        },
+        "full": {
+            "title": "Die Festplatte deiner Maschine ist fast voll",
+            "canAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Füge Speicher hinzu: Die Festplatte wächst sofort, nichts startet neu.",
+            "cannotAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Lösche die Dateien, die sie nicht mehr brauchen."
+        },
+        "addStorage": "{gb} GB hinzufügen · {price}/Monat",
+        "dismiss": "Festplattenwarnung ausblenden"
     }
 }

@@ -11,6 +11,7 @@
 // independent of the subscription.
 
 import { BASE_PLAN, TRIAL_CREDIT_USD, type BillingInterval } from '@rerun/contracts'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
 
 export {
     ADDONS,
@@ -147,6 +148,16 @@ export const ORGANIZATION_PLAN_SLUG = 'organization'
 
 export function isOrganizationPlan(workspace: { plan: string | null } | null | undefined): boolean {
     return workspace?.plan === ORGANIZATION_PLAN_SLUG
+}
+
+// Who the billing dialog sells a storage pack to: a plan past its trial and paid up, or the full
+// lifetime plan on a subscription of its own. A trial, the restricted lifetime plan and the
+// workspace of an organization have nothing to buy one with.
+export function isStoragePackOffered(workspace: { plan: string | null; subscription_status: string | null; organization_id?: string | null }): boolean {
+    if (isManagedWorkspace(workspace) || isOrganizationPlan(workspace)) return false
+    if (workspace.plan === LIFETIME_PLAN_SLUG) return true
+    if (workspace.plan === LIFETIME_RESTRICTED_PLAN_SLUG) return false
+    return workspace.subscription_status === 'active'
 }
 
 export function organizationLimitsToColumns(): WorkspaceLimitColumns {

@@ -245,5 +245,19 @@
     "site": {
         "title": "{brand} | Haz que la IA haga tus tareas, incluso mientras duermes",
         "description": "Elige un agente de IA listo para usar en la biblioteca o crea el tuyo, conecta tus herramientas y funcionará 24/7 en tu propia máquina privada en la nube. Prueba gratuita de {trialDays} días."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "El disco de tu máquina está al {percent}",
+            "canAdd": "{used} de {total} GB usados. Añade almacenamiento antes de que se llene: el disco crece al instante, nada se reinicia.",
+            "cannotAdd": "{used} de {total} GB usados. Borra los archivos que tus coworkers ya no necesitan antes de que se llene."
+        },
+        "full": {
+            "title": "El disco de tu máquina está casi lleno",
+            "canAdd": "{used} de {total} GB usados. Cuando se llene, tus coworkers ya no podrán guardar su trabajo. Añade almacenamiento: el disco crece al instante, nada se reinicia.",
+            "cannotAdd": "{used} de {total} GB usados. Cuando se llene, tus coworkers ya no podrán guardar su trabajo. Borra los archivos que ya no necesitan."
+        },
+        "addStorage": "Añadir {gb} GB · {price}/mes",
+        "dismiss": "Ocultar el aviso de disco"
     }
 }
