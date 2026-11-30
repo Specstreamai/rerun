@@ -2,7 +2,7 @@ import { workspaceActor } from '@/app/api/_auth/access'
 import { MAX_TEXT_WRITE_CHARS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { agentFilesBase, chat as engineChat, createMemory, getAgent, getRun, importSkill, listConnections, listRuns, listSchedules, listSkills, listTriggers, uploadFile, writeFileText } from '@/lib/engine/client'
+import { agentFilesBase, chat as engineChat, createMemory, getAgent, getRun, importSkill, listConnections, listRuns, listSchedules, listSkills, listTriggers, patchAgent, uploadFile, writeFileText } from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 
@@ -336,6 +336,21 @@ describe('dispatchAccountTool', () => {
             vi.mocked(changeAgentHandle).mockResolvedValue({ name: 'Worker A', handle: 'custom_key' })
 
             await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', handle: 'custom_key' })).resolves.toMatchObject({ updated: ['handle'], handle: 'custom_key' })
+        })
+
+        // The engine keeps the current soul when it gets a blank one, so answering `updated: ['soul']`
+        // told the caller it had been erased when nothing had changed (RER-521).
+        it.each(['', '   ', '\n\n'])('refuses update_agent with the blank soul %j and changes nothing', async soul => {
+            await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', soul, name: 'Worker B' })).rejects.toThrow('soul cannot be empty')
+
+            expect(patchAgent).not.toHaveBeenCalled()
+            expect(renameAgent).not.toHaveBeenCalled()
+        })
+
+        it('still sends a written soul to the engine', async () => {
+            await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', soul: '# Scout\n\nFinds leads.' })).resolves.toMatchObject({ updated: ['soul'] })
+
+            expect(patchAgent).toHaveBeenCalledWith(conn, 'engine-own', { soul: '# Scout\n\nFinds leads.' })
         })
 
         it('keeps listing only the config fields of an update that leaves the identity alone', async () => {

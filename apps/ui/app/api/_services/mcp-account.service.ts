@@ -498,6 +498,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
             const agentId = requireString(args.agentId, 'agentId')
             const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
             const soul = typeof args.soul === 'string' ? args.soul : undefined
+            if (soul !== undefined && !soul.trim()) throw new Error('soul cannot be empty. Pass the full new system prompt, or leave soul out to keep the current one.')
 
             // Checked before the rename and the move below: a refused pin or look must leave nothing done.
             const checked = await checkedModelPin(conn, engineAgentId, args)

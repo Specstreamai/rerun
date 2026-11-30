@@ -219,7 +219,7 @@ Updates a coworker. Every field is optional and only what you pass changes.
 </ParamField>
 
 <ParamField body="soul" type="string">
-  Full replacement of the system prompt, in markdown.
+  Full replacement of the system prompt, in markdown. An empty soul, or one made only of spaces, is refused with an error and the current one stays: leave `soul` out to keep it.
 </ParamField>
 
 <ParamField body="description" type="string" />

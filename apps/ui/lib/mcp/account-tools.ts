@@ -188,7 +188,7 @@ const AGENT_TOOL_DEFS = [
                 name: { type: 'string', description: 'New display name. The handle is re-derived from it and @mentions of the old handle are rewritten.' },
                 handle: { type: 'string', description: 'The mention / call key, when it should differ from the one derived from the name. Existing @handle references are rewritten.' },
                 description: { type: 'string' },
-                soul: { type: 'string', description: 'Full replacement of the system prompt, in markdown.' },
+                soul: { type: 'string', description: 'Full replacement of the system prompt, in markdown. An empty soul is refused: leave it out to keep the current one.' },
                 ...MODEL_PIN_PROPERTIES,
                 verbosity: { type: 'string', description: 'How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does.' },
                 tools: {
