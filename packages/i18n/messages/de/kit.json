@@ -104,8 +104,8 @@
         "acceptAll": "Alle akzeptieren",
         "region": "Cookie-Einwilligung",
         "title": "Cookies",
-        "short": "Wir nutzen Analyse-Cookies. <policy>Cookie-Richtlinie</policy>",
-        "long": "Wir nutzen Analyse-Cookies, um zu verstehen, wie {brand} genutzt wird. Cookies, die für deine Anmeldung, den Support-Chat und deine Einstellungen nötig sind, sind immer aktiv. <policy>Cookie-Richtlinie</policy>"
+        "short": "Wir nutzen {ads, select, true {Analyse- und Werbe-Cookies} other {Analyse-Cookies}}. <policy>Cookie-Richtlinie</policy>",
+        "long": "{ads, select, true {Wir nutzen Analyse- und Werbe-Cookies, um zu verstehen, wie {brand} genutzt wird, und um unsere Anzeigen zu messen.} other {Wir nutzen Analyse-Cookies, um zu verstehen, wie {brand} genutzt wird.}} Cookies, die für deine Anmeldung, den Support-Chat und deine Einstellungen nötig sind, sind immer aktiv. <policy>Cookie-Richtlinie</policy>"
     },
     "experts": {
         "wizard": {

@@ -3,7 +3,7 @@
 // lost there is a payout an affiliate never sees. The prefix is `/r` rather than the vendor name so
 // a blocklist has nothing to match on.
 
-import { analyticsAllowed, detectConsentStatus } from './consent.js'
+import { callPixelWhenLoaded } from './pixels.js'
 
 export const AFFILIATE_PROGRAM_ID = 'cmtiy5ghr0015cy8j2yvr4zrf'
 
@@ -108,21 +108,10 @@ declare global {
     }
 }
 
-// The pixel loads `afterInteractive` and the sign-up it has to be told about happens right after a
-// redirect, so the two race. Retried on a short interval instead of fired once at a `window.Affonso`
-// that is not there yet.
-const SIGNUP_RETRY_MS = 250
-const SIGNUP_GIVE_UP_MS = 15_000
-
 // A no-op for a visitor no affiliate sent: the pixel drops the call when it holds no referral.
 export function reportAffiliateSignup(signup: AffiliateSignup): void {
-    if (typeof window === 'undefined') return
-    if (!analyticsAllowed(detectConsentStatus())) return
-
-    const giveUpAt = Date.now() + SIGNUP_GIVE_UP_MS
-    const attempt = () => {
-        if (window.Affonso) return window.Affonso.signup(signup)
-        if (Date.now() < giveUpAt) window.setTimeout(attempt, SIGNUP_RETRY_MS)
-    }
-    attempt()
+    callPixelWhenLoaded(
+        () => window.Affonso,
+        affonso => affonso.signup(signup),
+    )
 }

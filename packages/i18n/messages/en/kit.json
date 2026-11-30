@@ -17,8 +17,8 @@
         "chat.table.more": "Under a kanban column: how many more cards are not shown.",
         "chat.table.rating": "Accessible label of a 5-star rating.",
         "canvas.recenter": "Tooltip of the button that brings the board back to its default view.",
-        "consent.short": "Mobile cookie banner. <policy> wraps a link to the cookie policy page.",
-        "consent.long": "Desktop cookie banner. <policy> wraps a link to the cookie policy page.",
+        "consent.short": "Mobile cookie banner. <policy> wraps a link to the cookie policy page. {ads} is true where an advertising pixel (Meta) also loads.",
+        "consent.long": "Desktop cookie banner. <policy> wraps a link to the cookie policy page. {ads} is true where an advertising pixel (Meta) also loads.",
         "experts.wizard.step": "Small label above the title of each step of the profile wizard.",
         "experts.preview.hire": "Button on an expert's public profile to hire them.",
         "experts.card.status": "Label on a holographic profile card, followed by the profile type (Studio, Freelancer).",
@@ -188,8 +188,8 @@
         "acceptAll": "Accept all",
         "region": "Cookie consent",
         "title": "Cookies",
-        "short": "We use analytics cookies. <policy>Cookie policy</policy>",
-        "long": "We use analytics cookies to understand how {brand} is used. Cookies needed to sign you in, run the support chat and remember your preferences are always on. <policy>Cookie policy</policy>"
+        "short": "We use {ads, select, true {analytics and advertising cookies} other {analytics cookies}}. <policy>Cookie policy</policy>",
+        "long": "{ads, select, true {We use analytics and advertising cookies to understand how {brand} is used and to measure our ads.} other {We use analytics cookies to understand how {brand} is used.}} Cookies needed to sign you in, run the support chat and remember your preferences are always on. <policy>Cookie policy</policy>"
     },
     "experts": {
         "wizard": {

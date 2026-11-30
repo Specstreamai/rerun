@@ -104,8 +104,8 @@
         "acceptAll": "Tout accepter",
         "region": "Consentement aux cookies",
         "title": "Cookies",
-        "short": "Nous utilisons des cookies d'analyse. <policy>Politique de cookies</policy>",
-        "long": "Nous utilisons des cookies d'analyse pour comprendre comment {brand} est utilisé. Les cookies nécessaires pour vous connecter, faire fonctionner le chat d'assistance et retenir vos préférences sont toujours actifs. <policy>Politique de cookies</policy>"
+        "short": "Nous utilisons {ads, select, true {des cookies d'analyse et de publicité} other {des cookies d'analyse}}. <policy>Politique de cookies</policy>",
+        "long": "{ads, select, true {Nous utilisons des cookies d'analyse et de publicité pour comprendre comment {brand} est utilisé et mesurer nos publicités.} other {Nous utilisons des cookies d'analyse pour comprendre comment {brand} est utilisé.}} Les cookies nécessaires pour vous connecter, faire fonctionner le chat d'assistance et retenir vos préférences sont toujours actifs. <policy>Politique de cookies</policy>"
     },
     "experts": {
         "wizard": {

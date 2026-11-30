@@ -104,8 +104,8 @@
         "acceptAll": "Aceptar todo",
         "region": "Consentimiento de cookies",
         "title": "Cookies",
-        "short": "Usamos cookies de analítica. <policy>Política de cookies</policy>",
-        "long": "Usamos cookies de analítica para entender cómo se usa {brand}. Las cookies necesarias para iniciar sesión, hacer funcionar el chat de soporte y recordar tus preferencias siempre están activas. <policy>Política de cookies</policy>"
+        "short": "Usamos {ads, select, true {cookies de analítica y de publicidad} other {cookies de analítica}}. <policy>Política de cookies</policy>",
+        "long": "{ads, select, true {Usamos cookies de analítica y de publicidad para entender cómo se usa {brand} y medir nuestros anuncios.} other {Usamos cookies de analítica para entender cómo se usa {brand}.}} Las cookies necesarias para iniciar sesión, hacer funcionar el chat de soporte y recordar tus preferencias siempre están activas. <policy>Política de cookies</policy>"
     },
     "experts": {
         "wizard": {

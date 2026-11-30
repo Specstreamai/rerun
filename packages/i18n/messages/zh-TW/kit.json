@@ -104,8 +104,8 @@
         "acceptAll": "全部接受",
         "region": "Cookie 同意",
         "title": "Cookie",
-        "short": "我們使用分析用 Cookie。<policy>Cookie 政策</policy>",
-        "long": "我們使用分析用 Cookie 來了解 {brand} 的使用情形。登入、支援聊天及記住您偏好設定所需的 Cookie 一律啟用。<policy>Cookie 政策</policy>"
+        "short": "我們使用{ads, select, true {分析用及廣告用 Cookie} other {分析用 Cookie}}。<policy>Cookie 政策</policy>",
+        "long": "{ads, select, true {我們使用分析用及廣告用 Cookie 來了解 {brand} 的使用情形，並衡量我們的廣告成效。} other {我們使用分析用 Cookie 來了解 {brand} 的使用情形。}}登入、支援聊天及記住您偏好設定所需的 Cookie 一律啟用。<policy>Cookie 政策</policy>"
     },
     "experts": {
         "wizard": {

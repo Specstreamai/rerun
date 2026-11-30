@@ -3,6 +3,7 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { APP_INFO } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS, APP_SLUGS } from '@/lib/apps/types'
+import { reportAdConversion } from '@rerun/contracts'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
 import { useLocale, useTranslations } from 'next-intl'
@@ -128,6 +129,9 @@ export function CheckoutDialog({
     const finish = async (outcome: Done) => {
         // The stopped task picks back up behind the dialog, whether it is then closed or clicked through.
         if (outcome === 'paid') upgrade?.onPaid?.()
+        // The base plan only: what the ad bought is the subscription, not the add-ons picked with it.
+        if (outcome === 'paid') reportAdConversion({ event: 'Subscribe', value: planPriceCents(ZERO_QUANTITIES, interval) / 100, currency: 'USD' })
+        if (outcome === 'trial_started') reportAdConversion({ event: 'StartTrial' })
         await refreshWorkspace()
         onChanged()
         // Arrived on a template or a shared coworker: the column installs it the moment the plan is

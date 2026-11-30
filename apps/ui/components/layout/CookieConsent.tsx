@@ -19,6 +19,7 @@ export function CookieConsent() {
     return (
         <CookieBanner
             policyHref={landingUrl('/cookies')}
+            ads={RERUN_CLOUD}
             onGrant={startAppAnalytics}
             onRevoke={stopAppAnalytics}
         />

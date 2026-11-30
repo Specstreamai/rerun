@@ -10,6 +10,8 @@ import { useKitTranslations } from '../locale'
 
 type CookieBannerProps = {
     policyHref: string
+    // Where an advertising pixel loads (Rerun Cloud), the banner has to say so.
+    ads?: boolean
     onGrant: () => void
     onRevoke?: () => void
     className?: string
@@ -23,7 +25,7 @@ const CONSENT_INSET = '--consent-inset'
 // a bottom sheet owns that same corner of the screen there.
 // Both layouts carry `pointer-events-auto`: an open Radix modal puts `pointer-events: none` on
 // <body>, which the banner would otherwise inherit, leaving its buttons dead.
-export function CookieBanner({ policyHref, onGrant, onRevoke, className }: CookieBannerProps) {
+export function CookieBanner({ policyHref, ads = false, onGrant, onRevoke, className }: CookieBannerProps) {
     const t = useKitTranslations()
     // Decided in an effect and never during the render: the landing is prerendered and served from
     // a CDN, so a banner rendered from the status would ship in the static HTML of every visitor.
@@ -118,7 +120,7 @@ export function CookieBanner({ policyHref, onGrant, onRevoke, className }: Cooki
             >
                 <Icon size="xs" icon={Cookie} />
                 <p className="min-w-0 flex-1 text-xs leading-snug text-muted-foreground">
-                    {t.rich('consent.short', { policy })}
+                    {t.rich('consent.short', { policy, ads: String(ads) })}
                 </p>
                 <div className="flex shrink-0 gap-2">{actions}</div>
             </div>
@@ -143,7 +145,7 @@ export function CookieBanner({ policyHref, onGrant, onRevoke, className }: Cooki
             </div>
             <div className="flex flex-col gap-3 px-4 pt-1 pb-4">
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                    {t.rich('consent.long', { policy })}
+                    {t.rich('consent.long', { policy, ads: String(ads) })}
                 </p>
                 <div className="flex gap-2">{actions}</div>
             </div>

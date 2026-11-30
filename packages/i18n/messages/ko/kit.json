@@ -104,8 +104,8 @@
         "acceptAll": "모두 허용",
         "region": "쿠키 동의",
         "title": "쿠키",
-        "short": "분석 쿠키를 사용해요. <policy>쿠키 정책</policy>",
-        "long": "{brand} 이용 방식을 파악하기 위해 분석 쿠키를 사용해요. 로그인, 지원 채팅, 환경설정 저장에 필요한 쿠키는 항상 켜져 있어요. <policy>쿠키 정책</policy>"
+        "short": "{ads, select, true {분석 및 광고 쿠키를} other {분석 쿠키를}} 사용해요. <policy>쿠키 정책</policy>",
+        "long": "{ads, select, true {{brand} 이용 방식을 파악하고 광고 성과를 측정하기 위해 분석 및 광고 쿠키를 사용해요.} other {{brand} 이용 방식을 파악하기 위해 분석 쿠키를 사용해요.}} 로그인, 지원 채팅, 환경설정 저장에 필요한 쿠키는 항상 켜져 있어요. <policy>쿠키 정책</policy>"
     },
     "experts": {
         "wizard": {
