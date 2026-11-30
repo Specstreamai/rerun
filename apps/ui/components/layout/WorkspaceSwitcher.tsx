@@ -360,7 +360,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             )}
             <WhatsNewMenuItem />
             {!workspace.is_sandbox && appsInMenu.length > 0 && <AppsMenuSection apps={appsInMenu} onOpen={slug => openApp(slug)} />}
-            <OrganizationMenuItem />
+            <OrganizationMenuItem offer={!managed && !workspace.is_sandbox} />
         </>
     )
 

@@ -10,7 +10,8 @@
         "reserve": "{amount} <hint>보유</hint>",
         "account": "내 계정",
         "switch": "{name}, 워크스페이스 변경",
-        "alerts": "{count, plural, other {#건 확인 필요}}"
+        "alerts": "{count, plural, other {#건 확인 필요}}",
+        "offer": "White label"
     },
     "suspended": {
         "title": "이 조직은 정지되었어요",
@@ -457,5 +458,79 @@
             "vega": "이번 주 새 리드 4명."
         },
         "signIn": "{name}에 로그인"
+    },
+    "start": {
+        "title": "White label",
+        "close": "닫기",
+        "question": "조직 열기",
+        "lead": "내 브랜드로 AI 동료를 고객에게 판매하세요. 내 로고, 내 주소, 고객마다 워크스페이스와 머신 하나씩.",
+        "name": "조직 이름",
+        "namePlaceholder": "Nordlys Studio",
+        "nameHelper": "고객이 제품을 부르는 이름이에요.",
+        "nameInvalid": "1자에서 {max}자까지 입력하세요. '{' '}' < > # | 문자는 쓸 수 없어요.",
+        "slug": "주소",
+        "slugHelper": "고객이 로그인하는 곳이에요. 나중에 내 도메인을 연결할 수 있어요.",
+        "slugStates": {
+            "checking": "확인 중…",
+            "available": "사용 가능",
+            "taken": "이미 사용 중",
+            "reserved": "예약된 주소예요",
+            "invalid": "소문자, 숫자, 하이픈 한 개씩으로 3자에서 40자"
+        },
+        "workspaces": "고객 워크스페이스",
+        "workspacesHelper": "{min}개에서 {max}개까지. 보관된 워크스페이스는 세지 않아요.",
+        "fewer": "워크스페이스 하나 줄이기",
+        "more": "워크스페이스 하나 늘리기",
+        "stops": "자주 쓰는 수",
+        "moreThanMax": "{max}개가 넘나요? <call>팀에 문의하세요</call>.",
+        "terms": "사업체를 대표하여 <terms>이용약관</terms>과 <partner>화이트 라벨 파트너 약관</partner>에 동의합니다.",
+        "submit": "결제로 계속",
+        "missing": {
+            "name": "조직 이름을 입력하세요",
+            "slug": "사용 가능한 주소를 선택하세요",
+            "terms": "약관에 동의하세요"
+        },
+        "canceled": {
+            "title": "결제가 취소됐어요",
+            "description": "청구된 금액은 없어요. 선택한 내용은 그대로 남아 있어요."
+        },
+        "signedInAs": "{email} 계정으로 로그인됨",
+        "summary": {
+            "title": "내 요금제",
+            "perWorkspace": "워크스페이스당",
+            "perMonth": "/ 월",
+            "save": "{percent} 할인",
+            "line": "워크스페이스 {count, plural, other {#개}} × {price}",
+            "total": "월 합계",
+            "terms": "미국 달러로 매월 청구되며 세금은 별도예요. 무료 체험은 없고 첫 달은 오늘 결제돼요. 언제든 취소할 수 있어요.",
+            "included": {
+                "brand": "내 로고, 내 색상, 내 도메인",
+                "clients": "고객마다 워크스페이스와 전용 머신 하나",
+                "team": "모든 고객 워크스페이스에 내 팀 참여, 고객에게는 보이지 않아요",
+                "credit": "모델 크레딧은 $20부터 별도 구매"
+            }
+        },
+        "owned": {
+            "title": "이미 {name}을 운영 중이에요",
+            "description": "콘솔에서 키워 보세요. 워크스페이스 추가, 고객용 크레딧, 브랜드, 팀 관리까지 할 수 있어요.",
+            "open": "콘솔 열기"
+        }
+    },
+    "startDone": {
+        "title": "조직을 여는 중",
+        "pending": "결제가 완료됐어요. 몇 초 안에 조직이 열려요.",
+        "slow": {
+            "title": "평소보다 오래 걸리고 있어요",
+            "description": "결제는 안전하고 조직은 자동으로 열려요. 준비되면 이메일로 알려 드리고, <contact>문의</contact>도 할 수 있어요."
+        },
+        "failed": {
+            "title": "지금은 조직을 확인할 수 없어요",
+            "description": "결제는 안전해요. 잠시 후 이 페이지를 새로고침하거나 <contact>문의</contact>해 주세요."
+        },
+        "canceled": {
+            "title": "결제가 취소됐어요",
+            "description": "청구된 금액은 없어요.",
+            "back": "양식으로 돌아가기"
+        }
     }
 }

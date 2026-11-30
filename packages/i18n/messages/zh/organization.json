@@ -10,7 +10,8 @@
         "reserve": "{amount} <hint>储备积分</hint>",
         "account": "您的账号",
         "switch": "{name}，切换工作区",
-        "alerts": "{count, plural, other {# 项需要您处理}}"
+        "alerts": "{count, plural, other {# 项需要您处理}}",
+        "offer": "白标"
     },
     "suspended": {
         "title": "此组织已被暂停",
@@ -457,5 +458,79 @@
             "vega": "本周有四位新的潜在客户。"
         },
         "signIn": "登录 {name}"
+    },
+    "start": {
+        "title": "白标",
+        "close": "关闭",
+        "question": "开通您的组织",
+        "lead": "以您自己的品牌向客户转售 AI 同事：您的标志、您的地址，每个客户一个工作区和一台机器。",
+        "name": "组织名称",
+        "namePlaceholder": "Nordlys Studio",
+        "nameHelper": "您的客户对产品的称呼。",
+        "nameInvalid": "请使用 1 至 {max} 个字符，不含 '{' '}' < > # 或 |。",
+        "slug": "地址",
+        "slugHelper": "您的客户登录的地方。稍后可以绑定您自己的域名。",
+        "slugStates": {
+            "checking": "检查中…",
+            "available": "可用",
+            "taken": "已被占用",
+            "reserved": "此地址已被保留",
+            "invalid": "3 至 40 个小写字母、数字和单个短横线"
+        },
+        "workspaces": "客户工作区",
+        "workspacesHelper": "{min} 至 {max} 个。已归档的工作区不计入。",
+        "fewer": "减少一个工作区",
+        "more": "增加一个工作区",
+        "stops": "常用数量",
+        "moreThanMax": "超过 {max} 个？<call>联系我们的团队</call>。",
+        "terms": "我代表我的企业接受<terms>服务条款</terms>和<partner>白标合作伙伴条款</partner>。",
+        "submit": "继续付款",
+        "missing": {
+            "name": "请为您的组织命名",
+            "slug": "请选择一个可用的地址",
+            "terms": "请接受条款"
+        },
+        "canceled": {
+            "title": "付款已取消",
+            "description": "未扣任何款项。您的选择仍然保留。"
+        },
+        "signedInAs": "已登录为 {email}",
+        "summary": {
+            "title": "您的方案",
+            "perWorkspace": "每个工作区",
+            "perMonth": "/ 月",
+            "save": "优惠 {percent}",
+            "line": "{count, plural, other {# 个工作区}} × {price}",
+            "total": "每月合计",
+            "terms": "按月以美元计费，不含税。无免费试用：首月费用今天扣取。随时可取消。",
+            "included": {
+                "brand": "您的标志、您的品牌色和您自己的域名",
+                "clients": "每个客户一个工作区和一台专属机器",
+                "team": "您的团队可进入每个客户工作区，客户看不到",
+                "credit": "模型积分单独购买，$20 起"
+            }
+        },
+        "owned": {
+            "title": "您已经在运营 {name}",
+            "description": "在其控制台中扩容：更多工作区、为客户购买积分、管理您的品牌和团队。",
+            "open": "打开控制台"
+        }
+    },
+    "startDone": {
+        "title": "正在开通您的组织",
+        "pending": "您的付款已成功。您的组织将在几秒钟内开通。",
+        "slow": {
+            "title": "耗时比平时更长",
+            "description": "您的付款是安全的，您的组织会自动开通。开通后我们会发邮件通知您，您也可以<contact>联系我们</contact>。"
+        },
+        "failed": {
+            "title": "暂时无法检查您的组织",
+            "description": "您的付款是安全的。请稍后刷新此页面，或<contact>联系我们</contact>。"
+        },
+        "canceled": {
+            "title": "付款已取消",
+            "description": "未扣任何款项。",
+            "back": "返回表单"
+        }
     }
 }

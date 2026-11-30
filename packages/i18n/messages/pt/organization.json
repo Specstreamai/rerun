@@ -10,7 +10,8 @@
         "reserve": "{amount} <hint>em reserva</hint>",
         "account": "Sua conta",
         "switch": "{name}, trocar de workspace",
-        "alerts": "{count, plural, one {# precisa de você} other {# precisam de você}}"
+        "alerts": "{count, plural, one {# precisa de você} other {# precisam de você}}",
+        "offer": "White label"
     },
     "suspended": {
         "title": "Esta organização está suspensa",
@@ -457,5 +458,79 @@
             "vega": "Quatro novos leads esta semana."
         },
         "signIn": "Entrar em {name}"
+    },
+    "start": {
+        "title": "White label",
+        "close": "Fechar",
+        "question": "Abra sua organização",
+        "lead": "Revenda coworkers de IA aos seus clientes com a sua marca: seu logo, seu endereço, um workspace e uma máquina por cliente.",
+        "name": "Nome da organização",
+        "namePlaceholder": "Nordlys Studio",
+        "nameHelper": "Como seus clientes chamam o produto.",
+        "nameInvalid": "Use de 1 a {max} caracteres, sem '{' '}' < > # ou |.",
+        "slug": "Endereço",
+        "slugHelper": "Onde seus clientes entram. Você pode conectar seu próprio domínio depois.",
+        "slugStates": {
+            "checking": "Verificando…",
+            "available": "Disponível",
+            "taken": "Já em uso",
+            "reserved": "Este endereço é reservado",
+            "invalid": "3 a 40 letras minúsculas, números e hífens simples"
+        },
+        "workspaces": "Workspaces de clientes",
+        "workspacesHelper": "De {min} a {max}. Workspaces arquivados não contam.",
+        "fewer": "Um workspace a menos",
+        "more": "Um workspace a mais",
+        "stops": "Quantidades comuns",
+        "moreThanMax": "Mais de {max}? <call>Fale com nossa equipe</call>.",
+        "terms": "Aceito os <terms>Termos de Serviço</terms> e os <partner>Termos de Parceiro White Label</partner> em nome da minha empresa.",
+        "submit": "Continuar para o pagamento",
+        "missing": {
+            "name": "Dê um nome à sua organização",
+            "slug": "Escolha um endereço disponível",
+            "terms": "Aceite os termos"
+        },
+        "canceled": {
+            "title": "Pagamento cancelado",
+            "description": "Nada foi cobrado. Suas escolhas continuam aqui."
+        },
+        "signedInAs": "Conectado como {email}",
+        "summary": {
+            "title": "Seu plano",
+            "perWorkspace": "Por workspace",
+            "perMonth": "/ mês",
+            "save": "{percent} de desconto",
+            "line": "{count, plural, one {# workspace} other {# workspaces}} × {price}",
+            "total": "Total por mês",
+            "terms": "Cobrança mensal em dólares americanos, sem impostos. Sem teste grátis: o primeiro mês é cobrado hoje. Cancele quando quiser.",
+            "included": {
+                "brand": "Seu logo, sua cor e seu próprio domínio",
+                "clients": "Um workspace e uma máquina privada por cliente",
+                "team": "Sua equipe em cada workspace de cliente, invisível para ele",
+                "credit": "Crédito de modelos comprado à parte, a partir de $20"
+            }
+        },
+        "owned": {
+            "title": "Você já tem {name}",
+            "description": "Faça-a crescer pelo console: mais workspaces, crédito para seus clientes, sua marca e sua equipe.",
+            "open": "Abrir o console"
+        }
+    },
+    "startDone": {
+        "title": "Abrindo sua organização",
+        "pending": "Seu pagamento foi aprovado. Sua organização abre em alguns segundos.",
+        "slow": {
+            "title": "Está demorando mais que o normal",
+            "description": "Seu pagamento está seguro e sua organização vai abrir sozinha. Avisamos por e-mail quando estiver pronta, ou <contact>escreva para nós</contact>."
+        },
+        "failed": {
+            "title": "Não conseguimos verificar sua organização agora",
+            "description": "Seu pagamento está seguro. Recarregue esta página em instantes, ou <contact>escreva para nós</contact>."
+        },
+        "canceled": {
+            "title": "Pagamento cancelado",
+            "description": "Nada foi cobrado.",
+            "back": "Voltar ao formulário"
+        }
     }
 }

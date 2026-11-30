@@ -10,7 +10,8 @@
         "reserve": "{amount} <hint>儲備中</hint>",
         "account": "您的帳號",
         "switch": "{name}，切換工作區",
-        "alerts": "{count, plural, other {# 項需要您處理}}"
+        "alerts": "{count, plural, other {# 項需要您處理}}",
+        "offer": "White Label"
     },
     "suspended": {
         "title": "此組織已停權",
@@ -457,5 +458,79 @@
             "vega": "本週有四位新的潛在客戶。"
         },
         "signIn": "登入 {name}"
+    },
+    "start": {
+        "title": "White Label",
+        "close": "關閉",
+        "question": "開啟您的組織",
+        "lead": "以您自己的品牌向客戶轉售 AI 同事：您的標誌、您的網址，每位客戶一個工作區與一台機器。",
+        "name": "組織名稱",
+        "namePlaceholder": "Nordlys Studio",
+        "nameHelper": "您的客戶如何稱呼這個產品。",
+        "nameInvalid": "請使用 1 至 {max} 個字元，不可包含 '{' '}' < > # 或 |。",
+        "slug": "網址",
+        "slugHelper": "您的客戶登入的位置。之後可連結您自己的網域。",
+        "slugStates": {
+            "checking": "檢查中…",
+            "available": "可使用",
+            "taken": "已被使用",
+            "reserved": "此網址已被保留",
+            "invalid": "3 至 40 個小寫字母、數字與單一連字號"
+        },
+        "workspaces": "客戶工作區",
+        "workspacesHelper": "{min} 至 {max} 個。已封存的工作區不計入。",
+        "fewer": "減少一個工作區",
+        "more": "增加一個工作區",
+        "stops": "常見數量",
+        "moreThanMax": "超過 {max} 個？<call>與我們的團隊聯絡</call>。",
+        "terms": "我代表我的企業接受<terms>服務條款</terms>與 <partner>White Label 合作夥伴條款</partner>。",
+        "submit": "前往付款",
+        "missing": {
+            "name": "請為您的組織命名",
+            "slug": "請選擇一個可使用的網址",
+            "terms": "請接受條款"
+        },
+        "canceled": {
+            "title": "付款已取消",
+            "description": "尚未扣款。您的選擇仍保留在這裡。"
+        },
+        "signedInAs": "已以 {email} 登入",
+        "summary": {
+            "title": "您的方案",
+            "perWorkspace": "每個工作區",
+            "perMonth": "／月",
+            "save": "折扣 {percent}",
+            "line": "{count, plural, other {# 個工作區}} × {price}",
+            "total": "每月總計",
+            "terms": "以美元按月計費，不含稅。無免費試用：首月費用今天扣款。可隨時取消。",
+            "included": {
+                "brand": "您的標誌、您的品牌色與您自己的網域",
+                "clients": "每位客戶一個工作區與一台專屬機器",
+                "team": "您的團隊可進入每個客戶工作區，客戶看不到",
+                "credit": "另行購買的模型點數，$20 起"
+            }
+        },
+        "owned": {
+            "title": "您已經在經營 {name}",
+            "description": "從其主控台擴充：更多工作區、客戶的點數、您的品牌與您的團隊。",
+            "open": "開啟主控台"
+        }
+    },
+    "startDone": {
+        "title": "正在開啟您的組織",
+        "pending": "您的付款已完成。您的組織將在幾秒內開通。",
+        "slow": {
+            "title": "花的時間比平常久",
+            "description": "您的付款安全無虞，組織會自動開通。準備好時我們會寄信通知您，也可以<contact>與我們聯絡</contact>。"
+        },
+        "failed": {
+            "title": "目前無法檢查您的組織",
+            "description": "您的付款安全無虞。請稍後重新整理此頁面，或<contact>與我們聯絡</contact>。"
+        },
+        "canceled": {
+            "title": "付款已取消",
+            "description": "尚未扣款。",
+            "back": "返回表單"
+        }
     }
 }

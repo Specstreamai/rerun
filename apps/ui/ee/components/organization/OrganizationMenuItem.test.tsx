@@ -1,15 +1,24 @@
 // @vitest-environment happy-dom
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ inTeam: vi.fn(), user: { id: 'u1' } as { id: string } | null }))
 vi.mock('@/ee/actions/organization-entry.actions', () => ({ inOrganizationTeamAction: mocks.inTeam }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: mocks.user }) }))
+vi.mock('@/components/brand/BrandProvider', async () => {
+    const { RERUN_BRAND } = await import('@rerun/contracts')
+    return { useBrand: () => RERUN_BRAND }
+})
 vi.mock('@/components/ui/dropdown-menu', () => ({ DropdownMenuItem: ({ children }: { children: React.ReactNode }) => <div role="menuitem">{children}</div> }))
 
 let container: HTMLDivElement
 let root: Root
+
+// The first import transforms the whole graph, seconds on a loaded machine: paid here, not by a test.
+beforeAll(async () => {
+    await import('./OrganizationMenuItem')
+}, 60_000)
 
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -27,9 +36,9 @@ afterEach(() => {
     container.remove()
 })
 
-async function openMenu() {
+async function openMenu(offer = false) {
     const { OrganizationMenuItem } = await import('./OrganizationMenuItem')
-    await act(async () => root.render(<OrganizationMenuItem key={Math.random()} />))
+    await act(async () => root.render(<OrganizationMenuItem key={Math.random()} offer={offer} />))
 }
 
 describe('OrganizationMenuItem', () => {
@@ -65,5 +74,18 @@ describe('OrganizationMenuItem', () => {
         await openMenu()
         expect(container.innerHTML).toBe('')
         expect(localStorage.getItem('rerun:organization-team:u1')).toBeNull()
+    })
+
+    it('offers the white label to anyone else, in a workspace of their own, once the server answered', async () => {
+        mocks.inTeam.mockResolvedValue(false)
+        await openMenu(true)
+        expect(container.querySelector('a')?.getAttribute('href')).toBe('/organization/start')
+        expect(container.textContent).toBe('White label')
+    })
+
+    it('never offers it inside a workspace an organization runs', async () => {
+        mocks.inTeam.mockResolvedValue(false)
+        await openMenu(false)
+        expect(container.innerHTML).toBe('')
     })
 })

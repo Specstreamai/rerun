@@ -10,7 +10,8 @@
         "reserve": "{amount} <hint>rezervde</hint>",
         "account": "Hesabınız",
         "switch": "{name}, çalışma alanını değiştir",
-        "alerts": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}"
+        "alerts": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}",
+        "offer": "White label"
     },
     "suspended": {
         "title": "Bu kuruluş askıya alındı",
@@ -457,5 +458,79 @@
             "vega": "Bu hafta dört yeni müşteri adayı."
         },
         "signIn": "{name} hesabınızda oturum açın"
+    },
+    "start": {
+        "title": "White label",
+        "close": "Kapat",
+        "question": "Kuruluşunuzu açın",
+        "lead": "Yapay zekâ coworker'larını kendi markanızla müşterilerinize satın: logonuz, adresiniz, her müşteri için bir çalışma alanı ve bir makine.",
+        "name": "Kuruluş adı",
+        "namePlaceholder": "Nordlys Studio",
+        "nameHelper": "Müşterilerinizin ürüne verdiği ad.",
+        "nameInvalid": "1 ile {max} karakter arasında, '{' '}' < > # veya | olmadan yazın.",
+        "slug": "Adres",
+        "slugHelper": "Müşterilerinizin giriş yaptığı yer. Kendi alan adınızı daha sonra bağlayabilirsiniz.",
+        "slugStates": {
+            "checking": "Kontrol ediliyor…",
+            "available": "Uygun",
+            "taken": "Zaten alınmış",
+            "reserved": "Bu adres ayrılmış",
+            "invalid": "3 ile 40 arasında küçük harf, rakam ve tek tireler"
+        },
+        "workspaces": "Müşteri çalışma alanları",
+        "workspacesHelper": "{min} ile {max} arasında. Arşivlenen çalışma alanları sayılmaz.",
+        "fewer": "Bir çalışma alanı daha az",
+        "more": "Bir çalışma alanı daha fazla",
+        "stops": "Yaygın sayılar",
+        "moreThanMax": "{max} üzerinde mi? <call>Ekibimizle görüşün</call>.",
+        "terms": "İşletmem adına <terms>Hizmet Şartları</terms>'nı ve <partner>White Label Ortak Şartları</partner>'nı kabul ediyorum.",
+        "submit": "Ödemeye geç",
+        "missing": {
+            "name": "Kuruluşunuza bir ad verin",
+            "slug": "Uygun bir adres seçin",
+            "terms": "Şartları kabul edin"
+        },
+        "canceled": {
+            "title": "Ödeme iptal edildi",
+            "description": "Hiçbir şey tahsil edilmedi. Seçimleriniz burada duruyor."
+        },
+        "signedInAs": "{email} olarak giriş yapıldı",
+        "summary": {
+            "title": "Planınız",
+            "perWorkspace": "Çalışma alanı başına",
+            "perMonth": "/ ay",
+            "save": "{percent} indirim",
+            "line": "{count, plural, one {# çalışma alanı} other {# çalışma alanı}} × {price}",
+            "total": "Aylık toplam",
+            "terms": "ABD doları cinsinden aylık faturalandırılır, vergiler hariç. Ücretsiz deneme yok: ilk ay bugün tahsil edilir. İstediğiniz zaman iptal edin.",
+            "included": {
+                "brand": "Logonuz, renginiz ve kendi alan adınız",
+                "clients": "Her müşteri için bir çalışma alanı ve özel bir makine",
+                "team": "Ekibiniz her müşteri çalışma alanında, onlara görünmeden",
+                "credit": "Model kredisi ayrıca satın alınır, 20 $'dan başlayarak"
+            }
+        },
+        "owned": {
+            "title": "Zaten {name} yönetiyorsunuz",
+            "description": "Konsolundan büyütün: daha fazla çalışma alanı, müşterileriniz için kredi, markanız ve ekibiniz.",
+            "open": "Konsolu aç"
+        }
+    },
+    "startDone": {
+        "title": "Kuruluşunuz açılıyor",
+        "pending": "Ödemeniz alındı. Kuruluşunuz birkaç saniye içinde açılacak.",
+        "slow": {
+            "title": "Bu her zamankinden uzun sürüyor",
+            "description": "Ödemeniz güvende ve kuruluşunuz kendiliğinden açılacak. Hazır olduğunda size e-posta göndeririz ya da <contact>bize yazın</contact>."
+        },
+        "failed": {
+            "title": "Kuruluşunuzu şu an kontrol edemiyoruz",
+            "description": "Ödemeniz güvende. Biraz sonra bu sayfayı yenileyin ya da <contact>bize yazın</contact>."
+        },
+        "canceled": {
+            "title": "Ödeme iptal edildi",
+            "description": "Hiçbir şey tahsil edilmedi.",
+            "back": "Forma dön"
+        }
     }
 }

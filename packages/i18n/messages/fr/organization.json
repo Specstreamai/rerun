@@ -10,7 +10,8 @@
         "reserve": "{amount} <hint>en réserve</hint>",
         "account": "Votre compte",
         "switch": "{name}, changer de workspace",
-        "alerts": "{count, plural, one {# a besoin de vous} other {# ont besoin de vous}}"
+        "alerts": "{count, plural, one {# a besoin de vous} other {# ont besoin de vous}}",
+        "offer": "White label"
     },
     "suspended": {
         "title": "Cette organisation est suspendue",
@@ -457,5 +458,79 @@
             "vega": "Quatre nouveaux leads cette semaine."
         },
         "signIn": "Se connecter à {name}"
+    },
+    "start": {
+        "title": "White label",
+        "close": "Fermer",
+        "question": "Ouvrez votre organisation",
+        "lead": "Revendez des coworkers IA à vos clients sous votre propre marque : votre logo, votre adresse, un workspace et une machine par client.",
+        "name": "Nom de l’organisation",
+        "namePlaceholder": "Nordlys Studio",
+        "nameHelper": "Le nom que vos clients donnent au produit.",
+        "nameInvalid": "Saisissez de 1 à {max} caractères, sans '{' '}' < > # ni |.",
+        "slug": "Adresse",
+        "slugHelper": "L’endroit où vos clients se connectent. Vous pourrez connecter votre propre domaine plus tard.",
+        "slugStates": {
+            "checking": "Vérification…",
+            "available": "Disponible",
+            "taken": "Déjà prise",
+            "reserved": "Cette adresse est réservée",
+            "invalid": "3 à 40 lettres minuscules, chiffres et tirets simples"
+        },
+        "workspaces": "Workspaces clients",
+        "workspacesHelper": "De {min} à {max}. Les workspaces archivés ne comptent pas.",
+        "fewer": "Un workspace de moins",
+        "more": "Un workspace de plus",
+        "stops": "Nombres courants",
+        "moreThanMax": "Plus de {max} ? <call>Parlez à notre équipe</call>.",
+        "terms": "J’accepte les <terms>Conditions d’utilisation</terms> et les <partner>Conditions du partenaire White Label</partner> au nom de mon entreprise.",
+        "submit": "Passer au paiement",
+        "missing": {
+            "name": "Nommez votre organisation",
+            "slug": "Choisissez une adresse disponible",
+            "terms": "Acceptez les conditions"
+        },
+        "canceled": {
+            "title": "Paiement annulé",
+            "description": "Rien n’a été débité. Vos choix sont toujours là."
+        },
+        "signedInAs": "Connecté en tant que {email}",
+        "summary": {
+            "title": "Votre offre",
+            "perWorkspace": "Par workspace",
+            "perMonth": "/ mois",
+            "save": "{percent} de réduction",
+            "line": "{count, plural, one {# workspace} other {# workspaces}} × {price}",
+            "total": "Total par mois",
+            "terms": "Facturé chaque mois en dollars américains, hors taxes. Pas d’essai gratuit : le premier mois est débité aujourd’hui. Résiliable à tout moment.",
+            "included": {
+                "brand": "Votre logo, votre couleur et votre propre domaine",
+                "clients": "Un workspace et une machine privée par client",
+                "team": "Votre équipe dans chaque workspace client, invisible pour eux",
+                "credit": "Crédit de modèles acheté à part, dès $20"
+            }
+        },
+        "owned": {
+            "title": "Vous gérez déjà {name}",
+            "description": "Faites-la grandir depuis sa console : plus de workspaces, du crédit pour vos clients, votre marque et votre équipe.",
+            "open": "Ouvrir la console"
+        }
+    },
+    "startDone": {
+        "title": "Ouverture de votre organisation",
+        "pending": "Votre paiement est passé. Votre organisation s’ouvre dans quelques secondes.",
+        "slow": {
+            "title": "Cela prend plus de temps que prévu",
+            "description": "Votre paiement est bien enregistré et votre organisation s’ouvrira toute seule. Nous vous écrivons dès qu’elle est prête, ou <contact>écrivez-nous</contact>."
+        },
+        "failed": {
+            "title": "Impossible de vérifier votre organisation pour le moment",
+            "description": "Votre paiement est bien enregistré. Rechargez cette page dans un instant, ou <contact>écrivez-nous</contact>."
+        },
+        "canceled": {
+            "title": "Paiement annulé",
+            "description": "Rien n’a été débité.",
+            "back": "Retour au formulaire"
+        }
     }
 }

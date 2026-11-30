@@ -10,7 +10,8 @@
         "reserve": "{amount} <hint>in Reserve</hint>",
         "account": "Dein Konto",
         "switch": "{name}, Workspace wechseln",
-        "alerts": "{count, plural, one {# braucht dich} other {# brauchen dich}}"
+        "alerts": "{count, plural, one {# braucht dich} other {# brauchen dich}}",
+        "offer": "White Label"
     },
     "suspended": {
         "title": "Diese Organisation ist gesperrt",
@@ -457,5 +458,79 @@
             "vega": "Vier neue Leads diese Woche."
         },
         "signIn": "Bei {name} anmelden"
+    },
+    "start": {
+        "title": "White Label",
+        "close": "Schließen",
+        "question": "Eröffne deine Organisation",
+        "lead": "Verkaufe KI-Coworker unter deiner eigenen Marke an deine Kunden: dein Logo, deine Adresse, ein Workspace und eine Maschine pro Kunde.",
+        "name": "Name der Organisation",
+        "namePlaceholder": "Nordlys Studio",
+        "nameHelper": "So nennen deine Kunden das Produkt.",
+        "nameInvalid": "Verwende 1 bis {max} Zeichen, ohne '{' '}' < > # oder |.",
+        "slug": "Adresse",
+        "slugHelper": "Hier melden sich deine Kunden an. Eine eigene Domain kannst du später verbinden.",
+        "slugStates": {
+            "checking": "Wird geprüft…",
+            "available": "Verfügbar",
+            "taken": "Bereits vergeben",
+            "reserved": "Diese Adresse ist reserviert",
+            "invalid": "3 bis 40 Kleinbuchstaben, Ziffern und einzelne Bindestriche"
+        },
+        "workspaces": "Kunden-Workspaces",
+        "workspacesHelper": "Von {min} bis {max}. Archivierte Workspaces zählen nicht.",
+        "fewer": "Einen Workspace weniger",
+        "more": "Einen Workspace mehr",
+        "stops": "Gängige Anzahlen",
+        "moreThanMax": "Mehr als {max}? <call>Sprich mit unserem Team</call>.",
+        "terms": "Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <partner>White-Label-Partnerbedingungen</partner> im Namen meines Unternehmens.",
+        "submit": "Weiter zur Zahlung",
+        "missing": {
+            "name": "Gib deiner Organisation einen Namen",
+            "slug": "Wähle eine verfügbare Adresse",
+            "terms": "Akzeptiere die Bedingungen"
+        },
+        "canceled": {
+            "title": "Zahlung abgebrochen",
+            "description": "Es wurde nichts abgebucht. Deine Eingaben sind noch da."
+        },
+        "signedInAs": "Angemeldet als {email}",
+        "summary": {
+            "title": "Dein Tarif",
+            "perWorkspace": "Pro Workspace",
+            "perMonth": "/ Monat",
+            "save": "{percent} Rabatt",
+            "line": "{count, plural, one {# Workspace} other {# Workspaces}} × {price}",
+            "total": "Gesamt pro Monat",
+            "terms": "Monatliche Abrechnung in US-Dollar, zzgl. Steuern. Keine kostenlose Testphase: Der erste Monat wird heute berechnet. Jederzeit kündbar.",
+            "included": {
+                "brand": "Dein Logo, deine Farbe und deine eigene Domain",
+                "clients": "Ein Workspace und eine private Maschine pro Kunde",
+                "team": "Dein Team in jedem Kunden-Workspace, für Kunden unsichtbar",
+                "credit": "Modell-Guthaben separat, ab $20"
+            }
+        },
+        "owned": {
+            "title": "Du betreibst bereits {name}",
+            "description": "Baue es über die Konsole aus: mehr Workspaces, Guthaben für deine Kunden, deine Marke und dein Team.",
+            "open": "Konsole öffnen"
+        }
+    },
+    "startDone": {
+        "title": "Deine Organisation wird eröffnet",
+        "pending": "Deine Zahlung ist durchgegangen. Deine Organisation öffnet in wenigen Sekunden.",
+        "slow": {
+            "title": "Das dauert länger als sonst",
+            "description": "Deine Zahlung ist sicher und deine Organisation öffnet von selbst. Wir mailen dir, sobald sie bereit ist, oder <contact>schreib uns</contact>."
+        },
+        "failed": {
+            "title": "Wir können deine Organisation gerade nicht prüfen",
+            "description": "Deine Zahlung ist sicher. Lade diese Seite gleich neu oder <contact>schreib uns</contact>."
+        },
+        "canceled": {
+            "title": "Zahlung abgebrochen",
+            "description": "Es wurde nichts abgebucht.",
+            "back": "Zurück zum Formular"
+        }
     }
 }
