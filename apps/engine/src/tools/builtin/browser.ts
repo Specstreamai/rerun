@@ -11,8 +11,8 @@ import { offersTakeover } from './hitl.js'
 import { browserProfileDir } from '../../config/paths.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { withKeyedLock } from '../../lib/lock.js'
-import { NonPublicHostError, assertPublicUrl, isHttpUrl, resolvesToPublicAddresses } from '../../lib/public-fetch.js'
-import { PUBLIC_HTTP_URL_MESSAGE, publicHttpUrl } from '../url.js'
+import { NonPublicHostError, isHttpUrl, resolvesToPublicAddresses } from '../../lib/public-fetch.js'
+import { assertOpenableUrl, isLoopbackSpelling, publicHttpUrl } from '../url.js'
 import type { RunContext } from '../../runtime/context.js'
 import { holdOpenBrowser, joinableBrowser } from '../../desktop/takeover.js'
 import { savePage } from './page-file.js'
@@ -48,9 +48,30 @@ const CONSENT_BUTTON_NAME = /^(accept all|accept|allow all|i agree|agree|tout ac
 type LaunchOptions = NonNullable<Parameters<typeof chromium.launchPersistentContext>[1]>
 type RouteHandler = Parameters<BrowserContext['route']>[1]
 type ContextGuards = { blockHeavyResources?: boolean }
+type PageRequest = ReturnType<Parameters<RouteHandler>[0]['request']>
+
+function requestingPage(request: PageRequest): { url: string; isMainFrame: boolean } | null {
+    try {
+        const frame = request.frame()
+        return { url: frame.url(), isMainFrame: frame.parentFrame() === null }
+    } catch {
+        return null
+    }
+}
+
+// An app running on the machine, opened in the tab, or anything that app asks for itself. A page
+// from the internet does not reach it with a fetch, an asset, a frame or a POST. It can still send
+// the tab there with a GET (a link, a script, a GET form): the route cannot tell it from the address bar.
+// The first request of a tab just opened (target="_blank", window.open) has no frame yet.
+function reachesLoopbackOnItsOwn(request: PageRequest): boolean {
+    const page = requestingPage(request)
+    if (!page) return request.isNavigationRequest() && request.method() === 'GET'
+    return isLoopbackSpelling(page.url) || (page.isMainFrame && request.isNavigationRequest() && request.method() === 'GET')
+}
 
 // Every request of the context, main document, redirect hop, sub-frame or asset, goes to a public
 // host over http(s), judged by where its name resolves. One verdict per hostname for the life of the context.
+// The apps of the machine itself are the exception: see reachesLoopbackOnItsOwn.
 export function publicRequestsOnly({ blockHeavyResources = false }: ContextGuards = {}): RouteHandler {
     const verdicts = new Map<string, Promise<boolean>>()
     const allowed = (hostname: string): Promise<boolean> => {
@@ -63,7 +84,9 @@ export function publicRequestsOnly({ blockHeavyResources = false }: ContextGuard
     return async route => {
         const request = route.request()
         const url = request.url()
-        if (!isHttpUrl(url) || !(await allowed(new URL(url).hostname))) return route.abort('blockedbyclient')
+        if (!isHttpUrl(url)) return route.abort('blockedbyclient')
+        const reachable = isLoopbackSpelling(url) ? reachesLoopbackOnItsOwn(request) : await allowed(new URL(url).hostname)
+        if (!reachable) return route.abort('blockedbyclient')
         if (blockHeavyResources && BLOCKED_RESOURCE_TYPES.has(request.resourceType())) return route.abort()
         return route.continue()
     }
@@ -210,7 +233,7 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
 }
 
 const navigationFailed = (e: unknown): HostAttempt => ({ text: `Navigation failed: ${(e as Error).message}`, failed: true })
-const navigationRefused = (e: NonPublicHostError, url: string): HostAttempt => ({ text: `Navigation refused: ${e.message} (${url}), ${PUBLIC_HTTP_URL_MESSAGE}.`, failed: false })
+const navigationRefused = (e: NonPublicHostError, url: string): HostAttempt => ({ text: `Navigation refused: ${e.message} (${url}), only http and https URLs on public hosts or on this machine (127.0.0.1, localhost) are accepted.`, failed: false })
 
 const originOf = (url: string): string | null => (URL.canParse(url) ? new URL(url).origin : null)
 const withoutHash = (url: string): string => Object.assign(new URL(url), { hash: '' }).href
@@ -234,7 +257,7 @@ export function browserTools(ctx: RunContext): ToolSet {
     const breaker = ctx.hostBreaker ?? new HostBreaker()
     return {
         browser_navigate: tool({
-            description: 'Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. Optionally save a screenshot into your workspace to inspect later with vision_analyze.',
+            description: 'Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works. Optionally save a screenshot into your workspace to inspect later with vision_analyze.',
             inputSchema: z.object({
                 url: publicHttpUrl,
                 screenshotPath: z.string().optional().describe('Workspace-relative path to save a full-page PNG screenshot'),
@@ -245,7 +268,7 @@ export function browserTools(ctx: RunContext): ToolSet {
                 const host = hostOf(visit.url)
                 return withHostBreaker(breaker, host ? [host] : [], async (): Promise<HostAttempt> => {
                     try {
-                        await assertPublicUrl(visit.url)
+                        await assertOpenableUrl(visit.url)
                     } catch (e) {
                         if (e instanceof NonPublicHostError) return navigationRefused(e, visit.url)
                         throw e

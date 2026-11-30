@@ -3,8 +3,8 @@ import type { TakeoverResult } from '@rerun/contracts'
 import { browserProfileDir } from '../config/paths.js'
 import { withKeyedLock } from '../lib/lock.js'
 import { logger } from '../lib/logger.js'
-import { assertPublicUrl } from '../lib/public-fetch.js'
 import { dropProfileCaches, launchContext } from '../tools/builtin/browser.js'
+import { assertOpenableUrl } from '../tools/url.js'
 import { ensureDesktop, holdDesktop, viewersOf } from './session.js'
 
 const MAX_TAKEOVER_MS = 15 * 60_000
@@ -35,10 +35,10 @@ function lastUrl(context: BrowserContext): string | null {
     return url && url !== 'about:blank' ? url : null
 }
 
-// A refused page leaves the window on about:blank rather than on a LAN or local address.
+// A refused page leaves the window on about:blank rather than on a LAN address.
 async function openable(url: string): Promise<boolean> {
     try {
-        await assertPublicUrl(url)
+        await assertOpenableUrl(url)
         return true
     } catch (err) {
         logger.warn({ err: String(err), url }, 'takeover refused to open the page')

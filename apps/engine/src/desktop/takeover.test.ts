@@ -90,11 +90,17 @@ afterEach(async () => {
 })
 
 describe('takeover', () => {
-    it.each(['file:///etc/passwd', 'http://127.0.0.1:8080/', 'http://internal.example/', 'http://169.254.169.254/'])('opens the window on nothing rather than on %s', async url => {
+    it.each(['file:///etc/passwd', 'http://internal.example/', 'http://169.254.169.254/', 'http://10.0.0.5:8765/'])('opens the window on nothing rather than on %s', async url => {
         await startTakeover('a1', url)
         expect(state.launches).toHaveLength(1)
         expect(state.url).toBe('about:blank')
         expect(activeTakeovers()).toEqual(['a1'])
+    })
+
+    // The coworker opens the tool it runs on its machine for the person (RER-518).
+    it.each(['http://127.0.0.1:8765/', 'http://localhost:8765/', 'http://[::1]:8765/'])('opens the window on an app of the machine itself, %s', async url => {
+        await startTakeover('a1', url)
+        expect(state.url).toBe(url)
     })
 
     it('does not open a tab on a private host in a window already open', async () => {
