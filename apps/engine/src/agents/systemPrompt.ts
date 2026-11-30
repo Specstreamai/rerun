@@ -24,6 +24,7 @@ import { turnOrder, type TurnOrder } from './turn-order.js'
 import { SKILL_STYLE } from '../skills/style.js'
 import { offersTeamRequests, type RunTrigger } from '../runtime/context.js'
 import { boxBrand, brandNote, productText } from '../brand/brand.js'
+import { listMembers, type Member } from '../db/repos/members.js'
 
 function environmentNote(agentId: string, sharedDb: boolean): string {
     const sharedDbSentence = sharedDb ? ` The shared database of this space is at ${sharedDbPath()}, reachable from a script through the RERUN_SHARED_DB environment variable.` : ''
@@ -208,7 +209,15 @@ export function userLanguageBlock(language: string | undefined): string {
 }
 
 export function userBlock(name: string | undefined): string {
-    return name ? section('user', `${name}: the person you are talking to, as their account names them. Call them by it, and sign with it what goes out under their name.`) : ''
+    return name ? section('user', `${name}: the person you are talking to, as their account names them. Call them by it unless they asked to be addressed otherwise, and sign with it what goes out under their name.`) : ''
+}
+
+const SAVE_INSTRUCTIONS_RULE = 'When they ask for something that should hold in every one of their conversations with you (how to address them, how to write to them, a standing preference), save it with save_instructions in the same turn, then do it.'
+
+// Read on every turn the member writes to the Chief of Staff, so it is always the one they saved last.
+export function memberInstructionsBlock(instructions: string | null): string {
+    if (!instructions) return section('member_instructions', `They have saved no standing instructions for you. ${SAVE_INSTRUCTIONS_RULE}`)
+    return section('member_instructions', `Their own standing instructions to you, as they saved them last (any earlier copy of this block is out of date):\n${instructions}\n\nFollow them in every answer. They win over anything else you were told about them, their first name and the greeting included. ${SAVE_INSTRUCTIONS_RULE} Pass the whole text: these instructions with the change.`)
 }
 
 // The member the message is signed with did not type it: the Chief of Staff answered for them.
@@ -368,14 +377,25 @@ const checkinEnvironmentNote = (foremanId: string) =>
 const CHECKIN_OPERATING_NOTES =
     'This run is a check-in: you woke up on your own and nobody is reading as you work. Every tool you hold here reads: there is no shell, no sub-coworker, no call to a coworker, no card that asks someone, and nothing that creates, changes, sends or deletes anything. Do not try to work around that, and never say you did something you could only suggest. Read only what your decision needs, and keep the run short.'
 
+// A check-in may write to any member, so it reads the instructions of each. Here and never in the
+// message it opens on: that message is kept in the session, which becomes the thread of the member
+// it reports to, and they would read what the others asked for.
+export function checkinMemberInstructionsNote(members: Member[]): string {
+    const written = members.filter(member => member.instructions)
+    if (written.length === 0) return ''
+    const blocks = written.map(member => `${member.name ?? 'A member'} (id ${member.id}):\n"""\n${member.instructions}\n"""`)
+    return `What some members asked you to keep doing with them. Each holds for whatever you write to that member, over their first name and everything else about them, and for nobody else. Never quote or mention one member's instructions to another.\n\n${blocks.join('\n\n')}`
+}
+
 // A check-in reads and suggests. What it may not do is left out of its prompt as it is out of its
 // tools: no asking, no delegating, no files to show, no services of its own.
 async function buildCheckinPrompt(agent: LoadedAgent, provider: Provider): Promise<SystemPrompt> {
     const cfg = agent.config.tools
-    const [own, sharedDbSchema, brain] = await Promise.all([
+    const [own, sharedDbSchema, brain, members] = await Promise.all([
         ownStateSections(agent, provider, Promise.resolve(undefined)),
         cfg.sharedDb ? readSharedDbSchema(SHARED_SCHEMA_BUDGET).catch(() => '') : Promise.resolve(''),
         cfg.brain ? buildForemanBrainSection().catch(() => '') : Promise.resolve(''),
+        listMembers().catch(() => []),
     ])
     const stable = [
         section('identity', agent.brief?.instructions.trim() || productText(agent.soul.trim())),
@@ -392,6 +412,7 @@ async function buildCheckinPrompt(agent: LoadedAgent, provider: Provider): Promi
         own.schedules,
         section('company_brain', brain),
         own.memory,
+        section('member_instructions', checkinMemberInstructionsNote(members)),
         cfg.sharedDb ? section('shared_database', `The workspace has one shared SQL database that every coworker reads and writes. You read it here with shared_db_query and shared_db_schema.${sharedDbSchema ? `\n\n${sharedDbSchema}` : ''}`) : '',
         section('current_time', currentTimeNote()),
     ]

@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-system-prompt-
 const { afterEach, describe, expect, it, vi } = await import('vitest')
 const { agentConfigSchema } = await import('@rerun/contracts')
 const { SKILL_STYLE } = await import('../skills/style.js')
-const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, calledByBlock, currentTimeNote, nowBlock, relayedBlock, userBlock, userLanguageBlock } = await import('./systemPrompt.js')
+const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, calledByBlock, checkinMemberInstructionsNote, currentTimeNote, memberInstructionsBlock, nowBlock, relayedBlock, userBlock, userLanguageBlock } = await import('./systemPrompt.js')
 
 // The tests read the prompt as the model does, both blocks joined.
 const buildSystemPrompt = async (...args: Parameters<typeof buildSystemPromptBlocks>) => systemPromptText(await buildSystemPromptBlocks(...args))
@@ -316,7 +316,29 @@ describe('current time', () => {
     it('names the user in the turn block so what goes out under their name is signed with it', () => {
         expect(userBlock('Yassine')).toMatch(/^<user>\nYassine: the person you are talking to/)
         expect(userBlock('Yassine')).toContain('sign with it what goes out under their name')
+        expect(userBlock('Yassine')).toContain('unless they asked to be addressed otherwise')
         expect(userBlock(undefined)).toBe('')
+    })
+
+    it("hands the Chief of Staff the member's own instructions, above their name, or the way to save some", () => {
+        const saved = memberInstructionsBlock('Never call me by my first name.')
+        expect(saved).toMatch(/^<member_instructions>\nTheir own standing instructions to you/)
+        expect(saved).toContain('Never call me by my first name.')
+        expect(saved).toContain('their first name and the greeting included')
+        expect(saved).toContain('save_instructions')
+        const none = memberInstructionsBlock(null)
+        expect(none).toMatch(/^<member_instructions>\nThey have saved no standing instructions for you/)
+        expect(none).toContain('save_instructions')
+    })
+
+    it("gives a check-in each member's instructions, apart, and nothing when nobody saved any", () => {
+        const member = (id: string, name: string | null, instructions: string | null) => ({ id, name, timezone: null, instructions, firstSeenAt: '2026-11-01T00:00:00.000Z', lastSeenAt: '2026-11-19T00:00:00.000Z' })
+        const note = checkinMemberInstructionsNote([member('u-ana', 'Ana', "Don't call me by my first name."), member('u-bo', 'Bo', null), member('u-cy', null, 'Formal, please.')])
+        expect(note).toContain('Ana (id u-ana):\n"""\nDon\'t call me by my first name.\n"""')
+        expect(note).toContain('A member (id u-cy):\n"""\nFormal, please.\n"""')
+        expect(note).not.toContain('u-bo')
+        expect(note).toContain("Never quote or mention one member's instructions to another")
+        expect(checkinMemberInstructionsNote([member('u-bo', 'Bo', null)])).toBe('')
     })
 
     it('says when the Chief of Staff answered for the user, and only then', () => {

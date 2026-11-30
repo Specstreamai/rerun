@@ -256,6 +256,9 @@ CREATE TABLE IF NOT EXISTS members (
 );
 `
 
+// What each member asked the Chief of Staff to keep in every one of their conversations.
+const MEMBER_INSTRUCTIONS_COLUMNS = ['instructions TEXT']
+
 // What a check-in of the Chief of Staff made of its run, beside the run it was.
 const RUN_CHECKIN_COLUMNS = ['checkin_json TEXT']
 
@@ -345,6 +348,13 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
         up: async client => {
             await ensureColumns(client, 'runs', RUN_SCRIPT_COLUMNS)
             await ensureColumns(client, 'remote_jobs', REMOTE_JOB_RUN_COLUMNS)
+        },
+    },
+    {
+        version: 11,
+        id: 'member-instructions',
+        up: async client => {
+            await ensureColumns(client, 'members', MEMBER_INSTRUCTIONS_COLUMNS)
         },
     },
 ]

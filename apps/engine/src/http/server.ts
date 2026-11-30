@@ -30,6 +30,7 @@ import { agentDesktopRoutes, desktopRoutes } from './routes/desktop.js'
 import { vaultRoutes } from './routes/vault.js'
 import { remoteRoutes } from './routes/remote.js'
 import { searchRoutes } from './routes/search.js'
+import { memberRoutes } from './routes/members.js'
 import { VaultConflictError } from '../vault/conflicts.js'
 import { HttpError, notFound } from '../lib/errors.js'
 import { agentExists, listAgentIdsOnDisk } from '../agents/loader.js'
@@ -93,6 +94,7 @@ export function createServer(): Hono {
     api.route('/shared/data', createDataRouter(() => getSharedDb(), SHARED_HIDDEN_TABLES, () => listAgentIdsOnDisk()))
     api.route('/usage', workspaceUsageRoutes)
     api.route('/search', searchRoutes)
+    api.route('/members', memberRoutes)
     api.route('/brain/skills', brainSkillRoutes)
     api.route('/brain', brainRoutes)
     api.route('/desktop', desktopRoutes)

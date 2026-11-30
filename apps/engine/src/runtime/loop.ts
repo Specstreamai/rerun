@@ -25,7 +25,9 @@ import { refreshOpencodePlanLimits } from '../connections/opencode-plan-limits.j
 import { refreshGrokPlanLimits } from '../connections/grok-plan-limits.js'
 import { refreshClaudePlanLimitsAfterRun } from '../connections/claude-plan-limits.js'
 import { behaviourOf } from '../agents/opencode.js'
-import { buildSystemPrompt, calledByBlock, nowBlock, recallMemories, recallSection, systemPromptText, relayedBlock, userBlock, userLanguageBlock } from '../agents/systemPrompt.js'
+import { buildSystemPrompt, calledByBlock, memberInstructionsBlock, nowBlock, recallMemories, recallSection, systemPromptText, relayedBlock, userBlock, userLanguageBlock } from '../agents/systemPrompt.js'
+import { readMemberInstructions } from '../db/repos/members.js'
+import { instructingMember } from '../tools/builtin/member-instructions.js'
 import type { LoadedAgent } from '../agents/types.js'
 import { turnOrder } from '../agents/turn-order.js'
 import { answeringModel } from '../agents/rerun-upstream.js'
@@ -577,6 +579,14 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const triggerSlug = 'slug' in trigger ? trigger.slug : null
         void setRunContext(agent.id, run.id, { provider, model, triggerSource: trigger.source, triggerSlug }).catch(() => {})
 
+        const instructing = handover ? undefined : instructingMember(ctx)
+        const memberInstructionsP = instructing
+            ? readMemberInstructions(instructing.id).then(memberInstructionsBlock, err => {
+                  logger.warn({ err: String(err), agent: agent.id }, 'reading the member instructions failed')
+                  return ''
+              })
+            : Promise.resolve('')
+
         const callTargetsP = agent.config.tools.callAgent ? listAgentIndex().then(idx => callTargetsOf(withForeman(idx), agent.id, callableAgentIds)) : Promise.resolve([])
         const toolsP = callTargetsP.then(callTargets => {
             ctx.callTargets = callTargets
@@ -634,7 +644,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // replays is then byte for byte the prompt the provider already cached. Only the signature
         // stays out of the row, `signHistoryMessage` puts it back on a shared conversation.
         // A shared conversation already signs each turn with its sender.
-        const suffix = [recall, shared ? '' : userBlock(author?.name), relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), nowBlock()].filter(Boolean).join('\n\n')
+        const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), nowBlock()].filter(Boolean).join('\n\n')
         const context = suffix ? [contextTextPart(suffix)] : []
         if (!handover) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()

@@ -62,7 +62,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -83,7 +83,8 @@ version the folder is at against the one this build takes it to.
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `mcp.file-secrets`
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
   (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
-  (`POST /agents/:id/side-question`), and `desktop`
+  (`POST /agents/:id/side-question`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
+  and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -950,6 +951,39 @@ its result. The search index rows and the compaction summaries that covered them
 holds the conversation.
 
 ---
+
+## Member instructions
+
+What each member of the workspace asked the Chief of Staff to keep in every one of their
+conversations: how to address them, how to write to them, how to work with them. They are kept in the
+`members` table of the foreman's `system.db`, under the id the hub signs that member's messages with
+(`author.id` of a chat message). Advertised by `members.instructions` on `GET /health`.
+
+On every turn a member writes to the Chief of Staff themselves, the engine reads theirs into a
+`<member_instructions>` block of that turn, which says they win over anything else it was told about
+them, their first name and the greeting included. With none saved, the block tells it to save a
+standing request with `save_instructions`, a tool it holds only on such a turn and that always writes
+for that member. A message the Chief of Staff relayed for someone, a coworker that calls it, and
+anything signed by the team of an organization (`author.id` `organization`, one author for all of
+them) read none and get no such tool.
+
+A check-in reads every member's instructions in a `<member_instructions>` section of its own prompt,
+for what it writes to each of them, and never in the message it opens on: that message stays in the
+session, which becomes the thread of the member it reports to. Coworkers do not read them.
+
+### `GET /members/:id/instructions`
+
+`200 { "instructions": "Never call me by my first name." }`, or `{ "instructions": null }` when that
+member saved none. `400` for an id over 64 characters.
+
+### `PUT /members/:id/instructions`
+
+Body `{ "instructions": "…" }`. The text replaces what was there, tidied (trimmed, `\r\n` turned
+into `\n`); an empty text or `null` clears it. At most 2,000 characters (`MEMBER_INSTRUCTIONS_MAX` in
+`@rerun/contracts`), `400` beyond, or when `instructions` is not a text. A member who saves
+instructions before writing any message is not counted among the people who wrote: a check-in does
+not list them, the pulse does not take it for activity, and they date from their first message.
+Answers `200 { "instructions": … }` with what was kept.
 
 ## Memories
 
