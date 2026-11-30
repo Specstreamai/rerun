@@ -285,6 +285,16 @@ command the kernel kills for memory tells the coworker so, a turn on a subscript
 the kernel killed a command ends on a note saying why, and no new browser opens while the memory is
 full.
 
+On a box or an image (never a checkout), the engine also looks after the disk. It keeps a 512 MiB
+`reserve` file beside the code (`/opt/rerun/reserve`, outside the data-dir, so never archived), taken
+with `fallocate` once 2.75 GiB are free. Under 2 GiB free (`tight`) it empties the caches the
+coworkers' installs leave in the service user's home (`~/.cache/pip`, `~/.npm`, `~/.cache/uv`,
+`~/.cache/yarn`) and apt's `.deb` files, at most once an hour; under 500 MiB (`full`) it gives the
+reserve back and empties `~/.cache/huggingface` too. It never touches the data-dir. What it freed
+shows in `resources.disk.cleanedMb`. A write that fails for want of space (`SQLITE_FULL`, `ENOSPC`)
+answers 507 with `code: "disk_full"` instead of a 500, a run that fails on it says the disk is full,
+and a shell command that hits it tells the coworker.
+
 ### Securing a public deployment
 
 - **API key.** Always set `RERUN_API_KEY` (a paired server generates its own): without it the API is open.

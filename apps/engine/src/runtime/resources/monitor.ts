@@ -3,7 +3,9 @@ import { join } from 'node:path'
 import type { MachineResources, ResourceState, ResourceTopConsumer } from '@rerun/contracts'
 import { dataDir } from '../../config/paths.js'
 import { logger } from '../../lib/logger.js'
+import { detectLayout } from '../layout.js'
 import { activeWorkCgroup, type WorkCgroup } from './cgroups.js'
+import { cleanRunner, diskKeeper, RESERVE_BYTES, type DiskKeeper } from './disk.js'
 
 // What the machine has left, sampled every few seconds and kept in memory: /health answers from the
 // last sample and never measures anything itself, so a saturated machine still answers at once.
@@ -165,7 +167,21 @@ export function workOomKills(cgroup: WorkCgroup | null = activeWorkCgroup(), sou
     return cgroup ? oomKills(source.read(join(cgroup.work, 'memory.events'))) : null
 }
 
-export function startResourceMonitor(source: ProcSource = procSource): () => void {
+let sampleNow: () => void = () => {}
+
+// A write that failed for want of space: the next sample is taken at once, so the reserve and the
+// caches go now rather than within 5 s.
+export function checkDiskNow(): void {
+    sampleNow()
+}
+
+// A developer's checkout keeps its own caches: only a box or an image looks after its disk.
+function keeperFor(source: ProcSource): DiskKeeper | null {
+    if (detectLayout().kind === 'monorepo') return null
+    return diskKeeper({ runner: cleanRunner(() => source.statfs(dataDir())?.freeBytes ?? null), roomForReserve: DISK_FREE_BYTES.tight + DISK_FREE_BYTES.margin + RESERVE_BYTES })
+}
+
+export function startResourceMonitor(source: ProcSource = procSource, keeper: DiskKeeper | null = keeperFor(source)): () => void {
     if (source.read('/proc/meminfo') === null) return () => {}
     const sample = () => {
         try {
@@ -174,11 +190,17 @@ export function startResourceMonitor(source: ProcSource = procSource): () => voi
             for (const kind of ['memory', 'cpu', 'disk'] as const) {
                 if (latest && next[kind].state !== latest[kind].state) logger.warn({ kind, from: latest[kind].state, to: next[kind].state }, 'machine resource state changed')
             }
+            if (keeper && next.disk.freeMb !== null) {
+                keeper.onSample(next.disk.state, next.disk.freeMb * MIB)
+                const cleanedMb = keeper.cleanedMb()
+                if (cleanedMb !== undefined) next.disk.cleanedMb = cleanedMb
+            }
             latest = next
         } catch (err) {
             logger.warn({ err: String(err) }, 'resource sample failed')
         }
     }
+    sampleNow = sample
     sample()
     const timer = setInterval(sample, SAMPLE_INTERVAL_MS)
     timer.unref()

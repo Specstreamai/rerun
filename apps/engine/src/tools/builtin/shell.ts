@@ -7,7 +7,8 @@ import { agentProcessEnv } from '../../agents/process-env.js'
 import { childProcessEnv } from '../../lib/child-env.js'
 import { HostBreaker, hostsOf, httpFailureInOutput, networkFailureInCommand, withHostBreaker, type HostAttempt } from '../host-breaker.js'
 import type { RunContext } from '../../runtime/context.js'
-import { workOomKills } from '../../runtime/resources/monitor.js'
+import { checkDiskNow, workOomKills } from '../../runtime/resources/monitor.js'
+import { DISK_FULL_MESSAGE, mentionsDiskFull } from '../../runtime/resources/disk.js'
 import { activeWorkCgroup } from '../../runtime/resources/cgroups.js'
 
 export type ShellRunner = (command: string, options: ExecOptions) => Promise<{ stdout: string; stderr: string }>
@@ -43,6 +44,10 @@ export function shellTools(ctx: RunContext, run: ShellRunner = execAsync): ToolS
                         const head = timedOut ? `Command timed out after ${Math.round(timeoutMs / 1000)} s and was killed` : outOfMemory ? memoryFullMessage() : `Command failed: ${err.message}`
                         const output = `${err.stdout ?? ''}\n${err.stderr ?? ''}`
                         const failed = timedOut || networkFailureInCommand({ command, exitCode: err.code, output }) ? true : null
+                        if (mentionsDiskFull(output)) {
+                            checkDiskNow()
+                            return { text: `${DISK_FULL_MESSAGE}\n${head}\n${output}`.slice(0, 50_000), failed }
+                        }
                         return { text: `${head}\n${output}`.slice(0, 50_000), failed }
                     }
                 })

@@ -1,4 +1,6 @@
 import { Hono } from 'hono'
+import { DISK_FULL_MESSAGE, isDiskFullError } from '../runtime/resources/disk.js'
+import { checkDiskNow } from '../runtime/resources/monitor.js'
 import { HTTPException } from 'hono/http-exception'
 import { ZodError } from 'zod'
 import { auth } from './auth.js'
@@ -113,6 +115,12 @@ export function createServer(): Hono {
             return c.json({ error: msg || 'Invalid request body' }, 400)
         }
         if (err instanceof HTTPException) return err.getResponse()
+        // 507 Insufficient Storage, with words the hub can show, rather than a bare 500.
+        if (isDiskFullError(err)) {
+            checkDiskNow()
+            logger.error({ err: String(err) }, 'disk full')
+            return c.json({ error: DISK_FULL_MESSAGE, code: 'disk_full' }, 507)
+        }
         logger.error({ err: String(err) }, 'unhandled error')
         return c.json({ error: 'Internal server error' }, 500)
     })

@@ -86,9 +86,11 @@ version the folder is at against the one this build takes it to.
   of their cgroup when `isolated` (the machine's RAM minus 1.25 GiB), the whole machine otherwise;
   `tight` from 85%, `full` from 95%, back 5 points under. CPU reads the processor pressure (`some
   avg10` of `/proc/pressure/cpu`): `tight` from 60, `full` from 90, back 15 under. Disk reads the free
-  space of the data-dir: `tight` under 2 GiB, `full` under 500 MiB. `oomKills` counts the commands the
+  space of the data-dir: `tight` under 2 GiB, `full` under 500 MiB; `cleanedMb`, once present, is what
+the engine freed of the regenerable caches since it started. `oomKills` counts the commands the
   kernel killed for memory in the coworkers' cgroup. `top` lists the coworkers whose processes hold
   the most memory, from the `RERUN_AGENT_ID` the engine puts in their environment.
+- A route whose write fails for want of space answers `507` with `{ "error": "...", "code": "disk_full" }`.
 - `activeAgents` are the agents loaded in memory, `activeRuns` the runs in flight, `claimedSessions`
   the conversations holding a run (the two should move together, apart from the script of a routine,
   which is a run in flight with no conversation), `desktopViewers` the open screen connections.
