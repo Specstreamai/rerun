@@ -19,6 +19,7 @@
         "cancel": "İptal",
         "send": "Gönder",
         "copied": "Mesaj kopyalandı",
+        "selectionCopied": "Seçim kopyalandı",
         "linkCopied": "Bağlantı kopyalandı",
         "deleted": "Mesaj silindi",
         "deleteTitle": "Bu mesaj silinsin mi?",

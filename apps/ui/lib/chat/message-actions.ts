@@ -42,6 +42,14 @@ export function keepsMessageSelection(target: Element, chatRoot: HTMLElement | n
     return !!target.ownerDocument.querySelector('[role="menu"]')
 }
 
+// The text highlighted over a message when its menu opens: what Copy takes instead of the whole
+// message. A highlight running into the next message is copied as it was highlighted.
+export function selectedTextIn(row: Element, selection: Selection | null): string | null {
+    if (!selection || selection.isCollapsed || selection.rangeCount === 0 || !selection.getRangeAt(0).intersectsNode(row)) return null
+    const text = selection.toString()
+    return text.trim() ? text : null
+}
+
 // What the person wrote, or what the coworker answered in words. A divider (an install, a routine,
 // a webhook, the end of a job), the receipt of a card, or a turn of tool calls alone is not a message
 // anyone edits, copies or deletes on its own.

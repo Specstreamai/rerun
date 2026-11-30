@@ -1,8 +1,9 @@
+// @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
 
 import { buildAttachmentsRef, counterpartIn, editableTextOf, messageEditRefusalOf, messageLinkOf, replyBounds, userIndexBefore } from '@rerun/contracts'
 
-import { actionForKey, isSelectableMessage } from './message-actions'
+import { actionForKey, isSelectableMessage, selectedTextIn } from './message-actions'
 import { buildInstallMessage } from './install-marker'
 import { appendVoiceMarker, buildVoiceMarker } from '@/lib/voice/marker'
 
@@ -23,6 +24,48 @@ describe('isSelectableMessage', () => {
     it('leaves out a turn of tool calls alone and the divider of an install', () => {
         expect(isSelectableMessage(say('a', 'assistant', ''))).toBe(false)
         expect(isSelectableMessage(say('u', 'user', buildInstallMessage('Set up the CRM', 'Léa')))).toBe(false)
+    })
+})
+
+describe('selectedTextIn', () => {
+    function thread() {
+        document.body.innerHTML = '<div data-message-id="a1"><p>Five good fits: Lattice Labs, Fernway, Quillmate.</p></div><div data-message-id="a2"><p>Want me to draft the intro emails?</p></div>'
+        const [first, second] = [...document.querySelectorAll('[data-message-id]')]
+        return { first, second, firstText: first.querySelector('p')!.firstChild!, secondText: second.querySelector('p')!.firstChild! }
+    }
+    function select(start: Node, startOffset: number, end: Node, endOffset: number) {
+        const range = document.createRange()
+        range.setStart(start, startOffset)
+        range.setEnd(end, endOffset)
+        const selection = window.getSelection()!
+        selection.removeAllRanges()
+        selection.addRange(range)
+        return selection
+    }
+
+    it('copies the words selected in the message, not the whole message', () => {
+        const { first, firstText } = thread()
+        const at = firstText.textContent!.indexOf('Fernway')
+        expect(selectedTextIn(first, select(firstText, at, firstText, at + 'Fernway'.length))).toBe('Fernway')
+    })
+
+    it('copies the whole message when nothing is selected', () => {
+        const { first, firstText } = thread()
+        expect(selectedTextIn(first, null)).toBeNull()
+        expect(selectedTextIn(first, select(firstText, 3, firstText, 3))).toBeNull()
+    })
+
+    it('ignores text selected in another message', () => {
+        const { first, secondText } = thread()
+        expect(selectedTextIn(first, select(secondText, 0, secondText, 4))).toBeNull()
+    })
+
+    it('copies a selection that runs into the next message as it was highlighted', () => {
+        const { first, second, firstText, secondText } = thread()
+        const at = firstText.textContent!.indexOf('Quillmate')
+        const selection = select(firstText, at, secondText, 4)
+        expect(selectedTextIn(first, selection)).toBe(selection.toString())
+        expect(selectedTextIn(second, selection)).toContain('Quillmate')
     })
 })
 

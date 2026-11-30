@@ -141,6 +141,7 @@
         "cancel": "Cancel",
         "send": "Send",
         "copied": "Message copied",
+        "selectionCopied": "Selection copied",
         "linkCopied": "Link copied",
         "deleted": "Message deleted",
         "deleteTitle": "Delete this message?",

@@ -175,7 +175,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
     )
 
     const run = useCallback(
-        (action: MessageAction, message: UIMessage) => {
+        (action: MessageAction, message: UIMessage, selectedText?: string) => {
             const changing = action === 'edit' || action === 'regenerate' || action === 'delete'
             if (changing && busy) return
             if (action === 'edit' && message.role === 'user' && editableTextOf(message)) {
@@ -184,8 +184,8 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             }
             if (action === 'regenerate' && message.role === 'assistant') regenerateReply(message.id)
             if (action === 'copy') {
-                const text = editableTextOf(message)?.text ?? messageText(message)
-                void navigator.clipboard.writeText(text).then(() => toast.success(t('copied')))
+                const text = selectedText ?? editableTextOf(message)?.text ?? messageText(message)
+                void navigator.clipboard.writeText(text).then(() => toast.success(t(selectedText ? 'selectionCopied' : 'copied')))
             }
             if (action === 'link') void copyLink(message.id)
             if (action === 'delete') setDeletingId(message.id)
@@ -349,7 +349,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             const isUser = message.role === 'user'
             const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined })
             return (
-                <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={action => run(action, message)}>
+                <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={(action, selectedText) => run(action, message, selectedText)}>
                     {view}
                 </SelectableMessage>
             )

@@ -1,10 +1,10 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import type { MouseEvent, ReactNode } from 'react'
+import { useRef, type MouseEvent, type ReactNode } from 'react'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { MESSAGE_ACTION_KEYS, type MessageAction } from '@/lib/chat/message-actions'
+import { MESSAGE_ACTION_KEYS, selectedTextIn, type MessageAction } from '@/lib/chat/message-actions'
 import { cn } from '@/lib/utils'
 
 import { MessageSelectionBar } from './MessageSelectionBar'
@@ -28,7 +28,8 @@ type SelectableMessageProps = {
     leaving?: boolean
     items: MessageActionItem[]
     onSelect: () => void
-    onAction: (action: MessageAction) => void
+    // `selectedText`: what was highlighted over the message when its menu opened, for Copy.
+    onAction: (action: MessageAction, selectedText?: string) => void
     children: ReactNode
 }
 
@@ -36,6 +37,11 @@ type SelectableMessageProps = {
 // and the menu of a right click (a long press on a touch screen) run the same actions.
 export function SelectableMessage({ messageId, isUser, selected, leaving = false, items, onSelect, onAction, children }: SelectableMessageProps) {
     const t = useTranslations('chat.messageActions')
+    // Kept when the menu opens, since a click in the menu may clear the highlight before Copy runs.
+    // Only a highlight already there at the press counts: Safari selects the word under the right
+    // click before the menu opens, which would turn Copy into a copy of that one word.
+    const pressSelection = useRef<string | null>(null)
+    const menuSelection = useRef<string | null>(null)
     return (
         <ContextMenu>
             <ContextMenuTrigger asChild>
@@ -43,6 +49,14 @@ export function SelectableMessage({ messageId, isUser, selected, leaving = false
                     data-message-id={messageId}
                     data-selected={selected || undefined}
                     data-leaving={leaving || undefined}
+                    onPointerDown={event => {
+                        pressSelection.current = selectedTextIn(event.currentTarget, window.getSelection())
+                        menuSelection.current = null
+                    }}
+                    onContextMenu={event => {
+                        const opened = selectedTextIn(event.currentTarget, window.getSelection())
+                        menuSelection.current = opened !== null && opened === pressSelection.current ? opened : null
+                    }}
                     onClick={event => {
                         if (isSelectionClick(event)) onSelect()
                     }}
@@ -59,7 +73,7 @@ export function SelectableMessage({ messageId, isUser, selected, leaving = false
             </ContextMenuTrigger>
             <ContextMenuContent className="min-w-48">
                 {items.map(({ action, icon: Icon, disabledReason }) => (
-                    <MenuRow key={action} action={action} separated={action === 'delete'} disabled={!!disabledReason} onAction={onAction}>
+                    <MenuRow key={action} action={action} separated={action === 'delete'} disabled={!!disabledReason} onAction={action => onAction(action, menuSelection.current ?? undefined)}>
                         <Icon className="size-4" />
                         {t(MENU_LABEL_KEYS[action])}
                     </MenuRow>

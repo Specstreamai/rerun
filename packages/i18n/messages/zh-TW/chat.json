@@ -19,6 +19,7 @@
         "cancel": "取消",
         "send": "傳送",
         "copied": "已複製訊息",
+        "selectionCopied": "已複製所選文字",
         "linkCopied": "已複製連結",
         "deleted": "已刪除訊息",
         "deleteTitle": "要刪除這則訊息嗎？",

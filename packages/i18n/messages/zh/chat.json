@@ -19,6 +19,7 @@
         "cancel": "取消",
         "send": "发送",
         "copied": "消息已复制",
+        "selectionCopied": "所选文字已复制",
         "linkCopied": "链接已复制",
         "deleted": "消息已删除",
         "deleteTitle": "删除这条消息？",

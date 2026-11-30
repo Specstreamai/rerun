@@ -19,6 +19,7 @@
         "cancel": "Cancelar",
         "send": "Enviar",
         "copied": "Mensaje copiado",
+        "selectionCopied": "Selección copiada",
         "linkCopied": "Enlace copiado",
         "deleted": "Mensaje eliminado",
         "deleteTitle": "¿Eliminar este mensaje?",
