@@ -1,0 +1,17 @@
+# Konductor flow for a Linear issue labeled Add Service: move the card to In Progress, then add the service with /add-service.
+# Format: https://github.com/ClementJanssens/konductor/blob/master/docs/flows.md
+name = "Add Service"
+match = { labels = ["Add Service"] }
+
+[[steps]]
+id = "add-service"
+title = "Add the service"
+model = "opus-5-5-1m"
+attach_issue = true
+prompt = """
+Avant toute chose, passe la carte Linear {{issue.identifier}} en In Progress avec le MCP Linear si elle n'y est pas déjà.
+
+Ajoute le service demandé par la carte en utilisant /add-service.
+
+Le ticket Linear complet (description, lien du service, images) est dans {{issue.file}}.
+"""
