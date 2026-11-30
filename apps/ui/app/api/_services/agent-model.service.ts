@@ -34,14 +34,15 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id).then(async locale => ({ locale, t: await translatorFor(locale, 'connections', brand.name) })),
     ])
     const groups = connectionGroups(brandConnections(list, brand).connections, t, brand.name)
-    const creditWindow = creditWindowView(rerunCreditOf(ctx.workspace), t, locale)
+    const credit = rerunCreditOf(ctx.workspace)
+    const creditWindow = creditWindowView(credit, t, locale)
     return {
         groups: groups.map(group => ({
             connectionId: group.connectionId,
             label: group.label,
             provider: group.provider,
             defaultModel: group.defaultModel,
-            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description })),
+            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description, ...(group.connectionId === RERUN_CONNECTION_ID && credit.none ? { locked: true } : {}) })),
             planWindows: group.connectionId === RERUN_CONNECTION_ID ? (creditWindow ? [creditWindow] : []) : group.planWindows.map(window => planWindowView(window, t, group.provider, locale)),
         })),
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),

@@ -7,6 +7,12 @@ const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listConnections: vi.fn(), p
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
 vi.mock('@/lib/engine/client', () => ({ getAgent: mocks.getAgent, listConnections: mocks.listConnections, patchAgent: mocks.patchAgent }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
+// Rerun Cloud's credit, whatever the build resolves @rerun/cloud/billing to.
+vi.mock('@rerun/cloud/billing', async () => ({
+    ...(await vi.importActual<object>('@/cloud-oss/billing')),
+    BILLING_ENABLED: true,
+    rerunCreditTotalMicros: (await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')).rerunCreditTotalMicros,
+}))
 
 const { readAgentModels, setAgentModel } = await import('./agent-model.service')
 
@@ -28,6 +34,20 @@ describe('agent models', () => {
         expect(models.pinned).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5', effort: null })
         expect(models.resolved).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5' })
         expect(models.boxDefault).toEqual({ connectionId: 'rerun', model: models.groups[0].defaultModel })
+    })
+
+    // A build in the stores greys a locked row and keeps it from being picked (RER-498).
+    it('locks the Rerun models of a workspace whose plan carries no Rerun credit', async () => {
+        const lifetime = { ...ctx, workspace: { ...ctx.workspace, plan: 'lifetime', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 } } as unknown as WorkspaceContext
+        const groups = (await readAgentModels(lifetime, 'a1')).groups
+        expect(groups.find(group => group.connectionId === 'rerun')!.models.every(model => model.locked === true)).toBe(true)
+        expect(groups.find(group => group.connectionId === 'claude')!.models.some(model => model.locked)).toBe(false)
+    })
+
+    it('leaves the Rerun models open while the workspace holds some credit', async () => {
+        const funded = { ...ctx, workspace: { ...ctx.workspace, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 2_000_000 } } as unknown as WorkspaceContext
+        const rerun = (await readAgentModels(funded, 'a1')).groups.find(group => group.connectionId === 'rerun')!
+        expect(rerun.models.some(model => model.locked)).toBe(false)
     })
 
     it("reads a coworker's models at the use level, and sets one only at the manage level", async () => {

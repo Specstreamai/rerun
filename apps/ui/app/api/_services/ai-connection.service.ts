@@ -16,6 +16,7 @@ import {
     effectiveDefault,
     isCreditExhausted,
     isCreditUsedUp,
+    isRerunNotIncluded,
     isModelEnabled,
     livePlanWindows,
     modelName,
@@ -435,7 +436,11 @@ export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiCo
     const locale = await recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id)
     const t = await translatorFor(locale, 'connections', brand.name)
     return {
-        connections: pinFirst(list.connections, connection => connection.id === RERUN_CONNECTION_ID).map(source => connectionView(source, list, credit, t, locale, brand.name)),
+        // A build in the stores labels a status of its own: "Credits used up" or "Ready" would both be
+        // wrong for a plan that never carried Rerun credit, so that row is left out instead.
+        connections: pinFirst(list.connections, connection => connection.id === RERUN_CONNECTION_ID)
+            .filter(source => !isRerunNotIncluded(source, credit))
+            .map(source => connectionView(source, list, credit, t, locale, brand.name)),
         default: { ...pick, label: modelName(pick.connectionId, pick.model, brand.name) },
         credit: { percent: credit.percent, usedUp: isCreditUsedUp(credit), backOn: creditResetPhrase(credit, t, locale) },
         addable: [...planProviders(await isOpencodeOffered(engine?.conn), { claude: isClaudePlanOffered(ctx.workspace), grok: await isGrokOffered(engine?.conn) }), ...keyProviders(await isCustomOffered(engine?.conn))].map(provider => ({

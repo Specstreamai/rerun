@@ -9,7 +9,7 @@ import { CODEX_OAUTH } from '@/lib/engine/codex-oauth'
 import { forgetMachine } from '@/lib/engine/engine-memory'
 import { mintClaudeSignIn, mintCodexSignIn, mintGrokSignIn } from '@/lib/engine/sign-in-ticket'
 import type { BoxConnection, CreateBoxConnectionInput } from '@/lib/engine/types'
-import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
+import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 
@@ -86,8 +86,12 @@ function openDatabase(overrides: { engine_pool?: Rows<'engine_pool'>; workspaces
     forgetMachine(7)
     const db = fakeSupabase(tableResolver({ engine_pool: enginePool, workspaces: [workspace], users: [], ...overrides }))
     state.db = db
-    state.ctx = contractContext(db, ctx)
+    state.ctx = contractContext(db, { workspace: PRO_WORKSPACE, ...ctx })
 }
+
+// A paid plan comes with its month of Rerun credit; a lifetime plan with none (RER-498).
+const PRO_WORKSPACE = { ...CONTRACT_WORKSPACE, rerun_budget_micros: 10_000_000 }
+const LIFETIME_WORKSPACE = { ...CONTRACT_WORKSPACE, plan: 'lifetime', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
 
 // A workspace whose subscription ended: no machine yet, and none to claim.
 const withoutPlan = () => openDatabase({ engine_pool: [], workspaces: [{ ...workspace, subscription_status: 'canceled' }] })
@@ -141,6 +145,17 @@ describe('the AI providers of the mobile app', () => {
         expect(view.connections.find(connection => connection.id === 'cnx-claude')).toMatchObject({ kind: 'plan', status: 'connected', isDefault: true })
         expect(view.default).toMatchObject({ connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' })
         expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
+    })
+
+    // The Rerun row of a build in the stores reads "Credits used up" or "Ready", both wrong for a plan
+    // that never carried Rerun credit: the row is left out, for the builds of today and of before.
+    it('leaves Rerun out for a plan that carries no Rerun credit', async () => {
+        openDatabase({}, { workspace: LIFETIME_WORKSPACE })
+        const { GET } = await import('@/app/api/v1/ai-connections/route')
+        const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.5.0 (50)' }))) as z.infer<typeof aiConnectionsViewSchema>
+        expect(view.connections.map(connection => connection.id)).toEqual(['cnx-claude', 'cnx-oc', 'cnx-custom'])
+        const shipped = shippedIosConnectionsViewSchema.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.1 (30)' })))
+        expect(shipped.connections.map(connection => connection.id)).toEqual(['cnx-claude'])
     })
 
     it('offers Grok to a build that knows it, on a machine that runs it', async () => {
