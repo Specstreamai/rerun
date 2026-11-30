@@ -17,6 +17,11 @@ import {
     ENGINE_CAPABILITY_FOREMAN_COWORKER,
     ENGINE_CAPABILITY_FOREMAN_FILES,
     ENGINE_CAPABILITY_MESSAGE_EDIT,
+    ENGINE_CAPABILITY_SIDE_QUESTION,
+    sideQuestionErrorOf,
+    sideQuestionReplySchema,
+    type SideQuestionError,
+    type SideQuestionRequest,
     FOREMAN_AGENT_ID,
     checkinStartedSchema,
     foremanCheckinsSchema,
@@ -594,6 +599,23 @@ export async function chat(conn: EngineConnection, agentId: string, params: { se
     })
 }
 
+// A slow model reading a long conversation still answers well within it; the engine gives up at three minutes.
+const SIDE_QUESTION_TIMEOUT_MS = 4 * 60 * 1000
+
+export type SideQuestionResult = { answer: string } | { error: SideQuestionError; status: number }
+
+export async function askSideQuestion(conn: EngineConnection, agentId: string, body: SideQuestionRequest): Promise<SideQuestionResult> {
+    const res = await fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/side-question`, {
+        method: 'POST',
+        headers: buildHeaders(conn),
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(SIDE_QUESTION_TIMEOUT_MS),
+    })
+    const data = (await res.json().catch(() => null)) as { code?: unknown } | null
+    if (res.ok) return sideQuestionReplySchema.parse(data)
+    return { error: sideQuestionErrorOf(data?.code), status: res.status }
+}
+
 // Re-attaches to an in-progress run's stream by run id. The engine replays what
 // it has buffered so far and tails the live remainder; returns 204 when the run
 // is finished or its buffer has been evicted.
@@ -755,6 +777,10 @@ export async function supportsStreamedUploads(conn: EngineConnection): Promise<b
 
 export async function supportsMessageEdit(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MESSAGE_EDIT)
+}
+
+export async function supportsSideQuestion(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SIDE_QUESTION)
 }
 
 export async function supportsForemanFiles(conn: EngineConnection): Promise<boolean> {

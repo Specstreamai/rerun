@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } from './board.js'
@@ -147,6 +148,9 @@ const NO_PLAN = { 403: noPlanSchema } as const
 
 const CHAT_HEADERS = ['X-Session-Id', 'X-Run-Id'] as const
 
+// A side question that got no answer names why (`SIDE_QUESTION_ERRORS`), for the app to say it.
+const SIDE_QUESTION_REFUSALS = { 402: sideQuestionErrorSchema, 404: sideQuestionErrorSchema, 409: sideQuestionErrorSchema, 429: sideQuestionErrorSchema, 502: sideQuestionErrorSchema } as const
+
 // Every call the mobile app makes to the hub, from every build still allowed to run. Add to it; never
 // change what an entry accepts or answers in a way a shipped build cannot read: the contract in
 // apps/mobile/api-contract and its check refuse it.
@@ -275,6 +279,8 @@ export const mobileApi = {
 
     sendChatMessage: hubEndpoint({ method: 'POST', path: '/api/chat', body: hubChatRequestSchema, response: 'ui-message-stream', headers: CHAT_HEADERS, errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     resumeChat: hubEndpoint({ method: 'GET', path: '/api/chat/resume', query: chatResumeQuerySchema, response: 'ui-message-stream', emptyStatus: 204 }),
+    askSideQuestion: hubEndpoint({ method: 'POST', path: '/api/chat/side-question', body: hubSideQuestionRequestSchema, response: sideQuestionReplySchema, errors: SIDE_QUESTION_REFUSALS }),
+    askForemanSideQuestion: hubEndpoint({ method: 'POST', path: '/api/chat/foreman/side-question', body: hubForemanSideQuestionRequestSchema, response: sideQuestionReplySchema, errors: { ...SIDE_QUESTION_REFUSALS, 403: sideQuestionErrorSchema } }),
 
     uploadAgentFile: hubEndpoint({ method: 'POST', path: '/api/files/stream', query: agentFileUploadQuerySchema, body: 'bytes', response: fileUploadedSchema, status: 201 }),
     uploadForemanFile: hubEndpoint({ method: 'POST', path: '/api/foreman/files/stream', query: foremanFileUploadQuerySchema, body: 'bytes', response: fileUploadedSchema, status: 201 }),
