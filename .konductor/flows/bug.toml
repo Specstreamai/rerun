@@ -86,7 +86,5 @@ La PR de {{issue.identifier}} est mergée. Passe la carte Linear en Done avec le
 puis écris sa mise à jour finale, postée telle quelle sur la carte : la PR mergée, la cause du bug, ce qui a été
 corrigé et comment c'est prouvé. Court, en français, sans clé, token ni contenu privé du client.
 
-Pour finir, une seule question AskUserQuestion en multiSelect, « On publie où ? », avec trois options : « Notion Launchs »
-(la carte pour que Theo communique dessus, ajoutée ou mise à jour), « What's new » (une entrée dans l'app, skill
-`add-changelog`) et « Rien ». Fais ce qui est coché.
+Un bug fix ne se publie pas : ni carte Notion Launchs, ni entrée What's new, et aucune question à ce sujet.
 """
