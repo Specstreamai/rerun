@@ -763,7 +763,12 @@ export type Database = {
           disk_used_mb: number | null
           engine_ok: boolean
           host_id: string
+          load1: number | null
+          mem_available_mb: number | null
+          mem_total_mb: number | null
           memory_gib: number | null
+          psi_cpu_some_avg10: number | null
+          psi_memory_some_avg10: number | null
           root_gib: number | null
           rss_mb: number | null
           running: boolean
@@ -778,7 +783,12 @@ export type Database = {
           disk_used_mb?: number | null
           engine_ok: boolean
           host_id: string
+          load1?: number | null
+          mem_available_mb?: number | null
+          mem_total_mb?: number | null
           memory_gib?: number | null
+          psi_cpu_some_avg10?: number | null
+          psi_memory_some_avg10?: number | null
           root_gib?: number | null
           rss_mb?: number | null
           running: boolean
@@ -793,7 +803,12 @@ export type Database = {
           disk_used_mb?: number | null
           engine_ok?: boolean
           host_id?: string
+          load1?: number | null
+          mem_available_mb?: number | null
+          mem_total_mb?: number | null
           memory_gib?: number | null
+          psi_cpu_some_avg10?: number | null
+          psi_memory_some_avg10?: number | null
           root_gib?: number | null
           rss_mb?: number | null
           running?: boolean
