@@ -10106,6 +10106,81 @@
                 "x-mobile-api": "markInboxRead"
             }
         },
+        "/api/v1/machine": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "alert": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "diskGib": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                },
+                                                "diskLevel": {
+                                                    "enum": [
+                                                        "warn",
+                                                        "full"
+                                                    ],
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "diskUsedGib": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                },
+                                                "kind": {
+                                                    "enum": [
+                                                        "saturated",
+                                                        "memory",
+                                                        "disk",
+                                                        "cpu"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "memoryLimitGb": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "kind",
+                                                "diskLevel",
+                                                "diskUsedGib",
+                                                "diskGib",
+                                                "memoryLimitGb"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "alert"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getMachineHealth"
+            }
+        },
         "/api/v1/me": {
             "get": {
                 "parameters": [],

@@ -58,6 +58,8 @@ const SCREENS: { label: string; href: Href }[] = [
     { label: 'Home, 5 pinned, dark', href: '/lab-home?pins=5&scheme=dark' },
     { label: 'Home, 9 pinned', href: '/lab-home?pins=9' },
     { label: 'Home, nothing pinned', href: '/lab-home?pins=0' },
+    { label: 'Machine banner', href: '/lab-machine' },
+    { label: 'Machine banner, dark', href: '/lab-machine?scheme=dark' },
     { label: 'Rerun, last conversation', href: '/chat/last' },
     { label: 'Rerun, new conversation', href: '/chat/new' },
     { label: 'New coworker', href: '/new-coworker' },

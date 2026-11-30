@@ -6,6 +6,7 @@ import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema,
 import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } from './board.js'
 import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
+import { machineHealthViewSchema } from './health.js'
 import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
@@ -174,6 +175,8 @@ export const mobileApi = {
     registerDevice: hubEndpoint({ method: 'POST', path: '/api/v1/me/devices', body: deviceTokenSchema, response: 'none' }),
     unregisterDevice: hubEndpoint({ method: 'DELETE', path: '/api/v1/me/devices', body: deviceTokenSchema, response: 'none' }),
     listMembers: hubEndpoint({ method: 'GET', path: '/api/v1/members', response: z.array(memberProfileSchema) }),
+    // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
+    getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),
 
     listAgents: hubEndpoint({ method: 'GET', path: '/api/v1/agents', response: z.array(boardAgentSchema) }),
     createAgent: hubEndpoint({ method: 'POST', path: '/api/v1/agents', body: createCoworkerSchema, response: createdCoworkerSchema }),

@@ -165,5 +165,28 @@
         "inbox.markRead": "Menu item: marks the notifications that only inform. {count} is how many of them there are.",
         "inbox.clearAll": "Menu item: empties the inbox. {count} is how many requests still wait for an answer among what leaves.",
         "inbox.clearAllMessage": "{count} is how many requests still wait for an answer."
+    },
+    "machine": {
+        "saturated": {
+            "title": "Your machine is saturated",
+            "body": "It is too busy to answer: too much runs on it at once. It catches up on its own once the load drops."
+        },
+        "memory": {
+            "title": "Your machine’s memory is full",
+            "body": "Commands are stopped when the {limit} GB the coworkers share run out. Close the browsers they no longer need, or give them smaller steps."
+        },
+        "cpu": {
+            "title": "Your machine runs at full capacity",
+            "body": "Every processor is busy: the coworkers run slower, and people who write keep the priority."
+        },
+        "diskFull": {
+            "title": "Your machine’s disk is nearly full"
+        },
+        "diskFilling": {
+            "title": "Your machine’s disk is {percent} full"
+        },
+        "disk": {
+            "body": "{used} of {total} GB used. Delete the files the coworkers no longer need."
+        }
     }
 }

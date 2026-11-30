@@ -140,5 +140,28 @@
         "minutes": "{count} Min.",
         "asks": "{name} fragt",
         "othersAtWork": "+{count} bei der Arbeit"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Deine Maschine ist überlastet",
+            "body": "Sie ist zu ausgelastet, um zu antworten: Zu viel läuft gleichzeitig. Sie fängt sich von selbst, sobald die Last sinkt."
+        },
+        "memory": {
+            "title": "Der Arbeitsspeicher deiner Maschine ist voll",
+            "body": "Befehle werden gestoppt, wenn die {limit} GB, die sich die Coworker teilen, aufgebraucht sind. Schließe Browser, die sie nicht mehr brauchen, oder gib ihnen kleinere Schritte."
+        },
+        "cpu": {
+            "title": "Deine Maschine läuft am Anschlag",
+            "body": "Alle Prozessoren sind belegt: Die Coworker arbeiten langsamer, und wer schreibt, behält Vorrang."
+        },
+        "diskFull": {
+            "title": "Die Festplatte deiner Maschine ist fast voll"
+        },
+        "diskFilling": {
+            "title": "Die Festplatte deiner Maschine ist zu {percent} voll"
+        },
+        "disk": {
+            "body": "{used} von {total} GB belegt. Lösche die Dateien, die die Coworker nicht mehr brauchen."
+        }
     }
 }

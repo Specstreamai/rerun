@@ -1,6 +1,6 @@
 'use client'
 
-import type { MachineResources } from '@rerun/contracts'
+import type { MachineAlertKind, MachineResources } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -9,7 +9,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { isStoragePackOffered } from '@/ee/lib/billing/plans'
 import { ServerIcon } from '@/lib/icons'
-import { pickMachineAlert, type MachineAlertKind } from '@/lib/machine/machine-alert'
+import { pickMachineAlert } from '@/lib/machine/machine-alert'
 import { useBillingStore } from '@/stores/billing.store'
 import { useBoardStore } from '@/stores/board.store'
 import { useMachineHealthStore } from '@/stores/machine-health.store'

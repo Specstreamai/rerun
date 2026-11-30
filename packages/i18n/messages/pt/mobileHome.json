@@ -140,5 +140,28 @@
         "minutes": "{count} min",
         "asks": "{name} pergunta",
         "othersAtWork": "+{count} trabalhando"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Sua máquina está saturada",
+            "body": "Ela está ocupada demais para responder: há coisas demais ao mesmo tempo. Ela se recupera sozinha quando a carga cai."
+        },
+        "memory": {
+            "title": "A memória da sua máquina está cheia",
+            "body": "Os comandos são interrompidos quando os {limit} GB que os coworkers compartilham acabam. Feche os navegadores de que eles não precisam mais ou dê etapas menores a eles."
+        },
+        "cpu": {
+            "title": "Sua máquina está em capacidade máxima",
+            "body": "Todos os processadores estão ocupados: os coworkers ficam mais lentos, e quem escreve mantém a prioridade."
+        },
+        "diskFull": {
+            "title": "O disco da sua máquina está quase cheio"
+        },
+        "diskFilling": {
+            "title": "O disco da sua máquina está {percent} cheio"
+        },
+        "disk": {
+            "body": "{used} de {total} GB usados. Apague os arquivos de que os coworkers não precisam mais."
+        }
     }
 }

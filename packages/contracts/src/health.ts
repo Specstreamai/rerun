@@ -140,3 +140,24 @@ export type EngineLastUpdate = z.infer<typeof engineLastUpdateSchema>
 
 export const ENGINE_LAYOUTS = ['release', 'monorepo', 'image'] as const
 export type EngineLayout = (typeof ENGINE_LAYOUTS)[number]
+
+// What the mobile app shows about the machine of the workspace: the hub picks the one alert that stops
+// the coworkers soonest. A shipped build parses `kind` strictly: a new kind goes only to the builds
+// that know it (see the mobile-api-change skill).
+export const MACHINE_ALERT_KINDS = ['saturated', 'memory', 'disk', 'cpu'] as const
+export type MachineAlertKind = (typeof MACHINE_ALERT_KINDS)[number]
+
+export const machineHealthViewSchema = z.object({
+    alert: z
+        .object({
+            kind: z.enum(MACHINE_ALERT_KINDS),
+            // Only for `disk`: `warn` from 80% of the disk, `full` from 90%.
+            diskLevel: z.enum(['warn', 'full']).nullable(),
+            diskUsedGib: z.number().nullable(),
+            diskGib: z.number().nullable(),
+            // What the coworkers share, for `memory`.
+            memoryLimitGb: z.number().nullable(),
+        })
+        .nullable(),
+})
+export type MachineHealthView = z.infer<typeof machineHealthViewSchema>

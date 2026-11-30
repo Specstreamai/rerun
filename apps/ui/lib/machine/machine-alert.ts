@@ -1,7 +1,5 @@
-import type { MachineResources } from '@rerun/contracts'
+import type { MachineAlertKind, MachineResources } from '@rerun/contracts'
 import type { MachineDiskAlert } from '@/app/api/_actions/machine.actions'
-
-export type MachineAlertKind = 'saturated' | 'memory' | 'disk' | 'cpu'
 
 // One banner at a time, the one that stops the coworkers soonest. Tight memory or processors alone
 // are left to the engine, which already puts the people who write first.

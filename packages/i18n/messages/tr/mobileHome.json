@@ -140,5 +140,28 @@
         "minutes": "{count} dk",
         "asks": "{name} soruyor",
         "othersAtWork": "+{count} çalışıyor"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Makineniz aşırı yüklü",
+            "body": "Yanıt veremeyecek kadar meşgul: aynı anda çok fazla şey çalışıyor. Yük düşünce kendini toparlar."
+        },
+        "memory": {
+            "title": "Makinenizin belleği dolu",
+            "body": "Coworker'ların paylaştığı {limit} GB bittiğinde komutlar durdurulur. Artık ihtiyaç duymadıkları tarayıcıları kapatın ya da onlara daha küçük adımlar verin."
+        },
+        "cpu": {
+            "title": "Makineniz tam kapasitede çalışıyor",
+            "body": "Tüm işlemciler meşgul: coworker'lar daha yavaş çalışıyor, yazan kişiler önceliğini koruyor."
+        },
+        "diskFull": {
+            "title": "Makinenizin diski neredeyse dolu"
+        },
+        "diskFilling": {
+            "title": "Makinenizin diski {percent} dolu"
+        },
+        "disk": {
+            "body": "{total} GB’ın {used} GB’ı kullanılıyor. Coworker'ların artık ihtiyaç duymadığı dosyaları silin."
+        }
     }
 }

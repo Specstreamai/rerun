@@ -140,5 +140,28 @@
         "minutes": "{count} 分",
         "asks": "{name} 在問",
         "othersAtWork": "另有 {count} 位工作中"
+    },
+    "machine": {
+        "saturated": {
+            "title": "你的機器已飽和",
+            "body": "它太忙了，無法回應：同時執行的工作太多。負載下降後會自行恢復。"
+        },
+        "memory": {
+            "title": "你的機器記憶體已滿",
+            "body": "同事共用的 {limit} GB 用完時，指令會被停止。關閉他們不再需要的瀏覽器，或把工作拆成更小的步驟。"
+        },
+        "cpu": {
+            "title": "你的機器滿載運作",
+            "body": "所有處理器都在忙：同事執行變慢，正在輸入的人保持優先。"
+        },
+        "diskFull": {
+            "title": "你的機器磁碟快滿了"
+        },
+        "diskFilling": {
+            "title": "你的機器磁碟已使用 {percent}"
+        },
+        "disk": {
+            "body": "已使用 {used} GB，共 {total} GB。刪除同事不再需要的檔案。"
+        }
     }
 }
