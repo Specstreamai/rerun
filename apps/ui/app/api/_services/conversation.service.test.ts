@@ -331,6 +331,13 @@ describe('renameSession', () => {
         expect(await renameSession('session-1', 'Mine')).toBe(false)
     })
 
+    it('throws when the write fails, rather than answering as General would', async () => {
+        sessions()
+        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(() => ({ data: null, error: { message: 'connection lost' } })).client)
+
+        await expect(renameSession('session-1', 'Mine')).rejects.toThrow('connection lost')
+    })
+
     it('writes nothing on a conversation the caller does not reach', async () => {
         const db = sessions()
         vi.mocked(assertSessionInWorkspace).mockRejectedValue(new AuthorizationError('sessionNotFound'))

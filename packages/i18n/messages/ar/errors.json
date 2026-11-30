@@ -43,6 +43,7 @@
     "spaceNotFound": "المساحة غير موجودة",
     "sessionNotFound": "الجلسة غير موجودة",
     "conversationNotFound": "المحادثة غير موجودة",
+    "conversationNotRenamable": "تحتفظ محادثة عام باسمها.",
     "invalidFeatureRequest": "هذا الطلب بلا عنوان أو طويل جدًا.",
     "featureRequestsUnavailable": "الطلبات إلى فريق {brand} غير متاحة في هذا التثبيت.",
     "requestAlreadyAnswered": "تمت الإجابة عن هذا الطلب بالفعل.",

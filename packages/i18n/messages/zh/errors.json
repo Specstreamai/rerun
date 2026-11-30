@@ -43,6 +43,7 @@
     "spaceNotFound": "未找到空间",
     "sessionNotFound": "未找到会话",
     "conversationNotFound": "未找到对话",
+    "conversationNotRenamable": "常规对话保留其名称。",
     "invalidFeatureRequest": "此请求缺少标题或过长。",
     "featureRequestsUnavailable": "此安装不支持向 {brand} 团队发送请求。",
     "requestAlreadyAnswered": "此请求已被回复。",

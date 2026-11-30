@@ -43,6 +43,7 @@
     "spaceNotFound": "המרחב לא נמצא",
     "sessionNotFound": "הסשן לא נמצא",
     "conversationNotFound": "השיחה לא נמצאה",
+    "conversationNotRenamable": "לשיחה כללי יש שם קבוע.",
     "invalidFeatureRequest": "לבקשה הזו חסרה כותרת או שהיא ארוכה מדי.",
     "featureRequestsUnavailable": "בקשות לצוות {brand} לא זמינות בהתקנה הזו.",
     "requestAlreadyAnswered": "כבר ניתנה תשובה לבקשה הזו.",

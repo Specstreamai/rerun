@@ -43,6 +43,7 @@
     "spaceNotFound": "공간을 찾을 수 없어요",
     "sessionNotFound": "세션을 찾을 수 없어요",
     "conversationNotFound": "대화를 찾을 수 없어요",
+    "conversationNotRenamable": "일반 대화는 이름을 바꿀 수 없어요.",
     "invalidFeatureRequest": "이 요청에 제목이 없거나 너무 길어요.",
     "featureRequestsUnavailable": "이 설치에서는 {brand} 팀에 요청할 수 없어요.",
     "requestAlreadyAnswered": "이미 답변한 요청이에요.",

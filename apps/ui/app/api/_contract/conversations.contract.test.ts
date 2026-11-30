@@ -1,4 +1,4 @@
-import { appendAttachmentsRef, buildAttachmentsRef, contextTextPart, mobileApi, providerSwitchEntry } from '@rerun/contracts'
+import { appendAttachmentsRef, buildAttachmentsRef, contextTextPart, CONVERSATION_TITLE_MAX, mobileApi, providerSwitchEntry } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -6,7 +6,7 @@ import type { Database } from '@/app/api/database.types'
 import { EngineRequestError, type BrainPageDetail } from '@/lib/engine/client'
 import type { EngineMessage, EngineRun, EngineSkillProposal } from '@/lib/engine/types'
 import { callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
-import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase, type SupabaseResolver } from '@/test/supabase-fake'
+import { fakeSupabase, keeps, tableResolver, writeMethodOf, type FakeSupabase, type SupabaseResolver } from '@/test/supabase-fake'
 
 type Tables = Database['public']['Tables']
 type Row<T extends keyof Tables> = Partial<Tables[T]['Row']>
@@ -369,6 +369,46 @@ describe('a conversation in the mobile app', () => {
             expect(res.status).toBe(404)
             await expectContract(mobileApi.stopConversation, res, 404)
             expect(engine.cancelRun).not.toHaveBeenCalled()
+        })
+    })
+
+    describe('renaming it', () => {
+        const GENERAL = '17c635ef-36e8-4709-8a2b-c5d6e7f8091b'
+        const withGeneral = [...sessions, { id: GENERAL, agent_id: AGENT, engine_session_id: 'eng-general', title: 'General', status: 'idle', kind: 'general', source: 'dashboard', updated_at: '2026-11-19T05:00:00.000Z', agent: agentInBox }] as const
+
+        // The update hands back the rows its filters kept, as PostgREST does: none for General.
+        beforeEach(() => {
+            const rows = tableResolver({ ...tables, sessions: withGeneral })
+            const db = fakeSupabase((table, calls) => {
+                if (table === 'sessions' && writeMethodOf(calls) === 'update') return { data: withGeneral.filter(row => calls.every(call => keeps(row, call))).map(row => ({ id: row.id })) }
+                return rows(table, calls)
+            })
+            state.db = db
+            state.ctx = contractContext(db)
+        })
+
+        const rename = async (id: string, title: string) => {
+            const { PATCH } = await import('@/app/api/v1/conversations/[id]/route')
+            return callRoute(PATCH, mobileApi.renameConversation, { params: { id }, body: { title } })
+        }
+
+        it('gives a thread the name typed, trimmed and cut to the longest a title may be', async () => {
+            expect(await expectContract(mobileApi.renameConversation, await rename(BAKERIES, '  Bakeries to call  '))).toBeUndefined()
+            await expectContract(mobileApi.renameConversation, await rename(PRICING, 'x'.repeat(120)))
+            expect(state.db?.writes('sessions')).toEqual([
+                { method: 'update', payload: { title: 'Bakeries to call' }, filters: [{ table: 'sessions', method: 'eq', args: ['id', BAKERIES] }, { table: 'sessions', method: 'eq', args: ['kind', 'thread'] }, { table: 'sessions', method: 'select', args: ['id'] }] },
+                { method: 'update', payload: { title: 'x'.repeat(CONVERSATION_TITLE_MAX) }, filters: [{ table: 'sessions', method: 'eq', args: ['id', PRICING] }, { table: 'sessions', method: 'eq', args: ['kind', 'thread'] }, { table: 'sessions', method: 'select', args: ['id'] }] },
+            ])
+        })
+
+        it('answers 409 on General, which keeps its name', async () => {
+            expect(await expectContract(mobileApi.renameConversation, await rename(GENERAL, 'My General'), 409)).toMatchObject({ code: 'conversationNotRenamable' })
+        })
+
+        it('answers 400 on an empty name, and 404 on a conversation of another workspace, without writing', async () => {
+            await expectContract(mobileApi.renameConversation, await rename(BAKERIES, '   '), 400)
+            await expectContract(mobileApi.renameConversation, await rename(ELSEWHERE, 'Mine now'), 404)
+            expect(state.db?.writes('sessions')).toEqual([])
         })
     })
 

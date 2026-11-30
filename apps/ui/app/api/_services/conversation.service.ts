@@ -455,7 +455,9 @@ export async function renameSession(sessionId: string, title: string): Promise<b
     const name = title.trim().slice(0, CONVERSATION_TITLE_MAX)
     if (!name) return false
     const session = await assertSessionInWorkspace(sessionId)
-    const { data } = await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ title: name }).eq('id', session.id).eq('kind', 'thread').select('id')
+    const { data, error } = await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ title: name }).eq('id', session.id).eq('kind', 'thread').select('id')
+    // Thrown, so a failed write is not answered as General refusing a new name.
+    if (error) throw new Error(`Failed to rename session ${session.id}: ${error.message}`)
     if (data?.length) await copyToShippedForemanRow(session.id)
     return !!data?.length
 }

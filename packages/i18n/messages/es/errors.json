@@ -43,6 +43,7 @@
     "spaceNotFound": "Box no encontrada",
     "sessionNotFound": "Conversación no encontrada",
     "conversationNotFound": "Conversación no encontrada",
+    "conversationNotRenamable": "General conserva su nombre.",
     "invalidFeatureRequest": "A esta solicitud le falta un título o es demasiado larga.",
     "featureRequestsUnavailable": "Las solicitudes al equipo de {brand} no están disponibles en esta instalación.",
     "requestAlreadyAnswered": "Esta solicitud ya fue respondida.",

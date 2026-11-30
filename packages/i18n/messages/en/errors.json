@@ -1,5 +1,6 @@
 {
     "_context": {
+        "conversationNotRenamable": "Refusal to rename General, the conversation every coworker opens on. General is a fixed name.",
         "generic": "Fallback when an action failed for a reason the screen cannot explain.",
         "whatsappNumberRefused": "{message} is the provider's own explanation, in English.",
         "vaultConflict": "{name} is an environment variable name or an MCP server name, shown as is. {coworker} is a coworker name.",
@@ -107,6 +108,7 @@
     "spaceNotFound": "Space not found",
     "sessionNotFound": "Session not found",
     "conversationNotFound": "Conversation not found",
+    "conversationNotRenamable": "General keeps its name.",
     "invalidFeatureRequest": "This request is missing a title or is too long.",
     "featureRequestsUnavailable": "Requests to the {brand} team are not available on this install.",
     "requestAlreadyAnswered": "This request was already answered.",

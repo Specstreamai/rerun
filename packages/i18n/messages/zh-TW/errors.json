@@ -43,6 +43,7 @@
     "spaceNotFound": "找不到空間",
     "sessionNotFound": "找不到工作階段",
     "conversationNotFound": "找不到對話",
+    "conversationNotRenamable": "一般對話會保留其名稱。",
     "invalidFeatureRequest": "此請求缺少標題或內容過長。",
     "featureRequestsUnavailable": "此安裝版本無法向 {brand} 團隊提出請求。",
     "requestAlreadyAnswered": "此請求已經回覆過了。",

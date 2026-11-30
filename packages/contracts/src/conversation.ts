@@ -81,6 +81,9 @@ export type ConversationHit = z.infer<typeof conversationHitSchema>
 // The longest title a person can give a conversation.
 export const CONVERSATION_TITLE_MAX = 80
 
+// The name a person gives a conversation. The hub cuts it to CONVERSATION_TITLE_MAX.
+export const renameConversationSchema = z.object({ title: z.string().trim().min(1) })
+
 export const adoptConversationSchema = z.object({ engineSessionId: z.string().min(1), title: z.string() })
 
 export const conversationAttachmentSchema = z.object({

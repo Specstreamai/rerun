@@ -43,6 +43,7 @@
     "spaceNotFound": "Alan bulunamadı",
     "sessionNotFound": "Oturum bulunamadı",
     "conversationNotFound": "Sohbet bulunamadı",
+    "conversationNotRenamable": "Genel adını korur.",
     "invalidFeatureRequest": "Bu talebin başlığı yok ya da çok uzun.",
     "featureRequestsUnavailable": "{brand} ekibine talepler bu kurulumda kullanılamıyor.",
     "requestAlreadyAnswered": "Bu isteğe zaten yanıt verildi.",

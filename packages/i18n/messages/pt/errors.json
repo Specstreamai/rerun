@@ -43,6 +43,7 @@
     "spaceNotFound": "Espaço não encontrado",
     "sessionNotFound": "Sessão não encontrada",
     "conversationNotFound": "Conversa não encontrada",
+    "conversationNotRenamable": "Geral mantém o nome.",
     "invalidFeatureRequest": "Falta um título nesta solicitação ou ela é longa demais.",
     "featureRequestsUnavailable": "As solicitações ao time do {brand} não estão disponíveis nesta instalação.",
     "requestAlreadyAnswered": "Este pedido já foi respondido.",
