@@ -76,7 +76,7 @@ export function BoardDiscoveries({
 
     return (
         <div className="pointer-events-none absolute inset-0 z-10">
-            <div className="absolute inset-x-0 top-4 flex flex-col items-center gap-2 px-4">
+            <div className="absolute inset-x-0 top-(--chrome-top) flex flex-col items-center gap-2 px-4">
                 <DiscoveryStatusPill name={name} found={cards.length} digging={digging} />
                 {compact && <Ticker entries={flowing} subject={subject} still={still} />}
             </div>
@@ -85,7 +85,7 @@ export function BoardDiscoveries({
 
             <AnimatePresence>
                 {compact && brain && (
-                    <motion.div key={brain.id} className="absolute inset-x-0 bottom-4 mx-auto max-w-72 px-4" {...entryMotion(still)}>
+                    <motion.div key={brain.id} className="absolute inset-x-0 bottom-[calc(1rem+var(--chrome-bottom-inset))] mx-auto max-w-72 px-4" {...entryMotion(still)}>
                         <DiscoveryCard finding={brain.finding} still={still} />
                     </motion.div>
                 )}

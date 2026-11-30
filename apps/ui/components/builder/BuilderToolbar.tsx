@@ -50,7 +50,7 @@ export function BuilderToolbar() {
         // The left column keeps the room of the bottom-left corner (inbox, getting started) and of the
         // Foreman ball when it is parked beside it: the bar stays centred while it fits, moves right
         // of them when it does not, scrolls last.
-        <div className="pointer-events-none absolute inset-x-4 bottom-[calc(1rem+var(--consent-inset))] z-40 grid grid-cols-[minmax(calc(var(--board-corner-width,0px)+var(--board-corner-orb,0px)+0.5rem),1fr)_minmax(0,max-content)_minmax(0,1fr)]">
+        <div className="pointer-events-none absolute inset-x-4 bottom-[calc(1rem+var(--chrome-bottom-inset))] z-40 grid grid-cols-[minmax(calc(var(--board-corner-width,0px)+var(--board-corner-orb,0px)+0.5rem),1fr)_minmax(0,max-content)_minmax(0,1fr)]">
             <ChromeBar className="pointer-events-auto col-start-2 min-w-0">
                 <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {placing ? (

@@ -483,6 +483,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                 className={cn(
                     'absolute inset-y-0 flex w-full flex-col bg-background pb-[var(--consent-inset)]',
                     pinned && 'md:flex-row',
+                    // Docked, the card runs from the top of the screen: an installed iPad draws its status bar over it.
+                    !floating && 'md:top-[env(safe-area-inset-top,0px)]',
                     floating
                         ? 'end-0 md:inset-x-0 md:overflow-hidden md:rounded-xl md:border md:border-border md:shadow-2xl'
                         : pinned

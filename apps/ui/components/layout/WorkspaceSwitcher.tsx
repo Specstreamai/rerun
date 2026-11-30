@@ -451,7 +451,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     return (
         // Leaves room for the view controls in the top-right corner: on a phone the workspace name
         // truncates rather than pushing the row under them.
-        <div className={cn('flex items-center gap-2', placement === 'column' ? 'min-w-0' : 'absolute top-4 start-4 z-40 max-w-[calc(100%-2*var(--chrome-edge)-var(--chrome-size)-var(--chrome-gap))]')}>
+        <div className={cn('flex items-center gap-2', placement === 'column' ? 'min-w-0' : 'absolute top-(--chrome-top) start-4 z-40 max-w-[calc(100%-2*var(--chrome-edge)-var(--chrome-size)-var(--chrome-gap))]')}>
             <DropdownMenu
                 modal={false}
                 onOpenChange={open => {

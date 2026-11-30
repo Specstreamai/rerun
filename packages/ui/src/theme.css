@@ -283,3 +283,11 @@
   --chrome-gap: 0.5rem;
   --chrome-edge: 1rem;
 }
+
+/* Installée sur l'écran d'accueil d'un iPhone (black-translucent + viewport-fit=cover), la page passe
+   sous la barre d'état et la barre d'accueil : le mobilier calé sur un bord s'en écarte d'autant.
+   0 dans un navigateur. En bas, `max` et pas `+` : la bannière cookies compte déjà l'inset. */
+:root {
+  --chrome-top: calc(var(--chrome-edge) + env(safe-area-inset-top, 0px));
+  --chrome-bottom-inset: max(var(--consent-inset), env(safe-area-inset-bottom, 0px));
+}

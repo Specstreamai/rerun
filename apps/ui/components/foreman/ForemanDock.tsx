@@ -40,11 +40,11 @@ import { useForemanName } from '@/hooks/useForemanName'
 // elle partage leur axe : posée dans une rangée, elle déborde d'autant au-dessus qu'en dessous
 // (--orb-overhang), au lieu de s'aligner par le bord.
 const CORNER_CLASSES: Record<ForemanCorner, string> = {
-    'top-left': 'top-[calc(var(--chrome-edge)+var(--chrome-size)+var(--chrome-gap)+var(--board-inset,0px))] start-[calc(var(--chrome-edge)+var(--board-inset,0px))]',
-    'top-right': 'top-[calc(var(--chrome-edge)-var(--orb-overhang)+var(--board-inset,0px))] end-[calc(var(--chrome-edge)+var(--chrome-size)+var(--chrome-gap)+var(--board-inset,0px))]',
+    'top-left': 'top-[calc(var(--chrome-top)+var(--chrome-size)+var(--chrome-gap)+var(--board-inset,0px))] start-[calc(var(--chrome-edge)+var(--board-inset,0px))]',
+    'top-right': 'top-[calc(var(--chrome-top)-var(--orb-overhang)+var(--board-inset,0px))] end-[calc(var(--chrome-edge)+var(--chrome-size)+var(--chrome-gap)+var(--board-inset,0px))]',
     'bottom-left':
-        'bottom-[calc(var(--chrome-edge)-var(--orb-overhang)+var(--board-inset,0px)+var(--consent-inset))] start-[calc(var(--chrome-edge)+var(--board-corner-width,var(--chrome-size))+var(--chrome-gap)+var(--board-inset,0px))]',
-    'bottom-right': 'bottom-[calc(var(--chrome-edge)-var(--orb-overhang)+var(--board-inset,0px)+var(--consent-inset))] end-[calc(var(--chrome-edge)+var(--board-inset,0px))]',
+        'bottom-[calc(var(--chrome-edge)-var(--orb-overhang)+var(--board-inset,0px)+var(--chrome-bottom-inset))] start-[calc(var(--chrome-edge)+var(--board-corner-width,var(--chrome-size))+var(--chrome-gap)+var(--board-inset,0px))]',
+    'bottom-right': 'bottom-[calc(var(--chrome-edge)-var(--orb-overhang)+var(--board-inset,0px)+var(--chrome-bottom-inset))] end-[calc(var(--chrome-edge)+var(--board-inset,0px))]',
 }
 
 // Under it the pill would run into the bar at the bottom of the board, which moves right of the

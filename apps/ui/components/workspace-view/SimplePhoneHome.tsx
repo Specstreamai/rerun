@@ -100,7 +100,7 @@ export function SimplePhoneHome() {
 
     return (
         <div data-iso-paused={covered ? '' : undefined} className="absolute inset-0 flex flex-col bg-background">
-            <header className="flex shrink-0 items-center gap-2 px-4 pt-3 pb-2">
+            <header className="flex shrink-0 items-center gap-2 px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-2">
                 <WorkspaceSwitcher placement="column" />
                 <span className="flex-1" />
                 <HelpButton />
@@ -180,7 +180,7 @@ export function SimplePhoneHome() {
 
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/80 to-transparent" />
             <BoardCornerActions />
-            <Button variant="outline" size="icon" aria-label={t('list.search')} onClick={openControlCenter} className="absolute end-4 bottom-[calc(1rem+var(--consent-inset))] z-40 size-11 rounded-full bg-background/80 backdrop-blur-xl">
+            <Button variant="outline" size="icon" aria-label={t('list.search')} onClick={openControlCenter} className="absolute end-4 bottom-[calc(1rem+var(--chrome-bottom-inset))] z-40 size-11 rounded-full bg-background/80 backdrop-blur-xl">
                 <SearchIcon className="size-5" />
             </Button>
             {deleteAgentId && (

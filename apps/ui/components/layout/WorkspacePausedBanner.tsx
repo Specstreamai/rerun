@@ -39,7 +39,7 @@ export function WorkspacePausedBanner() {
     if (access === 'live') return null
 
     return (
-        <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--chrome-edge)+var(--chrome-size)+var(--chrome-gap))] z-30 flex justify-center px-4 md:top-(--chrome-edge)">
+        <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--chrome-top)+var(--chrome-size)+var(--chrome-gap))] z-30 flex justify-center px-4 md:top-(--chrome-top)">
             <ChromeBar start="icon" className="pointer-events-auto max-w-full font-normal md:max-w-[calc(100%-26rem)]">
                 {isSandbox && workspace && <SandboxArchiveSync workspaceId={workspace.id} />}
                 {sandboxArchived ? <SandboxArchivedBanner keptUntil={keptUntil} /> : access === 'paused' ? manager ? <ManagedPausedContent manager={manager} /> : <PausedContent keptUntil={keptUntil} paymentFailed={paymentFailed} /> : <RestoringContent approved={isSandbox} managed={manager !== null} />}
