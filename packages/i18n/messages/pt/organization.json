@@ -279,7 +279,13 @@
         },
         "identity": "Identidade",
         "contact": "Contato",
-        "legal": "Jurídico"
+        "legal": "Jurídico",
+        "compare": {
+            "light": "Claro",
+            "dark": "Escuro",
+            "handle": "Mover a divisão entre o tema claro e o escuro",
+            "handleValue": "{light}% claro, {dark}% escuro"
+        }
     },
     "domains": {
         "title": "Domínios",

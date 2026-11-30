@@ -279,7 +279,13 @@
         },
         "identity": "識別",
         "contact": "聯絡方式",
-        "legal": "法律資訊"
+        "legal": "法律資訊",
+        "compare": {
+            "light": "淺色",
+            "dark": "深色",
+            "handle": "移動淺色與深色主題之間的分隔線",
+            "handleValue": "淺色 {light}%,深色 {dark}%"
+        }
     },
     "domains": {
         "title": "網域",

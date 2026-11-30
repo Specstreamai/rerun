@@ -279,7 +279,13 @@
         },
         "identity": "Identité",
         "contact": "Contact",
-        "legal": "Mentions légales"
+        "legal": "Mentions légales",
+        "compare": {
+            "light": "Clair",
+            "dark": "Sombre",
+            "handle": "Déplacer la séparation entre le thème clair et le thème sombre",
+            "handleValue": "{light} % clair, {dark} % sombre"
+        }
     },
     "domains": {
         "title": "Domaines",

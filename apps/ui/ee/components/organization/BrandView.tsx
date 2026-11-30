@@ -2,7 +2,7 @@
 
 import { brandPalette, normalizeHex, type Brand } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
-import { XIcon } from '@/lib/icons'
+import { GripVerticalIcon, MoonIcon, SunIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { addressOf } from './BrandScreenPreview'
@@ -191,20 +191,79 @@ function LinkField({ name, label, value, error, onChange }: { name: keyof BrandF
 
 const PREVIEW_WIDTH = 1180
 
-// One screen cut in two: its light half, then its dark half.
+const SPLIT_STEP = 5
+const LABEL_HIDDEN_UNDER = 18
+
+// One screen in its light theme, its dark theme laid over it from the split to the right edge.
 function BrandCompare({ brand }: { brand: Brand }) {
+    const t = useTranslations('organization.brand.compare')
+    const [split, setSplit] = useState(50)
+    const [dragging, setDragging] = useState(false)
+
+    const moveTo = (event: PointerEvent<HTMLDivElement>) => {
+        const box = event.currentTarget.getBoundingClientRect()
+        setSplit(clampSplit(((event.clientX - box.left) / box.width) * 100))
+    }
+    const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+        if (event.button !== 0) return
+        event.currentTarget.setPointerCapture(event.pointerId)
+        setDragging(true)
+        moveTo(event)
+    }
+    const nudge = (event: KeyboardEvent<HTMLDivElement>) => {
+        const next = { ArrowLeft: split - SPLIT_STEP, ArrowDown: split - SPLIT_STEP, ArrowRight: split + SPLIT_STEP, ArrowUp: split + SPLIT_STEP, Home: 0, End: 100 }[event.key]
+        if (next === undefined) return
+        event.preventDefault()
+        setSplit(clampSplit(next))
+    }
+
     return (
         <Browser address={addressOf(brand)}>
-            <div dir="ltr" className="grid grid-cols-2">
-                {(['light', 'dark'] as const).map(theme => (
-                    <div key={theme} className="overflow-hidden">
-                        <div className={theme === 'light' ? 'w-[200%]' : '-ms-[100%] w-[200%]'}>
-                            <PreviewFrame surface="app" theme={theme} brand={brand} width={PREVIEW_WIDTH} className="aspect-[2]" />
-                        </div>
+            <div
+                dir="ltr"
+                onPointerDown={startDrag}
+                onPointerMove={event => dragging && moveTo(event)}
+                onPointerUp={() => setDragging(false)}
+                onPointerCancel={() => setDragging(false)}
+                className="relative cursor-ew-resize touch-pan-y select-none"
+            >
+                <PreviewFrame surface="app" theme="light" brand={brand} width={PREVIEW_WIDTH} className="aspect-[2]" />
+                <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${split}%)` }}>
+                    <PreviewFrame surface="app" theme="dark" brand={brand} width={PREVIEW_WIDTH} className="size-full" />
+                </div>
+                <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.15),0_0_12px_rgb(0_0_0/0.35)]" style={{ left: `${split}%` }}>
+                    <div
+                        role="slider"
+                        tabIndex={0}
+                        aria-label={t('handle')}
+                        aria-orientation="horizontal"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={Math.round(split)}
+                        aria-valuetext={t('handleValue', { light: Math.round(split), dark: 100 - Math.round(split) })}
+                        onKeyDown={nudge}
+                        className="pointer-events-auto absolute top-1/2 left-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-full bg-white text-black shadow-md ring-1 ring-black/10 outline-none focus-visible:ring-2 focus-visible:ring-brand [&_svg]:size-4"
+                    >
+                        <GripVerticalIcon />
                     </div>
-                ))}
+                    <CompareLabel icon={<SunIcon />} label={t('light')} hidden={split < LABEL_HIDDEN_UNDER} className="right-6" />
+                    <CompareLabel icon={<MoonIcon />} label={t('dark')} hidden={100 - split < LABEL_HIDDEN_UNDER} className="left-6" />
+                </div>
             </div>
         </Browser>
+    )
+}
+
+function clampSplit(value: number) {
+    return Math.min(100, Math.max(0, value))
+}
+
+function CompareLabel({ icon, label, hidden, className }: { icon: ReactNode; label: string; hidden: boolean; className: string }) {
+    return (
+        <span className={cn('absolute top-1/2 flex -translate-y-1/2 items-center whitespace-nowrap gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white ring-1 ring-white/20 backdrop-blur-sm transition-opacity [&_svg]:size-3', hidden && 'opacity-0', className)}>
+            {icon}
+            {label}
+        </span>
     )
 }
 

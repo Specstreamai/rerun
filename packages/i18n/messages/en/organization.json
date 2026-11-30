@@ -316,7 +316,13 @@
         },
         "identity": "Identity",
         "contact": "Contact",
-        "legal": "Legal"
+        "legal": "Legal",
+        "compare": {
+            "light": "Light",
+            "dark": "Dark",
+            "handle": "Move the split between the light and dark themes",
+            "handleValue": "{light}% light, {dark}% dark"
+        }
     },
     "domains": {
         "title": "Domains",

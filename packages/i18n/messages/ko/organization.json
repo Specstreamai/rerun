@@ -279,7 +279,13 @@
         },
         "identity": "아이덴티티",
         "contact": "연락처",
-        "legal": "법적 고지"
+        "legal": "법적 고지",
+        "compare": {
+            "light": "라이트",
+            "dark": "다크",
+            "handle": "라이트 테마와 다크 테마 사이의 구분선 이동",
+            "handleValue": "라이트 {light}%, 다크 {dark}%"
+        }
     },
     "domains": {
         "title": "도메인",

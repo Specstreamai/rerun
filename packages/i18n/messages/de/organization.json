@@ -279,7 +279,13 @@
         },
         "identity": "Identität",
         "contact": "Kontakt",
-        "legal": "Rechtliches"
+        "legal": "Rechtliches",
+        "compare": {
+            "light": "Hell",
+            "dark": "Dunkel",
+            "handle": "Trennlinie zwischen hellem und dunklem Design verschieben",
+            "handleValue": "{light} % hell, {dark} % dunkel"
+        }
     },
     "domains": {
         "title": "Domains",

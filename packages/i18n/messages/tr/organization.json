@@ -279,7 +279,13 @@
         },
         "identity": "Kimlik",
         "contact": "İletişim",
-        "legal": "Yasal"
+        "legal": "Yasal",
+        "compare": {
+            "light": "Açık",
+            "dark": "Koyu",
+            "handle": "Açık ve koyu tema arasındaki ayrımı kaydır",
+            "handleValue": "%{light} açık, %{dark} koyu"
+        }
     },
     "domains": {
         "title": "Alan adları",

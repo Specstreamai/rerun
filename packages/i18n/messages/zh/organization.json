@@ -279,7 +279,13 @@
         },
         "identity": "标识",
         "contact": "联系方式",
-        "legal": "法律"
+        "legal": "法律",
+        "compare": {
+            "light": "浅色",
+            "dark": "深色",
+            "handle": "移动浅色与深色主题之间的分隔线",
+            "handleValue": "浅色 {light}%,深色 {dark}%"
+        }
     },
     "domains": {
         "title": "域名",

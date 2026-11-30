@@ -279,7 +279,13 @@
         },
         "identity": "זהות",
         "contact": "יצירת קשר",
-        "legal": "מידע משפטי"
+        "legal": "מידע משפטי",
+        "compare": {
+            "light": "בהיר",
+            "dark": "כהה",
+            "handle": "הזזת הקו בין העיצוב הבהיר לכהה",
+            "handleValue": "{light}% בהיר, {dark}% כהה"
+        }
     },
     "domains": {
         "title": "דומיינים",
