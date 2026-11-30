@@ -40,7 +40,7 @@ One workspace per client. Each one is a hard boundary with its own machine, its 
 
 | What you read | What it means | What to do |
 |---|---|---|
-| **Out of credit, coworkers are paused** | The workspace has no credit left | **Add credit** |
+| **Out of credit, coworkers are paused** | The workspace spent the credit you gave it | **Add credit** |
 | **Credit for 7 more days** | Less than 14 days left at the pace of this month | **Add credit** |
 | **Disk 94% full** | The disk of its machine is 90% full or more | **See machine** |
 | **The machine needs a look** | Its machine is in error | **See machine** |
@@ -48,15 +48,17 @@ One workspace per client. Each one is a hard boundary with its own machine, its 
 
 The number next to **Workspaces** is how many need you.
 
+A workspace you never gave credit reads **Own AI · no credit given**: its people run their coworkers on their own Claude or ChatGPT plan, so it needs nothing from you and raises no credit alert.
+
 ### Create a workspace
 
-Click **New workspace**. Give the name of the **Client**, the email of **Their admin**, the **Credit to start with** (**None**, 250, 500 or 1,000, out of your reserve) and, if you like, a logo. The invitation shows as your client receives it. Click **Create and invite**: their admin gets it by email, valid for 7 days, and you get the link to pass on another way. Only the person invited can use it.
+Click **New workspace**. Give the name of the **Client**, the email of **Their admin**, the **Credit to start with** (optional: **None**, 250, 500 or 1,000, out of your reserve) and, if you like, a logo. **None** is picked unless you choose an amount: their coworkers then run on their own Claude or ChatGPT, and the workspace shows them no credit at all. The invitation shows as your client receives it. Click **Create and invite**: their admin gets it by email, valid for 7 days, and you get the link to pass on another way. Only the person invited can use it.
 
 If the credit cannot be added, the workspace is created without it and the page says so.
 
 The count next to the title, such as **2 of 3**, is how many workspaces you hold out of the limit set for your organization. Archived workspaces count. Ask the Rerun team to raise it.
 
-Until its first coworker is hired, the page of the workspace lists its steps under **Going live**. **Copy link** copies the invitation of its admin. **Resend** sends it again, valid for 7 more days.
+Until its first coworker is hired, the page of the workspace lists its steps under **Going live**, with **Credit added** only once you gave it credit. **Copy link** copies the invitation of its admin. **Resend** sends it again, valid for 7 more days.
 
 ### Open, archive, restore, delete
 
@@ -88,7 +90,7 @@ How long the credit of a workspace lasts is its balance divided by what it has s
 
 Credit moves in whole credits. **History** lists every movement: credit bought, added, taken back, and what did not go through.
 
-When a workspace runs out, its members read that they should contact you, and your whole team gets an email, once, until you add credit again.
+When a workspace runs out of the credit you gave it, its members read that they should contact you, and your whole team gets an email, once, until you add credit again. A workspace you never gave credit cannot run out: its members see no credit, and nobody gets an email.
 
 ## Brand
 
