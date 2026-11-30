@@ -100,6 +100,8 @@ Every app on a coworker shows one of three states. On its tile, a green dot mean
 
 A coworker with an app in `needs_auth` or `needs_config` tells you so rather than silently failing. An account the service signed out shows as **Signed out** in the Vault, where you reconnect it once for every coworker that uses it.
 
+Google lists each permission an app asks for with its own box on its sign-in screen. Tick every one: a Google app signed in with a box left unticked is not connected, and the sign-in window asks you to connect again. An app already connected with a box left unticked goes back to `needs_auth` the first time one of its tools is refused, and the coworker offers you a **Connect** card to sign in again.
+
 An MCP server of your own shows a live status instead: **Connected** with its number of tools, **Sign-in needed**, or **Unreachable**. Its menu offers **Connect** when it waits on a sign-in, **Edit** and **Remove**.
 
 ## Paid apps

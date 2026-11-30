@@ -533,6 +533,7 @@
     "providerMismatch": "Anbieter stimmt nicht überein, bitte versuch es erneut",
     "connectionMismatch": "Verbindung stimmt nicht überein, bitte versuch es erneut",
     "connectionNotActiveYet": "Die Verbindung ist noch nicht aktiv ({status}). Bitte versuch es erneut.",
+    "connectionMissingPermissions": "Google hat nicht alle Berechtigungen erteilt, die diese App braucht. Verbinde dich erneut und setze auf dem Google-Bildschirm bei jedem Kästchen ein Häkchen.",
     "signInOtherWorkspace": "Diese Anmeldung gehört zu einem anderen Workspace",
     "unknownOAuthProvider": "Unbekannter Anbieter: {provider}",
     "providerNotConfigured": "{provider} ist auf diesem Server nicht konfiguriert.",

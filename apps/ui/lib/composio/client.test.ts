@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ComposioApiError, uploadComposioFile } from './client'
+import { ComposioApiError, getAuthConfigScopes, getConnectedAccount, uploadComposioFile } from './client'
 
 describe('uploadComposioFile', () => {
     const bytes = new TextEncoder().encode('%PDF-1.4 media kit')
@@ -41,5 +41,40 @@ describe('uploadComposioFile', () => {
         vi.stubGlobal('fetch', vi.fn(async (url: string) => (url.endsWith('/files/upload/request') ? Response.json({ key: 'k', new_presigned_url: 'https://bucket.test/k' }) : new Response('denied', { status: 403 }))))
 
         await expect(uploadComposioFile('GMAIL_SEND_EMAIL', 'gmail', { name: 'kit.pdf', mimetype: 'application/pdf', bytes })).rejects.toBeInstanceOf(ComposioApiError)
+    })
+})
+
+describe('what Composio says an account was granted', () => {
+    beforeEach(() => {
+        vi.stubEnv('COMPOSIO_API_KEY', 'composio-key')
+    })
+
+    afterEach(() => {
+        vi.unstubAllEnvs()
+        vi.unstubAllGlobals()
+    })
+
+    it('reads the scopes Google granted off the account state', async () => {
+        vi.stubGlobal('fetch', vi.fn(async () => Response.json({ id: 'ca_1', user_id: 'u', status: 'ACTIVE', auth_config: { id: 'ac_1' }, toolkit: { slug: 'googleslides' }, state: { val: { scope: 'https://www.googleapis.com/auth/userinfo.email openid' } } })))
+
+        const account = await getConnectedAccount('ca_1')
+
+        expect(account.grantedScopes).toEqual(['https://www.googleapis.com/auth/userinfo.email', 'openid'])
+    })
+
+    it('leaves the grant unknown when Composio does not report it', async () => {
+        vi.stubGlobal('fetch', vi.fn(async () => Response.json({ id: 'ca_1', user_id: 'u', status: 'ACTIVE', auth_config: { id: 'ac_1' }, toolkit: { slug: 'gmail' }, state: { val: {} } })))
+
+        expect(await getConnectedAccount('ca_1')).not.toHaveProperty('grantedScopes')
+    })
+
+    it('reads the scopes an auth config asks for once, then serves them from the cache', async () => {
+        const fetchMock = vi.fn(async () => Response.json({ id: 'ac_cached', credentials: { scopes: ['https://www.googleapis.com/auth/drive', 'https://www.googleapis.com/auth/presentations'] } }))
+        vi.stubGlobal('fetch', fetchMock)
+
+        expect(await getAuthConfigScopes('ac_cached')).toEqual(['https://www.googleapis.com/auth/drive', 'https://www.googleapis.com/auth/presentations'])
+        expect(await getAuthConfigScopes('ac_cached')).toEqual(['https://www.googleapis.com/auth/drive', 'https://www.googleapis.com/auth/presentations'])
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+        expect(fetchMock.mock.calls[0]).toEqual(['https://backend.composio.dev/api/v3.1/auth_configs/ac_cached', expect.anything()])
     })
 })

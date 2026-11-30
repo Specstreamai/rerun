@@ -2,7 +2,7 @@ import { requireAgentWorkspaceId } from '@/app/api/_auth/access'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
-import { type ComposioConnectedAccount, getConnectedAccount } from '@/lib/composio/client'
+import { type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount } from '@/lib/composio/client'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
 import { type ComposioOAuthContext, encodeComposioContext } from '@/lib/composio/oauth'
@@ -25,7 +25,7 @@ vi.mock('@/lib/oauth/pending-grant', () => ({ holdsParkedSignIn: vi.fn(async () 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })) }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn() }))
-vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), getConnectedAccount: vi.fn() }))
+vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), getConnectedAccount: vi.fn(), getAuthConfigScopes: vi.fn(), deleteConnectedAccount: vi.fn(async () => {}) }))
 
 const STATE = 'state-1'
 const COOKIE = `composio_oauth_${STATE}`
@@ -119,6 +119,19 @@ describe('GET /api/oauth/composio/callback', () => {
 
         expect(await res.text()).toContain('Connection mismatch')
         expect(markComposioAuthorized).not.toHaveBeenCalled()
+    })
+
+    it('refuses a Google sign-in with a box left unticked, tells the person to tick them all, and records nothing', async () => {
+        vi.mocked(getConnectedAccount).mockResolvedValue({ ...ACTIVE, grantedScopes: ['https://www.googleapis.com/auth/userinfo.email', 'openid'] })
+        vi.mocked(getAuthConfigScopes).mockResolvedValue(['https://www.googleapis.com/auth/gmail.modify', 'https://www.googleapis.com/auth/userinfo.email'])
+        withContext(CONTEXT)
+
+        const res = await callback({ state: STATE, status: 'success' })
+
+        expect(await res.text()).toContain('tick every box')
+        expect(deleteConnectedAccount).toHaveBeenCalledWith('ca_1')
+        expect(markComposioAuthorized).not.toHaveBeenCalled()
+        expect(parkSignIn).not.toHaveBeenCalled()
     })
 
     it('refuses a callback without a state', async () => {

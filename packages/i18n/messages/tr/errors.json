@@ -533,6 +533,7 @@
     "providerMismatch": "Sağlayıcı eşleşmiyor, lütfen tekrar deneyin",
     "connectionMismatch": "Bağlantı eşleşmiyor, lütfen tekrar deneyin",
     "connectionNotActiveYet": "Bağlantı henüz etkin değil ({status}). Lütfen tekrar deneyin.",
+    "connectionMissingPermissions": "Google, bu uygulamanın ihtiyaç duyduğu tüm izinleri vermedi. Yeniden bağlanın ve Google ekranındaki tüm kutuları işaretleyin.",
     "signInOtherWorkspace": "Bu giriş başka bir çalışma alanına ait",
     "unknownOAuthProvider": "Bilinmeyen sağlayıcı: {provider}",
     "providerNotConfigured": "{provider} bu sunucuda yapılandırılmamış.",

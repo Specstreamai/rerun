@@ -3,7 +3,7 @@ import 'server-only'
 import type { VaultItemSummary } from '@rerun/contracts'
 
 import { requireWorkspaceActor } from '@/app/api/_auth/access'
-import { composioConfigured, deleteConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
+import { ComposioApiError, composioConfigured, deleteConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
 import { assertConnectedAccount } from '@/lib/composio/connected-account'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
 import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
@@ -108,6 +108,7 @@ export async function discardVaultComposioAccount({ workspaceId, itemId, connect
         if (item?.composio?.connectedAccountId === connectedAccountId) return
         await deleteConnectedAccount(connectedAccountId)
     } catch (err) {
+        if (err instanceof ComposioApiError && err.status === 404) return
         console.warn(`[vault] unfinished Composio account of entry ${itemId} left connected:`, err instanceof Error ? err.message : err)
     }
 }

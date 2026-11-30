@@ -90,11 +90,33 @@ export type ComposioConnectedAccount = {
     authConfigId: string
     status: string
     toolkit: string
+    // What the provider granted, which can be less than the auth config asked for: Google lets the
+    // person untick each permission on its consent screen. Absent when Composio does not say.
+    grantedScopes?: string[]
+}
+
+function scopeList(value: unknown): string[] | undefined {
+    if (Array.isArray(value)) return value.filter((scope): scope is string => typeof scope === 'string')
+    if (typeof value === 'string') return value.split(/[\s,]+/).filter(Boolean)
+    return undefined
 }
 
 export async function getConnectedAccount(id: string): Promise<ComposioConnectedAccount> {
-    const data = await composioFetch<{ id: string; user_id: string; status: string; auth_config?: { id?: string }; toolkit?: { slug?: string } }>(`/connected_accounts/${encodeURIComponent(id)}`)
-    return { id: data.id, userId: data.user_id, authConfigId: data.auth_config?.id ?? '', status: data.status, toolkit: data.toolkit?.slug ?? '' }
+    const data = await composioFetch<{ id: string; user_id: string; status: string; auth_config?: { id?: string }; toolkit?: { slug?: string }; state?: { val?: { scope?: unknown } } }>(`/connected_accounts/${encodeURIComponent(id)}`)
+    const grantedScopes = scopeList(data.state?.val?.scope)
+    return { id: data.id, userId: data.user_id, authConfigId: data.auth_config?.id ?? '', status: data.status, toolkit: data.toolkit?.slug ?? '', ...(grantedScopes ? { grantedScopes } : {}) }
+}
+
+const AUTH_CONFIG_CACHE_TTL_MS = 10 * 60 * 1000
+const authConfigScopesCache = new Map<string, { scopes: string[]; fetchedAt: number }>()
+
+export async function getAuthConfigScopes(authConfigId: string): Promise<string[]> {
+    const cached = authConfigScopesCache.get(authConfigId)
+    if (cached && Date.now() - cached.fetchedAt < AUTH_CONFIG_CACHE_TTL_MS) return cached.scopes
+    const data = await composioFetch<{ credentials?: { scopes?: unknown; scope?: unknown } }>(`/auth_configs/${encodeURIComponent(authConfigId)}`)
+    const scopes = scopeList(data.credentials?.scopes ?? data.credentials?.scope) ?? []
+    authConfigScopesCache.set(authConfigId, { scopes, fetchedAt: Date.now() })
+    return scopes
 }
 
 export async function deleteConnectedAccount(id: string): Promise<void> {

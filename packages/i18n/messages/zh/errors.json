@@ -533,6 +533,7 @@
     "providerMismatch": "提供商不匹配，请重试",
     "connectionMismatch": "连接不匹配，请重试",
     "connectionNotActiveYet": "连接尚未生效（{status}），请重试。",
+    "connectionMissingPermissions": "Google 未授予此应用所需的全部权限。请重新连接，并在 Google 页面上勾选所有选项。",
     "signInOtherWorkspace": "此登录属于另一个工作区",
     "unknownOAuthProvider": "未知提供商：{provider}",
     "providerNotConfigured": "此服务器未配置 {provider}。",

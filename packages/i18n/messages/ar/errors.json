@@ -533,6 +533,7 @@
     "providerMismatch": "عدم تطابق المزوّد، يُرجى إعادة المحاولة",
     "connectionMismatch": "عدم تطابق الاتصال، يُرجى إعادة المحاولة",
     "connectionNotActiveYet": "الاتصال غير نشط بعد ({status}). يُرجى إعادة المحاولة.",
+    "connectionMissingPermissions": "لم يمنح Google كل الأذونات التي يحتاجها هذا التطبيق. اتصل مرة أخرى وحدّد كل المربعات في شاشة Google.",
     "signInOtherWorkspace": "تسجيل الدخول هذا يخص مساحة عمل أخرى",
     "unknownOAuthProvider": "مزوّد غير معروف: {provider}",
     "providerNotConfigured": "{provider} غير مُعدّ على هذا الخادم.",

@@ -533,6 +533,7 @@
     "providerMismatch": "אי-התאמה בספק, יש לנסות שוב",
     "connectionMismatch": "אי-התאמה בחיבור, יש לנסות שוב",
     "connectionNotActiveYet": "החיבור עדיין לא פעיל ({status}). יש לנסות שוב.",
+    "connectionMissingPermissions": "Google לא העניק את כל ההרשאות שהאפליקציה הזו צריכה. יש להתחבר מחדש ולסמן את כל התיבות במסך של Google.",
     "signInOtherWorkspace": "ההתחברות הזו שייכת לסביבת עבודה אחרת",
     "unknownOAuthProvider": "ספק לא מוכר: {provider}",
     "providerNotConfigured": "{provider} לא מוגדר בשרת הזה.",

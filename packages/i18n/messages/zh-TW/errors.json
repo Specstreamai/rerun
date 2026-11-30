@@ -533,6 +533,7 @@
     "providerMismatch": "供應商不符，請重試",
     "connectionMismatch": "連線不符，請重試",
     "connectionNotActiveYet": "連線尚未啟用（{status}）。請重試。",
+    "connectionMissingPermissions": "Google 未授予此應用程式所需的全部權限。請重新連線，並在 Google 畫面上勾選所有方塊。",
     "signInOtherWorkspace": "此登入屬於另一個工作區",
     "unknownOAuthProvider": "未知的供應商：{provider}",
     "providerNotConfigured": "此伺服器尚未設定 {provider}。",

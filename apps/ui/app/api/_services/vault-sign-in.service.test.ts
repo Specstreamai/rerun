@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest'
 
 import { AccessDeniedError, requireWorkspaceActor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/errors'
-import { composioUserId, composioVaultOwnUserId, deleteConnectedAccount, getConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
+import { ComposioApiError, composioUserId, composioVaultOwnUserId, deleteConnectedAccount, getConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
 import { decodeComposioContext } from '@/lib/composio/oauth'
 import { EngineRequestError } from '@/lib/engine/client'
 import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
@@ -210,6 +210,12 @@ describe('discardVaultComposioAccount', () => {
     it('never throws when Composio refuses', async () => {
         vi.mocked(deleteConnectedAccount).mockRejectedValueOnce(new Error('down'))
         await expect(discardVaultComposioAccount(ABANDONED)).resolves.toBeUndefined()
+    })
+
+    it('says nothing of an account the sign-in check already deleted', async () => {
+        vi.mocked(deleteConnectedAccount).mockRejectedValueOnce(new ComposioApiError(404, 'Composio DELETE failed (404)'))
+        await discardVaultComposioAccount(ABANDONED)
+        expect(console.warn).not.toHaveBeenCalled()
     })
 })
 

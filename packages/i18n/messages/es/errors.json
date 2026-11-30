@@ -533,6 +533,7 @@
     "providerMismatch": "El proveedor no coincide, inténtalo de nuevo",
     "connectionMismatch": "La conexión no coincide, inténtalo de nuevo",
     "connectionNotActiveYet": "La conexión aún no está activa ({status}). Inténtalo de nuevo.",
+    "connectionMissingPermissions": "Google no concedió todos los permisos que necesita esta app. Vuelve a conectarte y marca todas las casillas en la pantalla de Google.",
     "signInOtherWorkspace": "Este inicio de sesión pertenece a otro workspace",
     "unknownOAuthProvider": "Proveedor desconocido: {provider}",
     "providerNotConfigured": "{provider} no está configurado en este servidor.",
