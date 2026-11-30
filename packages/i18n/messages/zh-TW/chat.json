@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "同事",
+        "commands": "指令",
         "skills": "技能",
         "computers": "電腦",
         "button": "提及同事、技能或電腦",
@@ -132,7 +133,8 @@
             "hint": "按 Cmd + Enter 傳送",
             "cancel": "取消",
             "send": "傳送"
-        }
+        },
+        "sidePlaceholder": "提問但不打斷 {name}"
     },
     "message": {
         "showLess": "顯示較少",
@@ -348,6 +350,24 @@
         "sendNowLabel": "立即傳送佇列中的訊息",
         "remove": "移除",
         "removeLabel": "移除佇列中的訊息"
+    },
+    "side": {
+        "command": "順便問一下",
+        "commandDescription": "快速提問，{name} 會繼續工作",
+        "strip": "{name} 會繼續工作 · 不會加入對話",
+        "exit": "回到一般訊息",
+        "badge": "順便問",
+        "close": "關閉（Esc）",
+        "closeLabel": "關閉",
+        "answering": "{name} 正在回答…",
+        "footer": "不會加入對話 · 按 Esc 關閉",
+        "errors": {
+            "engineOutdated": "你工作區的機器暫時還無法順便回答。它會自動更新，請稍後再試。",
+            "budget": "你的 {brand} 點數已用完，因此 {name} 無法回答。",
+            "planLimit": "這個模型的方案已達使用上限。請選擇其他模型後再問一次。",
+            "sessionNotFound": "這個對話已不存在。請重新開啟後再順便提問。",
+            "failed": "{name} 無法回答。請再試一次。"
+        }
     },
     "quote": {
         "reply": "回覆",

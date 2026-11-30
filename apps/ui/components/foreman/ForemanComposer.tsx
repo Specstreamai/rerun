@@ -34,9 +34,9 @@ export type ForemanComposerProps = {
     placeholder?: string
 } & ForemanComposerMentionProps
 
-export type ForemanComposerMentionProps = Pick<ComponentProps<typeof ChatComposer>, 'textareaRef' | 'textareaProps' | 'mentionTokens' | 'commands'>
+export type ForemanComposerMentionProps = Pick<ComponentProps<typeof ChatComposer>, 'textareaRef' | 'textareaProps' | 'mentionTokens' | 'commands' | 'side'>
 
-export function ForemanComposer({ sessionId, backend, status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, ownEntry = false, placeholder, textareaRef, textareaProps, mentionTokens, commands }: ForemanComposerProps) {
+export function ForemanComposer({ sessionId, backend, status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, ownEntry = false, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
     // On the engine a file lands in the foreman's own workspace, where its tools can open the path
     // the message names. The hub foreman reads its files from the hub's bucket.
     const t = useTranslations('foreman')
@@ -59,6 +59,7 @@ export function ForemanComposer({ sessionId, backend, status, busy, queue, onSen
             textareaProps={textareaProps}
             mentionTokens={mentionTokens}
             commands={commands}
+            side={side}
             // An engine that predates the foreman's file routes would be handed a path it cannot
             // open.
             attachmentsEnabled={!ownEntry && (backend === 'hub' || filesOnEngine)}

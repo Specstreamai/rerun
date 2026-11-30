@@ -119,7 +119,10 @@
         "featureRequest.sent": "One row in the chat once the user sent the request to the Rerun team. {title} is the title of the request.",
         "featureRequest.kinds.feature": "Type of a request for the Rerun team: something Rerun cannot do yet.",
         "featureRequest.kinds.improvement": "Type of a request for the Rerun team: something Rerun does, to be done better.",
-        "featureRequest.send": "Button that sends the drafted request to the Rerun team."
+        "featureRequest.send": "Button that sends the drafted request to the Rerun team.",
+        "side.strip": "Above the message field while it asks a quick question on the side: the coworker named goes on with its work, and neither the question nor the answer is added to the conversation.",
+        "side.badge": "Short badge on a card holding the answer to a quick question asked on the side of a conversation (the /btw command).",
+        "side.command": "Name of the /btw command in the menu of the message field: asks the coworker a quick question without interrupting it."
     },
     "actions": {
         "copy": "Copy",
@@ -171,6 +174,7 @@
     },
     "mentions": {
         "coworkers": "Coworkers",
+        "commands": "Commands",
         "skills": "Skills",
         "computers": "Computers",
         "button": "Mention a coworker, a skill or a computer",
@@ -254,7 +258,8 @@
             "hint": "Send with Cmd + Enter",
             "cancel": "Cancel",
             "send": "Send"
-        }
+        },
+        "sidePlaceholder": "Ask without stopping {name}"
     },
     "message": {
         "showLess": "Show less",
@@ -470,6 +475,24 @@
         "sendNowLabel": "Send queued message now",
         "remove": "Remove",
         "removeLabel": "Remove queued message"
+    },
+    "side": {
+        "command": "Ask on the side",
+        "commandDescription": "Quick question, {name} keeps working",
+        "strip": "{name} keeps working · not added to the conversation",
+        "exit": "Back to a normal message",
+        "badge": "On the side",
+        "close": "Close (Esc)",
+        "closeLabel": "Close",
+        "answering": "{name} is answering…",
+        "footer": "Not added to the conversation · Esc to close",
+        "errors": {
+            "engineOutdated": "Your workspace's machine can't answer on the side yet. It updates on its own, try again later.",
+            "budget": "Your {brand} credits are used up, so {name} couldn't answer.",
+            "planLimit": "This model's plan has reached its usage limit. Pick another model and ask again.",
+            "sessionNotFound": "This conversation is no longer there. Open it again to ask on the side.",
+            "failed": "{name} couldn't answer. Try again."
+        }
     },
     "quote": {
         "reply": "Reply",

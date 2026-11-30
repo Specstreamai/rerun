@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "Coworker'lar",
+        "commands": "Komutlar",
         "skills": "Skill'ler",
         "computers": "Bilgisayarlar",
         "button": "Coworker, skill veya bilgisayar anın",
@@ -132,7 +133,8 @@
             "hint": "Cmd + Enter ile gönderin",
             "cancel": "İptal",
             "send": "Gönder"
-        }
+        },
+        "sidePlaceholder": "{name} durmadan sor"
     },
     "message": {
         "showLess": "Daha az göster",
@@ -348,6 +350,24 @@
         "sendNowLabel": "Sıradaki mesajı şimdi gönder",
         "remove": "Kaldır",
         "removeLabel": "Sıradaki mesajı kaldır"
+    },
+    "side": {
+        "command": "Arada sor",
+        "commandDescription": "Kısa soru, {name} çalışmaya devam eder",
+        "strip": "{name} çalışmaya devam ediyor · konuşmaya eklenmez",
+        "exit": "Normal mesaja dön",
+        "badge": "Arada",
+        "close": "Kapat (Esc)",
+        "closeLabel": "Kapat",
+        "answering": "{name} yanıtlıyor…",
+        "footer": "Konuşmaya eklenmez · Kapatmak için Esc",
+        "errors": {
+            "engineOutdated": "Çalışma alanınızın makinesi henüz arada yanıt veremiyor. Kendiliğinden güncellenir, daha sonra tekrar deneyin.",
+            "budget": "{brand} kredileriniz bitti, bu yüzden {name} yanıt veremedi.",
+            "planLimit": "Bu modelin planı kullanım sınırına ulaştı. Başka bir model seçip tekrar sorun.",
+            "sessionNotFound": "Bu konuşma artık yok. Arada sormak için yeniden açın.",
+            "failed": "{name} yanıt veremedi. Tekrar deneyin."
+        }
     },
     "quote": {
         "reply": "Yanıtla",

@@ -12,6 +12,10 @@ import type { TrialStep } from '@/lib/foreman/next-steps'
 import { cn } from '@/lib/utils'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
+import { readAgentModel } from '@/hooks/useAgentModel'
+import { useForemanName } from '@/hooks/useForemanName'
+import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
+import { useTranslations } from 'next-intl'
 import { useForemanStore } from '@/stores/foreman.store'
 
 /**
@@ -50,6 +54,7 @@ type ForemanComposerSlotProps = Omit<ForemanComposerProps, keyof ForemanComposer
 }
 
 const NO_SKILLS: ReturnType<typeof useAgentSkillSummaries> = []
+const NO_COMMANDS: ReturnType<typeof useSideQuestionCommands> = []
 
 export function ForemanComposerSlot({ aside, trialGate, framed = false, above, ref, ownEntry = false, ...composer }: ForemanComposerSlotProps) {
     const bare = aside && !trialGate
@@ -63,7 +68,13 @@ export function ForemanComposerSlot({ aside, trialGate, framed = false, above, r
     // Picking a mention writes `el.value` directly, which fires no React change event.
     const syncComposer = useCallback((text: string) => composerRef.current?.sync(text), [composerRef])
     const mentionComputers = useMentionComputers()
-    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncComposer, mentionComputers.computers, mentionComputers.refresh)
+    const tView = useTranslations('workspaceView.foreman')
+    const foremanName = tView('name', useForemanName())
+    const side = useSideQuestion({ kind: 'foreman', sessionId: composer.sessionId, pick: () => readAgentModel(FOREMAN_AGENT_ID) }, foremanName)
+    // Only the Chief of Staff of the workspace's machine answers on the side: the onboarding one has none.
+    const sideOffered = composer.backend === 'engine' && !ownEntry
+    const sideCommands = useSideQuestionCommands(side)
+    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncComposer, mentionComputers.computers, mentionComputers.refresh, undefined, sideOffered ? sideCommands : NO_COMMANDS)
     const composerShown = !trialGate && !aside
 
     // The composer folds inside an `overflow-hidden` box that would clip the menu, so the menu is
@@ -106,7 +117,7 @@ export function ForemanComposerSlot({ aside, trialGate, framed = false, above, r
             <AnimatePresence initial={false} mode="popLayout">
                 {composerShown && (
                     <motion.div key="composer" {...SLOT_MOTION} className="overflow-hidden pb-px">
-                        <ForemanComposer {...composer} ownEntry={ownEntry} textareaRef={inputRef} textareaProps={mentionTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} />
+                        <ForemanComposer {...composer} ownEntry={ownEntry} textareaRef={inputRef} textareaProps={mentionTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={sideOffered ? side : undefined} />
                     </motion.div>
                 )}
             </AnimatePresence>

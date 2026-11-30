@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "동료",
+        "commands": "명령어",
         "skills": "스킬",
         "computers": "컴퓨터",
         "button": "동료, 스킬 또는 컴퓨터 언급",
@@ -132,7 +133,8 @@
             "hint": "Cmd + Enter로 보내기",
             "cancel": "취소",
             "send": "보내기"
-        }
+        },
+        "sidePlaceholder": "{name}의 작업을 멈추지 않고 질문하기"
     },
     "message": {
         "showLess": "간략히",
@@ -348,6 +350,24 @@
         "sendNowLabel": "대기 중인 메시지 지금 보내기",
         "remove": "삭제",
         "removeLabel": "대기 중인 메시지 삭제"
+    },
+    "side": {
+        "command": "옆에서 질문하기",
+        "commandDescription": "빠른 질문, {name}은(는) 계속 작업합니다",
+        "strip": "{name}은(는) 계속 작업합니다 · 대화에 추가되지 않음",
+        "exit": "일반 메시지로 돌아가기",
+        "badge": "옆에서",
+        "close": "닫기 (Esc)",
+        "closeLabel": "닫기",
+        "answering": "{name}이(가) 답하는 중…",
+        "footer": "대화에 추가되지 않음 · Esc로 닫기",
+        "errors": {
+            "engineOutdated": "워크스페이스의 머신이 아직 옆에서 답할 수 없습니다. 자동으로 업데이트되니 나중에 다시 시도하세요.",
+            "budget": "{brand} 크레딧이 모두 소진되어 {name}이(가) 답하지 못했습니다.",
+            "planLimit": "이 모델의 요금제가 사용 한도에 도달했습니다. 다른 모델을 선택하고 다시 질문하세요.",
+            "sessionNotFound": "이 대화가 더 이상 없습니다. 대화를 다시 열고 옆에서 질문하세요.",
+            "failed": "{name}이(가) 답하지 못했습니다. 다시 시도하세요."
+        }
     },
     "quote": {
         "reply": "답장",

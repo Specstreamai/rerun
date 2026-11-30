@@ -7,6 +7,7 @@ import { PromptInputButton } from '@/components/ai-elements/prompt-input'
 import { ComputerHandle, ComputerStatusBadge, OsTile } from '@/components/computers/ComputerBits'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { ComputerStatus } from '@/lib/computers/types'
+import { MessageCircleQuestionIcon } from '@/lib/icons'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
@@ -18,6 +19,9 @@ export type MentionSkill = { slug: string; name: string; description?: string }
 /** A computer linked to the workspace, named `#handle` in a message. */
 export type MentionComputer = { id: string; name: string; handle: string; os: RemoteOs; status: ComputerStatus }
 
+/** A command of the composer, listed above the skills after `/`: picking it runs it rather than typing it. */
+export type MentionSlashCommand = { token: string; name: string; description: string; run: () => void }
+
 export type MentionTrigger = '@' | '/' | '#'
 
 const MENTION_TRIGGERS: readonly MentionTrigger[] = ['@', '/', '#']
@@ -27,11 +31,11 @@ export type MentionCommands = { triggers: readonly MentionTrigger[]; onPick: (tr
 
 const COMMAND_KEY = { '@': 'coworker', '/': 'skill', '#': 'computer' } as const
 
-type MentionItem = ({ kind: 'agent' } & MentionAgent) | ({ kind: 'skill' } & MentionSkill) | ({ kind: 'computer' } & MentionComputer)
+type MentionItem = ({ kind: 'agent' } & MentionAgent) | ({ kind: 'skill' } & MentionSkill) | ({ kind: 'computer' } & MentionComputer) | ({ kind: 'command' } & MentionSlashCommand)
 
 type MentionState = { trigger: MentionTrigger; query: string; start: number }
 
-function mentionText(item: MentionItem): string {
+function mentionText(item: Exclude<MentionItem, { kind: 'command' }>): string {
     if (item.kind === 'computer') return `#${item.handle}`
     return item.kind === 'skill' ? `/${item.slug}` : `@${item.handle || item.name}`
 }
@@ -53,6 +57,7 @@ export function mentionMenuBox(input: HTMLTextAreaElement, root: Element): Menti
 
 const NO_SKILLS: MentionSkill[] = []
 const NO_COMPUTERS: MentionComputer[] = []
+const NO_COMMANDS: MentionSlashCommand[] = []
 
 // `null` for skills or computers: the list is not read yet, or could not be, so a bare symbol says what
 // it does without claiming there is nothing behind it. `triggers`: the symbols this composer serves.
@@ -62,7 +67,8 @@ export function useMentionAutocomplete(
     onValueChange?: (text: string) => void,
     computers: MentionComputer[] | null = NO_COMPUTERS,
     onComputersWanted?: () => void,
-    triggers: readonly MentionTrigger[] = MENTION_TRIGGERS
+    triggers: readonly MentionTrigger[] = MENTION_TRIGGERS,
+    slashCommands: MentionSlashCommand[] = NO_COMMANDS
 ) {
     const inputRef = useRef<HTMLTextAreaElement>(null)
     const [mention, setMention] = useState<MentionState | null>(null)
@@ -80,15 +86,19 @@ export function useMentionAutocomplete(
                 .map(c => ({ kind: 'computer' as const, ...c }))
                 .sort((a, b) => Number(a.status === 'offline') - Number(b.status === 'offline') || a.name.localeCompare(b.name))
         if (mention.trigger === '/')
-            return (skills ?? NO_SKILLS)
-                .filter(s => s.name.toLowerCase().includes(query) || s.slug.toLowerCase().includes(query))
-                .map(s => ({ kind: 'skill' as const, ...s }))
-                .sort((a, b) => a.name.localeCompare(b.name))
+            return [
+                // A command comes first and is matched on its own word, so a skill that shares it never hides it.
+                ...slashCommands.filter(c => c.token.startsWith(query)).map(c => ({ kind: 'command' as const, ...c })),
+                ...(skills ?? NO_SKILLS)
+                    .filter(s => s.name.toLowerCase().includes(query) || s.slug.toLowerCase().includes(query))
+                    .map(s => ({ kind: 'skill' as const, ...s }))
+                    .sort((a, b) => a.name.localeCompare(b.name)),
+            ]
         return agents
             .filter(a => [a.name, a.handle ?? '', a.hint ?? ''].some(field => field.toLowerCase().includes(query)))
             .map(a => ({ kind: 'agent' as const, ...a }))
             .sort((a, b) => Number(b.look === 'orb') - Number(a.look === 'orb') || Number(b.preferred ?? false) - Number(a.preferred ?? false) || a.name.localeCompare(b.name))
-    }, [agents, skills, computers, mention])
+    }, [agents, skills, computers, mention, slashCommands])
 
     const tokens = useMemo(() => mentionTokensOf(agents, skills ?? NO_SKILLS, computers ?? NO_COMPUTERS), [agents, skills, computers])
     const listRead = mention?.trigger === '/' ? skills !== null : mention?.trigger === '#' ? computers !== null : true
@@ -114,6 +124,15 @@ export function useMentionAutocomplete(
             const el = inputRef.current
             if (!el || !mention) return
             const caret = el.selectionStart ?? 0
+            if (item.kind === 'command') {
+                el.value = el.value.slice(0, mention.start) + el.value.slice(caret)
+                el.setSelectionRange(mention.start, mention.start)
+                el.focus()
+                setMention(null)
+                onValueChange?.(el.value)
+                item.run()
+                return
+            }
             const inserted = `${mentionText(item)} `
             el.value = el.value.slice(0, mention.start) + inserted + el.value.slice(caret)
             const position = mention.start + inserted.length
@@ -222,15 +241,25 @@ function MentionMenu({ trigger, items, listRead, highlight, onHover, onPick }: M
     // keep the highlighted row visible by nudging the list's own scrollTop.
     useEffect(() => {
         const list = listRef.current
-        const row = list?.children[highlight] as HTMLElement | undefined
+        const row = list?.querySelector<HTMLElement>(`[data-index="${highlight}"]`)
         if (!list || !row) return
         if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop
         else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight
     }, [highlight])
 
+    // With a command in the list, `/` reads as two sections, the commands of the composer above the
+    // coworker's skills, rather than as the skills alone.
+    const sectioned = trigger === '/' && items.some(item => item.kind === 'command')
+    const sectionBefore = (index: number): string | null => {
+        if (!sectioned) return null
+        const kind = items[index].kind
+        if (index > 0 && items[index - 1].kind === kind) return null
+        return kind === 'command' ? t('commands') : t('skills')
+    }
+
     return (
         <div className="absolute bottom-full start-0 end-0 z-50 mb-1 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md">
-            <div className="flex items-center gap-2.5 border-b border-border px-3 py-2">
+            <div className={cn('flex items-center gap-2.5 border-b border-border px-3 py-2', sectioned && 'hidden')}>
                 <CommandGlyph trigger={trigger} />
                 <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-foreground">{trigger === '@' ? t('coworkers') : trigger === '#' ? t('computers') : t('skills')}</p>
@@ -242,8 +271,10 @@ function MentionMenu({ trigger, items, listRead, highlight, onHover, onPick }: M
             ) : (
                 <ul ref={listRef} role="listbox" className="relative max-h-56 space-y-0.5 overflow-y-auto p-1">
                     {items.map((item, index) => (
-                        <li key={item.kind === 'skill' ? item.slug : item.id}>
+                        <li key={item.kind === 'skill' ? `skill:${item.slug}` : item.kind === 'command' ? `command:${item.token}` : item.id}>
+                            {sectionBefore(index) && <p className="px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground">{sectionBefore(index)}</p>}
                             <button
+                                data-index={index}
                                 type="button"
                                 role="option"
                                 aria-selected={index === highlight}
@@ -256,13 +287,15 @@ function MentionMenu({ trigger, items, listRead, highlight, onHover, onPick }: M
                             >
                                 {item.kind === 'agent' && (item.look === 'orb' ? <Orb size={20} paused facing="right" /> : <AgentBuddy agentId={item.id} size={20} animated={false} facing="right" />)}
                                 {item.kind === 'computer' && <OsTile os={item.os} size="sm" />}
+                                {item.kind === 'command' && <MessageCircleQuestionIcon className="size-4 shrink-0 text-muted-foreground" />}
                                 <span className="flex-1 min-w-0">
                                     <span className="block truncate">
                                         {item.name}
                                         {item.kind === 'skill' && <span className="ms-1.5 text-muted-foreground">/{item.slug}</span>}
+                                        {item.kind === 'command' && <span className="ms-1.5 font-mono text-xs text-muted-foreground">/{item.token}</span>}
                                     </span>
                                     {item.kind === 'agent' && item.handle && <span className="block truncate text-xs text-muted-foreground">@{item.handle}</span>}
-                                    {item.kind === 'skill' && item.description && <span className="block truncate text-xs text-muted-foreground">{item.description}</span>}
+                                    {(item.kind === 'skill' || item.kind === 'command') && item.description && <span className="block truncate text-xs text-muted-foreground">{item.description}</span>}
                                     {item.kind === 'computer' && <ComputerHandle handle={item.handle} className="block truncate text-xs" />}
                                 </span>
                                 {item.kind === 'agent' && item.hint && <span className="max-w-[40%] shrink-0 truncate text-xs text-muted-foreground">{item.hint}</span>}

@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "Coworkers",
+        "commands": "Commandes",
         "skills": "Skills",
         "computers": "Ordinateurs",
         "button": "Mentionner un coworker, un skill ou un ordinateur",
@@ -132,7 +133,8 @@
             "hint": "Envoyer avec Cmd + Entrée",
             "cancel": "Annuler",
             "send": "Envoyer"
-        }
+        },
+        "sidePlaceholder": "Demandez sans arrêter {name}"
     },
     "message": {
         "showLess": "Afficher moins",
@@ -348,6 +350,24 @@
         "sendNowLabel": "Envoyer le message en attente maintenant",
         "remove": "Retirer",
         "removeLabel": "Retirer le message en attente"
+    },
+    "side": {
+        "command": "Demander en passant",
+        "commandDescription": "Question rapide, {name} continue de travailler",
+        "strip": "{name} continue de travailler · pas ajouté à la conversation",
+        "exit": "Revenir à un message normal",
+        "badge": "En passant",
+        "close": "Fermer (Échap)",
+        "closeLabel": "Fermer",
+        "answering": "{name} répond…",
+        "footer": "Pas ajouté à la conversation · Échap pour fermer",
+        "errors": {
+            "engineOutdated": "La machine de votre workspace ne sait pas encore répondre en passant. Elle se met à jour toute seule, réessayez plus tard.",
+            "budget": "Vos crédits {brand} sont épuisés, {name} n'a donc pas pu répondre.",
+            "planLimit": "Le forfait de ce modèle a atteint sa limite d'utilisation. Choisissez un autre modèle et redemandez.",
+            "sessionNotFound": "Cette conversation n'existe plus. Rouvrez-la pour demander en passant.",
+            "failed": "{name} n'a pas pu répondre. Réessayez."
+        }
     },
     "quote": {
         "reply": "Répondre",

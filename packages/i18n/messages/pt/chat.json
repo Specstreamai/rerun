@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "Coworkers",
+        "commands": "Comandos",
         "skills": "Skills",
         "computers": "Computadores",
         "button": "Mencionar um coworker, uma skill ou um computador",
@@ -132,7 +133,8 @@
             "hint": "Envie com Cmd + Enter",
             "cancel": "Cancelar",
             "send": "Enviar"
-        }
+        },
+        "sidePlaceholder": "Pergunte sem parar {name}"
     },
     "message": {
         "showLess": "Mostrar menos",
@@ -348,6 +350,24 @@
         "sendNowLabel": "Enviar agora a mensagem na fila",
         "remove": "Remover",
         "removeLabel": "Remover a mensagem da fila"
+    },
+    "side": {
+        "command": "Perguntar de passagem",
+        "commandDescription": "Pergunta rápida, {name} continua trabalhando",
+        "strip": "{name} continua trabalhando · não é adicionado à conversa",
+        "exit": "Voltar a uma mensagem normal",
+        "badge": "De passagem",
+        "close": "Fechar (Esc)",
+        "closeLabel": "Fechar",
+        "answering": "{name} está respondendo…",
+        "footer": "Não é adicionado à conversa · Esc para fechar",
+        "errors": {
+            "engineOutdated": "A máquina do seu workspace ainda não consegue responder de passagem. Ela se atualiza sozinha, tente mais tarde.",
+            "budget": "Seus créditos {brand} acabaram, então {name} não conseguiu responder.",
+            "planLimit": "O plano deste modelo atingiu o limite de uso. Escolha outro modelo e pergunte de novo.",
+            "sessionNotFound": "Esta conversa não existe mais. Abra-a de novo para perguntar de passagem.",
+            "failed": "{name} não conseguiu responder. Tente de novo."
+        }
     },
     "quote": {
         "reply": "Responder",

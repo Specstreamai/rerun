@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "Coworker",
+        "commands": "Befehle",
         "skills": "Skills",
         "computers": "Computer",
         "button": "Einen Coworker, einen Skill oder einen Computer erwähnen",
@@ -132,7 +133,8 @@
             "hint": "Mit Cmd + Enter senden",
             "cancel": "Abbrechen",
             "send": "Senden"
-        }
+        },
+        "sidePlaceholder": "Frag, ohne {name} zu unterbrechen"
     },
     "message": {
         "showLess": "Weniger anzeigen",
@@ -348,6 +350,24 @@
         "sendNowLabel": "Wartende Nachricht jetzt senden",
         "remove": "Entfernen",
         "removeLabel": "Wartende Nachricht entfernen"
+    },
+    "side": {
+        "command": "Nebenbei fragen",
+        "commandDescription": "Kurze Frage, {name} arbeitet weiter",
+        "strip": "{name} arbeitet weiter · nicht zur Unterhaltung hinzugefügt",
+        "exit": "Zurück zu einer normalen Nachricht",
+        "badge": "Nebenbei",
+        "close": "Schließen (Esc)",
+        "closeLabel": "Schließen",
+        "answering": "{name} antwortet…",
+        "footer": "Nicht zur Unterhaltung hinzugefügt · Esc zum Schließen",
+        "errors": {
+            "engineOutdated": "Die Maschine deines Workspace kann noch nicht nebenbei antworten. Sie aktualisiert sich von selbst, versuch es später noch einmal.",
+            "budget": "Dein {brand}-Guthaben ist aufgebraucht, daher konnte {name} nicht antworten.",
+            "planLimit": "Der Plan dieses Modells hat sein Nutzungslimit erreicht. Wähle ein anderes Modell und frag noch einmal.",
+            "sessionNotFound": "Diese Unterhaltung gibt es nicht mehr. Öffne sie erneut, um nebenbei zu fragen.",
+            "failed": "{name} konnte nicht antworten. Versuch es noch einmal."
+        }
     },
     "quote": {
         "reply": "Antworten",

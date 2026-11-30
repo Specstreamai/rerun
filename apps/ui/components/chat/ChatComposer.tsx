@@ -1,6 +1,6 @@
 'use client'
 
-import { MAX_UPLOAD_FILE_BYTES, prependQuote, type MessageQuote } from '@rerun/contracts'
+import { MAX_UPLOAD_FILE_BYTES, prependQuote, SIDE_QUESTION_COMMAND, type MessageQuote } from '@rerun/contracts'
 import type { ChatStatus, FileUIPart } from 'ai'
 import { AnimatePresence, motion } from 'motion/react'
 import { type ReactNode, type Ref, type RefObject, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
@@ -15,12 +15,15 @@ import { ComposerLinkMirror } from '@/components/chat/ComposerLinkMirror'
 import { MentionCommandsButton, type MentionCommands } from '@/components/chat/MentionAutocomplete'
 import { QueuedMessagePill } from '@/components/chat/QueuedMessagePill'
 import { QuoteStrip } from '@/components/chat/quote/QuoteCards'
+import { SideQuestionCard } from '@/components/chat/SideQuestionCard'
+import { SideQuestionStrip } from '@/components/chat/SideQuestionStrip'
 import { VoiceComposerControls } from '@/components/chat/VoiceComposerControls'
 import { VoiceRecorderBar } from '@/components/chat/VoiceRecorderBar'
 import { MarkdownEditorDialog } from '@/components/ui/markdown-editor-dialog'
 import { useComposerDraft } from '@/hooks/useComposerDraft'
 import { useComposerLinks } from '@/hooks/useComposerLinks'
 import { useFileUploads, type UploadItem, type UploadTarget } from '@/hooks/useFileUploads'
+import type { SideQuestionController } from '@/hooks/useSideQuestion'
 import { useVoiceMessage } from '@/hooks/useVoiceMessage'
 import { appendAttachmentsRef, buildAttachmentsRef, CHAT_ATTACHMENTS_DIR, uniqueAttachmentName } from '@/lib/chat/attachments-marker'
 import type { ComposerMention } from '@/lib/chat/composer-links'
@@ -32,6 +35,9 @@ import { cn } from '@/lib/utils'
 // A refused send has to throw: PromptInput clears the composer on any submit that resolves, which
 // would drop the attachments the user is being asked to fix. `silent` marks the refusals that
 // already show their own hint, so they do not also raise a toast.
+// Typed at the start of the field, `/btw ` turns it into a question on the side.
+const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
+
 class SubmitBlocked extends Error {
     silent: boolean
     constructor(message: string, silent = false) {
@@ -108,6 +114,8 @@ export type ChatComposerProps = {
     /** Drops the quote: its ✕, Escape, or the message that carried it leaving. */
     onClearQuote?: () => void
     onShowQuoteSource?: (quote: MessageQuote) => void
+    /** `/btw`: a quick question answered over the field, while the run goes on and outside the conversation. */
+    side?: SideQuestionController
     ref?: Ref<ChatComposerHandle>
 }
 
@@ -142,6 +150,7 @@ export function ChatComposer({
     quote = null,
     onClearQuote,
     onShowQuoteSource,
+    side,
     ref,
 }: ChatComposerProps) {
     const t = useTranslations('chat.composer')
@@ -343,11 +352,23 @@ export function ChatComposer({
         [uploads, t]
     )
 
+    const sideMode = side?.mode ?? false
+
     const handleSubmit = useCallback(
         async ({ text, files }: { text: string; files: FileUIPart[] }) => {
             // PromptInput has already emptied the textarea, and with it every label.
             const trimmed = expandLinks(text).trim()
             clearLinks()
+            if (side?.mode) {
+                if (!trimmed) throw new SubmitBlocked('Nothing to ask', true)
+                side.ask(trimmed)
+                clearDraft()
+                setExpandable(false)
+                setComposerEmpty(true)
+                // Thrown rather than returned: PromptInput would otherwise drop the files attached to
+                // the next message, which a question on the side does not carry.
+                throw new SubmitBlocked('Asked on the side', true)
+            }
             if (!trimmed && files.length === 0 && !quote) return
             if (gate && !gate.ready) {
                 gate.onBlocked()
@@ -363,7 +384,7 @@ export function ChatComposer({
             setExpandable(false)
             setComposerEmpty(true)
         },
-        [gate, uploads, clearDraft, deliver, expandLinks, clearLinks, appendUploadedAttachments, quote]
+        [gate, uploads, clearDraft, deliver, expandLinks, clearLinks, appendUploadedAttachments, quote, side]
     )
 
     // The chips live inside PromptInput, which only empties them on its own submit. A voice message
@@ -399,7 +420,7 @@ export function ChatComposer({
     // are a valid message, so with them it sits next to Send and the recording carries them along.
     const composerHasContent = !composerEmpty || Object.keys(attachmentUploads).length > 0 || !!quote
     const recording = voice.status !== 'idle'
-    const voiceControlsVisible = voiceEnabled && (recording || (composerEmpty && status === 'ready' && !uploading && !busy))
+    const voiceControlsVisible = voiceEnabled && !sideMode && (recording || (composerEmpty && status === 'ready' && !uploading && !busy))
     const submitVisible = !recording && !(voiceControlsVisible && !composerHasContent)
 
     // The submit button reads the conversation, not this tab's stream. After a reload `status` is
@@ -407,7 +428,7 @@ export function ChatComposer({
     // microphone) with no way to stop the run holding it. With something to send it goes back to
     // being a submit button, which is also what lets Enter queue the message; the Stop it displaced
     // reappears next to it rather than leaving the run unstoppable.
-    const canQueue = busy && composerHasContent && !uploading
+    const canQueue = busy && (composerHasContent || sideMode) && !uploading
     const submitStatus: ChatStatus = uploading ? 'submitted' : canQueue ? 'ready' : busy && status === 'ready' ? 'streaming' : status
     // A Stop of its own only when the send button cannot take that shape, which is when there is
     // something to send over the run in flight.
@@ -415,8 +436,10 @@ export function ChatComposer({
 
     return (
         <>
+            {side?.current && <SideQuestionCard side={side.current} name={side.name} active={active} onClose={side.close} />}
             {gate?.hint && <div className="mb-2">{gate.hint}</div>}
             <QueuedMessagePill text={queue?.text ?? null} busy={busy} pending={queue?.pending ?? false} onSendNow={() => queue?.onSendNow()} onDiscard={() => queue?.onDiscard()} />
+            {side && <SideQuestionStrip visible={sideMode} name={side.name} onExit={side.exit} />}
             {onClearQuote && <QuoteStrip quote={quote} onRemove={onClearQuote} onShowSource={source => onShowQuoteSource?.(source)} />}
             <PromptInput
                 multiple
@@ -439,18 +462,32 @@ export function ChatComposer({
                         <div className="relative w-full">
                             <PromptInputTextarea
                                 ref={inputRef}
-                                placeholder={quote ? tQuote('placeholder') : (placeholder ?? (commands && !commands.triggers.includes('/') ? t('placeholderNoSkill') : t('placeholder')))}
+                                placeholder={side?.mode ? t('sidePlaceholder', { name: side.name }) : quote ? tQuote('placeholder') : (placeholder ?? (commands && !commands.triggers.includes('/') ? t('placeholderNoSkill') : t('placeholder')))}
                                 className={cn(expandable && 'pe-9', links.hasTokens && 'text-transparent caret-foreground [scrollbar-gutter:stable]')}
                                 {...textareaProps}
                                 onChange={e => {
+                                    const el = e.currentTarget
+                                    if (side && !side.mode && SIDE_QUESTION_PREFIX.test(el.value)) {
+                                        el.value = el.value.replace(SIDE_QUESTION_PREFIX, '')
+                                        el.setSelectionRange(el.value.length, el.value.length)
+                                        side.enter()
+                                    }
                                     textareaProps?.onChange?.(e)
                                     syncComposer()
                                 }}
                                 onKeyDown={e => {
                                     textareaProps?.onKeyDown?.(e)
+                                    if (!e.defaultPrevented && side?.mode && (e.key === 'Escape' || (e.key === 'Backspace' && e.currentTarget.value === ''))) {
+                                        e.preventDefault()
+                                        side.exit()
+                                    }
                                     if (!e.defaultPrevented && e.key === 'Escape' && quote) {
                                         e.preventDefault()
                                         onClearQuote?.()
+                                    }
+                                    if (!e.defaultPrevented && e.key === 'Escape' && side?.current) {
+                                        e.preventDefault()
+                                        side.close()
                                     }
                                     if (!e.defaultPrevented) links.handlers.onKeyDown(e)
                                 }}

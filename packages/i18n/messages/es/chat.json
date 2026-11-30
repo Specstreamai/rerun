@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "Coworkers",
+        "commands": "Comandos",
         "skills": "Skills",
         "computers": "Computadoras",
         "button": "Mencionar a un coworker, una skill o una computadora",
@@ -132,7 +133,8 @@
             "hint": "Enviar con Cmd + Intro",
             "cancel": "Cancelar",
             "send": "Enviar"
-        }
+        },
+        "sidePlaceholder": "Pregunta sin detener a {name}"
     },
     "message": {
         "showLess": "Ver menos",
@@ -348,6 +350,24 @@
         "sendNowLabel": "Enviar ahora el mensaje en cola",
         "remove": "Quitar",
         "removeLabel": "Quitar el mensaje en cola"
+    },
+    "side": {
+        "command": "Preguntar al margen",
+        "commandDescription": "Pregunta rápida, {name} sigue trabajando",
+        "strip": "{name} sigue trabajando · no se añade a la conversación",
+        "exit": "Volver a un mensaje normal",
+        "badge": "Al margen",
+        "close": "Cerrar (Esc)",
+        "closeLabel": "Cerrar",
+        "answering": "{name} está respondiendo…",
+        "footer": "No se añade a la conversación · Esc para cerrar",
+        "errors": {
+            "engineOutdated": "La máquina de tu workspace todavía no puede responder al margen. Se actualiza sola, inténtalo más tarde.",
+            "budget": "Tus créditos de {brand} se agotaron, así que {name} no pudo responder.",
+            "planLimit": "El plan de este modelo alcanzó su límite de uso. Elige otro modelo y vuelve a preguntar.",
+            "sessionNotFound": "Esta conversación ya no existe. Ábrela de nuevo para preguntar al margen.",
+            "failed": "{name} no pudo responder. Inténtalo de nuevo."
+        }
     },
     "quote": {
         "reply": "Responder",

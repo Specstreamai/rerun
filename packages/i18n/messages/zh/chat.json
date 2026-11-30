@@ -49,6 +49,7 @@
     },
     "mentions": {
         "coworkers": "同事",
+        "commands": "命令",
         "skills": "技能",
         "computers": "电脑",
         "button": "提及同事、技能或电脑",
@@ -132,7 +133,8 @@
             "hint": "按 Cmd + Enter 发送",
             "cancel": "取消",
             "send": "发送"
-        }
+        },
+        "sidePlaceholder": "提问而不打断 {name}"
     },
     "message": {
         "showLess": "收起",
@@ -348,6 +350,24 @@
         "sendNowLabel": "立即发送排队的消息",
         "remove": "移除",
         "removeLabel": "移除排队的消息"
+    },
+    "side": {
+        "command": "顺便问一下",
+        "commandDescription": "快速提问，{name} 继续工作",
+        "strip": "{name} 继续工作 · 不会加入对话",
+        "exit": "返回普通消息",
+        "badge": "顺便问",
+        "close": "关闭（Esc）",
+        "closeLabel": "关闭",
+        "answering": "{name} 正在回答…",
+        "footer": "不会加入对话 · 按 Esc 关闭",
+        "errors": {
+            "engineOutdated": "您工作区的机器暂时还不能顺便回答。它会自动更新，请稍后再试。",
+            "budget": "您的 {brand} 积分已用完，因此 {name} 无法回答。",
+            "planLimit": "此模型的套餐已达到使用上限。请选择其他模型后再问一次。",
+            "sessionNotFound": "此对话已不存在。请重新打开后再顺便提问。",
+            "failed": "{name} 无法回答。请重试。"
+        }
     },
     "quote": {
         "reply": "回复",
