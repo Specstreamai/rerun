@@ -13,8 +13,9 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { adminsToAlert, sendAlert } from '@/app/api/_services/admin-alert.service'
 import { alertOrganizationOutOfCredit } from '@/ee/services/organization-credit-alert.service'
-import { creditResetsAt, getWorkspaceBudget } from '@/ee/services/rerunBudget.service'
+import { creditResetsAt, getWorkspaceBudget, type WorkspaceBudget } from '@/ee/services/rerunBudget.service'
 import { isSubscriptionEntitled } from '@rerun/cloud/billing'
+import { rerunCreditOf } from '@/lib/engine/ai-sources'
 import { sendBudgetExhaustedEmail } from '@/app/api/_services/email.service'
 import type { NoticeCopy } from '@/lib/notifications/notice-copy'
 
@@ -25,6 +26,13 @@ type BudgetNotice = { message: string; copy: NoticeCopy }
 const OWN_NOTICE: BudgetNotice = {
     message: 'Your Rerun credits for this month are used up. Scheduled and triggered runs on Rerun models are paused, and coworkers cannot buy leads, SEO or social data, until they reset or you add credits.',
     copy: { key: 'budgetExhausted' },
+}
+
+// A plan that never carried any Rerun credit (a lifetime plan): nothing ran out, its Rerun models were
+// never its to run, so the notice says so instead of promising a reset.
+const NOT_INCLUDED_NOTICE: BudgetNotice = {
+    message: 'Your plan includes no Rerun credits, so coworkers cannot run on Rerun models nor buy leads, SEO or social data. Run them on your own AI in AI providers, or buy Rerun credits.',
+    copy: { key: 'rerunCreditNotIncluded' },
 }
 
 const managedNotice = (manager: string): BudgetNotice => ({
@@ -56,7 +64,7 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
         )
         if (recentError) throw new Error(recentError.message)
 
-        const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'is_sandbox', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
+        const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'is_sandbox', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
         if (!workspace) return
         const { organization_id } = workspace
         if (organization_id) await alertOrganizationOutOfCredit(supabase, { ...workspace, organization_id }).catch(err => console.error('[notification] organization credit alert failed', err))
@@ -67,7 +75,9 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
         const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
         const recipients = Object.fromEntries((members ?? []).map(member => [member.user_id, 'workspace' satisfies NotificationReason]))
 
-        const notice = organization_id ? managedNotice((await workspaceBrand(workspaceId)).name) : OWN_NOTICE
+        const budget = organization_id ? null : await getWorkspaceBudget(workspaceId)
+        const notIncluded = !!budget && carriesNoCredit(workspace.plan, budget)
+        const notice = organization_id ? managedNotice((await workspaceBrand(workspaceId)).name) : budget && !notIncluded ? OWN_NOTICE : NOT_INCLUDED_NOTICE
         const { error: insertError } = await supabase.from('notifications').insert<NotificationInsert>({
             workspace_id: workspaceId,
             space_id: null,
@@ -82,7 +92,7 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
         })
         if (insertError) throw new Error(insertError.message)
 
-        if (email && !organization_id && isSubscriptionEntitled(workspace.subscription_status)) await emailAdmins(supabase, workspaceId, workspace.name)
+        if (email && budget && !notIncluded && isSubscriptionEntitled(workspace.subscription_status) && (await everHadCredit(supabase, workspaceId, budget))) await emailAdmins(supabase, budget, workspace.name)
     } catch (err) {
         console.error('[notification] budget exhausted notice failed', err)
     }
@@ -90,10 +100,8 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
 
 // Credits are an admin's to top up, so the mail goes to them alone; everyone sees the notice in the app.
 // One per month of credit, however many days go by without any: the notice of the day is the app's.
-async function emailAdmins(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number, workspaceName: string | null): Promise<void> {
-    const budget = await getWorkspaceBudget(workspaceId)
-    if (!budget || !(await everHadCredit(supabase, workspaceId, budget.budgetMicros))) return
-
+async function emailAdmins(supabase: ReturnType<typeof createServiceRoleClient>, budget: WorkspaceBudget, workspaceName: string | null): Promise<void> {
+    const { workspaceId } = budget
     const resetsAt = creditResetsAt(budget)
     const brand = await workspaceBrand(workspaceId)
     const alert = { workspaceId, brand, key: `workspace:${workspaceId}:credits:${resetsAt?.toISOString().slice(0, 10) ?? 'once'}:${budget.budgetMicros}` }
@@ -107,9 +115,14 @@ async function emailAdmins(supabase: ReturnType<typeof createServiceRoleClient>,
     )
 }
 
+// The rule of the AI providers panel, so the notice never tells a plan with no credit that it ran out.
+function carriesNoCredit(plan: string | null, budget: WorkspaceBudget): boolean {
+    return !!rerunCreditOf({ plan, rerun_budget_micros: budget.budgetMicros, rerun_used_micros: budget.usedMicros, rerun_topup_micros: budget.topupMicros }).none
+}
+
 // A lifetime workspace runs on its own keys and never had a credit to run out of.
-async function everHadCredit(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number, budgetMicros: number): Promise<boolean> {
-    if (budgetMicros > 0) return true
+async function everHadCredit(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number, { budgetMicros, topupMicros }: WorkspaceBudget): Promise<boolean> {
+    if (budgetMicros > 0 || topupMicros > 0) return true
     const { data: spent } = await selectCount(supabase, 'rerun_usage_events', { workspace_id: workspaceId, billed: true })
     return (spent ?? 0) > 0
 }

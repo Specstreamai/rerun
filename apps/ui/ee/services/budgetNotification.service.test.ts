@@ -10,7 +10,11 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/app/api/_services/admin-alert.service', () => ({ adminsToAlert: vi.fn(), sendAlert: vi.fn() }))
 vi.mock('@/app/api/_services/email.service', () => ({ sendBudgetExhaustedEmail: vi.fn() }))
 vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, alertBanner: vi.fn(async () => undefined) }))
-vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), isSubscriptionEntitled: (status: string) => status === 'active' }))
+// Rerun Cloud's credit rules, whatever the build resolves @rerun/cloud/billing to.
+vi.mock('@rerun/cloud/billing', async importOriginal => {
+    const plans = await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')
+    return { ...(await importOriginal<object>()), BILLING_ENABLED: true, isLifetimePlan: plans.isLifetimePlan, rerunCreditTotalMicros: plans.rerunCreditTotalMicros, isSubscriptionEntitled: (status: string) => status === 'active' }
+})
 vi.mock('./rerunBudget.service', async importOriginal => ({ ...(await importOriginal<object>()), getWorkspaceBudget: vi.fn() }))
 
 const BUDGET = { workspaceId: 7, budgetMicros: 20_000_000, usedMicros: 20_000_000, topupMicros: 0, periodAnchor: '2026-11-01T00:00:00.000Z', currentPeriodEnd: null, paused: false }
@@ -30,6 +34,7 @@ beforeEach(() => {
 })
 
 const alertedKey = () => vi.mocked(sendAlert).mock.calls[0]?.[1].key
+const writtenNotice = () => (db.writes('notifications')[0] as { payload?: { metadata?: { notice?: unknown } } } | undefined)?.payload?.metadata?.notice
 
 describe('notifyBudgetExhausted', () => {
     it('writes the notice and emails the admins, once per month of credit', async () => {
@@ -39,13 +44,41 @@ describe('notifyBudgetExhausted', () => {
         expect(alertedKey()).toBe('workspace:7:credits:2026-12-01:20000000')
     })
 
-    it('never emails a workspace that has no credit and never had one', async () => {
+    // A lifetime plan carries no Rerun credit: telling it the month's credit is used up sent its people
+    // looking for a reset that never comes (RER-498).
+    it('tells a workspace that never had credit that its plan includes none, and never emails it', async () => {
         usage = 0
-        vi.mocked(getWorkspaceBudget).mockResolvedValue({ ...BUDGET, budgetMicros: 0 })
+        vi.mocked(getWorkspaceBudget).mockResolvedValue({ ...BUDGET, budgetMicros: 0, usedMicros: 0 })
         await notifyBudgetExhausted(7)
 
         expect(db.writes('notifications')).toHaveLength(1)
+        expect(writtenNotice()).toEqual({ key: 'rerunCreditNotIncluded' })
         expect(sendAlert).not.toHaveBeenCalled()
+    })
+
+    // Redeeming a code zeroes what was left of the signup credit but keeps the spend on record: that
+    // spend is no month of credit coming back.
+    it('tells a lifetime workspace that spent its signup credit that its plan includes none, and never emails it', async () => {
+        Object.assign(tables.workspaces[0], { plan: 'lifetime' })
+        vi.mocked(getWorkspaceBudget).mockResolvedValue({ ...BUDGET, budgetMicros: 0, usedMicros: 2_000_000 })
+        await notifyBudgetExhausted(7)
+
+        expect(writtenNotice()).toEqual({ key: 'rerunCreditNotIncluded' })
+        expect(sendAlert).not.toHaveBeenCalled()
+    })
+
+    it('tells a workspace that had credit that it is used up', async () => {
+        await notifyBudgetExhausted(7)
+
+        expect(writtenNotice()).toEqual({ key: 'budgetExhausted' })
+    })
+
+    it('counts a top-up still held as credit the workspace had', async () => {
+        usage = 0
+        vi.mocked(getWorkspaceBudget).mockResolvedValue({ ...BUDGET, budgetMicros: 0, usedMicros: 0, topupMicros: 1 })
+        await notifyBudgetExhausted(7)
+
+        expect(writtenNotice()).toEqual({ key: 'budgetExhausted' })
     })
 
     it('emails once for good a workspace that spent a one-off credit', async () => {

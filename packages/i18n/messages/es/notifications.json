@@ -168,6 +168,7 @@
         "rateLimited": "{provider} pidió a {account, select, none {una de tus cuentas} other {{account}}} que bajara el ritmo. Tus coworkers no la usarán durante 24 horas, para que la cuenta siga a salvo.",
         "signedOut": "{provider} cerró la sesión de {account, select, none {una de tus cuentas} other {{account}}}. Vuelve a conectarla desde Ajustes → Apps para que tus coworkers puedan usarla de nuevo.",
         "budgetExhausted": "Tus créditos de {brand} de este mes se agotaron. Las ejecuciones programadas y activadas con modelos de {brand} están en pausa, y los coworkers no pueden comprar leads ni datos de SEO o redes sociales hasta que se reinicien o añadas créditos.",
+        "rerunCreditNotIncluded": "Tu plan no incluye créditos de {brand}, así que los coworkers no pueden funcionar con modelos de {brand} ni comprar leads o datos de SEO o redes sociales. Hazlos funcionar con tu propia IA en Proveedores de IA, o compra créditos de {brand}.",
         "managedCreditOut": "Este workspace se quedó sin créditos. Contacta con {manager} para conseguir más: hasta entonces, las ejecuciones programadas y activadas están en pausa, y los coworkers no pueden comprar leads, datos de SEO ni de redes sociales."
     }
 }

@@ -190,6 +190,7 @@
         "rateLimited": "{provider} asked {account, select, none {one of your accounts} other {{account}}} to slow down. Your coworkers will not use it for 24 hours, so the account stays safe.",
         "signedOut": "{provider} signed {account, select, none {one of your accounts} other {{account}}} out. Reconnect it from Settings → Apps so your coworkers can use it again.",
         "budgetExhausted": "Your {brand} credits for this month are used up. Scheduled and triggered runs on {brand} models are paused, and coworkers cannot buy leads, SEO or social data, until they reset or you add credits.",
+        "rerunCreditNotIncluded": "Your plan includes no {brand} credits, so coworkers cannot run on {brand} models nor buy leads, SEO or social data. Run them on your own AI in AI providers, or buy {brand} credits.",
         "managedCreditOut": "This workspace is out of credits. Contact {manager} to get more: until then, scheduled and triggered runs are paused, and coworkers cannot buy leads, SEO or social data."
     }
 }

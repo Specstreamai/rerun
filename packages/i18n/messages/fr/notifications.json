@@ -168,6 +168,7 @@
         "rateLimited": "{provider} a demandé à {account, select, none {l'un de vos comptes} other {{account}}} de ralentir. Vos coworkers ne l'utiliseront pas pendant 24 heures, pour que le compte reste protégé.",
         "signedOut": "{provider} a déconnecté {account, select, none {l'un de vos comptes} other {{account}}}. Reconnectez-le depuis Paramètres → Apps pour que vos coworkers puissent de nouveau l'utiliser.",
         "budgetExhausted": "Vos crédits {brand} de ce mois sont épuisés. Les exécutions planifiées et déclenchées sur les modèles {brand} sont en pause, et les coworkers ne peuvent plus acheter de prospects ni de données SEO ou réseaux sociaux, jusqu'à la remise à zéro ou jusqu'à ce que vous ajoutiez des crédits.",
+        "rerunCreditNotIncluded": "Votre forfait n’inclut aucun crédit {brand}, donc les coworkers ne peuvent ni tourner sur les modèles {brand}, ni acheter de prospects ou de données SEO ou réseaux sociaux. Faites-les tourner sur votre propre IA dans Fournisseurs d’IA, ou achetez des crédits {brand}.",
         "managedCreditOut": "Ce workspace n'a plus de crédits. Contactez {manager} pour en obtenir : d'ici là, les exécutions planifiées et déclenchées sont en pause, et les coworkers ne peuvent pas acheter de leads, de données SEO ou de données sociales."
     }
 }

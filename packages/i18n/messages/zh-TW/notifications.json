@@ -168,6 +168,7 @@
         "rateLimited": "{provider} 要求{account, select, none {您的其中一個帳號} other {{account}}}放慢速度。您的同事在 24 小時內不會使用它，以確保帳號安全。",
         "signedOut": "{provider} 已將{account, select, none {您的其中一個帳號} other {{account}}}登出。請從「設定 → 應用程式」重新連結，讓同事可以再次使用。",
         "budgetExhausted": "您本月的 {brand} 點數已用完。在點數重置或您加值之前，使用 {brand} 模型的排程與觸發執行會暫停，同事也無法購買潛在客戶、SEO 或社群資料。",
+        "rerunCreditNotIncluded": "您的方案不含 {brand} 點數，因此同事無法在 {brand} 模型上執行，也無法購買潛在客戶、SEO 或社群資料。請在 AI 供應商中讓他們使用您自己的 AI，或購買 {brand} 點數。",
         "managedCreditOut": "此工作區的點數已用完。請聯絡 {manager} 取得更多點數：在那之前，排程與觸發執行會暫停，同事也無法購買潛在客戶、SEO 或社群資料。"
     }
 }
