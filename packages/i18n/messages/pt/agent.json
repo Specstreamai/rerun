@@ -944,6 +944,7 @@
         "eyes": "Olhos",
         "mouth": "Boca",
         "face": "Rosto",
+        "sticker": "Adesivo",
         "shuffle": "Aleatório",
         "reset": "Padrão",
         "customColor": "Cor personalizada",
@@ -1003,6 +1004,44 @@
             "working": "Parecida com a cor de um coworker trabalhando. Ele ainda vai pular e brilhar enquanto trabalha.",
             "error": "Parecida com a cor de um coworker com falha: vai ser mais difícil perceber quando ele falhar.",
             "waiting": "Parecida com a cor de um coworker esperando por você: vai ser mais difícil perceber quando ele estiver esperando."
+        },
+        "stickerPicker": {
+            "search": "Buscar adesivos",
+            "searchIcons": "Buscar {count, number} ícones",
+            "searchEmoji": "Buscar {count, number} emojis",
+            "picturePlaceholder": "Sua própria imagem",
+            "sources": {
+                "icons": "Ícones",
+                "emoji": "Emojis",
+                "picture": "Imagem"
+            },
+            "popularIcons": "Ícones populares",
+            "allIcons": "Todos os ícones · {count, number}",
+            "icons": "Ícones",
+            "emoji": "Emojis",
+            "typedEmoji": "Seu emoji",
+            "categories": {
+                "people": "Carinhas e pessoas",
+                "nature": "Animais e natureza",
+                "food": "Comida e bebida",
+                "activities": "Atividades",
+                "travel": "Viagens e lugares",
+                "objects": "Objetos e trabalho",
+                "symbols": "Símbolos",
+                "flags": "Bandeiras"
+            },
+            "yourPicture": "Sua imagem",
+            "nothing": "Nada corresponde a \"{query}\"",
+            "dropTitle": "Solte uma imagem ou procure",
+            "replaceTitle": "Substituir a imagem",
+            "dropHint": "Um PNG com fundo transparente fica melhor. Reduzida para {size}×{size}.",
+            "dropOverlay": "Solte a imagem",
+            "counts": "{icons, number} ícones · {emoji, number} emojis",
+            "remove": "Remover",
+            "errors": {
+                "unreadable": "Este arquivo não pode ser lido como imagem.",
+                "tooLarge": "Esta imagem é detalhada demais para imprimir. Tente uma mais simples."
+            }
         }
     },
     "agentPanelLogs": {

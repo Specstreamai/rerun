@@ -944,6 +944,7 @@
         "eyes": "العينان",
         "mouth": "الفم",
         "face": "الوجه",
+        "sticker": "ملصق",
         "shuffle": "عشوائي",
         "reset": "افتراضي",
         "customColor": "لون مخصص",
@@ -1003,6 +1004,44 @@
             "working": "قريب من لون زميل يعمل. سيظل يقفز ويلمع أثناء عمله.",
             "error": "قريب من لون زميل متعطّل: سيصعب عليك ملاحظة تعطّله.",
             "waiting": "قريب من لون زميل ينتظرك: سيصعب عليك ملاحظة انتظاره."
+        },
+        "stickerPicker": {
+            "search": "ابحث في الملصقات",
+            "searchIcons": "ابحث بين {count, number} أيقونة",
+            "searchEmoji": "ابحث بين {count, number} رمز تعبيري",
+            "picturePlaceholder": "صورتك الخاصة",
+            "sources": {
+                "icons": "أيقونات",
+                "emoji": "رموز تعبيرية",
+                "picture": "صورة"
+            },
+            "popularIcons": "أيقونات شائعة",
+            "allIcons": "كل الأيقونات · {count, number}",
+            "icons": "أيقونات",
+            "emoji": "رموز تعبيرية",
+            "typedEmoji": "رمزك التعبيري",
+            "categories": {
+                "people": "وجوه وأشخاص",
+                "nature": "حيوانات وطبيعة",
+                "food": "طعام وشراب",
+                "activities": "أنشطة",
+                "travel": "سفر وأماكن",
+                "objects": "أشياء وعمل",
+                "symbols": "رموز",
+                "flags": "أعلام"
+            },
+            "yourPicture": "صورتك",
+            "nothing": "لا شيء يطابق \"{query}\"",
+            "dropTitle": "أفلت صورة أو تصفّح",
+            "replaceTitle": "استبدل الصورة",
+            "dropHint": "تُطبع صورة PNG بخلفية شفافة بأفضل شكل. تُصغَّر إلى {size}×{size}.",
+            "dropOverlay": "أفلت الصورة",
+            "counts": "{icons, number} أيقونة · {emoji, number} رمز تعبيري",
+            "remove": "إزالة",
+            "errors": {
+                "unreadable": "تعذّرت قراءة هذا الملف كصورة.",
+                "tooLarge": "هذه الصورة مفصّلة جدًا بحيث لا يمكن طباعتها. جرّب صورة أبسط."
+            }
         }
     },
     "agentPanelLogs": {

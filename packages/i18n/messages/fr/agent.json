@@ -944,6 +944,7 @@
         "eyes": "Yeux",
         "mouth": "Bouche",
         "face": "Visage",
+        "sticker": "Sticker",
         "shuffle": "Au hasard",
         "reset": "Par défaut",
         "customColor": "Couleur personnalisée",
@@ -1003,6 +1004,44 @@
             "working": "Proche de la couleur d’un coworker au travail. Il rebondira et brillera quand même pendant qu’il travaille.",
             "error": "Proche de la couleur d’un coworker en panne : vous verrez moins bien quand il tombe en panne.",
             "waiting": "Proche de la couleur d’un coworker qui vous attend : vous verrez moins bien quand il attend."
+        },
+        "stickerPicker": {
+            "search": "Rechercher des stickers",
+            "searchIcons": "{count, number} icônes",
+            "searchEmoji": "{count, number} emoji",
+            "picturePlaceholder": "Votre propre image",
+            "sources": {
+                "icons": "Icônes",
+                "emoji": "Emoji",
+                "picture": "Image"
+            },
+            "popularIcons": "Icônes populaires",
+            "allIcons": "Toutes les icônes · {count, number}",
+            "icons": "Icônes",
+            "emoji": "Emoji",
+            "typedEmoji": "Votre emoji",
+            "categories": {
+                "people": "Smileys et personnes",
+                "nature": "Animaux et nature",
+                "food": "Nourriture et boissons",
+                "activities": "Activités",
+                "travel": "Voyages et lieux",
+                "objects": "Objets et travail",
+                "symbols": "Symboles",
+                "flags": "Drapeaux"
+            },
+            "yourPicture": "Votre image",
+            "nothing": "Aucun résultat pour « {query} »",
+            "dropTitle": "Déposez une image ou parcourez",
+            "replaceTitle": "Remplacer l'image",
+            "dropHint": "Un PNG à fond transparent rend le mieux. Réduit à {size}×{size}.",
+            "dropOverlay": "Déposez l'image",
+            "counts": "{icons, number} icônes · {emoji, number} emoji",
+            "remove": "Retirer",
+            "errors": {
+                "unreadable": "Ce fichier n'est pas une image lisible.",
+                "tooLarge": "Cette image est trop détaillée pour être imprimée. Essayez-en une plus simple."
+            }
         }
     },
     "agentPanelLogs": {

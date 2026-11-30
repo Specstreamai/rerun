@@ -944,6 +944,7 @@
         "eyes": "Augen",
         "mouth": "Mund",
         "face": "Gesicht",
+        "sticker": "Sticker",
         "shuffle": "Zufällig",
         "reset": "Standard",
         "customColor": "Eigene Farbe",
@@ -1003,6 +1004,44 @@
             "working": "Ähnlich der Farbe eines Coworkers bei der Arbeit. Er hüpft und leuchtet trotzdem, während er arbeitet.",
             "error": "Ähnlich der Farbe eines ausgefallenen Coworkers: Du erkennst schwerer, wenn er ausfällt.",
             "waiting": "Ähnlich der Farbe eines Coworkers, der auf dich wartet: Du erkennst schwerer, wenn er wartet."
+        },
+        "stickerPicker": {
+            "search": "Sticker suchen",
+            "searchIcons": "{count, number} Symbole suchen",
+            "searchEmoji": "{count, number} Emojis suchen",
+            "picturePlaceholder": "Dein eigenes Bild",
+            "sources": {
+                "icons": "Symbole",
+                "emoji": "Emojis",
+                "picture": "Bild"
+            },
+            "popularIcons": "Beliebte Symbole",
+            "allIcons": "Alle Symbole · {count, number}",
+            "icons": "Symbole",
+            "emoji": "Emojis",
+            "typedEmoji": "Dein Emoji",
+            "categories": {
+                "people": "Smileys und Personen",
+                "nature": "Tiere und Natur",
+                "food": "Essen und Trinken",
+                "activities": "Aktivitäten",
+                "travel": "Reisen und Orte",
+                "objects": "Objekte und Arbeit",
+                "symbols": "Symbole",
+                "flags": "Flaggen"
+            },
+            "yourPicture": "Dein Bild",
+            "nothing": "Nichts passt zu „{query}“",
+            "dropTitle": "Bild ablegen oder auswählen",
+            "replaceTitle": "Bild ersetzen",
+            "dropHint": "Ein PNG mit transparentem Hintergrund sieht am besten aus. Verkleinert auf {size}×{size}.",
+            "dropOverlay": "Bild ablegen",
+            "counts": "{icons, number} Symbole · {emoji, number} Emojis",
+            "remove": "Entfernen",
+            "errors": {
+                "unreadable": "Diese Datei lässt sich nicht als Bild lesen.",
+                "tooLarge": "Dieses Bild ist zu detailreich zum Drucken. Versuch ein einfacheres."
+            }
         }
     },
     "agentPanelLogs": {

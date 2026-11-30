@@ -35,6 +35,14 @@
         "coworkerLook.shuffle": "Button that dresses the coworker's character in a random look.",
         "coworkerLook.reset": "Button that gives the coworker's character back the look it was born with.",
         "coworkerLook.eyesOptions": "Accessible names of the eye shapes a coworker's character can wear, read by a screen reader and shown on hover.",
+        "coworkerLook.sticker": "Tab and section title: a small icon, emoji or picture printed on top of the coworker's character on the board, to tell coworkers apart.",
+        "coworkerLook.stickerPicker.searchIcons": "Placeholder of the search field while it searches icons; {count} is how many there are.",
+        "coworkerLook.stickerPicker.sources": "Three small toggle buttons inside the search field choosing where the sticker comes from.",
+        "coworkerLook.stickerPicker.allIcons": "Section title above every icon of the pack; {count} is how many.",
+        "coworkerLook.stickerPicker.typedEmoji": "Section title above the single emoji the user typed or pasted in the search field.",
+        "coworkerLook.stickerPicker.dropHint": "Under the area where a picture is dropped; {size} is a number of pixels, like 64.",
+        "coworkerLook.stickerPicker.counts": "Footer of the sticker picker: how many icons and emoji it offers.",
+        "coworkerLook.stickerPicker.remove": "Button that takes the sticker off the coworker's character.",
         "agentPanelSetup.intro": "Shown to the author of a coworker template, above the install instructions.",
         "agentPanelSkills.appBadge": "Badge on a skill provided by a connected app.",
         "agentPanelSkills.newSkill": "Button that creates a new skill.",
@@ -1043,6 +1051,7 @@
         "eyes": "Eyes",
         "mouth": "Mouth",
         "face": "Face",
+        "sticker": "Sticker",
         "shuffle": "Shuffle",
         "reset": "Default",
         "customColor": "Custom color",
@@ -1102,6 +1111,44 @@
             "working": "Close to the color of a coworker at work. It will still bounce and shine while it works.",
             "error": "Close to the color of a coworker that broke down: it will be harder to tell when it does.",
             "waiting": "Close to the color of a coworker waiting for you: it will be harder to tell when it waits."
+        },
+        "stickerPicker": {
+            "search": "Search stickers",
+            "searchIcons": "Search {count, number} icons",
+            "searchEmoji": "Search {count, number} emoji",
+            "picturePlaceholder": "Your own picture",
+            "sources": {
+                "icons": "Icons",
+                "emoji": "Emoji",
+                "picture": "Picture"
+            },
+            "popularIcons": "Popular icons",
+            "allIcons": "All icons · {count, number}",
+            "icons": "Icons",
+            "emoji": "Emoji",
+            "typedEmoji": "Your emoji",
+            "categories": {
+                "people": "Smileys & people",
+                "nature": "Animals & nature",
+                "food": "Food & drink",
+                "activities": "Activities",
+                "travel": "Travel & places",
+                "objects": "Objects & work",
+                "symbols": "Symbols",
+                "flags": "Flags"
+            },
+            "yourPicture": "Your picture",
+            "nothing": "Nothing matches “{query}”",
+            "dropTitle": "Drop a picture or browse",
+            "replaceTitle": "Replace the picture",
+            "dropHint": "A PNG with a clear background prints best. Shrunk to {size}×{size}.",
+            "dropOverlay": "Drop the picture",
+            "counts": "{icons, number} icons · {emoji, number} emoji",
+            "remove": "Remove",
+            "errors": {
+                "unreadable": "This file can't be read as a picture.",
+                "tooLarge": "This picture is too detailed to print. Try a simpler one."
+            }
         }
     },
     "agentPanelLogs": {

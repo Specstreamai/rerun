@@ -6,7 +6,7 @@ import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
 import { useState, type ComponentProps, type CSSProperties } from 'react'
 
-import { CoworkerLookPicker } from '@/components/agent/CoworkerLookPicker'
+import { CoworkerLookPicker, type CoworkerLookTab } from '@/components/agent/CoworkerLookPicker'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -29,13 +29,16 @@ type StandingBuddyProps = {
     active: boolean
     // The editor is open: it stays up and facing you, back in colour to show each choice on it.
     editing: boolean
+    // Its sticker is being chosen: it stays in its board pose, where its top and the sticker on it show.
+    showsTop: boolean
 }
 
 // The iso block turns away first, then the front view turns in, a little higher; leaving plays it
 // backwards. With reduced motion only the paint changes. Standing to be dressed, it is awake and in
 // its own colour whatever it is doing on the board, so every choice reads on it.
-function StandingBuddy({ agentId, mood, active, editing }: StandingBuddyProps) {
-    const up = active || editing
+function StandingBuddy({ agentId, mood, active, editing, showsTop }: StandingBuddyProps) {
+    const shown = active || editing
+    const up = shown && !showsTop
     const sketch = active && !editing
     const side = SIZE + 24
 
@@ -57,17 +60,17 @@ function StandingBuddy({ agentId, mood, active, editing }: StandingBuddyProps) {
         <span className="relative flex items-center justify-center [perspective:700px] motion-reduce:[&_*]:!transition-none" style={{ width: side, height: side }}>
             <span
                 aria-hidden
-                className={cn('absolute inset-0 rounded-2xl transition-opacity duration-300', up ? 'opacity-100' : 'opacity-0')}
+                className={cn('absolute inset-0 rounded-2xl transition-opacity duration-300', shown ? 'opacity-100' : 'opacity-0')}
                 style={{
                     backgroundImage: 'radial-gradient(color-mix(in srgb, var(--foreground) 22%, transparent) 1px, transparent 1px)',
                     backgroundSize: '10px 10px',
                     maskImage: 'radial-gradient(closest-side, black 55%, transparent)',
                 }}
             />
-            <SketchCorners shown={up} />
+            <SketchCorners shown={shown} />
             <span aria-hidden className={cn('pointer-events-none absolute bottom-2 left-1/2 h-4 -translate-x-1/2 rounded-[50%] border border-dashed border-foreground/35 transition-all duration-500', up ? 'w-[56%] opacity-100' : 'w-[40%] opacity-0')} />
             <span className="absolute inset-0 flex items-center justify-center" style={isoTurn}>
-                <AgentBuddy agentId={agentId} mood={mood} size={SIZE} facing="left" alive closesEyesAtRest />
+                <AgentBuddy agentId={agentId} mood={showsTop ? 'idle' : mood} size={SIZE} facing="left" alive closesEyesAtRest={!showsTop} showSticker />
             </span>
             <span className="absolute inset-0 flex items-center justify-center" style={frontTurn}>
                 <FrontBuddy agentId={agentId} size={SIZE} />
@@ -101,14 +104,19 @@ export function BuddyCustomizer({ agent, mood, lockedReason }: BuddyCustomizerPr
     const t = useTranslations('agent.agentCard')
     const narrow = useIsMobile()
     const setAgentLook = useBoardStore(s => s.setAgentLook)
-    const [open, setOpen] = useState(false)
+    const [open, setOpenState] = useState(false)
+    const [tab, setTab] = useState<CoworkerLookTab>('color')
+    const setOpen = (next: boolean) => {
+        setOpenState(next)
+        if (!next) setTab('color')
+    }
     const [hovered, setHovered] = useState(false)
     const locked = !!lockedReason
     const active = hovered && !locked
     const editing = open && !locked
     const undressed = agent.look == null
 
-    const editor = <CoworkerLookPicker agentId={agent.id} look={agent.look ?? null} onChange={look => setAgentLook(agent.id, look)} layout="tabs" />
+    const editor = <CoworkerLookPicker agentId={agent.id} look={agent.look ?? null} onChange={look => setAgentLook(agent.id, look)} layout="tabs" onTabChange={setTab} />
 
     const button = (props: ComponentProps<'button'>) => (
         <button
@@ -128,7 +136,7 @@ export function BuddyCustomizer({ agent, mood, lockedReason }: BuddyCustomizerPr
                     <span className="absolute -bottom-1 start-3 size-2 rotate-45 bg-foreground" />
                 </span>
             )}
-            <StandingBuddy agentId={agent.id} mood={mood} active={active} editing={editing} />
+            <StandingBuddy agentId={agent.id} mood={mood} active={active} editing={editing} showsTop={editing && tab === 'sticker'} />
             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2">
                 <span
                     className={cn(

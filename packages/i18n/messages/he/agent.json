@@ -944,6 +944,7 @@
         "eyes": "עיניים",
         "mouth": "פה",
         "face": "פנים",
+        "sticker": "מדבקה",
         "shuffle": "ערבוב",
         "reset": "ברירת מחדל",
         "customColor": "צבע מותאם אישית",
@@ -1003,6 +1004,44 @@
             "working": "קרוב לצבע של עמית בעבודה. הוא עדיין יקפוץ ויזהר בזמן שהוא עובד.",
             "error": "קרוב לצבע של עמית שהתקלקל: יהיה קשה יותר לזהות מתי הוא מתקלקל.",
             "waiting": "קרוב לצבע של עמית שמחכה לך: יהיה קשה יותר לזהות מתי הוא מחכה."
+        },
+        "stickerPicker": {
+            "search": "חיפוש מדבקות",
+            "searchIcons": "חיפוש בין {count, number} סמלים",
+            "searchEmoji": "חיפוש בין {count, number} אימוג׳י",
+            "picturePlaceholder": "תמונה משלך",
+            "sources": {
+                "icons": "סמלים",
+                "emoji": "אימוג׳י",
+                "picture": "תמונה"
+            },
+            "popularIcons": "סמלים פופולריים",
+            "allIcons": "כל הסמלים · {count, number}",
+            "icons": "סמלים",
+            "emoji": "אימוג׳י",
+            "typedEmoji": "האימוג׳י שלך",
+            "categories": {
+                "people": "פרצופים ואנשים",
+                "nature": "בעלי חיים וטבע",
+                "food": "אוכל ושתייה",
+                "activities": "פעילויות",
+                "travel": "טיולים ומקומות",
+                "objects": "חפצים ועבודה",
+                "symbols": "סימנים",
+                "flags": "דגלים"
+            },
+            "yourPicture": "התמונה שלך",
+            "nothing": "אין התאמה ל\"{query}\"",
+            "dropTitle": "שחררו תמונה כאן או עיינו",
+            "replaceTitle": "החלפת התמונה",
+            "dropHint": "קובץ PNG עם רקע שקוף מודפס הכי טוב. מוקטן ל־{size}×{size}.",
+            "dropOverlay": "שחררו את התמונה",
+            "counts": "{icons, number} סמלים · {emoji, number} אימוג׳י",
+            "remove": "הסרה",
+            "errors": {
+                "unreadable": "לא ניתן לקרוא את הקובץ הזה כתמונה.",
+                "tooLarge": "התמונה הזו מפורטת מדי להדפסה. נסו תמונה פשוטה יותר."
+            }
         }
     },
     "agentPanelLogs": {

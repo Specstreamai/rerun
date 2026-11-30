@@ -944,6 +944,7 @@
         "eyes": "Ojos",
         "mouth": "Boca",
         "face": "Cara",
+        "sticker": "Sticker",
         "shuffle": "Al azar",
         "reset": "Por defecto",
         "customColor": "Color personalizado",
@@ -1003,6 +1004,44 @@
             "working": "Parecido al color de un coworker trabajando. Igual rebotará y brillará mientras trabaja.",
             "error": "Parecido al color de un coworker averiado: te costará más notar cuando falle.",
             "waiting": "Parecido al color de un coworker que te espera: te costará más notar cuando espere."
+        },
+        "stickerPicker": {
+            "search": "Buscar stickers",
+            "searchIcons": "Buscar {count, number} iconos",
+            "searchEmoji": "Buscar {count, number} emojis",
+            "picturePlaceholder": "Tu propia imagen",
+            "sources": {
+                "icons": "Iconos",
+                "emoji": "Emojis",
+                "picture": "Imagen"
+            },
+            "popularIcons": "Iconos populares",
+            "allIcons": "Todos los iconos · {count, number}",
+            "icons": "Iconos",
+            "emoji": "Emojis",
+            "typedEmoji": "Tu emoji",
+            "categories": {
+                "people": "Caras y personas",
+                "nature": "Animales y naturaleza",
+                "food": "Comida y bebida",
+                "activities": "Actividades",
+                "travel": "Viajes y lugares",
+                "objects": "Objetos y trabajo",
+                "symbols": "Símbolos",
+                "flags": "Banderas"
+            },
+            "yourPicture": "Tu imagen",
+            "nothing": "Nada coincide con «{query}»",
+            "dropTitle": "Suelta una imagen o explora",
+            "replaceTitle": "Reemplazar la imagen",
+            "dropHint": "Un PNG con fondo transparente queda mejor. Reducida a {size}×{size}.",
+            "dropOverlay": "Suelta la imagen",
+            "counts": "{icons, number} iconos · {emoji, number} emojis",
+            "remove": "Quitar",
+            "errors": {
+                "unreadable": "Este archivo no se puede leer como imagen.",
+                "tooLarge": "Esta imagen es demasiado detallada para imprimirla. Prueba con una más sencilla."
+            }
         }
     },
     "agentPanelLogs": {

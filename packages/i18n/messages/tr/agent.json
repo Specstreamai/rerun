@@ -944,6 +944,7 @@
         "eyes": "Gözler",
         "mouth": "Ağız",
         "face": "Yüz",
+        "sticker": "Çıkartma",
         "shuffle": "Rastgele",
         "reset": "Varsayılan",
         "customColor": "Özel renk",
@@ -1003,6 +1004,44 @@
             "working": "Çalışan bir coworker'ın rengine yakın. Çalışırken yine de zıplayıp parlayacak.",
             "error": "Arızalanan bir coworker'ın rengine yakın: arızalandığında fark etmek daha zor olacak.",
             "waiting": "Sizi bekleyen bir coworker'ın rengine yakın: beklediğinde fark etmek daha zor olacak."
+        },
+        "stickerPicker": {
+            "search": "Çıkartma ara",
+            "searchIcons": "{count, number} simgede ara",
+            "searchEmoji": "{count, number} emojide ara",
+            "picturePlaceholder": "Kendi görselin",
+            "sources": {
+                "icons": "Simgeler",
+                "emoji": "Emoji",
+                "picture": "Görsel"
+            },
+            "popularIcons": "Popüler simgeler",
+            "allIcons": "Tüm simgeler · {count, number}",
+            "icons": "Simgeler",
+            "emoji": "Emoji",
+            "typedEmoji": "Senin emojin",
+            "categories": {
+                "people": "İfadeler ve insanlar",
+                "nature": "Hayvanlar ve doğa",
+                "food": "Yiyecek ve içecek",
+                "activities": "Etkinlikler",
+                "travel": "Seyahat ve yerler",
+                "objects": "Nesneler ve iş",
+                "symbols": "Semboller",
+                "flags": "Bayraklar"
+            },
+            "yourPicture": "Görselin",
+            "nothing": "\"{query}\" ile eşleşen bir şey yok",
+            "dropTitle": "Bir görsel bırak ya da göz at",
+            "replaceTitle": "Görseli değiştir",
+            "dropHint": "Şeffaf arka planlı bir PNG en iyi sonucu verir. {size}×{size} boyutuna küçültülür.",
+            "dropOverlay": "Görseli bırak",
+            "counts": "{icons, number} simge · {emoji, number} emoji",
+            "remove": "Kaldır",
+            "errors": {
+                "unreadable": "Bu dosya görsel olarak okunamıyor.",
+                "tooLarge": "Bu görsel basılamayacak kadar ayrıntılı. Daha sade bir tane dene."
+            }
         }
     },
     "agentPanelLogs": {

@@ -3,10 +3,11 @@
 import { Button } from '@/components/ui/button'
 import { ColorPicker } from '@/components/ui/color-picker'
 import { Field } from '@/components/ui/field'
+import { StickerPicker } from '@/components/agent/StickerPicker'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { HistoryIcon, PlusIcon, RefreshCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook } from '@rerun/contracts'
+import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook, type CoworkerSticker } from '@rerun/contracts'
 import { AgentBuddy, BUDDY_FACE_CENTER, BUDDY_GEOMETRY, BuddyFace, hashedBuddyLook } from '@rerun/ui/iso-grid'
 import { BUDDY_STATE_COLOR } from '@rerun/ui/iso-grid/buddy-look'
 import { useTranslations } from 'next-intl'
@@ -190,19 +191,29 @@ type CoworkerLookPickerProps = {
     // `stacked` shows everything under a preview of its own; `tabs` keeps a popover short and leaves
     // the preview to the buddy it dresses, right above it.
     layout?: 'stacked' | 'tabs'
+    // The tab shown in the `tabs` layout: the buddy above shows its top while the sticker is chosen.
+    onTabChange?: (tab: CoworkerLookTab) => void
 }
+
+export type CoworkerLookTab = 'color' | 'material' | 'face' | 'sticker'
+const isLookTab = (value: string): value is CoworkerLookTab => value === 'color' || value === 'material' || value === 'face' || value === 'sticker'
 
 // The colour, the material, the eyes and the mouth of a coworker's buddy. `--look-surface` is what
 // the swatches stand on, for the gap of their selection ring. Each material is the buddy
 // itself made of it, and each face is drawn in the colour chosen, so a choice is read on the buddy
 // it will be.
-export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout = 'stacked' }: CoworkerLookPickerProps) {
+export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout = 'stacked', onTabChange }: CoworkerLookPickerProps) {
     const t = useTranslations('agent.coworkerLook')
     const shown = look ?? hashedBuddyLook(agentId)
     const section: SectionProps = { agentId, look: shown, choose: patch => onChange({ ...shown, ...patch }), disabled }
+    const setSticker = (sticker: CoworkerSticker | null) => {
+        const { eyes, mouth, color, material } = shown
+        onChange({ eyes, mouth, color, ...(material && { material }), ...(sticker && { sticker }) })
+    }
+    const stickerPicker = <StickerPicker sticker={shown.sticker ?? null} onChange={setSticker} disabled={disabled} />
     const actions = (
         <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onChange({ eyes: pick(COWORKER_EYES), mouth: pick(COWORKER_MOUTHS), color: pick(COWORKER_PALETTE), material: pick(COWORKER_MATERIALS) })}>
+            <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onChange({ eyes: pick(COWORKER_EYES), mouth: pick(COWORKER_MOUTHS), color: pick(COWORKER_PALETTE), material: pick(COWORKER_MATERIALS), ...(shown.sticker && { sticker: shown.sticker }) })}>
                 <RefreshCwIcon className="size-3.5" />
                 {t('shuffle')}
             </Button>
@@ -215,7 +226,7 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
 
     if (layout === 'tabs') {
         return (
-            <Tabs defaultValue="color" className="flex w-full flex-col gap-3" style={{ '--look-surface': 'var(--popover)' } as CSSProperties}>
+            <Tabs defaultValue="color" onValueChange={value => isLookTab(value) && onTabChange?.(value)} className="flex w-full flex-col gap-3" style={{ '--look-surface': 'var(--popover)' } as CSSProperties}>
                 <TabsList className="w-full">
                     <TabsTrigger value="color" className="flex-1">
                         {t('color')}
@@ -225,6 +236,9 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
                     </TabsTrigger>
                     <TabsTrigger value="face" className="flex-1">
                         {t('face')}
+                    </TabsTrigger>
+                    <TabsTrigger value="sticker" className="flex-1">
+                        {t('sticker')}
                     </TabsTrigger>
                 </TabsList>
                 <TabsContent value="color">
@@ -237,6 +251,7 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
                     <EyesChoices {...section} />
                     <MouthChoices {...section} />
                 </TabsContent>
+                <TabsContent value="sticker">{stickerPicker}</TabsContent>
                 {actions}
             </Tabs>
         )
@@ -246,7 +261,7 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
         <div className="flex w-full flex-col gap-4" style={{ '--look-surface': 'var(--background)' } as CSSProperties}>
             <div className="flex flex-wrap items-center gap-4">
                 <div className="flex shrink-0 items-center justify-center rounded-xl bg-muted/50 p-2">
-                    <AgentBuddy agentId={agentId} look={shown} size={80} alive />
+                    <AgentBuddy agentId={agentId} look={shown} size={80} alive showSticker />
                 </div>
                 {actions}
             </div>
@@ -261,6 +276,9 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
             </Field>
             <Field label={t('mouth')}>
                 <MouthChoices {...section} />
+            </Field>
+            <Field label={t('sticker')}>
+                <div className="max-w-md">{stickerPicker}</div>
             </Field>
         </div>
     )

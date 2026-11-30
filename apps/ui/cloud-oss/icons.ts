@@ -227,7 +227,7 @@ import {
     NotebookPen as LucideNotebookPen,
     OctagonXIcon as LucideOctagonXIcon,
     Package as LucidePackage,
-    Paintbrush as LucidePaintbrush,
+    PaintbrushIcon as LucidePaintbrushIcon,
     Palette as LucidePalette,
     PanelLeftCloseIcon as LucidePanelLeftCloseIcon,
     PanelLeftIcon as LucidePanelLeftIcon,
@@ -274,6 +274,7 @@ import {
     ServerIcon as LucideServerIcon,
     Settings2Icon as LucideSettings2Icon,
     SettingsIcon as LucideSettingsIcon,
+    ShapesIcon as LucideShapesIcon,
     Share2 as LucideShare2,
     Share2Icon as LucideShare2Icon,
     ShieldAlertIcon as LucideShieldAlertIcon,
@@ -284,6 +285,7 @@ import {
     Siren as LucideSiren,
     SlidersHorizontalIcon as LucideSlidersHorizontalIcon,
     Smartphone as LucideSmartphone,
+    SmileIcon as LucideSmileIcon,
     Sprout as LucideSprout,
     SquareCode as LucideSquareCode,
     SquareIcon as LucideSquareIcon,
@@ -579,7 +581,7 @@ export const Newspaper: LucideIcon = LucideNewspaper
 export const NotebookPen: LucideIcon = LucideNotebookPen
 export const OctagonXIcon: LucideIcon = LucideOctagonXIcon
 export const Package: LucideIcon = LucidePackage
-export const PaintbrushIcon: LucideIcon = LucidePaintbrush
+export const PaintbrushIcon: LucideIcon = LucidePaintbrushIcon
 export const Palette: LucideIcon = LucidePalette
 export const PanelLeftCloseIcon: LucideIcon = mirroredInRtl(LucidePanelLeftCloseIcon)
 export const PanelLeftIcon: LucideIcon = mirroredInRtl(LucidePanelLeftIcon)
@@ -628,6 +630,7 @@ export const Server: LucideIcon = LucideServer
 export const ServerIcon: LucideIcon = LucideServerIcon
 export const Settings2Icon: LucideIcon = LucideSettings2Icon
 export const SettingsIcon: LucideIcon = LucideSettingsIcon
+export const ShapesIcon: LucideIcon = LucideShapesIcon
 export const Share2: LucideIcon = LucideShare2
 export const Share2Icon: LucideIcon = LucideShare2Icon
 export const ShieldAlertIcon: LucideIcon = LucideShieldAlertIcon
@@ -637,6 +640,7 @@ export const ShoppingBagIcon: LucideIcon = LucideShoppingBagIcon
 export const Siren: LucideIcon = LucideSiren
 export const SlidersHorizontalIcon: LucideIcon = LucideSlidersHorizontalIcon
 export const Smartphone: LucideIcon = LucideSmartphone
+export const SmileIcon: LucideIcon = LucideSmileIcon
 export const Sprout: LucideIcon = LucideSprout
 export const SquareCode: LucideIcon = LucideSquareCode
 export const SquareIcon: LucideIcon = LucideSquareIcon

@@ -944,6 +944,7 @@
         "eyes": "眼睛",
         "mouth": "嘴巴",
         "face": "面部",
+        "sticker": "贴纸",
         "shuffle": "随机",
         "reset": "默认",
         "customColor": "自定义颜色",
@@ -1003,6 +1004,44 @@
             "working": "接近同事工作时的颜色。它工作时仍会跳动并发光。",
             "error": "接近同事出错时的颜色：它出错时会更难察觉。",
             "waiting": "接近同事等待您时的颜色：它在等待时会更难察觉。"
+        },
+        "stickerPicker": {
+            "search": "搜索贴纸",
+            "searchIcons": "在 {count, number} 个图标中搜索",
+            "searchEmoji": "在 {count, number} 个表情中搜索",
+            "picturePlaceholder": "你自己的图片",
+            "sources": {
+                "icons": "图标",
+                "emoji": "表情",
+                "picture": "图片"
+            },
+            "popularIcons": "常用图标",
+            "allIcons": "全部图标 · {count, number}",
+            "icons": "图标",
+            "emoji": "表情",
+            "typedEmoji": "你的表情",
+            "categories": {
+                "people": "笑脸与人物",
+                "nature": "动物与自然",
+                "food": "食物与饮料",
+                "activities": "活动",
+                "travel": "旅行与地点",
+                "objects": "物品与工作",
+                "symbols": "符号",
+                "flags": "旗帜"
+            },
+            "yourPicture": "你的图片",
+            "nothing": "没有与“{query}”匹配的结果",
+            "dropTitle": "拖入图片或浏览",
+            "replaceTitle": "替换图片",
+            "dropHint": "透明背景的 PNG 印出来效果最好。将缩小为 {size}×{size}。",
+            "dropOverlay": "拖入图片",
+            "counts": "{icons, number} 个图标 · {emoji, number} 个表情",
+            "remove": "移除",
+            "errors": {
+                "unreadable": "无法将此文件读取为图片。",
+                "tooLarge": "这张图片细节太多，无法印上。请换一张更简单的。"
+            }
         }
     },
     "agentPanelLogs": {
