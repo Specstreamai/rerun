@@ -1255,6 +1255,7 @@ export type Database = {
           id: string
           kind: string
           session_id: string | null
+          status: string
           title: string
           tool_call_id: string
           transcript: Json
@@ -1270,6 +1271,7 @@ export type Database = {
           id?: string
           kind: string
           session_id?: string | null
+          status?: string
           title: string
           tool_call_id: string
           transcript?: Json
@@ -1285,6 +1287,7 @@ export type Database = {
           id?: string
           kind?: string
           session_id?: string | null
+          status?: string
           title?: string
           tool_call_id?: string
           transcript?: Json
