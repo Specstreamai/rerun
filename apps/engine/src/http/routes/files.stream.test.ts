@@ -73,3 +73,22 @@ describe('streaming a file into a workspace', () => {
         expect(readdirSync(root)).toEqual([])
     })
 })
+
+// A header value holds bytes up to U+00FF only: a name past that range written raw into
+// Content-Disposition answered 500, and the chat showed the image's name instead of its thumbnail (RER-517).
+describe('reading back a file whose name is not Latin-1', () => {
+    const names = ['Screenshot 2026-11-27 at 5.08.33\u202FPM.png', 'Capture d’écran 2026-11-27 à 17.08.33.png', '截屏2026-11-27.png']
+
+    for (const name of names) {
+        it(`serves ${name}`, async () => {
+            const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3])
+            expect((await put(`/agents/${id}/files/raw?dir=chat-uploads&name=${encodeURIComponent(name)}`, bytes)).status).toBe(201)
+
+            const res = await app.request(`/agents/${id}/files/raw?path=${encodeURIComponent(`chat-uploads/${name}`)}`)
+
+            expect(res.status).toBe(200)
+            expect(res.headers.get('content-disposition')).toBe(`inline; filename*=UTF-8''${encodeURIComponent(name)}`)
+            expect(new Uint8Array(await res.arrayBuffer())).toEqual(bytes)
+        })
+    }
+})

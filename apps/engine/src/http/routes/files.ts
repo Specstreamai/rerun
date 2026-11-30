@@ -98,7 +98,7 @@ export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileC
         const name = path.split('/').pop() ?? 'file'
         const headers = {
             'Content-Type': mimeFor(path),
-            'Content-Disposition': `inline; filename="${name}"`,
+            'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(name)}`,
             'Accept-Ranges': 'bytes',
         }
         if (!range) return c.body(await store.readByteStream(root, path), 200, { ...headers, 'Content-Length': String(size) })

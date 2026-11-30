@@ -92,7 +92,7 @@ describe('reading', () => {
         const res = await app.request(`${base}/raw?path=reports/${name}`)
         expect(res.status).toBe(200)
         expect(res.headers.get('content-type')).toBe(mime)
-        expect(res.headers.get('content-disposition')).toBe(`inline; filename="${name}"`)
+        expect(res.headers.get('content-disposition')).toBe(`inline; filename*=UTF-8''${name}`)
     })
 
     it('serves the exact bytes', async () => {
