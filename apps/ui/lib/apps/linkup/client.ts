@@ -41,11 +41,12 @@ function apiKey(): string {
 
 // LinkedIn ids such as an invitation_id are 19-digit integers, past what a JS number holds: they are
 // turned into strings before parsing, or a withdrawal would aim at a rounded, wrong invitation.
-const LONG_INTEGER = /([:\[,]\s*)(-?\d{16,})(?=\s*[,\]}])/g
+// Strings are matched first and handed back untouched: a comment URN holds the same digits.
+const LONG_INTEGER = /("[^"\\]*(?:\\.[^"\\]*)*")|([:\[,]\s*)(-?\d{16,})(?=\s*[,\]}])/g
 
 export function parseEnvelope<T>(text: string): Envelope<T> | null {
     try {
-        return JSON.parse(text.replace(LONG_INTEGER, '$1"$2"')) as Envelope<T>
+        return JSON.parse(text.replace(LONG_INTEGER, (_match, quoted?: string, prefix?: string, digits?: string) => quoted ?? `${prefix}"${digits}"`)) as Envelope<T>
     } catch {
         return null
     }

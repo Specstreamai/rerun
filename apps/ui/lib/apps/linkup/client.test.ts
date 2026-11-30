@@ -11,6 +11,30 @@ describe('parseEnvelope', () => {
         expect(parseEnvelope('{"success":true,"data":{"text":"call 7453486530700017665 now"}}')).toEqual({ success: true, data: { text: 'call 7453486530700017665 now' } })
         expect(parseEnvelope('not json')).toBeNull()
     })
+
+    it('keeps a LinkedIn comment URN intact', () => {
+        const urn = 'urn:li:comment:(urn:li:activity:7400123456789012345,7400123456789012346)'
+        expect(parseEnvelope(`{"success":true,"data":{"comments":[{"comment_urn":"${urn}"}]}}`)).toEqual({ success: true, data: { comments: [{ comment_urn: urn }] } })
+    })
+
+    it('leaves a long number written in a text alone', () => {
+        expect(parseEnvelope('{"success":true,"data":{"text":"Order: 1234567890123456789, shipped"}}')).toEqual({ success: true, data: { text: 'Order: 1234567890123456789, shipped' } })
+    })
+
+    it('reads past escaped quotes inside a string', () => {
+        expect(parseEnvelope('{"success":true,"data":{"text":"say \\"x\\": 1234567890123456789, ok","invitation_id":7453486530700017665}}')).toEqual({
+            success: true,
+            data: { text: 'say "x": 1234567890123456789, ok', invitation_id: '7453486530700017665' },
+        })
+    })
+
+    it('reads a string of several megabytes, such as a CV in base64', () => {
+        const content = 'A'.repeat(10_000_000)
+        expect(parseEnvelope(`{"success":true,"data":{"cv":{"content":"${content}"},"invitation_id":7453486530700017665}}`)).toEqual({
+            success: true,
+            data: { cv: { content }, invitation_id: '7453486530700017665' },
+        })
+    })
 })
 
 describe('downloadAttachment', () => {
