@@ -2,7 +2,7 @@ import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { brandDocsUrl, brandTerms } from './links'
 
-const agency = (links: Partial<Brand['links']> = {}): Brand => ({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', links: { docs: null, terms: null, privacy: null, ...links } })
+const agency = (links: Partial<Brand['links']> = {}): Brand => ({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', links: { docs: null, terms: null, privacy: null, billing: null, ...links } })
 
 describe('brand links', () => {
     it('keeps the pages of Rerun', () => {

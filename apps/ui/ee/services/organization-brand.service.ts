@@ -11,7 +11,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
-const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'support_email', 'docs_url', 'terms_url', 'privacy_url'] as const
+const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url'] as const
 
 type BrandRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BRAND_COLUMNS)[number]>
 
@@ -24,7 +24,7 @@ export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: strin
         color: row.color,
         supportEmail: row.support_email,
         appUrl: organizationOrigin(row.slug, hostname),
-        links: { docs: row.docs_url, terms: row.terms_url, privacy: row.privacy_url },
+        links: { docs: row.docs_url, terms: row.terms_url, privacy: row.privacy_url, billing: row.billing_url },
     }
 }
 

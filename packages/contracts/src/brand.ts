@@ -10,7 +10,8 @@ export type Brand = {
     supportEmail: string | null
     // Where its people open the app, without a trailing slash. Null is Rerun's own address.
     appUrl: string | null
-    links: { docs: string | null; terms: string | null; privacy: string | null }
+    // `billing` is where its clients pay it: served with the brand to anyone, shown to the admins of a workspace it runs.
+    links: { docs: string | null; terms: string | null; privacy: string | null; billing: string | null }
 }
 
 export const RERUN_BRAND: Brand = {
@@ -20,7 +21,7 @@ export const RERUN_BRAND: Brand = {
     color: null,
     supportEmail: null,
     appUrl: null,
-    links: { docs: null, terms: null, privacy: null },
+    links: { docs: null, terms: null, privacy: null, billing: null },
 }
 
 // Rerun's own pages, community, offers and programs show on Rerun's brand only.

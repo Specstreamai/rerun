@@ -25,14 +25,14 @@ afterEach(() => vi.unstubAllEnvs())
 
 describe('the brand of an organization', () => {
     it('is what its team set', async () => {
-        expect(organizationBrand(organizationRow({ docs_url: 'https://docs.nordlys.test', terms_url: null }) as never)).toEqual({
+        expect(organizationBrand(organizationRow({ docs_url: 'https://docs.nordlys.test', terms_url: null, billing_url: 'https://billing.nordlys.test' }) as never)).toEqual({
             organizationId: NORDLYS,
             name: 'Nordlys',
             iconUrl: 'https://cdn.test/nordlys.webp',
             color: '#0a7d5a',
             supportEmail: 'help@nordlys.test',
             appUrl: null,
-            links: { docs: 'https://docs.nordlys.test', terms: null, privacy: null },
+            links: { docs: 'https://docs.nordlys.test', terms: null, privacy: null, billing: 'https://billing.nordlys.test' },
         })
     })
 

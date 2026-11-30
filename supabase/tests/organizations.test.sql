@@ -1,11 +1,11 @@
--- Organizations (migrations 20261125100000 to 20261125100020): what their tables accept, what they
+-- Organizations (migrations 20261125100000 to 20261125100020, and 20261130150000): what their tables accept, what they
 -- default to, and that nobody but the service role reads them. Runs with `pnpm exec supabase test db`
 -- on the local stack; everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(57);
+select plan(59);
 
 insert into auth.users (id, email) values
     ('00000000-0000-0000-0000-0000000a0001', 'org-owner@rerun.test'),
@@ -51,6 +51,8 @@ select throws_ok($$ insert into organizations (name, slug, max_workspaces) value
 select throws_ok($$ insert into organizations (name, slug, color) values ('C', 'ccc', 'red') $$, '23514', null, 'a color is a hex');
 select throws_ok($$ insert into organizations (name, slug, color) values ('C', 'ccc', '#ABCDEF') $$, '23514', null, 'in lowercase');
 select throws_ok($$ insert into organizations (name, slug, terms_url) values ('U', 'uuu', 'javascript:alert(1)') $$, '23514', null, 'a link is never a script');
+select lives_ok($$ insert into organizations (name, slug, billing_url) values ('B', 'bbb', 'https://billing.stripe.com/p/login/abc') $$, 'a payment page is a link');
+select throws_ok($$ insert into organizations (name, slug, billing_url) values ('P', 'ppp', 'http://pay.example.com') $$, '23514', null, 'and only over https');
 select throws_ok($$ delete from organizations where slug = 'nordlys' $$, '23503', null, 'an organization is never deleted from under its workspaces');
 
 -- organization_members.

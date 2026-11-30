@@ -72,7 +72,7 @@ describe('rankDocsSections', () => {
 })
 
 describe('searchDocs', () => {
-    const NORDLYS = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', supportEmail: 'help@nordlys.example', links: { docs: 'https://help.nordlys.example', terms: null, privacy: null } }
+    const NORDLYS = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', supportEmail: 'help@nordlys.example', links: { docs: 'https://help.nordlys.example', terms: null, privacy: null, billing: null } }
     const PAGES = `${CORPUS}
 # Vault
 Source: https://docs.rerun.build/vault

@@ -2324,6 +2324,7 @@ export type Database = {
       }
       organizations: {
         Row: {
+          billing_url: string | null
           color: string | null
           created_at: string
           docs_url: string | null
@@ -2340,6 +2341,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          billing_url?: string | null
           color?: string | null
           created_at?: string
           docs_url?: string | null
@@ -2356,6 +2358,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          billing_url?: string | null
           color?: string | null
           created_at?: string
           docs_url?: string | null
