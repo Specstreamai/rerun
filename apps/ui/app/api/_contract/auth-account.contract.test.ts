@@ -19,6 +19,7 @@ const state = vi.hoisted(() => ({
     ctx: null as WorkspaceContext | null,
     user: null as User | null,
     workspaceRefused: false,
+    site: { kind: 'rerun' } as Record<string, unknown>,
     tables: {} as Record<string, object[]>,
     rpc: {} as Record<string, SupabaseResult>,
     removedAvatars: [] as string[],
@@ -37,6 +38,8 @@ const provider = vi.hoisted(() => ({
     generateLink: vi.fn<AuthAdmin['generateLink']>(),
     updateUserById: vi.fn<AuthAdmin['updateUserById']>(),
     verifyOtp: vi.fn<Auth['verifyOtp']>(),
+    askInvitedSignInCode: vi.fn<typeof import('@rerun/cloud/organizations.server').askInvitedSignInCode>(),
+    joinOrganization: vi.fn<typeof import('@rerun/cloud/organizations.server').joinOrganization>(),
 }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
@@ -57,6 +60,12 @@ vi.mock('@/lib/sms/bird-verify', async importOriginal => ({ ...(await importOrig
 vi.mock('@rerun/cloud/app-review', () => ({ isAppReviewNumber: () => false, isAppReviewSignIn: () => false }))
 vi.mock('@rerun/cloud/account', () => ({ subscriptionStillCharges: provider.subscriptionStillCharges, stopWorkspaceCharges: provider.stopWorkspaceCharges, uninstallWorkspaceApps: provider.uninstallWorkspaceApps }))
 vi.mock('@rerun/cloud/email', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/cloud/email')>()), sendSignInCodeEmail: provider.sendSignInCodeEmail }))
+vi.mock('@/lib/brand/request-site', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/brand/request-site')>()), requestSite: async () => state.site, isRerunHost: async () => state.site.kind === 'rerun' }))
+vi.mock('@rerun/cloud/organizations.server', async importOriginal => ({
+    ...(await importOriginal<typeof import('@rerun/cloud/organizations.server')>()),
+    askInvitedSignInCode: provider.askInvitedSignInCode,
+    joinOrganization: provider.joinOrganization,
+}))
 vi.mock('@rerun/cloud/billing.server', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/cloud/billing.server')>()), grantRerunTopup: provider.grantRerunTopup }))
 
 const minutesFromNow = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString()
@@ -101,6 +110,8 @@ const users: Rows<'users'> = [
 ]
 const verifiedPhones: Rows<'user_phones'> = [{ user_id: 'user-ada', phone: PHONE, channel: 'sms', verified_at: '2026-11-02T09:05:00.000Z', required_at: '2026-11-02T09:00:00.000Z' }]
 
+const ORGANIZATION_SITE = { kind: 'organization', organizationId: 'org-nordlys', suspended: false, brand: { organizationId: 'org-nordlys', name: 'Nordlys' }, defaultOrigin: null }
+
 // The id Postgres would give the workspace a first sign-in creates.
 const NEW_WORKSPACE_ID = 12
 
@@ -110,6 +121,7 @@ describe('signing in from the mobile app and its account', () => {
         state.rpc = { claim_phone_sign_in_send: { data: 'ok' }, claim_phone_sign_in_verify: { data: 'ok' }, claim_email_sign_up: { data: true }, check_email_exists: { data: false }, email_domain_is_blocked: { data: false } }
         state.removedAvatars = []
         state.workspaceRefused = false
+        state.site = { kind: 'rerun' }
         state.user = ada
         const db = fakeSupabase((table, calls) => {
             if (table.startsWith('rpc:')) return state.rpc[table.slice('rpc:'.length)]
@@ -350,6 +362,24 @@ describe('signing in from the mobile app and its account', () => {
             expect(res.status).toBe(400)
             await expectContract(mobileApi.sendEmailCode, res, 400)
         })
+
+        it('asks for a code by invitation on an organization’s address, and lets the app go to the code', async () => {
+            state.site = ORGANIZATION_SITE
+            provider.askInvitedSignInCode.mockResolvedValue('asked')
+            const { POST } = await import('@/app/api/v1/auth/email/code/route')
+            expect(await expectContract(mobileApi.sendEmailCode, await callRoute(POST, mobileApi.sendEmailCode, { body: { email: 'ada@atelier-nord.fr' } }))).toEqual({ mailed: true })
+            expect(provider.askInvitedSignInCode).toHaveBeenCalledWith(expect.objectContaining({ organizationId: 'org-nordlys', email: 'ada@atelier-nord.fr' }))
+            expect(provider.createUser).not.toHaveBeenCalled()
+        })
+
+        it('answers 429 on an organization’s address once too many codes were asked', async () => {
+            state.site = ORGANIZATION_SITE
+            provider.askInvitedSignInCode.mockResolvedValue('too_many')
+            const { POST } = await import('@/app/api/v1/auth/email/code/route')
+            const res = await callRoute(POST, mobileApi.sendEmailCode, { body: { email: 'ada@atelier-nord.fr' } })
+            expect(res.status).toBe(429)
+            expect(await expectContract(mobileApi.sendEmailCode, res, 429)).toMatchObject({ reason: 'too_many_codes' })
+        })
     })
 
     describe('the first call after a sign-in', () => {
@@ -376,6 +406,24 @@ describe('signing in from the mobile app and its account', () => {
             const res = await callRoute(POST, mobileApi.bootstrap)
             expect(res.status).toBe(403)
             await expectContract(mobileApi.bootstrap, res, 403)
+        })
+
+        it('joins the organization whose address the app signed in on, instead of opening a workspace of Rerun’s', async () => {
+            state.site = ORGANIZATION_SITE
+            provider.joinOrganization.mockResolvedValue({ signedUp: true })
+            const { POST } = await import('@/app/api/v1/bootstrap/route')
+            const me = (await expectContract(mobileApi.bootstrap, await callRoute(POST, mobileApi.bootstrap))) as { workspace: { id: number } }
+            expect(me.workspace.id).toBe(7)
+            expect(provider.joinOrganization).toHaveBeenCalledWith(expect.objectContaining({ id: 'user-ada' }), 'org-nordlys', { locale: 'fr' })
+            expect(state.db?.writes('workspaces')).toEqual([])
+            expect(provider.grantRerunTopup).not.toHaveBeenCalled()
+        })
+
+        it('answers 404 on an organization’s address the account has no place in', async () => {
+            state.site = ORGANIZATION_SITE
+            provider.joinOrganization.mockResolvedValue(null)
+            const { POST } = await import('@/app/api/v1/bootstrap/route')
+            expect((await callRoute(POST, mobileApi.bootstrap)).status).toBe(404)
         })
     })
 
