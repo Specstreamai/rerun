@@ -34,7 +34,9 @@
         "preview.tier": "Name of a level of AI model, under the chat input.",
         "firstVisit.title": "First visit of an agency that has no client yet.",
         "credit.dialog.change": "Before and after a transfer, as two figures.",
-        "preview.signIn": "Title of an agency's sign-in page, in a preview. {name} is the agency's brand."
+        "preview.signIn": "Title of an agency's sign-in page, in a preview. {name} is the agency's brand.",
+        "workspaces.ownAi": "Line under a client workspace in the agency's list: the agency gave it no AI credits, so it runs on the client's own Claude or ChatGPT. Not an alert.",
+        "runway.ownAi": "Shown instead of how long a workspace's credit lasts, for a workspace that runs on its own AI and was given no credit."
     },
     "nav": {
         "label": "Organization",
@@ -82,7 +84,8 @@
         "showMore": "Show more",
         "board": "{count, plural, one {Board of {name}, # coworker} other {Board of {name}, # coworkers}}",
         "credit": "{count, plural, one {{amount} credit, {runway}} other {{amount} credits, {runway}}}",
-        "unnamed": "Untitled workspace"
+        "unnamed": "Untitled workspace",
+        "ownAi": "Own AI · no credit given"
     },
     "create": {
         "title": "New workspace",
@@ -108,7 +111,8 @@
             "copyLink": "Copy the invitation link",
             "creditFailed": "The credit could not be added. Add it from the workspace.",
             "open": "See workspace"
-        }
+        },
+        "noCreditHint": "None: their coworkers run on their own Claude or ChatGPT."
     },
     "detail": {
         "open": "Open",
@@ -124,7 +128,8 @@
         "paused": "Coworkers are paused",
         "noCredit": "No credit yet",
         "unspent": "Not spent yet",
-        "daysLeft": "{days, plural, =0 {Less than a day left} one {About # day left} other {About # days left}}"
+        "daysLeft": "{days, plural, =0 {Less than a day left} one {About # day left} other {About # days left}}",
+        "ownAi": "No credit given: their coworkers run on their own AI."
     },
     "people": {
         "you": "You",
@@ -393,7 +398,8 @@
         "empty": "Empty",
         "unused": "Unused",
         "days": "{days, plural, one {# day} other {# days}}",
-        "long": "99+ days"
+        "long": "99+ days",
+        "ownAi": "Own AI"
     },
     "alerts": {
         "outOfCredit": "Out of credit, coworkers are paused",

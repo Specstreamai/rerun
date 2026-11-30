@@ -33,6 +33,8 @@ export type ConsoleWorkspace = {
     coworkers: OrganizationCoworker[]
     pendingAdmin: { invitationId: string; email: string; expired: boolean } | null
     creditMicros: number
+    // False when its organization never gave it credit: it runs on its people's own Claude or ChatGPT.
+    creditGiven: boolean
     spentPerDayMicros: number
     machine: OrganizationMachineState
     diskPercent: number | null
@@ -61,14 +63,15 @@ export type DomainStatus = 'pending' | 'active' | 'error'
 export type ConsoleDomain = { id: string; hostname: string; status: DomainStatus; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
 
 // One word for where a workspace stands: what its organization did to it, then its machine, then its
-// credit. `provisioning` until someone uses it, which is what takes it a machine.
-export function consoleStatusOf(workspace: { status: OrganizationWorkspaceStatus; machine: OrganizationMachineState; leftMicros: number }): ConsoleWorkspaceStatus {
-    const { status, machine, leftMicros } = workspace
+// credit. `provisioning` until someone uses it, which is what takes it a machine. One never given credit
+// runs on its own AI: an empty balance is how it is meant to be, not a workspace out of credit.
+export function consoleStatusOf(workspace: { status: OrganizationWorkspaceStatus; machine: OrganizationMachineState; leftMicros: number; creditGiven: boolean }): ConsoleWorkspaceStatus {
+    const { status, machine, leftMicros, creditGiven } = workspace
     if (status === 'suspended') return 'suspended'
     if (machine === 'archiving' || machine === 'restoring') return machine
     if (status === 'archived') return 'archived'
     if (machine === 'none') return 'provisioning'
-    return leftMicros > 0 ? 'active' : 'outOfCredit'
+    return leftMicros > 0 || !creditGiven ? 'active' : 'outOfCredit'
 }
 
 // It can be opened and given credit.

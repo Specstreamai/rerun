@@ -86,19 +86,20 @@ const isOff = (element: HTMLElement) => element.getAttribute('aria-disabled') ==
 
 const ok = async () => ({ ok: true as const })
 
-const workspace = (name: string, creditCount = 100, status: ConsoleWorkspaceStatus = 'active', overrides: Partial<ConsoleWorkspace> = {}): ConsoleWorkspace => ({ id: 7, name: `Client ${name}`, iconUrl: null, status, memberCount: 2, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, creditMicros: creditCount * MICROS_PER_CREDIT, spentPerDayMicros: 0, machine: 'running', diskPercent: null, lastActivityAt: null, ...overrides })
+const workspace = (name: string, creditCount = 100, status: ConsoleWorkspaceStatus = 'active', overrides: Partial<ConsoleWorkspace> = {}): ConsoleWorkspace => ({ id: 7, name: `Client ${name}`, iconUrl: null, status, memberCount: 2, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, creditMicros: creditCount * MICROS_PER_CREDIT, creditGiven: true, spentPerDayMicros: 0, machine: 'running', diskPercent: null, lastActivityAt: null, ...overrides })
 
 describe('consoleStatusOf', () => {
     it.each([
-        [{ status: 'suspended', machine: 'archiving', leftMicros: 5 }, 'suspended'],
-        [{ status: 'archived', machine: 'archiving', leftMicros: 5 }, 'archiving'],
-        [{ status: 'archived', machine: 'archived', leftMicros: 0 }, 'archived'],
-        [{ status: 'active', machine: 'restoring', leftMicros: 5 }, 'restoring'],
-        [{ status: 'active', machine: 'none', leftMicros: 5 }, 'provisioning'],
-        [{ status: 'active', machine: 'none', leftMicros: 0 }, 'provisioning'],
-        [{ status: 'archived', machine: 'none', leftMicros: 5 }, 'archived'],
-        [{ status: 'active', machine: 'running', leftMicros: 5 }, 'active'],
-        [{ status: 'active', machine: 'running', leftMicros: 0 }, 'outOfCredit'],
+        [{ status: 'suspended', machine: 'archiving', leftMicros: 5, creditGiven: true }, 'suspended'],
+        [{ status: 'archived', machine: 'archiving', leftMicros: 5, creditGiven: true }, 'archiving'],
+        [{ status: 'archived', machine: 'archived', leftMicros: 0, creditGiven: true }, 'archived'],
+        [{ status: 'active', machine: 'restoring', leftMicros: 5, creditGiven: true }, 'restoring'],
+        [{ status: 'active', machine: 'none', leftMicros: 5, creditGiven: true }, 'provisioning'],
+        [{ status: 'active', machine: 'none', leftMicros: 0, creditGiven: true }, 'provisioning'],
+        [{ status: 'archived', machine: 'none', leftMicros: 5, creditGiven: true }, 'archived'],
+        [{ status: 'active', machine: 'running', leftMicros: 5, creditGiven: true }, 'active'],
+        [{ status: 'active', machine: 'running', leftMicros: 0, creditGiven: true }, 'outOfCredit'],
+        [{ status: 'active', machine: 'running', leftMicros: 0, creditGiven: false }, 'active'],
     ] as const)('reads %j as %s', (workspace, expected) => {
         expect(consoleStatusOf(workspace)).toBe(expected)
     })
@@ -176,6 +177,13 @@ describe('WorkspacesView', () => {
         expect(onResend).toHaveBeenCalledWith(expect.objectContaining({ id: 3 }))
     })
 
+    it('shows a workspace never given credit on its own AI, with nothing to do about it', async () => {
+        await render(view([workspace('own', 0, 'active', { creditGiven: false }), workspace('out', 0, 'outOfCredit', { id: 8 })], 12))
+        expect(titles()).toEqual(['Client out', 'Client own'])
+        expect(container.textContent).toContain('Own AI · no credit given')
+        expect(buttons().filter(candidate => candidate.textContent === 'Add credit')).toHaveLength(1)
+    })
+
     it('offers no credit from an empty reserve, and nothing under a suspended organization', async () => {
         const out = [workspace('out', 0, 'outOfCredit')]
         await render(view(out, 12, { reserveMicros: 0 }))
@@ -199,6 +207,7 @@ describe('NewWorkspaceView', () => {
         await render(view())
         expect(button('Create and invite').disabled).toBe(true)
         await fill()
+        await click(button('500'))
         expect(container.textContent).toContain('200 left in reserve')
         await click(button('250'))
         expect(container.textContent).toContain('450 left in reserve')
@@ -209,7 +218,17 @@ describe('NewWorkspaceView', () => {
         expect(container.querySelector('a[href="/organization/workspaces/9"]')?.textContent).toBe('See workspace')
     })
 
-    it('starts with no credit when the reserve is short, and refuses what it does not hold', async () => {
+    it('starts with no credit, their coworkers on their own AI', async () => {
+        await render(view())
+        expect(button('None').getAttribute('aria-pressed')).toBe('true')
+        expect(container.textContent).toContain('Optional')
+        expect(container.textContent).toContain('None: their coworkers run on their own Claude or ChatGPT.')
+        await fill()
+        await submit()
+        expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ starting: null }))
+    })
+
+    it('refuses what the reserve does not hold', async () => {
         await render(view({ reserveMicros: 300 * MICROS_PER_CREDIT }))
         expect(button('None').getAttribute('aria-pressed')).toBe('true')
         expect(await reasonOf(button('500'))).toBe('Your reserve holds 300 credits')
@@ -231,6 +250,7 @@ describe('NewWorkspaceView', () => {
         onCreate.mockResolvedValue({ ok: false, code: 'createWorkspaceFailed' })
         await render(view())
         await fill()
+        await click(button('500'))
         await submit()
         await submit()
         expect(document.querySelector<HTMLInputElement>('#new-workspace-name')!.value).toBe(' Globex ')

@@ -45,7 +45,8 @@
         "showMore": "더 보기",
         "board": "{count, plural, other {{name} 보드, 동료 #명}}",
         "credit": "{count, plural, other {크레딧 {amount}, {runway}}}",
-        "unnamed": "이름 없는 워크스페이스"
+        "unnamed": "이름 없는 워크스페이스",
+        "ownAi": "자체 AI · 크레딧 없음"
     },
     "create": {
         "title": "새 워크스페이스",
@@ -71,7 +72,8 @@
             "copyLink": "초대 링크 복사",
             "creditFailed": "크레딧을 추가하지 못했어요. 워크스페이스에서 추가하세요.",
             "open": "워크스페이스 보기"
-        }
+        },
+        "noCreditHint": "없음: 동료가 자체 Claude 또는 ChatGPT로 실행돼요."
     },
     "detail": {
         "open": "열기",
@@ -87,7 +89,8 @@
         "paused": "동료가 일시 중지됨",
         "noCredit": "아직 크레딧 없음",
         "unspent": "아직 사용 안 함",
-        "daysLeft": "{days, plural, =0 {하루도 남지 않음} other {약 #일 남음}}"
+        "daysLeft": "{days, plural, =0 {하루도 남지 않음} other {약 #일 남음}}",
+        "ownAi": "크레딧 없음: 동료가 자체 AI로 실행돼요."
     },
     "people": {
         "you": "나",
@@ -356,7 +359,8 @@
         "empty": "없음",
         "unused": "사용 안 함",
         "days": "{days, plural, other {#일}}",
-        "long": "99일 이상"
+        "long": "99일 이상",
+        "ownAi": "자체 AI"
     },
     "alerts": {
         "outOfCredit": "크레딧이 부족해 동료가 일시 중지됨",

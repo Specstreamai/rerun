@@ -65,7 +65,7 @@ afterEach(() => {
     vi.useRealTimers()
 })
 
-const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, machine: 'running', locale: 'en', hardware: null, ...overrides })
+const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, ...overrides })
 const overview = (workspaces = [workspace()], reserve = 1000) => ({ workspaces, maxWorkspaces: 3, reserveMicros: reserve * MICROS_PER_CREDIT })
 const people = () => ({
     members: [
@@ -188,16 +188,17 @@ describe('WorkspacesScreen', () => {
 })
 
 describe('NewWorkspaceScreen', () => {
-    const create = async (options?: Console) => {
+    const create = async (options?: Console, credits?: string) => {
         await inConsole(<NewWorkspaceScreen email="" />, options)
         await type('#new-workspace-name', 'Globex')
         await type('#new-workspace-email', 'Hank@Globex.test')
+        if (credits) await click(button(credits))
         await submit()
     }
 
     it('creates a workspace with its credit, and reads the console again', async () => {
         actions.createOrganizationWorkspaceAction.mockResolvedValue({ ok: true, workspaceId: 9 })
-        await create()
+        await create(undefined, '500')
         const [form, starting] = actions.createOrganizationWorkspaceAction.mock.calls[0] as [FormData, unknown]
         expect([form.get('name'), form.get('adminEmail'), form.get('locale'), form.get('logoFile')]).toEqual(['Globex', 'hank@globex.test', 'en', null])
         expect(starting).toEqual({ credits: 500, requestId: expect.any(String) })

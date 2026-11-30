@@ -171,7 +171,7 @@ describe('the list', () => {
         Object.assign(workspace(CLIENT)!, { rerun_topup_micros: 3_000_000, rerun_used_micros: 1_000_000, rerun_period_anchor: new Date().toISOString(), last_active_at: '2026-11-23T10:00:00Z' })
 
         expect(await listOrganizationWorkspaces(ctx())).toEqual([
-            { id: CLIENT, name: 'Acme', iconUrl: null, status: 'active', createdAt: expect.any(String), lastActiveAt: '2026-11-23T10:00:00Z', memberCount: 2, coworkerCount: 1, coworkers: [{ id: 'a1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, usedMicros: 1_000_000, leftMicros: 3_000_000, spentPerDayMicros: 1_000_000, machine: 'running', diskPercent: null },
+            { id: CLIENT, name: 'Acme', iconUrl: null, status: 'active', createdAt: expect.any(String), lastActiveAt: '2026-11-23T10:00:00Z', memberCount: 2, coworkerCount: 1, coworkers: [{ id: 'a1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, usedMicros: 1_000_000, leftMicros: 3_000_000, creditGiven: true, spentPerDayMicros: 1_000_000, machine: 'running', diskPercent: null },
         ])
     })
 
@@ -214,7 +214,7 @@ describe('the list', () => {
         open({ workspaces: many })
         const rows = await listOrganizationWorkspaces(ctx())
         expect(rows).toHaveLength(1000)
-        expect(world.chains.length).toBeLessThanOrEqual(1 + 5 * 5)
+        expect(world.chains.length).toBeLessThanOrEqual(1 + 6 * 5)
     })
 
     it('follows the latest archive', async () => {

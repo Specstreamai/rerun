@@ -45,7 +45,8 @@
         "showMore": "显示更多",
         "board": "{count, plural, other {{name} 的看板，# 位同事}}",
         "credit": "{count, plural, other {{amount} 积分，{runway}}}",
-        "unnamed": "未命名工作区"
+        "unnamed": "未命名工作区",
+        "ownAi": "自有 AI · 未分配积分"
     },
     "create": {
         "title": "新建工作区",
@@ -71,7 +72,8 @@
             "copyLink": "复制邀请链接",
             "creditFailed": "无法添加积分。请在工作区中添加。",
             "open": "查看工作区"
-        }
+        },
+        "noCreditHint": "无：他们的同事使用自己的 Claude 或 ChatGPT 运行。"
     },
     "detail": {
         "open": "打开",
@@ -87,7 +89,8 @@
         "paused": "同事已暂停",
         "noCredit": "还没有积分",
         "unspent": "尚未消费",
-        "daysLeft": "{days, plural, =0 {剩余不到一天} other {约剩 # 天}}"
+        "daysLeft": "{days, plural, =0 {剩余不到一天} other {约剩 # 天}}",
+        "ownAi": "未分配积分：他们的同事使用自己的 AI 运行。"
     },
     "people": {
         "you": "您",
@@ -356,7 +359,8 @@
         "empty": "已用完",
         "unused": "未使用",
         "days": "{days, plural, other {# 天}}",
-        "long": "99+ 天"
+        "long": "99+ 天",
+        "ownAi": "自有 AI"
     },
     "alerts": {
         "outOfCredit": "积分不足，同事已暂停",

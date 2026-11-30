@@ -48,9 +48,10 @@ export function countAlerts(workspaces: ConsoleWorkspace[]): number {
     return workspaces.filter(workspace => alertOf(workspace)).length
 }
 
-// Whose credit ends first: out of it, then the shortest runway, then the ones that spend nothing.
+// Whose credit ends first: out of it, then the shortest runway, then the ones that spend nothing, and
+// last the ones that run on their own AI, never given any.
 export function byRunway(workspaces: ConsoleWorkspace[]): ConsoleWorkspace[] {
-    const urgency = (workspace: ConsoleWorkspace) => (workspace.creditMicros <= 0 ? -1 : (runwayDays(workspace) ?? Infinity))
+    const urgency = (workspace: ConsoleWorkspace) => (!workspace.creditGiven ? Infinity : workspace.creditMicros <= 0 ? -1 : (runwayDays(workspace) ?? Number.MAX_VALUE))
     return workspaces
         .filter(workspace => workspace.status !== 'archived' && workspace.status !== 'archiving')
         .sort((a, b) => {

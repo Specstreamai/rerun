@@ -45,7 +45,8 @@
         "showMore": "להציג עוד",
         "board": "{count, plural, one {הלוח של {name}, עמית אחד} two {הלוח של {name}, # עמיתים} other {הלוח של {name}, # עמיתים}}",
         "credit": "{count, plural, one {{amount} קרדיט, {runway}} two {{amount} קרדיטים, {runway}} other {{amount} קרדיטים, {runway}}}",
-        "unnamed": "סביבת עבודה ללא שם"
+        "unnamed": "סביבת עבודה ללא שם",
+        "ownAi": "AI משלהם · לא ניתן קרדיט"
     },
     "create": {
         "title": "סביבת עבודה חדשה",
@@ -71,7 +72,8 @@
             "copyLink": "להעתיק את קישור ההזמנה",
             "creditFailed": "לא ניתן היה להוסיף את הקרדיט. אפשר להוסיף אותו מסביבת העבודה.",
             "open": "לצפות בסביבת העבודה"
-        }
+        },
+        "noCreditHint": "ללא: העמיתים שלהם רצים על Claude או ChatGPT משלהם."
     },
     "detail": {
         "open": "לפתוח",
@@ -87,7 +89,8 @@
         "paused": "העמיתים מושהים",
         "noCredit": "עדיין אין קרדיט",
         "unspent": "עדיין לא נוצל",
-        "daysLeft": "{days, plural, =0 {נשאר פחות מיום} one {נשאר בערך יום אחד} two {נשארו בערך יומיים} other {נשארו בערך # ימים}}"
+        "daysLeft": "{days, plural, =0 {נשאר פחות מיום} one {נשאר בערך יום אחד} two {נשארו בערך יומיים} other {נשארו בערך # ימים}}",
+        "ownAi": "לא ניתן קרדיט: העמיתים שלהם רצים על AI משלהם."
     },
     "people": {
         "you": "אתה",
@@ -356,7 +359,8 @@
         "empty": "נגמר",
         "unused": "לא בשימוש",
         "days": "{days, plural, one {יום אחד} two {יומיים} other {# ימים}}",
-        "long": "יותר מ-99 ימים"
+        "long": "יותר מ-99 ימים",
+        "ownAi": "AI משלהם"
     },
     "alerts": {
         "outOfCredit": "הקרדיט נגמר, העמיתים מושהים",

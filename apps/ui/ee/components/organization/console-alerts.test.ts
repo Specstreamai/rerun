@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { alertOf, byRunway, countAlerts, runwayDays } from './console-alerts'
 import type { ConsoleWorkspace } from './types'
 
-const workspace = (overrides: Partial<ConsoleWorkspace> = {}): ConsoleWorkspace => ({ id: 1, name: 'Acme', iconUrl: null, status: 'active', memberCount: 1, coworkerCount: 0, coworkers: [], pendingAdmin: null, creditMicros: 100 * MICROS_PER_CREDIT, spentPerDayMicros: 0, machine: 'running', diskPercent: null, lastActivityAt: null, ...overrides })
+const workspace = (overrides: Partial<ConsoleWorkspace> = {}): ConsoleWorkspace => ({ id: 1, name: 'Acme', iconUrl: null, status: 'active', memberCount: 1, coworkerCount: 0, coworkers: [], pendingAdmin: null, creditMicros: 100 * MICROS_PER_CREDIT, creditGiven: true, spentPerDayMicros: 0, machine: 'running', diskPercent: null, lastActivityAt: null, ...overrides })
 const perDay = (credits: number) => credits * MICROS_PER_CREDIT
 const pendingAdmin = { invitationId: 'i', email: 'lea@acme.test', expired: false }
 
@@ -34,6 +34,7 @@ describe('alertOf', () => {
         ['an archived one, whatever it lacks', { status: 'archived', machine: 'archived', creditMicros: 0, pendingAdmin, diskPercent: 99 }, null],
         ['one that failed to come back', { status: 'archived', machine: 'error' }, 'machine'],
         ['no credit and a full disk', { status: 'outOfCredit', diskPercent: 95 }, 'outOfCredit'],
+        ['no credit ever given, on its own AI', { creditMicros: 0, creditGiven: false }, null],
     ] as [string, Partial<ConsoleWorkspace>, string | null][])('%s', (_, overrides, kind) => {
         expect(alertOf(workspace(overrides))?.kind ?? null).toBe(kind)
     })
@@ -46,5 +47,9 @@ describe('alertOf', () => {
 describe('byRunway', () => {
     it('keeps the order of the ones that tie', () => {
         expect(byRunway([workspace({ id: 1 }), workspace({ id: 2, status: 'outOfCredit', creditMicros: 0 }), workspace({ id: 3 }), workspace({ id: 4, status: 'archiving' })]).map(({ id }) => id)).toEqual([2, 1, 3])
+    })
+
+    it('puts last the ones that run on their own AI, never given credit', () => {
+        expect(byRunway([workspace({ id: 1, creditMicros: 0, creditGiven: false }), workspace({ id: 2 }), workspace({ id: 3, status: 'outOfCredit', creditMicros: 0 })]).map(({ id }) => id)).toEqual([3, 2, 1])
     })
 })

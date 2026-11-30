@@ -11,8 +11,8 @@ import type { ClientRole } from './WorkspaceDetailView'
 // What the services answer, as the views draw it.
 
 export function consoleWorkspaceOf(summary: OrganizationWorkspaceSummary, unnamed: string): ConsoleWorkspace {
-    const { id, name, iconUrl, memberCount, coworkerCount, coworkers, pendingAdmin, leftMicros, spentPerDayMicros, machine, diskPercent, lastActiveAt } = summary
-    return { id, name: name || unnamed, iconUrl, status: consoleStatusOf(summary), memberCount, coworkerCount, coworkers, pendingAdmin, creditMicros: leftMicros, spentPerDayMicros, machine, diskPercent, lastActivityAt: lastActiveAt }
+    const { id, name, iconUrl, memberCount, coworkerCount, coworkers, pendingAdmin, leftMicros, creditGiven, spentPerDayMicros, machine, diskPercent, lastActiveAt } = summary
+    return { id, name: name || unnamed, iconUrl, status: consoleStatusOf(summary), memberCount, coworkerCount, coworkers, pendingAdmin, creditMicros: leftMicros, creditGiven, spentPerDayMicros, machine, diskPercent, lastActivityAt: lastActiveAt }
 }
 
 export function consoleMachineOf({ machine, hardware }: OrganizationWorkspaceDetail): ConsoleMachine {

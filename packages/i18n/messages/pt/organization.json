@@ -45,7 +45,8 @@
         "showMore": "Mostrar mais",
         "board": "{count, plural, one {Board de {name}, # coworker} other {Board de {name}, # coworkers}}",
         "credit": "{count, plural, one {{amount} crédito, {runway}} other {{amount} créditos, {runway}}}",
-        "unnamed": "Workspace sem nome"
+        "unnamed": "Workspace sem nome",
+        "ownAi": "IA própria · nenhum crédito dado"
     },
     "create": {
         "title": "Novo workspace",
@@ -71,7 +72,8 @@
             "copyLink": "Copiar o link do convite",
             "creditFailed": "Não foi possível adicionar o crédito. Adicione pelo workspace.",
             "open": "Ver workspace"
-        }
+        },
+        "noCreditHint": "Nenhum: os coworkers deles rodam no próprio Claude ou ChatGPT."
     },
     "detail": {
         "open": "Abrir",
@@ -87,7 +89,8 @@
         "paused": "Os coworkers estão pausados",
         "noCredit": "Nenhum crédito ainda",
         "unspent": "Ainda não gasto",
-        "daysLeft": "{days, plural, =0 {Menos de um dia restante} one {Cerca de # dia restante} other {Cerca de # dias restantes}}"
+        "daysLeft": "{days, plural, =0 {Menos de um dia restante} one {Cerca de # dia restante} other {Cerca de # dias restantes}}",
+        "ownAi": "Nenhum crédito dado: os coworkers deles rodam na própria IA."
     },
     "people": {
         "you": "Você",
@@ -356,7 +359,8 @@
         "empty": "Esgotado",
         "unused": "Sem uso",
         "days": "{days, plural, one {# dia} other {# dias}}",
-        "long": "99+ dias"
+        "long": "99+ dias",
+        "ownAi": "IA própria"
     },
     "alerts": {
         "outOfCredit": "Sem crédito, os coworkers estão pausados",

@@ -45,7 +45,8 @@
         "showMore": "Mehr anzeigen",
         "board": "{count, plural, one {Board von {name}, # Coworker} other {Board von {name}, # Coworker}}",
         "credit": "{count, plural, one {{amount} Credit, {runway}} other {{amount} Credits, {runway}}}",
-        "unnamed": "Unbenannter Workspace"
+        "unnamed": "Unbenannter Workspace",
+        "ownAi": "Eigene KI · kein Guthaben gegeben"
     },
     "create": {
         "title": "Neuer Workspace",
@@ -71,7 +72,8 @@
             "copyLink": "Einladungslink kopieren",
             "creditFailed": "Das Guthaben konnte nicht hinzugefügt werden. Füge es im Workspace hinzu.",
             "open": "Workspace ansehen"
-        }
+        },
+        "noCreditHint": "Keins: Ihre Coworker laufen mit ihrem eigenen Claude oder ChatGPT."
     },
     "detail": {
         "open": "Öffnen",
@@ -87,7 +89,8 @@
         "paused": "Die Coworker sind pausiert",
         "noCredit": "Noch kein Guthaben",
         "unspent": "Noch nicht verbraucht",
-        "daysLeft": "{days, plural, =0 {Noch weniger als ein Tag} one {Noch etwa # Tag} other {Noch etwa # Tage}}"
+        "daysLeft": "{days, plural, =0 {Noch weniger als ein Tag} one {Noch etwa # Tag} other {Noch etwa # Tage}}",
+        "ownAi": "Kein Guthaben gegeben: Ihre Coworker laufen mit ihrer eigenen KI."
     },
     "people": {
         "you": "Du",
@@ -356,7 +359,8 @@
         "empty": "Leer",
         "unused": "Ungenutzt",
         "days": "{days, plural, one {# Tag} other {# Tage}}",
-        "long": "99+ Tage"
+        "long": "99+ Tage",
+        "ownAi": "Eigene KI"
     },
     "alerts": {
         "outOfCredit": "Kein Guthaben, die Coworker sind pausiert",

@@ -45,7 +45,8 @@
         "showMore": "Daha fazla göster",
         "board": "{count, plural, one {{name} panosu, # coworker} other {{name} panosu, # coworker}}",
         "credit": "{count, plural, one {{amount} kredi, {runway}} other {{amount} kredi, {runway}}}",
-        "unnamed": "Adsız çalışma alanı"
+        "unnamed": "Adsız çalışma alanı",
+        "ownAi": "Kendi yapay zekâsı · kredi verilmedi"
     },
     "create": {
         "title": "Yeni çalışma alanı",
@@ -71,7 +72,8 @@
             "copyLink": "Davet bağlantısını kopyala",
             "creditFailed": "Kredi eklenemedi. Çalışma alanından ekleyin.",
             "open": "Çalışma alanını gör"
-        }
+        },
+        "noCreditHint": "Yok: coworker'ları kendi Claude veya ChatGPT'leriyle çalışır."
     },
     "detail": {
         "open": "Aç",
@@ -87,7 +89,8 @@
         "paused": "Coworker'lar duraklatıldı",
         "noCredit": "Henüz kredi yok",
         "unspent": "Henüz harcanmadı",
-        "daysLeft": "{days, plural, =0 {Bir günden az kaldı} one {Yaklaşık # gün kaldı} other {Yaklaşık # gün kaldı}}"
+        "daysLeft": "{days, plural, =0 {Bir günden az kaldı} one {Yaklaşık # gün kaldı} other {Yaklaşık # gün kaldı}}",
+        "ownAi": "Kredi verilmedi: coworker'ları kendi yapay zekâlarıyla çalışır."
     },
     "people": {
         "you": "Siz",
@@ -356,7 +359,8 @@
         "empty": "Tükendi",
         "unused": "Kullanılmadı",
         "days": "{days, plural, one {# gün} other {# gün}}",
-        "long": "99+ gün"
+        "long": "99+ gün",
+        "ownAi": "Kendi yapay zekâsı"
     },
     "alerts": {
         "outOfCredit": "Kredi bitti, coworker'lar duraklatıldı",

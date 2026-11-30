@@ -67,7 +67,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
     const logoUrl = logo?.url
     useEffect(() => () => void (logoUrl && URL.revokeObjectURL(logoUrl)), [logoUrl])
 
-    const credits = picked ?? (reserve >= 500 ? 500 : 0)
+    const credits = picked ?? 0
     const adminEmail = email.trim().toLowerCase()
     const nameTooLong = name.trim().length > WORKSPACE_NAME_MAX
     const ready = !!name.trim() && !nameTooLong && isEmail(adminEmail)
@@ -167,7 +167,7 @@ function StartingCreditField({ credits, reserve, onPick }: { credits: number; re
     const tCredit = useTranslations('organization.credit')
     const locale = useLocale()
     return (
-        <Field label={t('credit')} helperText={tCredit('leftInReserve', { amount: formatNumber(Math.max(reserve - credits, 0), locale) })}>
+        <Field label={t('credit')} optional helperText={credits === 0 ? t('noCreditHint') : tCredit('leftInReserve', { amount: formatNumber(Math.max(reserve - credits, 0), locale) })}>
             <div role="group" aria-label={t('credit')} className="grid grid-cols-4 overflow-hidden rounded-lg border border-input">
                 {AMOUNTS.map(amount => {
                     const picked = amount === credits

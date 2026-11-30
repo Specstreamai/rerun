@@ -184,12 +184,20 @@ function StatusText({ workspace }: { workspace: ConsoleWorkspace }) {
     const t = useTranslations('organization')
     const locale = useLocale()
     const runway = useRunwayText()(workspace)
+    if (!workspace.creditGiven && !isQuiet(workspace))
+        return (
+            <span className="flex min-w-0 items-center gap-2 text-xs">
+                <Dot tone="green" />
+                <span className="truncate text-muted-foreground">{t('workspaces.ownAi')}</span>
+            </span>
+        )
     return <p className="truncate text-xs text-muted-foreground tabular-nums">{isQuiet(workspace) ? t(`status.${workspace.status}`) : t('workspaces.credit', { count: creditsFromMicros(workspace.creditMicros), amount: formatCredits(workspace.creditMicros, locale), runway })}</p>
 }
 
 export function useRunwayText() {
     const t = useTranslations('organization.runway')
     return (workspace: ConsoleWorkspace): string => {
+        if (!workspace.creditGiven) return t('ownAi')
         if (workspace.creditMicros <= 0) return t('empty')
         const days = runwayDays(workspace)
         if (days === null) return t('unused')

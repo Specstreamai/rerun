@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
 import { resolveMemberIdentities } from '@/app/api/_services/members.service'
+import { batchesOf } from '@/ee/lib/organizations/batches'
 import { clearOrganizationCreditAlert } from '@/ee/services/organization-credit-alert.service'
 import { requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
 import { grantRerunTopup } from '@/ee/services/rerunBudget.service'
@@ -190,11 +191,19 @@ export async function returnAllocatedCredit(ctx: OrganizationContext, workspace:
     await returnTaken(ctx.supabase, workspace.id, { organizationId: ctx.organization.id, kind: 'take_back', micros: taken, workspace, actorUserId: ctx.userId, requestId: randomUuid(), appliedAt: new Date().toISOString() })
 }
 
-// What the organization handed to a workspace and did not take back.
+// What the organization handed to each workspace and did not take back, 0 for one it never gave any.
+export async function allocatedMicrosByWorkspace(supabase: Client, organizationId: string, workspaceIds: number[]): Promise<Map<number, number>> {
+    const reads = await Promise.all(batchesOf(workspaceIds).map(ids => selectAll(supabase, 'organization_credit_movements', ['workspace_id', 'micros'] as const, { organization_id: organizationId, workspace_id: ids })))
+    const sums = new Map<number, number>()
+    for (const { data, error } of reads) {
+        if (error) throw new Error(error.message)
+        for (const { workspace_id, micros } of data) if (workspace_id !== null) sums.set(workspace_id, (sums.get(workspace_id) ?? 0) - micros)
+    }
+    return new Map(workspaceIds.map(id => [id, Math.max(0, sums.get(id) ?? 0)]))
+}
+
 async function allocatedMicros({ supabase, organization }: OrganizationContext, workspaceId: number): Promise<number> {
-    const { data, error } = await selectAll(supabase, 'organization_credit_movements', ['micros'] as const, { organization_id: organization.id, workspace_id: workspaceId })
-    if (error) throw new Error(error.message)
-    return Math.max(0, -data.reduce((sum, { micros }) => sum + micros, 0))
+    return (await allocatedMicrosByWorkspace(supabase, organization.id, [workspaceId])).get(workspaceId) ?? 0
 }
 
 // Written only over the balance it was computed from: a run that spends meanwhile makes it start over.

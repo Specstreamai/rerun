@@ -21,7 +21,7 @@ type Step = { id: string; label: string; done: boolean; actions?: ReactNode }
 export function WorkspaceSetup({ workspace, reason, resending, copying, onResend, onCopyLink, onInvite }: WorkspaceSetupProps) {
     const t = useTranslations('organization.setup')
     const locale = useLocale()
-    const { pendingAdmin, memberCount, creditMicros } = workspace
+    const { pendingAdmin, memberCount, creditMicros, creditGiven } = workspace
     const invited = !!pendingAdmin && memberCount === 0
     const invitationActions = (
         <>
@@ -46,7 +46,7 @@ export function WorkspaceSetup({ workspace, reason, resending, copying, onResend
     )
     const steps: Step[] = [
         { id: 'created', label: t('created'), done: true },
-        { id: 'credit', label: creditMicros > 0 ? t('credit', { amount: formatCredits(creditMicros, locale) }) : t('creditMissing'), done: creditMicros > 0 },
+        ...(creditGiven ? [{ id: 'credit', label: creditMicros > 0 ? t('credit', { amount: formatCredits(creditMicros, locale) }) : t('creditMissing'), done: creditMicros > 0 }] : []),
         { id: 'admin', label: invited ? t(pendingAdmin.expired ? 'adminExpired' : 'adminJoins', { email: pendingAdmin.email }) : memberCount > 0 ? t('adminJoined') : t('adminMissing'), done: memberCount > 0, actions: memberCount > 0 ? undefined : invited ? invitationActions : inviteAction },
         { id: 'coworker', label: t('coworker'), done: workspace.coworkerCount > 0 },
     ]

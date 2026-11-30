@@ -45,7 +45,8 @@
         "showMore": "顯示更多",
         "board": "{count, plural, other {{name} 的看板，# 位同事}}",
         "credit": "{count, plural, other {{amount} 點，{runway}}}",
-        "unnamed": "未命名工作區"
+        "unnamed": "未命名工作區",
+        "ownAi": "自有 AI · 未給點數"
     },
     "create": {
         "title": "新增工作區",
@@ -71,7 +72,8 @@
             "copyLink": "複製邀請連結",
             "creditFailed": "無法新增點數。請從工作區新增。",
             "open": "查看工作區"
-        }
+        },
+        "noCreditHint": "無：他們的同事使用自己的 Claude 或 ChatGPT 執行。"
     },
     "detail": {
         "open": "開啟",
@@ -87,7 +89,8 @@
         "paused": "同事已暫停",
         "noCredit": "尚無點數",
         "unspent": "尚未使用",
-        "daysLeft": "{days, plural, =0 {剩不到一天} other {約剩 # 天}}"
+        "daysLeft": "{days, plural, =0 {剩不到一天} other {約剩 # 天}}",
+        "ownAi": "未給點數：他們的同事使用自己的 AI 執行。"
     },
     "people": {
         "you": "您",
@@ -356,7 +359,8 @@
         "empty": "已用完",
         "unused": "未使用",
         "days": "{days, plural, other {# 天}}",
-        "long": "99 天以上"
+        "long": "99 天以上",
+        "ownAi": "自有 AI"
     },
     "alerts": {
         "outOfCredit": "點數已用完，同事已暫停",

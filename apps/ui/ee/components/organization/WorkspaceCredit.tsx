@@ -39,7 +39,7 @@ export function WorkspaceCredit({ workspace, reserveMicros, reason, onAllocate }
     const tooMuch = credits !== null && credits > reserve
     const amount = tooMuch ? 0 : (credits ?? 0)
     const problem = tooMuch ? t('dialog.tooMuchReserve', { count: reserve }) : error
-    const empty = creditMicros <= 0
+    const empty = workspace.creditGiven && creditMicros <= 0
     const days = runwayDays(workspace)
 
     const submit = async (event: FormEvent) => {
@@ -63,7 +63,7 @@ export function WorkspaceCredit({ workspace, reserveMicros, reason, onAllocate }
                     {formatCredits(creditMicros, locale)}
                     {amount > 0 && <span className="text-muted-foreground"> {t('becomes', { amount: formatCredits(creditMicros + amount * MICROS_PER_CREDIT, locale) })}</span>}
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">{empty ? tDetail(workspace.coworkerCount > 0 ? 'paused' : 'noCredit') : days === null ? tDetail('unspent') : tDetail('daysLeft', { days })}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{!workspace.creditGiven ? tDetail('ownAi') : empty ? tDetail(workspace.coworkerCount > 0 ? 'paused' : 'noCredit') : days === null ? tDetail('unspent') : tDetail('daysLeft', { days })}</p>
             </div>
             <form className="flex gap-2" onSubmit={submit}>
                 <Input

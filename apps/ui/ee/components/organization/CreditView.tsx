@@ -204,7 +204,7 @@ function GiveRow({ workspace, credits, refusal, blockReason, disabled, onType }:
                 </span>
             </span>
             <span className={cn('space-y-1.5', COLUMNS.lasts)}>
-                <span className={cn('block text-xs tabular-nums', creditMicros <= 0 ? 'text-destructive' : 'text-muted-foreground')}>{runway}</span>
+                <span className={cn('block text-xs tabular-nums', workspace.creditGiven && creditMicros <= 0 ? 'text-destructive' : 'text-muted-foreground')}>{runway}</span>
                 <RunwayBar workspace={workspace} />
             </span>
             <span className={cn('text-sm text-muted-foreground tabular-nums', COLUMNS.has)}>{formatCredits(creditMicros, locale)}</span>

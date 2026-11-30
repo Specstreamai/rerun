@@ -13,7 +13,7 @@ import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { organizationMachineState, organizationWorkspaceStatus, type OrganizationMachineState, type OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
 import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
 import { batchesOf } from '@/ee/lib/organizations/batches'
-import { allocateOrganizationCredit, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
+import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { pendingInvitationUrl } from '@/ee/services/organization-members.service'
 import { remainingMicros } from '@/ee/services/rerunBudget.service'
 import { syncWorkspaceAppsSafely } from '@/lib/apps/lifecycle'
@@ -50,6 +50,9 @@ export type OrganizationWorkspaceSummary = {
     // Spent since its month began, and what it can still spend.
     usedMicros: number
     leftMicros: number
+    // False for one its organization never gave credit (or took it all back unspent): it runs on its
+    // people's own AI, so an empty balance is not a workspace out of credit.
+    creditGiven: boolean
     spentPerDayMicros: number
     machine: OrganizationMachineState
     diskPercent: number | null
@@ -78,22 +81,25 @@ async function workingAmong(supabase: Client, agentIds: string[]): Promise<Set<s
     return new Set(reads.flatMap(({ data }) => (data ?? []).map(session => session.agent_id)))
 }
 
-async function summarize(supabase: Client, workspaces: OrganizationWorkspaceRow[]): Promise<OrganizationWorkspaceSummary[]> {
+async function summarize(supabase: Client, organizationId: string, workspaces: OrganizationWorkspaceRow[]): Promise<OrganizationWorkspaceSummary[]> {
     const machinesRead = readOrganizationMachines(workspaces.map(workspace => workspace.id)).catch(err => {
         console.error('[organizations] could not read the machines', err)
         return new Map<number, OrganizationMachine>()
     })
-    const batches = await Promise.all(
-        batchesOf(workspaces.map(workspace => workspace.id)).map(ids =>
-            Promise.all([
-                selectWorkspaceMembers(supabase, ['workspace_id'] as const, { workspace_id: ids }),
-                selectAll(supabase, 'agents', ['id', 'workspace_id', 'name', 'look', 'disabled_at'] as const, { workspace_id: ids, kind: 'coworker' }, { column: 'created_at', ascending: true }),
-                selectAll(supabase, 'engine_pool', ['claimed_by_workspace_id', 'status', 'provider_server_id'] as const, { claimed_by_workspace_id: ids }),
-                selectAll(supabase, 'workspace_archives', ['workspace_id', 'status'] as const, { workspace_id: ids }, { column: 'created_at', ascending: true }),
-                selectAll(supabase, 'workspace_invitations', ['id', 'workspace_id', 'email', 'expires_at'] as const, { workspace_id: ids, status: 'pending', role: 'admin' }, { column: 'created_at', ascending: true }),
-            ]),
+    const [batches, allocated] = await Promise.all([
+        Promise.all(
+            batchesOf(workspaces.map(workspace => workspace.id)).map(ids =>
+                Promise.all([
+                    selectWorkspaceMembers(supabase, ['workspace_id'] as const, { workspace_id: ids }),
+                    selectAll(supabase, 'agents', ['id', 'workspace_id', 'name', 'look', 'disabled_at'] as const, { workspace_id: ids, kind: 'coworker' }, { column: 'created_at', ascending: true }),
+                    selectAll(supabase, 'engine_pool', ['claimed_by_workspace_id', 'status', 'provider_server_id'] as const, { claimed_by_workspace_id: ids }),
+                    selectAll(supabase, 'workspace_archives', ['workspace_id', 'status'] as const, { workspace_id: ids }, { column: 'created_at', ascending: true }),
+                    selectAll(supabase, 'workspace_invitations', ['id', 'workspace_id', 'email', 'expires_at'] as const, { workspace_id: ids, status: 'pending', role: 'admin' }, { column: 'created_at', ascending: true }),
+                ]),
+            ),
         ),
-    )
+        allocatedMicrosByWorkspace(supabase, organizationId, workspaces.map(workspace => workspace.id)),
+    ])
     const members = countBy(batches.flatMap(([rows]) => rows.data ?? []))
     const agents = Map.groupBy(batches.flatMap(([, rows]) => rows.data ?? []), agent => agent.workspace_id)
     const invitations = Map.groupBy(batches.flatMap(([, , , , rows]) => rows.data ?? []), invitation => invitation.workspace_id)
@@ -109,6 +115,7 @@ async function summarize(supabase: Client, workspaces: OrganizationWorkspaceRow[
         const usedMicros = usedThisMonth(workspace, now)
         const invitation = invitations.get(workspace.id)?.at(-1)
         const disk = machines.get(workspace.id)?.disk
+        const leftMicros = remainingMicros({ budgetMicros: workspace.rerun_budget_micros, usedMicros, topupMicros: workspace.rerun_topup_micros })
         return {
             id: workspace.id,
             name: workspace.name,
@@ -121,7 +128,8 @@ async function summarize(supabase: Client, workspaces: OrganizationWorkspaceRow[
             coworkers: (shown.get(workspace.id) ?? []).map(({ id, name, look, disabled_at }) => ({ id, name, look: parseCoworkerLook(look), status: disabled_at ? 'offline' : working.has(id) ? 'working' : 'idle' })),
             pendingAdmin: members.has(workspace.id) || !invitation ? null : { invitationId: invitation.id, email: invitation.email, expired: new Date(invitation.expires_at) < now },
             usedMicros,
-            leftMicros: remainingMicros({ budgetMicros: workspace.rerun_budget_micros, usedMicros, topupMicros: workspace.rerun_topup_micros }),
+            leftMicros,
+            creditGiven: leftMicros > 0 || usedMicros > 0 || (allocated.get(workspace.id) ?? 0) > 0,
             spentPerDayMicros: workspace.rerun_period_anchor ? spentPerDay(usedMicros, new Date(workspace.rerun_period_anchor), now) : 0,
             diskPercent: disk ? Math.round((disk.usedMb / disk.totalMb) * 100) : null,
             machine: organizationMachineState({ status, boxesArchivedAt: workspace.boxes_archived_at, instance: instances.get(workspace.id) ?? null, archiveStatus: archives.get(workspace.id) ?? null }),
@@ -130,14 +138,14 @@ async function summarize(supabase: Client, workspaces: OrganizationWorkspaceRow[
 }
 
 export async function listOrganizationWorkspaces(ctx: OrganizationContext): Promise<OrganizationWorkspaceSummary[]> {
-    return summarize(ctx.supabase, await readOrganizationWorkspaces(ctx))
+    return summarize(ctx.supabase, ctx.organization.id, await readOrganizationWorkspaces(ctx))
 }
 
 export type OrganizationWorkspaceDetail = OrganizationWorkspaceSummary & { locale: string; hardware: OrganizationMachine | null }
 
 export async function loadOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<OrganizationWorkspaceDetail> {
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    const [[summary], hardware] = await Promise.all([summarize(ctx.supabase, [workspace]), readOrganizationMachine(workspaceId)])
+    const [[summary], hardware] = await Promise.all([summarize(ctx.supabase, ctx.organization.id, [workspace]), readOrganizationMachine(workspaceId)])
     return { ...summary, locale: workspace.locale, hardware }
 }
 
