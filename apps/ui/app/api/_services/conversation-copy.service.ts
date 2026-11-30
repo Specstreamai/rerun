@@ -19,9 +19,19 @@ export async function conversationCopy(ctx: WorkspaceContext, scope: Conversatio
     if (scope === 'foreman') {
         if ((await engineSessionOf(ctx, id))?.backend !== 'engine') return null
         const transcript = await readForemanEngineMessages(ctx, id).catch(() => [])
-        return { keys: { foreman_conversation_id: id }, transcript }
+        return { keys: { foreman_conversation_id: id }, transcript: jsonbSafe(transcript) }
     }
     const session = await assertSessionInWorkspace(id, actorFromContext(ctx))
     const transcript = await readSessionMessages(id).catch(() => [])
-    return { keys: { agent_id: session.agent_id, session_id: id }, transcript }
+    return { keys: { agent_id: session.agent_id, session_id: id }, transcript: jsonbSafe(transcript) }
+}
+
+// Postgres refuses U+0000 and a lone surrogate anywhere in a jsonb value: one tool that printed a binary
+// file (fs_read on a PDF), or cut a file in the middle of an emoji, would keep the whole copy, and the row
+// it belongs to, out of the table.
+function jsonbSafe<T>(value: T): T {
+    if (typeof value === 'string') return value.replaceAll('\u0000', '').toWellFormed() as T
+    if (Array.isArray(value)) return value.map(jsonbSafe) as T
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [jsonbSafe(key), jsonbSafe(item)])) as T
+    return value
 }

@@ -67,6 +67,13 @@ describe('rateMessageAction', () => {
         })
     })
 
+    it('records the vote when a tool of the conversation printed a binary file', async () => {
+        mocks.readSessionMessages.mockResolvedValue([{ id: 'engine-1', role: 'assistant', parts: [{ type: 'tool-fs_read', output: '%PDF\u0000x' }] }])
+
+        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'engine-1', rating: 'down', messageText: 'Done.' })).resolves.toEqual({ ok: true, id: FEEDBACK_ID })
+        expect(db.writes('message_feedback')[0].payload).toMatchObject({ transcript: [{ id: 'engine-1', parts: [{ type: 'tool-fs_read', output: '%PDFx' }] }] })
+    })
+
     it('copies no conversation of an organization’s client for Rerun’s team to read', async () => {
         mocks.workspaceBrand.mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys' })
         expect(await rateMessageAction({ sessionId: SESSION_ID, messageId: 'engine-1', rating: 'down', messageText: 'Done.' })).toMatchObject({ ok: false, code: 'feedbackUnavailable' })
