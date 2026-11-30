@@ -7,6 +7,7 @@ import { CONSOLE_NEW_WORKSPACE, CONSOLE_SECTIONS, consoleSectionOf, consoleWorks
 import { routes } from '@/lib/routes'
 import { abortWorkspaceSwitch } from '@/lib/workspace/workspace-switch'
 
+import { BillingSkeleton } from './BillingView'
 import { BrandSkeleton } from './BrandView'
 import { countAlerts } from './console-alerts'
 import { CreditCheckoutReturn } from './CreditCheckoutReturn'
@@ -20,15 +21,16 @@ import type { ConsoleSection, OrganizationIdentity } from './types'
 import { WorkspaceDetailSkeleton } from './WorkspaceDetailView'
 import { WorkspacesSkeleton } from './WorkspacesView'
 
-const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton }
+const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton, billing: BillingSkeleton }
 
-// `hosted`: organizations have addresses of their own here, so there are domains to manage.
-const hrefsOf = (hosted: boolean) => (hosted ? CONSOLE_SECTIONS : { ...CONSOLE_SECTIONS, domains: undefined })
+// `hosted`: organizations have addresses of their own here, so there are domains to manage. Billing is
+// the owners' alone; while the role is read, nobody's.
+const hrefsOf = (hosted: boolean, owner: boolean) => ({ ...CONSOLE_SECTIONS, ...(hosted ? {} : { domains: undefined }), ...(owner ? {} : { billing: undefined }) })
 
 type ConsoleFrameProps = { organization: OrganizationIdentity; hosted: boolean; children: ReactNode }
 
 export function ConsoleFrame({ organization, hosted, children }: ConsoleFrameProps) {
-    const { suspended, viewer, workspaces, reserveMicros } = useConsole()
+    const { suspended, billingNotice, role, viewer, workspaces, reserveMicros } = useConsole()
     const pathname = usePathname()
     const workspaceId = consoleWorkspaceIdOf(pathname)
     const current = workspaces.find(workspace => workspace.id === workspaceId)
@@ -37,9 +39,10 @@ export function ConsoleFrame({ organization, hosted, children }: ConsoleFramePro
         <OrganizationShell
             organization={organization}
             active={consoleSectionOf(pathname)}
-            hrefs={hrefsOf(hosted)}
+            hrefs={hrefsOf(hosted, role === 'owner')}
             backHref={routes.home}
             suspended={suspended}
+            billingNotice={billingNotice}
             viewer={viewer}
             reserveMicros={reserveMicros}
             alerts={countAlerts(workspaces)}
@@ -74,7 +77,7 @@ export function ConsoleLoading({ organization, hosted }: { organization: Organiz
     if (pathname === CONSOLE_NEW_WORKSPACE) return <NewWorkspaceSkeleton />
     const PageSkeleton = consoleWorkspaceIdOf(pathname) === null ? SKELETONS[consoleSectionOf(pathname)] : WorkspaceDetailSkeleton
     return (
-        <OrganizationShell organization={organization} active={consoleSectionOf(pathname)} hrefs={hrefsOf(hosted)} backHref={routes.home} viewer={null} reserveMicros={null} alerts={0}>
+        <OrganizationShell organization={organization} active={consoleSectionOf(pathname)} hrefs={hrefsOf(hosted, false)} backHref={routes.home} viewer={null} reserveMicros={null} alerts={0}>
             <PageSkeleton />
         </OrganizationShell>
     )

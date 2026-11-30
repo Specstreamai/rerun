@@ -41,7 +41,12 @@
         "start.terms": "Checkbox before paying. <terms> and <partner> are links to two legal documents; keep both tags.",
         "start.summary.line": "{price} is the price of one workspace per month, already formatted with its currency.",
         "start.summary.save": "Discount compared to the price of the smallest plan. {percent} is formatted, like 25%.",
+        "billing.manual.description": "<email></email> is replaced by the support email address, shown as a link.",
+        "billing.running": "How many of the client workspaces are not archived. Archived workspaces free their place.",
+        "seats.down": "{date} is the day the next invoice is issued.",
+        "buyCredit.credits": "{formatted} is the same number as {count}, with the digits grouped for this language.",
         "nav.offer": "Menu item that leads to the page where someone signs up to resell the product under their own brand (white label). Keep \"White label\" in English if it is the usual term.",
+        "create.addPlace.add": "{amount} is how much more the monthly subscription costs, formatted with its currency.",
         "workspaces.ownAi": "Line under a client workspace in the agency's list: the agency gave it no AI credits, so it runs on the client's own Claude or ChatGPT. Not an alert.",
         "runway.ownAi": "Shown instead of how long a workspace's credit lasts, for a workspace that runs on its own AI and was given no credit."
     },
@@ -57,6 +62,7 @@
         "account": "Your account",
         "switch": "{name}, change workspace",
         "alerts": "{count, plural, one {# needs you} other {# need you}}",
+        "billing": "Billing",
         "offer": "White label"
     },
     "suspended": {
@@ -119,6 +125,11 @@
             "copyLink": "Copy the invitation link",
             "creditFailed": "The credit could not be added. Add it from the workspace.",
             "open": "See workspace"
+        },
+        "addPlace": {
+            "title": "You use your {count, plural, one {# workspace} other {# workspaces}}",
+            "description": "Add one now: it is charged today, prorated, and every workspace keeps the price of the new total.",
+            "add": "Add a workspace for {amount} more per month"
         },
         "noCreditHint": "None: their coworkers run on their own Claude or ChatGPT."
     },
@@ -577,6 +588,79 @@
             "title": "Payment canceled",
             "description": "Nothing was charged.",
             "back": "Back to the form"
+        }
+    },
+    "billing": {
+        "title": "Billing",
+        "plan": "White label",
+        "payment": "Payment",
+        "status": {
+            "active": "Active",
+            "past_due": "Payment due",
+            "canceling": "Canceled",
+            "ended": "Ended"
+        },
+        "seats": "{count, plural, one {# client workspace} other {# client workspaces}}",
+        "running": "{count, plural, =0 {None running yet} one {# running} other {# running}}, archived ones aside",
+        "change": "Change",
+        "monthly": "{amount} per month",
+        "perWorkspace": "{amount} per workspace, taxes excluded",
+        "renews": "Renews on {date}",
+        "pastDue": "Your last payment failed",
+        "endsOn": "Ends on {date}",
+        "deletedOn": "Deleted on {date}",
+        "cancelHint": "To cancel, open Card and invoices. Your clients keep access until the end of the month paid.",
+        "cancelingHint": "Your client workspaces stop that day, then are deleted 90 days later.",
+        "endedHint": "Your client workspaces are stopped and archived until that day.",
+        "pastDueHint": "We try again over the next days. Update your card to keep your client workspaces running.",
+        "settleFirst": "Settle the failed payment first",
+        "endedFirst": "Subscribe again first",
+        "card": "{cardBrand} ending in {last4}",
+        "noCard": "No card on file",
+        "portalHint": "Your card, your invoices, your billing details and the cancellation.",
+        "portal": "Card and invoices",
+        "keepLead": "Your subscription ends on {date}.",
+        "keep": "Keep my subscription",
+        "renewLead": "Get your workspaces back before {date}: {count, plural, one {# workspace} other {# workspaces}} for {amount} per month.",
+        "renew": "Subscribe again",
+        "manual": {
+            "title": "Billed by our team",
+            "description": "Your organization is invoiced by our team. Write to <email></email> to change your plan."
+        }
+    },
+    "seats": {
+        "title": "Client workspaces",
+        "description": "Everyone pays the price the total reaches.",
+        "count": "Workspaces you pay for",
+        "fewer": "One workspace less",
+        "more": "One workspace more",
+        "floor": "You run {count} workspaces: archive some to go lower.",
+        "perWorkspace": "Per workspace",
+        "monthly": "Per month, taxes excluded",
+        "up": "{amount} is charged today for the rest of the month, then the new price every month.",
+        "down": "The new price starts on {date}: {amount} per month. Nothing is refunded for this month.",
+        "quoting": "Working out the price…",
+        "quoteFailed": "The price could not be worked out. Try again.",
+        "unchanged": "Pick another number",
+        "max": "More than {max}? <call>Talk to our team</call>.",
+        "pay": "Pay {amount}",
+        "confirm": "Confirm"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "Your last payment failed",
+            "description": "Update your card or pay the invoice to keep your client workspaces running.",
+            "action": "Fix the payment"
+        },
+        "canceling": {
+            "title": "Your subscription ends on {date}",
+            "description": "Your client workspaces stop that day.",
+            "action": "Keep it"
+        },
+        "ended": {
+            "title": "Your subscription ended",
+            "description": "Your client workspaces are archived, and deleted on {date}.",
+            "action": "Subscribe again"
         }
     }
 }

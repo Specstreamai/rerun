@@ -3,7 +3,7 @@ import type { ConsoleSection } from '@/ee/components/organization/types'
 export const CONSOLE_HOME = '/organization'
 
 // The sections that have a page. The console shows these and no other.
-export const CONSOLE_SECTIONS: Partial<Record<ConsoleSection, string>> = { workspaces: CONSOLE_HOME, credit: `${CONSOLE_HOME}/credit`, team: `${CONSOLE_HOME}/team`, brand: `${CONSOLE_HOME}/brand`, domains: `${CONSOLE_HOME}/domains` }
+export const CONSOLE_SECTIONS: Partial<Record<ConsoleSection, string>> = { workspaces: CONSOLE_HOME, credit: `${CONSOLE_HOME}/credit`, team: `${CONSOLE_HOME}/team`, brand: `${CONSOLE_HOME}/brand`, domains: `${CONSOLE_HOME}/domains`, billing: `${CONSOLE_HOME}/billing` }
 
 export const CONSOLE_NEW_WORKSPACE = `${CONSOLE_HOME}/workspaces/new`
 

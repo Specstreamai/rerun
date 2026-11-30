@@ -11,6 +11,7 @@
         "account": "您的账号",
         "switch": "{name}，切换工作区",
         "alerts": "{count, plural, other {# 项需要您处理}}",
+        "billing": "账单",
         "offer": "白标"
     },
     "suspended": {
@@ -73,6 +74,11 @@
             "copyLink": "复制邀请链接",
             "creditFailed": "无法添加积分。请在工作区中添加。",
             "open": "查看工作区"
+        },
+        "addPlace": {
+            "title": "您正在使用 {count, plural, other {# 个工作区}}",
+            "description": "现在添加一个：今天按比例收费，所有工作区都按新总数的价格计费。",
+            "add": "添加一个工作区，每月多付 {amount}"
         },
         "noCreditHint": "无：他们的同事使用自己的 Claude 或 ChatGPT 运行。"
     },
@@ -531,6 +537,79 @@
             "title": "付款已取消",
             "description": "未扣任何款项。",
             "back": "返回表单"
+        }
+    },
+    "billing": {
+        "title": "账单",
+        "plan": "白标",
+        "payment": "付款",
+        "status": {
+            "active": "生效中",
+            "past_due": "待付款",
+            "canceling": "已取消",
+            "ended": "已结束"
+        },
+        "seats": "{count, plural, other {# 个客户工作区}}",
+        "running": "{count, plural, =0 {暂无运行中} other {# 个运行中}}，不含已归档",
+        "change": "更改",
+        "monthly": "每月 {amount}",
+        "perWorkspace": "每个工作区 {amount}，不含税",
+        "renews": "将于 {date} 续订",
+        "pastDue": "您上一次付款失败",
+        "endsOn": "将于 {date} 结束",
+        "deletedOn": "将于 {date} 删除",
+        "cancelHint": "如需取消，请打开“银行卡和账单”。您的客户可使用至已付费月份结束。",
+        "cancelingHint": "您的客户工作区将在当天停止，90 天后删除。",
+        "endedHint": "您的客户工作区已停止并归档，保留至当天。",
+        "pastDueHint": "我们会在接下来几天再次尝试。请更新您的银行卡，以保持客户工作区正常运行。",
+        "settleFirst": "请先结清失败的付款",
+        "endedFirst": "请先重新订阅",
+        "card": "{cardBrand} 尾号 {last4}",
+        "noCard": "未绑定银行卡",
+        "portalHint": "您的银行卡、账单、账单信息和取消订阅。",
+        "portal": "银行卡和账单",
+        "keepLead": "您的订阅将于 {date} 结束。",
+        "keep": "保留我的订阅",
+        "renewLead": "请在 {date} 前恢复您的工作区：{count, plural, other {# 个工作区}}，每月 {amount}。",
+        "renew": "重新订阅",
+        "manual": {
+            "title": "由我们的团队开具账单",
+            "description": "您的组织由我们的团队开具账单。如需更改方案，请写信至 <email></email>。"
+        }
+    },
+    "seats": {
+        "title": "客户工作区",
+        "description": "所有工作区都按总数对应的价格计费。",
+        "count": "您付费的工作区数量",
+        "fewer": "减少一个工作区",
+        "more": "增加一个工作区",
+        "floor": "您正在运行 {count} 个工作区：请先归档部分工作区再降低数量。",
+        "perWorkspace": "每个工作区",
+        "monthly": "每月，不含税",
+        "up": "今天按本月剩余时间扣取 {amount}，之后每月按新价格计费。",
+        "down": "新价格自 {date} 起生效：每月 {amount}。本月费用不予退还。",
+        "quoting": "正在计算价格…",
+        "quoteFailed": "无法计算价格。请重试。",
+        "unchanged": "请选择其他数量",
+        "max": "超过 {max} 个？<call>联系我们的团队</call>。",
+        "pay": "支付 {amount}",
+        "confirm": "确认"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "您上一次付款失败",
+            "description": "请更新银行卡或支付账单，以保持您的客户工作区正常运行。",
+            "action": "处理付款"
+        },
+        "canceling": {
+            "title": "您的订阅将于 {date} 结束",
+            "description": "您的客户工作区将在当天停止。",
+            "action": "保留订阅"
+        },
+        "ended": {
+            "title": "您的订阅已结束",
+            "description": "您的客户工作区已归档，并将于 {date} 删除。",
+            "action": "重新订阅"
         }
     }
 }

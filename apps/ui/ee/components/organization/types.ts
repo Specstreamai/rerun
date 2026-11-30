@@ -3,7 +3,7 @@ import type { OrganizationCoworker } from '@/ee/services/organization-workspaces
 import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services/organization-credit.service'
 import type { Refusal } from '@/hooks/useErrorText'
 
-export type ConsoleSection = 'workspaces' | 'credit' | 'team' | 'brand' | 'domains'
+export type ConsoleSection = 'workspaces' | 'credit' | 'team' | 'brand' | 'domains' | 'billing'
 
 export type OrganizationRole = 'owner' | 'admin'
 
@@ -82,4 +82,9 @@ export function isOpenable(status: ConsoleWorkspaceStatus): boolean {
 // Something is happening to it: the next change waits.
 export function isBusy(status: ConsoleWorkspaceStatus): boolean {
     return status === 'archiving' || status === 'restoring'
+}
+
+// It holds one of the places the organization pays for: an archived workspace frees its own.
+export function holdsPlace(status: ConsoleWorkspaceStatus): boolean {
+    return status !== 'archived' && status !== 'archiving'
 }

@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { allocateOrganizationCreditAction, resendOrganizationWorkspaceInvitationAction } from '@/ee/actions/organization.actions'
 import type { ConsoleSetup } from '@/ee/lib/organizations/console.server'
 
-import { useConsole, useWriteBlock } from './ConsoleProvider'
+import { useCanAddPlace, useConsole, useWriteBlock } from './ConsoleProvider'
 import { CreditTransferDialog } from './CreditTransferDialog'
 import { FirstVisit } from './FirstVisit'
 import type { ConsoleWorkspace } from './types'
@@ -18,6 +18,7 @@ export function WorkspacesScreen({ setup }: { setup: ConsoleSetup | null }) {
     const t = useTranslations('organization')
     const { workspaces, maxWorkspaces, reserveMicros, brand, reload } = useConsole()
     const block = useWriteBlock()
+    const canAddPlace = useCanAddPlace()
     const { pending, run, submit } = useConsoleChange<string>(reload)
     const [giving, setGiving] = useState<ConsoleWorkspace | null>(null)
     const [dialogOpen, setDialogOpen] = useState(false)
@@ -34,6 +35,7 @@ export function WorkspacesScreen({ setup }: { setup: ConsoleSetup | null }) {
             <WorkspacesView
                 workspaces={workspaces}
                 maxWorkspaces={maxWorkspaces}
+                canAddPlace={canAddPlace}
                 reserveMicros={reserveMicros}
                 block={block}
                 resendingId={pending ? Number(pending) : null}

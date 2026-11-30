@@ -28,7 +28,8 @@ describe('the sections of the console', () => {
         ['/organization/team', 'team'],
         ['/organization/brand', 'brand'],
         ['/organization/domains', 'domains'],
-        ['/organization/billing', 'workspaces'],
+        ['/organization/billing', 'billing'],
+        ['/organization/start', 'workspaces'],
     ])('%s is in %s', (pathname, section) => {
         expect(consoleSectionOf(pathname)).toBe(section)
     })

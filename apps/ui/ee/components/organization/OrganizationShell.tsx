@@ -2,6 +2,7 @@
 
 import { formatCredits } from '@rerun/contracts'
 import { HScrollFade } from '@rerun/ui/primitives'
+import { longDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useEffect, useRef, type ReactNode } from 'react'
@@ -10,6 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { buttonVariants } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
+import type { BillingNotice } from '@/ee/lib/organizations/billing-notice'
 import { CONSOLE_HOME, CONSOLE_NEW_WORKSPACE, consoleWorkspacePath } from '@/ee/lib/organizations/console-routes'
 import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -19,7 +21,7 @@ import { Face } from './parts'
 import { SquareLogo } from './SquareLogo'
 import type { ConsoleSection, ConsoleWorkspace, OrganizationIdentity } from './types'
 
-const SECTIONS: ConsoleSection[] = ['workspaces', 'credit', 'brand', 'domains', 'team']
+const SECTIONS: ConsoleSection[] = ['workspaces', 'credit', 'brand', 'domains', 'team', 'billing']
 
 type OrganizationShellProps = {
     organization: OrganizationIdentity
@@ -28,6 +30,7 @@ type OrganizationShellProps = {
     hrefs: Partial<Record<ConsoleSection, string>>
     backHref: string
     suspended?: boolean
+    billingNotice?: BillingNotice | null
     viewer: ConsoleViewer | null
     // Null while they are read.
     reserveMicros: number | null
@@ -37,7 +40,7 @@ type OrganizationShellProps = {
     children: ReactNode
 }
 
-export function OrganizationShell({ organization, active, hrefs, backHref, suspended = false, viewer, reserveMicros, alerts, current, children }: OrganizationShellProps) {
+export function OrganizationShell({ organization, active, hrefs, backHref, suspended = false, billingNotice = null, viewer, reserveMicros, alerts, current, children }: OrganizationShellProps) {
     const t = useTranslations('organization')
     return (
         <div className="flex h-dvh flex-col bg-background text-foreground">
@@ -69,14 +72,18 @@ export function OrganizationShell({ organization, active, hrefs, backHref, suspe
                 </nav>
             </header>
             <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-t-2xl border border-b-0 border-border bg-card sm:mx-2">
-                {suspended && (
-                    <div className="mx-auto w-full max-w-6xl shrink-0 px-4 pt-4 sm:px-8">
-                        <Alert variant="warning" animated={false} glow={false}>
-                            <TriangleAlertIcon />
-                            <AlertTitle>{t('suspended.title')}</AlertTitle>
-                            <AlertDescription>{t('suspended.description')}</AlertDescription>
-                        </Alert>
-                    </div>
+                {billingNotice ? (
+                    <BillingNoticeBar notice={billingNotice} billingHref={hrefs.billing} />
+                ) : (
+                    suspended && (
+                        <div className="mx-auto w-full max-w-6xl shrink-0 px-4 pt-4 sm:px-8">
+                            <Alert variant="warning" animated={false} glow={false}>
+                                <TriangleAlertIcon />
+                                <AlertTitle>{t('suspended.title')}</AlertTitle>
+                                <AlertDescription>{t('suspended.description')}</AlertDescription>
+                            </Alert>
+                        </div>
+                    )
                 )}
                 {children}
             </main>
@@ -165,5 +172,29 @@ function SectionTab({ href, active, label, alerts }: { href: string; active: boo
                 </span>
             )}
         </Link>
+    )
+}
+
+// A payment to settle, a cancellation on its way, or an organization whose subscription ended: said on
+// every page, with the way to Billing for an owner.
+function BillingNoticeBar({ notice, billingHref }: { notice: BillingNotice; billingHref?: string }) {
+    const t = useTranslations('organization.billingNotice')
+    const locale = useLocale()
+    const date = notice.date ? longDate(notice.date, locale) : ''
+    return (
+        <div className="mx-auto w-full max-w-6xl shrink-0 px-4 pt-4 sm:px-8">
+            <Alert variant={notice.status === 'canceling' ? 'warning' : 'danger'} animated={false} glow={false}>
+                <TriangleAlertIcon />
+                <AlertTitle>{t(`${notice.status}.title`, { date })}</AlertTitle>
+                <AlertDescription>{t(`${notice.status}.description`, { date })}</AlertDescription>
+                {billingHref && (
+                    <div className="col-start-2 mt-2">
+                        <Link href={billingHref} className={buttonVariants({ size: 'sm', variant: 'outline' })}>
+                            {t(`${notice.status}.action`)}
+                        </Link>
+                    </div>
+                )}
+            </Alert>
+        </div>
     )
 }

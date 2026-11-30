@@ -11,6 +11,7 @@
         "account": "Hesabınız",
         "switch": "{name}, çalışma alanını değiştir",
         "alerts": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}",
+        "billing": "Faturalandırma",
         "offer": "White label"
     },
     "suspended": {
@@ -73,6 +74,11 @@
             "copyLink": "Davet bağlantısını kopyala",
             "creditFailed": "Kredi eklenemedi. Çalışma alanından ekleyin.",
             "open": "Çalışma alanını gör"
+        },
+        "addPlace": {
+            "title": "{count, plural, one {# çalışma alanınızı} other {# çalışma alanınızı}} kullanıyorsunuz",
+            "description": "Şimdi bir tane ekleyin: bugün orantılı olarak tahsil edilir ve her çalışma alanı yeni toplamın fiyatını alır.",
+            "add": "Aylık {amount} daha fazlasına bir çalışma alanı ekle"
         },
         "noCreditHint": "Yok: coworker'ları kendi Claude veya ChatGPT'leriyle çalışır."
     },
@@ -531,6 +537,79 @@
             "title": "Ödeme iptal edildi",
             "description": "Hiçbir şey tahsil edilmedi.",
             "back": "Forma dön"
+        }
+    },
+    "billing": {
+        "title": "Faturalandırma",
+        "plan": "White label",
+        "payment": "Ödeme",
+        "status": {
+            "active": "Etkin",
+            "past_due": "Ödeme bekleniyor",
+            "canceling": "İptal edildi",
+            "ended": "Sona erdi"
+        },
+        "seats": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
+        "running": "{count, plural, =0 {Henüz çalışan yok} one {# çalışıyor} other {# çalışıyor}}, arşivlenenler hariç",
+        "change": "Değiştir",
+        "monthly": "Aylık {amount}",
+        "perWorkspace": "Çalışma alanı başına {amount}, vergiler hariç",
+        "renews": "{date} tarihinde yenilenir",
+        "pastDue": "Son ödemeniz başarısız oldu",
+        "endsOn": "{date} tarihinde sona erer",
+        "deletedOn": "{date} tarihinde silinir",
+        "cancelHint": "İptal etmek için Kart ve faturalar'ı açın. Müşterileriniz ödenen ayın sonuna kadar erişimini korur.",
+        "cancelingHint": "Müşteri çalışma alanlarınız o gün durur, 90 gün sonra silinir.",
+        "endedHint": "Müşteri çalışma alanlarınız o güne kadar durdurulur ve arşivlenir.",
+        "pastDueHint": "Önümüzdeki günlerde yeniden deneriz. Müşteri çalışma alanlarınızın çalışmaya devam etmesi için kartınızı güncelleyin.",
+        "settleFirst": "Önce başarısız ödemeyi tamamlayın",
+        "endedFirst": "Önce yeniden abone olun",
+        "card": "{cardBrand}, son hanesi {last4}",
+        "noCard": "Kayıtlı kart yok",
+        "portalHint": "Kartınız, faturalarınız, fatura bilgileriniz ve iptal işlemi.",
+        "portal": "Kart ve faturalar",
+        "keepLead": "Aboneliğiniz {date} tarihinde sona eriyor.",
+        "keep": "Aboneliğimi koru",
+        "renewLead": "Çalışma alanlarınızı {date} tarihinden önce geri alın: aylık {amount} karşılığında {count, plural, one {# çalışma alanı} other {# çalışma alanı}}.",
+        "renew": "Yeniden abone ol",
+        "manual": {
+            "title": "Faturaları ekibimiz düzenliyor",
+            "description": "Kuruluşunuzun faturalarını ekibimiz düzenliyor. Planınızı değiştirmek için <email></email> adresine yazın."
+        }
+    },
+    "seats": {
+        "title": "Müşteri çalışma alanları",
+        "description": "Herkes toplamın ulaştığı fiyatı öder.",
+        "count": "Ödediğiniz çalışma alanları",
+        "fewer": "Bir çalışma alanı daha az",
+        "more": "Bir çalışma alanı daha fazla",
+        "floor": "{count} çalışma alanı yönetiyorsunuz: daha aşağı inmek için bazılarını arşivleyin.",
+        "perWorkspace": "Çalışma alanı başına",
+        "monthly": "Aylık, vergiler hariç",
+        "up": "Ayın geri kalanı için bugün {amount} tahsil edilir, sonra her ay yeni fiyat uygulanır.",
+        "down": "Yeni fiyat {date} tarihinde başlar: aylık {amount}. Bu ay için iade yapılmaz.",
+        "quoting": "Fiyat hesaplanıyor…",
+        "quoteFailed": "Fiyat hesaplanamadı. Tekrar deneyin.",
+        "unchanged": "Başka bir sayı seçin",
+        "max": "{max} üzerinde mi? <call>Ekibimizle görüşün</call>.",
+        "pay": "{amount} öde",
+        "confirm": "Onayla"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "Son ödemeniz başarısız oldu",
+            "description": "Müşteri çalışma alanlarınızın çalışmaya devam etmesi için kartınızı güncelleyin ya da faturayı ödeyin.",
+            "action": "Ödemeyi düzelt"
+        },
+        "canceling": {
+            "title": "Aboneliğiniz {date} tarihinde sona eriyor",
+            "description": "Müşteri çalışma alanlarınız o gün durur.",
+            "action": "Koru"
+        },
+        "ended": {
+            "title": "Aboneliğiniz sona erdi",
+            "description": "Müşteri çalışma alanlarınız arşivlendi ve {date} tarihinde silinecek.",
+            "action": "Yeniden abone ol"
         }
     }
 }

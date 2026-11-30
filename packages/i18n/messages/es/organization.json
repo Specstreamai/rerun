@@ -11,6 +11,7 @@
         "account": "Tu cuenta",
         "switch": "{name}, cambiar de workspace",
         "alerts": "{count, plural, one {# te necesita} other {# te necesitan}}",
+        "billing": "Facturación",
         "offer": "White label"
     },
     "suspended": {
@@ -73,6 +74,11 @@
             "copyLink": "Copiar el enlace de invitación",
             "creditFailed": "No se pudo añadir el crédito. Añádelo desde el workspace.",
             "open": "Ver el workspace"
+        },
+        "addPlace": {
+            "title": "Usas {count, plural, one {# workspace} other {# workspaces}}",
+            "description": "Añade uno ahora: se cobra hoy, de forma proporcional, y todos los workspaces mantienen el precio del nuevo total.",
+            "add": "Añadir un workspace por {amount} más al mes"
         },
         "noCreditHint": "Ninguno: sus coworkers funcionan con su propio Claude o ChatGPT."
     },
@@ -531,6 +537,79 @@
             "title": "Pago cancelado",
             "description": "No se cobró nada.",
             "back": "Volver al formulario"
+        }
+    },
+    "billing": {
+        "title": "Facturación",
+        "plan": "White label",
+        "payment": "Pago",
+        "status": {
+            "active": "Activa",
+            "past_due": "Pago pendiente",
+            "canceling": "Cancelada",
+            "ended": "Terminada"
+        },
+        "seats": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
+        "running": "{count, plural, =0 {Ninguno en marcha todavía} one {# en marcha} other {# en marcha}}, sin contar los archivados",
+        "change": "Cambiar",
+        "monthly": "{amount} al mes",
+        "perWorkspace": "{amount} por workspace, sin impuestos",
+        "renews": "Se renueva el {date}",
+        "pastDue": "Tu último pago falló",
+        "endsOn": "Termina el {date}",
+        "deletedOn": "Se elimina el {date}",
+        "cancelHint": "Para cancelar, abre Tarjeta y facturas. Tus clientes mantienen el acceso hasta el final del mes pagado.",
+        "cancelingHint": "Tus workspaces de clientes se detienen ese día y se eliminan 90 días después.",
+        "endedHint": "Tus workspaces de clientes están detenidos y archivados hasta ese día.",
+        "pastDueHint": "Lo intentaremos de nuevo en los próximos días. Actualiza tu tarjeta para que tus workspaces de clientes sigan funcionando.",
+        "settleFirst": "Salda primero el pago fallido",
+        "endedFirst": "Suscríbete de nuevo primero",
+        "card": "{cardBrand} terminada en {last4}",
+        "noCard": "Sin tarjeta registrada",
+        "portalHint": "Tu tarjeta, tus facturas, tus datos de facturación y la cancelación.",
+        "portal": "Tarjeta y facturas",
+        "keepLead": "Tu suscripción termina el {date}.",
+        "keep": "Mantener mi suscripción",
+        "renewLead": "Recupera tus workspaces antes del {date}: {count, plural, one {# workspace} other {# workspaces}} por {amount} al mes.",
+        "renew": "Suscribirme de nuevo",
+        "manual": {
+            "title": "Facturado por nuestro equipo",
+            "description": "Tu organización la factura nuestro equipo. Escribe a <email></email> para cambiar tu plan."
+        }
+    },
+    "seats": {
+        "title": "Workspaces de clientes",
+        "description": "Todos pagan el precio que alcanza el total.",
+        "count": "Workspaces que pagas",
+        "fewer": "Un workspace menos",
+        "more": "Un workspace más",
+        "floor": "Gestionas {count} workspaces: archiva algunos para bajar.",
+        "perWorkspace": "Por workspace",
+        "monthly": "Al mes, sin impuestos",
+        "up": "Se cobra {amount} hoy por el resto del mes y después el nuevo precio cada mes.",
+        "down": "El nuevo precio empieza el {date}: {amount} al mes. No se reembolsa nada de este mes.",
+        "quoting": "Calculando el precio…",
+        "quoteFailed": "No se pudo calcular el precio. Inténtalo de nuevo.",
+        "unchanged": "Elige otro número",
+        "max": "¿Más de {max}? <call>Habla con nuestro equipo</call>.",
+        "pay": "Pagar {amount}",
+        "confirm": "Confirmar"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "Tu último pago falló",
+            "description": "Actualiza tu tarjeta o paga la factura para que tus workspaces de clientes sigan funcionando.",
+            "action": "Arreglar el pago"
+        },
+        "canceling": {
+            "title": "Tu suscripción termina el {date}",
+            "description": "Tus workspaces de clientes se detienen ese día.",
+            "action": "Mantenerla"
+        },
+        "ended": {
+            "title": "Tu suscripción terminó",
+            "description": "Tus workspaces de clientes están archivados y se eliminan el {date}.",
+            "action": "Suscribirme de nuevo"
         }
     }
 }

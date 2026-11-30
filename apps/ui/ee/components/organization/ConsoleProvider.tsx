@@ -1,21 +1,22 @@
 'use client'
 
 import { createContext, use, useContext, useMemo, type ReactNode } from 'react'
-import type { Brand } from '@rerun/contracts'
+import { WHITE_LABEL_SELF_SERVE_MAX, type Brand } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
 import { loadOrganizationOverviewAction } from '@/ee/actions/organization.actions'
+import type { BillingNotice } from '@/ee/lib/organizations/billing-notice'
 import type { OrganizationOverview } from '@/ee/services/organization-overview.service'
 
 import { consoleWorkspaceOf } from './console-data'
-import { consoleStatusOf, isBusy, type ConsoleWorkspace, type OrganizationRole, type WriteBlock } from './types'
+import { consoleStatusOf, holdsPlace, isBusy, type ConsoleWorkspace, type OrganizationRole, type WriteBlock } from './types'
 import { useConsoleData } from './useConsoleData'
 
 export type ConsoleViewer = { name: string | null; email: string | null; photo: string | null }
 
-type Console = { userId: string; role: OrganizationRole; suspended: boolean; viewer: ConsoleViewer; brand: Brand }
+type Console = { userId: string; role: OrganizationRole; suspended: boolean; billingNotice?: BillingNotice | null; selfBilled?: boolean; viewer: ConsoleViewer; brand: Brand }
 
-type SharedConsole = Console & { workspaces: ConsoleWorkspace[]; maxWorkspaces: number; reserveMicros: number; reload: () => Promise<void> }
+type SharedConsole = Console & { workspaces: ConsoleWorkspace[]; maxWorkspaces: number; placesTaken: number; reserveMicros: number; reload: () => Promise<void> }
 
 const ConsoleContext = createContext<SharedConsole | null>(null)
 
@@ -27,7 +28,8 @@ export function ConsoleProvider({ overview, children, ...console }: Console & { 
     const t = useTranslations('organization.workspaces')
     const { data, reload } = useConsoleData(use(overview), loadOrganizationOverviewAction, { waiting: anyBusy })
     const workspaces = useMemo(() => data.workspaces.map(workspace => consoleWorkspaceOf(workspace, t('unnamed'))), [data.workspaces, t])
-    return <ConsoleContext.Provider value={{ ...console, workspaces, maxWorkspaces: data.maxWorkspaces, reserveMicros: data.reserveMicros, reload }}>{children}</ConsoleContext.Provider>
+    const placesTaken = workspaces.filter(workspace => holdsPlace(workspace.status)).length
+    return <ConsoleContext.Provider value={{ ...console, workspaces, maxWorkspaces: data.maxWorkspaces, placesTaken, reserveMicros: data.reserveMicros, reload }}>{children}</ConsoleContext.Provider>
 }
 
 export function useConsole(): SharedConsole {
@@ -40,4 +42,11 @@ export function useWriteBlock(min: OrganizationRole = 'admin'): WriteBlock | nul
     const { role, suspended } = useConsole()
     if (suspended) return 'suspended'
     return min === 'owner' && role !== 'owner' ? 'ownerOnly' : null
+}
+
+// An owner of an organization that pays on its own may buy one more place from wherever the maximum
+// stops them, up to what is sold without the team.
+export function useCanAddPlace(): boolean {
+    const { role, suspended, selfBilled, billingNotice, maxWorkspaces } = useConsole()
+    return role === 'owner' && !suspended && !!selfBilled && !billingNotice && maxWorkspaces < WHITE_LABEL_SELF_SERVE_MAX
 }

@@ -11,6 +11,7 @@
         "account": "您的帳號",
         "switch": "{name}，切換工作區",
         "alerts": "{count, plural, other {# 項需要您處理}}",
+        "billing": "帳單",
         "offer": "White Label"
     },
     "suspended": {
@@ -73,6 +74,11 @@
             "copyLink": "複製邀請連結",
             "creditFailed": "無法新增點數。請從工作區新增。",
             "open": "查看工作區"
+        },
+        "addPlace": {
+            "title": "您已使用 {count, plural, other {# 個工作區}}",
+            "description": "立即新增一個：今天依比例收費，且每個工作區都適用新總數的價格。",
+            "add": "新增一個工作區，每月多 {amount}"
         },
         "noCreditHint": "無：他們的同事使用自己的 Claude 或 ChatGPT 執行。"
     },
@@ -531,6 +537,79 @@
             "title": "付款已取消",
             "description": "尚未扣款。",
             "back": "返回表單"
+        }
+    },
+    "billing": {
+        "title": "帳單",
+        "plan": "White Label",
+        "payment": "付款",
+        "status": {
+            "active": "使用中",
+            "past_due": "待付款",
+            "canceling": "已取消",
+            "ended": "已結束"
+        },
+        "seats": "{count, plural, other {# 個客戶工作區}}",
+        "running": "{count, plural, =0 {尚無運作中的工作區} other {# 個運作中}}，不含已封存的",
+        "change": "變更",
+        "monthly": "每月 {amount}",
+        "perWorkspace": "每個工作區 {amount}，不含稅",
+        "renews": "於 {date} 續訂",
+        "pastDue": "您上一筆付款失敗",
+        "endsOn": "於 {date} 結束",
+        "deletedOn": "於 {date} 刪除",
+        "cancelHint": "如需取消，請開啟「信用卡與帳單」。您的客戶可使用至已付費月份結束。",
+        "cancelingHint": "您的客戶工作區會在當天停止，並於 90 天後刪除。",
+        "endedHint": "您的客戶工作區已停止並封存，直到該日為止。",
+        "pastDueHint": "我們會在接下來幾天再次嘗試。請更新您的信用卡，讓客戶工作區持續運作。",
+        "settleFirst": "請先處理失敗的付款",
+        "endedFirst": "請先重新訂閱",
+        "card": "{cardBrand} 尾號 {last4}",
+        "noCard": "尚未儲存信用卡",
+        "portalHint": "您的信用卡、帳單、帳單資料與取消訂閱。",
+        "portal": "信用卡與帳單",
+        "keepLead": "您的訂閱將於 {date} 結束。",
+        "keep": "保留我的訂閱",
+        "renewLead": "請在 {date} 前取回您的工作區：{count, plural, other {# 個工作區}}，每月 {amount}。",
+        "renew": "重新訂閱",
+        "manual": {
+            "title": "由我們的團隊計費",
+            "description": "您的組織由我們的團隊開立帳單。如需變更方案，請寫信至 <email></email>。"
+        }
+    },
+    "seats": {
+        "title": "客戶工作區",
+        "description": "所有人都適用總數所達到的價格。",
+        "count": "您付費的工作區",
+        "fewer": "減少一個工作區",
+        "more": "增加一個工作區",
+        "floor": "您目前有 {count} 個工作區：請先封存部分工作區才能調降。",
+        "perWorkspace": "每個工作區",
+        "monthly": "每月，不含稅",
+        "up": "今天會收取 {amount} 作為本月剩餘期間的費用，之後每月按新價格計費。",
+        "down": "新價格自 {date} 起生效：每月 {amount}。本月不予退款。",
+        "quoting": "正在計算價格…",
+        "quoteFailed": "無法計算價格。請再試一次。",
+        "unchanged": "請選擇其他數量",
+        "max": "超過 {max} 個？<call>與我們的團隊聯絡</call>。",
+        "pay": "支付 {amount}",
+        "confirm": "確認"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "您上一筆付款失敗",
+            "description": "請更新信用卡或支付帳單，讓您的客戶工作區持續運作。",
+            "action": "處理付款"
+        },
+        "canceling": {
+            "title": "您的訂閱將於 {date} 結束",
+            "description": "您的客戶工作區會在當天停止。",
+            "action": "保留訂閱"
+        },
+        "ended": {
+            "title": "您的訂閱已結束",
+            "description": "您的客戶工作區已封存，並將於 {date} 刪除。",
+            "action": "重新訂閱"
         }
     }
 }

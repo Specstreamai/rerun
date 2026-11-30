@@ -1,6 +1,6 @@
 'use client'
 
-import type { Brand } from '@rerun/contracts'
+import { formatAmount, PLAN_CURRENCY, whiteLabelMonthlyCents, type Brand } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 
 import { CopyLine } from '@/components/dialogs/CopyLine'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
@@ -16,21 +17,25 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { CONSOLE_HOME, consoleWorkspacePath } from '@/ee/lib/organizations/console-routes'
 import { nameInvitation } from '@/ee/lib/organizations/invitation-preview'
+import type { SeatsQuote } from '@/ee/services/organization-billing.service'
 import type { CreatedWorkspace, StartingCredit } from '@/ee/services/organization-workspaces.service'
 import { useErrorText } from '@/hooks/useErrorText'
-import { UploadIcon, XIcon } from '@/lib/icons'
+import { LayoutGridIcon, UploadIcon, XIcon } from '@/lib/icons'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { randomUuid } from '@/lib/random-uuid'
 import { cn } from '@/lib/utils'
 import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 
 import { Browser, ScaledFrame } from './Browser'
+import { SeatsDialog } from './SeatsDialog'
 import { isEmail, wholeCredits } from './input'
 import { SquareLogo } from './SquareLogo'
 import type { ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 
 export type NewWorkspace = { name: string; adminEmail: string; logo: File | null; starting: StartingCredit | null }
+
+export type AddPlace = { seats: number; floor: number; onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>; onChange: (seats: number) => Promise<ConsoleResult> }
 
 const FORM_ID = 'new-workspace'
 const AMOUNTS = [0, 250, 500, 1000]
@@ -42,11 +47,13 @@ type NewWorkspaceViewProps = {
     email: string
     reserveMicros: number
     limitReached: number | null
+    // At the maximum, for an organization that pays on its own: one more place, bought from here.
+    addPlace?: AddPlace | null
     block: WriteBlock | null
     onCreate: (workspace: NewWorkspace) => Promise<ConsoleResult<CreatedWorkspace>>
 }
 
-export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, block, onCreate }: NewWorkspaceViewProps) {
+export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, addPlace = null, block, onCreate }: NewWorkspaceViewProps) {
     const t = useTranslations('organization.create')
     const tWorkspaces = useTranslations('organization.workspaces')
     const errorText = useErrorText()
@@ -63,6 +70,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
     const [creating, setCreating] = useState(false)
     const creatingNow = useRef(false)
     const [created, setCreated] = useState<CreatedWorkspace | null>(null)
+    const [addingPlace, setAddingPlace] = useState(false)
 
     const logoUrl = logo?.url
     useEffect(() => () => void (logoUrl && URL.revokeObjectURL(logoUrl)), [logoUrl])
@@ -125,6 +133,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                         ) : (
                             <form id={FORM_ID} onSubmit={submit} className="space-y-6">
                                 <h1 className="text-3xl font-medium tracking-tight text-balance">{t('question')}</h1>
+                                {limitReached !== null && addPlace && !blockReason && <AddPlaceNotice seats={addPlace.seats} onAdd={() => setAddingPlace(true)} />}
                                 <div className="flex items-end gap-4">
                                     <FileDropzone onFiles={files => pickLogo(files[0])} accept={LOGO_ACCEPT} overlayLabel="" className="shrink-0">
                                         {({ inputId }) => (
@@ -152,6 +161,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                         )}
                     </div>
                 </ScrollFade>
+                {addPlace && <SeatsDialog open={addingPlace} onOpenChange={setAddingPlace} seats={addPlace.seats} floor={addPlace.floor} initial={addPlace.seats + 1} onQuote={addPlace.onQuote} onChange={addPlace.onChange} />}
                 <div className="hidden min-h-0 flex-col bg-muted/60 p-8 lg:flex xl:p-12">
                     <Browser address={t('mailTo', { email: adminEmail || t('emailPlaceholder') })} className="mx-auto w-full max-w-xl flex-1">
                         <ScaledFrame title={t('mailTitle')} srcDoc={html} sandbox="" width={EMAIL_WIDTH} className="min-h-0 flex-1" />
@@ -159,6 +169,25 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                 </div>
             </main>
         </div>
+    )
+}
+
+// The organization uses every place it pays for: one more costs the price of the new total.
+function AddPlaceNotice({ seats, onAdd }: { seats: number; onAdd: () => void }) {
+    const t = useTranslations('organization.create.addPlace')
+    const locale = useLocale()
+    const more = whiteLabelMonthlyCents(seats + 1) - whiteLabelMonthlyCents(seats)
+    return (
+        <Alert variant="brand" animated={false} glow={false}>
+            <LayoutGridIcon />
+            <AlertTitle>{t('title', { count: seats })}</AlertTitle>
+            <AlertDescription>{t('description')}</AlertDescription>
+            <div className="col-start-2 mt-2">
+                <Button type="button" size="sm" onClick={onAdd}>
+                    {t('add', { amount: formatAmount(more, PLAN_CURRENCY, locale) })}
+                </Button>
+            </div>
+        </Alert>
     )
 }
 

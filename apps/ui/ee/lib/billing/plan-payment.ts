@@ -1,4 +1,5 @@
 import { abandonCreditInvoiceAction, buyCreditAction, changeLifetimeMachineAction, changePlanAction, settleCreditInvoiceAction } from '@/ee/actions/billing.actions'
+import { changeOrganizationSeatsAction } from '@/ee/actions/organization-billing.actions'
 import type { PlanSelection } from '@/ee/services/billing.service'
 import type { LifetimeMachineSelection } from '@/ee/services/lifetime-addons.service'
 import { stripeBrowser } from '@/ee/lib/billing/stripe-client'
@@ -68,4 +69,18 @@ export async function runCreditPurchase(packs: number): ReturnType<typeof buyCre
     // The payment went through: a settle that fails is the webhook's to catch up, not a refusal.
     await settleCreditInvoiceAction(result.invoiceId).catch(() => undefined)
     return { ok: true, kind: 'paid' }
+}
+
+// How many workspaces an organization pays for, as its console changes it: a raise is charged on the
+// card on file and held by Stripe until the bank confirms it, so a refusal leaves the count as it was.
+export async function runOrganizationSeatsChange(seats: number): ReturnType<typeof changeOrganizationSeatsAction> {
+    const result = await changeOrganizationSeatsAction(seats)
+    if (!result.ok || !result.paymentClientSecret) return result
+    try {
+        await confirmPlanPayment(result.paymentClientSecret)
+        return result
+    } catch (err) {
+        const message = err instanceof Error ? err.message : NOT_CONFIRMED
+        return message === NOT_CONFIRMED ? { ok: false, error: NOT_CONFIRMED, code: 'bankNotConfirmed' } : { ok: false, error: message }
+    }
 }

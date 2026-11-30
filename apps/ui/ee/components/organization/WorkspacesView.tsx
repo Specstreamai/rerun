@@ -17,7 +17,7 @@ import { alertOf, byAttention, isQuiet, runwayDays, type WorkspaceAlert } from '
 import { wholeCredits } from './input'
 import { ClientBoard, Dot, Heading, Page, Search } from './parts'
 import { SquareLogo } from './SquareLogo'
-import type { ConsoleWorkspace, WriteBlock } from './types'
+import { holdsPlace, type ConsoleWorkspace, type WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 
 const PAGE_SIZE = 12
@@ -26,6 +26,8 @@ const GRID = 'grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-8 sm:grid-cols-2 lg:g
 type WorkspacesViewProps = {
     workspaces: ConsoleWorkspace[]
     maxWorkspaces: number
+    // Room is bought from the page of a new workspace, past the maximum.
+    canAddPlace?: boolean
     reserveMicros: number
     block: WriteBlock | null
     resendingId: number | null
@@ -33,7 +35,7 @@ type WorkspacesViewProps = {
     onResend: (workspace: ConsoleWorkspace) => void
 }
 
-export function WorkspacesView({ workspaces, maxWorkspaces, reserveMicros, block, resendingId, onAddCredit, onResend }: WorkspacesViewProps) {
+export function WorkspacesView({ workspaces, maxWorkspaces, canAddPlace = false, reserveMicros, block, resendingId, onAddCredit, onResend }: WorkspacesViewProps) {
     const t = useTranslations('organization.workspaces')
     const tCredit = useTranslations('organization.credit')
     const tFirstVisit = useTranslations('organization.firstVisit')
@@ -41,6 +43,8 @@ export function WorkspacesView({ workspaces, maxWorkspaces, reserveMicros, block
     const [query, setQuery] = useState('')
     const [shown, setShown] = useState(PAGE_SIZE)
     const needle = query.trim().toLowerCase()
+    const placesTaken = workspaces.filter(workspace => holdsPlace(workspace.status)).length
+    const full = placesTaken >= maxWorkspaces && !canAddPlace
     const sorted = byAttention(needle ? workspaces.filter(workspace => workspace.name.toLowerCase().includes(needle)) : workspaces)
 
     return (
@@ -48,11 +52,11 @@ export function WorkspacesView({ workspaces, maxWorkspaces, reserveMicros, block
             <div className="space-y-8">
                 <Heading
                     title={t('title')}
-                    meta={t('count', { count: workspaces.length, max: maxWorkspaces })}
+                    meta={t('count', { count: placesTaken, max: maxWorkspaces })}
                     actions={
                         <>
                             <Search label={t('search')} value={query} onChange={setQuery} className="w-44 sm:w-56" />
-                            <NewWorkspaceButton reason={blockReason ?? (workspaces.length >= maxWorkspaces ? t('limitReached', { max: maxWorkspaces }) : undefined)} />
+                            <NewWorkspaceButton reason={blockReason ?? (full ? t('limitReached', { max: maxWorkspaces }) : undefined)} />
                         </>
                     }
                 />

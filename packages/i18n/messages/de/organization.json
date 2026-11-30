@@ -11,6 +11,7 @@
         "account": "Dein Konto",
         "switch": "{name}, Workspace wechseln",
         "alerts": "{count, plural, one {# braucht dich} other {# brauchen dich}}",
+        "billing": "Abrechnung",
         "offer": "White Label"
     },
     "suspended": {
@@ -73,6 +74,11 @@
             "copyLink": "Einladungslink kopieren",
             "creditFailed": "Das Guthaben konnte nicht hinzugefügt werden. Füge es im Workspace hinzu.",
             "open": "Workspace ansehen"
+        },
+        "addPlace": {
+            "title": "Du nutzt {count, plural, one {# Workspace} other {# Workspaces}}",
+            "description": "Füge jetzt einen hinzu: Er wird heute anteilig berechnet, und jeder Workspace behält den Preis der neuen Gesamtzahl.",
+            "add": "Workspace für {amount} mehr pro Monat hinzufügen"
         },
         "noCreditHint": "Keins: Ihre Coworker laufen mit ihrem eigenen Claude oder ChatGPT."
     },
@@ -531,6 +537,79 @@
             "title": "Zahlung abgebrochen",
             "description": "Es wurde nichts abgebucht.",
             "back": "Zurück zum Formular"
+        }
+    },
+    "billing": {
+        "title": "Abrechnung",
+        "plan": "White Label",
+        "payment": "Zahlung",
+        "status": {
+            "active": "Aktiv",
+            "past_due": "Zahlung fällig",
+            "canceling": "Gekündigt",
+            "ended": "Beendet"
+        },
+        "seats": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}",
+        "running": "{count, plural, =0 {Noch keiner aktiv} one {# aktiv} other {# aktiv}}, archivierte nicht mitgezählt",
+        "change": "Ändern",
+        "monthly": "{amount} pro Monat",
+        "perWorkspace": "{amount} pro Workspace, zzgl. Steuern",
+        "renews": "Verlängert sich am {date}",
+        "pastDue": "Deine letzte Zahlung ist fehlgeschlagen",
+        "endsOn": "Endet am {date}",
+        "deletedOn": "Gelöscht am {date}",
+        "cancelHint": "Zum Kündigen öffne Karte und Rechnungen. Deine Kunden behalten den Zugriff bis zum Ende des bezahlten Monats.",
+        "cancelingHint": "Deine Kunden-Workspaces werden an diesem Tag gestoppt und 90 Tage später gelöscht.",
+        "endedHint": "Deine Kunden-Workspaces sind bis zu diesem Tag gestoppt und archiviert.",
+        "pastDueHint": "Wir versuchen es in den nächsten Tagen erneut. Aktualisiere deine Karte, damit deine Kunden-Workspaces weiterlaufen.",
+        "settleFirst": "Begleiche zuerst die fehlgeschlagene Zahlung",
+        "endedFirst": "Schließe zuerst ein neues Abo ab",
+        "card": "{cardBrand} mit Endung {last4}",
+        "noCard": "Keine Karte hinterlegt",
+        "portalHint": "Deine Karte, deine Rechnungen, deine Rechnungsdaten und die Kündigung.",
+        "portal": "Karte und Rechnungen",
+        "keepLead": "Dein Abo endet am {date}.",
+        "keep": "Mein Abo behalten",
+        "renewLead": "Hol dir deine Workspaces vor dem {date} zurück: {count, plural, one {# Workspace} other {# Workspaces}} für {amount} pro Monat.",
+        "renew": "Erneut abonnieren",
+        "manual": {
+            "title": "Abrechnung durch unser Team",
+            "description": "Deine Organisation wird von unserem Team in Rechnung gestellt. Schreib an <email></email>, um deinen Tarif zu ändern."
+        }
+    },
+    "seats": {
+        "title": "Kunden-Workspaces",
+        "description": "Alle zahlen den Preis, den die Gesamtzahl erreicht.",
+        "count": "Workspaces, für die du zahlst",
+        "fewer": "Einen Workspace weniger",
+        "more": "Einen Workspace mehr",
+        "floor": "Du betreibst {count} Workspaces: Archiviere einige, um weniger zu zahlen.",
+        "perWorkspace": "Pro Workspace",
+        "monthly": "Pro Monat, zzgl. Steuern",
+        "up": "{amount} werden heute für den Rest des Monats berechnet, danach jeden Monat der neue Preis.",
+        "down": "Der neue Preis gilt ab dem {date}: {amount} pro Monat. Für diesen Monat wird nichts erstattet.",
+        "quoting": "Preis wird berechnet…",
+        "quoteFailed": "Der Preis konnte nicht berechnet werden. Versuche es erneut.",
+        "unchanged": "Wähle eine andere Zahl",
+        "max": "Mehr als {max}? <call>Sprich mit unserem Team</call>.",
+        "pay": "{amount} bezahlen",
+        "confirm": "Bestätigen"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "Deine letzte Zahlung ist fehlgeschlagen",
+            "description": "Aktualisiere deine Karte oder bezahle die Rechnung, damit deine Kunden-Workspaces weiterlaufen.",
+            "action": "Zahlung beheben"
+        },
+        "canceling": {
+            "title": "Dein Abo endet am {date}",
+            "description": "Deine Kunden-Workspaces werden an diesem Tag gestoppt.",
+            "action": "Behalten"
+        },
+        "ended": {
+            "title": "Dein Abo ist beendet",
+            "description": "Deine Kunden-Workspaces sind archiviert und werden am {date} gelöscht.",
+            "action": "Erneut abonnieren"
         }
     }
 }
