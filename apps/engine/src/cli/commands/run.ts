@@ -30,8 +30,10 @@ import { closeAllMcp } from '../../tools/mcp-pool.js'
 import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
 import { settleLastUpdateOnBoot } from '../../runtime/last-update.js'
 import { dropPreviousReleaseOnceSettled } from '../../runtime/previous-release.js'
+import { enableWorkCgroup } from '../../runtime/resources/cgroups.js'
 
 export async function runCommand(): Promise<void> {
+    enableWorkCgroup()
     loadPairingIdentity()
     await prepareDataDir()
     const lastUpdate = settleLastUpdateOnBoot()

@@ -255,6 +255,21 @@ on start.
 The app attaches it to a workspace: the first one gets the engine of `docker-compose.yml`, any
 other is paired from Servers, in the workspace menu (see https://docs.rerun.build/self-host/servers).
 
+### The engine and what its coworkers start
+
+Under systemd (the release layout, `rerun install-layout`), the unit carries `Delegate=cpu memory
+pids` and the engine splits its cgroup in two at boot: `engine/` holds the engine alone
+(`memory.low` 1 GiB, `cpu.weight` 1000), `work/` everything its coworkers start: CLIs, shell
+commands, browsers, MCP servers. A sweep every second moves each new process from `engine/` to
+`work/`, and its children follow. `work/` gets `memory.max` = the machine's RAM minus 1.25 GiB,
+`memory.swap.max` 512 MiB, `pids.max` 16384 and `cpu.weight` 100: when the machine saturates, the
+engine keeps 90% of a CPU and answers `/health`, and a command that fills the memory is killed
+alone at the ceiling. There is no `memory.high`: past it the kernel throttles a process without
+ever killing it.
+
+Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the engine logs
+`coworker processes share the engine cgroup` once and runs as before.
+
 ### Securing a public deployment
 
 - **API key.** Always set `RERUN_API_KEY` (a paired server generates its own): without it the API is open.

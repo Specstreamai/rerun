@@ -268,6 +268,8 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 `ExecStart=${options.node} ${releaseBin(current)} run`,
                 // A command of a coworker that fills the memory is killed alone, the engine and its other runs stay.
                 'OOMPolicy=continue',
+                // The engine splits its cgroup in two: itself, and what its coworkers start (runtime/resources/cgroups.ts).
+                'Delegate=cpu memory pids',
                 'Restart=always',
                 // Otherwise systemd 254+ runs OnFailure on every crash, not only once the start limit is reached.
                 'RestartMode=direct',

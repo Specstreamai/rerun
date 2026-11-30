@@ -227,6 +227,15 @@ The share link starts with `RERUN_HUB_BASE_URL`, and docker compose does not set
 
 Coworkers search the web through Brave or Keirolabs. Set `BRAVE_SEARCH_API_KEY` or `KEIROLABS_API_KEY` and run `docker compose up -d`.
 
+## The engine stops answering while coworkers work
+
+When a coworker runs many browsers or commands at once, a server run with systemd keeps the engine
+answering: the engine and what its coworkers start live in two cgroups, and the engine gets most of
+the processor and 1.25 GB of memory nobody else can take. This needs the unit that `rerun
+install-layout` writes (`Delegate=cpu memory pids`) and cgroup v2. In Docker, the engine log says
+`coworker processes share the engine cgroup` and every process competes on equal terms: give the
+container more memory and processors, or run fewer coworkers at once.
+
 ## An engine misbehaves after an update
 
 Check its data-dir. The command changes nothing:
