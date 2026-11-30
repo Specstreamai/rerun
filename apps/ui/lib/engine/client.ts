@@ -25,6 +25,7 @@ import {
     ENGINE_CAPABILITY_SCRIPT_ROUTINES,
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
+    ENGINE_CAPABILITY_MEMORY_UPDATE,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
     ENGINE_CAPABILITY_VAULT_RENAME,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
@@ -619,6 +620,10 @@ export async function clearMemories(conn: EngineConnection, agentId: string): Pr
     await request(conn, `/agents/${encodeURIComponent(agentId)}/memories`, { method: 'DELETE' }, () => null)
 }
 
+export async function updateMemory(conn: EngineConnection, agentId: string, memoryId: string, content: string): Promise<void> {
+    await request(conn, `/agents/${encodeURIComponent(agentId)}/memories/${encodeURIComponent(memoryId)}`, { method: 'PATCH', body: JSON.stringify({ content }) }, () => null)
+}
+
 export async function deleteMemory(conn: EngineConnection, agentId: string, memoryId: string): Promise<void> {
     await request(conn, `/agents/${encodeURIComponent(agentId)}/memories/${encodeURIComponent(memoryId)}`, { method: 'DELETE' }, () => null)
 }
@@ -780,6 +785,10 @@ export async function supportsCustomProvider(conn: EngineConnection): Promise<bo
 
 export async function supportsScheduleRename(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SCHEDULE_RENAME)
+}
+
+export async function supportsMemoryUpdate(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MEMORY_UPDATE)
 }
 
 export async function supportsScriptRoutines(conn: EngineConnection): Promise<boolean> {

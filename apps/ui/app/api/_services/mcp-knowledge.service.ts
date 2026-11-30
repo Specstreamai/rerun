@@ -1,14 +1,14 @@
 import 'server-only'
 
-import { brainPageTypeSchema, brainSlugSchema, type BrainPageSummary, type Memory } from '@rerun/contracts'
+import { brainPageTypeSchema, ENGINE_CAPABILITY_MEMORY_UPDATE, brainSlugSchema, type BrainPageSummary, type Memory } from '@rerun/contracts'
 
 import { assertSpaceAccess, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { brainAuthorOf } from '@/app/api/_auth/signature'
-import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, setBrainPageMeta, SHARED_FILES_BASE, writeBrainPage } from '@/lib/engine/client'
+import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, setBrainPageMeta, SHARED_FILES_BASE, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { readTextFilePage } from '@/lib/files/text-page'
 import { asNumber, asString, asStringArray, clamp, requireConfirmation, requireString } from '@/lib/mcp/args'
-import { MAX_BRAIN_PAGE_CHARS, MAX_MEMORIES_LISTED, MAX_MEMORIES_RECALLED } from '@/lib/mcp/knowledge-tools'
+import { MAX_BRAIN_PAGE_CHARS, MAX_MEMORIES_LISTED, MAX_MEMORIES_RECALLED, MAX_MEMORY_CHARS } from '@/lib/mcp/knowledge-tools'
 import { memberBehindKey, memberEmailOf } from '@/lib/mcp/member'
 import { isTextSkillFile } from '@/lib/skills/folder-import'
 import { resolveAgentTarget } from './chat.service'
@@ -31,6 +31,17 @@ function brainError(err: unknown, slug?: string): Error {
     if (err instanceof EngineRequestError && err.status === 404) return new Error(slug ? `No page "${slug}" in the Brain. list_brain_pages gives the slugs.` : 'The machine of this workspace must be updated before it keeps a Brain.')
     if (err instanceof EngineRequestError && err.status === 409) return new Error(`Page "${slug}" changed since you read it, or already exists. Read it again with get_brain_page and redo your change on what it says now, passing its new hash as baseHash.`)
     return err instanceof Error ? err : new Error('The Brain could not be reached.')
+}
+
+const MACHINE_SILENT = 'The machine of this workspace is not answering right now (restarting or updating). Try again in a minute.'
+
+// supports* reads a machine that did not answer as one without the capability: /health asked again
+// tells a machine being updated apart from one that needs an update.
+async function requireCapability(conn: EngineConnection, supported: boolean, capability: string, outdated: string): Promise<void> {
+    if (supported) return
+    const health = await getEngineHealth(conn).catch(() => null)
+    if (!health) throw new Error(MACHINE_SILENT)
+    if (!health.capabilities.includes(capability)) throw new Error(outdated)
 }
 
 function memoryView(memory: Memory) {
@@ -59,6 +70,23 @@ async function recallAgentMemories(actor: Actor, args: Record<string, unknown>) 
     return { memories: memories.map(memoryView) }
 }
 
+const unknownMemory = (memoryId: string) => new Error(`No memory "${memoryId}" on this coworker. list_memories gives the ids.`)
+
+async function updateAgentMemory(actor: Actor, args: Record<string, unknown>) {
+    const memoryId = requireString(args.memoryId, 'memoryId')
+    const content = requireString(asString(args.content)?.trim(), 'content')
+    if (content.length > MAX_MEMORY_CHARS) throw new Error(`The content is over ${MAX_MEMORY_CHARS} characters. Keep the memory shorter, or write the rest as other memories with write_memory.`)
+    const { conn, engineAgentId } = await resolveAgentTarget(requireString(args.agentId, 'agentId'), 'manage', actor)
+    await requireCapability(conn, await supportsMemoryUpdate(conn), ENGINE_CAPABILITY_MEMORY_UPDATE, 'The machine of this workspace must be updated before a memory can be edited. Until then, delete it with delete_memory and write the right version with write_memory.')
+    try {
+        await updateMemory(conn, engineAgentId, memoryId, content)
+    } catch (err) {
+        if (err instanceof EngineRequestError && err.status === 404) throw unknownMemory(memoryId)
+        throw err
+    }
+    return { memoryId, updated: true }
+}
+
 async function deleteAgentMemory(actor: Actor, args: Record<string, unknown>) {
     requireConfirmation(args, 'the memory')
     const { conn, engineAgentId } = await resolveAgentTarget(requireString(args.agentId, 'agentId'), 'manage', actor)
@@ -66,7 +94,7 @@ async function deleteAgentMemory(actor: Actor, args: Record<string, unknown>) {
     try {
         await deleteMemory(conn, engineAgentId, memoryId)
     } catch (err) {
-        if (err instanceof EngineRequestError && err.status === 404) throw new Error(`No memory "${memoryId}" on this coworker. list_memories gives the ids.`)
+        if (err instanceof EngineRequestError && err.status === 404) throw unknownMemory(memoryId)
         throw err
     }
     return { memoryId, deleted: true }
@@ -186,6 +214,8 @@ export async function dispatchKnowledgeTool(actor: Actor, name: string, args: Re
             return listAgentMemories(actor, args)
         case 'recall_memories':
             return recallAgentMemories(actor, args)
+        case 'update_memory':
+            return updateAgentMemory(actor, args)
         case 'delete_memory':
             return deleteAgentMemory(actor, args)
         case 'list_files':

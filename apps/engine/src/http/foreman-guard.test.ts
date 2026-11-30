@@ -37,6 +37,7 @@ describe('foremanGuard', () => {
         ['POST', '/agents/foreman/memories'],
         ['POST', '/agents/foreman/memories/recall'],
         ['DELETE', '/agents/foreman/memories/m1'],
+        ['PATCH', '/agents/foreman/memories/m1'],
         ['GET', '/agents/foreman/skills'],
         ['POST', '/agents/foreman/skills/import'],
         ['PATCH', '/agents/foreman/skills/weekly-review'],

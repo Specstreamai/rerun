@@ -1,7 +1,7 @@
 import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONVERSATION_TOOL_DEFS } from './conversation-tools'
-import { KNOWLEDGE_TOOL_DEFS } from './knowledge-tools'
+import { KNOWLEDGE_TOOL_DEFS, MAX_MEMORY_CHARS } from './knowledge-tools'
 import { LIBRARY_TOOL_DEFS } from './library-tools'
 import { PUBLISH_TOOL_DEFS } from './publish-tools'
 import { SHARE_TOOL_DEFS } from './share-tools'
@@ -9,7 +9,6 @@ import { TEMPLATE_TOOL_DEFS } from './template-tools'
 import { VAULT_TOOL_DEFS } from './vault-tools'
 
 export const MAX_MEMORIES_PER_CALL = 100
-export const MAX_MEMORY_CHARS = 20_000
 export const MAX_UPLOAD_MB = 5
 
 // Static MCP tool definitions advertised by the Rerun account server for `tools/list`.

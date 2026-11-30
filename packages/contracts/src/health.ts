@@ -92,6 +92,9 @@ export const ENGINE_CAPABILITY_MESSAGE_EDIT = 'messages.edit'
 // hands the server its path. A box without it would pass the placeholder to the server as it is.
 export const ENGINE_CAPABILITY_MCP_FILE_SECRETS = 'mcp.file-secrets'
 
+// `PATCH /agents/:id/memories/:memoryId` rewrites a memory in place, its id, kind and tags kept.
+export const ENGINE_CAPABILITY_MEMORY_UPDATE = 'memories.update'
+
 // What the last `rerun update` on a box did, as `/health` reports it.
 export const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),

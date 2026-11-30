@@ -62,7 +62,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -81,7 +81,8 @@ version the folder is at against the one this build takes it to.
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `mcp.file-secrets`
-  (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), and `desktop`
+  (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
+  (`PATCH /agents/:id/memories/:memoryId`), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -967,6 +968,15 @@ route does not reinforce what it finds.
 
 ```json
 { "memories": [ { "id": "...", "content": "The user prefers concise answers.", "kind": "preference", "tags": ["style"], "createdAt": "...", "strength": 0.97, "status": "active" } ] }
+```
+
+### `PATCH /agents/:id/memories/:memoryId`
+
+Rewrite the content of one memory in place: its id, `kind`, `tags` and `createdAt` stay, it is
+embedded and indexed again. Answers `{ "id": "..." }`, `404` when the memory does not exist.
+
+```json
+{ "content": "The user prefers concise answers, in French." }
 ```
 
 ### `DELETE /agents/:id/memories/:memoryId` · `DELETE /agents/:id/memories`

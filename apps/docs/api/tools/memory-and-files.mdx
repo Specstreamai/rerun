@@ -5,7 +5,7 @@ description: "Give a coworker what it should know and the files it works from, t
 
 A coworker keeps two things of its own besides its prompt and its skills: its **memory**, the facts it recalls when a task calls for them, and its **workspace folder**, the files it works from. The workspace also has a **shared folder** every coworker reads and writes. See [Data and files](/agents/data).
 
-Writing needs **Can manage** on the coworker's Box: `write_memory`, `delete_memory` and `upload_workspace_file` are how you hand a coworker what it should know before its first run, and how you correct it later. Reading needs **Can use**: `list_memories`, `recall_memories`, `list_files` and `read_file`. The shared folder is open to every member of the workspace, as in the **Files** of the Brain.
+Writing needs **Can manage** on the coworker's Box: `write_memory`, `update_memory`, `delete_memory` and `upload_workspace_file` are how you hand a coworker what it should know before its first run, and how you correct it later. Reading needs **Can use**: `list_memories`, `recall_memories`, `list_files` and `read_file`. The shared folder is open to every member of the workspace, as in the **Files** of the Brain.
 
 ## write_memory
 
@@ -95,17 +95,33 @@ Finds the memories of a coworker about a subject, by meaning, best match first: 
   Default `5`, between `1` and `20`.
 </ParamField>
 
+## update_memory
+
+Rewrites one memory of a coworker in place. The new content replaces the old one as a whole; the memory keeps its id, its `kind`, its `tags` and the date it was first written, and the coworker recalls it by its new words from its next run.
+
+<ParamField body="agentId" type="string" required />
+<ParamField body="memoryId" type="string" required>
+  From `list_memories` or `recall_memories`.
+</ParamField>
+<ParamField body="content" type="string" required>
+  The whole memory as it should now read. Not empty, 20,000 characters maximum.
+</ParamField>
+
+```json Response
+{ "memoryId": "…", "updated": true }
+```
+
+A machine that has not been updated since this tool shipped answers that it must be updated first: until then, delete the memory and write the right version with `write_memory`, which gives it a new id.
+
 ## delete_memory
 
-Deletes one memory of a coworker. Needs `confirm: true`.
+Deletes one memory of a coworker. Needs `confirm: true`. To correct a memory rather than forget it, use `update_memory`.
 
 <ParamField body="agentId" type="string" required />
 <ParamField body="memoryId" type="string" required>
   From `list_memories` or `recall_memories`.
 </ParamField>
 <ParamField body="confirm" type="boolean" required />
-
-A memory cannot be edited in place. To correct one, delete it and write the right version with `write_memory`, which gives it a new id.
 
 ## upload_workspace_file
 

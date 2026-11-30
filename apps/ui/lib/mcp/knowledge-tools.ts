@@ -1,5 +1,6 @@
 import { BRAIN_CARD_TYPES, BRAIN_ENTITY_TYPES, TEXT_FILE_PAGE_CHARS } from '@rerun/contracts'
 
+export const MAX_MEMORY_CHARS = 20_000
 export const MAX_MEMORIES_LISTED = 200
 export const MAX_MEMORIES_RECALLED = 20
 export const MAX_BRAIN_PAGE_CHARS = 60_000
@@ -45,8 +46,17 @@ export const KNOWLEDGE_TOOL_DEFS = [
         },
     },
     {
+        name: 'update_memory',
+        description: `Rewrite one memory of a coworker in place, by its id from list_memories or recall_memories: the whole new content replaces the old one, and the memory keeps its id, kind and tags. The coworker recalls it by its new words from its next run. ${MAX_MEMORY_CHARS.toLocaleString('en-US')} characters at most.`,
+        inputSchema: {
+            type: 'object',
+            properties: { agentId: { type: 'string' }, memoryId: { type: 'string' }, content: { type: 'string', description: 'The whole memory as it should now read, in plain text or markdown.' } },
+            required: ['agentId', 'memoryId', 'content'],
+        },
+    },
+    {
         name: 'delete_memory',
-        description: 'Delete one memory of a coworker by its id, from list_memories or recall_memories. A memory cannot be edited in place: to correct one, delete it and write the right version with write_memory, which gives it a new id. Requires confirm: true.',
+        description: 'Delete one memory of a coworker by its id, from list_memories or recall_memories. To correct a memory rather than forget it, use update_memory. Requires confirm: true.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' }, memoryId: { type: 'string' }, confirm: { type: 'boolean' } },

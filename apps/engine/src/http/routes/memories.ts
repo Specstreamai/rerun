@@ -1,10 +1,11 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { getAgent } from '../../agents/registry.js'
-import { listMemoryFiles } from '../../memory/files.js'
-import { recallMemory, writeMemory, deleteMemory, deleteAllMemories } from '../../memory/store.js'
+import { listMemoryFiles, memoryFileExists } from '../../memory/files.js'
+import { recallMemory, writeMemory, updateMemory, deleteMemory, deleteAllMemories } from '../../memory/store.js'
 import { computeStrength, memoryStatus } from '../../memory/decay.js'
 import { listMemories } from '../../db/repos/memories.js'
+import { notFound } from '../../lib/errors.js'
 
 export const memoryRoutes = new Hono()
 
@@ -45,6 +46,15 @@ memoryRoutes.post('/recall', async c => {
     const body = z.object({ query: z.string().min(1), limit: z.number().int().positive().max(20).default(5), includeDormant: z.boolean().default(false) }).parse(await c.req.json())
     const memories = await recallMemory(agent, body.query, body.limit, { includeDormant: body.includeDormant, reinforce: 'none' })
     return c.json({ memories: memories.map(m => ({ ...m, status: memoryStatus(m.strength) })) })
+})
+
+memoryRoutes.patch('/:memoryId', async c => {
+    const agent = await getAgent(c.req.param('id')!)
+    const memoryId = c.req.param('memoryId')!
+    const { content } = z.object({ content: z.string().trim().min(1) }).parse(await c.req.json())
+    if (!memoryFileExists(agent.id, memoryId)) throw notFound('memory')
+    await updateMemory(agent, memoryId, content)
+    return c.json({ id: memoryId })
 })
 
 memoryRoutes.delete('/', async c => {

@@ -98,6 +98,30 @@ describe('agent memories over HTTP', () => {
         expect((await list()).find(m => m.id === memoryId)?.status).toBe('dormant')
     })
 
+    it('rewrites a memory in place, keeping its id, kind, tags and date, and recalls it by its new words', async () => {
+        const memoryId = await remember('Invoices go out on the 1st', { kind: 'fact', tags: ['billing'] })
+        const before = (await list()).find(m => m.id === memoryId) as Memory & { createdAt: string }
+
+        const res = await send('PATCH', `/${memoryId}`, { content: 'Invoices go out on the 5th, after the bank closes the month' })
+        expect(res.status).toBe(200)
+        expect(await res.json()).toEqual({ id: memoryId })
+
+        const after = (await list()).find(m => m.id === memoryId) as Memory & { createdAt: string }
+        expect(after).toMatchObject({ kind: 'fact', tags: ['billing'], content: 'Invoices go out on the 5th, after the bank closes the month', createdAt: before.createdAt })
+        const recalled = (await (await recall({ query: 'bank' })).json()) as { memories: Memory[] }
+        expect(recalled.memories.map(m => m.id)).toEqual([memoryId])
+    })
+
+    it('404s when rewriting a memory that does not exist', async () => {
+        expect((await send('PATCH', '/never-written', { content: 'x' })).status).toBe(404)
+    })
+
+    it('rejects an empty rewrite', async () => {
+        const memoryId = await remember('Keep me as I am')
+        expect((await send('PATCH', `/${memoryId}`, { content: '   ' })).status).toBe(400)
+        expect((await list()).find(m => m.id === memoryId)?.content).toBe('Keep me as I am')
+    })
+
     it('deletes one memory', async () => {
         const memoryId = await remember('Forget this one')
         expect((await send('DELETE', `/${memoryId}`)).status).toBe(204)

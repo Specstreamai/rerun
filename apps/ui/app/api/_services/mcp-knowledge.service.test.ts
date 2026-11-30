@@ -12,6 +12,9 @@ const mocks = vi.hoisted(() => ({
     listMemories: vi.fn(),
     recallMemories: vi.fn(),
     deleteMemory: vi.fn(),
+    updateMemory: vi.fn(),
+    supportsMemoryUpdate: vi.fn(),
+    getEngineHealth: vi.fn(),
     listFiles: vi.fn(),
     readFileText: vi.fn(),
     listBrainPages: vi.fn(),
@@ -44,6 +47,9 @@ vi.mock('@/lib/engine/client', () => ({
     listMemories: mocks.listMemories,
     recallMemories: mocks.recallMemories,
     deleteMemory: mocks.deleteMemory,
+    updateMemory: mocks.updateMemory,
+    supportsMemoryUpdate: mocks.supportsMemoryUpdate,
+    getEngineHealth: mocks.getEngineHealth,
     listFiles: mocks.listFiles,
     readFileText: mocks.readFileText,
     listBrainPages: mocks.listBrainPages,
@@ -96,6 +102,45 @@ describe('memories', () => {
 
         await expect(dispatchKnowledgeTool(MEMBER, 'delete_memory', { agentId: 'agent-lea', memoryId: 'm1', confirm: true })).resolves.toEqual({ memoryId: 'm1', deleted: true })
         expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'manage', MEMBER)
+    })
+
+    it('rewrites one memory in place with Can manage', async () => {
+        mocks.supportsMemoryUpdate.mockResolvedValue(true)
+        await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'm1', content: '  Reports go out on Mondays  ' })).resolves.toEqual({ memoryId: 'm1', updated: true })
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'manage', MEMBER)
+        expect(mocks.updateMemory).toHaveBeenCalledWith(conn, 'engine-lea', 'm1', 'Reports go out on Mondays')
+    })
+
+    it('refuses an empty or oversized rewrite before reaching the machine', async () => {
+        await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'm1', content: '   ' })).rejects.toThrow('content')
+        await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'm1', content: 'x'.repeat(20_001) })).rejects.toThrow('over 20000 characters')
+        expect(mocks.updateMemory).not.toHaveBeenCalled()
+    })
+
+    it('points to delete and write again on a machine that cannot edit a memory yet', async () => {
+        mocks.supportsMemoryUpdate.mockResolvedValue(false)
+        mocks.getEngineHealth.mockResolvedValue({ capabilities: [] })
+        await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'm1', content: 'new' })).rejects.toThrow('must be updated')
+        expect(mocks.updateMemory).not.toHaveBeenCalled()
+    })
+
+    it('asks to try again, not to delete and rewrite, while the machine does not answer', async () => {
+        mocks.supportsMemoryUpdate.mockResolvedValue(false)
+        mocks.getEngineHealth.mockRejectedValue(new Error('timeout'))
+        await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'm1', content: 'new' })).rejects.toThrow('not answering right now')
+        expect(mocks.updateMemory).not.toHaveBeenCalled()
+    })
+
+    it('rewrites the memory when the machine answers again with the capability', async () => {
+        mocks.supportsMemoryUpdate.mockResolvedValue(false)
+        mocks.getEngineHealth.mockResolvedValue({ capabilities: ['memories.update'] })
+        await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'm1', content: 'new' })).resolves.toEqual({ memoryId: 'm1', updated: true })
+    })
+
+    it('names a memory to rewrite that the coworker does not hold', async () => {
+        mocks.supportsMemoryUpdate.mockResolvedValue(true)
+        mocks.updateMemory.mockRejectedValue(new EngineRequestError('memory not found', 404))
+        await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'nope', content: 'new' })).rejects.toThrow('No memory "nope"')
     })
 
     it('names a memory the coworker does not hold', async () => {
