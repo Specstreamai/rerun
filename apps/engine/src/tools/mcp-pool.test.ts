@@ -61,7 +61,7 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { McpError, ErrorCode } = await import('@modelcontextprotocol/sdk/types.js')
-const { MCP_CONNECT_TIMEOUT_MS, MCP_IDLE_MS, MCP_TOOL_CALL_OPTIONS, MCP_TOOL_TIMEOUT_MS, acquireMcp, closeAllMcp, pooledMcpCount, pooledMcpToolSet, releaseAgentMcp } = await import('./mcp-pool.js')
+const { MCP_CONNECT_TIMEOUT_MS, MCP_IDLE_MS, MCP_TOOL_CALL_OPTIONS, MCP_TOOL_TIMEOUT_MS, acquireMcp, agentMcpSpawn, closeAllMcp, pooledMcpCount, pooledMcpToolSet, releaseAgentMcp } = await import('./mcp-pool.js')
 
 type Server = Parameters<typeof acquireMcp>[1]
 
@@ -96,6 +96,16 @@ describe('acquireMcp', () => {
         expect(await second?.call('search', { q: 'x' }, { timeout: 5 })).toEqual({ content: [{ type: 'text', text: 'search ran' }] })
         expect(mcp.calls).toEqual([{ target: 'https://gh.example/mcp', name: 'search', options: { timeout: 5 } }])
         expect(pooledMcpCount()).toBe(2)
+    })
+
+    it('keeps the connection of a coworker between a run a person started and a routine', async () => {
+        const agent = { id: 'a1', env: {}, config: { tools: {} } } as unknown as Parameters<typeof agentMcpSpawn>[0]
+        await acquireMcp('a1', server('gh'), agentMcpSpawn({ ...agent, runClass: 'interactive' } as typeof agent))
+        await acquireMcp('a1', server('gh'), agentMcpSpawn({ ...agent, runClass: 'background' } as typeof agent))
+        await settle()
+
+        expect(mcp.connects).toHaveLength(1)
+        expect(mcp.closed).toEqual([])
     })
 
     it('dials again, and closes the old connection, when the server is dialed differently', async () => {

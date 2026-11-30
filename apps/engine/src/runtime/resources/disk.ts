@@ -16,7 +16,8 @@ const MIB = 1024 ** 2
 // back when the disk fills, which leaves the engine room to write its databases and say so.
 export const RESERVE_BYTES = 512 * MIB
 
-// What a full disk throws: SQLite, Node, and the commands a coworker runs.
+// What a full disk throws: SQLite, Node, and the commands a coworker runs. Other things say ENOSPC too
+// (the inotify watches, a full /tmp): whoever tells someone the disk is full asks `diskIsShortNow` first.
 const DISK_FULL = /SQLITE_FULL|database or disk is full|ENOSPC|No space left on device/i
 
 export function isDiskFullError(err: unknown): boolean {
@@ -56,9 +57,12 @@ export function releaseReserve(path: string): boolean {
 }
 
 // The caches a coworker's installs leave in the home of the service user: they come back on the next
-// install. Never anything under the data-dir, where the coworkers' own files are.
-export const TIGHT_CACHES = ['.cache/pip', '.npm', '.cache/uv', '.cache/yarn'] as const
-export const FULL_CACHES = ['.cache/huggingface'] as const
+// install. Never anything under the data-dir, where the coworkers' own files are. A tight disk only
+// loses downloads nothing runs from. `~/.npm/_npx` and `~/.cache/uv` hold the code of what `npx` and
+// `uvx` started (an MCP server): they go only once the disk is full. Of `~/.cache/huggingface` only
+// what was downloaded goes: `token` beside it is the coworker's sign-in.
+export const TIGHT_CACHES = ['.cache/pip', '.npm/_cacache', '.cache/yarn'] as const
+export const FULL_CACHES = ['.npm', '.cache/uv', '.cache/huggingface/hub', '.cache/huggingface/datasets', '.cache/huggingface/xet'] as const
 
 export type CleanRunner = {
     remove: (path: string) => Promise<void>
@@ -75,8 +79,9 @@ export const cleanRunner = (freeBytes: () => number | null): CleanRunner => ({
     freeBytes,
 })
 
-// `tight`: pip, npm and apt. `full`: the Hugging Face models too, which can weigh gigabytes and take
-// long to download again. Returns what the disk gained, measured on its free space.
+// `tight`: the downloads of pip, npm, yarn and apt. `full`: what npx and uvx run from and the Hugging
+// Face models too, which can weigh gigabytes and take long to download again. Returns what the disk
+// gained, measured on its free space.
 export async function cleanRegenerableCaches(level: Exclude<ResourceState, 'ok'>, runner: CleanRunner, home: string = homedir()): Promise<number> {
     const before = runner.freeBytes()
     const caches = level === 'full' ? [...TIGHT_CACHES, ...FULL_CACHES] : [...TIGHT_CACHES]

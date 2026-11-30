@@ -9,8 +9,10 @@ import { pickMachineAlert } from '@/lib/machine/machine-alert'
 
 // The machine of the workspace as the mobile Home shows it, with the rules of the web banner: the
 // engine's own sample, the disk its host last read, and the host's view when the engine is silent.
-// A self-hosted install has no host reading, so only the engine speaks there.
+// A self-hosted install has no host reading, so only the engine speaks there. A machine the teardown
+// powered off or archived answers nothing: asking it would spend the full timeout at every read.
 export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspace'>): Promise<MachineHealthView> {
+    if (ctx.workspace.boxes_disabled_at || ctx.workspace.boxes_archived_at) return { alert: null }
     const workspaceId = ctx.workspace.id
     const [machine, engine] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null)])
     const health = engine ? await getEngineHealth(engine.conn).catch(() => null) : null

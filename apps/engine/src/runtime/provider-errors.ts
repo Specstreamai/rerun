@@ -94,6 +94,15 @@ export function unreachableEndpointError(baseUrl: string | undefined, error: unk
     return new CustomEndpointUnreachableError(hostOf(baseUrl), code)
 }
 
+// undici gave up waiting for a model: for its headers, or for the next piece of its body. The SDK
+// keeps undici's words in the message or in the cause ("Cannot connect to API: Headers Timeout Error").
+const FETCH_TIMED_OUT = /headers timeout|body timeout|UND_ERR_(?:HEADERS|BODY)_TIMEOUT/i
+
+export function isFetchTimeout(error: unknown): boolean {
+    const cause = RetryError.isInstance(error) ? error.lastError : error
+    return FETCH_TIMED_OUT.test(errorText(cause)) || FETCH_TIMED_OUT.test(errorText((cause as { cause?: unknown })?.cause))
+}
+
 function hostOf(baseUrl: string | undefined): string {
     if (!baseUrl) return 'its address'
     try {

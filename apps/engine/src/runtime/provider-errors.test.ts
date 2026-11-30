@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createOpenAI } from '@ai-sdk/openai'
 import { APICallError, generateText, LoadAPIKeyError, RetryError } from 'ai'
 import { classifyChatError, describeSubscriptionLimit } from '@rerun/contracts'
-import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, openAiCreditsError, ProviderRefusedError, refusalReason, RUN_ERROR_CODES, STREAM_CUT_RAW_REASON, unreachableEndpointError, upstreamReason } from './provider-errors.js'
+import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, RUN_ERROR_CODES, STREAM_CUT_RAW_REASON, unreachableEndpointError, upstreamReason } from './provider-errors.js'
 import { RERUN_BUDGET_ERROR_CODE } from './budget-latch.js'
 
 const apiError = (init: { statusCode?: number; message?: string; data?: unknown; isRetryable?: boolean; responseBody?: string }) =>
@@ -315,5 +315,24 @@ describe('unreachableEndpointError', () => {
 
     it('leaves an error the server answered alone', () => {
         expect(unreachableEndpointError('http://localhost:11434/v1', new APICallError({ message: 'Bad request', url: 'u', requestBodyValues: {}, statusCode: 400 }))).toBeNull()
+    })
+})
+
+describe('isFetchTimeout', () => {
+    const timedOut = (name: string, code: string, message: string) => Object.assign(new Error(message), { name, code })
+
+    it('reads a provider that sent no header in time, as the SDK words it and through its retries', () => {
+        const error = new APICallError({ message: 'Cannot connect to API: Headers Timeout Error', url: 'https://provider.test', requestBodyValues: {}, cause: timedOut('HeadersTimeoutError', 'UND_ERR_HEADERS_TIMEOUT', 'Headers Timeout Error') })
+        expect(isFetchTimeout(error)).toBe(true)
+        expect(isFetchTimeout(new RetryError({ message: 'failed after 3 attempts', reason: 'maxRetriesExceeded', errors: [error] }))).toBe(true)
+    })
+
+    it('reads a body cut for want of its next piece', () => {
+        expect(isFetchTimeout(Object.assign(new TypeError('terminated'), { cause: timedOut('BodyTimeoutError', 'UND_ERR_BODY_TIMEOUT', 'Body Timeout Error') }))).toBe(true)
+    })
+
+    it('leaves an answer of the provider and a refused connection alone', () => {
+        expect(isFetchTimeout(apiError({ statusCode: 529, message: 'Overloaded' }))).toBe(false)
+        expect(isFetchTimeout(Object.assign(new TypeError('fetch failed'), { cause: Object.assign(new Error('connect ECONNREFUSED 127.0.0.1:11434'), { code: 'ECONNREFUSED' }) }))).toBe(false)
     })
 })

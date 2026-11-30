@@ -1,5 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process'
 import type { Readable } from 'node:stream'
+import { INTERACTIVE_ENV } from '../runtime/resources/cgroups.js'
 
 const XVFB_ARGS = ['-displayfd', '3', '-screen', '0', '1920x1080x24', '-nolisten', 'tcp']
 const START_TIMEOUT_MS = 5_000
@@ -65,7 +66,7 @@ function killRunningOnExit(): void {
 
 function startXvfb(onGone: () => void): Promise<Xvfb | null> {
     return new Promise(resolve => {
-        const child = spawn('Xvfb', XVFB_ARGS, { stdio: ['ignore', 'ignore', 'ignore', 'pipe'] })
+        const child = spawn('Xvfb', XVFB_ARGS, { stdio: ['ignore', 'ignore', 'ignore', 'pipe'], env: { ...process.env, ...INTERACTIVE_ENV } })
         const displayFd = child.stdio[3] as Readable
         const timer = setTimeout(() => child.kill(), START_TIMEOUT_MS)
         const settle = (value: Xvfb | null) => {

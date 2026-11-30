@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{brand}에서 {organization} 준비 완료",
         "organizationBillingPaymentFailed": "{organization} 결제 실패",
         "organizationBillingSuspended": "{organization} 일시 중지됨",
-        "organizationBillingDeletion": "{date}에 {organization}과 워크스페이스가 삭제돼요"
+        "organizationBillingDeletion": "{date}에 {organization}과 워크스페이스가 삭제돼요",
+        "machineDisk": "{level, select, nearlyFull {워크스페이스 디스크가 거의 가득 찼어요: {workspace}} other {워크스페이스 디스크 사용량 {percent}: {workspace}}}"
     },
     "reasons": {
         "mine": "내가 시작한 실행이에요.",
@@ -331,5 +332,18 @@
             "body": "구독이 종료되어 고객 워크스페이스가 보관 처리됐어요. {date}에 조직, 워크스페이스, 보관본이 영구 삭제돼요. 유지하려면 그 전에 다시 구독해 주세요.",
             "button": "다시 구독"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "머신 디스크 사용량이 {percent}에 도달했어요",
+            "canAdd": "전체 {total}GB 중 {used}GB를 사용 중이에요. 가득 차기 전에 월 {price}로 {gb}GB를 추가하세요. 디스크는 바로 늘어나고 아무것도 다시 시작되지 않아요.",
+            "cannotAdd": "전체 {total}GB 중 {used}GB를 사용 중이에요. 가득 차기 전에 동료가 더 이상 필요로 하지 않는 파일을 삭제하세요."
+        },
+        "nearlyFull": {
+            "heading": "머신 디스크가 거의 가득 찼어요",
+            "canAdd": "전체 {total}GB 중 {used}GB를 사용 중이에요. 가득 차면 동료가 작업을 저장할 수 없어요. 월 {price}로 {gb}GB를 추가하세요. 디스크는 바로 늘어나고 아무것도 다시 시작되지 않아요.",
+            "cannotAdd": "전체 {total}GB 중 {used}GB를 사용 중이에요. 가득 차면 동료가 작업을 저장할 수 없어요. 더 이상 필요 없는 파일을 삭제하세요."
+        },
+        "addStorage": "저장 공간 추가"
     }
 }

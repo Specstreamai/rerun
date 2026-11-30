@@ -39,12 +39,15 @@ describe('unwrapChatError', () => {
 })
 
 describe('machine errors', () => {
-    it('names the machine, not the model, when its memory or disk ran out or it answered too late', () => {
+    it('names the machine, not the model, when its memory or disk ran out or the engine measured it too busy', () => {
         expect(classifyChatError('Command stopped: the memory of the machine is full (limit 6.8 GB).')).toBe('machine_memory')
         expect(classifyChatError('spawn ENOMEM')).toBe('machine_memory')
         expect(classifyChatError('The disk of the machine is full: nothing more can be saved until space is freed.')).toBe('machine_disk')
         expect(classifyChatError('SQLITE_FULL: database or disk is full')).toBe('machine_disk')
-        expect(classifyChatError('TypeError: fetch failed (UND_ERR_BODY_TIMEOUT: Body Timeout Error)')).toBe('machine_busy')
+        expect(classifyChatError("ENOSPC: System limit for number of file watchers reached, watch '/home/rerun/app'")).toBe('generic')
+        expect(classifyChatError('The machine was too busy to finish this request in time: too much runs on it at once.')).toBe('machine_busy')
+        expect(classifyChatError('Cannot connect to API: Headers Timeout Error')).toBe('generic')
+        expect(classifyChatError('TypeError: fetch failed (UND_ERR_BODY_TIMEOUT: Body Timeout Error)')).toBe('generic')
         expect(classifyChatError('The provider is overloaded')).toBe('overloaded')
     })
 })

@@ -2,7 +2,7 @@ import { mobileApi } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
-import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
+import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 
 // The banner of the mobile Home: what the machine of the workspace has left, read as the app reads it.
@@ -60,5 +60,13 @@ describe('the machine banner of the mobile app', () => {
         state.health = new Error('timeout')
         state.pressure = { sampledAt: new Date().toISOString(), memAvailableMb: 1500, memoryPressure: 3, cpuPressure: 97, load1: 30 }
         expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toMatchObject({ alert: { kind: 'saturated' } })
+    })
+
+    it('says nothing of a machine that was powered off, without asking it', async () => {
+        state.ctx = contractContext(state.db!, { workspace: { ...CONTRACT_WORKSPACE, boxes_disabled_at: '2026-11-29T08:00:00.000Z' } })
+        state.reading = { size: 'small', diskGib: 20, usedDiskGib: 18.5 }
+        state.health = new Error('must not be asked')
+        const { GET } = await import('@/app/api/v1/machine/route')
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({ alert: null })
     })
 })

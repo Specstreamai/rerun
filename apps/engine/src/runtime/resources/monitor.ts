@@ -56,11 +56,21 @@ const readOrNull = (path: string): string | null => {
     }
 }
 
+// work/ hands its controllers on, so it holds no process itself: each one sits in one of its halves.
+export function workPids(read: ProcSource['read'], cgroup: WorkCgroup): number[] {
+    return [cgroup.interactive, cgroup.background].flatMap(half =>
+        (read(join(half, 'cgroup.procs')) ?? '')
+            .split('\n')
+            .map(Number)
+            .filter(pid => pid > 0),
+    )
+}
+
 export const procSource: ProcSource = {
     read: readOrNull,
     pids: cgroup =>
         cgroup
-            ? (readOrNull(join(cgroup.work, 'cgroup.procs')) ?? '').split('\n').map(Number).filter(pid => pid > 0)
+            ? workPids(readOrNull, cgroup)
             : readdirSync('/proc')
                   .filter(name => /^\d+$/.test(name))
                   .map(Number),
@@ -82,6 +92,23 @@ export function meminfoKb(meminfo: string | null, key: string): number | null {
 export function pressureAvg10(pressure: string | null): number | null {
     const match = pressure?.match(/^some avg10=([\d.]+)/m)
     return match ? Number(match[1]) : null
+}
+
+export function memoryStatBytes(stat: string | null, key: string): number | null {
+    const match = stat?.match(new RegExp(`^${key} (\\d+)`, 'm'))
+    return match ? Number(match[1]) : null
+}
+
+// memory.current counts the page cache of every file the coworkers' processes read or wrote, which the
+// kernel gives back the moment they need the memory: a box that only copied files would read as full.
+// What is in use is what it cannot reclaim. `shmem` is part of `file` and stays counted: a tmpfs
+// (/tmp on a box) lives in memory.
+export function workMemoryUsed(source: ProcSource, cgroup: WorkCgroup): number | null {
+    const current = source.read(join(cgroup.work, 'memory.current'))
+    if (current === null || !Number.isFinite(Number(current))) return null
+    const stat = source.read(join(cgroup.work, 'memory.stat'))
+    const pageCache = Math.max(0, (memoryStatBytes(stat, 'file') ?? 0) - (memoryStatBytes(stat, 'shmem') ?? 0))
+    return Math.max(0, Number(current) - pageCache)
 }
 
 export function oomKills(events: string | null): number {
@@ -123,8 +150,8 @@ export function sampleResources(previous: Previous, source: ProcSource = procSou
     const meminfo = source.read('/proc/meminfo')
     const totalMb = Math.round((meminfoKb(meminfo, 'MemTotal') ?? 0) / 1024)
     const availableMb = Math.round((meminfoKb(meminfo, 'MemAvailable') ?? 0) / 1024)
-    const workUsed = cgroup ? Number(source.read(join(cgroup.work, 'memory.current'))) : NaN
-    const usedMb = Number.isFinite(workUsed) ? Math.round(workUsed / MIB) : Math.max(0, totalMb - availableMb)
+    const workUsed = cgroup ? workMemoryUsed(source, cgroup) : null
+    const usedMb = workUsed !== null ? Math.round(workUsed / MIB) : Math.max(0, totalMb - availableMb)
     const limitMb = cgroup ? Math.round(cgroup.memoryMax / MIB) : totalMb
     const memoryShare = limitMb > 0 ? usedMb / limitMb : 0
     const memoryPressure = pressureAvg10(source.read('/proc/pressure/memory'))
@@ -161,6 +188,15 @@ export function memoryIsFull(): boolean {
     return latest?.memory.state === 'full'
 }
 
+export const MACHINE_BUSY_MESSAGE = 'The machine was too busy to finish this request in time: too much runs on it at once.'
+
+// A machine short of processor or memory makes the engine itself late, and its wait for a model then
+// times out like a provider that never answered. Only a sample that shows the load tells the two
+// apart: without one (macOS in dev) the timeout stays the provider's.
+export function machineIsBusy(sample: MachineResources | null = latest): boolean {
+    return sample !== null && (sample.cpu.state !== 'ok' || sample.memory.state !== 'ok')
+}
+
 // How many commands the kernel killed for memory in work/ so far: read fresh, a command compares it
 // before and after it ran.
 export function workOomKills(cgroup: WorkCgroup | null = activeWorkCgroup(), source: ProcSource = procSource): number | null {
@@ -169,10 +205,13 @@ export function workOomKills(cgroup: WorkCgroup | null = activeWorkCgroup(), sou
 
 let sampleNow: () => void = () => {}
 
-// A write that failed for want of space: the next sample is taken at once, so the reserve and the
-// caches go now rather than within 5 s.
-export function checkDiskNow(): void {
+// Something said the disk is full. ENOSPC is also what the kernel answers when the inotify watches run
+// out, and a full /tmp is memory, not the disk: a sample is taken at once (the reserve and the caches
+// go now rather than within 5 s) and tells whether the disk is really short. Without a monitor (macOS
+// in dev) the error is believed.
+export function diskIsShortNow(): boolean {
     sampleNow()
+    return latest === null || latest.disk.state !== 'ok'
 }
 
 // A developer's checkout keeps its own caches: only a box or an image looks after its disk.
@@ -217,5 +256,5 @@ export function memoryNoteForTurn(provider: string, oomKillsAtStart: number | nu
     if (killed <= 0) return null
     const limit = cgroup ? ` (limit ${(cgroup.memoryMax / 1024 ** 3).toFixed(1)} GB)` : ''
     const what = killed === 1 ? 'a command' : `${killed} commands`
-    return `The memory of the machine filled up during this turn and the system stopped ${what}${limit}. A command that printed "Killed" was stopped for that reason: free some memory or split the work before running it again.`
+    return `The memory of the machine filled up during this turn and the system stopped ${what} on it${limit}. If a command of this turn printed "Killed", it was stopped for that reason: free some memory or split the work before running it again.`
 }

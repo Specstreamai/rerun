@@ -321,7 +321,7 @@ describe('updateCommand from an artifact', () => {
         `${process.execPath} ${NEW_BIN} install-desktop`,
         `${process.execPath} ${NEW_BIN} install-pip`,
         `<switchCurrent ${RELEASE_ROOT} ${TARGET}>`,
-        `<installLayout ${RELEASE_ROOT}>`,
+        `${process.execPath} ${NEW_BIN} install-layout`,
         `<prune ${RELEASE_ROOT}>`,
         'sudo -n rm -rf /root/.local/share/pnpm /root/.npm /root/.cache/node',
         'sudo -n fstrim --quiet-unsupported /',
@@ -330,7 +330,6 @@ describe('updateCommand from an artifact', () => {
     it('downloads, verifies, migrates and installs with the new release, swaps current, then restarts', async () => {
         state.layout = RELEASE_LAYOUT
         state.previousTarget = resolve(RELEASES, 'old0000')
-        state.layoutWritten = ['/usr/local/bin/rerun']
         state.pruned = ['ancient']
         await updateCommand(ARTIFACT_ARGS)
 
@@ -340,7 +339,6 @@ describe('updateCommand from an artifact', () => {
         expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: COMMIT })
         expect(out).toContain('downloaded 42 bytes, checksum ok')
         expect(out).toContain(`current -> releases/${COMMIT} (previous: old0000)`)
-        expect(out).toContain('wrote /usr/local/bin/rerun')
         expect(out).toContain('removed release ancient')
         expect(state.calls).not.toContain('<prepareDataDir>')
         expect(state.calls).not.toContain(INSTALL_BROWSER)

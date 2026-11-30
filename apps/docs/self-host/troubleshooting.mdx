@@ -236,6 +236,12 @@ install-layout` writes (`Delegate=cpu memory pids`) and cgroup v2. In Docker, th
 `coworker processes share the engine cgroup` and every process competes on equal terms: give the
 container more memory and processors, or run fewer coworkers at once.
 
+An update is run by the release it replaces, so a server updated from an engine older than this
+split keeps its previous unit, and its log gives `cgroup not delegated` as the reason. The next
+update writes the new unit. To get it at once, run `rerun install-layout` as root with
+`RERUN_SERVICE_USER` (the user the service runs as) and `RERUN_DATA_DIR` (its data folder) set, then
+restart the service.
+
 ## An engine misbehaves after an update
 
 Check its data-dir. The command changes nothing:

@@ -92,6 +92,7 @@ import {
     type ScheduleKind,
     type ScheduleScript,
     memberInstructionsSchema,
+    type MachineResources,
 } from '@rerun/contracts'
 import { isNetworkFailure } from '@/lib/net/network-error'
 import { forgetMachineAt } from '@/lib/engine/engine-memory'
@@ -137,6 +138,7 @@ import {
     engineStatsResponseSchema,
     engineUsageSchema,
     engineHealthSchema,
+    machineResourcesAnswerSchema,
     engineDoctorSchema,
     type EngineDoctor,
     engineUploadResultSchema,
@@ -1069,6 +1071,16 @@ export async function fireTrigger(conn: EngineConnection, agentId: string, slug:
 
 export async function getEngineHealth(conn: EngineConnection): Promise<EngineHealth> {
     return request(conn, '/health', { method: 'GET', signal: AbortSignal.timeout(5000) }, d => engineHealthSchema.parse(d))
+}
+
+// The last sample of the machine with the coworkers that hold the most memory, which /health leaves
+// out because it answers without the key. Null on an engine that predates the route, or that cannot
+// read its machine.
+export async function getMachineResources(conn: EngineConnection): Promise<MachineResources | null> {
+    const res = await fetchEngine(`${conn.baseUrl}/resources`, { headers: buildHeaders(conn), signal: AbortSignal.timeout(5000) })
+    if (res.status === 404) return null
+    if (!res.ok) throw new Error(`rerun-engine GET /resources failed: ${res.status}`)
+    return machineResourcesAnswerSchema.parse(await res.json()).resources
 }
 
 // Null on an engine that predates the route: the caller judges it on /health alone then.

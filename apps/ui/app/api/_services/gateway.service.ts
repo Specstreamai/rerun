@@ -1,7 +1,7 @@
 import { spaceAccessMap, type Actor } from '@/app/api/_auth/access'
 import { isMachineSaturated, type MachineResources } from '@rerun/contracts'
 import { readMachinePressure } from '@rerun/cloud/engines'
-import { getEngineHealth, getSession, listRuns, listSessions } from '@/lib/engine/client'
+import { getMachineResources, getSession, listRuns, listSessions } from '@/lib/engine/client'
 import type { AgentLink, AgentStatus } from '@/lib/board/types'
 import type { EngineConnection } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -128,11 +128,12 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     // One machine per workspace, so one /agents call answers for the whole board however many
     // Boxes it is drawn in.
     const engine = await findWorkspaceEngine(workspaceId)
-    const [engineStatuses, health] = engine ? await Promise.all([fetchEngineStatuses(engine.conn), getEngineHealth(engine.conn).catch(() => null)]) : [null, null]
+    const [engineStatuses, sample] = engine ? await Promise.all([fetchEngineStatuses(engine.conn), getMachineResources(engine.conn).catch(() => null)]) : [null, null]
     // An engine that answers nothing may be alive under a load it cannot get out of: its host knows.
     const saturated = engine !== null && engineStatuses === null && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
-    // The board knows its coworkers by their hub id: the heaviest are named in its terms.
-    const resources = health?.resources ? { ...health.resources, top: health.resources.top.map(consumer => ({ ...consumer, agentId: engineToSupabase.get(consumer.agentId) ?? consumer.agentId })) } : null
+    // The board knows its coworkers by their hub id: the heaviest are named in its terms, and one in a
+    // Box the caller does not reach is left out like everything else about it.
+    const resources = sample ? { ...sample, top: (sample.top ?? []).flatMap(consumer => (engineToSupabase.has(consumer.agentId) ? [{ ...consumer, agentId: engineToSupabase.get(consumer.agentId)! }] : [])) } : null
     const machine = { resources, saturated }
     const statuses: Record<string, AgentStatus | 'unconfigured'> = {}
 

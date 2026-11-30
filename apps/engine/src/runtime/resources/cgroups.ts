@@ -9,7 +9,7 @@ import { logger } from '../../lib/logger.js'
 // machine and starves (RER-405): `/health` stops answering while the machine is still alive.
 //
 //   rerun.service/          Delegate=cpu memory pids: the engine owns this subtree
-//     engine/               the engine alone: memory.low, cpu.weight 1000
+//     engine/               the engine alone: cpu.weight 1000
 //     work/                 the rest: a memory ceiling under the machine's RAM, cpu.weight 100
 //       interactive/        what a run a person started runs: cpu.weight 100
 //       background/         routines, check-ins, delegations, scripts: cpu.weight 20, killed first
@@ -22,8 +22,6 @@ export const CGROUP_FS = '/sys/fs/cgroup'
 const GIB = 1024 ** 3
 const MIB = 1024 ** 2
 
-// Measured on a busy box: the engine holds ~790 MB resident and ~190 MB of swap.
-export const ENGINE_MEMORY_LOW = GIB
 export const ENGINE_CPU_WEIGHT = 1000
 export const WORK_CPU_WEIGHT = 100
 // Inside work/: a person who writes keeps the hand over the routines, which slow down without stopping.
@@ -32,7 +30,10 @@ export const BACKGROUND_CPU_WEIGHT = 20
 // Chromium gives its tabs 300 and more: at the ceiling the tabs go first, then the commands of the
 // routines, then those of a run a person started.
 export const BACKGROUND_OOM_SCORE_ADJ = 200
-// What the coworkers' processes may never take from the engine and the system.
+// What the coworkers' processes may never take from the engine and the system (measured on a busy box:
+// the engine holds ~790 MB resident and ~190 MB of swap). This ceiling is what keeps the engine its
+// memory: a memory.low on engine/ would protect nothing, the kernel caps it by the memory.low of
+// rerun.service and system.slice, which have none.
 export const WORK_MEMORY_RESERVE = 1.25 * GIB
 export const WORK_SWAP_MAX = 512 * MIB
 // A fork bomb guard, not a quota: pids.max counts threads, and 50 Chromium processes alone hold ~1,000.
@@ -143,7 +144,6 @@ export function setupWorkCgroup({
 
     const skipped: string[] = []
     const memoryMax = workMemoryMax(totalMemory)
-    setKnob(io, engine, 'memory.low', ENGINE_MEMORY_LOW, skipped)
     setKnob(io, engine, 'cpu.weight', ENGINE_CPU_WEIGHT, skipped)
     // No memory.high: past it the kernel throttles and never kills, so a command that fills the memory
     // once the swap is full would hang on for good instead of being killed at memory.max (measured
@@ -159,8 +159,13 @@ export function setupWorkCgroup({
     return { ok: true, cgroup: { service, engine, work, interactive, background, memoryMax }, skipped }
 }
 
+// For what the engine starts for someone watching rather than for a run: the virtual display the
+// browsers draw on, the desktop and its VNC server, the browser of a takeover.
+export const INTERACTIVE_ENV = { RERUN_RUN_CLASS: 'interactive' } as const
+
 // What the engine wrote in the environment of a process it started for a run (agentProcessEnv, the
-// browsers). Anything else (an MCP server, a script, an install of the engine) is background.
+// browsers) or for someone watching (INTERACTIVE_ENV). Anything else (an MCP server, a script, an
+// install of the engine) is background.
 export function runClassOf(environ: string | null): RunClass {
     return environ?.split('\0').includes('RERUN_RUN_CLASS=interactive') ? 'interactive' : 'background'
 }

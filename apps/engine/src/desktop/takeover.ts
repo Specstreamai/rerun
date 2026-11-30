@@ -3,6 +3,7 @@ import type { TakeoverResult } from '@rerun/contracts'
 import { browserProfileDir } from '../config/paths.js'
 import { withKeyedLock } from '../lib/lock.js'
 import { logger } from '../lib/logger.js'
+import { INTERACTIVE_ENV } from '../runtime/resources/cgroups.js'
 import { dropProfileCaches, launchContext } from '../tools/builtin/browser.js'
 import { assertOpenableUrl } from '../tools/url.js'
 import { ensureDesktop, holdDesktop, viewersOf } from './session.js'
@@ -82,7 +83,7 @@ export async function startTakeover(agentId: string, url?: string, { endWhenUnwa
         let watch: NodeJS.Timeout | undefined
         let unwatchedChecks = 0
         try {
-            context = await launchContext(browserProfileDir(agentId), display, { viewport: null, args: ['--start-maximized'] })
+            context = await launchContext(browserProfileDir(agentId), display, { viewport: null, args: ['--start-maximized'], env: { RERUN_AGENT_ID: agentId, ...INTERACTIVE_ENV } })
             context.once('close', finish)
             const page = context.pages()[0] ?? (await context.newPage())
             if (url && (await openable(url))) await page.goto(url, { waitUntil: 'domcontentloaded', timeout: OPEN_TIMEOUT_MS }).catch(() => {})

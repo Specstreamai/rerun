@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BACKGROUND_OOM_SCORE_ADJ, type CgroupIo, ENGINE_MEMORY_LOW, runClassOf, serviceCgroupPath, setupWorkCgroup, sweepIntoWork, WORK_PIDS_MAX, WORK_SWAP_MAX, workMemoryMax } from './cgroups.js'
+import { BACKGROUND_OOM_SCORE_ADJ, type CgroupIo, runClassOf, serviceCgroupPath, setupWorkCgroup, sweepIntoWork, WORK_PIDS_MAX, WORK_SWAP_MAX, workMemoryMax } from './cgroups.js'
 
 const GIB = 1024 ** 3
 const FS = '/cg'
@@ -75,7 +75,7 @@ describe('setupWorkCgroup', () => {
         expect([...tree.procs.get(SERVICE)!]).toEqual([])
         expect([...tree.procs.get(`${SERVICE}/engine`)!]).toEqual([100, 101])
         expect(tree.files.get(`${SERVICE}/cgroup.subtree_control`)).toBe('+cpu +memory +pids')
-        expect(tree.files.get(`${SERVICE}/engine/memory.low`)).toBe(String(ENGINE_MEMORY_LOW))
+        expect(tree.files.has(`${SERVICE}/engine/memory.low`)).toBe(false)
         expect(tree.files.get(`${SERVICE}/engine/cpu.weight`)).toBe('1000')
         expect(tree.files.get(`${SERVICE}/work/memory.max`)).toBe(String(8 * GIB - 1.25 * GIB))
         expect(tree.files.has(`${SERVICE}/work/memory.high`)).toBe(false)

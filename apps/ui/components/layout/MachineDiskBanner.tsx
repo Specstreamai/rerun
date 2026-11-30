@@ -11,15 +11,17 @@ import { Button } from '@/components/ui/button'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { PlusIcon, ServerIcon, XIcon } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
+import { useSession } from '@/supabase/session/SessionProvider'
 
 // The machine reports its disk every minute: a few minutes late is soon enough for a disk filling up.
 const POLL_INTERVAL = 5 * 60 * 1000
 
-const DISMISSED_KEY = 'rerun_machine_disk_warning_dismissed'
+// One per workspace: a warning put away on one machine says nothing of another's disk.
+const dismissedKey = (workspaceId: number | undefined): string => `rerun_machine_disk_warning_dismissed:${workspaceId ?? ''}`
 
-function readDismissed(): boolean {
+function readDismissed(key: string): boolean {
     try {
-        return localStorage.getItem(DISMISSED_KEY) === 'warn'
+        return localStorage.getItem(key) === 'warn'
     } catch {
         return false
     }
@@ -38,19 +40,23 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
     const t = useTranslations('layout.machineDisk')
     const locale = useLocale()
     const openBilling = useBillingStore(s => s.openBilling)
+    const { workspace } = useSession()
+    const key = dismissedKey(workspace?.id)
     const [dismissedNow, setDismissedNow] = useState<boolean | null>(null)
 
     const full = alert.level === 'full'
 
     // Once nearly full, a warning put away earlier comes back the next time the disk crosses 80 %.
     useEffect(() => {
-        if (full) localStorage.removeItem(DISMISSED_KEY)
-    }, [full])
+        if (!full) return
+        localStorage.removeItem(key)
+        setDismissedNow(null)
+    }, [full, key])
 
-    if (!full && (dismissedNow ?? readDismissed())) return null
+    if (!full && (dismissedNow ?? readDismissed(key))) return null
 
     const dismiss = () => {
-        localStorage.setItem(DISMISSED_KEY, 'warn')
+        localStorage.setItem(key, 'warn')
         setDismissedNow(true)
     }
 
@@ -59,6 +65,8 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
         total: formatNumber(alert.diskGib, locale),
         percent: formatNumber(Math.min(alert.usedGib / alert.diskGib, 1), locale, { style: 'percent', maximumFractionDigits: 0 }),
     }
+    // Shown to one decimal: under 0.1 GB the line would read "0 GB".
+    const cleanedGb = Math.round(((cleanedMb ?? 0) / 1024) * 10) / 10
     const price = formatNumber(PLAN_PRICES_CENTS.monthly.storage_pack / 100, locale, { style: 'currency', currency: PLAN_CURRENCY, maximumFractionDigits: 0 })
 
     return (
@@ -69,7 +77,7 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
                     <AlertTitle>{full ? t('full.title', usage) : t('warn.title', usage)}</AlertTitle>
                     <AlertDescription>
                         {alert.canAddStorage ? t(full ? 'full.canAdd' : 'warn.canAdd', usage) : t(full ? 'full.cannotAdd' : 'warn.cannotAdd', usage)}
-                        {cleanedMb ? <span className="block">{t('cleaned', { size: formatNumber(cleanedMb / 1024, locale, { maximumFractionDigits: 1 }) })}</span> : null}
+                        {cleanedGb > 0 ? <span className="block">{t('cleaned', { size: formatNumber(cleanedGb, locale, { maximumFractionDigits: 1 }) })}</span> : null}
                     </AlertDescription>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">

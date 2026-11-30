@@ -145,8 +145,10 @@ export async function acquireMcp(agentId: string, server: McpServer, spawn: McpS
 // The environment a stdio server got when the CLI started it: what the engine inherits to any
 // agent process (PATH, HOME, locale…), the agent's keys, and its workspace as the working
 // directory. Never the engine's secrets, which a package fetched from npm has no business reading.
+// Nor the class of the run that asks: a pooled connection serves every run of the coworker, and a
+// spawn that differed between a person's run and a routine would close the one for the other.
 export function agentMcpSpawn(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>): McpSpawn {
-    const { cwd, env } = agentProcessEnv(agent, { vault: false })
+    const { cwd, env } = agentProcessEnv({ ...agent, runClass: undefined }, { vault: false })
     return { cwd, env: childProcessEnv(env) }
 }
 

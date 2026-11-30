@@ -219,9 +219,11 @@ export const engineHealthSchema = z.object({
     dataVersion: z.number().optional(),
     dataVersionTarget: z.number().optional(),
     // Absent on an engine that predates the resource monitor.
-    resources: machineResourcesSchema.optional(),
+    resources: machineResourcesSchema.omit({ top: true }).optional(),
 })
 export type EngineHealth = z.infer<typeof engineHealthSchema>
+
+export const machineResourcesAnswerSchema = z.object({ resources: machineResourcesSchema.nullable() })
 
 export const engineUpdateResultSchema = z.object({
     started: z.boolean(),

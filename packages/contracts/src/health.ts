@@ -12,14 +12,15 @@ export const resourceTopConsumerSchema = z.object({ agentId: z.string(), memoryM
 export type ResourceTopConsumer = z.infer<typeof resourceTopConsumerSchema>
 
 // What the machine has left, as the engine last sampled it. `isolated` says the coworkers' processes
-// run in their own cgroup, under a memory ceiling that leaves the engine room (`limitMb`).
+// run in their own cgroup, under a memory ceiling that leaves the engine room (`limitMb`). `top` names
+// coworkers: `GET /resources` carries it, behind the API key, `/health` never does.
 export const machineResourcesSchema = z.object({
     sampledAt: z.string(),
     isolated: z.boolean(),
     memory: z.object({ state: resourceStateSchema, usedMb: z.number(), limitMb: z.number(), availableMb: z.number(), pressure: z.number().nullable(), oomKills: z.number() }),
     cpu: z.object({ state: resourceStateSchema, pressure: z.number() }),
     disk: z.object({ state: resourceStateSchema, freeMb: z.number().nullable(), totalMb: z.number().nullable(), cleanedMb: z.number().optional() }),
-    top: z.array(resourceTopConsumerSchema),
+    top: z.array(resourceTopConsumerSchema).optional(),
 })
 export type MachineResources = z.infer<typeof machineResourcesSchema>
 
@@ -31,7 +32,7 @@ export const healthSchema = z.object({
     dataVersion: z.number().optional(),
     dataVersionTarget: z.number().optional(),
     // Absent on an engine that predates the resource monitor, or that cannot read its machine.
-    resources: machineResourcesSchema.optional(),
+    resources: machineResourcesSchema.omit({ top: true }).optional(),
 })
 export type Health = z.infer<typeof healthSchema>
 

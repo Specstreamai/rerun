@@ -399,7 +399,8 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
 
         const previous = switchCurrent(root, target)
         process.stdout.write(`current -> releases/${artifact.commit}${previous ? ` (previous: ${basename(previous)})` : ''}\n`)
-        for (const path of installLayout(root)) process.stdout.write(`wrote ${path}\n`)
+        // The launcher and the units are the new release's: this process would write its own, older ones.
+        run(process.execPath, [bin, 'install-layout'])
         for (const name of pruneReleases(root)) process.stdout.write(`removed release ${name}\n`)
         try {
             for (const path of sweepRootCaches()) process.stdout.write(`removed cache ${path}\n`)

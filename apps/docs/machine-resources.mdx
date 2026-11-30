@@ -11,7 +11,7 @@ The machine keeps a part of itself for Rerun: 1.25 GB of memory nobody else can 
 
 - **People first.** What a coworker runs because someone wrote to it goes ahead of routines, check-ins, triggers and the coworkers another one called. When the machine is saturated, the person who writes keeps a quick answer and the routines slow down without stopping. No run waits for another, and none is refused.
 - **Memory full.** When the coworkers fill their share of memory, the system stops the heaviest command: the tabs of a browser first, then the commands of routines, then those of a run someone started. The coworker is told its command was stopped for lack of memory, and the run goes on. While the memory is full, no new browser opens: the coworker reads the page another way.
-- **Disk filling up.** Under 2 GB free, the machine empties the caches that installs leave behind (pip, npm, apt) and fills up again only with what the coworkers need. Under 500 MB, it frees a reserve kept for that moment and empties the downloaded AI models (Hugging Face) too. It never deletes the files of your coworkers. A coworker that cannot save says the disk is full.
+- **Disk filling up.** Under 2 GB free, the machine empties the downloads that installs leave behind (pip, npm, yarn, apt) and fills up again only with what the coworkers need. Under 500 MB, it frees a reserve kept for that moment and empties what `npx` and `uvx` keep to start apps, and the downloaded AI models (Hugging Face) too. It never deletes the files of your coworkers. A coworker that cannot save says the disk is full.
 
 ## The banner
 
@@ -29,4 +29,4 @@ An admin of a workspace that sells machines and storage (Pro once its trial is o
 
 A busy or full machine also shows in a conversation: a run that stops on it says **Machine out of memory**, **Machine disk full** or **Machine too busy** rather than a technical error, and offers to try again when the load clears up.
 
-A self-hosted server shows no banner: see [The engine stops answering while coworkers work](/self-host/troubleshooting#the-engine-stops-answering-while-coworkers-work).
+A self-hosted server shows the memory and the processor banners, which its engine measures itself, without a button: there is no machine to buy. It shows neither the disk banners nor **Your machine is saturated**, which come from the host of a Rerun Cloud machine. See [The engine stops answering while coworkers work](/self-host/troubleshooting#the-engine-stops-answering-while-coworkers-work).

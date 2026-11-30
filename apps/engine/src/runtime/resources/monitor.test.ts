@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { WorkCgroup } from './cgroups.js'
-import { CPU_PRESSURE, MEMORY_SHARE, memoryNoteForTurn, meminfoKb, nextDiskState, nextState, oomKills, pressureAvg10, type ProcSource, sampleResources, topConsumers } from './monitor.js'
+import { CPU_PRESSURE, diskIsShortNow, machineIsBusy, MEMORY_SHARE, memoryNoteForTurn, memoryStatBytes, meminfoKb, nextDiskState, nextState, oomKills, pressureAvg10, type ProcSource, sampleResources, startResourceMonitor, topConsumers, workPids } from './monitor.js'
 
 const MIB = 1024 ** 2
 const GIB = 1024 ** 3
-const WORK: WorkCgroup = { service: '/cg/rerun.service', engine: '/cg/rerun.service/engine', work: '/cg/rerun.service/work', memoryMax: 6.75 * GIB }
+const WORK: WorkCgroup = { service: '/cg/rerun.service', engine: '/cg/rerun.service/engine', work: '/cg/rerun.service/work', interactive: '/cg/rerun.service/work/interactive', background: '/cg/rerun.service/work/background', memoryMax: 6.75 * GIB }
 
 const MEMINFO = 'MemTotal:        8117264 kB\nMemFree:          200000 kB\nMemAvailable:    1468000 kB\n'
 const env = (vars: Record<string, string>) => Object.entries(vars).map(([key, value]) => `${key}=${value}`).join('\0')
@@ -42,6 +42,8 @@ describe('parsers', () => {
         expect(pressureAvg10('some avg10=42.17 avg60=30.00 avg300=12.00 total=123\nfull avg10=3.00 avg60=1.00 avg300=0.00 total=9\n')).toBe(42.17)
         expect(oomKills('low 0\nhigh 0\nmax 12\noom 3\noom_kill 2\noom_group_kill 0\n')).toBe(2)
         expect(pressureAvg10(null)).toBeNull()
+        expect(memoryStatBytes('anon 1024\nfile 4096\nfile_mapped 12\nshmem 512\n', 'file')).toBe(4096)
+        expect(memoryStatBytes('anon 1024\n', 'shmem')).toBeNull()
     })
 })
 
@@ -63,6 +65,16 @@ describe('sampleResources', () => {
             disk: { state: 'tight', freeMb: 1536, totalMb: 19456 },
             top: [],
         })
+    })
+
+    it('leaves out the page cache of the files the coworkers read and wrote, and keeps what sits in a tmpfs', () => {
+        const files = {
+            '/proc/meminfo': MEMINFO,
+            [`${WORK.work}/memory.current`]: String(6.5 * GIB),
+            [`${WORK.work}/memory.stat`]: `anon ${0.4 * GIB}\nfile ${6 * GIB}\nshmem ${1 * GIB}\n`,
+        }
+        const sample = sampleResources({ memory: 'ok', cpu: 'ok', disk: 'ok' }, source(files), WORK)
+        expect(sample.memory).toMatchObject({ state: 'ok', usedMb: 1536, limitMb: 6912 })
     })
 
     it('falls back on the whole machine without the split', () => {
@@ -95,11 +107,23 @@ describe('topConsumers', () => {
     })
 })
 
+describe('workPids', () => {
+    it('reads the two halves of work/, which holds no process itself', () => {
+        const procs: Record<string, string> = {
+            [`${WORK.work}/cgroup.procs`]: '',
+            [`${WORK.interactive}/cgroup.procs`]: '10\n11\n',
+            [`${WORK.background}/cgroup.procs`]: '12\n',
+        }
+        expect(workPids(path => procs[path] ?? null, WORK)).toEqual([10, 11, 12])
+        expect(workPids(() => null, WORK)).toEqual([])
+    })
+})
+
 describe('memoryNoteForTurn', () => {
     const events = (kills: number) => source({ [`${WORK.work}/memory.events`]: `oom_kill ${kills}\n` })
 
     it('tells a CLI turn that the system stopped a command for memory while it ran', () => {
-        expect(memoryNoteForTurn('codex', 2, WORK, events(3))).toBe('The memory of the machine filled up during this turn and the system stopped a command (limit 6.8 GB). A command that printed "Killed" was stopped for that reason: free some memory or split the work before running it again.')
+        expect(memoryNoteForTurn('codex', 2, WORK, events(3))).toBe('The memory of the machine filled up during this turn and the system stopped a command on it (limit 6.8 GB). If a command of this turn printed "Killed", it was stopped for that reason: free some memory or split the work before running it again.')
         expect(memoryNoteForTurn('claude', 0, WORK, events(2))).toContain('stopped 2 commands')
     })
 
@@ -107,5 +131,36 @@ describe('memoryNoteForTurn', () => {
         expect(memoryNoteForTurn('codex', 3, WORK, events(3))).toBeNull()
         expect(memoryNoteForTurn('openrouter', 0, WORK, events(3))).toBeNull()
         expect(memoryNoteForTurn('codex', null, null, events(3))).toBeNull()
+    })
+})
+
+describe('diskIsShortNow', () => {
+    it('believes the error without a monitor, then answers from a sample taken at once', () => {
+        expect(diskIsShortNow()).toBe(true)
+
+        const disk = { freeBytes: 10 * GIB, totalBytes: 19 * GIB }
+        const stop = startResourceMonitor({ read: path => (path === '/proc/meminfo' ? MEMINFO : null), pids: () => [], statfs: () => disk }, null)
+        try {
+            expect(diskIsShortNow()).toBe(false)
+            disk.freeBytes = 300 * MIB
+            expect(diskIsShortNow()).toBe(true)
+        } finally {
+            stop()
+        }
+    })
+})
+
+describe('machineIsBusy', () => {
+    const monitor = (cpu: string) => startResourceMonitor({ read: path => (path === '/proc/meminfo' ? MEMINFO : path === '/proc/pressure/cpu' ? cpu : null), pids: () => [], statfs: () => null }, null)
+
+    it('is never said without a sample', () => {
+        expect(machineIsBusy(null)).toBe(false)
+    })
+
+    it('follows the last sample: busy while the processors are short, not once the load is gone', () => {
+        monitor('some avg10=93.20 avg60=80.00 avg300=40.00 total=1')()
+        expect(machineIsBusy()).toBe(true)
+        monitor('some avg10=4.00 avg60=30.00 avg300=40.00 total=2')()
+        expect(machineIsBusy()).toBe(false)
     })
 })

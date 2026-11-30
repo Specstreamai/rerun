@@ -6,7 +6,8 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-shell-'))
 
 const { describe, expect, it, vi } = await import('vitest')
 const oomKills = vi.hoisted(() => ({ value: null as number | null }))
-vi.mock('../../runtime/resources/monitor.js', () => ({ workOomKills: () => oomKills.value }))
+const disk = vi.hoisted(() => ({ short: false }))
+vi.mock('../../runtime/resources/monitor.js', () => ({ workOomKills: () => oomKills.value, diskIsShortNow: () => disk.short }))
 vi.mock('../../runtime/resources/cgroups.js', () => ({ activeWorkCgroup: () => (oomKills.value === null ? null : { memoryMax: 6.75 * 1024 ** 3 }) }))
 const { HostBreaker, BLOCKED_SOURCE_PREFIX } = await import('../host-breaker.js')
 const { shellTools } = await import('./shell.js')
@@ -46,6 +47,28 @@ describe('shell_exec', () => {
         expect(text).toMatch(/^Command failed: /)
         expect(text).not.toContain('memory')
         oomKills.value = null
+    })
+
+    it('tells the coworker the disk is full when a command says so and the disk is short', async () => {
+        disk.short = true
+        try {
+            const run = vi.fn(async () => {
+                throw failure(1, "cp: error writing 'big.csv': No space left on device")
+            })
+            expect(await exec(ctxWith(), run, 'cp big.csv copy.csv')).toMatch(/^The disk of the machine is full: /)
+        } finally {
+            disk.short = false
+        }
+    })
+
+    it('leaves an ENOSPC that is not the disk as the command said it: the inotify watches, a full /tmp', async () => {
+        const run = vi.fn(async () => {
+            throw failure(1, "Error: ENOSPC: System limit for number of file watchers reached, watch '/home/rerun/app/src'")
+        })
+        const text = await exec(ctxWith(), run, 'npm run dev')
+        expect(text).toMatch(/^Command failed: /)
+        expect(text).toContain('file watchers')
+        expect(text).not.toContain('The disk of the machine is full')
     })
 
     it('closes a host whose curl keeps answering 403 even though curl exits 0', async () => {

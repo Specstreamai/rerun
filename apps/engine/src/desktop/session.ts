@@ -10,6 +10,7 @@ import { holdDisplay } from '../tools/virtual-display.js'
 import { inheritedEnv } from '../lib/child-env.js'
 import { HttpError } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
+import { INTERACTIVE_ENV } from '../runtime/resources/cgroups.js'
 import { barConfig, dockConfig, openboxConfig } from './panels.js'
 
 // The X convention: display :N is served on 5900 + N, so two agents never share a port.
@@ -63,7 +64,7 @@ export function computerAvailable(): boolean {
 // Shared by every process on the screen, the agent's own included: nothing of the engine's
 // configuration beyond what any agent process inherits.
 export function desktopEnv(display: string): Record<string, string> {
-    return { ...inheritedEnv(), DISPLAY: display, GTK_THEME: 'Adwaita:dark' }
+    return { ...inheritedEnv(), ...INTERACTIVE_ENV, DISPLAY: display, GTK_THEME: 'Adwaita:dark' }
 }
 
 function screenOf(agentId: string): Screen {
