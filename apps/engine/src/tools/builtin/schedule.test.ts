@@ -157,13 +157,13 @@ describe('a script routine', () => {
 
     it('is created by a coworker on the workspace machine, with no model', async () => {
         const res = await run('schedule_create', { name: 'Backup', description: 'Nightly backup', body: 'python3 backup.py', cron: '0 2 * * *', script: { folder: 'workspace/scripts', timeoutMinutes: 15 } })
-        expect(res).toBe('Created schedule backup')
+        expect(res).toBe('Created schedule backup: a script, its body runs as a shell command with no model')
         expect(await readSchedule(id, 'backup')).toMatchObject({ kind: 'script', body: 'python3 backup.py', model: null, provider: null, connectionId: null, script: { runsOn: null, folder: 'workspace/scripts', timeoutSec: 900, notify: 'failures' } })
         expect(await run('schedule_get', { slug: 'backup' })).toContain('Command: python3 backup.py')
     })
 
     it('is created on a linked computer named by its handle, which it keeps by id', async () => {
-        expect(await run('schedule_create', { name: 'NAS backup', description: 'x', body: 'python3 backup.py', cron: '0 2 * * *', script: { runsOn: '#synology', notifyOnSuccess: true } })).toBe('Created schedule nas-backup')
+        expect(await run('schedule_create', { name: 'NAS backup', description: 'x', body: 'python3 backup.py', cron: '0 2 * * *', script: { runsOn: '#synology', notifyOnSuccess: true } })).toBe('Created schedule nas-backup: a script, its body runs as a shell command with no model')
         expect((await readSchedule(id, 'nas-backup')).script).toEqual({ runsOn: 'c1', folder: '', timeoutSec: 300, notify: 'always' })
         expect(await run('schedule_get', { slug: 'nas-backup' })).toContain('the linked computer #synology')
     })
@@ -171,7 +171,7 @@ describe('a script routine', () => {
     it('is created with a warning when the computer will not take it without anyone there', async () => {
         computers.views = [computer({ unattended: false })]
         const res = await run('schedule_create', { name: 'NAS backup', description: 'x', body: 'python3 backup.py', cron: '0 2 * * *', script: { runsOn: 'synology' } })
-        expect(res).toContain('Created schedule nas-backup, but it will fail as things stand: #synology only takes work while someone is in a chat')
+        expect(res).toContain('Created schedule nas-backup: a script, its body runs as a shell command with no model, but it will fail as things stand: #synology only takes work while someone is in a chat')
     })
 
     it('is refused, and nothing is written, without the tools that run it', async () => {
@@ -182,9 +182,18 @@ describe('a script routine', () => {
         await expect(readSchedule(id, 'on-the-box')).rejects.toThrow()
     })
 
-    it('refuses a model, a folder outside the workspace, a blocked command, an unknown computer and a bad limit', async () => {
+    it('stays an instruction when it names a model, since a script runs none', async () => {
+        expect(await run('schedule_create', { name: 'Morning prices', description: 'x', body: 'Look at the prices', cron: '0 9 * * *', model: 'claude-opus-4-8', script: {} })).toBe('Created schedule morning-prices: an instruction run by a model, the script block was ignored since a script runs no model')
+        expect(await readSchedule(id, 'morning-prices')).toMatchObject({ kind: 'instruction', script: null, model: 'claude-opus-4-8' })
+    })
+
+    it('is refused, and nothing is written, when it names a model and a linked computer', async () => {
+        expect(await run('schedule_create', { name: 'NAS mirror', description: 'x', body: 'python3 mirror.py', cron: '0 2 * * *', provider: 'rerun', script: { runsOn: '#synology' } })).toContain('this one names a computer')
+        await expect(readSchedule(id, 'nas-mirror')).rejects.toThrow()
+    })
+
+    it('refuses a folder outside the workspace, a blocked command, an unknown computer and a bad limit', async () => {
         const create = (args: Record<string, unknown>) => run('schedule_create', { name: 'Bad', description: 'x', body: 'python3 x.py', cron: '0 2 * * *', ...args })
-        expect(await create({ model: 'claude-opus-4-8', script: {} })).toContain('A script runs no model')
         expect(await create({ script: { folder: '../etc' } })).toContain('The folder must be inside shared/ or workspace/')
         expect(await create({ body: 'rm -rf / ', script: {} })).toContain('Command blocked by policy')
         expect(await create({ body: 'sudo reboot', script: { runsOn: '#synology' } })).toContain('Not set up on #synology')
@@ -218,5 +227,32 @@ describe('a script routine', () => {
     it('still lets the coworker pause it or move its time', async () => {
         expect(await run('schedule_update', { slug: 'sync-prices', enabled: false, cron: '0 7 * * *' })).toBe('Updated schedule sync-prices')
         expect(await readSchedule(id, 'sync-prices')).toMatchObject({ enabled: false, cron: '0 7 * * *', body: 'python3 sync.py' })
+    })
+})
+
+describe('a model that fills every optional field (RER-519)', () => {
+    const everyFieldFilled = {
+        description: 'Check the inbox twice daily for important messages',
+        body: 'Open the inbox, review the unread messages since the prior check and report a concise summary.',
+        cron: '0 12,19 * * *',
+        runAt: '',
+        timezone: 'America/New_York',
+        model: '',
+        script: { folder: '', runsOn: '', timeoutMinutes: 5, notifyOnSuccess: false },
+    }
+
+    it('creates an instruction when it names a provider next to an empty script', async () => {
+        expect(await run('schedule_create', { ...everyFieldFilled, name: 'Inbox checks', provider: 'rerun' })).toBe('Created schedule inbox-checks: an instruction run by a model, the script block was ignored since a script runs no model')
+        expect(await readSchedule(id, 'inbox-checks')).toMatchObject({ kind: 'instruction', script: null, model: null, provider: null, connectionId: null })
+    })
+
+    it('creates an instruction pinned to the model it names', async () => {
+        expect(await run('schedule_create', { ...everyFieldFilled, name: 'Pinned inbox checks', provider: 'claude', model: 'claude-sonnet-5' })).toBe('Created schedule pinned-inbox-checks: an instruction run by a model, the script block was ignored since a script runs no model')
+        expect(await readSchedule(id, 'pinned-inbox-checks')).toMatchObject({ kind: 'instruction', script: null, model: 'claude-sonnet-5', provider: 'claude', connectionId: 'cnx-claude' })
+    })
+
+    it('says a script runs its body as a shell command when it names no model', async () => {
+        expect(await run('schedule_create', { ...everyFieldFilled, name: 'Bare inbox checks' })).toBe('Created schedule bare-inbox-checks: a script, its body runs as a shell command with no model')
+        expect((await readSchedule(id, 'bare-inbox-checks')).kind).toBe('script')
     })
 })

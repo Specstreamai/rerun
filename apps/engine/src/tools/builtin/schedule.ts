@@ -26,7 +26,7 @@ const createInput = z.object({
     timezone: z.string().optional().describe("IANA timezone, e.g. 'Europe/Paris'"),
     provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
     model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one: left out, the task follows your model."),
-    script: agentScriptInputSchema.optional().describe('Run the body as a shell command, with no model. Never with provider, model or checkIn.'),
+    script: agentScriptInputSchema.optional().describe('Run the body as a shell command, with no model. Ignored next to provider, model or checkIn.'),
 })
 
 // Only the Chief of Staff keeps a promise this way.
@@ -82,19 +82,24 @@ export function scheduleTools(ctx: RunContext): ToolSet {
         if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
         if (timezone && !isValidTimezone(timezone)) return `Invalid timezone: ${timezone}. Use an IANA name, e.g. 'Europe/Paris' or 'America/New_York'.`
         const slug = slugify(name)
+        // A script never runs a model: a script block next to one is a field the model filled, not a command.
+        const namesModel = Boolean(provider || model || checkIn)
+        const scriptInput = namesModel ? undefined : script
+        // A linked computer is never a default a model fills in: that one was meant to run as a script.
+        if (namesModel && script && scriptRunsOnRef(script, null)) return 'A script runs no model, and this one names a computer: leave provider, model and checkIn out to run it there as a script, or leave script out for an instruction. Nothing changed.'
         const existing = scheduleExists(id, slug) ? await readSchedule(id, slug) : null
-        if (existing && existing.kind !== (script ? 'script' : 'instruction')) return `A routine called ${name} already exists (${slug}) and ${existing.kind === 'script' ? 'runs a command' : 'is an instruction'}: change it with schedule_update, or pick another name.`
-        if (script) {
-            if (provider || model || checkIn) return 'A script runs no model: leave provider, model and checkIn out. Nothing changed.'
-            const settled = await settledScript(ctx, body, script, existing?.script ?? null)
+        if (existing && existing.kind !== (scriptInput ? 'script' : 'instruction')) return `A routine called ${name} already exists (${slug}) and ${existing.kind === 'script' ? 'runs a command' : 'is an instruction'}: change it with schedule_update, or pick another name.`
+        if (scriptInput) {
+            const settled = await settledScript(ctx, body, scriptInput, existing?.script ?? null)
             if ('refusal' in settled) return settled.refusal
             const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, kind: 'script', script: settled.script }, ctx.author)
-            return savedScript('Created', schedule.slug, settled.warning)
+            return savedScript('Created', `${schedule.slug}: a script, its body runs as a shell command with no model`, settled.warning)
         }
         const pin = await pinnedModel(ctx, provider, model)
         if ('refusal' in pin) return pin.refusal
         const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, ...pin, ...(foreman && checkIn ? { checkIn: true } : {}) }, ctx.author)
-        return schedule.checkIn ? `Created schedule ${schedule.slug}: it wakes you in a check-in` : `Created schedule ${schedule.slug}`
+        const notes = [schedule.checkIn ? 'it wakes you in a check-in' : '', script ? 'an instruction run by a model, the script block was ignored since a script runs no model' : ''].filter(Boolean)
+        return notes.length ? `Created schedule ${schedule.slug}: ${notes.join('; ')}` : `Created schedule ${schedule.slug}`
     }
     return {
         schedule_list: tool({
