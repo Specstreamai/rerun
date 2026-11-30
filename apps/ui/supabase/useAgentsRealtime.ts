@@ -10,6 +10,9 @@ export function useAgentsRealtime(workspaceId: number | undefined) {
         channelId: `agents-ws-${workspaceId}`,
         filter: workspaceId ? { column: 'workspace_id', value: workspaceId } : undefined,
         enabled: !!workspaceId,
+        onResync: () => {
+            if (workspaceId) void useBoardStore.getState().reconcileBoard(workspaceId)
+        },
         onInsert: row => {
             if (sitsInABox(row)) useBoardStore.getState()._onAgentInsert(agentFromRow(row))
         },

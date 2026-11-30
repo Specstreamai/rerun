@@ -23,16 +23,20 @@ vi.mock('@rerun/analytics/client', () => ({ track: vi.fn() }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() } }))
 // The store builds its client once, at import: the fake lives here so a test can read its writes
 // and make a table refuse them.
-const db = vi.hoisted(() => ({ fake: undefined as unknown as FakeSupabase, refusing: new Set<string>() }))
+const db = vi.hoisted(() => ({ fake: undefined as unknown as FakeSupabase, refusing: new Set<string>(), rows: {} as Record<string, unknown[]>, onRead: null as ((table: string) => void) | null }))
 vi.mock('@/supabase/client', async () => {
     const { fakeSupabase } = await import('@/test/supabase-fake')
-    db.fake = fakeSupabase(table => (db.refusing.has(table) ? { error: { message: 'refused' } } : undefined))
+    db.fake = fakeSupabase(table => {
+        if (db.refusing.has(table)) return { error: { message: 'refused' } }
+        db.onRead?.(table)
+        return db.rows[table] ? { data: db.rows[table] } : undefined
+    })
     return { createClient: () => db.fake.client }
 })
 
 import { UNPLACED_COL } from '@/lib/board/iso'
 import type { BoxViewer } from '@/lib/board/box-access'
-import type { IsoAgent, SpacePublic } from '@/lib/board/types'
+import { agentFromRow, type IsoAgent, type SpacePublic } from '@/lib/board/types'
 import { toast } from 'sonner'
 import { type PlacementQueue, placementLabel, useBoardStore } from './board.store'
 
@@ -49,6 +53,8 @@ beforeEach(() => {
     vi.clearAllMocks()
     useBoardStore.setState(INITIAL, true)
     db.refusing.clear()
+    db.rows = {}
+    db.onRead = null
     db.fake.calls.length = 0
     db.fake.chains.length = 0
 })
@@ -342,6 +348,134 @@ describe('a Box the board never loaded', () => {
         useBoardStore.getState()._realtimeUpdateSpace({ ...space('s1', 0, 7), name: 'Renamed' })
         expect(hydrate).not.toHaveBeenCalled()
         expect(useBoardStore.getState().spaces[0]).toMatchObject({ name: 'Renamed' })
+    })
+})
+
+describe('reconcileBoard', () => {
+    const agentRow = (id: string, spaceId: string, col: number, overrides: Record<string, unknown> = {}) => ({
+        id,
+        name: id,
+        handle: id,
+        description: null,
+        template_id: null,
+        status: 'idle' as const,
+        col,
+        row: 1,
+        workspace_id: 7,
+        space_id: spaceId,
+        created_at: '',
+        disabled_at: null,
+        disabled_reason: null,
+        sidebar_order: null,
+        look: null,
+        ...overrides,
+    })
+    const spaceRow = (id: string, colStart: number, colEnd: number) => ({ ...space(id, colStart, colEnd), visibility: 'workspace', sidebar_order: null })
+    const loaded = (agents: ReturnType<typeof agentRow>[], spaces: ReturnType<typeof spaceRow>[]) =>
+        useBoardStore.setState({ agents: agents.map(agentFromRow), spaces, hydrated: true })
+
+    it('adds a coworker created while Realtime was down', async () => {
+        loaded([agentRow('scout', 's1', 1)], [spaceRow('s1', 0, 7)])
+        db.rows = { agents: [agentRow('scout', 's1', 1), agentRow('missed', 's1', 3)], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['scout', 'missed'])
+    })
+
+    it('updates a coworker renamed elsewhere and drops one deleted elsewhere', async () => {
+        loaded([agentRow('scout', 's1', 1), agentRow('gone', 's1', 3)], [spaceRow('s1', 0, 7)])
+        db.rows = { agents: [agentRow('scout', 's1', 1, { name: 'Scout II' })], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents.map(a => [a.id, a.name])).toEqual([['scout', 'Scout II']])
+    })
+
+    it('keeps a coworker Realtime brought while the board was being read', async () => {
+        loaded([agentRow('scout', 's1', 1)], [spaceRow('s1', 0, 7)])
+        db.rows = { agents: [agentRow('scout', 's1', 1)], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        db.onRead = table => {
+            if (table === 'agents') useBoardStore.getState()._onAgentInsert(agentFromRow(agentRow('fresh', 's1', 3)))
+        }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['scout', 'fresh'])
+    })
+
+    it('does not bring back a coworker deleted while the board was being read', async () => {
+        loaded([agentRow('scout', 's1', 1), agentRow('gone', 's1', 3)], [spaceRow('s1', 0, 7)])
+        db.rows = { agents: [agentRow('scout', 's1', 1), agentRow('gone', 's1', 3)], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        db.onRead = table => {
+            if (table === 'agents') useBoardStore.getState()._onAgentDelete('gone')
+        }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['scout'])
+    })
+
+    it('does not bring back a Box deleted while the board was being read', async () => {
+        loaded([], [spaceRow('s1', 0, 7), spaceRow('gone', 9, 16)])
+        db.rows = { agents: [], spaces: [spaceRow('s1', 0, 7), spaceRow('gone', 9, 16)], space_members: [] }
+        db.onRead = table => {
+            if (table === 'spaces') useBoardStore.getState()._realtimeDeleteSpace('gone')
+        }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().spaces.map(s => s.id)).toEqual(['s1'])
+    })
+
+    it('keeps a rename that arrived while the board was being read', async () => {
+        loaded([agentRow('scout', 's1', 1)], [spaceRow('s1', 0, 7)])
+        db.rows = { agents: [agentRow('scout', 's1', 1)], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        db.onRead = table => {
+            if (table === 'agents') useBoardStore.getState()._onAgentUpdate(agentFromRow(agentRow('scout', 's1', 1, { name: 'Scout II' })))
+        }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents.map(a => a.name)).toEqual(['Scout II'])
+    })
+
+    it('turns off the first coworker loader when it catches up the first Box', async () => {
+        loaded([], [])
+        useBoardStore.setState({ startingFirstAgent: true })
+        db.rows = { agents: [], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().startingFirstAgent).toBe(false)
+    })
+
+    it('adds a Box created while Realtime was down and drops one deleted, without reframing', async () => {
+        loaded([], [spaceRow('s1', 0, 7), spaceRow('gone', 9, 16)])
+        useBoardStore.setState({ recenterSignal: 3 })
+        db.rows = { agents: [], spaces: [spaceRow('s1', 0, 7), spaceRow('missed', 18, 25)], space_members: [{ space_id: 'missed', user_id: 'member', access: 'manage' }] }
+        await useBoardStore.getState().reconcileBoard(7)
+        const state = useBoardStore.getState()
+        expect(state.spaces.map(s => s.id)).toEqual(['s1', 'missed'])
+        expect(state.spaceGrants).toEqual([{ space_id: 'missed', user_id: 'member', access: 'manage' }])
+        expect(state.recenterSignal).toBe(3)
+    })
+
+    it('changes nothing when the database says what the board already shows', async () => {
+        loaded([agentRow('scout', 's1', 1)], [spaceRow('s1', 0, 7)])
+        db.rows = { agents: [agentRow('scout', 's1', 1)], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        const { agents, spaces } = useBoardStore.getState()
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents).toBe(agents)
+        expect(useBoardStore.getState().spaces).toBe(spaces)
+    })
+
+    it('reads once for two resyncs at the same time', async () => {
+        loaded([], [])
+        db.rows = { agents: [], spaces: [], space_members: [] }
+        await Promise.all([useBoardStore.getState().reconcileBoard(7), useBoardStore.getState().reconcileBoard(7)])
+        expect(db.fake.chainsOn('agents')).toHaveLength(1)
+    })
+
+    it('leaves a board that switched to another workspace during the read alone', async () => {
+        loaded([agentRow('elsewhere', 's8', 1, { workspace_id: 8 })], [])
+        db.rows = { agents: [agentRow('missed', 's1', 3)], spaces: [spaceRow('s1', 0, 7)], space_members: [] }
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['elsewhere'])
+        expect(useBoardStore.getState().spaces).toEqual([])
+    })
+
+    it('keeps the board as it is when the read fails', async () => {
+        loaded([agentRow('scout', 's1', 1)], [spaceRow('s1', 0, 7)])
+        db.refusing.add('agents')
+        await useBoardStore.getState().reconcileBoard(7)
+        expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['scout'])
     })
 })
 

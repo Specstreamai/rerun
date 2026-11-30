@@ -12,6 +12,9 @@ export function useSpacesRealtime(workspaceId: number | undefined) {
         channelId: `spaces:workspace:${workspaceId}`,
         enabled: !!workspaceId,
         filter: workspaceId ? { column: 'workspace_id', value: workspaceId } : undefined,
+        onResync: () => {
+            if (workspaceId) void useBoardStore.getState().reconcileBoard(workspaceId)
+        },
         onInsert: _realtimeInsertSpace,
         onUpdate: _realtimeUpdateSpace,
         onDelete: record => {

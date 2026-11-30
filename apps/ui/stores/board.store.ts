@@ -216,10 +216,43 @@ type BoardState = {
     _onSessionUpdate: (session: SessionEntry) => void
     _onSessionDelete: (sessionId: string) => void
     reconcileSessions: () => Promise<void>
+    reconcileBoard: (workspaceId: number) => Promise<void>
     _recomputeAgentStatus: (agentId: string) => void
 }
 
 const supabase = createClient()
+
+function readBoard(workspaceId: number) {
+    return Promise.all([
+        selectMany(supabase, 'agents', ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'created_at', 'disabled_at', 'disabled_reason', 'sidebar_order', 'look'] as const, { workspace_id: workspaceId, kind: 'coworker' }),
+        selectMany(supabase, 'spaces', ['id', 'workspace_id', 'name', 'col_start', 'row_start', 'col_end', 'row_end', 'created_at', 'visibility', 'sidebar_order'] as const, { workspace_id: workspaceId }),
+        selectMany(supabase, 'space_members', ['space_id', 'user_id', 'access'] as const, { workspace_id: workspaceId }),
+    ])
+}
+
+// What a row carries, the status aside: the board computes that one from the sessions.
+function sameAgentRow(known: IsoAgent, read: IsoAgent) {
+    return (
+        known.name === read.name &&
+        known.handle === read.handle &&
+        known.description === read.description &&
+        known.templateId === read.templateId &&
+        known.position.col === read.position.col &&
+        known.position.row === read.position.row &&
+        known.spaceId === read.spaceId &&
+        known.disabledAt === read.disabledAt &&
+        known.disabledReason === read.disabledReason &&
+        (known.sidebarOrder ?? null) === (read.sidebarOrder ?? null) &&
+        JSON.stringify(known.look ?? null) === JSON.stringify(read.look ?? null)
+    )
+}
+
+function sameSpaceRow(known: SpacePublic, read: SpacePublic) {
+    return (Object.keys(read) as (keyof SpacePublic)[]).every(key => known[key] === read[key])
+}
+
+// The two channels of the board rejoin together after a drop: they share one read.
+let boardReconcile: { workspaceId: number; done: Promise<void> } | null = null
 
 // Single-flight sur l'envoi du kickoff, par agent : la fermeture du wizard et le rattrapage au boot
 // peuvent se chevaucher, or l'entrée localStorage n'est effacée qu'après la réponse. Un seul envoi
@@ -365,11 +398,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     reset: () => set({ ...initialState }),
 
     hydrate: async (workspaceId: number) => {
-        const [agentsResult, spacesResult, grantsResult] = await Promise.all([
-            selectMany(supabase, 'agents', ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'created_at', 'disabled_at', 'disabled_reason', 'sidebar_order', 'look'] as const, { workspace_id: workspaceId, kind: 'coworker' }),
-            selectMany(supabase, 'spaces', ['id', 'workspace_id', 'name', 'col_start', 'row_start', 'col_end', 'row_end', 'created_at', 'visibility', 'sidebar_order'] as const, { workspace_id: workspaceId }),
-            selectMany(supabase, 'space_members', ['space_id', 'user_id', 'access'] as const, { workspace_id: workspaceId }),
-        ])
+        const [agentsResult, spacesResult, grantsResult] = await readBoard(workspaceId)
 
         const dbAgents = (agentsResult.data ?? []).filter(sitsInABox).map(agentFromRow)
         const dbSpaces = spacesResult.data ?? []
@@ -1146,6 +1175,61 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             const unchangedAgents = agents.every((a, i) => a === state.agents[i])
             return { ...(unchangedSessions ? {} : { sessions }), ...(unchangedAgents ? {} : { agents }) }
         })
+    },
+
+    // Missed realtime events cannot be replayed (RER-531: a coworker created while a Mac slept with the
+    // desktop app open never showed), so a rejoin reads the board again and applies the difference. What
+    // moved while the read was in flight (a Realtime event, a local write) is newer than the read: a row
+    // added, changed or removed meanwhile is left as it is now.
+    reconcileBoard: workspaceId => {
+        if (boardReconcile?.workspaceId === workspaceId) return boardReconcile.done
+        const agentsBefore = new Map(get().agents.map(a => [a.id, a]))
+        const spacesBefore = new Map(get().spaces.map(s => [s.id, s]))
+        // A workspace switched meanwhile resets and reads its own board: this read is not for it.
+        const stillOnWorkspace = () => {
+            const { hydrated, agents, spaces } = get()
+            return hydrated && agents.every(a => a.workspaceId === workspaceId) && spaces.every(s => s.workspace_id === workspaceId)
+        }
+        const done = readBoard(workspaceId)
+            .then(([agentsResult, spacesResult, grantsResult]) => {
+                if (agentsResult.error || spacesResult.error || grantsResult.error || !agentsResult.data || !spacesResult.data) return
+                if (!stillOnWorkspace()) return
+                const readAgents = agentsResult.data.filter(sitsInABox).map(agentFromRow)
+                const readSpaces: SpacePublic[] = spacesResult.data
+                const readAgentIds = new Set(readAgents.map(a => a.id))
+                const readSpaceIds = new Set(readSpaces.map(s => s.id))
+
+                const state = get()
+                const missingSpaces = readSpaces.filter(s => !spacesBefore.has(s.id) && !state.spaces.some(known => known.id === s.id))
+                if (missingSpaces.length > 0) set({ spaces: [...state.spaces, ...missingSpaces], startingFirstAgent: false })
+                for (const space of readSpaces) {
+                    const known = state.spaces.find(s => s.id === space.id)
+                    const before = spacesBefore.get(space.id)
+                    if (known && before && sameSpaceRow(before, known) && !sameSpaceRow(known, space)) state._realtimeUpdateSpace(space)
+                }
+                for (const id of spacesBefore.keys()) if (!readSpaceIds.has(id)) state._realtimeDeleteSpace(id)
+                const readGrants = grantsResult.data ?? []
+                if (JSON.stringify(readGrants) !== JSON.stringify(get().spaceGrants)) set({ spaceGrants: readGrants })
+
+                let added = false
+                for (const agent of readAgents) {
+                    const known = get().agents.find(a => a.id === agent.id)
+                    const before = agentsBefore.get(agent.id)
+                    if (!known && !before) {
+                        get()._onAgentInsert(agent)
+                        added = true
+                    } else if (known && before && sameAgentRow(before, known) && !sameAgentRow(known, agent)) {
+                        get()._onAgentUpdate(agent)
+                    }
+                }
+                for (const id of agentsBefore.keys()) if (!readAgentIds.has(id)) get()._onAgentDelete(id)
+                if (added) void get().reconcileSessions()
+            })
+            .finally(() => {
+                if (boardReconcile?.done === done) boardReconcile = null
+            })
+        boardReconcile = { workspaceId, done }
+        return done
     },
 
     _recomputeAgentStatus: agentId => {
