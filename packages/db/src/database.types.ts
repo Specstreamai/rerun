@@ -2334,6 +2334,7 @@ export type Database = {
           privacy_url: string | null
           slug: string
           status: string
+          stripe_customer_id: string | null
           support_email: string | null
           terms_url: string | null
           updated_at: string
@@ -2349,6 +2350,7 @@ export type Database = {
           privacy_url?: string | null
           slug: string
           status?: string
+          stripe_customer_id?: string | null
           support_email?: string | null
           terms_url?: string | null
           updated_at?: string
@@ -2364,6 +2366,7 @@ export type Database = {
           privacy_url?: string | null
           slug?: string
           status?: string
+          stripe_customer_id?: string | null
           support_email?: string | null
           terms_url?: string | null
           updated_at?: string

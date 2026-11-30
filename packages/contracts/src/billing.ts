@@ -107,6 +107,16 @@ export const CREDIT_PACK_PRICE_CENTS = 1000
 
 export const MAX_CREDIT_PACKS_PER_PURCHASE = 100
 
+// What an organization buys for its reserve, in whole dollars at the same price as a workspace's
+// credit. The ceiling bounds one payment, not the reserve: a team buys again past it.
+export const ORGANIZATION_CREDIT_PACKS_USD = [50, 100, 250, 500] as const
+
+export const ORGANIZATION_CREDIT_DEFAULT_USD = 100
+
+export const ORGANIZATION_CREDIT_MIN_USD = 20
+
+export const ORGANIZATION_CREDIT_MAX_USD = 10_000
+
 // Monthly prices only, for the surfaces that quote a plain "per month" figure.
 export const ADDONS: Record<AddonKey, { priceCents: number }> = {
     linkedin_slot: { priceCents: PLAN_PRICES_CENTS.monthly.linkedin_slot },
