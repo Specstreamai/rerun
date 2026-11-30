@@ -485,6 +485,19 @@ describe('Boxes and the Chief of Staff on the account server', () => {
         await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'list_agents', {})).resolves.not.toHaveProperty('chiefOfStaff')
     })
 
+    it('names a picture worn as a sticker without carrying its base64', async () => {
+        const look = { eyes: 'round', mouth: 'smile', color: '#0f52ff' }
+        const fox = { ...look, sticker: { kind: 'emoji', emoji: '🦊' } }
+        const rows = [
+            { id: 'agent-photo', space_id: 'box-own', look: { ...look, sticker: { kind: 'image', src: `data:image/png;base64,${'A'.repeat(20000)}` } } },
+            { id: 'agent-fox', space_id: 'box-own', look: fox },
+        ]
+        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(table => (table === 'agents' ? { data: rows } : undefined)).client)
+
+        const { agents } = (await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'list_agents', {})) as { agents: { look: unknown }[] }
+        expect(agents.map(agent => agent.look)).toEqual([{ ...look, sticker: { kind: 'image' } }, fox])
+    })
+
     it('hands a name it does not know to the next family', async () => {
         await dispatchAccountTool(member, 'list_memories', { agentId: 'agent-open' })
         expect(dispatchKnowledgeTool).toHaveBeenCalledWith(member, 'list_memories', { agentId: 'agent-open' })

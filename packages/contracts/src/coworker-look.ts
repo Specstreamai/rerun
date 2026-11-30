@@ -18,11 +18,28 @@ export const COWORKER_MATERIALS = ['classic', 'fluffy', 'plush', 'felt', 'knit',
 // Any colour, the palette's or one picked freely, as `#rrggbb`, kept in lower case.
 const coworkerColorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/).toLowerCase()
 
+export const COWORKER_STICKER_SIZE = 64
+export const COWORKER_STICKER_MAX_CHARS = 24000
+// A single emoji and nothing else: a flag, a keycap, or pictographs joined by ZWJ, each with its
+// presentation or skin tone, and the tags of a subdivision flag. A regex and not Intl.Segmenter,
+// which Hermes lacks: the mobile app parses this schema too.
+export const STICKER_EMOJI_PATTERN = /^(?:\p{Regional_Indicator}{1,2}|[#*0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}[\uFE0F\p{Emoji_Modifier}]?(?:\u200D\p{Extended_Pictographic}[\uFE0F\p{Emoji_Modifier}]?)*[\u{E0020}-\u{E007E}]*\u{E007F}?)$/u
+
+// What is printed on the top of a coworker's block on the board. An icon is named in the pack of the
+// install that saved it (Nucleo on Rerun Cloud, lucide self-hosted): a name it does not know draws nothing.
+export const coworkerStickerSchema = z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('icon'), icon: z.string().regex(/^[A-Za-z0-9]{1,64}$/) }),
+    z.object({ kind: z.literal('emoji'), emoji: z.string().min(1).max(32).regex(STICKER_EMOJI_PATTERN) }),
+    z.object({ kind: z.literal('image'), src: z.string().max(COWORKER_STICKER_MAX_CHARS).regex(/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/) }),
+])
+export type CoworkerSticker = z.infer<typeof coworkerStickerSchema>
+
 export const coworkerLookSchema = z.object({
     eyes: z.enum(COWORKER_EYES),
     mouth: z.enum(COWORKER_MOUTHS),
     color: coworkerColorSchema,
     material: z.enum(COWORKER_MATERIALS).optional(),
+    sticker: coworkerStickerSchema.optional(),
 })
 export type CoworkerLook = z.infer<typeof coworkerLookSchema>
 

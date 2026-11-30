@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONVERSATION_TOOL_DEFS } from './conversation-tools'
 import { KNOWLEDGE_TOOL_DEFS, MAX_MEMORY_CHARS } from './knowledge-tools'
@@ -203,8 +203,19 @@ const AGENT_TOOL_DEFS = [
                 setup: SETUP_PROPERTY,
                 look: {
                     type: ['object', 'null'],
-                    description: `How its buddy looks on the board and everywhere else: the colour of its top, its eyes, its mouth and the material its block is made of (classic, the default, is the plain block). Pass null to give it back the look drawn from its id. The color is any #rrggbb; the palette offers ${COWORKER_PALETTE.join(', ')}. Avoid amber, red and cyan: on the board the whole block takes them while it works, breaks or waits.`,
-                    properties: { eyes: { type: 'string', enum: [...COWORKER_EYES] }, mouth: { type: 'string', enum: [...COWORKER_MOUTHS] }, color: { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' }, material: { type: 'string', enum: [...COWORKER_MATERIALS] } },
+                    description: `How its buddy looks on the board and everywhere else: the colour of its top, its eyes, its mouth and the material its block is made of (classic, the default, is the plain block), and the sticker printed on its top on the board. Pass null to give it back the look drawn from its id. The color is any #rrggbb; the palette offers ${COWORKER_PALETTE.join(', ')}. Avoid amber, red and cyan: on the board the whole block takes them while it works, breaks or waits.`,
+                    properties: {
+                        eyes: { type: 'string', enum: [...COWORKER_EYES] },
+                        mouth: { type: 'string', enum: [...COWORKER_MOUTHS] },
+                        color: { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' },
+                        material: { type: 'string', enum: [...COWORKER_MATERIALS] },
+                        sticker: {
+                            type: ['object', 'null'],
+                            description: `Leave it out to keep the sticker it wears, null to take it off. { kind: "icon", icon } names an icon of the app's pack (PascalCase, "Rocket"; a name the pack does not know prints nothing), { kind: "emoji", emoji } holds a single emoji, { kind: "image", src } a PNG data URL of ${COWORKER_STICKER_SIZE}×${COWORKER_STICKER_SIZE} pixels, ${COWORKER_STICKER_MAX_CHARS} characters at most. list_agents shows a picture as { kind: "image" } without its src: sent back as it is, it keeps that picture.`,
+                            properties: { kind: { type: 'string', enum: ['icon', 'emoji', 'image'] }, icon: { type: 'string' }, emoji: { type: 'string' }, src: { type: 'string' } },
+                            required: ['kind'],
+                        },
+                    },
                     required: ['eyes', 'mouth', 'color'],
                 },
             },

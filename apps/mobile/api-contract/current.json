@@ -1207,6 +1207,70 @@
                                                             "flat"
                                                         ],
                                                         "type": "string"
+                                                    },
+                                                    "sticker": {
+                                                        "oneOf": [
+                                                            {
+                                                                "properties": {
+                                                                    "icon": {
+                                                                        "pattern": "^[A-Za-z0-9]{1,64}$",
+                                                                        "type": "string"
+                                                                    },
+                                                                    "kind": {
+                                                                        "enum": [
+                                                                            "icon"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind",
+                                                                    "icon"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            {
+                                                                "properties": {
+                                                                    "emoji": {
+                                                                        "maxLength": 32,
+                                                                        "minLength": 1,
+                                                                        "pattern": "^(?:\\p{Regional_Indicator}{1,2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?(?:\\u200D\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?)*[\\u{E0020}-\\u{E007E}]*\\u{E007F}?)$",
+                                                                        "type": "string"
+                                                                    },
+                                                                    "kind": {
+                                                                        "enum": [
+                                                                            "emoji"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind",
+                                                                    "emoji"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            {
+                                                                "properties": {
+                                                                    "kind": {
+                                                                        "enum": [
+                                                                            "image"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    },
+                                                                    "src": {
+                                                                        "maxLength": 24000,
+                                                                        "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$",
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind",
+                                                                    "src"
+                                                                ],
+                                                                "type": "object"
+                                                            }
+                                                        ]
                                                     }
                                                 },
                                                 "required": [
@@ -1335,6 +1399,70 @@
                                                     "flat"
                                                 ],
                                                 "type": "string"
+                                            },
+                                            "sticker": {
+                                                "oneOf": [
+                                                    {
+                                                        "properties": {
+                                                            "icon": {
+                                                                "pattern": "^[A-Za-z0-9]{1,64}$",
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "icon"
+                                                                ],
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "kind",
+                                                            "icon"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "emoji": {
+                                                                "maxLength": 32,
+                                                                "minLength": 1,
+                                                                "pattern": "^(?:\\p{Regional_Indicator}{1,2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?(?:\\u200D\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?)*[\\u{E0020}-\\u{E007E}]*\\u{E007F}?)$",
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "emoji"
+                                                                ],
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "kind",
+                                                            "emoji"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "image"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "src": {
+                                                                "maxLength": 24000,
+                                                                "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$",
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "kind",
+                                                            "src"
+                                                        ],
+                                                        "type": "object"
+                                                    }
+                                                ]
                                             }
                                         },
                                         "required": [
@@ -1701,6 +1829,70 @@
                                                                 "flat"
                                                             ],
                                                             "type": "string"
+                                                        },
+                                                        "sticker": {
+                                                            "oneOf": [
+                                                                {
+                                                                    "properties": {
+                                                                        "icon": {
+                                                                            "pattern": "^[A-Za-z0-9]{1,64}$",
+                                                                            "type": "string"
+                                                                        },
+                                                                        "kind": {
+                                                                            "enum": [
+                                                                                "icon"
+                                                                            ],
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "kind",
+                                                                        "icon"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                {
+                                                                    "properties": {
+                                                                        "emoji": {
+                                                                            "maxLength": 32,
+                                                                            "minLength": 1,
+                                                                            "pattern": "^(?:\\p{Regional_Indicator}{1,2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?(?:\\u200D\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?)*[\\u{E0020}-\\u{E007E}]*\\u{E007F}?)$",
+                                                                            "type": "string"
+                                                                        },
+                                                                        "kind": {
+                                                                            "enum": [
+                                                                                "emoji"
+                                                                            ],
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "kind",
+                                                                        "emoji"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                {
+                                                                    "properties": {
+                                                                        "kind": {
+                                                                            "enum": [
+                                                                                "image"
+                                                                            ],
+                                                                            "type": "string"
+                                                                        },
+                                                                        "src": {
+                                                                            "maxLength": 24000,
+                                                                            "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$",
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "kind",
+                                                                        "src"
+                                                                    ],
+                                                                    "type": "object"
+                                                                }
+                                                            ]
                                                         }
                                                     },
                                                     "required": [
@@ -2213,6 +2405,70 @@
                                                     "flat"
                                                 ],
                                                 "type": "string"
+                                            },
+                                            "sticker": {
+                                                "oneOf": [
+                                                    {
+                                                        "properties": {
+                                                            "icon": {
+                                                                "pattern": "^[A-Za-z0-9]{1,64}$",
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "icon"
+                                                                ],
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "kind",
+                                                            "icon"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "emoji": {
+                                                                "maxLength": 32,
+                                                                "minLength": 1,
+                                                                "pattern": "^(?:\\p{Regional_Indicator}{1,2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?(?:\\u200D\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?)*[\\u{E0020}-\\u{E007E}]*\\u{E007F}?)$",
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "emoji"
+                                                                ],
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "kind",
+                                                            "emoji"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    {
+                                                        "properties": {
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "image"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "src": {
+                                                                "maxLength": 24000,
+                                                                "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$",
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "kind",
+                                                            "src"
+                                                        ],
+                                                        "type": "object"
+                                                    }
+                                                ]
                                             }
                                         },
                                         "required": [

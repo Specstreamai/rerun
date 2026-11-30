@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { patchAgent } from '@/lib/engine/client'
 
-import { renameAgent, setAgentLook } from './agent.service'
+import { readAgentLook, renameAgent, setAgentLook } from './agent.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
 
@@ -12,7 +12,7 @@ vi.mock('@/lib/engine/client')
 vi.mock('@/lib/triggers/webhook', () => ({ MAX_TRIGGER_BODY_BYTES: 1, triggerWebhookUrl: vi.fn(async () => 'https://hook') }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ NoEngineError: class NoEngineError extends Error {}, getWorkspaceConnection: vi.fn() }))
-vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), renameAgent: vi.fn(), setAgentLook: vi.fn() }))
+vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), readAgentLook: vi.fn(), renameAgent: vi.fn(), setAgentLook: vi.fn() }))
 vi.mock('./agent-setup.service', () => ({ installServiceSlugs: vi.fn() }))
 vi.mock('./services.service', () => ({ listCatalogServices: vi.fn(), listInstalledServices: vi.fn(), searchCatalogServices: vi.fn(), uninstallService: vi.fn() }))
 vi.mock('./mcp-knowledge.service', () => ({ dispatchKnowledgeTool: vi.fn() }))
@@ -58,6 +58,53 @@ describe('update_agent, the look of a coworker', () => {
 
         expect(renameAgent).not.toHaveBeenCalled()
         expect(setAgentLook).not.toHaveBeenCalled()
+    })
+
+    it.each([
+        ['an icon', { kind: 'icon', icon: 'ChartBarTrendUp' }],
+        ['an emoji', { kind: 'emoji', emoji: '🦊' }],
+        ['a picture', { kind: 'image', src: 'data:image/png;base64,iVBORw0KGgo=' }],
+    ])('prints %s on it', async (_, sticker) => {
+        await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker } })
+
+        expect(setAgentLook).toHaveBeenCalledWith('agent-own', { ...LOOK, sticker })
+    })
+
+    it('refuses a sticker it cannot print', async () => {
+        await expect(dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker: { kind: 'emoji', emoji: 'hi' } } })).rejects.toThrow(/sticker left out/)
+        await expect(dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker: { kind: 'emoji', emoji: '🦊 hello world' } } })).rejects.toThrow(/sticker left out/)
+        await expect(dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker: { kind: 'image', src: 'data:image/svg+xml;base64,PHN2Zz4=' } } })).rejects.toThrow(/sticker left out/)
+        await expect(dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker: { kind: 'icon', icon: '../evil' } } })).rejects.toThrow(/sticker left out/)
+
+        expect(setAgentLook).not.toHaveBeenCalled()
+    })
+
+    describe('the sticker it already wears', () => {
+        const WORN = { kind: 'image', src: 'data:image/png;base64,iVBORw0KGgo=' } as const
+        beforeEach(() => {
+            vi.mocked(readAgentLook).mockResolvedValue({ ...LOOK, eyes: 'googly', mouth: 'smile', sticker: WORN })
+        })
+
+        it('keeps it when the look leaves the sticker out, or names the picture list_agents shows', async () => {
+            await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, color: '#00b862' } })
+            await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker: { kind: 'image' } } })
+
+            expect(vi.mocked(setAgentLook).mock.calls).toEqual([
+                ['agent-own', { ...LOOK, color: '#00b862', sticker: WORN }],
+                ['agent-own', { ...LOOK, sticker: WORN }],
+            ])
+        })
+
+        it('takes it off on null, and replaces it with the one sent', async () => {
+            await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker: null } })
+            await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', look: { ...LOOK, sticker: { kind: 'emoji', emoji: '🦊' } } })
+
+            expect(vi.mocked(setAgentLook).mock.calls).toEqual([
+                ['agent-own', LOOK],
+                ['agent-own', { ...LOOK, sticker: { kind: 'emoji', emoji: '🦊' } }],
+            ])
+            expect(readAgentLook).not.toHaveBeenCalled()
+        })
     })
 
     it('leaves the look alone when it is not named', async () => {

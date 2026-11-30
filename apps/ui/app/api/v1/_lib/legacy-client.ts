@@ -56,7 +56,8 @@ export function agentModelsForClient(req: Request, models: AgentModels): AgentMo
 // Both pairs are nullable already: an old build reads them as "follows the machine" and "not
 // resolved yet", which is what it can show without knowing the provider.
 export function agentViewForClient(req: Request, view: AgentView): AgentView {
-    const agent = clientReadsFreeColors(req) ? view.agent : withHashedColor(view.agent)
+    const drawn = withoutSticker(view.agent)
+    const agent = clientReadsFreeColors(req) ? drawn : withHashedColor(drawn)
     const dressed = agent === view.agent ? view : { ...view, agent }
     const unknownToLegacy = unknownTo(req)
     if (!unknownToLegacy || !dressed.detail) return dressed
@@ -114,8 +115,16 @@ function withHashedColor(agent: BoardAgent): BoardAgent {
     return { ...agent, look: { ...look, color: nearestHashedCoworkerColor(look.color) } }
 }
 
+// No build draws the sticker yet, and a picture is up to 24 KB per coworker on every list.
+function withoutSticker(agent: BoardAgent): BoardAgent {
+    if (!agent.look?.sticker) return agent
+    const { eyes, mouth, color, material } = agent.look
+    return { ...agent, look: { eyes, mouth, color, ...(material && { material }) } }
+}
+
 export function boardAgentsForClient(req: Request, agents: BoardAgent[]): BoardAgent[] {
-    return clientReadsFreeColors(req) ? agents : agents.map(withHashedColor)
+    const drawn = agents.map(withoutSticker)
+    return clientReadsFreeColors(req) ? drawn : drawn.map(withHashedColor)
 }
 
 // A reply quotes a passage in a block at the head of its text only since the builds these variables

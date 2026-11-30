@@ -1,6 +1,6 @@
-import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, coworkerLookSchema, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, isSetupAnswered, MAX_TEXT_WRITE_CHARS, providerSchema, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
+import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
 import { AccessDeniedError, assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, isAdminActor, keepVisible, manageableSpaceIds, spaceAccessMap, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
-import type { Database } from '@/app/api/database.types'
+import type { Database, Json } from '@/app/api/database.types'
 import {
     chat as engineChat,
     createSchedule as engineCreateSchedule,
@@ -59,7 +59,7 @@ import { slugify } from '@/lib/slugify'
 import { MAX_TRIGGER_BODY_BYTES, triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { changeAgentHandle, createAgent, deleteAgent, moveAgentToBox, renameAgent, setAgentLook } from './agent.service'
+import { changeAgentHandle, createAgent, deleteAgent, moveAgentToBox, readAgentLook, renameAgent, setAgentLook } from './agent.service'
 import { deleteBox, renameBox } from './box.service'
 import { declareService, installServiceSlugs } from './agent-setup.service'
 import { ensureSessionRow, resolveAgentTarget } from './chat.service'
@@ -321,10 +321,28 @@ function connectorView({ key, slug, name, label, status }: InstalledService) {
     return { key, slug, name, label, status }
 }
 
-function readLook(value: unknown) {
-    const parsed = coworkerLookSchema.nullable().safeParse(value)
-    if (!parsed.success) throw new Error(`look must be null or { eyes, mouth, color, material? } with eyes one of ${coworkerLookSchema.shape.eyes.options.join(', ')}; mouth one of ${coworkerLookSchema.shape.mouth.options.join(', ')}; color a #rrggbb hex such as ${COWORKER_PALETTE.join(', ')}; material one of ${coworkerLookSchema.shape.material.unwrap().options.join(', ')}.`)
-    return parsed.data
+// list_agents shows a picture without its base64: sent back as it is, it keeps the one worn.
+const namesPictureOnly = (sticker: unknown) => isRecord(sticker) && sticker.kind === 'image' && !('src' in sticker)
+
+// A look whose `sticker` is left out keeps the sticker the coworker wears; `null` takes it off.
+function readLook(value: unknown): { look: CoworkerLook | null; keepsSticker: boolean } {
+    const keepsSticker = isRecord(value) && (!('sticker' in value) || namesPictureOnly(value.sticker))
+    const sent = isRecord(value) && 'sticker' in value && (value.sticker === null || keepsSticker) ? Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'sticker')) : value
+    const parsed = coworkerLookSchema.nullable().safeParse(sent)
+    if (!parsed.success) throw new Error(`look must be null or { eyes, mouth, color, material?, sticker? } with eyes one of ${coworkerLookSchema.shape.eyes.options.join(', ')}; mouth one of ${coworkerLookSchema.shape.mouth.options.join(', ')}; color a #rrggbb hex such as ${COWORKER_PALETTE.join(', ')}; material one of ${coworkerLookSchema.shape.material.unwrap().options.join(', ')}; sticker left out to keep the one it wears, null to take it off, or { kind: 'icon', icon } with an icon name, { kind: 'emoji', emoji } with a single emoji, or { kind: 'image', src: 'data:image/png;base64,…' } of ${COWORKER_STICKER_SIZE}×${COWORKER_STICKER_SIZE} pixels, ${COWORKER_STICKER_MAX_CHARS} characters at most.`)
+    return { look: parsed.data, keepsSticker }
+}
+
+async function withWornSticker(agentId: string, { look, keepsSticker }: { look: CoworkerLook | null; keepsSticker: boolean }): Promise<CoworkerLook | null> {
+    if (!look || !keepsSticker) return look
+    const worn = (await readAgentLook(agentId))?.sticker
+    return worn ? { ...look, sticker: worn } : look
+}
+
+// A picture is up to 24,000 characters of base64: a tool result names it without carrying it.
+function lookForTools(stored: Json | null) {
+    const look = parseCoworkerLook(stored)
+    return look?.sticker?.kind === 'image' ? { ...look, sticker: { kind: 'image' as const } } : stored
 }
 
 async function listWorkspaceAgents(workspaceId: number, spaceId?: string) {
@@ -336,7 +354,7 @@ async function listWorkspaceAgents(workspaceId: number, spaceId?: string) {
         spaceId ? { workspace_id: workspaceId, space_id: spaceId } : { workspace_id: workspaceId, kind: 'coworker' },
         { column: 'created_at', ascending: false },
     )
-    return data ?? []
+    return (data ?? []).map(agent => ({ ...agent, look: lookForTools(agent.look) }))
 }
 
 type MemoryEntry = { content: string; kind?: string; tags?: string[] }
@@ -518,7 +536,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
             const newHandle = asString(args.handle)
             const renamed = newName ? await renameAgent(agentId, newName) : null
             const rehandled = newHandle ? await changeAgentHandle(agentId, newHandle) : null
-            if (look !== undefined) await setAgentLook(agentId, look)
+            if (look !== undefined) await setAgentLook(agentId, await withWornSticker(agentId, look))
 
             // Resolved only when asked for: resolveSpaceId falls back to the single Box of an
             // account that has one, so calling it blind would move the agent on every update.

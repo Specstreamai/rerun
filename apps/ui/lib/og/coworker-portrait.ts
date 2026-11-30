@@ -9,7 +9,7 @@ export const PORTRAIT_VERSION = '1'
 // Captured at 2x. A phone crops it to a circle of 64 points at most.
 export const PORTRAIT_SIZE = 128
 
-export type CoworkerPortrait = { kind: 'foreman' } | { kind: 'buddy'; look: Required<CoworkerLook> }
+export type CoworkerPortrait = { kind: 'foreman' } | { kind: 'buddy'; look: Required<Omit<CoworkerLook, 'sticker'>> }
 
 // The address names a look and nothing else: a phone downloads it signed out, so it can carry neither
 // the coworker's id nor its name, and every word of it comes from a closed list.

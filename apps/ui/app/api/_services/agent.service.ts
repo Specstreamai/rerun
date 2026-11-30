@@ -11,13 +11,13 @@ import {
     updateSchedule,
 } from '@/lib/engine/client'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
-import { agentKindPolicy, FOREMAN_AGENT_ID, type CoworkerLook } from '@rerun/contracts'
+import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
 import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
 import type { GridPosition } from '@/lib/board/types'
 import { coworkerLanguageFor } from '@/app/api/_services/coworker-language.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { sanitizeIdentifier } from '@/lib/utils'
 import { duplicateAgentName } from '@/lib/copy-name'
 import { PLAN_LIMIT_REASON, hasFreeAgentSlot } from './capacity.service'
@@ -425,6 +425,11 @@ export async function renameAgent(id: string, newName: string) {
 export async function setAgentLook(id: string, look: CoworkerLook | null) {
     const { error } = await createServiceRoleClient().from('agents').update<Database['public']['Tables']['agents']['Update']>({ look }).eq('id', id)
     if (error) throw new Error(`Failed to set the look of agent: ${error.message}`)
+}
+
+export async function readAgentLook(id: string): Promise<CoworkerLook | null> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'agents', ['look'] as const, { id })
+    return parseCoworkerLook(data?.look)
 }
 
 // A handle that no longer follows the name, set on purpose. The engine rewrites the `@oldHandle`

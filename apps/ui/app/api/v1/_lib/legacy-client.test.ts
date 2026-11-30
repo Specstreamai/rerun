@@ -271,10 +271,20 @@ describe('boardAgentsForClient', () => {
     it('hands a free colour as it is from the build named for its platform', () => {
         vi.stubEnv('MOBILE_IOS_FREE_COLOR_BUILD', '52')
         vi.stubEnv('MOBILE_ANDROID_FREE_COLOR_BUILD', '19')
-        expect(boardAgentsForClient(request('ios/1.1.0 (52)'), agents)).toBe(agents)
-        expect(boardAgentsForClient(request('android/1.1.0 (19)'), agents)).toBe(agents)
+        expect(boardAgentsForClient(request('ios/1.1.0 (52)'), agents)).toEqual(agents)
+        expect(boardAgentsForClient(request('android/1.1.0 (19)'), agents)).toEqual(agents)
         expect(agentViewForClient(request('ios/1.1.0 (52)'), { ...agentView, agent: orange }).agent.look?.color).toBe('#ff7a00')
         expect(boardAgentsForClient(request('ios/1.0.9 (51)'), agents)[0].look?.color).toBe('#f0127f')
+    })
+
+    it('leaves the sticker out for every build, none of them draws it', () => {
+        vi.stubEnv('MOBILE_IOS_FREE_COLOR_BUILD', '52')
+        const pictured: BoardAgent = { ...orange, look: { ...orange.look!, sticker: { kind: 'image', src: 'data:image/png;base64,iVBORw0KGgo=' } } }
+        for (const client of ['ios/1.1.0 (52)', 'ios/1.0.9 (51)']) {
+            expect(boardAgentsForClient(request(client), [pictured])[0].look).not.toHaveProperty('sticker')
+            expect(agentViewForClient(request(client), { ...agentView, agent: pictured }).agent.look).not.toHaveProperty('sticker')
+        }
+        expect(boardAgentsForClient(request('ios/1.1.0 (52)'), [pictured])[0].look).toEqual(orange.look)
     })
 })
 
