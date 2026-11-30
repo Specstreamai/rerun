@@ -2324,10 +2324,15 @@ export type Database = {
       }
       organizations: {
         Row: {
+          billing: string
           billing_url: string | null
+          cancel_at: string | null
           color: string | null
           created_at: string
+          current_period_end: string | null
+          deletion_notice_at: string | null
           docs_url: string | null
+          ended_at: string | null
           icon_url: string | null
           id: string
           max_workspaces: number
@@ -2336,15 +2341,24 @@ export type Database = {
           slug: string
           status: string
           stripe_customer_id: string | null
+          stripe_subscription_id: string | null
+          subscription_status: string | null
           support_email: string | null
+          terms_accepted_at: string | null
           terms_url: string | null
+          terms_version: string | null
           updated_at: string
         }
         Insert: {
+          billing?: string
           billing_url?: string | null
+          cancel_at?: string | null
           color?: string | null
           created_at?: string
+          current_period_end?: string | null
+          deletion_notice_at?: string | null
           docs_url?: string | null
+          ended_at?: string | null
           icon_url?: string | null
           id?: string
           max_workspaces?: number
@@ -2353,15 +2367,24 @@ export type Database = {
           slug: string
           status?: string
           stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          subscription_status?: string | null
           support_email?: string | null
+          terms_accepted_at?: string | null
           terms_url?: string | null
+          terms_version?: string | null
           updated_at?: string
         }
         Update: {
+          billing?: string
           billing_url?: string | null
+          cancel_at?: string | null
           color?: string | null
           created_at?: string
+          current_period_end?: string | null
+          deletion_notice_at?: string | null
           docs_url?: string | null
+          ended_at?: string | null
           icon_url?: string | null
           id?: string
           max_workspaces?: number
@@ -2370,8 +2393,12 @@ export type Database = {
           slug?: string
           status?: string
           stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          subscription_status?: string | null
           support_email?: string | null
+          terms_accepted_at?: string | null
           terms_url?: string | null
+          terms_version?: string | null
           updated_at?: string
         }
         Relationships: []
