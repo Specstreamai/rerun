@@ -76,9 +76,13 @@ chat = "summary"
 model = "opus-5-5-1m"
 linear_comment = true
 prompt = """
-Lis {{issue.file}}, {{run.dir}}/design.md et le diff du workspace (GetWorkspaceDiff). Ne crée ni commit, ni push, ni pull request.
-Résume pour la personne qui merge : la feature, ce qui a été construit, comment c'est testé. Court, en français.
-Si le travail est une stack de PRs, ouvre sur GitHub chaque PR et la page de la stack (`open <url>`).
+Fais-moi un résumé de tout ce qui a été fait dans ce workspace : lis le ticket {{issue.file}}, {{run.dir}}/design.md
+et le diff (GetWorkspaceDiff).
+Ne crée ni commit, ni push, ni pull request : c'est moi qui ouvre la PR.
+Écris un résumé pour pouvoir relire et merger : la feature, ce qui a été construit et comment,
+comment c'est testé, et ce qu'il reste à vérifier avant de merger.
+Sois clair, concis, point par point.
+Si le travail est une stack de PRs, ouvre-la dans ce workspace.
 """
 
 [[steps]]
