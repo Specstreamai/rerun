@@ -172,6 +172,10 @@
         "newChat": "צ'אט חדש",
         "newConversation": "שיחה חדשה",
         "newThread": "שרשור חדש",
+        "rename": "שינוי שם",
+        "renameConversation": "לשנות את שם השיחה",
+        "renameFailed": "לא ניתן לשנות את השם",
+        "save": "לשמור",
         "sections": {
             "needs-you": "מחכה לך",
             "new": "לא נקראו",

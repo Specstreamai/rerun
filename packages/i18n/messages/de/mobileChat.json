@@ -172,6 +172,10 @@
         "newChat": "Neuer Chat",
         "newConversation": "Neue Unterhaltung",
         "newThread": "Neuer Thread",
+        "rename": "Umbenennen",
+        "renameConversation": "Unterhaltung umbenennen",
+        "renameFailed": "Umbenennen fehlgeschlagen",
+        "save": "Speichern",
         "sections": {
             "needs-you": "Braucht dich",
             "new": "Ungelesen",

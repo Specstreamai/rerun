@@ -152,10 +152,12 @@ type ChatHeaderProps = {
     onNewSession: () => void
     // Closes the thread on screen: its page leaves the row. General and the draft have none.
     onCloseSession?: () => void
+    // Renames the thread on screen. General and the draft have none.
+    onRenameSession?: () => void
     onOpenDetails?: () => void
 }
 
-export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, onBack, onSelect, onNewSession, onCloseSession, onOpenDetails }: ChatHeaderProps) {
+export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, onBack, onSelect, onNewSession, onCloseSession, onRenameSession, onOpenDetails }: ChatHeaderProps) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const insets = useSafeAreaInsets()
@@ -235,9 +237,10 @@ export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, on
                         <MenuItem label={untitled} icon="plus" onPress={onNewSession} disabled={!activeId} />
                         {general && <MenuToggle label={t('general')} icon="messages-square" isOn={activeId === general.id} onChange={() => onSelect(general.id)} />}
                         {listed.length > 0 && <ConversationsMenu sessions={listed} activeId={activeId} threaded={Boolean(general)} onSelect={onSelect} />}
-                        {onCloseSession && (
+                        {(onRenameSession || onCloseSession) && (
                             <MenuSection>
-                                <MenuItem label={t('closeConversation')} icon="x" onPress={onCloseSession} />
+                                {onRenameSession && <MenuItem label={t('rename')} icon="pencil" onPress={onRenameSession} />}
+                                {onCloseSession && <MenuItem label={t('closeConversation')} icon="x" onPress={onCloseSession} />}
                             </MenuSection>
                         )}
                     </NativeMenu>

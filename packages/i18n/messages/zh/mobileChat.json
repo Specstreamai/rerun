@@ -172,6 +172,10 @@
         "newChat": "新聊天",
         "newConversation": "新对话",
         "newThread": "新话题",
+        "rename": "重命名",
+        "renameConversation": "重命名对话",
+        "renameFailed": "无法重命名",
+        "save": "保存",
         "sections": {
             "needs-you": "需要您处理",
             "new": "未读",

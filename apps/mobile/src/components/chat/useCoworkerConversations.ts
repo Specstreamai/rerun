@@ -9,7 +9,7 @@ import { coworkerScreenPart } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
 
 // `fresh`: the hub sent this list since the screen opened, not earlier in the launch nor on a past visit.
-type LiveConversations = { conversations: Conversation[]; loaded: boolean; fresh: boolean; reload: () => void }
+type LiveConversations = { conversations: Conversation[]; loaded: boolean; fresh: boolean; reload: () => Promise<unknown> }
 
 const NONE: Conversation[] = []
 

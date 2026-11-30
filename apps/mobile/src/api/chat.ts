@@ -34,6 +34,10 @@ export async function stopConversation(caller: Caller, sessionId: string): Promi
     await hub(mobileApi.stopConversation, { ...caller, params: { id: sessionId } })
 }
 
+export async function renameConversation(caller: Caller, sessionId: string, title: string): Promise<void> {
+    await hub(mobileApi.renameConversation, { ...caller, params: { id: sessionId }, body: { title } })
+}
+
 // The notification the conversation waited on was read: it goes back to idle.
 export async function acknowledgeAlert(caller: Caller, sessionId: string): Promise<void> {
     await hub(mobileApi.acknowledgeConversation, { ...caller, params: { id: sessionId } })

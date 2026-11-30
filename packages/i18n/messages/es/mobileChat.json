@@ -172,6 +172,10 @@
         "newChat": "Nuevo chat",
         "newConversation": "Nueva conversación",
         "newThread": "Nuevo hilo",
+        "rename": "Renombrar",
+        "renameConversation": "Renombrar conversación",
+        "renameFailed": "No se pudo renombrar",
+        "save": "Guardar",
         "sections": {
             "needs-you": "Te necesita",
             "new": "Sin leer",

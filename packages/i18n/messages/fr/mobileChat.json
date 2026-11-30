@@ -172,6 +172,10 @@
         "newChat": "Nouvelle discussion",
         "newConversation": "Nouvelle conversation",
         "newThread": "Nouveau fil",
+        "rename": "Renommer",
+        "renameConversation": "Renommer la conversation",
+        "renameFailed": "Impossible de renommer",
+        "save": "Enregistrer",
         "sections": {
             "needs-you": "Vous attend",
             "new": "Non lues",

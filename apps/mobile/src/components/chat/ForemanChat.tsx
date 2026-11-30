@@ -31,6 +31,7 @@ import { ConversationPager } from './ConversationPager'
 import { BLUR_ABOVE_FOOTER, ConversationPane, type ChatCoworker } from './ConversationPane'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { generalThreadsOf } from './threads/general-threads'
+import { useConversationRename } from './useConversationRename'
 import { useForemanConversations } from './useCoworkerConversations'
 import { ResumeChatPill } from './ResumeChatPill'
 import { useOpenChats } from './useOpenChats'
@@ -95,7 +96,9 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const [surface, setSurface] = useState<SurfaceState>(kept?.surface ?? 'loading')
     const [greetOwed, setGreetOwed] = useState(false)
     const [attempt, setAttempt] = useState(0)
-    const { conversations, loaded: conversationsLoaded, reload: loadConversations } = useForemanConversations()
+    const { conversations: listed, loaded: conversationsLoaded, reload: loadConversations } = useForemanConversations()
+    const { titled, rename } = useConversationRename(loadConversations)
+    const conversations = useMemo(() => listed.map(titled), [listed, titled])
     const [draftKey, setDraftKey] = useState(() => `new-${Date.now()}`)
     const [bornKeys, setBornKeys] = useState<Record<string, string>>({})
     const [activeId, setActiveId] = useState(opensGeneral ? GENERAL_PAGE_ID : sessionId)
@@ -299,7 +302,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                     }}
                 />
             )}
-            <ChatHeader coworker={foreman} tabs={surface === 'engine' ? tabs : []} activeId={shownId ?? undefined} progress={progress} allSessions={surface === 'engine' ? allTabs : []} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onOpenDetails={surface === 'engine' ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined} />
+            <ChatHeader coworker={foreman} tabs={surface === 'engine' ? tabs : []} activeId={shownId ?? undefined} progress={progress} allSessions={surface === 'engine' ? allTabs : []} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, conversations.find(conversation => conversation.id === closableId)?.title ?? null) : undefined} onOpenDetails={surface === 'engine' ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined} />
         </View>
     )
 }

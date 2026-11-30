@@ -172,6 +172,10 @@
         "newChat": "새 채팅",
         "newConversation": "새 대화",
         "newThread": "새 스레드",
+        "rename": "이름 바꾸기",
+        "renameConversation": "대화 이름 바꾸기",
+        "renameFailed": "이름을 바꾸지 못했어요",
+        "save": "저장",
         "sections": {
             "needs-you": "확인 필요",
             "new": "읽지 않음",

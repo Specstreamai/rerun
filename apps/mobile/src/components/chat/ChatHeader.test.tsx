@@ -56,7 +56,7 @@ describeOnIos('the chat header pill', () => {
 })
 
 describe('the conversations menu', () => {
-    const renderMenu = (onCloseSession?: () => void) => render(<ChatHeader coworker={coworker} tabs={tabs} activeId="t" progress={{ value: 1 } as never} allSessions={tabs} onBack={() => {}} onSelect={() => {}} onNewSession={() => {}} onCloseSession={onCloseSession} />)
+    const renderMenu = (onCloseSession?: () => void, onRenameSession?: () => void) => render(<ChatHeader coworker={coworker} tabs={tabs} activeId="t" progress={{ value: 1 } as never} allSessions={tabs} onBack={() => {}} onSelect={() => {}} onNewSession={() => {}} onCloseSession={onCloseSession} onRenameSession={onRenameSession} />)
 
     it('closes the thread on screen', async () => {
         const close = jest.fn()
@@ -68,5 +68,19 @@ describe('the conversations menu', () => {
     it('closes nothing on General nor on the draft', async () => {
         await renderMenu()
         expect(screen.queryByText('Close conversation')).toBeNull()
+    })
+
+    it('renames the thread on screen from the row above Close', async () => {
+        const rename = jest.fn()
+        await renderMenu(() => {}, rename)
+        const rows = screen.getAllByText(/^(Rename|Close conversation)$/).map(row => row.props.children)
+        expect(rows).toEqual(['Rename', 'Close conversation'])
+        await fireEvent.press(screen.getByText('Rename'))
+        expect(rename).toHaveBeenCalledTimes(1)
+    })
+
+    it('renames nothing on General nor on the draft', async () => {
+        await renderMenu()
+        expect(screen.queryByText('Rename')).toBeNull()
     })
 })

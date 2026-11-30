@@ -20,6 +20,7 @@ const SYSTEM_SYMBOLS = {
     info: 'info.circle',
     plus: 'plus',
     'square-pen': 'square.and.pencil',
+    pencil: 'pencil',
     'messages-square': 'bubble.left.and.bubble.right',
     settings: 'gearshape',
     'message-circle': 'bubble.left',

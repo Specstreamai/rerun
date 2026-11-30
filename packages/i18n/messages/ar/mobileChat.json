@@ -172,6 +172,10 @@
         "newChat": "محادثة جديدة",
         "newConversation": "محادثة جديدة",
         "newThread": "سلسلة جديدة",
+        "rename": "إعادة تسمية",
+        "renameConversation": "إعادة تسمية المحادثة",
+        "renameFailed": "تعذّرت إعادة التسمية",
+        "save": "حفظ",
         "sections": {
             "needs-you": "بانتظارك",
             "new": "غير مقروءة",

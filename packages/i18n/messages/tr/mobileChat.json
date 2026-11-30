@@ -172,6 +172,10 @@
         "newChat": "Yeni sohbet",
         "newConversation": "Yeni sohbet",
         "newThread": "Yeni konu",
+        "rename": "Yeniden adlandır",
+        "renameConversation": "Sohbeti yeniden adlandır",
+        "renameFailed": "Yeniden adlandırılamadı",
+        "save": "Kaydet",
         "sections": {
             "needs-you": "Sizi bekliyor",
             "new": "Okunmamış",
