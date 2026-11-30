@@ -50,7 +50,8 @@ export function RoundButton({ symbol, label, onPress, tone = 'muted', disabled: 
 
 const COMMAND_ICONS = { '@': 'users', '/': 'book', '#': 'monitor' } as const
 
-export function AttachMenu({ onPhotos, onCamera, onFiles, skills = [], onSkill, commands, disabled = false }: { onPhotos: () => void; onCamera: () => void; onFiles: () => void; skills?: SkillSummary[]; onSkill?: (slug: string) => void; commands?: { triggers: readonly MentionTrigger[]; onPick: (trigger: MentionTrigger) => void }; disabled?: boolean }) {
+// `onSide`: the web's `/btw`, a quick question answered on the side while the coworker keeps working.
+export function AttachMenu({ onPhotos, onCamera, onFiles, skills = [], onSkill, commands, onSide, disabled = false }: { onPhotos: () => void; onCamera: () => void; onFiles: () => void; skills?: SkillSummary[]; onSkill?: (slug: string) => void; commands?: { triggers: readonly MentionTrigger[]; onPick: (trigger: MentionTrigger) => void }; onSide?: () => void; disabled?: boolean }) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.composer')
     const trigger = (
@@ -74,6 +75,11 @@ export function AttachMenu({ onPhotos, onCamera, onFiles, skills = [], onSkill, 
                             <MenuItem key={skill.slug} label={skill.name} onPress={() => onSkill(skill.slug)} />
                         ))}
                     </SubMenu>
+                )}
+                {onSide && (
+                    <MenuSection>
+                        <MenuItem label={t('commands.side.menuLabel')} subtitle={t('commands.side.description')} icon="message-circle-question-fill" onPress={onSide} />
+                    </MenuSection>
                 )}
                 {commands && commands.triggers.length > 0 && (
                     <MenuSection>

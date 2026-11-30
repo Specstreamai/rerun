@@ -26,6 +26,7 @@ import { useMessageActions } from '@/chat/useMessageActions'
 import { useMessageTimes } from '@/chat/useMessageTimes'
 import { useMessageFeedback } from '@/chat/useMessageFeedback'
 import { useQueuedMessage } from '@/chat/useQueuedMessage'
+import { useSideQuestion } from '@/chat/useSideQuestion'
 import { useSkillProposals } from '@/chat/useSkillProposals'
 import { cachedBoard } from '@/data/local-cache'
 import { useMentionComputers } from '@/data/useMentionComputers'
@@ -60,6 +61,7 @@ import { RISE_IN, ScrollToEndButton, SINK_OUT } from './ScrollToEndButton'
 import { replacesComposer } from './hitl/registry'
 import { HITL_WIDGETS } from './hitl/widgets'
 import { foremanMention, mentionAgentsOf, type MentionTrigger } from './mentions'
+import { SideQuestionCard, SideQuestionStrip } from './SideQuestionCard'
 import { runPhase, stepGroupShowsActivity } from './run-phase'
 import { RunStatus } from './RunStatus'
 import { ChatScreen } from './screen/ChatScreen'
@@ -137,6 +139,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const tc = useTranslations('mobileCommon.errors')
     const tComposer = useTranslations('mobileChat.composer')
     const tQuote = useTranslations('mobileChat.quote')
+    const tSide = useTranslations('mobileChat.side')
     const scroll = useRef<ScrollViewInstance>(null)
     // The transcript a conversation opens on is shown already at its end; only what comes after scrolls.
     const shownTranscript = useRef(false)
@@ -145,6 +148,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const enqueueRef = useRef<(text: string, behindRunId: string | null) => void>(() => {})
     const chat = useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt: updatedAt, onScreen, onSessionCreated, onRefused: (text, behindRunId) => enqueueRef.current(text, behindRunId) })
     const queue = useQueuedMessage(`${coworker.id}-${chat.sessionId ?? 'new'}`)
+    const side = useSideQuestion(caller, { kind: coworker.kind, agentId: coworker.id }, chat.sessionId)
     const proposals = useSkillProposals(coworker.kind === 'coworker' ? chat.sessionId : null, chat.busy)
     // A decision lifts the wait the proposal raised on the session, as on the web.
     const statusChanged = useStableCallback(onStatusChange)
@@ -358,6 +362,13 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             if (message && (await messageActions.sendEdit(message))) setDraft('')
             return
         }
+        if (side.mode) {
+            if (!message) return
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+            setDraft('')
+            side.ask(message)
+            return
+        }
         if (!message && attachments.length === 0 && !quote) return
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
         if (caller) askForPushOnce(caller).catch(() => {})
@@ -469,7 +480,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         setQuote(null)
     }
     const transcript = { messages: chat.messages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open }
-    const placeholder = pending || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
+    const placeholder = pending || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 
     return (
         <QuoteReplyContext value={quoteReply}>
@@ -618,6 +629,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         ))}
                         {aboveComposer}
                         {replies.length > 0 && !draft && !queue.queued && <Suggestions items={replies} onPick={pickReply} />}
+                        {side.current && (
+                            <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
+                                <SideQuestionCard side={side.current} name={coworker.name} onClose={side.close} />
+                            </Animated.View>
+                        )}
                         {queue.queued && (
                             <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
                                 <QueuedMessagePill text={queue.queued.text} busy={chat.busy} pending={stopping} onSendNow={sendQueuedNow} onDiscard={queue.clear} />
@@ -627,9 +643,14 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             moving: it comes back in place once a block is answered, and only leaves with a slide. */}
                         {messageActions.editingId && <EditingBanner onCancel={cancelEdit} />}
                         {quote && !messageActions.editingId && !composerReplaced && <QuoteBanner quote={quote} onShowSource={() => showQuoteSource(quote)} onRemove={() => setQuote(null)} />}
+                        {side.mode && !composerReplaced && (
+                            <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
+                                <SideQuestionStrip name={coworker.name} onExit={side.exit} />
+                            </Animated.View>
+                        )}
                         {!composerReplaced && (
                             <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} canAttach={canAttach && !pending} voice={voice} autoFocus={!initialSessionId && onScreen} onScreen={onScreen} />
+                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} canAttach={canAttach && !pending} voice={voice} autoFocus={!initialSessionId && onScreen} onScreen={onScreen} side={messageActions.editingId ? undefined : side} />
                             </Animated.View>
                         )}
                     </View>

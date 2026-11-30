@@ -38,6 +38,10 @@
                 "menuLabel": "# 使用电脑",
                 "description": "让您的同事在已关联的电脑上工作",
                 "empty": "尚未关联电脑"
+            },
+            "side": {
+                "menuLabel": "/btw 顺便问一下",
+                "description": "快速提问，您的同事继续工作"
             }
         }
     },
@@ -255,6 +259,22 @@
         "remove": "移除排队消息",
         "sendNow": "立即发送",
         "sendNowStops": "立即发送，将停止当前运行"
+    },
+    "side": {
+        "strip": "{name} 继续工作 · 不会加入对话",
+        "exit": "返回普通消息",
+        "placeholder": "提问而不打断 {name}",
+        "badge": "顺便问",
+        "close": "关闭",
+        "answering": "{name} 正在回答…",
+        "footer": "不会加入对话",
+        "errors": {
+            "engineOutdated": "您工作区的机器暂时还不能顺便回答。它会自动更新，请稍后再试。",
+            "budget": "您的 {brand} 积分已用完，因此 {name} 无法回答。",
+            "planLimit": "此模型的套餐已达到使用上限。请选择其他模型后再问一次。",
+            "sessionNotFound": "此对话已不存在。请重新打开后再顺便提问。",
+            "failed": "{name} 无法回答。请重试。"
+        }
     },
     "runPhase": {
         "label": "{name}：{phase}",

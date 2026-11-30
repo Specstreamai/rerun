@@ -38,6 +38,10 @@
                 "menuLabel": "# Computer verwenden",
                 "description": "Lass deinen Coworker an einem verknüpften Computer arbeiten",
                 "empty": "Noch kein Computer verknüpft"
+            },
+            "side": {
+                "menuLabel": "/btw Nebenbei fragen",
+                "description": "Kurze Frage, dein Coworker arbeitet weiter"
             }
         }
     },
@@ -255,6 +259,22 @@
         "remove": "Wartende Nachricht entfernen",
         "sendNow": "Jetzt senden",
         "sendNowStops": "Jetzt senden, stoppt die laufende Ausführung"
+    },
+    "side": {
+        "strip": "{name} arbeitet weiter · nicht zur Unterhaltung hinzugefügt",
+        "exit": "Zurück zu einer normalen Nachricht",
+        "placeholder": "Frag, ohne {name} zu unterbrechen",
+        "badge": "Nebenbei",
+        "close": "Schließen",
+        "answering": "{name} antwortet…",
+        "footer": "Nicht zur Unterhaltung hinzugefügt",
+        "errors": {
+            "engineOutdated": "Die Maschine deines Workspace kann noch nicht nebenbei antworten. Sie aktualisiert sich von selbst, versuch es später noch einmal.",
+            "budget": "Dein {brand}-Guthaben ist aufgebraucht, daher konnte {name} nicht antworten.",
+            "planLimit": "Der Plan dieses Modells hat sein Nutzungslimit erreicht. Wähle ein anderes Modell und frag noch einmal.",
+            "sessionNotFound": "Diese Unterhaltung gibt es nicht mehr. Öffne sie erneut, um nebenbei zu fragen.",
+            "failed": "{name} konnte nicht antworten. Versuch es noch einmal."
+        }
     },
     "runPhase": {
         "label": "{name}: {phase}",

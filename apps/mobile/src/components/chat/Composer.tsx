@@ -1,4 +1,4 @@
-import { type SkillSummary } from '@rerun/contracts'
+import { SIDE_QUESTION_COMMAND, type SkillSummary } from '@rerun/contracts'
 import { type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef, useState } from 'react'
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -52,11 +52,15 @@ type ComposerProps = {
     // False while its page waits beside the one on screen. iOS draws no glass on a view set up off
     // screen, and never draws it later: the glass is laid again each time the composer comes on screen.
     onScreen?: boolean
+    // The web's `/btw`: from the + menu or typed at the start of the field, the composer asks on the side.
+    side?: { mode: boolean; enter: () => void }
     ref?: Ref<ComposerHandle>
 }
 
+const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
+
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], triggers = MENTION_TRIGGERS, autoFocus, onScreen = true, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], triggers = MENTION_TRIGGERS, autoFocus, onScreen = true, side, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
@@ -88,6 +92,16 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
         input.current?.setSelection(pendingCaret.current, pendingCaret.current)
         pendingCaret.current = null
     }, [value])
+
+    const changeText = (text: string) => {
+        if (side && !side.mode && SIDE_QUESTION_PREFIX.test(text)) {
+            side.enter()
+            onChangeText(text.replace(SIDE_QUESTION_PREFIX, ''))
+            return
+        }
+        onChangeText(text)
+    }
+    const onSide = side && !side.mode ? side.enter : undefined
 
     const write = (next: { text: string; caret: number }) => {
         pendingCaret.current = next.caret
@@ -173,7 +187,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                 )}
                 {expanded && attachments.length > 0 && <AttachmentStrip attachments={attachments} onRemove={uri => onAttachmentsChange(attachments.filter(attachment => attachment.uri !== uri))} />}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-                    {!expanded && canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} />}
+                    {!expanded && canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}
                     {recorder.status === 'idle' ? (
                         <View style={{ flex: 1 }}>
                             {/* A multiline input wraps its placeholder: this one stays on a single line, cut short. */}
@@ -182,7 +196,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                                     {placeholder}
                                 </Text>
                             )}
-                            <TextInput ref={input} value={value} onChangeText={onChangeText} onSelectionChange={event => setCaret(event.nativeEvent.selection.end)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} autoFocus={autoFocus} multiline accessibilityLabel={placeholder} testID="composer-input" style={[inputText, { minHeight: expanded ? 44 : CONTROL, maxHeight: 132, color: theme.foreground }]} />
+                            <TextInput ref={input} value={value} onChangeText={changeText} onSelectionChange={event => setCaret(event.nativeEvent.selection.end)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} autoFocus={autoFocus} multiline accessibilityLabel={placeholder} testID="composer-input" style={[inputText, { minHeight: expanded ? 44 : CONTROL, maxHeight: 132, color: theme.foreground }]} />
                         </View>
                     ) : (
                         <VoiceRecorderBar status={recorder.status} error={recorder.error} getLiveState={recorder.getLiveState} />
@@ -199,7 +213,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                             </>
                         ) : (
                             <>
-                                {canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} />}
+                                {canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}
                                 <View style={{ flex: 1 }} />
                                 {model && onOpenModel && <ModelChip model={model} onPress={onOpenModel} />}
                                 {actions}

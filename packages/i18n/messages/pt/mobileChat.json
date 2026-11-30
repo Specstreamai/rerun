@@ -38,6 +38,10 @@
                 "menuLabel": "# Usar um computador",
                 "description": "Deixe seu coworker trabalhar em um computador vinculado",
                 "empty": "Nenhum computador vinculado ainda"
+            },
+            "side": {
+                "menuLabel": "/btw Perguntar de passagem",
+                "description": "Pergunta rápida, seu coworker continua trabalhando"
             }
         }
     },
@@ -255,6 +259,22 @@
         "remove": "Remover mensagem da fila",
         "sendNow": "Enviar agora",
         "sendNowStops": "Enviar agora, interrompe a execução atual"
+    },
+    "side": {
+        "strip": "{name} continua trabalhando · não é adicionado à conversa",
+        "exit": "Voltar a uma mensagem normal",
+        "placeholder": "Pergunte sem parar {name}",
+        "badge": "De passagem",
+        "close": "Fechar",
+        "answering": "{name} está respondendo…",
+        "footer": "Não é adicionado à conversa",
+        "errors": {
+            "engineOutdated": "A máquina do seu workspace ainda não consegue responder de passagem. Ela se atualiza sozinha, tente mais tarde.",
+            "budget": "Seus créditos {brand} acabaram, então {name} não conseguiu responder.",
+            "planLimit": "O plano deste modelo atingiu o limite de uso. Escolha outro modelo e pergunte de novo.",
+            "sessionNotFound": "Esta conversa não existe mais. Abra-a de novo para perguntar de passagem.",
+            "failed": "{name} não conseguiu responder. Tente de novo."
+        }
     },
     "runPhase": {
         "label": "{name}: {phase}",

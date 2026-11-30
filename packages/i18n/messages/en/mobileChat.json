@@ -38,6 +38,10 @@
                 "menuLabel": "# Use a computer",
                 "description": "Let your coworker work on a linked computer",
                 "empty": "No computer linked yet"
+            },
+            "side": {
+                "menuLabel": "/btw Ask on the side",
+                "description": "Quick question, your coworker keeps working"
             }
         }
     },
@@ -256,6 +260,22 @@
         "sendNow": "Send now",
         "sendNowStops": "Send now, stops the current run"
     },
+    "side": {
+        "strip": "{name} keeps working · not added to the conversation",
+        "exit": "Back to a normal message",
+        "placeholder": "Ask without stopping {name}",
+        "badge": "On the side",
+        "close": "Close",
+        "answering": "{name} is answering…",
+        "footer": "Not added to the conversation",
+        "errors": {
+            "engineOutdated": "Your workspace's machine can't answer on the side yet. It updates on its own, try again later.",
+            "budget": "Your {brand} credits are used up, so {name} couldn't answer.",
+            "planLimit": "This model's plan has reached its usage limit. Pick another model and ask again.",
+            "sessionNotFound": "This conversation is no longer there. Open it again to ask on the side.",
+            "failed": "{name} couldn't answer. Try again."
+        }
+    },
     "runPhase": {
         "label": "{name}: {phase}",
         "thinking": "Thinking",
@@ -387,6 +407,8 @@
         "empty.team.greeting": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "empty.team.greetingNamed": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "messages.askRerun": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
-        "messageActions.engineOutdated": "The machine is the server that runs the workspace's coworkers."
+        "messageActions.engineOutdated": "The machine is the server that runs the workspace's coworkers.",
+        "side.strip": "Above the message field while it asks a quick question on the side: the coworker named goes on with its work, and neither the question nor the answer is added to the conversation.",
+        "side.badge": "Short badge on a card holding the answer to a quick question asked on the side of a conversation (the /btw command)."
     }
 }

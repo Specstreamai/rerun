@@ -38,6 +38,10 @@
                 "menuLabel": "# Bilgisayar kullanın",
                 "description": "Coworker'ınızın bağlı bir bilgisayarda çalışmasına izin verin",
                 "empty": "Henüz bağlı bilgisayar yok"
+            },
+            "side": {
+                "menuLabel": "/btw Arada sor",
+                "description": "Kısa soru, coworker'ınız çalışmaya devam eder"
             }
         }
     },
@@ -255,6 +259,22 @@
         "remove": "Sıradaki mesajı kaldır",
         "sendNow": "Şimdi gönder",
         "sendNowStops": "Şimdi gönder, mevcut çalıştırmayı durdurur"
+    },
+    "side": {
+        "strip": "{name} çalışmaya devam ediyor · konuşmaya eklenmez",
+        "exit": "Normal mesaja dön",
+        "placeholder": "{name} durmadan sor",
+        "badge": "Arada",
+        "close": "Kapat",
+        "answering": "{name} yanıtlıyor…",
+        "footer": "Konuşmaya eklenmez",
+        "errors": {
+            "engineOutdated": "Çalışma alanınızın makinesi henüz arada yanıt veremiyor. Kendiliğinden güncellenir, daha sonra tekrar deneyin.",
+            "budget": "{brand} kredileriniz bitti, bu yüzden {name} yanıt veremedi.",
+            "planLimit": "Bu modelin planı kullanım sınırına ulaştı. Başka bir model seçip tekrar sorun.",
+            "sessionNotFound": "Bu konuşma artık yok. Arada sormak için yeniden açın.",
+            "failed": "{name} yanıt veremedi. Tekrar deneyin."
+        }
     },
     "runPhase": {
         "label": "{name}: {phase}",

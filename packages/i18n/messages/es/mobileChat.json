@@ -38,6 +38,10 @@
                 "menuLabel": "# Usar una computadora",
                 "description": "Deja que tu coworker trabaje en una computadora vinculada",
                 "empty": "Aún no hay ninguna computadora vinculada"
+            },
+            "side": {
+                "menuLabel": "/btw Preguntar al margen",
+                "description": "Pregunta rápida, tu coworker sigue trabajando"
             }
         }
     },
@@ -255,6 +259,22 @@
         "remove": "Quitar el mensaje en cola",
         "sendNow": "Enviar ahora",
         "sendNowStops": "Enviar ahora, detiene la ejecución en curso"
+    },
+    "side": {
+        "strip": "{name} sigue trabajando · no se añade a la conversación",
+        "exit": "Volver a un mensaje normal",
+        "placeholder": "Pregunta sin detener a {name}",
+        "badge": "Al margen",
+        "close": "Cerrar",
+        "answering": "{name} está respondiendo…",
+        "footer": "No se añade a la conversación",
+        "errors": {
+            "engineOutdated": "La máquina de tu workspace todavía no puede responder al margen. Se actualiza sola, inténtalo más tarde.",
+            "budget": "Tus créditos de {brand} se agotaron, así que {name} no pudo responder.",
+            "planLimit": "El plan de este modelo alcanzó su límite de uso. Elige otro modelo y vuelve a preguntar.",
+            "sessionNotFound": "Esta conversación ya no existe. Ábrela de nuevo para preguntar al margen.",
+            "failed": "{name} no pudo responder. Inténtalo de nuevo."
+        }
     },
     "runPhase": {
         "label": "{name}: {phase}",

@@ -38,6 +38,10 @@
                 "menuLabel": "# 使用電腦",
                 "description": "讓同事在已連結的電腦上工作",
                 "empty": "尚未連結任何電腦"
+            },
+            "side": {
+                "menuLabel": "/btw 順便問一下",
+                "description": "快速提問，你的同事會繼續工作"
             }
         }
     },
@@ -255,6 +259,22 @@
         "remove": "移除佇列中的訊息",
         "sendNow": "立即傳送",
         "sendNowStops": "立即傳送，會停止目前的執行"
+    },
+    "side": {
+        "strip": "{name} 會繼續工作 · 不會加入對話",
+        "exit": "回到一般訊息",
+        "placeholder": "提問但不打斷 {name}",
+        "badge": "順便問",
+        "close": "關閉",
+        "answering": "{name} 正在回答…",
+        "footer": "不會加入對話",
+        "errors": {
+            "engineOutdated": "你工作區的機器暫時還無法順便回答。它會自動更新，請稍後再試。",
+            "budget": "你的 {brand} 點數已用完，因此 {name} 無法回答。",
+            "planLimit": "這個模型的方案已達使用上限。請選擇其他模型後再問一次。",
+            "sessionNotFound": "這個對話已不存在。請重新開啟後再順便提問。",
+            "failed": "{name} 無法回答。請再試一次。"
+        }
     },
     "runPhase": {
         "label": "{name}：{phase}",

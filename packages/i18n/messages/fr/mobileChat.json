@@ -38,6 +38,10 @@
                 "menuLabel": "# Utiliser un ordinateur",
                 "description": "Laissez votre coworker travailler sur un ordinateur lié",
                 "empty": "Aucun ordinateur lié pour l'instant"
+            },
+            "side": {
+                "menuLabel": "/btw Demander en passant",
+                "description": "Question rapide, votre coworker continue de travailler"
             }
         }
     },
@@ -255,6 +259,22 @@
         "remove": "Retirer le message en attente",
         "sendNow": "Envoyer maintenant",
         "sendNowStops": "Envoyer maintenant, arrête l'exécution en cours"
+    },
+    "side": {
+        "strip": "{name} continue de travailler · pas ajouté à la conversation",
+        "exit": "Revenir à un message normal",
+        "placeholder": "Demandez sans arrêter {name}",
+        "badge": "En passant",
+        "close": "Fermer",
+        "answering": "{name} répond…",
+        "footer": "Pas ajouté à la conversation",
+        "errors": {
+            "engineOutdated": "La machine de votre workspace ne sait pas encore répondre en passant. Elle se met à jour toute seule, réessayez plus tard.",
+            "budget": "Vos crédits {brand} sont épuisés, {name} n'a donc pas pu répondre.",
+            "planLimit": "Le forfait de ce modèle a atteint sa limite d'utilisation. Choisissez un autre modèle et redemandez.",
+            "sessionNotFound": "Cette conversation n'existe plus. Rouvrez-la pour demander en passant.",
+            "failed": "{name} n'a pas pu répondre. Réessayez."
+        }
     },
     "runPhase": {
         "label": "{name} : {phase}",
