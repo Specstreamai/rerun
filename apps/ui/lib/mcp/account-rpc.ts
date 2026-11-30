@@ -9,6 +9,7 @@ import { ACCOUNT_TOOL_DEFS } from '@/lib/mcp/account-tools'
 import { authenticateApiKey, bindImportKey, type AuthenticatedApiKey } from '@/lib/mcp/api-keys'
 import { mcpServerName } from '@/lib/mcp/connect'
 import { assertImportCall, importToolDefs, isImportKey } from '@/lib/mcp/import-scope'
+import { scopeRefusal, scopedToolDefs, withoutCredentialUrls } from '@/lib/mcp/key-access'
 import { responseTooLarge, tooLargeMessage } from '@/lib/mcp/truncate'
 
 // The "Rerun" MCP server: it lets an external AI agent (Claude Code and friends) shape a
@@ -28,6 +29,7 @@ function rpcError(id: unknown, code: number, message: string): Response {
 }
 
 const CREATOR_LEFT = 'The member who created this key has left the workspace'
+const OUT_OF_SCOPE = -32002
 
 // A key acts with the access of the member who created it, so a hidden Box stays hidden to it. A
 // key from before creators were recorded, or one the back-office made, acts as the workspace.
@@ -82,7 +84,8 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
     }
 
     if (method === 'tools/list') {
-        return rpcResult(id, { tools: brandTools(isImportKey(key) ? importToolDefs(ACCOUNT_TOOL_DEFS) : ACCOUNT_TOOL_DEFS, await workspaceBrand(key.workspaceId)) })
+        const defs = isImportKey(key) ? importToolDefs(ACCOUNT_TOOL_DEFS) : scopedToolDefs(key, ACCOUNT_TOOL_DEFS)
+        return rpcResult(id, { tools: brandTools(defs, await workspaceBrand(key.workspaceId)) })
     }
 
     if (method === 'tools/call') {
@@ -90,9 +93,11 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
         const args = (params?.arguments ?? {}) as Record<string, unknown>
         const actor = await keyActor(key)
         if (!actor) return rpcError(id, -32001, CREATOR_LEFT)
+        const refusal = scopeRefusal(key, name)
+        if (refusal) return rpcError(id, OUT_OF_SCOPE, brandText(refusal, await workspaceBrand(key.workspaceId)))
         try {
             if (isImportKey(key)) assertImportCall(key, name, args)
-            const out = await dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId })
+            const out = withoutCredentialUrls(key, name, await dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId }))
             if (isImportKey(key) && name === 'create_agent') await bindCreatedAgent(key, out)
             const text = JSON.stringify(out)
             // Backstop under the per-field limits the handlers apply. A tool result stays in the

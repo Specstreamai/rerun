@@ -30,14 +30,20 @@ const LIVE_KEY = 'rk_live-key'
 const REVOKED_KEY = 'rk_revoked-key'
 const MEMBER_KEY = 'rk_member-key'
 const ORPHAN_KEY = 'rk_orphan-key'
+const READ_ONLY_KEY = 'rk_read-only-key'
+const CUSTOM_KEY = 'rk_custom-key'
 const MEMBER_ID = 'user-member'
 const GONE_ID = 'user-gone'
 
-const API_KEYS: Record<string, { id: string; workspace_id: number; revoked_at: string | null; created_by_user_id: string | null }> = {
-    [hashApiKey(LIVE_KEY)]: { id: 'key-1', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null },
-    [hashApiKey(REVOKED_KEY)]: { id: 'key-2', workspace_id: WORKSPACE_ID, revoked_at: '2026-09-01T00:00:00Z', created_by_user_id: null },
-    [hashApiKey(MEMBER_KEY)]: { id: 'key-3', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: MEMBER_ID },
-    [hashApiKey(ORPHAN_KEY)]: { id: 'key-4', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: GONE_ID },
+type KeyRow = { id: string; workspace_id: number; revoked_at: string | null; created_by_user_id: string | null; scope: string; tool_access?: unknown }
+
+const API_KEYS: Record<string, KeyRow> = {
+    [hashApiKey(LIVE_KEY)]: { id: 'key-1', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'account' },
+    [hashApiKey(REVOKED_KEY)]: { id: 'key-2', workspace_id: WORKSPACE_ID, revoked_at: '2026-09-01T00:00:00Z', created_by_user_id: null, scope: 'account' },
+    [hashApiKey(MEMBER_KEY)]: { id: 'key-3', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: MEMBER_ID, scope: 'account' },
+    [hashApiKey(ORPHAN_KEY)]: { id: 'key-4', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: GONE_ID, scope: 'account' },
+    [hashApiKey(READ_ONLY_KEY)]: { id: 'key-5', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'read_only' },
+    [hashApiKey(CUSTOM_KEY)]: { id: 'key-6', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'custom', tool_access: { databases: 'write', coworkers: 'read' } },
 }
 
 const MEMBERS: Record<string, { role: 'admin' | 'member'; box_scope: 'all' | 'assigned' }> = {
@@ -168,6 +174,55 @@ describe('POST /api/mcp/account', () => {
         expect(result.isError).toBe(true)
         expect(JSON.parse(result.content[0].text)).toEqual({ error: 'Box not found' })
         expect(executeDb).not.toHaveBeenCalled()
+    })
+
+    it('lists only the tools that read to a read only key', async () => {
+        const response = await POST(mcpRequest(READ_ONLY_KEY, { jsonrpc: '2.0', id: 1, method: 'tools/list' }))
+        const names = ((await response.json()) as { result: { tools: { name: string }[] } }).result.tools.map(tool => tool.name)
+
+        expect(names).toContain('list_agents')
+        expect(names).toContain('db_query')
+        expect(names).not.toContain('delete_agent')
+        expect(names).not.toContain('space_db_execute')
+        expect(names).not.toContain('delete_vault_entry')
+        expect(names).not.toContain('upsert_trigger')
+    })
+
+    it('refuses a change to a read only key with a JSON-RPC error, without running the tool', async () => {
+        const response = await POST(mcpRequest(READ_ONLY_KEY, toolCall('delete_agent', { agentId: 'agent-1' })))
+
+        expect(await response.json()).toEqual({
+            jsonrpc: '2.0',
+            id: 1,
+            error: { code: -32002, message: 'This key is read only: "delete_agent" makes a change. Ask an admin for a key with Write on Coworkers.' },
+        })
+        expect(dispatchAccountTool).not.toHaveBeenCalled()
+    })
+
+    it('lets a custom key write where it may, and refuses a group it has no access to', async () => {
+        await POST(mcpRequest(CUSTOM_KEY, toolCall('db_execute', { agentId: 'agent-foreign', sql: 'DELETE FROM notes' })))
+        expect(dispatchAccountTool).toHaveBeenCalledWith(expect.anything(), 'db_execute', expect.anything(), expect.anything())
+
+        vi.mocked(dispatchAccountTool).mockClear()
+        const refused = await POST(mcpRequest(CUSTOM_KEY, toolCall('list_vault', {})))
+        expect(((await refused.json()) as { error: { code: number; message: string } }).error).toEqual({ code: -32002, message: 'This key has no access to Vault and apps, so "list_vault" is refused.' })
+        expect(dispatchAccountTool).not.toHaveBeenCalled()
+    })
+
+    it('hands a key that may not change automations its triggers without their URL', async () => {
+        vi.mocked(dispatchAccountTool).mockResolvedValueOnce({ triggers: [{ slug: 'inbound', url: 'https://rerun.test/api/hooks/secret' }] })
+        const response = await POST(mcpRequest(READ_ONLY_KEY, toolCall('list_triggers', { agentId: 'agent-1' })))
+
+        const { result } = (await response.json()) as { result: { structuredContent: unknown } }
+        expect(result.structuredContent).toEqual({ triggers: [{ slug: 'inbound', url: null }] })
+    })
+
+    it('hands a key that may not change coworkers its share links without their URL', async () => {
+        vi.mocked(dispatchAccountTool).mockResolvedValueOnce({ shares: [{ shareId: 'share-1', url: 'https://rerun.test/s/secret', include: { memories: true, database: true, files: true } }], activeCount: 1 })
+        const response = await POST(mcpRequest(CUSTOM_KEY, toolCall('list_agent_shares', {})))
+
+        const { result } = (await response.json()) as { result: { structuredContent: { shares: { url: unknown }[] } } }
+        expect(result.structuredContent.shares[0].url).toBeNull()
     })
 
     it('answers space_db_execute on a Box that does not exist with the same tool error', async () => {

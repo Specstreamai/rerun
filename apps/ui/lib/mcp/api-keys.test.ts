@@ -9,7 +9,7 @@ const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { authenticateApiKey, bindImportKey, generateApiKey, hashApiKey } = await import('./api-keys')
 const { forgetStamps } = await import('@/lib/server/stamp-memory')
 
-const LIVE = { keyId: 'k1', workspaceId: 5, createdByUserId: 'u1', scope: 'account', boundAgentId: null }
+const LIVE = { keyId: 'k1', workspaceId: 5, createdByUserId: 'u1', scope: 'account', boundAgentId: null, toolAccess: null }
 
 let db: FakeSupabase
 let keyRow: unknown
@@ -146,6 +146,29 @@ describe('authenticateApiKey', () => {
     it('answers the scope of an import key and the coworker it is bound to', async () => {
         keyRow = { ...(keyRow as object), scope: 'agent_import', bound_agent_id: 'agent-1' }
         await expect(authenticateApiKey(generateApiKey())).resolves.toEqual({ ...LIVE, scope: 'agent_import', boundAgentId: 'agent-1' })
+    })
+
+    it('answers a read only key, and a custom key with the level of each tool group', async () => {
+        keyRow = { ...(keyRow as object), scope: 'read_only' }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toEqual({ ...LIVE, scope: 'read_only' })
+
+        keyRow = { ...(keyRow as object), scope: 'custom', tool_access: { databases: 'write', coworkers: 'read' } }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toEqual({
+            ...LIVE,
+            scope: 'custom',
+            toolAccess: { coworkers: 'read', conversations: 'none', memory: 'none', databases: 'write', automations: 'none', vault: 'none' },
+        })
+    })
+
+    it('never lets an unknown scope or an unreadable custom key act with full rights', async () => {
+        keyRow = { ...(keyRow as object), scope: 'admin' }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()
+
+        keyRow = { ...(keyRow as object), scope: 'custom', tool_access: null }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()
+
+        keyRow = { ...(keyRow as object), scope: 'custom', tool_access: { databases: 'admin' } }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()
     })
 })
 

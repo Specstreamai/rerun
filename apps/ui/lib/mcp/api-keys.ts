@@ -6,6 +6,7 @@ import { shouldStamp } from '@/lib/server/stamp-memory'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { createHash, randomBytes } from 'node:crypto'
+import { parseToolAccess, type ToolAccess } from './key-access'
 
 const KEY_PREFIX = 'rk_'
 const KEY_BYTES = 30
@@ -13,20 +14,24 @@ const DISPLAY_PREFIX_LENGTH = 12
 const ACTIVITY_STAMP_INTERVAL_MS = 60 * 60_000
 const LAST_USED_STAMP_INTERVAL_MS = 5 * 60_000
 
-const API_KEY_AUTH_COLUMNS = ['id', 'workspace_id', 'revoked_at', 'created_by_user_id', 'expires_at', 'scope', 'bound_agent_id'] as const
+const API_KEY_AUTH_COLUMNS = ['id', 'workspace_id', 'revoked_at', 'created_by_user_id', 'expires_at', 'scope', 'bound_agent_id', 'tool_access'] as const
 
-export type ApiKeyScope = 'account' | 'agent_import'
+export type ApiKeyScope = 'account' | 'agent_import' | 'read_only' | 'custom'
+
+const API_KEY_SCOPES: readonly ApiKeyScope[] = ['account', 'agent_import', 'read_only', 'custom']
 
 // `createdByUserId` is the member the key acts for: the key carries its creator's access (role and
 // Boxes), and signs what goes through it, who sent a message, who wrote a schedule. Null for a key
 // from before it was recorded, or one the back-office created: that key acts as the workspace.
 // `boundAgentId` is the coworker an import key has created, and the only one it may touch after.
+// `toolAccess` is the level of each tool group of a custom key, null for every other scope.
 export type AuthenticatedApiKey = {
     keyId: string
     workspaceId: number
     createdByUserId: string | null
     scope: ApiKeyScope
     boundAgentId: string | null
+    toolAccess: ToolAccess | null
 }
 
 // Base64url over random bytes: URL-safe, header-safe, no ambiguity about encoding.
@@ -66,6 +71,13 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
     if (!data || data.revoked_at) return null
     if (data.expires_at && Date.parse(data.expires_at) <= Date.now()) return null
 
+    // A scope this code does not know, or a custom key whose groups do not read, never falls back
+    // to the full rights of an account key.
+    const scope = API_KEY_SCOPES.find(known => known === data.scope)
+    if (!scope) return null
+    const toolAccess = scope === 'custom' ? parseToolAccess(data.tool_access) : null
+    if (scope === 'custom' && !toolAccess) return null
+
     const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['subscription_status', 'is_sandbox', 'api_access'] as const, { id: data.workspace_id })
     if (!workspace || !isWorkspaceApiEntitled(workspace)) return null
 
@@ -88,8 +100,9 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
         keyId: data.id,
         workspaceId: data.workspace_id,
         createdByUserId: data.created_by_user_id,
-        scope: data.scope === 'agent_import' ? 'agent_import' : 'account',
+        scope,
         boundAgentId: data.bound_agent_id,
+        toolAccess,
     }
 }
 

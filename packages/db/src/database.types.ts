@@ -192,6 +192,7 @@ export type Database = {
           name: string
           revoked_at: string | null
           scope: string
+          tool_access: Json | null
           workspace_id: number
         }
         Insert: {
@@ -207,6 +208,7 @@ export type Database = {
           name: string
           revoked_at?: string | null
           scope?: string
+          tool_access?: Json | null
           workspace_id: number
         }
         Update: {
@@ -222,6 +224,7 @@ export type Database = {
           name?: string
           revoked_at?: string | null
           scope?: string
+          tool_access?: Json | null
           workspace_id?: number
         }
         Relationships: [
