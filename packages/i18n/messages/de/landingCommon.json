@@ -426,7 +426,8 @@
             "creatorTerms": "Creator-Bedingungen",
             "privacy": "Datenschutzerklärung",
             "cookies": "Cookie-Richtlinie",
-            "dpa": "AVV"
+            "dpa": "AVV",
+            "partnerTerms": "White-Label-Bedingungen"
         },
         "copyright": "© {year} Rerun von {legalName}. Alle Rechte vorbehalten.",
         "language": "Sprache",

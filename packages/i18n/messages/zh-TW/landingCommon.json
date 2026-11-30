@@ -426,7 +426,8 @@
             "creatorTerms": "創作者條款",
             "privacy": "隱私權政策",
             "cookies": "Cookie 政策",
-            "dpa": "資料處理協議"
+            "dpa": "資料處理協議",
+            "partnerTerms": "White Label 條款"
         },
         "copyright": "© {year} Rerun by {legalName}。保留所有權利。",
         "language": "語言",

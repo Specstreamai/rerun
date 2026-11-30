@@ -140,7 +140,7 @@
             },
             "start": {
                 "question": "¿Cómo empiezo?",
-                "answer": "Reserva una llamada con los fundadores. Vemos tus clientes y los Coworkers que quieres vender, y configuramos tu marca contigo."
+                "answer": "Elige cuántos workspaces de clientes necesitas, de 5 a 60, y suscríbete: tu organización se abre al instante, lista para tu marca y tu primer cliente. Por encima de 60, reserva una llamada con los fundadores."
             },
             "brand": {
                 "question": "¿Puedo usar mi propio dominio, colores y logo?",
@@ -178,7 +178,7 @@
     },
     "pricing": {
         "title": "Precio por workspace de cliente.",
-        "lead": "Cuantos más clientes gestionas, menos cuesta cada uno. Elige tu número y reserva una llamada corta para empezar.",
+        "lead": "Cuantos más clientes gestionas, menos cuesta cada uno. Elige tu número y empieza: tu organización se abre en cuanto te suscribes.",
         "costAnswer": "Un precio por workspace de cliente y por mes que baja con cada cliente que añades, desde {min} workspaces: {tiers}. Cada workspace paga el precio de la cantidad alcanzada.",
         "tier": "{price} desde {count}",
         "card": {
@@ -199,7 +199,9 @@
                 "mobile": "Una <b>app móvil con tu nombre</b>",
                 "library": "<b>Una biblioteca de Coworkers</b>, lista para cualquier cliente",
                 "clients": "<b>Cada cliente</b> gestionado desde un solo lugar"
-            }
+            },
+            "talk": "Habla con el equipo",
+            "orTalk": "O reserva una llamada corta con los fundadores"
         }
     }
 }

@@ -426,7 +426,8 @@
             "creatorTerms": "شروط المنشئين",
             "privacy": "سياسة الخصوصية",
             "cookies": "سياسة ملفات تعريف الارتباط",
-            "dpa": "اتفاقية معالجة البيانات"
+            "dpa": "اتفاقية معالجة البيانات",
+            "partnerTerms": "شروط White Label"
         },
         "copyright": "© {year} Rerun من {legalName}. جميع الحقوق محفوظة.",
         "language": "اللغة",

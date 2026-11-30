@@ -140,7 +140,7 @@
             },
             "start": {
                 "question": "Wie fange ich an?",
-                "answer": "Buch einen Anruf mit den Gründern. Wir schauen uns deine Kunden und die Coworker an, die du verkaufen willst, und richten dann deine Marke mit dir ein."
+                "answer": "Wähle, wie viele Kunden-Workspaces du brauchst, von 5 bis 60, und schließe das Abo ab: Deine Organisation öffnet sofort, bereit für deine Marke und deinen ersten Kunden. Ab 60 buche einen Call mit den Gründern."
             },
             "brand": {
                 "question": "Kann ich meine eigene Domain, Farben und Logo nutzen?",
@@ -178,7 +178,7 @@
     },
     "pricing": {
         "title": "Ein Preis pro Kunden-Workspace.",
-        "lead": "Je mehr Kunden du darauf betreust, desto weniger kostet jeder einzelne. Wähle deine Anzahl und buche ein kurzes Gespräch zum Start.",
+        "lead": "Je mehr Kunden du darauf betreibst, desto weniger kostet jeder einzelne. Wähle deine Anzahl und leg los: Deine Organisation öffnet, sobald du abonnierst.",
         "costAnswer": "Ein Preis pro Kunden-Workspace und Monat, der mit jedem weiteren Kunden sinkt, ab {min} Workspaces: {tiers}. Jeder Workspace zahlt den Preis der erreichten Anzahl.",
         "tier": "{price} ab {count}",
         "card": {
@@ -199,7 +199,9 @@
                 "mobile": "Eine <b>Mobile-App unter deinem Namen</b>",
                 "library": "<b>Eine Bibliothek mit Coworkern</b>, in jeden Kunden-Workspace übernehmbar",
                 "clients": "<b>Jeder Kunde</b> an einem Ort verwaltet"
-            }
+            },
+            "talk": "Mit dem Team sprechen",
+            "orTalk": "Oder buche einen kurzen Call mit den Gründern"
         }
     }
 }

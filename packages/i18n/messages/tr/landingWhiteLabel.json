@@ -140,7 +140,7 @@
             },
             "start": {
                 "question": "Nasıl başlarım?",
-                "answer": "Kurucularla bir görüşme ayarlayın. Müşterilerinize ve satmak istediğiniz Coworker'lara bakar, ardından markanızı sizinle birlikte kurarız."
+                "answer": "5 ile 60 arasında ihtiyacınız olan müşteri çalışma alanı sayısını seçin ve abone olun: kuruluşunuz hemen açılır, markanız ve ilk müşteriniz için hazır olur. 60'ın üzerinde, kurucularla bir görüşme ayarlayın."
             },
             "brand": {
                 "question": "Kendi alan adım, renklerim ve logom olur mu?",
@@ -178,7 +178,7 @@
     },
     "pricing": {
         "title": "Müşteri çalışma alanı başına fiyat.",
-        "lead": "Ne kadar çok müşteri yönetirseniz her biri o kadar az tutar. Sayınızı seçin, ardından başlamak için kısa bir görüşme ayarlayın.",
+        "lead": "Üzerinde ne kadar çok müşteri yönetirseniz, her biri o kadar az maliyetli olur. Sayınızı seçin ve başlayın: kuruluşunuz abone olur olmaz açılır.",
         "costAnswer": "Eklediğiniz her müşteriyle düşen, müşteri çalışma alanı başına aylık bir fiyat; en az {min} çalışma alanı: {tiers}. Her çalışma alanı, ulaşılan sayının fiyatını öder.",
         "tier": "{price} ({count} ve üzeri)",
         "card": {
@@ -199,7 +199,9 @@
                 "mobile": "<b>Sizin adınızla bir mobil uygulama</b>",
                 "library": "Her müşteriye bırakılabilen <b>tek bir Coworker kitaplığı</b>",
                 "clients": "<b>Tüm müşteriler</b> tek yerden yönetilir"
-            }
+            },
+            "talk": "Ekiple görüşün",
+            "orTalk": "Ya da kurucularla kısa bir görüşme ayarlayın"
         }
     }
 }

@@ -426,7 +426,8 @@
             "creatorTerms": "Conditions créateurs",
             "privacy": "Confidentialité",
             "cookies": "Politique de cookies",
-            "dpa": "DPA"
+            "dpa": "DPA",
+            "partnerTerms": "Conditions White Label"
         },
         "copyright": "© {year} Rerun par {legalName}. Tous droits réservés.",
         "language": "Langue",

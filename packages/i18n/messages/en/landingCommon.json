@@ -426,7 +426,8 @@
             "creatorTerms": "Creator Terms",
             "privacy": "Privacy Policy",
             "cookies": "Cookie Policy",
-            "dpa": "DPA"
+            "dpa": "DPA",
+            "partnerTerms": "White Label Terms"
         },
         "copyright": "© {year} Rerun by {legalName}. All rights reserved.",
         "language": "Language",

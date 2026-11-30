@@ -426,7 +426,8 @@
             "creatorTerms": "创作者条款",
             "privacy": "隐私政策",
             "cookies": "Cookie 政策",
-            "dpa": "数据处理协议"
+            "dpa": "数据处理协议",
+            "partnerTerms": "白标条款"
         },
         "copyright": "© {year} Rerun，由 {legalName} 出品。保留所有权利。",
         "language": "语言",

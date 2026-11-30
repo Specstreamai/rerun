@@ -426,7 +426,8 @@
             "creatorTerms": "תנאי יוצרים",
             "privacy": "מדיניות פרטיות",
             "cookies": "מדיניות עוגיות",
-            "dpa": "הסכם עיבוד נתונים"
+            "dpa": "הסכם עיבוד נתונים",
+            "partnerTerms": "תנאי White Label"
         },
         "copyright": "© {year} Rerun מאת {legalName}. כל הזכויות שמורות.",
         "language": "שפה",

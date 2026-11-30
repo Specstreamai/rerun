@@ -6,14 +6,35 @@ description: "Run workspaces for your clients under your own brand: your name, y
 An organization sits above workspaces. It is for an agency that runs Rerun for its clients: each client gets a workspace of its own, and everything they see carries your brand instead of Rerun's.
 
 <Note>
-  Organizations are part of Rerun Cloud and are opened by the Rerun team. Write to [help@rerun.build](mailto:help@rerun.build) to get one. A self-hosted install has none: see [Open source vs Rerun Cloud](/self-host/open-source-vs-cloud).
+  Organizations are part of Rerun Cloud. You open one yourself for 5 to 60 client workspaces, see [Open an organization](#open-an-organization). Above 60, write to [help@rerun.build](mailto:help@rerun.build). A self-hosted install has none: see [Open source vs Rerun Cloud](/self-host/open-source-vs-cloud).
 </Note>
+
+## Open an organization
+
+Start from the price of the [white label page](https://rerun.build/white-label), or from **White label** in the menu of your workspace (click the workspace pill in the top left corner).
+
+<Steps>
+  <Step title="Sign in">
+    Your Rerun account becomes the owner of the organization. Without one, you sign up first and come back to the form.
+  </Step>
+  <Step title="Name it and pick its address">
+    The **Organization name** is what your clients call the product. The **Address** is where they sign in, `<address>.rerun.work`: 3 to 40 lowercase letters, digits and single dashes, checked while you type. An address already taken, or one that borrows the name of a well-known brand (a bank, a payment service, a large platform), is refused. You can connect your own domain later.
+  </Step>
+  <Step title="Choose how many client workspaces">
+    From 5 to 60. The price per workspace and the total per month follow your count, see [Billing](#billing).
+  </Step>
+  <Step title="Accept the terms and pay">
+    Tick the [Terms of Service](https://rerun.build/terms) and the [White Label Partner Terms](https://rerun.build/white-label-terms), then **Continue to payment**. You pay the first month on Stripe, by card, with your business details and VAT number. There is no free trial.
+  </Step>
+</Steps>
+
+Back from Stripe, your organization opens in a few seconds and you land in its console. If you leave the payment page, nothing is charged and the form keeps what you chose. An account that already owns an organization is sent to its console instead.
 
 ## The console
 
 Your team runs everything from the console. Click the workspace pill in the top left corner, then **Organization**. Only the people of your team see that entry.
 
-The console has five sections: **Workspaces**, **Credit**, **Brand**, **Domains** and **Team**. The credit you can still give shows at the top, with **+** to create a workspace. Your picture opens a menu with **Back to the app**. In the page of a workspace, the name at the top changes it for another.
+The console has six sections: **Workspaces**, **Credit**, **Brand**, **Domains**, **Team** and, for owners, **Billing**. The credit you can still give shows at the top, with **+** to create a workspace. Your picture opens a menu with **Back to the app**. In the page of a workspace, the name at the top changes it for another.
 
 Until you have a client, the console lists what is left to do: set your brand, connect your domain, create your first workspace and invite your team.
 
@@ -56,7 +77,9 @@ Click **New workspace**. Give the name of the **Client**, the email of **Their a
 
 If the credit cannot be added, the workspace is created without it and the page says so.
 
-The count next to the title, such as **2 of 3**, is how many workspaces you hold out of the limit set for your organization. Archived workspaces count. Ask the Rerun team to raise it.
+The count next to the title, such as **7 of 10**, is how many workspaces you run out of the number your organization pays for. Archived workspaces do not count: archive one to free its place, restore it once there is room again.
+
+At the limit, an owner adds a place from **New workspace**: **Add a workspace** shows what it adds to the month and charges the rest of this one at once, see [Change the number of workspaces](#change-the-number-of-workspaces). An organization billed by the Rerun team asks the team instead.
 
 Until its first coworker is hired, the page of the workspace lists its steps under **Going live**, with **Credit added** only once you gave it credit. **Copy link** copies the invitation of its admin. **Resend** sends it again, valid for 7 more days.
 
@@ -153,6 +176,41 @@ Inside, the app, its emails and its coworkers carry your name, your icon and you
 
 What belongs to Rerun's own customers does not show in a workspace you run: plans and billing, the referral program, paid templates and paid apps, Rerun's support chat and changelog, the thumbs under an answer, and requests to the Rerun team.
 
+## Billing
+
+**Billing**, for owners, shows what your organization pays and when it renews.
+
+### Price
+
+You pay every month, in US dollars and before tax, for the number of client workspaces you choose. Every workspace costs the price your total reaches: $20 a workspace at 5, $1 less for each one more up to $15 at 10, then 10 cents less for each one more, down to $10 from 60. For example, 10 workspaces cost $150 a month and 20 cost $280. Archived workspaces do not count.
+
+Model credit is not included: see [Credit](#credit).
+
+### Change the number of workspaces
+
+Click **Change**, pick a number and confirm.
+
+- **Raising** it is charged today for the rest of the month, prorated, then at the new price every month. If your bank asks to confirm the payment, it opens over the page; until you confirm, nothing changes.
+- **Lowering** it starts from your next invoice. Nothing is refunded for the current month. You cannot go under 5, nor under the number of workspaces you run: archive some first.
+
+Above 60, write to [help@rerun.build](mailto:help@rerun.build).
+
+### Card, invoices and cancellation
+
+**Card and invoices** opens Stripe's page for your card, your invoices, your business details and the cancellation. A cancellation takes effect at the end of the month already paid: your clients keep access until then, and **Keep my subscription** takes it back.
+
+### When a payment fails
+
+Stripe tries again over the next days and your owners get an email with the invoice to pay. The console says so on every page. If it stays unpaid, the organization is suspended.
+
+### When the subscription ends
+
+When a cancellation reaches its date, or an invoice stays unpaid, the organization is suspended: its workspaces stop and their machines are archived. Everything is kept for 90 days. Your owners get an email 14 days before the end, then the organization, its workspaces, their machines and their archives are deleted for good, with any credit left in them.
+
+Until then, **Subscribe again** in **Billing** brings it all back, for at least as many workspaces as you have not archived. Paying an unpaid invoice does the same.
+
+An organization billed by the Rerun team reads **Billed by our team** and is never deleted by this clock.
+
 ## When an organization is suspended
 
-Its workspaces are stopped and nothing can be changed. Your address shows a page that says so until the Rerun team resumes it.
+Its workspaces are stopped and nothing can be changed. Your address shows a page that says so until the organization subscribes again, or until the Rerun team resumes it when it suspended it itself.

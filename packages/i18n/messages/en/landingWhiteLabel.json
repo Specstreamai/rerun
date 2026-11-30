@@ -3,7 +3,7 @@
         "metaTitle": "Title of the page in search results and the browser tab.",
         "hero.lead": "First line of the H1. <chip> wraps the word drawn as a rotating avatar pill; <keep> keeps its content on one line. Keep the line about as long as in English.",
         "hero.productHuntAlt": "Alt text of the Product Hunt badge. \"Rerun for Agencies\" is the name of the launch and \"Product Hunt\" the site: keep both as they are.",
-        "partner": "Button that books a call with the founders.",
+        "partner": "Button that opens the sign-up of an agency's organization in the app.",
         "perks.title": "<fade> is greyed.",
         "jobs.title": "<chip> wraps the word drawn as a rotating avatar pill. <end> goes to a second line on a wide screen.",
         "clients.title": "<chip> wraps the word drawn as a rotating avatar pill.",
@@ -26,7 +26,8 @@
         "pricing.card.included.library": "<b></b> is shown in bold.",
         "pricing.card.included.clients": "<b></b> is shown in bold.",
         "hero.sound": "Pill over the muted hero video; a click anywhere on the video turns the sound on.",
-        "hero.mute": "Same pill once the sound is on; a click anywhere on the video turns it off."
+        "hero.mute": "Same pill once the sound is on; a click anywhere on the video turns it off.",
+        "pricing.card.orTalk": "Small link under the main button, to book a call with the founders instead."
     },
     "metaTitle": "White Label AI Coworkers for Agencies",
     "metaDescription": "Sell AI Coworkers under your own brand: your URL, your colors and your logo. Build them once, run every client from one place.",
@@ -169,7 +170,7 @@
             },
             "start": {
                 "question": "How do I get started?",
-                "answer": "Book a call with the founders. We look at your clients and the Coworkers you want to sell, then set up your brand with you."
+                "answer": "Pick how many client workspaces you need, from 5 to 60, and subscribe: your organization opens right away, ready for your brand and your first client. Above 60, book a call with the founders."
             },
             "brand": {
                 "question": "Can I use my own domain, colors and logo?",
@@ -207,7 +208,7 @@
     },
     "pricing": {
         "title": "Priced per client workspace.",
-        "lead": "The more clients you run on it, the less each one costs. Pick your count, then book a short call to get started.",
+        "lead": "The more clients you run on it, the less each one costs. Pick your count and start: your organization opens as soon as you subscribe.",
         "costAnswer": "A price per client workspace and per month that goes down with each client you add, from {min} workspaces: {tiers}. Every workspace pays the price of the count you reach.",
         "tier": "{price} from {count}",
         "card": {
@@ -228,7 +229,9 @@
                 "mobile": "A <b>mobile app in your name</b>",
                 "library": "<b>One library of Coworkers</b>, dropped into any client",
                 "clients": "<b>Every client</b> managed from one place"
-            }
+            },
+            "talk": "Talk to the team",
+            "orTalk": "Or book a short call with the founders"
         }
     }
 }

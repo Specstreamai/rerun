@@ -426,7 +426,8 @@
             "creatorTerms": "Üretici Koşulları",
             "privacy": "Gizlilik Politikası",
             "cookies": "Çerez Politikası",
-            "dpa": "Veri İşleme Sözleşmesi"
+            "dpa": "Veri İşleme Sözleşmesi",
+            "partnerTerms": "White Label Şartları"
         },
         "copyright": "© {year} Rerun, {legalName}. Tüm hakları saklıdır.",
         "language": "Dil",
