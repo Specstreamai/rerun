@@ -1,8 +1,10 @@
+import type { CoworkerSticker } from '@rerun/contracts'
 import { BUDDY_HEIGHT_RATIO } from '../../iso'
 import type { BuddyLook } from '../../types'
 import { BUDDY_FACE_CENTER, BuddyFace } from './BuddyFace'
 import { BUDDY_STATE_COLOR, buddyColor, buddyEyes, buddyMouth, shade, type BuddyMood } from './buddy-look'
 import { MATERIAL_RADIUS } from './BuddyMaterial'
+import { BuddySticker } from './BuddySticker'
 import { GrowsFrom, RoundedBox, boxTop, leftWallPlane, type BoxGeometry } from './RoundedBox'
 
 // Drawn in a 100-unit box whose floor point is (50, 86), the centre of the block's bottom diamond.
@@ -27,6 +29,8 @@ type BuddyArtProps = {
     detail?: number
     // Its mood follows the coworker's runs: at rest its eyes close, and they open when a run starts.
     closesEyesAtRest?: boolean
+    // Printed on its top: on the board, and where its look is being chosen.
+    sticker?: CoworkerSticker
 }
 
 // What tints a chrome block: the coworker's colour barely, a state hard enough to read on the board.
@@ -36,7 +40,7 @@ const CHROME_STATE_SHARE = 42
 // Today's tile grown into a soft block with a face. At rest its top wears the agent's colour, the
 // only colour on it, or the whole block does when it is made of a material; at work, broken or
 // waiting, the whole block takes the state's colour instead.
-export function BuddyArt({ uid, id, mood, look, plain, geometry: baseGeometry = BUDDY_GEOMETRY, lit = !plain, faceScale = 1, detail, closesEyesAtRest = false }: BuddyArtProps) {
+export function BuddyArt({ uid, id, mood, look, plain, geometry: baseGeometry = BUDDY_GEOMETRY, lit = !plain, faceScale = 1, detail, closesEyesAtRest = false, sticker }: BuddyArtProps) {
     const material = plain ? 'classic' : (look.material ?? 'classic')
     const classic = material === 'classic'
     const geometry = { ...baseGeometry, radius: MATERIAL_RADIUS[material] ?? baseGeometry.radius }
@@ -87,6 +91,7 @@ export function BuddyArt({ uid, id, mood, look, plain, geometry: baseGeometry = 
                         </GrowsFrom>
                     </g>
                 }
+                printed={sticker && !plain ? <BuddySticker uid={uid} sticker={sticker} geometry={geometry} /> : undefined}
                 onTop={mood === 'working' ? <rect className="iso-buddy-sweep" x={t.x - geometry.halfW} y={t.y - geometry.halfH} width={geometry.halfW} height={geometry.halfH * 2} fill={`url(#${uid}-sweep)`} /> : undefined}
             />
         </>

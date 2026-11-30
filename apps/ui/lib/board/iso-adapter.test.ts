@@ -34,4 +34,9 @@ describe('tileFromAgent, the look of its buddy', () => {
         expect(tileFromAgent({ ...agent, look: LOOK }).style.buddy).toEqual(LOOK)
         expect(tileFromAgent({ ...agent, look: LOOK, disabledAt: '2026-11-19T10:00:00.000Z' }).style.buddy).toEqual({ ...LOOK, mood: 'asleep' })
     })
+
+    it('prints the sticker it was given on the board', () => {
+        const sticker = { kind: 'emoji', emoji: '🦊' } as const
+        expect(tileFromAgent({ ...agent, look: { ...LOOK, sticker } }).style.buddy).toEqual({ ...LOOK, sticker })
+    })
 })

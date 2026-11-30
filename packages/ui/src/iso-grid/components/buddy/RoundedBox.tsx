@@ -63,6 +63,9 @@ type RoundedBoxProps = {
     // Painted on the front-left wall, after the material: a face stays crisp on fur.
     left?: ReactNode
     onTop?: ReactNode
+    // Printed on the top, past the material: fur or knit would fray it. It moves with the top all
+    // the same.
+    printed?: ReactNode
 }
 
 // How far above its resting height the top may rise, as a share of the depth.
@@ -87,7 +90,7 @@ export function GrowsFrom({ y, painted, children }: { y: number; painted?: boole
 // only its top does (`iso-buddy-top`) and the walls stretch under it: the bottom diamond stays
 // where it stands on the floor. A material other than classic runs the walls and the top through
 // one filter.
-export function RoundedBox({ uid, geometry, color, top, topLight, rim, material = 'classic', detail = 1, chromeTint, left, onTop }: RoundedBoxProps) {
+export function RoundedBox({ uid, geometry, color, top, topLight, rim, material = 'classic', detail = 1, chromeTint, left, onTop, printed }: RoundedBoxProps) {
     const { halfW, halfH, depth, radius } = geometry
     const topCenter = boxTop(geometry)
     const topShape = roundedDiamond(topCenter, halfW, halfH, radius)
@@ -190,6 +193,12 @@ export function RoundedBox({ uid, geometry, color, top, topLight, rim, material 
                     {chrome && <path d={topShape.d} fill="none" stroke="#fff" strokeOpacity={0.9} strokeWidth={0.55} />}
                 </g>
             </g>
+
+            {printed && (
+                <g className="iso-buddy-top">
+                    <g clipPath={`url(#${uid}-top-clip)`}>{printed}</g>
+                </g>
+            )}
 
             {left && <g clipPath={`url(#${uid}-body-clip)`}>{left}</g>}
         </>
