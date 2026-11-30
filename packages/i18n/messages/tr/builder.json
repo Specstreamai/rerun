@@ -16,8 +16,8 @@
         "thisCoworker": "bu coworker"
     },
     "toolbar": {
-        "placementPrompt": "{name} için bir kareye dokunun",
-        "placementPromptDefault": "Coworker'ınız için bir kareye dokunun",
+        "placementPrompt": "{name} öğesini bir Box'a yerleştirin",
+        "placementPromptDefault": "Coworker'ınızı bir Box'a yerleştirin",
         "placementProgress": "Coworker {current}/{total}",
         "newCoworker": "Yeni coworker",
         "template": "Şablon",
@@ -134,6 +134,9 @@
         "checkConnection": "Bağlantınızı kontrol edip tekrar deneyin.",
         "shareLinkGone": "Bu paylaşım bağlantısı artık kullanılamıyor",
         "prepareBoxFailed": "Box'ınız hazırlanamadı",
-        "startCoworkerFailed": "Coworker'ınız başlatılamadı"
+        "startCoworkerFailed": "Coworker'ınız başlatılamadı",
+        "placeOutsideBox": "Bir Box'ın içinde boş bir kareye dokunun",
+        "placeOnTakenSpot": "Bu kare dolu. Boş bir kareye dokunun.",
+        "placeInBox": "{box} içinde boş bir kareye dokunun"
     }
 }

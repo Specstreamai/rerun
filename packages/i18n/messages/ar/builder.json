@@ -16,8 +16,8 @@
         "thisCoworker": "هذا الزميل"
     },
     "toolbar": {
-        "placementPrompt": "انقر على مربع لوضع {name}",
-        "placementPromptDefault": "انقر على مربع لوضع زميلك",
+        "placementPrompt": "ضع {name} في Box",
+        "placementPromptDefault": "ضع زميلك في Box",
         "placementProgress": "الزميل {current} من {total}",
         "newCoworker": "زميل جديد",
         "template": "قالب",
@@ -134,6 +134,9 @@
         "checkConnection": "تحقق من اتصالك وحاول مجددًا.",
         "shareLinkGone": "رابط المشاركة هذا لم يعد متاحًا",
         "prepareBoxFailed": "تعذّر تجهيز Box الخاص بك",
-        "startCoworkerFailed": "تعذّر تشغيل زميلك"
+        "startCoworkerFailed": "تعذّر تشغيل زميلك",
+        "placeOutsideBox": "انقر على مربع فارغ داخل Box",
+        "placeOnTakenSpot": "هذا المربع مشغول. انقر على مربع فارغ.",
+        "placeInBox": "انقر على مربع فارغ في {box}"
     }
 }

@@ -16,8 +16,8 @@
         "thisCoworker": "這位同事"
     },
     "toolbar": {
-        "placementPrompt": "點一下格子來放置 {name}",
-        "placementPromptDefault": "點一下格子來放置您的同事",
+        "placementPrompt": "將 {name} 放進一個 Box",
+        "placementPromptDefault": "將您的同事放進一個 Box",
         "placementProgress": "第 {current} 位同事，共 {total} 位",
         "newCoworker": "新增同事",
         "template": "範本",
@@ -134,6 +134,9 @@
         "checkConnection": "請檢查您的網路連線，然後再試一次。",
         "shareLinkGone": "這個分享連結已無法使用",
         "prepareBoxFailed": "無法準備您的 Box",
-        "startCoworkerFailed": "無法啟動您的同事"
+        "startCoworkerFailed": "無法啟動您的同事",
+        "placeOutsideBox": "點一下 Box 內的空格子",
+        "placeOnTakenSpot": "這個格子已被占用，請點一下空的格子。",
+        "placeInBox": "點一下 {box} 中的空格子"
     }
 }

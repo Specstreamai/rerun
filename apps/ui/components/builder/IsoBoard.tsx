@@ -1,11 +1,12 @@
 'use client'
 
-import { IsoGrid, SPACE_COLOR, agentTileStyle, type Container, type ContainerSide, type IsoCamera, type IsoFocusRequest, type TileResults } from '@rerun/ui/iso-grid'
+import { IsoGrid, SPACE_COLOR, agentTileStyle, type Container, type ContainerSide, type IsoCamera, type IsoFocusRequest, type PlacementRefusal, type TileResults } from '@rerun/ui/iso-grid'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 import { type PlacementQueue, placementLabel, refuseUnmanagedBox, useBoardStore } from '@/stores/board.store'
 import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -64,6 +65,9 @@ const MEMBER_PLACEHOLDER_CONTAINER: Container = { ...PLACEHOLDER_CONTAINER, read
 // SidePanel's `md:` breakpoint.
 const PANEL_SHEET_QUERY = '(max-width: 767.98px)'
 
+// Every refused tap of a placement replaces the same toast rather than stacking one per tap.
+const PLACEMENT_REFUSED_TOAST_ID = 'placement-refused'
+
 // Le label du placeholder s'anime caractère par caractère sur une seule ligne non coupée : un titre
 // de template éditorial (non borné) sortirait du losange.
 function clampLabel(title: string): string {
@@ -74,6 +78,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     const t = useTranslations('builder.isoBoard')
     const tKit = useKitTranslations()
     const tErrors = useTranslations('errors')
+    const tToasts = useTranslations('builder.boardToasts')
     const { workspace } = useSession()
     const { access: workspaceAccess, needsMachineReason } = useWorkspaceAccess()
     const { cursors, onPointerWorldMove } = useTeamCursors(workspace?.id)
@@ -374,6 +379,23 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
         [placement, showPlaceholder, memberWithoutBox, workspace, resumePendingStart, openBilling, cancelPlacement, pushPlacement, setPendingFirstAgent, setPendingTemplate, setPendingShareLink, confirmPlacement, viewer]
     )
 
+    // A tap in a Box that is not a target: either the placement is bound to one Box (a template whose
+    // first coworker is placed, a coworker created from a Box's menu), or the Box is one the member
+    // does not manage.
+    const handlePlacementRefused = useCallback(
+        (refusal: PlacementRefusal) => {
+            if (refusal === 'elsewhere') {
+                const boundBox = placement?.spaceId ? realSpaces.find(s => s.id === placement.spaceId) : undefined
+                if (boundBox) toast.info(tToasts('placeInBox', { box: boundBox.name || tKit('isoGrid.untitledBox') }), { id: PLACEMENT_REFUSED_TOAST_ID })
+                else if (placement?.spaceId) toast.info(tToasts('placeOutsideBox'), { id: PLACEMENT_REFUSED_TOAST_ID })
+                else refuseUnmanagedBox()
+                return
+            }
+            toast.info(tToasts(refusal === 'occupied' ? 'placeOnTakenSpot' : 'placeOutsideBox'), { id: PLACEMENT_REFUSED_TOAST_ID })
+        },
+        [placement, realSpaces, tToasts, tKit]
+    )
+
     const handleTileMove = useCallback((id: string, pos: Parameters<typeof moveAgent>[1], containerId?: string) => moveAgent(id, pos, containerId, viewer), [moveAgent, viewer])
     const handleTileMoveRefused = useCallback((id: string) => {
         if (useBoardStore.getState().agents.some(a => a.id === id)) refuseUnmanagedBox()
@@ -508,6 +530,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     onTileSelect={handleTileSelect}
                     onContainerSelect={handleSelectSpace}
                     onConfirmPlacement={handleConfirmPlacement}
+                    onPlacementRefused={handlePlacementRefused}
                     onTileMove={handleTileMove}
                     onTileMoveRefused={handleTileMoveRefused}
                     onResizeContainerLocal={previewing ? undefined : _localUpdateSpace}

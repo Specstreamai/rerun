@@ -8,6 +8,9 @@
         "contextMenu.share": "Menu item (verb): share this coworker through a link.",
         "contextMenu.newCoworker": "Menu item on a Box of the board (a group of coworkers): create a new coworker inside this Box.",
         "toolbar.placementPrompt": "Shown while the person places a coworker on the board grid. {name} is the coworker's name.",
+        "boardToasts.placeOutsideBox": "Toast after a tap on the board, while placing a coworker, that landed outside every Box (a group of coworkers drawn on the board): nothing was placed.",
+        "boardToasts.placeOnTakenSpot": "Toast after a tap on the board, while placing a coworker, that landed on a spot another coworker already occupies: nothing was placed.",
+        "boardToasts.placeInBox": "Toast after a tap on the board, while placing a coworker that has to go into one given Box (a group of coworkers drawn on the board), that landed in another Box: nothing was placed. {box} is the name of the Box it has to go into.",
         "toolbar.placementProgress": "A template installs several coworkers one after another: which one is being placed.",
         "toolbar.template": "Button opening the template library (ready-made coworkers).",
         "toolbar.unplaced": "Count of coworkers not yet placed on the board.",
@@ -41,8 +44,8 @@
         "thisCoworker": "this coworker"
     },
     "toolbar": {
-        "placementPrompt": "Tap a tile to place {name}",
-        "placementPromptDefault": "Tap a tile to place your coworker",
+        "placementPrompt": "Place {name} in a Box",
+        "placementPromptDefault": "Place your coworker in a Box",
         "placementProgress": "Coworker {current} of {total}",
         "newCoworker": "New coworker",
         "template": "Template",
@@ -141,6 +144,9 @@
         "checkConnection": "Check your connection and try again.",
         "shareLinkGone": "This share link is no longer available",
         "prepareBoxFailed": "Could not prepare your Box",
-        "startCoworkerFailed": "Could not start your coworker"
+        "startCoworkerFailed": "Could not start your coworker",
+        "placeOutsideBox": "Tap a free spot inside a Box",
+        "placeOnTakenSpot": "This spot is taken. Tap a free one.",
+        "placeInBox": "Tap a free spot in {box}"
     }
 }

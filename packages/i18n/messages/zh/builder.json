@@ -16,8 +16,8 @@
         "thisCoworker": "此同事"
     },
     "toolbar": {
-        "placementPrompt": "点击一个格子放置 {name}",
-        "placementPromptDefault": "点击一个格子放置您的同事",
+        "placementPrompt": "将 {name} 放进一个 Box",
+        "placementPromptDefault": "将您的同事放进一个 Box",
         "placementProgress": "第 {current} 位同事，共 {total} 位",
         "newCoworker": "新建同事",
         "template": "模板",
@@ -134,6 +134,9 @@
         "checkConnection": "请检查网络连接后重试。",
         "shareLinkGone": "此分享链接已失效",
         "prepareBoxFailed": "无法准备您的 Box",
-        "startCoworkerFailed": "无法启动您的同事"
+        "startCoworkerFailed": "无法启动您的同事",
+        "placeOutsideBox": "点击 Box 内的空格子",
+        "placeOnTakenSpot": "这个格子已被占用，请点击空格子。",
+        "placeInBox": "点击 {box} 中的空格子"
     }
 }

@@ -16,8 +16,8 @@
         "thisCoworker": "dieser Coworker"
     },
     "toolbar": {
-        "placementPrompt": "Tippe auf ein Feld, um {name} zu platzieren",
-        "placementPromptDefault": "Tippe auf ein Feld, um deinen Coworker zu platzieren",
+        "placementPrompt": "Platziere {name} in einer Box",
+        "placementPromptDefault": "Platziere deinen Coworker in einer Box",
         "placementProgress": "Coworker {current} von {total}",
         "newCoworker": "Neuer Coworker",
         "template": "Vorlage",
@@ -134,6 +134,9 @@
         "checkConnection": "Prüfe deine Verbindung und versuch es erneut.",
         "shareLinkGone": "Dieser Freigabelink ist nicht mehr verfügbar",
         "prepareBoxFailed": "Deine Box konnte nicht vorbereitet werden",
-        "startCoworkerFailed": "Dein Coworker konnte nicht gestartet werden"
+        "startCoworkerFailed": "Dein Coworker konnte nicht gestartet werden",
+        "placeOutsideBox": "Tippe auf ein freies Feld in einer Box",
+        "placeOnTakenSpot": "Dieses Feld ist belegt. Tippe auf ein freies.",
+        "placeInBox": "Tippe auf ein freies Feld in {box}"
     }
 }

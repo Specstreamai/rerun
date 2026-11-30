@@ -141,6 +141,17 @@ export function containerContainsTile(rect: ContainerCells, anchor: { col: numbe
     return anchor.col >= colMin && anchor.col + (span - 1) <= colMax && anchor.row >= rowMin && anchor.row + (span - 1) <= rowMax
 }
 
+// Why a tile cannot be placed at `anchor`: its footprint lies in no container at all, lies in a
+// container that is not a target (`containers` holds every container of the board), or overlaps a
+// placed tile. `ignoreTileId` is the tile being placed, which never blocks itself.
+export type PlacementRefusal = 'outside' | 'elsewhere' | 'occupied'
+
+export function placementRefusal(anchor: { col: number; row: number }, span: number, targets: readonly ContainerCells[], tiles: readonly { id: string; position: { col: number; row: number }; span?: number }[], ignoreTileId?: string | null, containers: readonly ContainerCells[] = targets): PlacementRefusal | null {
+    if (!targets.some(target => containerContainsTile(target, anchor, span))) return containers.some(container => containerContainsTile(container, anchor, span)) ? 'elsewhere' : 'outside'
+    if (tiles.some(tile => tile.id !== ignoreTileId && isPlaced(tile.position) && tilesOverlap(anchor, tile.position, span, tile.span ?? DEFAULT_SPAN))) return 'occupied'
+    return null
+}
+
 // Nouveau rect d'un container dont on tire la poignée `handle` jusqu'à la cellule `cell`. Il
 // enveloppe toujours ses tiles et ne descend jamais sous MIN_CONTAINER_SPAN. C'est le côté tiré
 // qui recule quand le plancher est atteint, l'opposé ne bouge pas.

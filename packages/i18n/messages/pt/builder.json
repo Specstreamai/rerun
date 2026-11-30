@@ -16,8 +16,8 @@
         "thisCoworker": "este coworker"
     },
     "toolbar": {
-        "placementPrompt": "Toque em um bloco para posicionar {name}",
-        "placementPromptDefault": "Toque em um bloco para posicionar seu coworker",
+        "placementPrompt": "Posicione {name} em uma Box",
+        "placementPromptDefault": "Posicione seu coworker em uma Box",
         "placementProgress": "Coworker {current} de {total}",
         "newCoworker": "Novo coworker",
         "template": "Template",
@@ -134,6 +134,9 @@
         "checkConnection": "Verifique sua conexão e tente de novo.",
         "shareLinkGone": "Este link de compartilhamento não está mais disponível",
         "prepareBoxFailed": "Não foi possível preparar sua Box",
-        "startCoworkerFailed": "Não foi possível iniciar seu coworker"
+        "startCoworkerFailed": "Não foi possível iniciar seu coworker",
+        "placeOutsideBox": "Toque em um espaço livre dentro de uma Box",
+        "placeOnTakenSpot": "Este espaço está ocupado. Toque em um livre.",
+        "placeInBox": "Toque em um espaço livre em {box}"
     }
 }

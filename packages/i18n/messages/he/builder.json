@@ -16,8 +16,8 @@
         "thisCoworker": "העמית הזה"
     },
     "toolbar": {
-        "placementPrompt": "להקיש על משבצת כדי למקם את {name}",
-        "placementPromptDefault": "להקיש על משבצת כדי למקם את העמית שלך",
+        "placementPrompt": "למקם את {name} בתוך Box",
+        "placementPromptDefault": "למקם את העמית שלך בתוך Box",
         "placementProgress": "עמית {current} מתוך {total}",
         "newCoworker": "עמית חדש",
         "template": "תבנית",
@@ -134,6 +134,9 @@
         "checkConnection": "יש לבדוק את החיבור ולנסות שוב.",
         "shareLinkGone": "קישור השיתוף הזה כבר לא זמין",
         "prepareBoxFailed": "לא הצלחנו להכין את ה-Box שלך",
-        "startCoworkerFailed": "לא הצלחנו להפעיל את העמית שלך"
+        "startCoworkerFailed": "לא הצלחנו להפעיל את העמית שלך",
+        "placeOutsideBox": "להקיש על משבצת פנויה בתוך Box",
+        "placeOnTakenSpot": "המשבצת הזו תפוסה. להקיש על משבצת פנויה.",
+        "placeInBox": "להקיש על משבצת פנויה בתוך {box}"
     }
 }

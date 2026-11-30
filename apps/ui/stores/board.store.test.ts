@@ -148,6 +148,25 @@ describe('confirmPlacement', () => {
         expect(useBoardStore.getState().selectedAgentId).toBe('a1')
     })
 
+    it('says why when the creation of a described agent is refused', async () => {
+        actions.createAgentWithSetupAction.mockResolvedValue({ ok: false, error: 'Box not found' })
+        useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
+        useBoardStore.getState().beginAgentPlacement({ name: 'Tool Developer', serviceSlugs: [], kickoff: 'Build calculators' })
+        useBoardStore.getState().confirmPlacement({ col: 2, row: 1 }, ADMIN)
+        await vi.waitFor(() => expect(useBoardStore.getState().placement).toBeNull())
+        expect(toast.error).toHaveBeenCalledWith(expect.objectContaining({ props: { id: 'builder.boardToasts.addFailed' } }), { description: expect.objectContaining({ props: { refusal: { ok: false, error: 'Box not found' } } }) })
+        expect(useBoardStore.getState().selectedAgentId).toBeNull()
+    })
+
+    it('says it when the creation of a described agent throws', async () => {
+        actions.createAgentWithSetupAction.mockRejectedValue(new Error('engine down'))
+        useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
+        useBoardStore.getState().beginAgentPlacement({ name: 'Tool Developer', serviceSlugs: [], kickoff: 'Build calculators' })
+        useBoardStore.getState().confirmPlacement({ col: 2, row: 1 }, ADMIN)
+        await vi.waitFor(() => expect(useBoardStore.getState().placement).toBeNull())
+        expect(toast.error).toHaveBeenCalledWith(expect.objectContaining({ props: { id: 'builder.boardToasts.addFailed' } }), { description: expect.objectContaining({ props: { id: 'builder.boardToasts.checkConnection' } }) })
+    })
+
     it('clears the queue even when the install throws', async () => {
         actions.installTemplateAction.mockRejectedValue(new Error('timeout'))
         useBoardStore.setState({ spaces: [space('s1', 0, 9)] })

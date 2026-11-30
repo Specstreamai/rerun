@@ -2,7 +2,7 @@ import type { CoworkerLook } from '@rerun/contracts'
 import type { ReactNode } from 'react'
 import type { BadgeTone } from '../primitives/badge'
 import type { CanvasViewControlsPlacement } from '../CanvasViewControls'
-import type { ContainerHandle, ContainerSide } from './iso'
+import type { ContainerHandle, ContainerSide, PlacementRefusal } from './iso'
 
 // Types canoniques de l'isogrid. Le composant est *générique* : il ne connaît ni « agents » ni
 // « spaces », seulement des Tiles (tuiles posées sur la grille) et des Containers (régions
@@ -369,6 +369,9 @@ export type IsoGridProps = {
     onTileSelect?: (id: string | null) => void
     onContainerSelect?: (id: string | null) => void
     onConfirmPlacement?: (pos: GridPosition) => void
+    // A placement tap or click outside every container, in a container that is not a target, or on
+    // a placed tile: nothing is placed, and the host says why.
+    onPlacementRefused?: (refusal: PlacementRefusal) => void
     // `containerId` is the container the tile landed in, which may not be the one it left.
     onTileMove?: (id: string, pos: GridPosition, containerId?: string) => void
     // A tile pulled while it is not draggable, or dropped in a `readOnly` container: it stays where

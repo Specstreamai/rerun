@@ -294,7 +294,10 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
         if (source.kind === 'scratch') {
             const draft = source.draft
             const res = await createAgentWithSetupAction({ serviceSlugs: draft.serviceSlugs, name: draft.name, description: draft.description, workspaceId: space.workspace_id as number, spaceId: space.id, col: position?.col, row: position?.row })
-            if (!res.ok) return
+            if (!res.ok) {
+                toast.error(translated('builder.boardToasts.addFailed'), { description: refusalText(res) })
+                return
+            }
             // Le plan plafonne les agents actifs, pas les agents créés : celui-ci est
             // complet mais ne tournera pas tant qu'un slot ne s'est pas libéré.
             if (!res.active) toast.warning(translated('builder.boardToasts.createdInactive', { name: draft.name }), { description: translated('builder.boardToasts.createdInactiveHint') })
@@ -335,11 +338,11 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
         reportInstall(res, source.title)
         if (res.agentIds[0]) store.selectAgentWhenReady(res.agentIds[0])
     } catch (err) {
-        // Un agent créé de zéro échoue en silence : l'insert realtime n'arrivera pas, rien
-        // à nettoyer. Un import est plus long et peut mourir en vol (timeout, déploiement)
-        // après avoir posé une partie du lot, donc on le dit plutôt que d'inviter à
-        // réimporter par-dessus.
-        if (source.kind !== 'scratch') toast.error(translated('builder.boardToasts.importInterrupted'), { description: err instanceof Error ? err.message : translated('builder.boardToasts.importInterruptedHint') })
+        // Un agent créé de zéro tient en un seul appel : on dit que l'ajout a échoué. Un import
+        // est plus long et peut mourir en vol (timeout, déploiement) après avoir posé une partie
+        // du lot, donc on le dit plutôt que d'inviter à réimporter par-dessus.
+        if (source.kind === 'scratch') toast.error(translated('builder.boardToasts.addFailed'), { description: translated('builder.boardToasts.checkConnection') })
+        else toast.error(translated('builder.boardToasts.importInterrupted'), { description: err instanceof Error ? err.message : translated('builder.boardToasts.importInterruptedHint') })
     }
 }
 

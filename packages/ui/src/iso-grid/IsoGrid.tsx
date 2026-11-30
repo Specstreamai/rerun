@@ -1,7 +1,7 @@
 'use client'
 
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { CONTAINER_SIDES, DEFAULT_SPAN, DIAMOND, GRID_SIZE, ISO_ZOOM, MIN_CONTAINER_SPAN, TILE_H, TILE_W, clampAnchorToRange, containerCellRange, containerContainsTile, isPlaced, isoPosition, resizedContainerRect, screenToGrid, tileCoversCell, tileTopLift, tileZ, tilesOverlap } from './iso'
+import { CONTAINER_SIDES, DEFAULT_SPAN, DIAMOND, GRID_SIZE, ISO_ZOOM, MIN_CONTAINER_SPAN, TILE_H, TILE_W, clampAnchorToRange, containerCellRange, containerContainsTile, isPlaced, isoPosition, placementRefusal, resizedContainerRect, screenToGrid, tileCoversCell, tileTopLift, tileZ, tilesOverlap } from './iso'
 import type { Container, ContainerCellRect, ContainerHandle, ContainerSide, FrameInset, IsoCamera, IsoFocusRequest, IsoGridProps, Tile, TileLink, TileToast } from './types'
 import { TileBlock } from './components/TileBlock'
 import { TileResultsCard } from './components/TileResultsCard'
@@ -247,6 +247,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         onTileSelect,
         onContainerSelect,
         onConfirmPlacement,
+        onPlacementRefused,
         onTileMove,
         onTileMoveRefused,
         onTileContextMenu,
@@ -565,12 +566,9 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
 
             const c = clampPlacementToContainer ? placementTargets[0] : undefined
             const anchor = c ? clampAnchorToRange(containerCellRange(c), placeSpan, rawAnchor) : rawAnchor
-            const insideContainer = placementTargets.some(c => containerContainsTile(c, anchor, placeSpan))
-            const occupied = tiles.some(t => t.id !== placingTileId && isPlaced(t.position) && tilesOverlap(anchor, t.position, placeSpan, spanOf(t)))
-
-            return { anchor, valid: insideContainer && !occupied }
+            return { anchor, refusal: placementRefusal(anchor, placeSpan, placementTargets, tiles, placingTileId, containers) }
         },
-        [getTileAnchorFromClient, placeSpan, clampPlacementToContainer, placementTargets, tiles, placingTileId]
+        [getTileAnchorFromClient, placeSpan, clampPlacementToContainer, placementTargets, tiles, placingTileId, containers]
     )
 
     // Borne l'ancre pour que tout le footprint span×span tienne dans le container visé. Ce n'est
@@ -819,7 +817,9 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         // Placement d'une tile : elle doit tenir entièrement dans un container et ne pas chevaucher une autre tile.
         if (placementActive && onConfirmPlacement) {
             const placement = resolvePlacementAtClientPoint(e.clientX, e.clientY)
-            if (placement?.valid) onConfirmPlacement(placement.anchor)
+            if (!placement) return
+            if (!placement.refusal) onConfirmPlacement(placement.anchor)
+            else if (e.button === 0 && !e.altKey) onPlacementRefused?.(placement.refusal)
             return
         }
 
@@ -1108,7 +1108,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                     const placement = resolvePlacementAtClientPoint(clientX, clientY)
                     if (!placement) return
                     setHoverCell(placement.anchor)
-                    if (placement.valid) onConfirmPlacement(placement.anchor)
+                    if (placement.refusal) onPlacementRefused?.(placement.refusal)
+                    else onConfirmPlacement(placement.anchor)
                     return
                 }
 
@@ -1160,7 +1161,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                 if (boxDragRef.current) finishBoxDragRef.current(committed)
             },
         }),
-        [placementActive, onConfirmPlacement, resolvePlacementAtClientPoint, getGridCoordsFromClient, getTileFromClient, getWorldCoords, onTileSelect, onContainerSelect, clampPan, beginGesture]
+        [placementActive, onConfirmPlacement, onPlacementRefused, resolvePlacementAtClientPoint, getGridCoordsFromClient, getTileFromClient, getWorldCoords, onTileSelect, onContainerSelect, clampPan, beginGesture]
     )
 
     useTouchGestures(containerRef, touchCallbacks, gestures)
@@ -1489,9 +1490,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                 {placementActive &&
                     hoverCell &&
                     (() => {
-                        const insideContainer = placementTargets.some(c => containerContainsTile(c, hoverCell, placeSpan))
-                        const occupied = tiles.some(t => t.id !== placingTileId && isPlaced(t.position) && tilesOverlap(hoverCell, t.position, placeSpan, spanOf(t)))
-                        const valid = insideContainer && !occupied
+                        const valid = !placementRefusal(hoverCell, placeSpan, placementTargets, tiles, placingTileId)
                         const ghostTile: Tile = { id: '__ghost__', position: hoverCell, span: placeSpan, style: placeStyle }
                         return (
                             <>
