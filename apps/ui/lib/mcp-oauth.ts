@@ -31,7 +31,8 @@ export type OAuthContext = {
     agentId: string
     serverName: string
     mcpUrl: string
-    // The resource indicator the server advertises for `mcpUrl`, which may lack or add its trailing slash.
+    // The resource indicator the server advertises for `mcpUrl`: the same address give or take its trailing slash,
+    // or a parent path of it on the same origin (Financy advertises its root for `/mcp`).
     resource?: string
     tokenEndpoint: string
     clientId: string
@@ -182,6 +183,16 @@ async function challengedResourceMetadata(mcpUrl: URL): Promise<Record<string, u
     }
 }
 
+// The rule of the MCP SDK's checkResourceAllowed, plus the trailing slash both ways: a resource of the
+// server's origin whose path is the server's path or a parent of it, compared segment by segment so `/mc`
+// does not cover `/mcp`. The SDK refuses `…/mcp/` for a server typed `…/mcp`, which Rerun keeps accepting.
+function coversMcpUrl(resource: string, mcpUrl: URL): boolean {
+    if (!URL.canParse(resource)) return false
+    const advertised = new URL(resource)
+    const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`)
+    return advertised.origin === mcpUrl.origin && withSlash(mcpUrl.pathname).startsWith(withSlash(advertised.pathname))
+}
+
 // Protected-resource metadata → authorization-server metadata. Falls back to treating the
 // MCP origin as the authorization server when no protected-resource document is published.
 export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMetadata> {
@@ -201,8 +212,9 @@ export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMeta
     // combinations) the resource rejects with invalid_scope at /authorize.
     const resourceScopes = Array.isArray(prm?.scopes_supported) ? (prm!.scopes_supported as string[]) : undefined
     // RFC 8707: some authorization servers match the resource indicator character for character, so
-    // BrowserAct refuses its own documented `…/mcp/` with invalid_target when it advertises `…/mcp`.
-    const advertisedResource = typeof prm?.resource === 'string' && trimSlash(prm.resource) === trimSlash(url.href) ? prm.resource : undefined
+    // BrowserAct refuses its own documented `…/mcp/` with invalid_target when it advertises `…/mcp`, and
+    // Financy's Auth0 answers 403 for `/mcp` when it advertises the root of its domain.
+    const advertisedResource = typeof prm?.resource === 'string' && coversMcpUrl(prm.resource, url) ? prm.resource : undefined
     let meta: Record<string, unknown> | null = null
     let foundAt: string | null = null
     for (const base of bases) {

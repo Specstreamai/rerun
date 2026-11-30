@@ -172,13 +172,35 @@ describe('discoverAuthServer', () => {
             expect(url.searchParams.get('resource')).toBe('https://mcp.browseract.com/mcp')
         })
 
+        it('is the one the server advertises when it only adds a trailing slash to the typed URL', async () => {
+            publishing('https://mcp.browseract.com/mcp/')
+            await expect(discoverAuthServer('https://mcp.browseract.com/mcp')).resolves.toMatchObject({ resource: 'https://mcp.browseract.com/mcp/' })
+        })
+
         it.each([
             ['another path', 'https://mcp.browseract.com/other'],
+            ['a path that only shares its first letters', 'https://mcp.browseract.com/mc'],
+            ['a path under the typed one', 'https://mcp.browseract.com/mcp/v2'],
             ['another origin', 'https://evil.example/mcp'],
+            ['another scheme', 'http://mcp.browseract.com/mcp'],
+            ['something that is not a URL', 'mcp'],
             ['something that is not a string', 42],
         ])('ignores an advertised resource on %s', async (_label, resource) => {
             publishing(resource)
             await expect(discoverAuthServer(BROWSERACT_MCP)).resolves.not.toHaveProperty('resource')
+        })
+
+        // Financy's Auth0 knows its API as the root only, and answers 403 "Service not found" for `/mcp`.
+        it('is the root the server advertises for a path under it', async () => {
+            const FINANCY_MCP = 'https://mcp.open-finance.ai/mcp'
+            stubFetch({
+                'https://mcp.open-finance.ai/.well-known/oauth-protected-resource': { resource: 'https://mcp.open-finance.ai/', authorization_servers: ['https://auth.open-finance.ai/'], scopes_supported: ['mcp:read', 'offline_access'] },
+                'https://auth.open-finance.ai/.well-known/oauth-authorization-server': { authorization_endpoint: 'https://auth.open-finance.ai/authorize', token_endpoint: 'https://auth.open-finance.ai/oauth/token' },
+            })
+            const meta = await discoverAuthServer(FINANCY_MCP)
+            expect(meta.resource).toBe('https://mcp.open-finance.ai/')
+            const url = new URL(buildAuthorizeUrl(meta, { ...CTX, mcpUrl: FINANCY_MCP, resource: meta.resource }, 'c', 's'))
+            expect(url.searchParams.get('resource')).toBe('https://mcp.open-finance.ai/')
         })
     })
 

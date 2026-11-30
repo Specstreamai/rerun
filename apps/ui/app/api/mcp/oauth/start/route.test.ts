@@ -120,6 +120,20 @@ describe('POST /api/mcp/oauth/start', () => {
         expect(decodeContext(cookie.value)).toMatchObject({ mcpUrl: 'https://mcp.acme.test/mcp/', resource: 'https://mcp.acme.test/mcp' })
     })
 
+    // Financy's Auth0 knows its API as the root of mcp.open-finance.ai and answers 403 "Service not found" for `/mcp`.
+    it('signs in with the root resource the server advertises for a path under it', async () => {
+        delete documents[RESOURCE_METADATA_URL]
+        documents['https://mcp.acme.test/.well-known/oauth-protected-resource'] = { resource: 'https://mcp.acme.test/', authorization_servers: ['https://auth.acme.test'] }
+
+        const res = await start({})
+
+        expect(res.status).toBe(200)
+        const { authorizationUrl } = (await res.json()) as { authorizationUrl: string }
+        expect(new URL(authorizationUrl).searchParams.get('resource')).toBe('https://mcp.acme.test/')
+        const [cookie] = res.cookies.getAll()
+        expect(decodeContext(cookie.value)).toMatchObject({ mcpUrl: 'https://mcp.acme.test/mcp', resource: 'https://mcp.acme.test/' })
+    })
+
     it('refuses an agent of another workspace without setting a cookie', async () => {
         agentWorkspace = 2
 
