@@ -17,6 +17,16 @@ describe('slugProblem', () => {
     })
 })
 
+describe('the brands a phishing page would borrow', () => {
+    it.each(['paypal', 'paypal-login', 'login-paypal', 'paypallogin', 'secure-google', 'microsoft365', 'apple', 'my-coinbase-wallet'])('keeps %s', slug => {
+        expect(slugProblem(slug)).toBe('reserved')
+    })
+
+    it.each(['studio-nova', 'pineapple', 'grapple', 'office-plus', 'start-ups', 'visage', 'marketing'])('leaves %s free', slug => {
+        expect(slugProblem(slug)).toBeNull()
+    })
+})
+
 describe('suggestSlug', () => {
     it.each([
         ['Agence du Nord', 'agence-du-nord'],

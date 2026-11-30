@@ -12,7 +12,7 @@ import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 
 export type OrganizationRole = 'owner' | 'admin'
 
-const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'color', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url'] as const
+const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'color', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'billing', 'subscription_status', 'cancel_at', 'ended_at'] as const
 
 export type OrganizationRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof ORGANIZATION_COLUMNS)[number]>
 

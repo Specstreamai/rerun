@@ -18,7 +18,31 @@ export const RIVAL_WORKSPACE = 30
 export const EMAILS: Record<string, string> = { [OWNER]: 'owner@nordlys.test', [ADMIN]: 'admin@nordlys.test', [RIVAL]: 'owner@havre.test', [CLIENT_ADMIN]: 'client@acme.test', [RIVAL_CLIENT]: 'client@rival.test', [STRANGER]: 'stranger@else.test' }
 
 export function organizationRow(overrides: MemoryRow = {}): MemoryRow {
-    return { id: NORDLYS, name: 'Nordlys', slug: 'nordlys', status: 'active', max_workspaces: 3, icon_url: 'https://cdn.test/nordlys.webp', color: '#0a7d5a', support_email: 'help@nordlys.test', docs_url: null, terms_url: null, privacy_url: null, stripe_customer_id: null, billing_url: null, ...overrides }
+    return {
+        id: NORDLYS,
+        name: 'Nordlys',
+        slug: 'nordlys',
+        status: 'active',
+        max_workspaces: 3,
+        icon_url: 'https://cdn.test/nordlys.webp',
+        color: '#0a7d5a',
+        support_email: 'help@nordlys.test',
+        docs_url: null,
+        terms_url: null,
+        privacy_url: null,
+        billing_url: null,
+        billing: 'manual',
+        stripe_customer_id: null,
+        stripe_subscription_id: null,
+        subscription_status: null,
+        current_period_end: null,
+        cancel_at: null,
+        terms_version: null,
+        terms_accepted_at: null,
+        ended_at: null,
+        deletion_notice_at: null,
+        ...overrides,
+    }
 }
 
 export function workspaceRow(id: number, overrides: MemoryRow = {}): MemoryRow {
@@ -91,6 +115,7 @@ export function organizationWorld(overrides: MemoryTables = {}, before?: (table:
         before,
         emails,
         unique: {
+            organizations: [['slug'], ['stripe_subscription_id']],
             organization_credit_movements: [['organization_id', 'seq'], ['request_id'], ['reversal_of']],
             organization_members: [['organization_id', 'user_id']],
             workspace_members: [['user_id', 'workspace_id']],

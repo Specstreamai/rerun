@@ -632,5 +632,20 @@
     "grokDeviceLoginRefused": "xAI hat keinen Code zum Verbinden dieses Grok-Kontos ausgegeben.",
     "grokSignInDenied": "Die Anmeldung wurde bei xAI abgelehnt. Starte sie erneut, um Grok zu verbinden.",
     "grokSignInExpired": "Der Code ist abgelaufen, bevor er bestätigt wurde. Starte die Anmeldung erneut.",
-    "grokSignInNotStored": "xAI hat die Anmeldung bestätigt, aber sie konnte nicht auf der Maschine dieses Workspace gespeichert werden. Starte sie erneut."
+    "grokSignInNotStored": "xAI hat die Anmeldung bestätigt, aber sie konnte nicht auf der Maschine dieses Workspace gespeichert werden. Starte sie erneut.",
+    "organizationNotFound": "Organisation nicht gefunden",
+    "organizationNameInvalid": "Verwende 1 bis {max} Zeichen, ohne '{' '}' < > # oder |.",
+    "organizationSlugInvalid": "Verwende 3 bis 40 Kleinbuchstaben, Ziffern und einzelne Bindestriche.",
+    "organizationSlugReserved": "Diese Adresse ist reserviert. Wähle eine andere.",
+    "organizationSlugTaken": "Diese Adresse ist bereits vergeben.",
+    "organizationWorkspaceCount": "Wähle zwischen {min} und {max} Kunden-Workspaces.",
+    "organizationAlreadyOwned": "Du betreibst bereits eine Organisation. Öffne ihre Konsole, um sie auszubauen.",
+    "organizationCheckoutNotFound": "Diese Zahlung wurde nicht gefunden.",
+    "organizationBillingManual": "Deine Organisation wird von unserem Team abgerechnet. Schreib uns, um das zu ändern.",
+    "organizationSubscriptionMissing": "Deine Organisation hat kein Abo, das geändert werden könnte.",
+    "organizationSubscriptionNotActive": "Bei deinem Abo ist zuerst eine Zahlung offen. Prüfe deine Karte und versuche es dann erneut.",
+    "organizationSeatsAboveMax": "Für mehr als {max} Kunden-Workspaces sprich mit unserem Team.",
+    "organizationSeatsBelowActive": "Du betreibst {count} aktive Workspaces. Archiviere einige, bevor du darunter gehst.",
+    "organizationSeatsUnchanged": "Das ist bereits die Anzahl der Workspaces, für die du zahlst.",
+    "organizationStillSubscribed": "Dein Abo läuft noch."
 }

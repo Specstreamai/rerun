@@ -632,5 +632,20 @@
     "grokDeviceLoginRefused": "xAI סירבה לתת קוד לחיבור חשבון ה-Grok הזה.",
     "grokSignInDenied": "ההתחברות נדחתה ב-xAI. התחילו מחדש כדי לחבר את Grok.",
     "grokSignInExpired": "תוקף הקוד פג לפני שאושר. התחילו את ההתחברות מחדש.",
-    "grokSignInNotStored": "xAI אישרה את ההתחברות, אבל לא ניתן היה לשמור אותה במכונה של סביבת העבודה הזו. התחילו מחדש."
+    "grokSignInNotStored": "xAI אישרה את ההתחברות, אבל לא ניתן היה לשמור אותה במכונה של סביבת העבודה הזו. התחילו מחדש.",
+    "organizationNotFound": "הארגון לא נמצא",
+    "organizationNameInvalid": "להשתמש ב-1 עד {max} תווים, בלי '{' '}' < > # או |.",
+    "organizationSlugInvalid": "להשתמש ב-3 עד 40 אותיות קטנות באנגלית, ספרות ומקפים בודדים.",
+    "organizationSlugReserved": "הכתובת הזאת שמורה. כדאי לבחור אחרת.",
+    "organizationSlugTaken": "הכתובת הזאת כבר תפוסה.",
+    "organizationWorkspaceCount": "לבחור בין {min} ל-{max} סביבות עבודה של לקוחות.",
+    "organizationAlreadyOwned": "כבר יש לך ארגון. אפשר לפתוח את הקונסולה שלו כדי להרחיב אותו.",
+    "organizationCheckoutNotFound": "התשלום הזה לא נמצא.",
+    "organizationBillingManual": "הארגון שלך מחויב על ידי הצוות שלנו. אפשר לכתוב לנו כדי לשנות זאת.",
+    "organizationSubscriptionMissing": "לארגון שלך אין מנוי לשנות.",
+    "organizationSubscriptionNotActive": "קודם צריך להסדיר תשלום במנוי שלך. כדאי לבדוק את הכרטיס ולנסות שוב.",
+    "organizationSeatsAboveMax": "מעל {max} סביבות עבודה של לקוחות, כדאי לדבר עם הצוות שלנו.",
+    "organizationSeatsBelowActive": "יש לך {count} סביבות עבודה פעילות. צריך להעביר חלק מהן לארכיון לפני שיורדים מתחת למספר הזה.",
+    "organizationSeatsUnchanged": "זה כבר מספר סביבות העבודה שאתה משלם עליהן.",
+    "organizationStillSubscribed": "המנוי שלך עדיין פעיל."
 }

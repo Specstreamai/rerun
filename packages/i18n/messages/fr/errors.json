@@ -632,5 +632,20 @@
     "grokDeviceLoginRefused": "xAI a refusé de fournir un code pour connecter ce compte Grok.",
     "grokSignInDenied": "La connexion a été refusée sur xAI. Recommencez pour connecter Grok.",
     "grokSignInExpired": "Le code a expiré avant d’être approuvé. Recommencez la connexion.",
-    "grokSignInNotStored": "xAI a approuvé la connexion, mais elle n’a pas pu être enregistrée sur la machine de ce workspace. Recommencez."
+    "grokSignInNotStored": "xAI a approuvé la connexion, mais elle n’a pas pu être enregistrée sur la machine de ce workspace. Recommencez.",
+    "organizationNotFound": "Organisation introuvable",
+    "organizationNameInvalid": "Saisissez de 1 à {max} caractères, sans '{' '}' < > # ni |.",
+    "organizationSlugInvalid": "Saisissez de 3 à 40 lettres minuscules, chiffres et tirets simples.",
+    "organizationSlugReserved": "Cette adresse est réservée. Choisissez-en une autre.",
+    "organizationSlugTaken": "Cette adresse est déjà prise.",
+    "organizationWorkspaceCount": "Choisissez entre {min} et {max} workspaces clients.",
+    "organizationAlreadyOwned": "Vous gérez déjà une organisation. Ouvrez sa console pour la faire grandir.",
+    "organizationCheckoutNotFound": "Ce paiement est introuvable.",
+    "organizationBillingManual": "Votre organisation est facturée par notre équipe. Écrivez-nous pour la modifier.",
+    "organizationSubscriptionMissing": "Votre organisation n’a aucun abonnement à modifier.",
+    "organizationSubscriptionNotActive": "Votre abonnement a d’abord un paiement à régler. Vérifiez votre carte, puis réessayez.",
+    "organizationSeatsAboveMax": "Au-delà de {max} workspaces clients, parlez à notre équipe.",
+    "organizationSeatsBelowActive": "Vous gérez {count} workspaces actifs. Archivez-en avant de descendre sous ce nombre.",
+    "organizationSeatsUnchanged": "C’est déjà le nombre de workspaces que vous payez.",
+    "organizationStillSubscribed": "Votre abonnement est toujours en cours."
 }

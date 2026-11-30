@@ -26,6 +26,9 @@ import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { isLifetimeAddonsCheckoutSession, isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
 import { applyLifetimeAddonsSubscription, finishPendingLifetimeMachineChange } from '@/ee/services/lifetime-addons.service'
 import { rewardReferral } from '@/ee/services/referral.service'
+import { isOrganizationCheckoutSession, isOrganizationSubscription } from '@/ee/lib/billing/white-label'
+import { applyOrganizationSubscription, endOrganizationSubscription, recordOrganizationInvoice } from '@/ee/services/organization-billing.service'
+import { deliverOrganizationCheckout } from '@/ee/services/organization-signup.service'
 import type Stripe from 'stripe'
 import { claimStripeEvent, markStripeEventProcessed, releaseStripeEvent, unclaimedResponse } from './idempotency'
 
@@ -37,7 +40,8 @@ import { claimStripeEvent, markStripeEventProcessed, releaseStripeEvent, unclaim
 // through the same `customer.subscription.*` events, so every subscription case routes on
 // `isTemplateSubscription` before touching anything, and so does the subscription that holds a lifetime
 // workspace's slots (`isLifetimeAddonsSubscription`). The billing service repeats that check,
-// deliberately: a purchase must never be able to rewrite a workspace's billing state.
+// deliberately: a purchase must never be able to rewrite a workspace's billing state. An organization's
+// subscription (`isOrganizationSubscription`) bills no workspace at all, so it is routed away first.
 export async function POST(req: Request) {
     const secret = process.env.STRIPE_WEBHOOK_SECRET
     if (!secret) return Response.json({ error: 'STRIPE_WEBHOOK_SECRET is not configured' }, { status: 500 })
@@ -60,6 +64,10 @@ export async function POST(req: Request) {
         switch (event.type) {
             case 'checkout.session.completed': {
                 const session = event.data.object
+                if (isOrganizationCheckoutSession(session)) {
+                    await deliverOrganizationCheckout(session)
+                    break
+                }
                 if (isTemplateCheckoutSession(session)) {
                     if (session.payment_status === 'paid') await recordTemplatePurchase(session)
                     break
@@ -110,6 +118,10 @@ export async function POST(req: Request) {
             // both. Whichever arrives first and can resolve a card does the work; the other finds
             // the subscription already settled and stands down.
             case 'customer.subscription.created': {
+                if (isOrganizationSubscription(event.data.object)) {
+                    await applyOrganizationSubscription(event.data.object)
+                    break
+                }
                 if (isLifetimeAddonsSubscription(event.data.object)) {
                     await applyLifetimeAddonsSubscription(event.data.object, { adopt: true })
                     break
@@ -124,6 +136,10 @@ export async function POST(req: Request) {
             }
             case 'customer.subscription.updated': {
                 const subscription = event.data.object
+                if (isOrganizationSubscription(subscription)) {
+                    await applyOrganizationSubscription(subscription)
+                    break
+                }
                 if (isLifetimeAddonsSubscription(subscription)) {
                     await applyLifetimeAddonsSubscription(subscription, { adopt: false })
                     break
@@ -144,7 +160,8 @@ export async function POST(req: Request) {
                 break
             }
             case 'customer.subscription.deleted':
-                if (isLifetimeAddonsSubscription(event.data.object)) await applyLifetimeAddonsSubscription(event.data.object, { adopt: false })
+                if (isOrganizationSubscription(event.data.object)) await endOrganizationSubscription(event.data.object)
+                else if (isLifetimeAddonsSubscription(event.data.object)) await applyLifetimeAddonsSubscription(event.data.object, { adopt: false })
                 else if (isTemplateSubscription(event.data.object)) await revokeTemplateSubscription(event.data.object)
                 else await markSubscriptionCanceled(event.data.object)
                 break
@@ -152,7 +169,8 @@ export async function POST(req: Request) {
             // that change (its decreases, its switch at renewal) was waiting for this. The `updated` event alongside
             // refreshes the workspace as usual.
             case 'customer.subscription.pending_update_applied':
-                if (isLifetimeAddonsSubscription(event.data.object)) await finishPendingLifetimeMachineChange(event.data.object)
+                if (isOrganizationSubscription(event.data.object)) await applyOrganizationSubscription(event.data.object)
+                else if (isLifetimeAddonsSubscription(event.data.object)) await finishPendingLifetimeMachineChange(event.data.object)
                 else if (!isTemplateSubscription(event.data.object)) await finishPendingPlanChange(event.data.object)
                 break
             // The ledger line of every template subscription cycle, first invoice included: a
@@ -161,6 +179,7 @@ export async function POST(req: Request) {
             // hold back the plan's own stamp through every retry. All of them are safe to replay.
             case 'invoice.paid': {
                 const invoice = event.data.object
+                if (await recordOrganizationInvoice(invoice, 'paid')) break
                 await runEach([
                     () => recordCreditInvoice(invoice),
                     () => recordTemplateRenewal(invoice),
@@ -173,6 +192,7 @@ export async function POST(req: Request) {
                 break
             }
             case 'invoice.payment_failed': {
+                if (await recordOrganizationInvoice(event.data.object, 'failed')) break
                 const subscription = await subscriptionOfInvoice(event.data.object)
                 if (!subscription) break
                 if (isTemplateSubscription(subscription)) await applyTemplateSubscription(subscription)

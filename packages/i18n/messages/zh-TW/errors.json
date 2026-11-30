@@ -632,5 +632,20 @@
     "grokDeviceLoginRefused": "xAI 拒絕提供連結此 Grok 帳號的代碼。",
     "grokSignInDenied": "登入在 xAI 上遭到拒絕。請重新開始以連結 Grok。",
     "grokSignInExpired": "代碼在核准前已過期。請重新開始登入。",
-    "grokSignInNotStored": "xAI 已核准登入，但無法儲存到此工作區的機器上。請重新開始。"
+    "grokSignInNotStored": "xAI 已核准登入，但無法儲存到此工作區的機器上。請重新開始。",
+    "organizationNotFound": "找不到組織",
+    "organizationNameInvalid": "請使用 1 至 {max} 個字元，不可包含 '{' '}' < > # 或 |。",
+    "organizationSlugInvalid": "請使用 3 至 40 個小寫字母、數字與單一連字號。",
+    "organizationSlugReserved": "此網址已被保留，請選擇其他網址。",
+    "organizationSlugTaken": "此網址已被使用。",
+    "organizationWorkspaceCount": "請選擇 {min} 至 {max} 個客戶工作區。",
+    "organizationAlreadyOwned": "您已經經營一個組織。請開啟其主控台來擴充。",
+    "organizationCheckoutNotFound": "找不到這筆付款。",
+    "organizationBillingManual": "您的組織由我們的團隊代為計費。如需變更，請與我們聯絡。",
+    "organizationSubscriptionMissing": "您的組織沒有可變更的訂閱。",
+    "organizationSubscriptionNotActive": "您的訂閱有一筆付款待處理。請檢查您的信用卡後再試一次。",
+    "organizationSeatsAboveMax": "超過 {max} 個客戶工作區，請與我們的團隊聯絡。",
+    "organizationSeatsBelowActive": "您目前有 {count} 個運作中的工作區。請先封存部分工作區，才能調降至此數量以下。",
+    "organizationSeatsUnchanged": "這已經是您付費的工作區數量。",
+    "organizationStillSubscribed": "您的訂閱仍在進行中。"
 }

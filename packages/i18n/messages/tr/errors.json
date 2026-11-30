@@ -632,5 +632,20 @@
     "grokDeviceLoginRefused": "xAI bu Grok hesabını bağlamak için bir kod vermeyi reddetti.",
     "grokSignInDenied": "Oturum açma xAI'de reddedildi. Grok'u bağlamak için yeniden başlatın.",
     "grokSignInExpired": "Kod onaylanmadan önce süresi doldu. Oturum açmayı yeniden başlatın.",
-    "grokSignInNotStored": "xAI oturum açmayı onayladı, ancak bu çalışma alanının makinesine kaydedilemedi. Yeniden başlatın."
+    "grokSignInNotStored": "xAI oturum açmayı onayladı, ancak bu çalışma alanının makinesine kaydedilemedi. Yeniden başlatın.",
+    "organizationNotFound": "Kuruluş bulunamadı",
+    "organizationNameInvalid": "1 ile {max} karakter arasında, '{' '}' < > # veya | olmadan yazın.",
+    "organizationSlugInvalid": "3 ile 40 arasında küçük harf, rakam ve tek tireler kullanın.",
+    "organizationSlugReserved": "Bu adres ayrılmış. Başka bir tane seçin.",
+    "organizationSlugTaken": "Bu adres zaten alınmış.",
+    "organizationWorkspaceCount": "{min} ile {max} arasında müşteri çalışma alanı seçin.",
+    "organizationAlreadyOwned": "Zaten bir kuruluş yönetiyorsunuz. Büyütmek için konsolunu açın.",
+    "organizationCheckoutNotFound": "Bu ödeme bulunamadı.",
+    "organizationBillingManual": "Kuruluşunuzun faturalarını ekibimiz düzenliyor. Değiştirmek için bize yazın.",
+    "organizationSubscriptionMissing": "Kuruluşunuzun değiştirilecek bir aboneliği yok.",
+    "organizationSubscriptionNotActive": "Aboneliğinizin önce tamamlanması gereken bir ödemesi var. Kartınızı kontrol edin, sonra tekrar deneyin.",
+    "organizationSeatsAboveMax": "{max} müşteri çalışma alanının üzerinde ekibimizle görüşün.",
+    "organizationSeatsBelowActive": "{count} etkin çalışma alanı yönetiyorsunuz. Bunun altına inmeden önce bazılarını arşivleyin.",
+    "organizationSeatsUnchanged": "Ödediğiniz çalışma alanı sayısı zaten bu.",
+    "organizationStillSubscribed": "Aboneliğiniz hâlâ devam ediyor."
 }

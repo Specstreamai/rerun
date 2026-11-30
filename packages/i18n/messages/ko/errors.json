@@ -632,5 +632,20 @@
     "grokDeviceLoginRefused": "xAI에서 이 Grok 계정 연결용 코드를 발급하지 않았어요.",
     "grokSignInDenied": "xAI에서 로그인이 거부되었어요. Grok을 연결하려면 다시 시작하세요.",
     "grokSignInExpired": "승인되기 전에 코드가 만료되었어요. 로그인을 다시 시작하세요.",
-    "grokSignInNotStored": "xAI에서 로그인을 승인했지만 이 워크스페이스의 머신에 저장하지 못했어요. 다시 시작하세요."
+    "grokSignInNotStored": "xAI에서 로그인을 승인했지만 이 워크스페이스의 머신에 저장하지 못했어요. 다시 시작하세요.",
+    "organizationNotFound": "조직을 찾을 수 없어요",
+    "organizationNameInvalid": "1자에서 {max}자까지 입력하세요. '{' '}' < > # | 문자는 쓸 수 없어요.",
+    "organizationSlugInvalid": "소문자, 숫자, 하이픈 한 개씩으로 3자에서 40자까지 입력하세요.",
+    "organizationSlugReserved": "예약된 주소예요. 다른 주소를 선택하세요.",
+    "organizationSlugTaken": "이미 사용 중인 주소예요.",
+    "organizationWorkspaceCount": "고객 워크스페이스는 {min}개에서 {max}개 사이로 선택하세요.",
+    "organizationAlreadyOwned": "이미 조직을 운영 중이에요. 콘솔에서 규모를 늘려 보세요.",
+    "organizationCheckoutNotFound": "이 결제를 찾을 수 없어요.",
+    "organizationBillingManual": "조직은 저희 팀이 직접 청구해요. 변경하려면 문의해 주세요.",
+    "organizationSubscriptionMissing": "변경할 구독이 없어요.",
+    "organizationSubscriptionNotActive": "먼저 처리할 결제가 있어요. 카드를 확인한 뒤 다시 시도하세요.",
+    "organizationSeatsAboveMax": "고객 워크스페이스가 {max}개를 넘으면 저희 팀에 문의해 주세요.",
+    "organizationSeatsBelowActive": "활성 워크스페이스 {count}개를 운영 중이에요. 그보다 줄이려면 먼저 일부를 보관하세요.",
+    "organizationSeatsUnchanged": "이미 결제 중인 워크스페이스 수예요.",
+    "organizationStillSubscribed": "구독이 아직 진행 중이에요."
 }

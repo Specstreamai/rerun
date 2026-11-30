@@ -13,7 +13,7 @@ import { readOrganization, requireOrganizationWorkspace, toOrganizationRole, typ
 import { reserveBalanceMicros, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { removeStaffFromWorkspace } from '@/ee/services/organization-staff.service'
 import { inviteTeamMember, revokeTeamInvitation, setTeamMemberRole } from '@/ee/services/organization-team.service'
-import { assertMachineIdle, assertStillAllowed, countWorkspaces, limitReached, startRunning } from '@/ee/services/organization-workspaces.service'
+import { assertMachineIdle, assertStillAllowed, countActiveWorkspaces, limitReached, startRunning } from '@/ee/services/organization-workspaces.service'
 import { ownsEmail } from '@/lib/auth/account-emails'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -124,10 +124,12 @@ export async function createOrganization(supabase: Client, admin: RerunAdmin, { 
 
 export type OrganizationSettings = { name: string; slug: string; maxWorkspaces: number }
 
-// A lower maximum takes nothing away: it stops the next workspace.
+// A lower maximum takes nothing away: it stops the next workspace. An organization that pays on its
+// own keeps the maximum its subscription pays for: its console changes it, at Stripe.
 export async function updateOrganization({ supabase, organization }: OrganizationContext, { name, slug, maxWorkspaces }: OrganizationSettings): Promise<void> {
     if (slug !== organization.slug) assertSlug(slug)
-    const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ name: name.trim(), slug, max_workspaces: maxWorkspaces }).eq('id', organization.id)
+    const max = organization.billing === 'stripe' ? organization.max_workspaces : maxWorkspaces
+    const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ name: name.trim(), slug, max_workspaces: max }).eq('id', organization.id)
     if (error?.code === UNIQUE_VIOLATION) throw new OrganizationAdminError('slugTaken')
     if (error) throw new Error(error.message)
 }
@@ -280,7 +282,7 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
     const refusal = attachRefusal(before)
     if (refusal) throw new OrganizationAdminError(refusal)
     if (await hasLiveSubscription(before.stripe_customer_id)) throw new OrganizationAdminError('subscription')
-    if ((await countWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
+    if ((await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
     await assertMachineIdle(supabase, workspaceId)
 
     const update = {

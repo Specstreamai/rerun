@@ -82,3 +82,8 @@ export async function restartOrganizationMachine(_workspaceId: number): Promise<
 export async function destroyOrganizationMachine(_workspaceId: number): Promise<void> {
     throw new Error(NO_ORGANIZATIONS)
 }
+
+export type NewOrganization = { organizationId: string; name: string; slug: string; workspaces: number; email: string | null; ownerMissing: boolean }
+
+// Who would be told: nobody runs organizations here.
+export async function announceNewOrganization(_organization: NewOrganization): Promise<void> {}

@@ -7,6 +7,10 @@ export const CONSOLE_SECTIONS: Partial<Record<ConsoleSection, string>> = { works
 
 export const CONSOLE_NEW_WORKSPACE = `${CONSOLE_HOME}/workspaces/new`
 
+// An agency's own sign-up, outside the console: whoever opens it has no organization yet.
+export const START_PATH = `${CONSOLE_HOME}/start`
+export const START_DONE_PATH = `${START_PATH}/done`
+
 export const consoleWorkspacePath = (workspaceId: number) => `${CONSOLE_HOME}/workspaces/${workspaceId}`
 
 // A page that belongs to none of the others is one of a workspace.

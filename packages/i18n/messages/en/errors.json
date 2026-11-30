@@ -62,7 +62,13 @@
         "grokSignInOnly": "Grok is xAI's assistant; xAI is the company. A plan is a paid subscription.",
         "machineDataTooBig": "{used} and {size} are whole numbers of gigabytes: what the machine holds and the disk of the smaller size asked for.",
         "signInRedirectNotAllowed": "Shown when an MCP server refuses the address its sign-in would come back to. {server} is a host name (mcp.example.com), kept as is. A coworker is an AI agent of the workspace; \"its browser\" is the browser on that coworker's own computer.",
-        "clientRegistrationRefused": "{server} is a host name (mcp.example.com) and {reason} the server's own explanation, in English: both kept as is."
+        "clientRegistrationRefused": "{server} is a host name (mcp.example.com) and {reason} the server's own explanation, in English: both kept as is.",
+        "organizationNameInvalid": "The name of an organization (an agency that resells the product under its own brand). {max} is a number of characters.",
+        "organizationSlugInvalid": "The slug is the first part of the organization's address, like nordlys.rerun.work.",
+        "organizationSlugReserved": "The slug is the first part of the organization's address. Reserved for the product itself or for well-known brands.",
+        "organizationWorkspaceCount": "How many client workspaces an agency pays for. {min} and {max} are numbers.",
+        "organizationSeatsBelowActive": "{count} is how many of the agency's client workspaces are not archived. Archiving a workspace frees its place.",
+        "organizationBillingManual": "Said to an agency whose subscription is invoiced by hand by the company's team."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -697,5 +703,20 @@
     "grokDeviceLoginRefused": "xAI refused to hand out a code to connect this Grok account.",
     "grokSignInDenied": "The sign-in was declined on xAI. Start it again to connect Grok.",
     "grokSignInExpired": "The code expired before it was approved. Start the sign-in again.",
-    "grokSignInNotStored": "xAI approved the sign-in, but it could not be saved on this workspace's machine. Start it again."
+    "grokSignInNotStored": "xAI approved the sign-in, but it could not be saved on this workspace's machine. Start it again.",
+    "organizationNotFound": "Organization not found",
+    "organizationNameInvalid": "Use 1 to {max} characters, without '{' '}' < > # or |.",
+    "organizationSlugInvalid": "Use 3 to 40 lowercase letters, digits and single dashes.",
+    "organizationSlugReserved": "This address is reserved. Choose another one.",
+    "organizationSlugTaken": "This address is already taken.",
+    "organizationWorkspaceCount": "Choose between {min} and {max} client workspaces.",
+    "organizationAlreadyOwned": "You already run an organization. Open its console to grow it.",
+    "organizationCheckoutNotFound": "This payment was not found.",
+    "organizationBillingManual": "Your organization is billed by our team. Write to us to change it.",
+    "organizationSubscriptionMissing": "Your organization has no subscription to change.",
+    "organizationSubscriptionNotActive": "Your subscription has a payment to settle first. Check your card, then try again.",
+    "organizationSeatsAboveMax": "Above {max} client workspaces, talk to our team.",
+    "organizationSeatsBelowActive": "You run {count} active workspaces. Archive some before going under that.",
+    "organizationSeatsUnchanged": "That is already the number of workspaces you pay for.",
+    "organizationStillSubscribed": "Your subscription is still running."
 }

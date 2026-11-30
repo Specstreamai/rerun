@@ -16,8 +16,28 @@ const RESERVED = new Set([
 ])
 const RESERVED_FAMILY = /^(?:rerun|staging|test|edge|mx|ns)(?:-.*|\d*)$/
 
+// Businesses whose name in an address is a phishing page waiting to happen (`paypal-login.rerun.work`):
+// banks, payments, mail, the large platforms, tax and post offices. Anyone may sign up and pay for an
+// address, so these are never handed out, alone or as a word of one.
+const IMPERSONATED = new Set([
+    'adobe', 'airbnb', 'ameli', 'amazon', 'amex', 'americanexpress', 'anthropic', 'apple', 'applepay', 'appstore', 'aws', 'azure', 'bankofamerica', 'barclays', 'binance', 'bnp', 'bnpparibas',
+    'chase', 'chatgpt', 'citi', 'citibank', 'claude', 'coinbase', 'creditagricole', 'dhl', 'discord', 'docusign', 'dropbox', 'ebay', 'facebook', 'fedex', 'github', 'gmail', 'google', 'gouv', 'hmrc', 'hsbc',
+    'icloud', 'impots', 'instagram', 'irs', 'kraken', 'laposte', 'ledger', 'linkedin', 'mastercard', 'metamask', 'microsoft', 'monzo', 'n26', 'netflix', 'office365', 'okta', 'openai',
+    'outlook', 'paypal', 'revolut', 'salesforce', 'santander', 'shopify', 'skype', 'slack', 'snapchat', 'societegenerale', 'spotify', 'telegram', 'tiktok', 'twitter', 'uber', 'usps',
+    'visa', 'wellsfargo', 'whatsapp', 'yahoo', 'youtube', 'zoom',
+])
+// Long enough that a word starting with it is the brand, not a coincidence (`paypallogin`).
+const DISTINCT_PREFIX = 6
+
+function impersonates(slug: string): boolean {
+    const compact = slug.replaceAll('-', '')
+    if (IMPERSONATED.has(compact) || slug.split('-').some(word => IMPERSONATED.has(word))) return true
+    for (const brand of IMPERSONATED) if (brand.length >= DISTINCT_PREFIX && compact.startsWith(brand)) return true
+    return false
+}
+
 export function isReservedSlug(slug: string): boolean {
-    return RESERVED.has(slug) || RESERVED_FAMILY.test(slug)
+    return RESERVED.has(slug) || RESERVED_FAMILY.test(slug) || impersonates(slug)
 }
 
 export type SlugProblem = 'invalid' | 'reserved'

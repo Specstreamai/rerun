@@ -85,6 +85,12 @@ beforeEach(() => {
 })
 
 describe('creating a workspace', () => {
+    it('counts the workspaces running against the maximum, never the archived ones', async () => {
+        open({ workspaces: [workspaceRow(CLIENT), workspaceRow(21), workspaceRow(22, { organization_archived_at: '2026-11-01T00:00:00Z' })] })
+        await createOrganizationWorkspace(ctx(), form())
+        await expect(createOrganizationWorkspace(ctx(), form({ name: 'One too many' }))).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+    })
+
     it('is on the organization’s plan, active, with no credit of its own', async () => {
         const { workspaceId } = await createOrganizationWorkspace(ctx(), form({ locale: 'fr' }))
         expect(workspace(workspaceId)).toMatchObject({ name: 'Globex', plan: 'organization', subscription_status: 'active', organization_id: NORDLYS, rerun_budget_micros: 0, rerun_topup_micros: 0, stripe_customer_id: null, max_agents: null, max_seats: null, locale: 'fr' })
@@ -140,11 +146,16 @@ describe('creating a workspace', () => {
         expect(world.rows('workspaces')).toHaveLength(count)
     })
 
-    it('refuses past the limit, archived workspaces included', async () => {
+    it('refuses past the limit', async () => {
         world.rows('organizations')[0].max_workspaces = 1
-        workspace(CLIENT)!.organization_archived_at = '2026-11-20T00:00:00Z'
         await expect(createOrganizationWorkspace(ctx(), form())).rejects.toMatchObject({ code: 'organizationWorkspaceLimit', params: { max: 1 } })
         expect(world.writes('workspaces')).toEqual([])
+    })
+
+    it('gives the place of an archived workspace to a new one', async () => {
+        world.rows('organizations')[0].max_workspaces = 1
+        workspace(CLIENT)!.organization_archived_at = '2026-11-20T00:00:00Z'
+        await expect(createOrganizationWorkspace(ctx(), form())).resolves.toMatchObject({ workspaceId: expect.any(Number) })
     })
 
     it('never goes past the limit from two tabs', async () => {
@@ -256,6 +267,15 @@ describe('archiving and restoring', () => {
         await restoreOrganizationWorkspace(ctx(), CLIENT)
         expect(world.rows('agents')[0]).toMatchObject({ disabled_at: null, disabled_reason: null })
         expect(mocks.sync).toHaveBeenLastCalledWith(['a1'], { switchOn: true })
+    })
+
+    it('waits for room under the maximum, which archived workspaces leave', async () => {
+        open({ workspaces: [workspaceRow(CLIENT, { organization_archived_at: '2026-11-01T00:00:00Z', subscription_status: 'canceled' }), workspaceRow(21), workspaceRow(22), workspaceRow(23)] })
+        await expect(restoreOrganizationWorkspace(ctx(), CLIENT)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+        expect(workspace(CLIENT)).toMatchObject({ subscription_status: 'canceled' })
+        await archiveOrganizationWorkspace(ctx(), 21)
+        await restoreOrganizationWorkspace(ctx(), CLIENT)
+        expect(workspace(CLIENT)).toMatchObject({ subscription_status: 'active', organization_archived_at: null })
     })
 
     it('stays cut off when the organization is suspended meanwhile', async () => {

@@ -632,5 +632,20 @@
     "grokDeviceLoginRefused": "رفضت xAI إعطاء رمز لربط حساب Grok هذا.",
     "grokSignInDenied": "رُفض تسجيل الدخول على xAI. ابدأ من جديد لربط Grok.",
     "grokSignInExpired": "انتهت صلاحية الرمز قبل الموافقة عليه. ابدأ تسجيل الدخول من جديد.",
-    "grokSignInNotStored": "وافقت xAI على تسجيل الدخول، لكن تعذّر حفظه على جهاز مساحة العمل هذه. ابدأ من جديد."
+    "grokSignInNotStored": "وافقت xAI على تسجيل الدخول، لكن تعذّر حفظه على جهاز مساحة العمل هذه. ابدأ من جديد.",
+    "organizationNotFound": "لم يتم العثور على المنظمة",
+    "organizationNameInvalid": "استخدم من 1 إلى {max} حرفًا، بدون '{' '}' < > # أو |.",
+    "organizationSlugInvalid": "استخدم من 3 إلى 40 حرفًا لاتينيًا صغيرًا أو رقمًا أو شرطة مفردة.",
+    "organizationSlugReserved": "هذا العنوان محجوز. اختر عنوانًا آخر.",
+    "organizationSlugTaken": "هذا العنوان مستخدم بالفعل.",
+    "organizationWorkspaceCount": "اختر بين {min} و{max} من مساحات عمل العملاء.",
+    "organizationAlreadyOwned": "لديك منظمة بالفعل. افتح وحدة التحكم الخاصة بها لتوسيعها.",
+    "organizationCheckoutNotFound": "لم يتم العثور على هذه الدفعة.",
+    "organizationBillingManual": "تتم فوترة منظمتك من قبل فريقنا. راسلنا لتغيير ذلك.",
+    "organizationSubscriptionMissing": "ليس لدى منظمتك اشتراك لتغييره.",
+    "organizationSubscriptionNotActive": "يوجد دفع يجب تسويته أولًا في اشتراكك. تحقق من بطاقتك ثم حاول مرة أخرى.",
+    "organizationSeatsAboveMax": "لأكثر من {max} من مساحات عمل العملاء، تحدث مع فريقنا.",
+    "organizationSeatsBelowActive": "لديك {count, plural, zero {لا مساحات عمل نشطة} one {مساحة عمل نشطة واحدة} two {مساحتا عمل نشطتان} few {# مساحات عمل نشطة} many {# مساحة عمل نشطة} other {# مساحة عمل نشطة}}. أرشف بعضها قبل النزول عن هذا العدد.",
+    "organizationSeatsUnchanged": "هذا هو بالفعل عدد مساحات العمل التي تدفع مقابلها.",
+    "organizationStillSubscribed": "اشتراكك لا يزال ساريًا."
 }

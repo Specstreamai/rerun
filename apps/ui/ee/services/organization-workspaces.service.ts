@@ -163,8 +163,9 @@ function workspaceLocaleOf(formData: FormData): string | undefined {
     return locale
 }
 
-export async function countWorkspaces(supabase: Client, organizationId: string): Promise<number> {
-    const { data, error } = await selectCount(supabase, 'workspaces', { organization_id: organizationId })
+// What the organization's maximum holds: a workspace it archived pays for nothing.
+export async function countActiveWorkspaces(supabase: Client, organizationId: string): Promise<number> {
+    const { data, error } = await selectCount(supabase, 'workspaces', { organization_id: organizationId, organization_archived_at: { isNull: true } })
     if (error || data === null) throw new Error(error?.message ?? 'Could not count the workspaces')
     return data
 }
@@ -182,7 +183,7 @@ export async function createOrganizationWorkspace(ctx: OrganizationContext, form
     const locale = workspaceLocaleOf(formData)
     const adminEmail = String(formData.get('adminEmail') ?? '').trim()
     if (!isEmailAddress(adminEmail)) throw new AppError('invalidEmailShort')
-    if ((await countWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
+    if ((await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
 
     const { data: created, error } = await supabase
         .from('workspaces')
@@ -234,7 +235,7 @@ async function startsWith(ctx: OrganizationContext, workspaceId: number, startin
 // Two tabs, or two people, counted before either wrote: read again once the row is in, along with a
 // suspension that landed in between.
 export async function assertStillAllowed(supabase: Client, organizationId: string): Promise<void> {
-    const [{ data: organization }, count] = await Promise.all([readOrganization(supabase, organizationId), countWorkspaces(supabase, organizationId)])
+    const [{ data: organization }, count] = await Promise.all([readOrganization(supabase, organizationId), countActiveWorkspaces(supabase, organizationId)])
     if (organization?.status !== 'active') throw new AppError('organizationSuspended')
     if (count > organization.max_workspaces) throw limitReached(organization.max_workspaces)
 }
@@ -251,15 +252,19 @@ export async function archiveOrganizationWorkspace(ctx: OrganizationContext, wor
     await stopRunning(workspaceId)
 }
 
+// Back among the workspaces the maximum counts, so only while there is room for it.
 export async function restoreOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<void> {
+    const { supabase, organization } = ctx
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    await updateWorkspace(ctx.supabase, workspaceId, { subscription_status: 'active', organization_archived_at: null })
+    if (workspace.organization_archived_at && (await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
+    await updateWorkspace(supabase, workspaceId, { subscription_status: 'active', organization_archived_at: null })
 
-    // A suspension that landed in between cut everything off but this one.
-    const { data: organization } = await readOrganization(ctx.supabase, ctx.organization.id)
-    if (organization?.status !== 'active') {
-        await updateWorkspace(ctx.supabase, workspaceId, { subscription_status: 'canceled' })
-        throw new AppError('organizationSuspended')
+    // A suspension, or another restore, that landed in between.
+    try {
+        await assertStillAllowed(supabase, organization.id)
+    } catch (err) {
+        await updateWorkspace(supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: workspace.organization_archived_at })
+        throw err
     }
     await startRunning(workspace)
 }
