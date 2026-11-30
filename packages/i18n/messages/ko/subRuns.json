@@ -1,0 +1,30 @@
+{
+    "untitledTask": "하위 동료 {index}",
+    "untitledAgent": "동료",
+    "trouble": {
+        "stalled": "{count}개 멈춤",
+        "failing": "{count}개 실패 중"
+    },
+    "progress": {
+        "step": "{steps}단계",
+        "calls": "{count, plural, =0 {호출 #회} other {호출 #회}}"
+    },
+    "headline": {
+        "messageSent": "메시지 보냄: {name}",
+        "calling": "호출 중: {name}",
+        "callFailed": "실패: {name}",
+        "callStopped": "중지됨: {name}",
+        "callAnswered": "응답함: {name}",
+        "building": "만드는 중: {name}",
+        "buildFailed": "만들 수 없음: {name}",
+        "built": "만듦: {name}",
+        "buildingTeam": "팀 만드는 중 · {count, plural, =0 {동료 #명} other {동료 #명}}",
+        "delegating": "위임 중 · {count, plural, =0 {작업 #개} other {작업 #개}}",
+        "doneOfTotal": "{done}/{total} 완료",
+        "coworkersBuilt": "{count, plural, =0 {동료 #명} other {동료 #명}} 만듦",
+        "openFromBoard": "보드에서 하나 열기",
+        "tasksDone": "{count, plural, =0 {작업 #개} other {작업 #개}} 완료",
+        "doneAndFailed": "{done}개 완료 · {failed}개 실패",
+        "doneAndStopped": "{done}개 완료 · {stopped}개 중지"
+    }
+}

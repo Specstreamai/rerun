@@ -1,0 +1,25 @@
+{
+    "price": {
+        "free": "무료",
+        "monthly": "{amount}/월",
+        "useForFree": "무료로 사용",
+        "hire": "{count, plural, one {이 동료 채용 · {price}} other {동료 #명 채용 · {price}}}",
+        "hireCard": "채용 · {price}"
+    },
+    "categories": {
+        "agencies": "에이전시",
+        "ecommerce": "이커머스",
+        "saas": "SaaS",
+        "sales": "영업",
+        "recruiting": "채용",
+        "real-estate": "부동산",
+        "legal": "법무 및 컴플라이언스",
+        "creators": "크리에이터",
+        "productivity": "생산성",
+        "other": "기타"
+    },
+    "connectors": {
+        "none": "필요한 앱 없음",
+        "label": "앱: {apps}"
+    }
+}

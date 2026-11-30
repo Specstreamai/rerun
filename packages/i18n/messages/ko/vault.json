@@ -1,0 +1,93 @@
+{
+    "title": "Vault",
+    "description": "앱에 한 번 로그인하고, 사용할 동료를 고르세요.",
+    "search": "Vault 검색",
+    "noMatch": "일치하는 항목이 없어요",
+    "groups": {
+        "apps": "앱"
+    },
+    "add": "추가",
+    "emptyTitle": "한 번 로그인하고 동료와 공유하세요",
+    "otherApp": "다른 앱",
+    "row": {
+        "everyone": "모든 동료",
+        "everyoneShort": "전체",
+        "unused": "아직 사용하는 동료 없음",
+        "usedBy": "{names}",
+        "usedByMore": "{names} 외 {count, plural, other {#명}}"
+    },
+    "status": {
+        "connected": "연결됨",
+        "needsAuth": "로그아웃됨",
+        "signInRequired": "로그인 필요",
+        "needsConfig": "설정 안 됨"
+    },
+    "detail": {
+        "back": "Vault로 돌아가기",
+        "signedOut": "로그아웃됨: 누군가 다시 로그인할 때까지 동료가 {name} 앱을 사용할 수 없어요.",
+        "signInRequired": "동료가 사용할 수 있도록 {name}에 로그인하세요.",
+        "notSetUp": "{name} 앱이 아직 설정되지 않았어요.",
+        "reconnect": "다시 연결",
+        "everyone": "모든 동료",
+        "everyoneHint": "나중에 추가되는 동료도 사용할 수 있어요.",
+        "coworkers": "동료",
+        "noCoworkers": "아직 이 워크스페이스에 동료가 없어요.",
+        "hiddenCoworkers": "볼 수 없는 Boxes에 있는 {count, plural, other {동료 #명}}",
+        "variables": "변수",
+        "rename": "계정 이름 변경",
+        "accountName": "계정 이름",
+        "namePlaceholder": "이 계정의 이름"
+    },
+    "delete": {
+        "button": "삭제",
+        "title": "{name} 삭제할까요?",
+        "loses": "이 동료는 더 이상 사용할 수 없어요: {names}.",
+        "nobody": "사용하는 동료가 없어요.",
+        "confirm": "삭제",
+        "deleted": "{name} 삭제됨"
+    },
+    "reasons": {
+        "adminOnly": "관리자만 할 수 있어요",
+        "manageBox": "이 동료의 Box를 관리하지 않아요",
+        "manageAny": "Vault에 추가하려면 Box를 관리해야 해요",
+        "paidAppEveryone": "유료 앱은 동료마다 따로 연결해요",
+        "updateBox": "워크스페이스 머신의 다음 업데이트 후 계정 이름을 바꿀 수 있어요"
+    },
+    "addPage": {
+        "title": "Vault에 추가",
+        "search": "앱 검색",
+        "mcp": "MCP 서버",
+        "secret": "시크릿"
+    },
+    "errors": {
+        "changeFailed": "변경 사항을 저장하지 못했어요"
+    },
+    "addSecret": {
+        "name": "이름",
+        "namePlaceholder": "Stripe 라이브 키",
+        "variable": "변수",
+        "variableHint": "동료는 이 이름으로 값을 읽어요.",
+        "variableInvalid": "영문자, 숫자, 밑줄만 쓰고 숫자로 시작하지 마세요",
+        "value": "값",
+        "valueHint": "다시는 표시되지 않아요.",
+        "add": "시크릿 추가"
+    },
+    "addMcp": {
+        "name": "이름",
+        "namePlaceholder": "회사 문서",
+        "target": "주소 또는 명령",
+        "targetHint": "https 주소 또는 머신이 실행할 명령.",
+        "header": "헤더",
+        "headerValue": "값",
+        "variable": "변수",
+        "add": "서버 추가",
+        "addServers": "서버 {count}개 추가",
+        "incomplete": "각 서버에 이름과 주소 또는 명령을 지정하세요",
+        "partlyAdded": "{count, plural, other {서버 #개를 추가했지만 다음 서버는 실패했어요: {reason}}}"
+    },
+    "paid": {
+        "managedInApp": "로그인, 슬롯, 결제는 앱 메뉴의 {provider} 창에서 관리해요.",
+        "paused": "일시 중지됨",
+        "connecting": "연결 중"
+    }
+}

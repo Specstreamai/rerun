@@ -1,0 +1,82 @@
+{
+    "generic": "문제가 발생했어요. 메시지를 다시 보내 보세요.",
+    "modelAtCapacity": {
+        "title": "모델 사용량 초과",
+        "message": "지금은 이 모델에 여유가 없어요. 잠시 후 다시 시도하거나 다른 모델을 선택하세요."
+    },
+    "opencodePrivacy": {
+        "title": "OpenCode 설정으로 차단됨",
+        "region": "OpenCode 계정이 유럽과 미국에서 호스팅되는 모델만 허용해요. OpenCode 콘솔의 Privacy에서 Global을 선택하거나 다른 모델을 선택하세요.",
+        "training": "OpenCode 계정이 전송된 데이터로 학습하는 모델을 거부해요. OpenCode 콘솔의 Privacy에서 허용하거나 다른 모델을 선택하세요."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "워크스페이스에 연결되지 않은 Anthropic 키",
+        "message": "이 키는 Anthropic 조직의 모든 워크스페이스에서 작동해요. Anthropic Console에서 한 워크스페이스 안에 키를 만든 다음 다시 연결하세요."
+    },
+    "titles": {
+        "budget": "{brand} 크레딧 소진",
+        "unauthorized": "연결이 로그아웃됨",
+        "overloaded": "제공업체 과부하",
+        "context_window": "대화가 너무 길어요",
+        "provider_error": "모델이 응답하지 못했어요",
+        "thinking_replay": "실행을 계속할 수 없어요",
+        "interrupted": "실행 중단됨",
+        "run_in_flight": "이 대화는 아직 진행 중이에요",
+        "session_gone": "대화를 사용할 수 없어요"
+    },
+    "messages": {
+        "budget": "이번 기간의 {brand} 크레딧을 모두 사용했어요. 크레딧을 추가하거나 매월 초기화를 기다리세요.",
+        "unauthorized": "동료가 실행되려면 이 연결에 다시 로그인해야 해요.",
+        "overloaded": "지금 제공업체에 부하가 많아요. 잠시 후 다시 시도하세요.",
+        "context_window": "이 대화가 더 이상 모델에 들어가지 않아서 다시 보내도 같은 문제가 생겨요. 컨텍스트 창이 더 큰 모델로 바꾸거나 새 대화를 시작하세요.",
+        "provider_error": "모델 제공업체가 이 요청을 거부했고, 다시 보내도 같은 응답을 받게 돼요. 계속하려면 다른 모델로 바꾸세요.",
+        "thinking_replay": "엔진이 이 턴을 모델 제공업체가 거부하는 방식으로 다시 실행했어요. 모델이 아니라 엔진 버그라서 모델을 바꿔도 해결되지 않아요. 다시 시도하고, 계속 발생하면 엔진을 업데이트하세요.",
+        "interrupted": "실행이 끝나기 전에 중단됐어요.",
+        "session_gone": "이 동료가 더 이상 이 대화에 접근할 수 없어서 메시지를 보내지 못했어요. 계속하려면 새 대화를 시작하세요."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "사용 한도 도달",
+            "modelUnavailable": "{model} 사용 불가",
+            "anyModelUnavailable": "모델 사용 불가",
+            "modelNotInPlan": "{plan} 요금제에 {model} 미포함",
+            "anyModelNotInPlan": "{plan} 요금제에 포함되지 않은 모델",
+            "credits": "{plan} 사용 크레딧 소진",
+            "spend": "{plan} 지출 한도 도달",
+            "window": "{plan} {window, select, weekly {주간} other {월간}} 한도 도달",
+            "model": "{plan} {model} 한도 도달",
+            "claudeSession": "{plan} 세션 한도 도달",
+            "usage": "{plan} 사용 한도 도달",
+            "opencodeCredits": "OpenCode 크레딧 소진",
+            "opencodeNoGo": "OpenCode Go 구독 없음",
+            "opencodeWindow": "OpenCode Go {window, select, weekly {주간} other {월간}} 한도 도달",
+            "opencode": "OpenCode Go 한도 도달",
+            "openaiCredits": "OpenAI API 크레딧 소진",
+            "anthropicCredits": "Anthropic API 크레딧 소진",
+            "grokNoSubscription": "Grok 구독 없음"
+        },
+        "messages": {
+            "openaiCredits": "OpenAI API 계정에 크레딧이 남아 있지 않아요. platform.openai.com에서 크레딧을 추가하거나 이 동료를 다른 모델로 바꾸세요.",
+            "anthropicCredits": "Anthropic API 계정에 크레딧이 남아 있지 않아요. Anthropic Console의 Billing에서 크레딧을 추가하거나 이 동료를 다른 모델로 바꾸세요.",
+            "grokNoSubscription": "이 xAI 계정에 Grok Build가 포함된 Grok 구독이 없어요. grok.com에서 구독하거나 이 동료를 다른 제공업체로 바꾸세요.",
+            "chatgptCredits": "ChatGPT 워크스페이스에 크레딧이 남아 있지 않아요. ChatGPT에서 크레딧을 추가하거나 소유자에게 요청하세요. 또는 이 동료를 다른 모델로 바꾸세요.",
+            "chatgptSpend": "ChatGPT 워크스페이스가 지출 한도에 도달했어요. 소유자가 한도를 올릴 수 있어요. 그동안 이 동료를 다른 모델로 바꾸세요.",
+            "opencodeCredits": "Console 크레딧이 남아 있지 않아요. opencode.ai에서 크레딧을 추가하거나 Go 모델을 선택해 계속하세요.",
+            "opencodeNoGo": "이 OpenCode 키에 활성 Go 구독이 없어서 무료 모델을 포함한 모든 Go 모델이 거부돼요. OpenCode Go를 구독하거나 Console 모델 또는 다른 제공업체를 선택하세요.",
+            "opencodeWindowResets": "OpenCode Go 요금제가 {window, select, weekly {주간} monthly {월간} other {5시간}} 한도에 도달했어요. 초기화 시점: {resetsAt}. 그때까지 Console 모델이나 다른 제공업체로 바꾸세요.",
+            "opencodeWindow": "OpenCode Go 요금제가 {window, select, weekly {주간} monthly {월간} other {5시간}} 한도에 도달했어요. 초기화될 때까지 Console 모델이나 다른 제공업체로 바꾸세요.",
+            "modelUnavailable": "이 연결로는 {model} 모델을 실행할 수 없어요. 계속하려면 다른 모델을 선택하세요.",
+            "anyModelUnavailable": "이 연결로는 이 모델을 실행할 수 없어요. 계속하려면 다른 모델을 선택하세요.",
+            "modelNotInPlan": "{plan} 요금제에 {model} 모델이 포함되어 있지 않아요. 계속하려면 다른 모델을 선택하세요.",
+            "anyModelNotInPlan": "{plan} 요금제에 이 모델이 포함되어 있지 않아요. 계속하려면 다른 모델을 선택하세요.",
+            "usageLimit": "이 구독이 사용 한도에 도달했어요. 다른 모델로 바꾸거나 한도가 초기화될 때까지 기다리세요.",
+            "credits": "{plan} 요금제의 사용 크레딧을 모두 사용했어요. 계속하려면 요금제에 포함된 모델을 선택하세요.",
+            "spend": "조직이 {plan} 월간 지출 한도에 도달했어요. 관리자가 한도를 올릴 수 있어요. 그동안 이 동료를 다른 모델로 바꾸세요.",
+            "weeklyResets": "{plan} 요금제가 주간 한도에 도달했어요. 초기화 시점: {resetsAt}. 그때까지 이 동료를 다른 모델로 바꾸세요.",
+            "weekly": "{plan} 요금제가 주간 한도에 도달했어요. 다음 주가 될 때까지 이 동료를 다른 모델로 바꾸세요.",
+            "model": "{plan} 요금제가 {model} 한도에 도달했어요. 다른 {plan} 모델은 계속 실행돼요. 그중 하나로 바꾸세요.",
+            "sessionResets": "{plan} 요금제의 현재 사용 기간 한도를 모두 썼어요. 다시 채워지는 시점: {resetsAt}. 그동안 이 동료를 다른 모델로 바꾸세요.",
+            "session": "{plan} 요금제의 현재 사용 기간 한도를 모두 썼어요. 자동으로 다시 채워져요. 그동안 이 동료를 다른 모델로 바꾸세요."
+        }
+    }
+}

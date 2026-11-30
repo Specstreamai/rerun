@@ -1,0 +1,426 @@
+{
+    "nav": {
+        "label": "조직",
+        "workspaces": "워크스페이스",
+        "credit": "크레딧",
+        "team": "팀",
+        "brand": "브랜드",
+        "domains": "도메인",
+        "back": "앱으로 돌아가기",
+        "reserve": "{amount} <hint>보유</hint>",
+        "account": "내 계정",
+        "switch": "{name}, 워크스페이스 변경",
+        "alerts": "{count, plural, other {#건 확인 필요}}"
+    },
+    "suspended": {
+        "title": "이 조직은 정지되었어요",
+        "description": "워크스페이스가 중지되어 아무것도 변경할 수 없어요."
+    },
+    "blocked": {
+        "suspended": "이 조직은 정지되었어요",
+        "ownerOnly": "소유자만 할 수 있어요"
+    },
+    "roles": {
+        "owner": "소유자",
+        "admin": "관리자",
+        "member": "멤버"
+    },
+    "status": {
+        "active": "운영 중",
+        "archived": "보관됨",
+        "archiving": "보관 중",
+        "restoring": "복원 중",
+        "provisioning": "설정 중",
+        "outOfCredit": "크레딧 부족",
+        "suspended": "정지됨",
+        "waitingAdmin": "관리자 대기 중"
+    },
+    "workspaces": {
+        "title": "워크스페이스",
+        "count": "{count}/{max}",
+        "new": "새 워크스페이스",
+        "limitReached": "{max, plural, other {조직의 워크스페이스는 최대 #개예요}}",
+        "search": "워크스페이스 찾기",
+        "noMatch": "일치하는 워크스페이스가 없어요: “{query}”",
+        "showMore": "더 보기",
+        "board": "{count, plural, other {{name} 보드, 동료 #명}}",
+        "credit": "{count, plural, other {크레딧 {amount}, {runway}}}",
+        "unnamed": "이름 없는 워크스페이스"
+    },
+    "create": {
+        "title": "새 워크스페이스",
+        "question": "누구를 위한 워크스페이스인가요?",
+        "close": "닫기",
+        "logo": "로고 업로드",
+        "name": "고객",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "최대 {max}자",
+        "email": "고객 측 관리자",
+        "emailPlaceholder": "you@company.com",
+        "emailInvalid": "올바른 이메일 주소를 입력하세요",
+        "logoTooLarge": "이미지가 8MB보다 커요",
+        "credit": "시작 크레딧",
+        "noCredit": "없음",
+        "submit": "만들고 초대",
+        "mailTo": "받는 사람: {email}",
+        "mailTitle": "초대 이메일",
+        "done": {
+            "title": "{name} 준비 완료.",
+            "description": "초대장을 보냈어요: {email}. 이 링크로도 똑같이 초대할 수 있어요:",
+            "sent": "초대장을 보냈어요: {email}",
+            "copyLink": "초대 링크 복사",
+            "creditFailed": "크레딧을 추가하지 못했어요. 워크스페이스에서 추가하세요.",
+            "open": "워크스페이스 보기"
+        }
+    },
+    "detail": {
+        "open": "열기",
+        "more": "더 보기",
+        "notReady": "이 워크스페이스는 아직 준비되지 않았어요",
+        "archived": "먼저 이 워크스페이스를 복원하세요",
+        "people": "사람",
+        "usage": "사용량",
+        "status": "상태",
+        "machine": "머신",
+        "admin": "관리자",
+        "noAdmin": "아직 없음",
+        "paused": "동료가 일시 중지됨",
+        "noCredit": "아직 크레딧 없음",
+        "unspent": "아직 사용 안 함",
+        "daysLeft": "{days, plural, =0 {하루도 남지 않음} other {약 #일 남음}}"
+    },
+    "people": {
+        "you": "나",
+        "unknown": "알 수 없는 사용자",
+        "invite": "초대",
+        "role": "{name} 님의 역할",
+        "remove": "{name} 님 제거",
+        "pending": "초대됨",
+        "revoke": "{email} 초대 취소",
+        "lastAdmin": "워크스페이스에는 관리자가 한 명 이상 있어야 해요",
+        "lastOwner": "조직에는 소유자가 한 명 이상 있어야 해요",
+        "self": "다른 소유자가 내 역할을 바꿀 수 있어요",
+        "empty": "아직 참여한 사람이 없어요",
+        "removeConfirm": {
+            "title": "{name} 님을 제거할까요?",
+            "workspace": "이 워크스페이스에 더 이상 접근할 수 없어요.",
+            "team": "이 콘솔과 모든 워크스페이스에 더 이상 접근할 수 없어요.",
+            "confirm": "제거"
+        },
+        "revokeConfirm": {
+            "title": "초대를 취소할까요?",
+            "description": "{email} 주소로 보낸 링크가 더 이상 작동하지 않아요.",
+            "confirm": "초대 취소",
+            "keep": "유지"
+        },
+        "resent": "초대를 보냈어요: {email}",
+        "linkCopied": "링크를 복사했어요"
+    },
+    "invite": {
+        "workspaceTitle": "{name}에 초대",
+        "description": "이메일로 초대장을 받아요.",
+        "email": "이메일",
+        "emailPlaceholder": "you@company.com",
+        "role": "역할",
+        "submit": "초대 보내기",
+        "linkHint": "이 링크를 {email} 주소로 보내세요.",
+        "copyLink": "초대 링크 복사",
+        "done": "완료",
+        "roles": {
+            "workspaceAdmin": "워크스페이스와 멤버를 관리해요",
+            "workspaceMember": "동료와 함께 일해요"
+        },
+        "teamPlaceholder": "colleague@company.com"
+    },
+    "usage": {
+        "empty": "아직 사용한 내역이 없어요"
+    },
+    "machine": {
+        "states": {
+            "running": "실행 중",
+            "stopped": "중지됨",
+            "error": "오류",
+            "archiving": "보관 중",
+            "archived": "보관됨",
+            "restoring": "복원 중",
+            "none": "시작 안 됨"
+        },
+        "notStarted": "첫 동료와 함께 시작돼요",
+        "restart": "다시 시작",
+        "restartConfirm": {
+            "title": "머신을 다시 시작할까요?",
+            "description": "동료가 1분 정도 하던 일을 멈춰요.",
+            "confirm": "다시 시작"
+        },
+        "restarting": "머신을 다시 시작하는 중이에요",
+        "summary": "{state}, 디스크 {percent}%"
+    },
+    "danger": {
+        "archive": "보관",
+        "archiveConfirm": {
+            "title": "{name} 워크스페이스를 보관할까요?",
+            "description": "복원할 때까지 멤버는 접근할 수 없고 동료는 멈춰요.",
+            "confirm": "보관"
+        },
+        "restore": "복원",
+        "delete": "삭제",
+        "deleteConfirm": {
+            "title": "이 워크스페이스를 삭제할까요?",
+            "description": "동료, 파일, 대화가 영구히 삭제돼요. 이 워크스페이스에 주었지만 쓰지 않은 크레딧은 보유분으로 돌아와요.",
+            "type": "확인하려면 다음을 입력하세요: <strong></strong>",
+            "confirm": "삭제"
+        },
+        "busy": "끝날 때까지 기다리세요",
+        "deleted": "{name} 삭제됨"
+    },
+    "credit": {
+        "title": "크레딧",
+        "reserve": "보유분",
+        "add": "크레딧 추가",
+        "takeBack": "회수",
+        "reserveEmpty": "보유분이 비어 있어요",
+        "workspaceEmpty": "이 워크스페이스에 남은 크레딧이 없어요",
+        "nothingToTakeBack": "크레딧이 남은 워크스페이스가 없어요",
+        "noWorkspace": "먼저 워크스페이스를 만드세요",
+        "history": "내역",
+        "loadMore": "더 보기",
+        "kinds": {
+            "purchase": "크레딧 구매",
+            "adjustment": "조정",
+            "allocation": "추가: {workspace}",
+            "take_back": "회수: {workspace}"
+        },
+        "deletedWorkspace": "삭제된 워크스페이스",
+        "reversed": "처리되지 않음",
+        "reversal": "보유분으로 돌아옴",
+        "empty": {
+            "title": "아직 내역이 없어요",
+            "description": "구매하고, 주고, 회수한 크레딧이 여기에 표시돼요."
+        },
+        "dialog": {
+            "allocateTitle": "크레딧 추가",
+            "allocateDescription": "보유분에서 워크스페이스로.",
+            "takeBackTitle": "크레딧 회수",
+            "takeBackDescription": "워크스페이스에서 보유분으로.",
+            "workspace": "워크스페이스",
+            "workspacePlaceholder": "워크스페이스 선택",
+            "workspaceSearch": "워크스페이스 검색",
+            "amount": "크레딧",
+            "reserve": "보유분",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "보유분: {count, plural, other {# 크레딧}}",
+            "tooMuchWorkspace": "{count, plural, other {회수 가능: # 크레딧}}",
+            "allocate": "{count, plural, =0 {크레딧 추가} other {# 크레딧 추가}}",
+            "takeBack": "{count, plural, =0 {크레딧 회수} other {# 크레딧 회수}}"
+        },
+        "tookLess": "{count, plural, =0 {회수할 크레딧이 남아 있지 않았어요} other {# 크레딧만 회수할 수 있었어요}}",
+        "withClients": "고객 보유",
+        "inReserve": "보유분 {amount}",
+        "leftInReserve": "남은 보유분 {amount}",
+        "becomes": "→ {amount}",
+        "amountLabel": "추가할 크레딧",
+        "more": "더 보기",
+        "columns": {
+            "workspace": "워크스페이스",
+            "lasts": "남은 기간",
+            "has": "보유",
+            "give": "지급",
+            "then": "지급 후"
+        },
+        "hasAndLasts": "{amount}, {runway}",
+        "give": "{name} 크레딧",
+        "giveAll": "{count, plural, other {# 크레딧 지급}}",
+        "clear": "지우기",
+        "tooMuch": "보유분보다 많아요",
+        "notGiven": "{count, plural, other {워크스페이스 #개가 크레딧을 받지 못했어요}}"
+    },
+    "team": {
+        "title": "팀",
+        "hint": "고객에게는 보이지 않아요",
+        "invited": "초대됨",
+        "members": "멤버"
+    },
+    "brand": {
+        "title": "브랜드",
+        "name": "이름",
+        "nameInvalid": "1~40자, 다음 문자 제외: {list}",
+        "icon": "아이콘",
+        "iconHint": "정사각형, 512px 이상, 배경 포함.",
+        "iconUpload": "아이콘 업로드",
+        "iconReplace": "바꾸기",
+        "iconProblems": {
+            "type": "PNG, JPEG, WebP 이미지를 사용하세요",
+            "notSquare": "이 이미지는 {width} × {height}px예요. 정사각형이어야 해요",
+            "tooSmall": "이 이미지의 너비는 {width}px예요. 512px 이상이어야 해요",
+            "tooLarge": "이미지가 8MB보다 커요",
+            "unreadable": "이미지를 읽을 수 없어요"
+        },
+        "color": "색상",
+        "colorPicker": "색상 선택",
+        "colorClear": "색상 없음",
+        "colorHint": "잘 읽히도록 조정돼요. 색상이 없으면 앱이 흑백으로 표시돼요.",
+        "colorInvalid": "#1668E3 같은 16진수 색상을 사용하세요",
+        "guarded": "이 색상은 이미 {status, select, error {오류를} waiting {답을 기다리는 동료를} other {일하는 중인 동료를}} 뜻해서 채팅 말풍선에만 적용돼요.",
+        "support": "지원 이메일",
+        "supportPlaceholder": "support@company.com",
+        "supportHint": "고객이 도움을 요청할 주소예요.",
+        "emailInvalid": "올바른 이메일 주소를 입력하세요",
+        "docs": "고객센터",
+        "terms": "이용약관",
+        "privacy": "개인정보 처리방침",
+        "urlInvalid": "https://로 시작하는 전체 주소를 사용하세요",
+        "unsaved": "저장하지 않은 변경 사항",
+        "discard": "버리기",
+        "leave": {
+            "title": "저장하지 않고 나갈까요?",
+            "description": "브랜드 변경 사항이 사라져요.",
+            "confirm": "나가기",
+            "stay": "머무르기"
+        },
+        "identity": "아이덴티티",
+        "contact": "연락처",
+        "legal": "법적 고지"
+    },
+    "domains": {
+        "title": "도메인",
+        "copyAddress": "주소 복사",
+        "add": "도메인 추가",
+        "status": {
+            "active": "운영 중"
+        },
+        "record": {
+            "type": "유형",
+            "name": "이름",
+            "value": "값",
+            "copyName": "이름 복사",
+            "copyValue": "값 복사"
+        },
+        "checkedAt": "마지막 확인: {time}",
+        "check": "지금 확인",
+        "remove": "제거",
+        "removeConfirm": {
+            "title": "{hostname} 도메인을 제거할까요?",
+            "description": "고객이 더 이상 이 주소로 로그인할 수 없어요. 기본 주소는 계속 작동해요.",
+            "confirm": "제거"
+        },
+        "dialog": {
+            "title": "도메인 추가",
+            "description": "내가 소유한 도메인의 하위 도메인이에요.",
+            "hostname": "도메인",
+            "invalid": "app.acme.com 같은 도메인을 입력하세요",
+            "apex": "app.{hostname} 같은 하위 도메인을 사용하세요",
+            "submit": "도메인 추가"
+        },
+        "problems": {
+            "noRecord": "아직 여기를 가리키는 레코드가 없어요.",
+            "elsewhere": "이 도메인은 다른 곳을 가리키고 있어요.",
+            "noToken": "TXT 레코드가 없어요.",
+            "taken": "다른 사람이 먼저 이 도메인을 인증했어요.",
+            "lookupFailed": "이 도메인의 DNS가 응답하지 않았어요. 다시 시도할게요."
+        },
+        "signInAt": "고객 로그인 주소",
+        "moving": "이전 중: {hostname}",
+        "lost": "{hostname} 도메인이 더 이상 여기를 가리키지 않아요",
+        "included": "포함됨",
+        "alsoAnswers": "다음 주소도 응답",
+        "more": "{hostname} 자세히 보기",
+        "steps": {
+            "records": "도메인을 구입한 곳에서 이 레코드를 추가하세요",
+            "seen": "여기를 가리키는 것을 확인",
+            "https": "HTTPS로 열림"
+        }
+    },
+    "failed": {
+        "title": "이 페이지를 불러오지 못했어요",
+        "retry": "다시 시도"
+    },
+    "missing": {
+        "title": "워크스페이스를 찾을 수 없어요",
+        "description": "삭제되었거나 다른 사람의 워크스페이스예요.",
+        "back": "모든 워크스페이스"
+    },
+    "join": {
+        "metaTitle": "팀 초대",
+        "title": "{organization} 팀에 초대받았어요",
+        "signIn": "참여하려면 {email} 계정으로 로그인하거나 계정을 만드세요.",
+        "expired": "초대가 만료되었어요. 팀 소유자에게 새 초대를 요청하세요.",
+        "failed": "팀에 참여하지 못했어요"
+    },
+    "runway": {
+        "empty": "없음",
+        "unused": "사용 안 함",
+        "days": "{days, plural, other {#일}}",
+        "long": "99일 이상"
+    },
+    "alerts": {
+        "outOfCredit": "크레딧이 부족해 동료가 일시 중지됨",
+        "machine": "머신 확인이 필요해요",
+        "disk": "디스크 {percent}% 사용",
+        "invite": "대기 중: {email}",
+        "inviteExpired": "초대 만료: {email}",
+        "lowCredit": "{days, plural, =0 {크레딧이 하루도 안 남음} other {크레딧이 #일 더 남음}}",
+        "actions": {
+            "addCredit": "크레딧 추가",
+            "seeMachine": "머신 보기",
+            "resend": "초대 다시 보내기"
+        }
+    },
+    "firstVisit": {
+        "title": "{name} 오픈이 거의 끝났어요.",
+        "done": "완료",
+        "start": "시작",
+        "steps": {
+            "brand": "브랜드 설정",
+            "domain": "도메인 연결",
+            "workspace": "첫 워크스페이스 만들기",
+            "team": "팀 초대"
+        }
+    },
+    "setup": {
+        "title": "오픈 준비",
+        "progress": "{done}/{total}",
+        "done": "완료",
+        "created": "워크스페이스 생성됨",
+        "credit": "크레딧 {amount} 추가됨",
+        "creditMissing": "크레딧 추가됨",
+        "adminJoins": "참여 대기: {email}",
+        "adminExpired": "초대 만료: {email}",
+        "adminJoined": "관리자가 참여함",
+        "adminMissing": "관리자 참여",
+        "coworker": "첫 동료 채용됨",
+        "copyLink": "링크 복사",
+        "resend": "다시 보내기",
+        "invite": "초대"
+    },
+    "preview": {
+        "titles": {
+            "app": "앱 미리보기",
+            "auth": "로그인 페이지 미리보기"
+        },
+        "admin": "관리자",
+        "search": "검색",
+        "inbox": "받은편지함",
+        "chief": "Chief of Staff",
+        "credits": "크레딧",
+        "creditsLeft": "{amount} 남음",
+        "tier": "균형",
+        "composer": "메시지 보내기...",
+        "attach": "파일 첨부",
+        "ask": "리옹의 웹 에이전시 100곳을 찾아 `leads`에 넣고 눈에 띄는 점을 알려 주세요. https://example.com/report 와 같은 형식으로요.",
+        "tool": "웹 검색 중",
+        "toolSummary": "페이지 40개 읽음",
+        "answer": "**리옹의 웹 에이전시 100곳**을 찾았어요. 모두 공개 연락처 이메일이 있어요.\n\n- 38곳은 10명 미만이에요\n- 7곳은 지금 채용 중이에요",
+        "question": "누구에게 먼저 연락할까요?",
+        "optionSmall": "소규모 팀 38곳",
+        "optionHiring": "채용 중인 7곳",
+        "lines": {
+            "chief": "아침 점검 완료.",
+            "nova": "초안이 준비됐어요. 900단어, 세 섹션이에요.",
+            "ledger": "10월 청구서",
+            "pulse": "리옹 잠재 고객 승인",
+            "echo": "CRM 동기화",
+            "vega": "이번 주 새 리드 4명."
+        },
+        "signIn": "{name}에 로그인"
+    }
+}

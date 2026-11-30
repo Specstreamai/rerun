@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "{name}의 데스크톱",
+        "titleFallback": "데스크톱",
+        "description": "이 동료가 일하는 화면이에요. 여기서 한 작업은 동료가 나중에 확인해요.",
+        "takeoverDescription": "동료의 브라우저를 쓰고 있어요. 동료가 이어서 할 수 있으면 완료를 누르세요.",
+        "takeoverHoldsBrowser": "이 요청을 위해 동료의 브라우저가 이미 열려 있어요.",
+        "clipboardDenied": "브라우저가 {brand}의 클립보드 읽기를 허용하지 않았어요.",
+        "disconnectedDescription": "머신과의 연결이 끊겼어요. 머신의 데이터는 그대로예요.",
+        "reconnect": "다시 연결",
+        "tryAgain": "다시 시도"
+    },
+    "screen": {
+        "connecting": "화면에 연결하는 중...",
+        "unavailable": "화면을 사용할 수 없어요",
+        "wentAway": "화면 연결이 끊겼어요",
+        "resize": "화면 크기 조절"
+    },
+    "notch": {
+        "browser": "브라우저",
+        "closeBrowser": "브라우저 닫기",
+        "files": "파일",
+        "terminal": "터미널",
+        "paste": "붙여넣기",
+        "done": "완료",
+        "close": "닫기"
+    },
+    "screenCard": {
+        "openBrowser": "브라우저 열기",
+        "takeControl": "직접 조작"
+    },
+    "typing": {
+        "placeholder": "화면에 입력",
+        "send": "입력",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Delete",
+            "return": "Return"
+        }
+    }
+}

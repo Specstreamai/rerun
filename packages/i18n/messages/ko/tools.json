@@ -1,0 +1,390 @@
+{
+    "labels": {
+        "shell_exec": "터미널",
+        "fs_read": "파일 읽기",
+        "fs_write": "파일 쓰기",
+        "fs_edit": "파일 편집",
+        "fs_list": "파일 목록",
+        "fs_search": "파일 검색",
+        "shared_read": "공유 파일 읽기",
+        "shared_write": "공유 파일 쓰기",
+        "shared_edit": "공유 파일 편집",
+        "shared_list": "공유 파일 목록",
+        "shared_search": "공유 파일 검색",
+        "browser_navigate": "웹 탐색",
+        "computer": "컴퓨터 사용",
+        "computer_open_app": "앱 열기",
+        "web_fetch": "페이지 가져오기",
+        "web_search": "웹 검색",
+        "WebSearch": "웹 검색",
+        "leads_people_search": "사람 찾기",
+        "leads_email_find": "이메일 찾기",
+        "leads_email_verify": "이메일 확인",
+        "leads_phone_find": "전화번호 찾기",
+        "google_serp": "Google 검색 결과",
+        "google_maps_search": "Google Maps",
+        "paid_data": "유료 데이터",
+        "paid_data_catalog": "유료 데이터 카탈로그",
+        "paid_data_read": "유료 데이터 읽기",
+        "tool_result_read": "전체 결과 읽기",
+        "download": "다운로드",
+        "memory_write": "메모리에 저장",
+        "memory_recall": "메모리 불러오기",
+        "brain_search": "브레인 검색",
+        "brain_read": "브레인 읽기",
+        "brain_propose": "브레인에 제안",
+        "brain_write": "브레인에 쓰기",
+        "brain_delete": "브레인에서 삭제",
+        "brain_proposals": "브레인 변경 검토",
+        "brain_decide": "브레인 변경 결정",
+        "vision_analyze": "이미지 분석",
+        "delegate_tasks": "작업 위임",
+        "call_agent": "동료 호출",
+        "team_status": "팀 상태",
+        "team_list_schedules": "동료의 일정 목록",
+        "team_list_triggers": "동료의 트리거 목록",
+        "team_list_runs": "동료의 실행 목록",
+        "team_get_run": "동료의 실행 읽기",
+        "ai_status": "AI 제공업체 확인",
+        "schedule_list": "일정 목록",
+        "schedule_create": "일정 만들기",
+        "schedule_update": "일정 수정",
+        "schedule_delete": "일정 삭제",
+        "trigger_list": "트리거 목록",
+        "trigger_create": "트리거 만들기",
+        "trigger_get": "트리거 읽기",
+        "trigger_update": "트리거 수정",
+        "trigger_rotate_token": "트리거 시크릿 교체",
+        "trigger_delete": "트리거 삭제",
+        "skill_list": "스킬 목록",
+        "skill_read": "스킬 읽기",
+        "skill_read_file": "스킬 파일 읽기",
+        "skill_write_file": "스킬 파일 쓰기",
+        "skill_delete_file": "스킬 파일 삭제",
+        "skill_create": "스킬 만들기",
+        "skill_import": "스킬 가져오기",
+        "skill_edit": "스킬 편집",
+        "skill_update": "스킬 수정",
+        "skill_delete": "스킬 삭제",
+        "skill_propose": "스킬 제안",
+        "soul_update": "성격 수정",
+        "verbosity_set": "답변 길이 조정",
+        "tool_install": "도구 설치",
+        "mcp_register": "통합 연결",
+        "mcp_login": "통합에 로그인",
+        "mcp_login_complete": "로그인 완료",
+        "mcp_status": "통합 상태",
+        "mcp_search": "도구 찾기",
+        "card_table": "표 보여 주기",
+        "card_file": "파일 보여 주기",
+        "image_generation": "이미지 생성",
+        "table_view_save": "표 보기 저장",
+        "table_view_delete": "표 보기 삭제",
+        "rerun_hub_service_search": "앱 검색",
+        "rerun_hub_service_details": "앱 상세 정보",
+        "rerun_hub_service_install": "앱 설치",
+        "rerun_hub_service_list_installed": "앱 목록",
+        "rerun_hub_service_uninstall": "앱 제거",
+        "rerun_hub_publish_file": "파일 게시",
+        "rerun_hub_unpublish_file": "파일 게시 취소",
+        "rerun_hub_list_published": "게시된 파일 목록",
+        "task_complete": "작업 완료",
+        "list_spaces": "Boxes 목록",
+        "list_agents": "동료 목록",
+        "get_agent": "동료 읽기",
+        "create_agent": "동료 만들기",
+        "update_agent": "동료 수정",
+        "delete_agent": "동료 삭제",
+        "list_ai_connections": "AI 제공업체 목록",
+        "set_default_model": "기본 모델 설정",
+        "list_skills": "스킬 목록",
+        "get_skill": "스킬 읽기",
+        "upsert_skill": "스킬 쓰기",
+        "delete_skill": "스킬 삭제",
+        "list_schedules": "예약된 작업 목록",
+        "upsert_schedule": "작업 예약",
+        "run_schedule_now": "지금 작업 실행",
+        "delete_schedule": "예약된 작업 삭제",
+        "list_runs": "실행 목록",
+        "get_run": "실행 읽기",
+        "search_connectors": "앱 검색",
+        "list_agent_connectors": "앱 목록",
+        "attach_connector": "앱 추가",
+        "detach_connector": "앱 제거",
+        "list_vault": "Vault 읽기",
+        "attach_vault_entry": "Vault에서 빌려주기",
+        "detach_vault_entry": "Vault로 회수",
+        "share_vault_entry": "Vault 항목 공유",
+        "rename_vault_entry": "Vault 항목 이름 변경",
+        "delete_vault_entry": "Vault 항목 삭제",
+        "add_vault_entry": "Vault에 추가",
+        "open_vault": "Vault 열기",
+        "send_message": "동료에게 메시지",
+        "list_pending_cards": "받은편지함 읽기",
+        "answer_card": "카드에 답변",
+        "create_boxes": "Boxes 만들기",
+        "build_team": "팀 구성",
+        "write_agent": "SOUL과 설치 작성 중",
+        "rename_box": "Box 이름 변경",
+        "delete_box": "Box 삭제",
+        "focus_agent": "동료 열기",
+        "show_agents": "동료 보기",
+        "open_connector_setup": "앱 설정 열기",
+        "open_settings": "설정 열기",
+        "recenter_board": "보드 가운데 정렬",
+        "open_brain_page": "브레인 열기",
+        "read_attachment": "첨부 파일 읽기",
+        "search_docs": "문서 검색",
+        "rerun_hub_search_docs": "문서 검색",
+        "analyze_website": "웹사이트 읽기",
+        "save_company_website": "회사 웹사이트 저장",
+        "save_profile": "프로필 저장",
+        "save_needs": "필요 사항 저장",
+        "list_templates": "템플릿 둘러보기",
+        "propose_plan": "계획 작성",
+        "install_template": "템플릿 설치",
+        "install_shared_agent": "공유된 동료 설치",
+        "open_template_card": "템플릿 열기",
+        "start_agent_setup": "설정 넘기기",
+        "open_checkout": "체험 시작",
+        "open_template_purchase": "템플릿 구매",
+        "ask_choice": "사용자에게 질문함",
+        "ask_either": "사용자에게 질문함",
+        "ask_input": "사용자에게 질문함",
+        "show_templates": "템플릿을 보여 줌",
+        "show_plan": "계획을 보여 줌",
+        "show_starter_pack": "스타터 팩을 보여 줌",
+        "contact_team": "팀 연결을 제안함",
+        "ask_user": "사용자에게 질문함",
+        "request_approval": "승인을 요청함",
+        "suggest_service": "앱을 제안함",
+        "request_secret": "인증 정보를 요청함",
+        "request_mcp_sign_in": "MCP 서버 로그인을 요청함",
+        "request_takeover": "브라우저를 넘겨받도록 요청함",
+        "request_spend": "크레딧 사용을 요청함",
+        "notify_user": "알림을 보냄",
+        "install_complete": "설정을 마침",
+        "remote_computers": "연결된 컴퓨터를 확인함",
+        "remote_exec": "#{computer}에서 {program, select, none {명령 실행함} other {{program} 실행함}}",
+        "request_computer_access": "#{computer} 사용을 요청함",
+        "remote_job": "#{computer}의 작업을 확인함",
+        "remote_file_list": "#{computer}의 파일 목록을 봄",
+        "remote_file_read": "#{computer}의 파일을 읽음",
+        "remote_file_write": "#{computer}에 파일을 씀",
+        "remote_transfer": "#{computer} 컴퓨터와 파일을 복사함",
+        "request_feature": "{brand} 팀에 보낼 요청 초안을 작성함"
+    },
+    "activities": {
+        "shell_exec": "명령 실행 중",
+        "fs_read": "파일 읽는 중",
+        "fs_write": "파일 쓰는 중",
+        "fs_edit": "파일 편집 중",
+        "fs_list": "파일 목록 보는 중",
+        "fs_search": "파일 검색 중",
+        "shared_read": "공유 파일 읽는 중",
+        "shared_write": "공유 파일 쓰는 중",
+        "shared_edit": "공유 파일 편집 중",
+        "shared_list": "공유 파일 목록 보는 중",
+        "shared_search": "공유 파일 검색 중",
+        "browser_navigate": "웹 탐색 중",
+        "computer": "컴퓨터 사용 중",
+        "computer_open_app": "앱 여는 중",
+        "web_fetch": "페이지 읽는 중",
+        "web_search": "웹 검색 중",
+        "WebSearch": "웹 검색 중",
+        "leads_people_search": "사람 찾는 중",
+        "leads_email_find": "이메일 찾는 중",
+        "leads_email_verify": "이메일 확인 중",
+        "leads_phone_find": "전화번호 찾는 중",
+        "google_serp": "Google 검색 중",
+        "google_maps_search": "Google Maps 검색 중",
+        "download": "다운로드 중",
+        "memory_write": "메모리에 저장 중",
+        "memory_recall": "메모리 불러오는 중",
+        "brain_search": "브레인 검색 중",
+        "brain_read": "브레인 읽는 중",
+        "brain_propose": "브레인 변경 제안 중",
+        "brain_write": "브레인에 쓰는 중",
+        "vision_analyze": "이미지 보는 중",
+        "image_generation": "이미지 생성 중",
+        "delegate_tasks": "작업 위임 중",
+        "call_agent": "동료 호출 중",
+        "team_status": "팀 확인 중",
+        "team_list_runs": "동료의 실행 목록 읽는 중",
+        "team_get_run": "동료의 실행 읽는 중",
+        "ai_status": "AI 제공업체 확인 중",
+        "skill_read": "스킬 읽는 중",
+        "skill_read_file": "스킬 읽는 중",
+        "skill_create": "스킬 만드는 중",
+        "skill_edit": "스킬 편집 중",
+        "skill_update": "스킬 수정 중",
+        "mcp_search": "도구 찾는 중",
+        "rerun_hub_service_search": "앱 검색 중",
+        "rerun_hub_service_install": "앱 설치 중",
+        "list_agents": "팀 살펴보는 중",
+        "create_agent": "동료 만드는 중",
+        "update_agent": "동료 수정 중",
+        "send_message": "동료에게 메시지 보내는 중",
+        "list_pending_cards": "받은편지함 읽는 중",
+        "answer_card": "카드에 답변 중",
+        "build_team": "팀 구성 중",
+        "search_docs": "문서 검색 중",
+        "rerun_hub_search_docs": "문서 검색 중",
+        "analyze_website": "웹사이트 읽는 중",
+        "save_company_website": "회사 웹사이트 읽는 중",
+        "list_templates": "템플릿 둘러보는 중",
+        "propose_plan": "계획 작성 중",
+        "install_template": "템플릿 설치 중",
+        "remote_computers": "연결된 컴퓨터 확인 중",
+        "remote_exec": "#{computer}에서 {program, select, none {명령 실행 중} other {{program} 실행 중}}"
+    },
+    "paidData": {
+        "people": {
+            "search": "사람 찾는 중",
+            "email": {
+                "find": "이메일 찾는 중",
+                "verify": "이메일 확인 중"
+            },
+            "phone": {
+                "find": "전화번호 찾는 중"
+            },
+            "enrich": "인물 정보 보강 중",
+            "identity": {
+                "resolve": "LinkedIn 프로필 찾는 중"
+            }
+        },
+        "companies": {
+            "search": "기업 찾는 중",
+            "enrich": "기업 정보 보강 중",
+            "similar": "비슷한 기업 찾는 중",
+            "jobs": {
+                "search": "채용 공고 읽는 중"
+            },
+            "news": "기업 뉴스 읽는 중"
+        },
+        "google": {
+            "serp": {
+                "organic": "Google 검색 결과 읽는 중",
+                "maps": "Google Maps 검색 중",
+                "local": "지역 순위 읽는 중",
+                "news": "Google News 읽는 중"
+            },
+            "keywords": {
+                "volume": "검색량 확인 중",
+                "ideas": "키워드 아이디어 찾는 중",
+                "trends": "Google Trends 읽는 중"
+            }
+        },
+        "ai-search": {
+            "perplexity": {
+                "answer": "Perplexity에 묻는 중"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "백링크 읽는 중",
+                "list": "백링크 목록 보는 중"
+            },
+            "anchors": {
+                "list": "앵커 텍스트 읽는 중"
+            },
+            "url": {
+                "metrics": "도메인 권위 확인 중"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "LinkedIn 읽는 중",
+                "posts": "LinkedIn 게시물 읽는 중"
+            },
+            "company": {
+                "profile": "LinkedIn 읽는 중"
+            },
+            "post": {
+                "detail": "LinkedIn 게시물 읽는 중",
+                "comments": "LinkedIn 댓글 읽는 중",
+                "reactions": "LinkedIn 반응 읽는 중"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "TikTok 읽는 중",
+                "videos": "TikTok 동영상 읽는 중"
+            },
+            "search": {
+                "users": "TikTok 검색 중",
+                "videos": "TikTok 검색 중"
+            },
+            "video": {
+                "detail": "TikTok 동영상 읽는 중",
+                "comments": "TikTok 댓글 읽는 중"
+            },
+            "comment": {
+                "replies": "TikTok 댓글 읽는 중"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Instagram 읽는 중",
+                "posts": "Instagram 게시물 읽는 중",
+                "reels": "Instagram 릴스 읽는 중"
+            },
+            "search": {
+                "users": "Instagram 검색 중",
+                "reels": "Instagram 검색 중"
+            },
+            "hashtag": {
+                "posts": "Instagram 해시태그 읽는 중"
+            },
+            "post": {
+                "detail": "Instagram 게시물 읽는 중",
+                "comments": "Instagram 댓글 읽는 중"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "X 읽는 중",
+                "posts": "X 게시물 읽는 중"
+            },
+            "search": {
+                "posts": "X 검색 중"
+            },
+            "post": {
+                "comments": "X 답글 읽는 중"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "YouTube 읽는 중",
+                "videos": "YouTube 동영상 읽는 중"
+            },
+            "search": {
+                "videos": "YouTube 검색 중"
+            },
+            "video": {
+                "detail": "YouTube 동영상 읽는 중",
+                "comments": "YouTube 댓글 읽는 중"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Facebook 읽는 중",
+                "posts": "Facebook 게시물 읽는 중"
+            },
+            "post": {
+                "comments": "Facebook 댓글 읽는 중"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Reddit 읽는 중"
+            },
+            "post": {
+                "detail": "Reddit 읽는 중"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "도구를 찾을 수 없어요"
+    }
+}

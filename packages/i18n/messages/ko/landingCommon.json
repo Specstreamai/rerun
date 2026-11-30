@@ -1,0 +1,510 @@
+{
+    "site": {
+        "title": "Rerun: ChatGPT나 Claude 요금제로 일하는 AI 직원",
+        "description": "영업, 고객 지원, 마케팅, 행정을 맡길 AI 직원을 채용하세요. ChatGPT나 Claude 요금제, 포함된 크레딧 또는 API 키로 작동해요. {trialDays}일 무료 체험."
+    },
+    "nav": {
+        "items": {
+            "features": "기능",
+            "useCases": "활용 사례",
+            "industries": "업종",
+            "templates": "템플릿",
+            "whiteLabel": "화이트 라벨",
+            "pricing": "요금",
+            "community": "커뮤니티",
+            "resources": "리소스"
+        },
+        "features": {
+            "coworkers": {
+                "label": "동료",
+                "description": "업무를 맡기면 끝낸 결과를 가져와요."
+            },
+            "coworker-manager": {
+                "label": "동료 관리자",
+                "description": "필요한 걸 말하면 알맞은 동료에게 전달해요."
+            },
+            "computer-use": {
+                "label": "컴퓨터 사용",
+                "description": "사람처럼 내 앱에서 일해요."
+            },
+            "tools": {
+                "label": "{count}개 이상의 도구 포함",
+                "description": "Gmail, Stripe, HubSpot, 그리고 모든 MCP 서버."
+            },
+            "human-in-the-loop": {
+                "label": "사람의 승인",
+                "description": "중요한 일 앞에서는 먼저 물어봐요."
+            },
+            "runs-24-7": {
+                "label": "유럽에서 연중무휴 실행",
+                "description": "밤에도, 주말에도, 노트북을 닫아도 계속 일해요."
+            },
+            "second-brain": {
+                "label": "세컨드 브레인",
+                "description": "내 상품, 시장, 말투를 알고 있어요."
+            },
+            "workspaces": {
+                "label": "워크스페이스",
+                "description": "계정 하나로 비즈니스마다 워크스페이스 하나."
+            },
+            "invite-your-team": {
+                "label": "팀 전체 초대",
+                "description": "추가 비용 없이 모두 같은 보드에서."
+            },
+            "coworkers-work-together": {
+                "label": "동료끼리 협업",
+                "description": "한 동료가 리드를 찾고, 다음 동료가 연락해요."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "에이전시",
+                "description": "신규 영업, 납품, 고객 보고."
+            },
+            "freelancers": {
+                "label": "프리랜서",
+                "description": "늘 시간이 없던 백오피스 업무."
+            },
+            "ecommerce": {
+                "label": "이커머스",
+                "description": "주문, 재고, 리뷰, 경쟁사."
+            },
+            "real-estate": {
+                "label": "부동산",
+                "description": "매도인, 문의, 매물, 임대."
+            },
+            "startups": {
+                "label": "스타트업",
+                "description": "파이프라인, 출시, 지표, 고객 지원."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "이탈, 피드백, 릴리스, 인바운드."
+            },
+            "legal": {
+                "label": "법무 및 컴플라이언스",
+                "description": "계약, 의무, 기한, 감사."
+            },
+            "recruiting": {
+                "label": "채용 및 HR",
+                "description": "서류 심사, 면접, 지원자 후속 연락."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "리드 찾기",
+                "description": "채용 공고, 인원 규모, CRM을 교차 분석."
+            },
+            "trackSales": {
+                "label": "매출 추적",
+                "description": "매출, 파이프라인, 시트를 매일 아침."
+            },
+            "runAds": {
+                "label": "광고 운영",
+                "description": "매일 지출을 확인하고 손해 보는 광고는 중지."
+            },
+            "watchCompetitors": {
+                "label": "경쟁사 모니터링",
+                "description": "경쟁사 가격, 출시, 키워드 격차."
+            },
+            "createContent": {
+                "label": "콘텐츠 제작",
+                "description": "순위가 떨어지는 검색어부터 글 재게시까지."
+            },
+            "postSocial": {
+                "label": "SNS 게시",
+                "description": "매일 아침 게시물, 댓글 답변까지."
+            },
+            "replyCustomers": {
+                "label": "고객 답장",
+                "description": "읽지 않은 스레드를 분류하고 내 말투로 답장."
+            },
+            "triageInbox": {
+                "label": "받은편지함 정리",
+                "description": "라벨 지정, 답장 초안, 직접 볼 메일 두 개만."
+            },
+            "prepareMeetings": {
+                "label": "미팅 준비",
+                "description": "통화 전마다 만날 사람에 대한 짧은 브리핑."
+            },
+            "trackOrders": {
+                "label": "주문 추적",
+                "description": "지연 주문을 찾아 고객에게 먼저 알려요."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "전문가",
+                "description": "검증된 동료 제작자를 찾아 의뢰하세요."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "커뮤니티에 참여하고 실시간으로 도움을 받으세요."
+            }
+        },
+        "resources": {
+            "docs": {
+                "label": "문서",
+                "description": "동료를 만들고, 연결하고, 배포하세요."
+            },
+            "blog": {
+                "label": "블로그",
+                "description": "제품 소식, 가이드, 동료 활용법."
+            }
+        },
+        "faq": "FAQ",
+        "solution": "솔루션",
+        "trialCta": "$0로 체험 시작",
+        "openMenu": "메뉴 열기",
+        "closeMenu": "메뉴 닫기",
+        "menu": "메뉴",
+        "main": "메인",
+        "starOnGithub": "GitHub에서 Star",
+        "login": "로그인",
+        "download": "다운로드",
+        "openWebApp": "웹 앱 열기",
+        "browseAll": {
+            "label": "모든 템플릿 보기",
+            "description": "전체 라이브러리, 모든 카테고리를 한 페이지에."
+        },
+        "becomeExpert": "전문가 되기",
+        "startFree": "무료로 시작",
+        "goToApp": "앱으로 이동",
+        "logo": {
+            "brandKit": "브랜드 키트 보기",
+            "copy": "로고 복사 (SVG)",
+            "download": "로고 다운로드"
+        },
+        "featureGroups": {
+            "coworkers": "내 동료",
+            "how": "일하는 방식",
+            "everywhere": "어디서나",
+            "control": "통제는 내가"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "동료",
+                "description": "업무를 맡기면 끝낸 결과를 가져와요."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "필요한 걸 말하면 알맞은 동료에게 전달해요."
+            },
+            "coworkers-work-together": {
+                "label": "동료끼리 협업",
+                "description": "한 동료가 리드를 찾고, 다음 동료가 연락해요."
+            },
+            "second-brain": {
+                "label": "세컨드 브레인",
+                "description": "내 상품, 시장, 말투를 한곳에."
+            },
+            "computer-use": {
+                "label": "컴퓨터 사용",
+                "description": "사람처럼 내 앱에서 일해요."
+            },
+            "your-computer": {
+                "label": "내 컴퓨터",
+                "description": "Mac이나 PC를 연결하고 대화에서 #으로 불러요."
+            },
+            "tools": {
+                "label": "{connectors}개 이상의 도구",
+                "description": "Gmail, Stripe, LinkedIn, WhatsApp, 그리고 모든 MCP 서버."
+            },
+            "lead-data": {
+                "label": "리드 및 SEO 데이터",
+                "description": "이메일, 전화번호, 순위를 필요할 때."
+            },
+            "desktop-app": {
+                "label": "데스크톱 앱",
+                "description": "어떤 앱에서든 바로 질문하고, Dock에서 동료를 만나요."
+            },
+            "mobile-app": {
+                "label": "모바일 앱",
+                "description": "iPhone, iPad, Android, 위젯까지."
+            },
+            "runs-24-7": {
+                "label": "유럽에서 연중무휴 실행",
+                "description": "노트북을 닫아도 루틴과 웹훅이 실행돼요."
+            },
+            "human-in-the-loop": {
+                "label": "사람의 승인",
+                "description": "중요한 일 앞에서는 먼저 물어봐요."
+            },
+            "bring-your-own-ai": {
+                "label": "내 AI 사용",
+                "description": "Claude나 ChatGPT 요금제, 또는 내 API 키."
+            },
+            "security": {
+                "label": "보안",
+                "description": "매일 밤 암호화 백업, 유럽 서버."
+            },
+            "workspaces": {
+                "label": "워크스페이스와 팀",
+                "description": "비즈니스마다 워크스페이스 하나, 팀 전체 무료."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "에이전시",
+                "description": "신규 영업, 납품, 고객 보고."
+            },
+            "freelancers": {
+                "label": "프리랜서",
+                "description": "늘 시간이 없던 백오피스 업무."
+            },
+            "ecommerce": {
+                "label": "이커머스",
+                "description": "주문, 재고, 리뷰, 경쟁사."
+            },
+            "real-estate": {
+                "label": "부동산",
+                "description": "매도인, 문의, 매물, 임대."
+            },
+            "startups": {
+                "label": "스타트업",
+                "description": "투자 유치, 파이프라인, 출시."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "이탈, 고객 지원, 온보딩, 릴리스."
+            },
+            "legal": {
+                "label": "법무 및 컴플라이언스",
+                "description": "계약, 의무, 기한, 감사."
+            },
+            "recruiting": {
+                "label": "채용 및 HR",
+                "description": "서류 심사, 면접, 지원자 후속 연락."
+            },
+            "creators": {
+                "label": "크리에이터 및 미디어",
+                "description": "대본, 편집, 스폰서, 커뮤니티."
+            },
+            "consulting": {
+                "label": "컨설팅 및 코칭",
+                "description": "상담 통화, 산출물, 후속 연락."
+            },
+            "accounting": {
+                "label": "회계 및 재무",
+                "description": "매출채권, 매입채무, 결산, 세금."
+            },
+            "marketing": {
+                "label": "마케팅팀",
+                "description": "캠페인, 콘텐츠, SEO, 지표."
+            },
+            "sales": {
+                "label": "영업팀",
+                "description": "잠재 고객 발굴, 파이프라인, 고객 관리."
+            },
+            "hospitality": {
+                "label": "호스피탈리티",
+                "description": "손님, 리뷰, 직원, 이벤트."
+            },
+            "local-business": {
+                "label": "지역 비즈니스",
+                "description": "문의, 리뷰, 청구서, 장부."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "리드 찾기",
+                "description": "채용 공고, 인원 규모, CRM을 교차 분석."
+            },
+            "track-sales": {
+                "label": "매출 추적",
+                "description": "매출, 파이프라인, 시트를 매일 아침."
+            },
+            "run-ads": {
+                "label": "광고 운영",
+                "description": "매일 지출을 확인하고 손해 보는 광고는 중지."
+            },
+            "watch-competitors": {
+                "label": "경쟁사 모니터링",
+                "description": "경쟁사 가격, 출시, 키워드 격차."
+            },
+            "create-content": {
+                "label": "콘텐츠 제작",
+                "description": "순위가 떨어지는 검색어부터 글 재게시까지."
+            },
+            "post-on-social": {
+                "label": "SNS 게시",
+                "description": "매일 아침 게시물, 댓글 답변까지."
+            },
+            "reply-to-customers": {
+                "label": "고객 답장",
+                "description": "읽지 않은 스레드를 분류하고 내 말투로 답장."
+            },
+            "triage-inbox": {
+                "label": "받은편지함 정리",
+                "description": "라벨 지정, 답장 초안, 직접 볼 메일 두 개만."
+            },
+            "prepare-meetings": {
+                "label": "미팅 준비",
+                "description": "통화 전마다 만날 사람에 대한 짧은 브리핑."
+            },
+            "track-orders": {
+                "label": "주문 추적",
+                "description": "지연 주문을 찾아 고객에게 먼저 알려요."
+            },
+            "chase-invoices": {
+                "label": "청구서 독촉",
+                "description": "연체 청구서 후속 연락, 입금 대조."
+            },
+            "screen-candidates": {
+                "label": "지원자 심사",
+                "description": "지원서를 읽고 이유와 함께 후보 명단 작성."
+            }
+        },
+        "breadcrumb": "탐색 경로"
+    },
+    "github": {
+        "star": "Star",
+        "ariaStar": "GitHub에서 Rerun에 Star 주기",
+        "ariaCount": "GitHub의 Rerun, Star {count}개"
+    },
+    "heroCta": "지금 무료로 시작",
+    "finalCta": {
+        "proof": "{count}개 이상의 비즈니스가 Rerun으로 일해요",
+        "titleLead": "<switch></switch> 요금제로 동료를 채용하세요",
+        "titleTail": "<mark>이미 결제하고 있는 그 요금제로.</mark>",
+        "steps": {
+            "plug": "구독 연결하기",
+            "hire": "동료 설정하기",
+            "run": "동료와 함께 비즈니스 운영하기"
+        },
+        "step": "{rank}. {label}"
+    },
+    "openSource": {
+        "announce": "Rerun이 이제 오픈 소스예요<wide> (AGPL-3.0)</wide>",
+        "cta": "GitHub에서 Star 주기"
+    },
+    "footer": {
+        "ctaTitle": "첫 동료까지<br></br>단 3분",
+        "ctaButton": "무료로 시작",
+        "tagline": "동료에게 일을 맡기세요. 만들고, 일하는 모습을 보고, 모든 것을 한눈에 확인하세요.",
+        "productHuntAlt": "Rerun - 실제로 일하는 오픈 소스 AI 동료 | Product Hunt",
+        "columns": {
+            "features": "기능",
+            "industries": "업종",
+            "solutions": "솔루션",
+            "compare": "비교",
+            "guides": "가이드",
+            "resources": "리소스",
+            "legal": "법적 고지"
+        },
+        "resources": {
+            "about": "회사 소개",
+            "docs": "문서",
+            "github": "GitHub",
+            "pricing": "요금",
+            "support": "지원",
+            "templates": "템플릿",
+            "compare": "비교",
+            "blog": "블로그",
+            "findExpert": "전문가 찾기",
+            "becomeExpert": "전문가 되기",
+            "whatsNew": "새로운 기능",
+            "brandKit": "브랜드 키트",
+            "community": "커뮤니티",
+            "affiliate": "제휴 프로그램",
+            "partnerBadge": "파트너 배지"
+        },
+        "compareLink": "Rerun vs {name}",
+        "guides": {
+            "aiEmployees": "AI 직원",
+            "smallBusiness": "소규모 비즈니스용 AI 에이전트",
+            "cost": "AI 직원 비용",
+            "noCode": "노코드 AI 에이전트 빌더",
+            "n8n": "n8n 대안",
+            "personal": "개인 AI 에이전트",
+            "hermes": "Hermes 대안"
+        },
+        "legal": {
+            "terms": "서비스 약관",
+            "refunds": "환불 정책",
+            "acceptableUse": "허용 가능한 사용",
+            "creatorTerms": "크리에이터 약관",
+            "privacy": "개인정보 처리방침",
+            "cookies": "쿠키 정책",
+            "dpa": "DPA"
+        },
+        "copyright": "© {year} Rerun by {legalName}. 모든 권리 보유.",
+        "language": "언어",
+        "categories": {
+            "agencies": "에이전시",
+            "ecommerce": "이커머스",
+            "saas": "SaaS",
+            "sales": "영업",
+            "recruiting": "채용",
+            "real-estate": "부동산",
+            "legal": "법무 및 컴플라이언스",
+            "creators": "크리에이터",
+            "productivity": "생산성",
+            "other": "기타"
+        },
+        "cookieSettings": "쿠키 설정"
+    },
+    "discord": "Discord 참여하기",
+    "tabNudge": {
+        "firstCoworker": "첫 동료까지 3분",
+        "allDay": "연중무휴로 일하는 동료",
+        "welcomeGuest": "다시 오신 걸 환영해요. 첫 동료까지 3분이면 돼요.",
+        "welcomeMember": "다시 오신 걸 환영해요. 동료가 앱에서 일하고 있어요.",
+        "start": "무료로 시작",
+        "goToApp": "앱으로 이동",
+        "dismiss": "닫기"
+    },
+    "notFound": {
+        "homeAria": "Rerun 홈",
+        "title": "이 페이지는 대본을 벗어났어요.",
+        "body": "찾는 페이지가 없거나 이동됐어요. 다시 길을 찾아 드릴게요.",
+        "back": "홈으로 돌아가기"
+    },
+    "crash": {
+        "title": "문제가 발생했어요.",
+        "body": "이 페이지에서 예상치 못한 오류가 발생했어요. 새로고침하면 하던 곳부터 이어갈 수 있어요.",
+        "reload": "새로고침",
+        "back": "홈으로 돌아가기"
+    },
+    "og": {
+        "default": {
+            "line1": "할 일은",
+            "line2": "AI에게 맡기세요",
+            "accent": "잠든 사이에도."
+        },
+        "experts": {
+            "line1": "최고의",
+            "accent": "AI 전문가 채용",
+            "cta": "전문가 채용하기",
+            "hire": "채용",
+            "badges": {
+                "Studio": "스튜디오",
+                "Freelancer": "프리랜서",
+                "Expert": "전문가"
+            }
+        },
+        "compare": {
+            "vs": "Rerun vs",
+            "cta": "비교 보기"
+        }
+    },
+    "composerPlaceholder": "메시지 보내기...",
+    "dialog": {
+        "close": "닫기"
+    },
+    "app": {
+        "download": "앱 다운로드",
+        "appStore": "App Store에서 다운로드하기",
+        "playStore": "Google Play에서 다운로드하기",
+        "menu": "macOS, Windows, Linux",
+        "desktop": "데스크톱 앱",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

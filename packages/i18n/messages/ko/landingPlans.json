@@ -1,0 +1,127 @@
+{
+    "hero": {
+        "crumb": "요금",
+        "title": "월 {price}. 모든 동료 포함.",
+        "lede": "동료와 좌석 무제한, 클라우드 속 전용 머신, 매달 Rerun 크레딧까지 요금제 하나로. {trialDays}일 동안 무료로 써보세요."
+    },
+    "faqSub": "청구에 대해 자주 묻는 모든 것. 원하는 질문이 없다면 바로 아래 창업자에게 물어보세요.",
+    "plans": {
+        "billingPeriod": "결제 주기",
+        "monthly": "월간",
+        "yearly": "연간",
+        "discount": "-{percent}",
+        "save": "{percent} 할인",
+        "recommended": "추천",
+        "included": "포함 사항",
+        "rowIncluded": "포함",
+        "rowNotIncluded": "미포함",
+        "names": {
+            "trial": "무료 체험",
+            "pro": "Pro",
+            "enterprise": "Enterprise"
+        },
+        "lines": {
+            "trial": "첫 동료에게 일을 맡기고 무엇을 하는지 확인하세요.",
+            "pro": "비즈니스에 필요한 모든 동료가 매일 일해요.",
+            "enterprise": "자체 요구 사항이 있는 조직을 위해."
+        },
+        "rows": {
+            "coworkers": {
+                "trial": "동시에 동료 {trialAgents}명",
+                "pro": "동료 무제한",
+                "enterprise": "동료 무제한"
+            },
+            "team": "팀 전체를 무료로 초대",
+            "own-ai": "내 AI 사용",
+            "devices": "데스크톱 앱과 모바일 앱",
+            "apps": "{connectors}개 이상의 앱, MCP, API",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "trial": {
+            "priceNote": "{trialDays}일 동안, 이후 Pro",
+            "cta": "무료 체험 시작"
+        },
+        "pro": {
+            "monthlyNote": "월 기준, 매달 청구",
+            "yearlyNote": "월 기준, 연 {total} 청구",
+            "cta": "시작하기"
+        },
+        "enterprise": {
+            "perks": {
+                "1": "Pro의 모든 기능",
+                "2": "맞춤 인프라",
+                "3": "전담 지원",
+                "4": "SSO",
+                "5": "SLA"
+            },
+            "cta": "영업팀 문의"
+        }
+    },
+    "credits": {
+        "title": "Rerun 크레딧이란?",
+        "lead": "보통 전용 도구에 돈을 내고 쓰던 데이터가 Rerun에 들어 있고, 쓴 만큼만 결제해요. 도구마다 구독할 필요 없이, 동료가 업무에 필요한 것만 찾아보고 그만큼만 결제해요.",
+        "items": {
+            "leads": {
+                "title": "리드",
+                "body": "업무 이메일, 전화번호, 회사 데이터가 담긴 잠재 고객.",
+                "insteadOf": "FullEnrich, Clay"
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "검색량, 키워드 아이디어, 백링크, Google 검색 결과, 지역 업체.",
+                "insteadOf": "Semrush, Ahrefs"
+            },
+            "social": {
+                "title": "소셜",
+                "body": "LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit의 공개 프로필과 게시물.",
+                "insteadOf": "스크래핑 도구"
+            }
+        },
+        "instead": "<name>{tools}</name> 대신",
+        "sources": "출처: {sources}",
+        "note": "Pro에는 매달 {monthlyCredits}크레딧이 포함되고, 추가 {packCredits}크레딧은 {packPrice}에 살 수 있어요. 동료는 비용을 보여주고 쓰기 전에 물어봐요."
+    },
+    "faq": {
+        "1": {
+            "question": "Rerun을 쓰는 데 크레딧이 드나요?",
+            "answer": "아니요. 요금제가 Rerun 자체를 포함해요. 동료, 앱, 메모리, 스킬, 루틴, 모든 실행까지요. 크레딧은 Rerun 모델과 유료 데이터에만 써요. 내 Claude나 ChatGPT 요금제, API 키로 돌아가는 동료는 크레딧을 쓰지 않아요."
+        },
+        "2": {
+            "question": "크레딧이 떨어지면 어떻게 되나요?",
+            "answer": "내 AI로 돌아가는 동료는 계속 일해요. Rerun 모델을 쓰는 동료와 유료 데이터는 다음 달 {monthlyCredits}크레딧이나, 만료되지 않는 {packPrice}짜리 {packCredits}크레딧 팩을 기다려요."
+        },
+        "3": {
+            "question": "크레딧은 이월되나요?",
+            "answer": "Pro의 월간 크레딧은 매달 초기화돼서 남은 건 이월되지 않아요. 팩으로 산 크레딧과 체험 크레딧은 만료되지 않고, 남은 체험 크레딧은 Pro가 시작될 때 그대로 넘어가요."
+        },
+        "4": {
+            "question": "동료나 좌석마다 비용을 내나요?",
+            "answer": "아니요. Pro는 동료와 좌석이 무제한이에요. 체험판만 동시에 실행할 수 있는 동료 수가 정해져 있어요."
+        },
+        "5": {
+            "question": "무료 체험이 있나요?",
+            "answer": "네, {trialDays}일 동안 동시에 동료 {trialAgents}명과 {trialCredits}크레딧으로요. 카드를 등록하면 체험이 시작되고, 오늘 청구 금액은 {free}. {trialDays}일째 전에 취소하면 비용이 없어요."
+        },
+        "6": {
+            "question": "LinkedIn과 WhatsApp도 포함되나요?",
+            "answer": "유료 앱이에요. LinkedIn Pro는 계정당 월 {linkedinPrice}, WhatsApp Pro는 번호당 월 {whatsappPrice}이고, 요금제와 같은 청구서로 나가요. 라이브러리의 다른 앱은 모두 포함돼요."
+        },
+        "7": {
+            "question": "템플릿도 포함되나요?",
+            "answer": "라이브러리의 템플릿은 포함돼요. 다만 제작자가 가격을 정한 템플릿은 요금제와 별도로 청구되고, 그 페이지에 표시돼요."
+        },
+        "8": {
+            "question": "업무나 실행마다 요금을 받나요?",
+            "answer": "아니요. 같은 가격으로 동료가 매일 매시간 실행될 수 있어요. 실행 횟수는 절대 세지 않아요."
+        },
+        "9": {
+            "question": "언제든 취소할 수 있나요?",
+            "answer": "네, 결제 메뉴에서요. 결제한 기간이 끝날 때까지 동료는 계속 실행되고, 이후 돌아올 경우를 대비해 워크스페이스를 90일 동안 보관해요."
+        },
+        "10": {
+            "question": "가격에 세금이 포함되나요?",
+            "answer": "가격은 세금 별도로 표시돼요. 국가에 따라 부가세나 판매세가 적용되면 결제할 때 더해요. 청구서에 넣으려면 결제 메뉴에서 VAT 번호나 세금 ID를 추가하세요."
+        }
+    }
+}

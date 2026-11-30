@@ -1,0 +1,144 @@
+{
+    "title": "동료",
+    "loadFailed": "동료 목록을 불러오지 못했어요.",
+    "retry": "다시 시도",
+    "empty": "아직 동료가 없어요.",
+    "loadingCoworkers": "동료 불러오는 중",
+    "newCoworker": "새 동료",
+    "untitledBox": "이름 없는 Box",
+    "teammate": "팀원",
+    "pinned": {
+        "dragToReorder": "드래그해서 순서 변경",
+        "done": "완료",
+        "unpin": "고정 해제",
+        "details": "동료 상세 정보",
+        "edit": "고정 편집",
+        "unreadLabel": "{name}, 읽지 않음"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "대화 열기",
+        "pin": "고정",
+        "unpin": "고정 해제",
+        "pinToTop": "맨 위에 고정"
+    },
+    "line": {
+        "paused": "일시 중지됨",
+        "waiting": "응답 대기 중",
+        "error": "문제가 발생했어요",
+        "working": "작업 중",
+        "workingOn": "작업 중 · {detail}",
+        "asleep": "휴면 중",
+        "asleepAbout": "휴면 중 · {about}",
+        "you": "나: {message}"
+    },
+    "foreman": {
+        "askAnything": "무엇이든 물어보세요"
+    },
+    "header": {
+        "account": "계정"
+    },
+    "account": {
+        "preferences": "환경설정",
+        "contactSupport": "고객 지원 문의",
+        "signOut": "로그아웃",
+        "subscriptionTitle": "먼저 구독을 취소하세요",
+        "subscriptionMessage": "아직 갱신되는 워크스페이스가 있어요: {workspaces}. rerun.build의 결제에서 취소한 다음 계정을 삭제하세요.",
+        "deleteTitle": "계정을 삭제할까요?",
+        "deleteMessage": "공유 중인 워크스페이스에서 나가게 돼요. 나만 있는 워크스페이스는 동료와 파일까지 함께 영구히 중지돼요. 이 작업은 되돌릴 수 없어요.",
+        "delete": "삭제",
+        "cancel": "취소",
+        "reauthTitle": "계정을 삭제하려면 다시 로그인하세요",
+        "reauthMessage": "안전을 위해 계정을 삭제하려면 새로 로그인해야 해요. 다시 로그인한 다음 여기에서 삭제하세요.",
+        "deleteFailedTitle": "계정을 삭제하지 못했어요",
+        "deleteFailedMessage": "잠시 후 다시 시도하세요.",
+        "leaveServerTitle": "{host}에서 나갈까요?",
+        "leaveServerMessage": "로그아웃되고 Rerun이 Rerun Cloud에서 다시 열려요.",
+        "leaveServer": "나가기"
+    },
+    "workspace": {
+        "untitled": "내 워크스페이스",
+        "menuLabel": "워크스페이스 {name}"
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "검색",
+        "back": "뒤로",
+        "placeholder": "동료 및 대화 검색",
+        "askRerun": "{named, select, yes {{name}에게 묻기} other {Chief of Staff에게 묻기}}",
+        "quotedAsk": "“{query}”",
+        "coworkers": "동료",
+        "conversations": "대화",
+        "noCoworker": "해당 이름의 동료가 없어요.",
+        "newConversation": "새 대화",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "알림",
+        "bellLabel": "알림, {count}",
+        "close": "닫기",
+        "settings": "알림 설정",
+        "markLabel": "알림을 읽음으로 표시",
+        "markRead": "{count, plural, other {알림 #개 읽음으로 표시}}",
+        "nothingToMark": "표시할 알림이 없어요",
+        "clearAll": "{count, plural, other {모두 지우기(요청 #개 포함)}}",
+        "clearAllTitle": "모든 알림을 지울까요?",
+        "clearAllMessage": "{count, plural, other {대기 중인 요청 #개가 응답 없이 받은 편지함에서 사라지고, 동료는 계속 응답을 기다리게 돼요.}}",
+        "clearAllConfirm": "모두 지우기",
+        "cancel": "취소",
+        "running": "{count, plural, other {작업 #개 실행 중}}",
+        "loadFailed": "알림을 불러오지 못했어요.",
+        "retry": "다시 시도",
+        "emptyTitle": "처리할 항목이 없어요",
+        "emptyDescription": "동료에게 도움이 필요하거나 작업이 끝나면 여기에 표시돼요.",
+        "undo": "실행 취소",
+        "ok": "확인",
+        "sections": {
+            "needsYou": "응답 필요",
+            "headsUps": "알아 둘 내용",
+            "errors": "오류",
+            "done": "완료"
+        },
+        "sentences": {
+            "awaiting_question": "{agent}에게서 질문이 왔어요",
+            "awaiting_approval": "{agent}에게 승인이 필요해요",
+            "awaiting_connector": "{agent}에게 앱 연결이 필요해요",
+            "waiting_human": "{agent} · 응답을 기다리는 중",
+            "awaiting_ack": "{agent}에게서 확인 요청이 왔어요",
+            "error": "{agent}에서 오류가 발생했어요",
+            "done": "{agent}의 실행이 끝났어요"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "읽음",
+            "markRead": "읽음으로 표시",
+            "opensConversation": "대화 열기",
+            "unfollow": "예약된 작업 팔로우 중지",
+            "unfollowed": "{name}의 예약된 작업을 더 이상 팔로우하지 않아요.",
+            "mute": "{name} 알림 끄기",
+            "muted": "{name} 알림을 껐어요.",
+            "settings": "알림 설정",
+            "cancel": "취소"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, other {#명 응답 필요}} · {working}명 작업 중",
+            "waiting": "{waiting, plural, other {#명 응답 필요}}",
+            "working": "{working}명 작업 중",
+            "none": "모두 완료"
+        },
+        "crew": "팀",
+        "needsYou": "응답 필요",
+        "atWork": "작업 중",
+        "allDone": "모두 완료",
+        "you": "나",
+        "stopped": "중지됨",
+        "minutes": "{count}분",
+        "asks": "{name}의 요청",
+        "othersAtWork": "+{count}명 작업 중"
+    }
+}

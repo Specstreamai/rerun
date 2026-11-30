@@ -1,0 +1,100 @@
+{
+    "browser": {
+        "tableNotFound": "테이블을 찾을 수 없어요",
+        "deleteRowsFailed": "행을 삭제하지 못했어요",
+        "saveRowFailed": "이 행을 저장하지 못했어요",
+        "deleteTableFailed": "테이블을 삭제하지 못했어요",
+        "purgeTableFailed": "테이블을 비우지 못했어요",
+        "addViewFailed": "이 보기를 추가하지 못했어요",
+        "deleteViewFailed": "이 보기를 삭제하지 못했어요",
+        "unavailable": "데이터베이스를 사용할 수 없어요",
+        "tryAgain": "다시 시도",
+        "rowCount": "{count, plural, other {{total}개 행}}",
+        "rowCountFound": "{count, plural, other {{total}개 행 찾음}}",
+        "noRows": "행 없음",
+        "noSearchMatch": "이 검색에 맞는 행이 없어요.",
+        "tableEmpty": "이 테이블은 비어 있어요."
+    },
+    "pagination": {
+        "count": "개수 <value>{count}</value>",
+        "rowsPerPage": "페이지당 행 수",
+        "perPage": "페이지당 {size}개",
+        "range": "{total}개 중 {range}",
+        "firstPage": "첫 페이지",
+        "previousPage": "이전 페이지",
+        "nextPage": "다음 페이지",
+        "lastPage": "마지막 페이지"
+    },
+    "toolbar": {
+        "selected": "{count, plural, other {#개 선택됨}}",
+        "deleteRowTitle": "이 행을 삭제할까요?",
+        "deleteRowsTitle": "행 {count}개를 삭제할까요?",
+        "deleteRowDescription": "행이 테이블에서 영구히 삭제돼요. 되돌릴 수 없어요.",
+        "deleteRowsDescription": "행이 테이블에서 영구히 삭제돼요. 되돌릴 수 없어요.",
+        "delete": "삭제",
+        "clearSelection": "선택 해제",
+        "search": "검색",
+        "searchRows": "행 검색",
+        "clearSearch": "검색 지우기",
+        "tableActions": "테이블 작업",
+        "export": "내보내기",
+        "purgeTable": "테이블 비우기",
+        "deleteTable": "테이블 삭제"
+    },
+    "viewBar": {
+        "allRows": "모든 행",
+        "viewOptions": "{name} 옵션",
+        "editView": "보기 수정",
+        "deleteView": "보기 삭제",
+        "addView": "보기 추가",
+        "addNewView": "새 보기 추가",
+        "expand": "크게 보기",
+        "deleteViewTitle": "\"{name}\" 보기를 삭제할까요?",
+        "deleteViewDescription": "보기만 사라져요. 테이블의 행은 그대로예요."
+    },
+    "layouts": {
+        "table": "테이블",
+        "list": "목록",
+        "gallery": "갤러리",
+        "board": "보드"
+    },
+    "table": {
+        "selectAllRows": "이 페이지의 모든 행 선택",
+        "selectRow": "행 선택",
+        "sources": "출처"
+    },
+    "cell": {
+        "yes": "예",
+        "no": "아니요"
+    },
+    "board": {
+        "moveFailed": "이 행을 옮기지 못했어요",
+        "unavailable": "보드를 사용할 수 없어요",
+        "showMore": "{count}개 더 보기"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "확인됨",
+                "detail": "메일함이 존재해요"
+            },
+            "unconfirmed": {
+                "label": "미확인",
+                "detail": "메일함이 확인되지 않았어요"
+            },
+            "invalid": {
+                "label": "유효하지 않음",
+                "detail": "메일함이 존재하지 않아요"
+            }
+        },
+        "openSource": "출처 열기",
+        "verified": "확인됨",
+        "row": "행",
+        "cellLabel": "출처: {names}"
+    },
+    "shared": {
+        "emptyTitle": "아직 공유 테이블이 없어요",
+        "emptyDescription": "워크스페이스의 모든 동료가 이 데이터베이스를 읽고 써요. 공통 기록(카탈로그, 대기열, 여러 동료가 함께 처리하는 목록)이 필요하면 여기에 테이블을 만들고, 언제든 둘러볼 수 있어요.",
+        "unreachable": "이 워크스페이스의 머신에 연결할 수 없어요."
+    }
+}

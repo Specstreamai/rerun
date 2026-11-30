@@ -1,0 +1,68 @@
+{
+    "title": "Rerun 데스크톱 앱 다운로드",
+    "eyebrow": "데스크톱 앱",
+    "headline": "데스크톱에서 만나는 Rerun",
+    "description": "동료를 전용 창에서 만나세요. 알림, 메뉴 막대나 시스템 트레이 아이콘, 빠른 질문까지 지원해요.",
+    "mac": "macOS용 다운로드",
+    "windows": "Windows용 다운로드",
+    "linux": "Linux용 다운로드",
+    "allPlatforms": "모든 플랫폼",
+    "alternatives": {
+        "macIntel": "Intel Mac용 다운로드",
+        "macAppleSilicon": "Apple Silicon Mac용 다운로드",
+        "windowsArm64": "Windows on Arm용 다운로드",
+        "windowsX64": "Windows x64용 다운로드"
+    },
+    "beta": "베타",
+    "webApp": "Rerun은 브라우저에서도 실행돼요: <link>웹 앱 열기</link>.",
+    "platforms": {
+        "label": "다운로드",
+        "title": "macOS, Windows, Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 이상, Apple Silicon 및 Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 이상, x64 및 Arm.",
+            "warning": "Windows 앱은 아직 서명되지 않았어요. \"Windows의 PC 보호\"가 표시되면 추가 정보를 누른 다음 실행을 누르세요.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage는 대부분의 배포판에서 실행되며 자동으로 업데이트돼요.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "앱으로 더해지는 기능",
+        "title": "Rerun의 모든 기능을 단축키 하나로",
+        "notifications": {
+            "title": "다시 불러 주는 알림",
+            "body": "다른 앱을 쓰고 있어도 동료가 바로 알려 주고, 클릭하면 대화가 열려요."
+        },
+        "quickAsk": {
+            "title": "빠른 질문",
+            "body": "Mac에서는 ⌘⇧Space, Windows와 Linux에서는 Ctrl+Shift+Space: 어떤 앱에서든 Chief of Staff에게 질문하면 답변이 Rerun에서 기다려요."
+        },
+        "always": {
+            "title": "항상 실행 중",
+            "body": "창을 닫아도 Rerun은 메뉴 막대나 시스템 트레이에 남아, 아이콘에 대기 중인 항목 수를 표시해요."
+        }
+    },
+    "section": {
+        "title": "Rerun 다운로드",
+        "lead": "컴퓨터와 휴대폰에서 동료를 만나세요. ChatGPT, Claude, OpenCode를 한 번 연결하면 어디서든 동료를 지켜볼 수 있어요.",
+        "macMeta": "macOS 13+ · Apple Silicon 및 Intel",
+        "windowsMeta": "Windows 10+ · x64 및 Arm",
+        "linuxMeta": "x64 · AppImage",
+        "iphone": "iPhone",
+        "android": "Android",
+        "phoneMeta": "주머니 속의 동료"
+    }
+}

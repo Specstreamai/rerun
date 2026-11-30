@@ -1,0 +1,45 @@
+{
+    "metadata": {
+        "title": "배너 텍스처",
+        "description": "Rerun 전문가 프로필용 무료 배너 텍스처: 준비된 배경을 다운로드해 1분 만에 공개 전문가 페이지에 추가하세요."
+    },
+    "banners": {
+        "eyebrow": "전문가용",
+        "title": "배너 텍스처",
+        "description": "Rerun 전문가 프로필에 쓰는 유리 질감 텍스처 모음이에요. 무료로 다운로드해 자유롭게 사용하세요.",
+        "download": "다운로드",
+        "downloadFile": "{file} 다운로드",
+        "alts": {
+            "lime-glass-crumple": "밝은 라임그린 유리, 구겨지고 접힌 시트",
+            "pastel-holographic-knot": "홀로그램 파스텔 매듭 유리 리본",
+            "blue-glass-crystal": "일렉트릭 블루 다면체 크리스털 유리",
+            "violet-lime-swirl": "보라와 라임그린 소용돌이 유리",
+            "crimson-fluid-blob": "광택 있는 진홍과 마젠타 유체 덩어리",
+            "amber-droplet-blob": "앰버 오렌지 유리 물방울, 광택 있는 굴곡",
+            "amber-chrome-swirl": "오렌지와 블랙 크롬 소용돌이",
+            "dark-lime-crumple": "애시드 그린 결이 있는 구겨진 검은 유리",
+            "pastel-iridescent-bloom": "홀로그램 파스텔 무지갯빛 유리 꽃",
+            "violet-lime-vortex": "보라와 라임그린 유리 소용돌이 터널",
+            "lavender-glass-vortex": "라벤더 유리 소용돌이",
+            "violet-lime-crystal": "보라와 초록 크리스털 유리 조각",
+            "pink-swirl-vortex": "핫핑크와 빨강 유리 소용돌이",
+            "violet-lime-knot": "보라와 라임그린 매듭 토러스 고리",
+            "lavender-glass-crystal": "라벤더 다면체 크리스털 유리",
+            "blue-chrome-knot": "블루 크롬 매듭 토러스 고리",
+            "blue-plasma-smoke": "유리 위 일렉트릭 블루 플라스마 연기",
+            "violet-iridescent-vortex": "보라 무지갯빛 소용돌이",
+            "dark-lime-knot": "애시드 그린으로 빛나는 검은 유리 매듭",
+            "pastel-holographic-vortex": "파스텔 홀로그램 소용돌이",
+            "blue-liquid-ripple": "무지갯빛 파란 물결 액체 유리",
+            "blue-glass-bloom": "코발트 블루 유리 주름 꽃잎",
+            "blue-chrome-vortex": "블루 크롬 유리 소용돌이",
+            "pastel-holographic-smoke": "파스텔 홀로그램 연기 유리",
+            "crimson-swirl-vortex": "진한 빨강과 마젠타 소용돌이",
+            "amethyst-crystal-facets": "자수정 보라 크리스털 면",
+            "violet-iridescent-crumple": "보라 무지갯빛 구겨진 크리스털 조각",
+            "violet-glossy-bloom": "광택 있는 보라 유리 꽃잎",
+            "violet-lime-fluid-blob": "보라와 애시드 그린 광택 유체 덩어리",
+            "dark-green-swirl-vortex": "짙은 초록과 검정 광택 소용돌이"
+        }
+    }
+}

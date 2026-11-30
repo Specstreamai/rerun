@@ -1,0 +1,276 @@
+{
+    "metaTitle": "환영해요",
+    "back": "뒤로",
+    "continue": "계속",
+    "sector": {
+        "title": "어떤 일을 하시나요?",
+        "description": "가장 가까운 것을 고르거나 검색하세요.",
+        "search": "업종 검색",
+        "placeholder": "검색 (예: 학생, 베이커리…)",
+        "more": "더 보기",
+        "use": "“{words}” 사용",
+        "notListed": "그 이름으로 등록된 업종은 없지만 괜찮아요. 입력하신 내용으로 진행할게요.",
+        "panel": {
+            "heading": "시작 팀",
+            "anyone": "모든 비즈니스",
+            "title": "업종에 따라 팀이 달라져요.",
+            "line": "에이전시는 고객을 찾는 동료로, 쇼핑몰은 매출을 읽는 동료로, 로펌은 계약서를 검토하는 동료로 시작해요. 나중에 모두 바꿀 수 있어요."
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "프리랜서",
+            "keywords": "프리랜서 1인 개인 사업자 자영업 독립 계약자 혼자"
+        },
+        "agency": {
+            "label": "에이전시",
+            "keywords": "스튜디오 마케팅 디자인 브랜딩 웹 개발 홍보 PR 커뮤니케이션 광고"
+        },
+        "consulting": {
+            "label": "컨설팅 및 코칭",
+            "keywords": "컨설턴트 코치 자문 강사 트레이너 멘토"
+        },
+        "creators": {
+            "label": "크리에이터 및 미디어",
+            "keywords": "유튜브 youtube 팟캐스트 뉴스레터 인플루언서 콘텐츠 작가 저자 아티스트 음악가 사진가"
+        },
+        "ecommerce": {
+            "label": "온라인 쇼핑몰",
+            "keywords": "스토어 쇼핑몰 shopify 아마존 쿠팡 스마트스토어 소매 D2C 브랜드 드롭쉬핑"
+        },
+        "saas": {
+            "label": "소프트웨어 및 기술",
+            "keywords": "스타트업 소프트웨어 앱 SaaS 개발자 IT 플랫폼"
+        },
+        "sales": {
+            "label": "영업 및 B2B",
+            "keywords": "영업팀 사업 개발 리드 발굴 아웃바운드 세일즈"
+        },
+        "real-estate": {
+            "label": "부동산",
+            "keywords": "공인중개사 중개 부동산 임대 임대인 집주인 에어비앤비"
+        },
+        "legal": {
+            "label": "법률 및 컴플라이언스",
+            "keywords": "변호사 법률 로펌 법무법인 법무사 공증"
+        },
+        "finance": {
+            "label": "회계 및 재무",
+            "keywords": "회계사 세무사 경리 세금 CFO 투자 은행 보험"
+        },
+        "recruiting": {
+            "label": "채용 및 인사",
+            "keywords": "리크루터 헤드헌터 채용 인력 파견 인재 인사"
+        },
+        "health": {
+            "label": "건강 및 웰니스",
+            "keywords": "의사 병원 의원 치과 클리닉 한의원 상담사 물리치료 헬스장 요가 피트니스 뷰티 미용실 스파"
+        },
+        "education": {
+            "label": "교육 및 훈련",
+            "keywords": "학교 교사 선생님 과외 강의 학원 아카데미"
+        },
+        "hospitality": {
+            "label": "음식점 및 숙박",
+            "keywords": "카페 바 베이커리 빵집 호텔 케이터링 행사 웨딩 식당"
+        },
+        "trades": {
+            "label": "기술직 및 생활 서비스",
+            "keywords": "배관 전기 시공 건설 청소 수리 정원 도장 인테리어"
+        },
+        "nonprofit": {
+            "label": "비영리",
+            "keywords": "협회 NGO 자선 재단 교회 동호회 클럽"
+        },
+        "personal": {
+            "label": "개인 용도",
+            "keywords": "나 개인 생활 취미 사이드 프로젝트 가족 집"
+        },
+        "student": {
+            "label": "학생",
+            "keywords": "공부 학업 학교 대학교 대학원 박사 논문 연구 학습"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "매일 아침 브리핑 받기",
+        "chaseMyUnpaidInvoices": "미수금 청구서 독촉",
+        "keepMyProjectsOnTrack": "프로젝트 일정대로 진행",
+        "closeMyBooksEveryMonth": "매월 장부 마감",
+        "findMyNextHire": "다음 채용 인재 찾기",
+        "findOwnersAboutToSell": "매도 예정인 소유주 찾기",
+        "runYourRentalsWithoutTheChasing": "쫓아다니지 않고 임대 관리",
+        "knowIfADealIsWorthIt": "거래가 가치 있는지 판단",
+        "findYourNextClients": "다음 고객 찾기",
+        "getFoundOnGoogle": "Google에서 검색되기",
+        "deliverClientProjectsOnTime": "고객 프로젝트 기한 내 납품",
+        "bookMoreDemos": "데모 예약 늘리기",
+        "saveAccountsBeforeTheyChurn": "이탈 전에 고객 지키기",
+        "makeTheNextLaunchLand": "다음 출시 성공시키기",
+        "bookMoreMeetings": "미팅 예약 늘리기",
+        "seeThePipelineBeforeYourMondayCall": "월요일 회의 전 파이프라인 확인",
+        "walkIntoEveryMeetingPrepared": "모든 미팅에 준비된 상태로",
+        "knowWhatYourStoreDidThisWeek": "이번 주 스토어 성과 확인",
+        "winBackTheAbandonedCarts": "이탈한 장바구니 되찾기",
+        "getTheOrdersOutTheDoor": "주문 빠르게 출고",
+        "postEverywhereWithoutDoingItTwice": "한 번에 모든 곳에 게시",
+        "neverRunOutOfContentIdeas": "콘텐츠 아이디어 끊이지 않게",
+        "turnOneIdeaIntoAFinishedArticle": "아이디어 하나를 완성된 글로",
+        "reviewContractsBeforeYouSign": "서명 전 계약서 검토",
+        "stayAuditReady": "언제든 감사 대비",
+        "buildACaseFileFromAClientMatter": "의뢰 사건으로 사건 파일 만들기",
+        "findAndScreenYourNextHires": "다음 채용 인재 찾고 선별",
+        "onboardEveryNewHireProperly": "신규 입사자 제대로 온보딩",
+        "runPayrollWithoutTheErrors": "오류 없이 급여 처리",
+        "keepMyCourseworkOnTrack": "과제 일정대로 진행"
+    },
+    "team": {
+        "title": "팀 초대",
+        "description": "동료는 여러분 모두를 위해 일해요.",
+        "label": "팀원 이메일",
+        "placeholder": "name@company.com",
+        "invite": "초대",
+        "invited": "초대됨",
+        "link": "초대 링크",
+        "copy": "복사",
+        "copied": "복사됨",
+        "skip": "나중에 하기",
+        "panel": {
+            "title": "모두를 위한 하나의 팀.",
+            "line": "초대한 모든 사람이 같은 동료와 일하고, 동료가 한 일을 보고, 일을 맡길 수 있어요. 팀 전체를 무료로 초대하세요.",
+            "shared": "모든 동료가 여러분 모두를 위해 일해요",
+            "more": "{count, plural, other {+#명}}"
+        }
+    },
+    "view": {
+        "title": "팀을 어떻게 보고 싶으세요?",
+        "description": "하나를 고르세요. 언제든 바꿀 수 있어요.",
+        "options": {
+            "simple": {
+                "line": "동료 목록과 그 옆의 채팅."
+            },
+            "board": {
+                "line": "팀이나 고객마다 Box에 담긴 3D 보드의 팀."
+            }
+        },
+        "perks": {
+            "messaging": "메신저 앱 같은 느낌",
+            "smallScreen": "작은 화면에서도 편리",
+            "glance": "모두를 한눈에",
+            "live": "일하는 모습을 실시간으로"
+        },
+        "continue": {
+            "simple": "클래식으로 계속",
+            "board": "보드로 계속"
+        },
+        "hint": "워크스페이스 메뉴에서 언제든 바꿀 수 있어요.",
+        "panel": {
+            "simple": {
+                "title": "팀과 대화하세요.",
+                "line": "동료 목록 옆에 채팅이 있어요. 이미 쓰는 메신저 앱처럼요."
+            },
+            "board": {
+                "title": "일하는 모습을 지켜보세요.",
+                "line": "동료는 팀이나 고객마다 하나씩 있는 Boxes에서 지내고, 팀원도 그 옆에서 함께 일해요. 일하는 동안 빛나고, 내가 필요하면 손을 들어요."
+            },
+            "app": {
+                "growth": "성장",
+                "backOffice": "백오피스",
+                "triage": "받은편지함 정리",
+                "report": "주간 보고서",
+                "now": "지금",
+                "lines": {
+                    "nova": "나: 두 개 보내 주세요.",
+                    "atlas": "오늘 아침 리드 14명 검증함",
+                    "iris": "목요일용 초안 준비됨",
+                    "pico": "청구서 #2214 독촉 중"
+                },
+                "messages": {
+                    "first": "밤사이 들어온 이메일 34통을 확인했어요. 그중 9통은 가격 관련 스레드에 대한 답장이라 답장 초안을 써서 임시 보관함에 넣어 뒀어요.",
+                    "second": "Acme에서 온 두 개는 보내고 나머지는 보류해 주세요.",
+                    "third": "보냈어요. 나머지 7개는 Gmail에서 기다리고 있고, 다음 확인은 오전 9시에 할게요.",
+                    "fourth": "지난주 견적 두 건도 챙겨 줄 수 있어요?",
+                    "fifth": "완료했고, 벌써 답장 하나가 왔어요. 받은편지함 맨 위에 올려 뒀고, 나머지 하나는 목요일까지 답이 없으면 다시 연락할게요."
+                },
+                "foreman": "함께 워크스페이스를 운영해요",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "동료를 채용한 {count}개 팀과 함께하세요",
+            "line": "모두 같은 방식으로 시작했어요. 며칠 체험해 보고, 그 뒤로도 동료가 계속 일하고 있어요."
+        }
+    },
+    "engine": {
+        "title": "워크스페이스를 준비하는 중",
+        "milestones": {
+            "trial": "체험판을 확인하는 중…",
+            "machine": "머신을 준비하는 중…",
+            "engine": "Chief of Staff를 깨우는 중…"
+        },
+        "ready": "함께 팀을 만들어 봐요.",
+        "greeting": "안녕하세요, 저는 Chief of Staff예요",
+        "greetingNamed": "{name} 님, 안녕하세요. 저는 Chief of Staff예요",
+        "failed": "머신 준비가 평소보다 오래 걸리고 있어요.",
+        "retry": "다시 시도",
+        "enterAnyway": "그래도 들어가기",
+        "enter": "시작하기",
+        "wait": "잠시만요"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "AI 요금제",
+            "title": "AI 구독을 연결하세요.",
+            "line": "동료는 이미 결제 중인 Claude, ChatGPT, OpenCode 요금제로 일해요. 토큰당 과금을 원하면 Anthropic, OpenAI, Google, OpenRouter 키나 직접 호스팅하는 모델을 연결하세요."
+        },
+        "create": {
+            "tab": "동료",
+            "title": "동료를 만드세요.",
+            "line": "Gmail, Slack, Notion, HubSpot 등 카탈로그의 200개 이상의 앱, 그리고 API나 MCP 서버가 있는 다른 도구라면 목록에 없더라도 무엇이든 연결할 수 있어요.",
+            "job": "{when} Gmail로 온 고객 이메일에 답하고 Slack에 요약을 올려 주세요",
+            "when": "평일 매일 8시에",
+            "schedule": "평일 매일 8:00"
+        },
+        "task": {
+            "tab": "어떤 일이든",
+            "title": "어떤 일이든 맡기세요.",
+            "line": "한 문장으로 말하세요. 한 번만, 또는 매주 월요일 9시에.",
+            "conversation": "두바이 CFO",
+            "placeholder": "{name}에게 무엇이든 물어보세요…",
+            "ask": "두바이 물류 회사의 CFO 30명을 찾아 HubSpot에 추가해 주세요.",
+            "answer": "CFO 30명을 찾아 HubSpot에 추가했어요. Gmail에 사람마다 소개 이메일 초안도 써 뒀어요.",
+            "added": "HubSpot에 추가됨",
+            "columns": {
+                "name": "이름",
+                "company": "회사",
+                "title": "직함",
+                "status": "상태"
+            }
+        },
+        "done": {
+            "tab": "완료",
+            "title": "일을 끝내세요.",
+            "line": "밤에도, 주말에도, 노트북을 닫아 둔 동안에도 일해요.",
+            "routine": "아침 받은편지함",
+            "instructions": "읽지 않은 이메일을 읽고, 답장 초안을 쓰고, 내가 봐야 할 것을 표시하고, Slack에 요약을 올려 주세요.",
+            "answer": "일어나기 전에 끝냈어요. 이메일 34통 읽음, 답장 초안 9개, 직접 볼 것 1개. 요약은 Slack에 있어요.",
+            "draftReady": "초안 준비됨",
+            "needsYou": "확인 필요",
+            "columns": {
+                "from": "보낸 사람",
+                "subject": "제목",
+                "status": "상태"
+            },
+            "subjects": {
+                "invoice": "청구서 #2214",
+                "renewal": "갱신 가격",
+                "delivery": "리옹 배송",
+                "call": "온보딩 통화"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>{count}명 이상</b>의 사용자가 비즈니스를 {brand}에 맡기고 있어요"
+    }
+}

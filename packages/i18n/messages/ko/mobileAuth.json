@@ -1,0 +1,127 @@
+{
+    "start": {
+        "title": "Rerun에 오신 걸 환영해요",
+        "continueWithApple": "Apple로 계속하기",
+        "continueWithGoogle": "Google로 계속하기",
+        "continueWithPhone": "전화번호로 계속하기",
+        "continueWithEmail": "이메일로 계속하기",
+        "or": "또는",
+        "welcome": "Rerun에 오신 걸 환영해요",
+        "ownServer": "내 서버 사용",
+        "useCloud": "Rerun Cloud 사용"
+    },
+    "back": "뒤로",
+    "phone": {
+        "title": "전화번호",
+        "unsupportedCountry": "아직 이 국가로는 코드를 보낼 수 없어요.",
+        "consent": "계속하면 Rerun이 WhatsApp이나 SMS로 연락하는 데 동의하게 돼요.",
+        "sendByWhatsapp": "WhatsApp으로 보내기",
+        "sendBySms": "SMS로 보내기",
+        "countryLabel": "국가, {name}",
+        "numberLabel": "전화번호"
+    },
+    "email": {
+        "title": "이메일로 계속하기",
+        "label": "이메일",
+        "placeholder": "you@company.com",
+        "send": "코드 보내기"
+    },
+    "code": {
+        "title": "코드를 입력하세요",
+        "sentByPhone": "{channel} 발송, 받는 번호: {number}",
+        "sentByEmail": "받는 주소: {email}",
+        "fieldLabel": "인증 코드",
+        "continue": "계속",
+        "resendIn": "{seconds}초 후 코드 다시 보내기",
+        "resend": "코드 다시 보내기",
+        "switchChannel": "대신 {channel} 사용",
+        "differentNumber": "다른 번호 사용",
+        "differentEmail": "다른 이메일 사용"
+    },
+    "country": {
+        "search": "검색",
+        "searchLabel": "국가 검색"
+    },
+    "errors": {
+        "generic": "문제가 생겼어요. 다시 시도하세요.",
+        "offline": "Rerun에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도하세요.",
+        "session": "세션을 열지 못했어요. 다시 시도하세요.",
+        "apple": "Apple로 로그인하지 못했어요. 다시 시도하세요.",
+        "google": "Google로 로그인하지 못했어요. 다시 시도하세요.",
+        "phone": {
+            "taken": "이 번호는 이미 다른 Rerun 계정의 로그인에 쓰이고 있어요.",
+            "same_number": "이미 내 계정의 번호예요.",
+            "not_required": "전화번호가 이미 인증됐어요.",
+            "too_soon": "코드가 이미 발송 중이에요. 잠시 후에 새 코드를 요청하세요.",
+            "too_many": "이 번호로 요청한 코드가 너무 많아요. 나중에 다시 시도하세요.",
+            "invalid_number": "올바른 휴대전화 번호를 입력하세요.",
+            "unsupported_country": "아직 이 국가로는 코드를 보낼 수 없어요. 대신 이메일이나 Google을 사용하세요.",
+            "undeliverable": "이 번호로 코드를 전달하지 못했어요. 다른 채널을 써 보거나 이메일이나 Google을 사용하세요.",
+            "blocked": "이 번호로는 코드를 보낼 수 없어요. 대신 이메일이나 Google을 사용하세요.",
+            "rate_limited": "이 번호로 시도한 횟수가 너무 많아요. 나중에 다시 시도하세요.",
+            "wrong_code": "코드가 틀렸거나 만료됐어요.",
+            "expired": "코드가 만료됐어요. 새 코드를 요청하세요.",
+            "unavailable": "휴대전화에 연결하지 못했어요. 다시 시도하거나 다른 채널을 사용하세요.",
+            "busy": "지금은 전화번호 로그인이 혼잡해요. 대신 이메일이나 Google을 사용하세요.",
+            "captcha_failed": "로봇이 아님을 확인하지 못했어요. 다시 시도하세요.",
+            "signed_out": "먼저 계정을 만드세요."
+        },
+        "email": {
+            "invalid_email": "올바른 이메일을 입력하세요",
+            "captcha_failed": "로봇이 아님을 확인하지 못했어요. 다시 시도하세요.",
+            "blocked_domain": "이 이메일 도메인은 사용할 수 없어요. 다른 주소를 사용하세요.",
+            "too_many": "내 네트워크에서 만든 계정이 너무 많아요. 나중에 다시 시도하세요.",
+            "too_many_codes": "내 네트워크에서 요청한 코드가 너무 많아요. 나중에 다시 시도하세요.",
+            "unavailable": "코드를 보내지 못했어요. 다시 시도하세요.",
+            "rate_limited": "이 주소로 요청한 코드가 너무 많아요. 나중에 다시 시도하세요.",
+            "wrong_code": "코드가 틀렸거나 만료됐어요."
+        }
+    },
+    "consent": {
+        "title": "동료는 AI로 일해요",
+        "body": "작업을 하기 위해 Rerun은 메시지, 사진, 음성 메시지, 파일, 웹사이트를 AI 제공업체에 보내요. OpenRouter를 통한 OpenAI, Anthropic, Google과 직접 연결한 제공업체예요.",
+        "noTraining": "Rerun의 제공업체는 내 데이터로 학습하지 않아요.",
+        "privacy": "개인정보 처리방침",
+        "notNow": "나중에",
+        "agree": "동의하고 계속하기"
+    },
+    "server": {
+        "title": "내 Rerun 서버",
+        "address": "서버 주소",
+        "connect": "연결",
+        "problems": {
+            "invalid": "Rerun 서버 주소를 입력하세요.",
+            "insecure": "로컬 네트워크 밖에서는 https://를 사용하세요.",
+            "unreachable": "이 서버에 연결할 수 없어요.",
+            "not-rerun": "이 주소는 Rerun 서버가 아니에요.",
+            "outdated": "앱에서 사용하려면 이 Rerun 서버를 업데이트하세요."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "한 단계 더",
+            "subtitle": "인증 앱에 표시된 6자리 코드를 입력하세요.",
+            "wrong": "코드가 틀렸어요. 지금 앱에 표시된 코드를 입력하세요.",
+            "verify": "확인"
+        },
+        "passkey": {
+            "title": "본인 확인",
+            "subtitle": "이 기기의 패스키를 사용하세요. Face ID, Touch ID 또는 보안 키예요.",
+            "use": "패스키 사용",
+            "failed": "패스키가 응답하지 않았어요. 다시 시도하거나 다른 방법을 사용하세요."
+        },
+        "backup": {
+            "title": "백업 코드 사용",
+            "subtitle": "각 코드는 한 번만 쓸 수 있어요. 저장해 둔 코드 중 하나를 입력하세요.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "확인",
+            "wrong": "이 코드는 쓸 수 없어요. 확인하거나 다른 코드를 입력하세요.",
+            "tooMany": "시도 횟수가 너무 많아요. 몇 분 기다린 뒤 다시 시도하세요.",
+            "back": "다른 방법으로 돌아가기"
+        },
+        "useApp": "인증 앱 사용",
+        "usePasskey": "패스키 사용",
+        "useBackup": "백업 코드 사용",
+        "otherAccount": "다른 계정으로 로그인"
+    }
+}

@@ -1,0 +1,292 @@
+{
+    "seo": {
+        "title": "요금",
+        "headline": "요금제 하나. 모든 것이 포함.",
+        "description": "월 {price}부터 시작하는 Rerun 요금제 하나로 에이전트 무제한, 좌석 무제한, 전용 머신, 모든 앱, 실행 무제한. {trialDays}일 무료 체험.",
+        "breadcrumbHome": "홈"
+    },
+    "hero": {
+        "eyebrow": "요금",
+        "description": "{trialDays}일 동안 Rerun을 무료로 써보세요. 그다음 필요한 동료 수를 고르고, 팀 전체를 초대하세요."
+    },
+    "price": {
+        "perMonth": "/월",
+        "perMonthBilledYearly": "/월, 연 {total} 청구",
+        "once": "1회"
+    },
+    "billing": {
+        "label": "결제 주기",
+        "monthly": "월간",
+        "yearly": "연간",
+        "discount": "-{percent}%"
+    },
+    "tiers": {
+        "trial": {
+            "name": "무료 체험",
+            "description": "첫 동료에게 일을 맡기고 무엇을 할 수 있는지 확인하세요.",
+            "control": "카드를 등록하면 체험이 시작되고 {trialDays}일 동안 아무것도 청구되지 않아요. 그 전에 취소하면 비용이 없어요.",
+            "cta": "{trialDays}일 무료 체험 시작",
+            "featuresLabel": "무료 체험 포함 사항",
+            "features": {
+                "agents": "첫 업무를 맡길 <b>동료 최대 {agents}명</b>",
+                "seats": "팀과 함께 써볼 수 있는 <b>좌석 무제한</b>",
+                "credits": "체험용 <b>무료 {credits, plural, other {#크레딧}}</b>",
+                "models": "Pro와 같은 <b>똑똑한 모델</b>",
+                "privacy": "데이터는 <b>비공개 보안 워크스페이스</b>에 보관",
+                "apps": "동료가 일할 수 있는 <b>{connectors}개 이상의 앱과 MCP</b>",
+                "byom": "<b>내 AI 구독</b>이나 API 키 연결"
+            }
+        },
+        "pro": {
+            "name": "Pro",
+            "description": "매일 동료에게 일을 맡기는 팀을 위해.",
+            "cta": "시작하기",
+            "featuresLabel": "무료 체험의 모든 기능, 그리고",
+            "features": {
+                "coworkers": "나란히 일하는 <b>동료 무제한</b>",
+                "seats": "<b>좌석 무제한</b>, 사용자당 요금 없음",
+                "team": "<b>팀 전체</b>와 함께 동료 관리",
+                "credits": "매달 <b>무료 {credits, plural, other {#크레딧}}</b> 제공",
+                "autopilot": "비즈니스를 <b>자동 운영</b>으로"
+            },
+            "creditsNote": "언제든 충전 가능"
+        }
+    },
+    "socialApps": {
+        "label": "부가 기능",
+        "caption": "내 계정에 완전히 접근해요. 나처럼요.",
+        "lede": "내가 직접 하던 일을 동료가 모두 할 수 있어요.",
+        "details": "동료가 {app}에서 할 수 있는 일",
+        "add": "{app} 추가",
+        "price": "<b>+{price}</b>/월",
+        "can": {
+            "linkedin_slot": {
+                "search": "사람 검색, 프로필 읽기",
+                "invite": "초대 보내기와 수락",
+                "message": "메시지 보내기, 모든 대화 읽기",
+                "post": "게시, 댓글, 반응"
+            },
+            "whatsapp_slot": {
+                "send": "메시지, 파일, 음성 메시지 보내기",
+                "reply": "모든 채팅 읽고 답하기",
+                "check": "WhatsApp 번호 확인"
+            }
+        }
+    },
+    "enterprise": {
+        "name": "Enterprise",
+        "description": "자체 요구 사항이 있는 대규모 조직을 위해",
+        "features": {
+            "everything": "Rerun의 모든 기능",
+            "infrastructure": "맞춤 인프라",
+            "infrastructureDetail": "전용 또는 자체 호스팅. 조직이 원하는 곳에서 동료가 실행돼요.",
+            "support": "전담 지원",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "cta": "영업팀 문의",
+        "ctaNote": "조직에 맞춘 맞춤 요금"
+    },
+    "plan": {
+        "tagline": "동료에게 일을 맡기는 데 필요한 모든 것",
+        "from": "시작가",
+        "flexible": "필요할 때마다 동료나 크레딧을 추가하세요.",
+        "cta": "무료 체험 시작",
+        "trialNote": "{trialDays}일 무료 체험 · 카드 필요, 오늘 {free}",
+        "included": "포함",
+        "alsoIncluded": "함께 포함",
+        "features": {
+            "coworkers": {
+                "label": "동료 무제한",
+                "caption": "필요한 만큼 동료를 두세요. 각자 맡은 일과 도구로 나란히 실행돼요."
+            },
+            "machine": {
+                "label": "전용 머신",
+                "caption": "워크스페이스의 모든 동료가 머물며 파일과 데이터를 함께 쓰는 클라우드 속 비공개 컴퓨터. 오직 내 것이에요."
+            },
+            "seats": {
+                "label": "좌석 무제한",
+                "caption": "팀 전체가 같은 워크스페이스에서, 좌석당 요금 없이."
+            },
+            "byoAi": {
+                "label": "내 AI 사용",
+                "caption": "선택 사항: 내 키, 구독, 로컬 모델."
+            },
+            "apps": {
+                "label": "{connectors}개 이상의 앱",
+                "caption": "모든 도구를 바로 연결하고, MCP나 API도 쓸 수 있어요."
+            },
+            "delegate": {
+                "label": "어떤 업무든 위임",
+                "caption": "자잘한 일은 넘기세요. 동료가 24시간 처리해요."
+            },
+            "invite": {
+                "label": "팀원 초대",
+                "caption": "워크스페이스를 공유하고 함께 동료를 만드세요."
+            }
+        }
+    },
+    "addons": {
+        "label": "부가 기능",
+        "title": "필요한 만큼씩 늘리세요.",
+        "lede": "또 다른 등급이 아니에요. 필요할 때 더 쓰세요.",
+        "items": {
+            "machine_medium": {
+                "title": "Medium 머신",
+                "unit": "vCPU {vcpus}개, 메모리 {memory}GB, 디스크 {disk}GB",
+                "caption": "동료가 디스크를 채우거나 브라우저를 많이 여는 워크스페이스용. 기본 포함된 Small 대신이에요."
+            },
+            "machine_large": {
+                "title": "Large 머신",
+                "unit": "vCPU {vcpus}개, 메모리 {memory}GB, 디스크 {disk}GB",
+                "caption": "여러 동료가 동시에 일하거나 영상, 데이터 작업을 할 때."
+            },
+            "storage_pack": {
+                "title": "추가 저장 공간",
+                "unit": "팩당 +{gb}GB, 최대 {max}팩",
+                "caption": "어떤 머신 크기든 디스크를 늘려요. 요금제와 함께 청구돼요."
+            },
+            "credit_pack": {
+                "title": "Rerun 크레딧",
+                "unit": "+{credits, plural, other {#크레딧}}, 만료 없음",
+                "caption": "Rerun이 호스팅하는 모델용 추가 크레딧, 요금제와 별도로. 1회 결제."
+            }
+        }
+    },
+    "comparison": {
+        "badge": "비교",
+        "title": "사람들이 Rerun으로 옮기는 이유.",
+        "compareWith": "Rerun과 비교하기",
+        "fullComparison": "Rerun과 {competitor} 전체 비교 읽기",
+        "allComparisons": "모든 비교",
+        "alsoCompared": "다른 비교",
+        "versus": "Rerun vs {competitor}"
+    },
+    "faq": {
+        "label": "요금 FAQ",
+        "title": "청구에 대한 질문.",
+        "items": {
+            "basePlan": {
+                "question": "기본 요금제에는 무엇이 포함되나요?",
+                "answer": "동료 무제한, 클라우드 속 전용 머신, 좌석 무제한, 매달 {credits, plural, other {#크레딧}}, 그리고 모든 앱, 모든 템플릿, 실행 무제한이요. 상위 등급에만 잠긴 기능은 없어요."
+            },
+            "trial": {
+                "question": "무료 체험이 있나요?",
+                "answer": "네, {trialDays}일 동안 동료 {agents}명과 {trialCredits, plural, other {#크레딧}}으로요. 카드가 필요하고(오늘 청구 금액 {free}), 요금제는 {trialDays}일째에 시작돼요. 첫 팀을 만들고 일하는 모습을 본 뒤 결정하세요. 체험이 끝나기 전에 취소하면 아무것도 청구되지 않아요."
+            },
+            "perTask": {
+                "question": "업무나 실행마다 요금을 받나요?",
+                "answer": "아니요. 동료를 몇 명 만들든, 같은 정액 요금으로 매일 매시간 실행할 수 있어요. 실행 횟수는 절대 세지 않아요."
+            },
+            "ownAi": {
+                "question": "내 AI 구독이나 API 키를 쓸 수 있나요?",
+                "answer": "네. Claude나 ChatGPT 구독, 내 API 키, 로컬 모델을 연결하면 Rerun 쪽 모델 비용은 없어요. 포함된 크레딧은 그러고 싶지 않을 때를 위한 거예요."
+            },
+            "whereRun": {
+                "question": "동료는 실제로 어디서 실행되나요?",
+                "answer": "워크스페이스마다 하나씩 있는 클라우드 속 전용 비공개 컴퓨터에서요. 동료가 머물고 데이터가 보관되는 곳이에요. 그 안에서 팀, 고객, 프로젝트별로 원하는 만큼 Boxes로 정리할 수 있어요."
+            },
+            "addons": {
+                "question": "부가 기능은 어떻게 작동하나요?",
+                "answer": "별도 요금제가 아니에요. 더 큰 머신과 추가 저장 공간은 요금제와 함께 매달 청구돼요. Rerun 크레딧은 1회 결제이고 만료되지 않아요. 필요할 때마다 더 사세요."
+            },
+            "removeAddon": {
+                "question": "부가 기능을 해지하면 어떻게 되나요?",
+                "answer": "결제 기간이 끝날 때까지는 결제한 만큼 그대로 쓰고, 다음 청구서부터 줄어든 금액이 적용돼요. 월 중간에 끊기는 건 없어요."
+            },
+            "cancel": {
+                "question": "언제든 취소할 수 있나요?",
+                "answer": "네, 결제 설정에서 클릭 한 번으로요. 사전 통보 기간도, 이메일 보낼 상대도 없어요. 나머지는 환불 정책에 자세히 나와 있어요."
+            },
+            "taxes": {
+                "question": "가격에 세금이 포함되나요?",
+                "answer": "가격은 세금 별도로 표시돼요. 국가에 따라 부가세나 판매세가 적용되면 결제할 때 계산해서 더해요."
+            },
+            "enterprise": {
+                "question": "Enterprise 요금이 있나요?",
+                "answer": "네. 전용 또는 자체 호스팅 인프라, SSO, SLA, 전담 지원을 조직에 맞춘 가격으로 제공해요. help@rerun.build로 문의하세요."
+            }
+        }
+    },
+    "lifetime": {
+        "seo": {
+            "title": "Rerun 평생 이용권",
+            "description": "{price} 한 번 결제로 Rerun을 평생 쓰세요. 전용 머신에서 동료와 팀원 무제한, 내 AI로."
+        },
+        "eyebrow": "평생 이용권",
+        "headline": "한 번 결제로 평생 쓰는 Rerun",
+        "description": "전용 머신에서 동료와 팀원 무제한. 한 번 결제, 구독 없음.",
+        "price": {
+            "once": "1회",
+            "instead": "<s>월 {monthly}</s> 대신"
+        },
+        "cta": "평생 이용권 받기",
+        "tiers": {
+            "label": "요금",
+            "title": "{months, plural, other {#개월}}이면 본전",
+            "lede": "월간 요금제는 월 {monthly}, 평생 이용권은 한 번에 {price}.",
+            "pro": {
+                "description": "Rerun을 쓰는 동안 매달 결제해요.",
+                "control": "1년이면 {yearly}, 3년이면 {threeYears}.",
+                "featuresLabel": "Pro 포함 사항"
+            },
+            "lifetime": {
+                "name": "평생",
+                "description": "한 번 결제하고 Rerun을 계속 쓰세요.",
+                "control": "{months, plural, other {#개월}}이면 본전. 갱신할 것도 없어요.",
+                "featuresLabel": "평생 이용권 포함 사항",
+                "features": {
+                    "coworkers": "나란히 일하는 <b>동료 무제한</b>",
+                    "seats": "<b>좌석 무제한</b>, 사용자당 요금 없음",
+                    "machine": "24시간 돌아가는 <b>전용 머신</b>",
+                    "ownAi": "내 AI: <b>API 키</b> 또는 <b>ChatGPT 구독</b>",
+                    "noCredits": "Rerun 크레딧 <b>미포함</b>"
+                }
+            }
+        },
+        "plan": {
+            "label": "포함",
+            "title": "내 AI, 내 팀, 내 일정"
+        },
+        "steps": {
+            "label": "이용 방법",
+            "title": "세 단계, 2분",
+            "pay": {
+                "title": "한 번 결제",
+                "body": "Stripe에서 1분 안에 결제하세요."
+            },
+            "code": {
+                "title": "코드 받기",
+                "body": "결제 직후 화면에 나오고, 이메일로도 와요."
+            },
+            "redeem": {
+                "title": "코드 사용",
+                "body": "로그인하고 코드를 붙여넣으면 워크스페이스가 평생 요금제로 바뀌어요."
+            }
+        },
+        "faq": {
+            "label": "FAQ",
+            "title": "질문",
+            "subscribed": {
+                "question": "이미 월간 요금제를 쓰고 있어요. 바꿀 수 있나요?",
+                "answer": "네. 코드를 사용하기 전에 help@rerun.build로 연락 주시면 워크스페이스를 평생 요금제로 옮겨드려요."
+            },
+            "workspaces": {
+                "question": "코드 하나로 워크스페이스 여러 개를 열 수 있나요?",
+                "answer": "코드 하나는 워크스페이스 하나를 바꿔요. 워크스페이스마다 코드를 하나씩 구매하세요."
+            },
+            "ownAi": {
+                "question": "동료는 어떤 AI로 실행되나요?",
+                "answer": "내 AI로요. 선택한 제공업체의 API 키나 ChatGPT 구독이요. Rerun 크레딧은 포함되지 않아요."
+            },
+            "notIncluded": {
+                "question": "포함되지 않는 건 뭔가요?",
+                "answer": "사용량만큼 청구하는 AI인 Rerun 크레딧이요. 대신 동료는 내 API 키나 ChatGPT 구독으로 실행돼요."
+            },
+            "updates": {
+                "question": "새 기능도 받나요?",
+                "answer": "네. 평생 이용 워크스페이스도 다른 모든 워크스페이스와 같은 Rerun으로, 업데이트까지 포함해 실행돼요."
+            }
+        }
+    }
+}

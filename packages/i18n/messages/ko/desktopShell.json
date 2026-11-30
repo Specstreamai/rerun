@@ -1,0 +1,111 @@
+{
+    "update": {
+        "ready": "Rerun {version} 준비 완료",
+        "description": "새 버전을 쓰려면 앱을 다시 시작하세요.",
+        "restart": "다시 시작"
+    },
+    "downloads": {
+        "done": "다운로드 완료: {filename}",
+        "failed": "다운로드하지 못했어요: {filename}",
+        "show": "폴더에서 보기"
+    },
+    "handoff": {
+        "title": "{app}에 로그인",
+        "body": "{account} 계정으로 {app}에서 계속할까요?",
+        "continue": "계속",
+        "switchAccount": "다른 계정 사용",
+        "doneTitle": "{app}에서 계속하세요",
+        "doneBody": "{app}에서 로그인이 자동으로 완료돼요. 이 탭은 닫아도 돼요.",
+        "codeHint": "{app} 앱이 열리지 않았다면 이 코드를 붙여 넣으세요:",
+        "copyCode": "코드 복사",
+        "failed": "앱에 로그인하지 못했어요. 다시 시도하세요.",
+        "invalidTitle": "링크가 만료됐어요",
+        "invalidBody": "데스크톱 앱에서 로그인을 다시 시작하세요."
+    },
+    "signIn": {
+        "waitingTitle": "브라우저에서 계속하세요",
+        "waitingBody": "열린 브라우저 창에서 로그인한 뒤 여기로 돌아오세요.",
+        "reopen": "브라우저 다시 열기",
+        "pasteCode": "대신 코드 붙여 넣기",
+        "codeLabel": "브라우저의 코드",
+        "submit": "로그인",
+        "back": "뒤로",
+        "errors": {
+            "expired": "코드가 만료됐어요. 다시 시작하세요.",
+            "invalid": "유효하지 않은 코드예요. 다시 시작하세요.",
+            "state-mismatch": "다른 창에서 시작한 로그인이에요. 다시 시작하세요.",
+            "network": "Rerun에 연결하지 못했어요. 인터넷 연결을 확인하세요.",
+            "cancelled": "로그인이 취소됐어요."
+        }
+    },
+    "settings": {
+        "openAtLogin": "로그인 시 열기",
+        "openAtLoginMac": "Mac을 켜면 Rerun이 메뉴 막대에서 시작돼요.",
+        "openAtLoginOther": "컴퓨터를 켜면 Rerun이 알림 영역에서 시작돼요.",
+        "closeToTray": "닫아도 계속 실행",
+        "closeToTrayHint": "창을 닫아도 Rerun이 알림 영역에 남아 알림을 계속 받을 수 있어요.",
+        "updates": "업데이트",
+        "version": "Rerun {version}",
+        "checking": "업데이트 확인 중…",
+        "downloading": "업데이트 다운로드 중… {percent}%",
+        "updateFailed": "업데이트를 확인하지 못했어요.",
+        "check": "업데이트 확인",
+        "restart": "다시 시작해서 {version} 버전으로 업데이트",
+        "quickAsk": "빠른 질문",
+        "quickAskHint": "{shortcut} 단축키로 어떤 앱에서든 Chief of Staff 입력창을 열어요.",
+        "quickAskOn": "어떤 앱에서든 Chief of Staff 입력창을 열어요.",
+        "quickAskOff": "꺼짐. 단축키를 등록하면 켜져요.",
+        "shortcut": {
+            "record": "단축키 등록",
+            "typing": "단축키를 입력하세요",
+            "tryAnother": "다른 키 시도",
+            "recordingHint": "Esc는 취소, ⌫는 끄기",
+            "change": "단축키 {keys}, 클릭해서 변경",
+            "needsModifier": "보조 키를 추가하세요 (예: {key})",
+            "reserved": "{keys} 단축키는 {owner, select, spotlight {Spotlight} finder {Finder 검색} inputSources {입력 소스} appSwitcher {앱 전환기} screenshot {스크린샷} windowMenu {윈도우 메뉴} system {시스템} other {모든 앱}}에서 사용 중이에요",
+            "taken": "{keys} 단축키는 다른 앱에서 사용 중이에요"
+        },
+        "quickAskVoice": "음성 빠른 질문",
+        "quickAskVoiceOn": "어떤 앱에서든 Chief of Staff에게 말로 물어보세요.",
+        "coworkerDock": "동료 독",
+        "coworkerDockHint": "화면 가장자리, 모든 앱 위에 동료가 표시돼요."
+    },
+    "openInApp": {
+        "title": "이 페이지를 {app}에서 열까요?",
+        "open": "열기"
+    },
+    "quickAsk": {
+        "placeholder": "Chief of Staff에게 물어보세요…",
+        "hint": "Enter로 보내기, Esc로 닫기",
+        "send": "보내기",
+        "holdToTalk": "<key>Space</key>를 누른 채 말하기",
+        "releaseToSend": "떼면 보내기, Esc로 취소",
+        "sent": "Chief of Staff에게 보냈어요",
+        "nothingHeard": "아무것도 들리지 않았어요. Space를 누른 채 말하세요.",
+        "transcriptionFailed": "텍스트로 바꾸지 못했어요. 다시 시도하거나 입력하세요.",
+        "micDeniedTitle": "Rerun이 소리를 들을 수 없어요",
+        "micDeniedBody": "시스템 설정에서 Rerun의 마이크 사용을 허용하세요.",
+        "openSettings": "설정 열기",
+        "typeInstead": "대신 입력하기",
+        "toggleHint": "Enter로 보내기, Esc로 취소",
+        "cancel": "취소"
+    },
+    "server": {
+        "otherServer": "다른 Rerun 서버 사용"
+    },
+    "coworkerDock": {
+        "newCoworker": "새 동료",
+        "move": "이동",
+        "show": "동료 보기",
+        "resize": "크기 조절",
+        "allNotifications": "모든 알림",
+        "allCoworkers": "모든 동료",
+        "nothingWaiting": "기다리는 항목이 없어요.",
+        "openInRerun": "Rerun에서 열기",
+        "replyTo": "{name}에게 답장",
+        "send": "보내기",
+        "markRead": "읽음으로 표시",
+        "dismiss": "닫기",
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {질문이 있어요} awaiting_approval {승인이 필요해요} done {완료했어요} error {막혔어요} other {확인이 필요해요}}</verb>"
+    }
+}

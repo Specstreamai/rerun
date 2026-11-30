@@ -1,0 +1,715 @@
+{
+    "account": {
+        "emailChangeNeedsCurrentAddress": "이 변경은 아직 현재 이메일 주소에서 확인해야 해요.",
+        "emailUpdated": "이메일을 업데이트했어요",
+        "phoneUpdated": "전화번호를 업데이트했어요",
+        "connectFailed": "{provider} 연결에 실패했어요. 다시 시도하세요.",
+        "disconnectFailed": "{provider} 연결 해제에 실패했어요. 다시 시도하세요.",
+        "onlySignInMethod": "이 계정에 연결된 로그인 방법은 {provider}뿐이에요.",
+        "disconnected": "{provider} 연결 해제됨",
+        "changeEmail": "이메일 변경",
+        "addEmail": "이메일 추가",
+        "changePhone": "전화번호 변경",
+        "addPhone": "전화번호 추가",
+        "googleNeedsBrowser": "Google을 연결하려면 브라우저에서 {brand}에 접속하세요."
+    },
+    "members": {
+        "title": "멤버",
+        "description": "관리자는 결제, 멤버, 설정을 관리해요. 멤버는 동료를 사용해요.",
+        "adminOnly": "관리자만 멤버를 관리할 수 있어요",
+        "seatsFullOne": "이 워크스페이스는 좌석이 1개로 제한돼요.",
+        "seatsFull": "이 워크스페이스는 좌석이 {count, plural, other {#개로}} 제한돼요.",
+        "fallbackLabel": "멤버",
+        "nowAdmin": "{name} 님이 이제 관리자예요",
+        "nowMember": "{name} 님이 이제 멤버예요",
+        "removed": "워크스페이스에서 {name} 님을 내보냈어요",
+        "unknownUser": "알 수 없는 사용자",
+        "lastAdmin": "워크스페이스에는 관리자가 한 명 이상 있어야 해요",
+        "you": "나",
+        "adminBadge": "관리자",
+        "manage": "{email} 관리",
+        "makeAdmin": "관리자로 변경",
+        "makeMember": "멤버로 변경",
+        "remove": "내보내기",
+        "removeConfirm": {
+            "title": "{email} 님을 내보낼까요?",
+            "description": "이 워크스페이스와 그 안의 모든 것에 대한 접근 권한이 즉시 사라져요. 나중에 다시 초대할 수 있어요."
+        },
+        "revokeConfirm": {
+            "title": "{email} 님에게 보낸 초대를 취소할까요?",
+            "description": "초대 링크가 더 이상 작동하지 않아요. 언제든 새 초대를 보낼 수 있어요.",
+            "confirm": "초대 취소"
+        },
+        "invite": {
+            "assignLater": "나중에 배정",
+            "pending": "대기 중",
+            "revoke": "초대 취소",
+            "linkHint": "이 링크를 {email} 님에게 보내세요. 해당 사용자만 한 번 쓸 수 있어요.",
+            "copyLink": "초대 링크 복사",
+            "emailLabel": "이메일로 초대",
+            "emailPlaceholder": "teammate@{domain}",
+            "boxes": "Boxes",
+            "submit": "초대",
+            "sent": "{email} 님에게 초대를 보냈어요"
+        },
+        "scope": {
+            "all": {
+                "label": "모든 Boxes",
+                "description": "워크스페이스에 열린 모든 Box"
+            },
+            "assigned": {
+                "label": "없음, 나중에 배정",
+                "description": "직접 배정한 Boxes만"
+            }
+        },
+        "boxes": {
+            "title": "{person}의 Boxes",
+            "back": "멤버로 돌아가기",
+            "adminsSeeAll": "관리자는 모든 Box에 접근할 수 있어요",
+            "sharedField": "워크스페이스와 공유된 Boxes",
+            "sharedAll": "모두에게 열린 모든 Box 사용",
+            "sharedAssigned": "아래에 지정된 Boxes만 사용",
+            "limit": {
+                "title": "{person}의 접근을 지정된 Boxes로 제한할까요?",
+                "confirm": "제한"
+            },
+            "group": "Boxes",
+            "empty": "아직 Box가 없어요",
+            "everyone": {
+                "label": "모두",
+                "description": "Box가 워크스페이스에 열려 있어 사용할 수 있어요"
+            },
+            "coworkers": "{count, plural, other {동료 #명}}",
+            "coworkersRestricted": "{count, plural, other {동료 #명}} · 선택한 사람만",
+            "accessTo": "{box} 접근 권한",
+            "restrictBox": "이 Box 제한",
+            "restrict": {
+                "title": "{box} 접근을 제한할까요?",
+                "description": "{person}, 이미 지정된 사람, 관리자만 접근 권한을 유지해요.",
+                "confirm": "제한"
+            },
+            "removeAccess": {
+                "title": "{box} 접근 권한을 삭제할까요?",
+                "confirm": "삭제"
+            }
+        },
+        "descriptionManaged": "관리자는 멤버와 설정을 관리해요. 멤버는 동료를 사용해요."
+    },
+    "createWorkspace": {
+        "nameRequired": "이름을 입력하세요",
+        "invitesFailed": "워크스페이스를 만들었지만 초대 {count, plural, other {#건}} 전송에 실패했어요. 팀원을 초대하려면 요금제를 업그레이드하세요.",
+        "steps": {
+            "name": {
+                "title": "워크스페이스 이름 정하기",
+                "description": "워크스페이스는 Boxes, 동료, 팀을 한데 모아요. 이름은 나중에 바꿀 수 있어요."
+            },
+            "icon": {
+                "title": "아이콘 고르기",
+                "description": "워크스페이스에 쓸 일러스트를 고르세요. 나중에 바꿀 수 있어요."
+            },
+            "team": {
+                "title": "팀 초대",
+                "description": "팀원을 추가해 이 워크스페이스에서 함께 일하세요."
+            }
+        },
+        "name": "이름",
+        "namePlaceholder": "예: Acme Inc.",
+        "email": "이메일",
+        "emailPlaceholder": "teammate@{domain}",
+        "emailHint": "워크스페이스를 만들면 팀원에게 초대 이메일이 가요. 초대하려면 Team 또는 Scale 요금제가 필요해요.",
+        "add": "추가",
+        "removeMember": "{email} 삭제",
+        "open": "워크스페이스 열기",
+        "back": "뒤로",
+        "continue": "계속",
+        "creating": "만드는 중",
+        "create": "워크스페이스 만들기",
+        "preview": {
+            "you": "나",
+            "namePlaceholder": "워크스페이스 이름",
+            "solo": "Solo",
+            "members": "멤버",
+            "owner": "소유자"
+        }
+    },
+    "deleteAccount": {
+        "title": "계정을 삭제할까요?",
+        "description": "로그아웃되며 이 계정으로 다시 로그인할 수 없어요. 나 혼자 있는 워크스페이스는 영구히 중지돼요. 되돌릴 수 없어요.",
+        "typeToConfirm": "확인하려면 <strong>{word}</strong> 입력",
+        "confirm": "삭제"
+    },
+    "deleteBox": {
+        "title": "Box를 삭제할까요?",
+        "holdsCoworkers": "이 Box에 아직 {count, plural, other {동료 #명이 있어요. 먼저 다른 Box로 옮기거나 삭제하세요.}}",
+        "description": "되돌릴 수 없어요. Box가 영구 삭제돼요.",
+        "typeToConfirm": "확인하려면 <strong>{name}</strong> 입력",
+        "confirm": "삭제"
+    },
+    "claimBox": {
+        "title": "새 Box",
+        "description": "Box 이름을 정하거나 추천 이름을 고르세요.",
+        "boxFirst": {
+            "heading": "먼저 Box를 만드세요",
+            "description": "새 동료가 이 Box에 들어가고, Box는 내가 관리해요."
+        }
+    },
+    "boxExplainer": {
+        "title": "Box란?",
+        "points": {
+            "room": {
+                "label": "워크스페이스의 방 하나",
+                "description": "팀, 고객, 프로젝트마다 하나씩."
+            },
+            "home": {
+                "label": "여러 동료의 보금자리",
+                "description": "동료들이 그 안에서 나란히 지내며 일해요."
+            },
+            "shared": {
+                "label": "칸막이는 없어요",
+                "description": "모든 동료가 워크스페이스의 파일과 데이터를 함께 써요."
+            },
+            "free": {
+                "label": "무료, 즉시 생성",
+                "description": "일에 필요한 만큼 만드세요."
+            }
+        }
+    },
+    "phoneVerification": {
+        "title": "마지막 단계",
+        "subtitle": "전화번호를 추가하세요."
+    },
+    "boxAccess": {
+        "title": "{box} 접근 권한",
+        "description": "접근 권한은 이 Box의 모든 동료에게 적용돼요",
+        "unnamedBox": "이름 없는 Box",
+        "visibilityField": "이 Box를 사용할 수 있는 사람",
+        "visibility": {
+            "workspace": "워크스페이스의 모든 사람",
+            "restricted": "선택한 사람만"
+        },
+        "people": "사람",
+        "addPeople": "사람 추가",
+        "emptyRestricted": "지금은 관리자만 이 Box를 사용할 수 있어요.",
+        "emptyOpen": "사람을 지정하면 이 Box를 관리할 수 있어요.",
+        "restrict": {
+            "title": "{box} 접근을 제한할까요?",
+            "descriptionWithPeople": "여기 있는 사람과 관리자만 접근 권한을 유지해요.",
+            "descriptionEmpty": "사람을 추가하기 전까지는 관리자만 접근할 수 있어요.",
+            "confirm": "제한"
+        },
+        "admin": "관리자",
+        "createdBox": "이 Box를 만든 사람",
+        "accessOf": "{person}의 접근 권한",
+        "remove": {
+            "title": "{person} 님을 삭제할까요?",
+            "confirm": "삭제",
+            "ariaLabel": "{person} 삭제"
+        },
+        "add": {
+            "title": "사람 추가",
+            "back": "접근 권한으로 돌아가기",
+            "peopleField": "사람",
+            "placeholder": "팀원 선택",
+            "search": "이름 또는 이메일로 검색",
+            "empty": "추가할 사람이 없어요",
+            "accessField": "접근 권한",
+            "submit": "추가",
+            "submitMany": "{count, plural, other {#명 추가}}"
+        },
+        "levels": {
+            "none": {
+                "label": "접근 불가",
+                "description": "이 Box가 보이지 않아요"
+            },
+            "use": {
+                "label": "사용 가능",
+                "description": "동료와 대화하고 작업을 볼 수 있어요"
+            },
+            "manage": {
+                "label": "관리 가능",
+                "description": "동료 편집, 이동, 삭제도 가능해요"
+            }
+        },
+        "teammate": "팀원",
+        "adminOnly": "관리자만 Box 접근 권한을 바꿀 수 있어요",
+        "adminsAlways": "관리자는 항상 접근할 수 있어요",
+        "manageReason": "관리자나 이 Box의 관리자만 바꿀 수 있어요",
+        "outcome": {
+            "admin": "관리자는 모든 Box에 계속 접근할 수 있어요. 목록에서 행만 삭제돼요.",
+            "restricted": "이 Box와 동료에 대한 접근 권한이 즉시 사라져요.",
+            "manage": "더 이상 이 Box를 관리하지 않아요. Box는 워크스페이스의 모든 사람에게 계속 열려 있어요.",
+            "use": "개인 접근 권한이 사라져요. Box는 워크스페이스의 모든 사람에게 계속 열려 있어요.",
+            "scope": "아래에 지정된 Boxes만 남아요. 모두에게 열린 Box에는 즉시 접근할 수 없게 돼요.",
+            "level": "이 Box와 동료에 대한 접근 권한이 즉시 사라져요."
+        }
+    },
+    "newBox": {
+        "heading": "새 Box 이름 정하기",
+        "description": "Box는 보드 위의 이름표로, 동료를 부서별로 정리하는 곳이에요.",
+        "creating": "만드는 중…",
+        "createNamed": "{name} 만들기",
+        "create": "Box 만들기",
+        "nameLabel": "Box 이름",
+        "failed": "Box를 만들지 못했어요",
+        "placeholderName": "마케팅",
+        "suggestedNames": {
+            "clients": "고객사",
+            "marketing": "마케팅",
+            "newBusiness": "신규 사업",
+            "operations": "운영",
+            "finance": "재무",
+            "personal": "개인",
+            "store": "스토어",
+            "customerCare": "고객 관리",
+            "supplyChain": "공급망",
+            "product": "제품",
+            "engineering": "엔지니어링",
+            "support": "지원",
+            "sales": "영업",
+            "accounts": "거래처",
+            "recruiting": "채용",
+            "listings": "매물",
+            "legal": "법무",
+            "compliance": "컴플라이언스",
+            "content": "콘텐츠",
+            "business": "비즈니스",
+            "community": "커뮤니티",
+            "sponsors": "스폰서",
+            "work": "업무",
+            "projects": "프로젝트",
+            "admin": "관리",
+            "ops": "운영팀"
+        }
+    },
+    "renameBox": {
+        "title": "Box 이름 변경",
+        "description": "보드에 보이는 이름이에요. 다른 것에는 영향이 없어요.",
+        "nameLabel": "이름",
+        "placeholder": "이름 없는 Box",
+        "submit": "이름 변경",
+        "nameRequired": "이름을 입력하세요",
+        "nameTooLong": "{max}자 이내로 입력하세요"
+    },
+    "newAgent": {
+        "title": "새 동료",
+        "description": "할 일을 설명하거나, 추천 또는 템플릿에서 시작하세요.",
+        "headingNamed": "{name}에게 어떤 일을 맡길까요?",
+        "heading": "새 동료에게 어떤 일을 맡길까요?",
+        "suggestionsForBox": "또는 {boxName}용 추천에서 시작하세요"
+    },
+    "renameAgent": {
+        "title": "동료 이름 변경",
+        "description": "보드와 대화에 표시되는 이름이에요. @핸들도 함께 바뀌어요.",
+        "nameLabel": "이름",
+        "submit": "이름 변경",
+        "nameRequired": "이름을 입력하세요",
+        "nameTooLong": "{max}자 이내로 입력하세요"
+    },
+    "deleteAgent": {
+        "title": "이 동료를 삭제할까요?",
+        "description": "동료와 엔진에 있는 데이터가 영구 삭제돼요. 되돌릴 수 없어요.",
+        "typeToConfirm": "확인하려면 <b>{name}</b> 입력",
+        "confirm": "삭제"
+    },
+    "importAgent": {
+        "title": "동료 가져오기",
+        "description": "에이전트가 스킬, 작업, 기억을 가지고 직접 이곳으로 옮겨 와요.",
+        "connectorUrl": "커넥터 URL",
+        "copyConnectorUrl": "커넥터 URL 복사",
+        "pasteIn": "{source}에 붙여 넣기",
+        "expires": "24시간 후 만료돼요.",
+        "copyPrompt": "프롬프트 복사",
+        "otherSource": "기타",
+        "grokConnectorStep": "grok.com/connectors에서 URL을 사용자 지정 커넥터로 추가한 다음 프롬프트를 붙여 넣으세요."
+    },
+    "agentShare": {
+        "unavailable": "이 공유 링크는 더 이상 사용할 수 없어요",
+        "titleNamed": "{name} 추가",
+        "title": "이 동료 추가",
+        "description": "이 동료가 하는 일을 확인한 다음 보드에 배치하세요.",
+        "sentBy": "{name} 님이 이 동료의 사본을 보냈어요. 내 Box에서 실행돼요.",
+        "sentBySomeone": "누군가 이 동료의 사본을 보냈어요. 내 Box에서 실행돼요."
+    },
+    "templateDeepLink": {
+        "unavailable": "이 템플릿 링크는 더 이상 사용할 수 없어요",
+        "titleNamed": "\"{title}\" 설치",
+        "title": "이 템플릿 설치",
+        "description": "이 템플릿이 설치하는 내용을 확인한 다음 동료를 보드에 배치하세요."
+    },
+    "createTemplate": {
+        "defaultDescription": "샌드박스에서 템플릿 초안을 만드세요. 게시 전에 Rerun 팀이 검토해요.",
+        "title": "새 템플릿",
+        "doneLabel": "템플릿 열기",
+        "titleField": "제목",
+        "titlePlaceholder": "예: 아웃바운드 SDR",
+        "helperWithSlug": "{length}/{limit} · /templates/{slug}",
+        "helperEmpty": "{length}/{limit} · 공개 주소는 제목으로 만들어져요.",
+        "titleRequired": "제목을 입력하세요",
+        "continue": "계속"
+    },
+    "expertProfile": {
+        "title": "공개 프로필",
+        "submit": "저장 및 게시",
+        "submitting": "저장 중…",
+        "saved": "공개 프로필을 업데이트했어요."
+    },
+    "apiKeys": {
+        "title": "API 키",
+        "description": "Claude Code나 MCP 클라이언트를 이 워크스페이스에 연결하세요.",
+        "connectSection": "클라이언트 연결",
+        "keysSection": "키",
+        "docsLink": "API 키",
+        "newKeyName": "새 키 이름",
+        "newKeyPlaceholder": "Claude Code, MacBook",
+        "create": "키 만들기",
+        "revoked": "{name} 키 해지됨",
+        "adminOnly": "관리자만 API 키를 관리할 수 있어요",
+        "empty": "아직 키가 없어요. 키는 워크스페이스 전체에 접근할 수 있으니 비밀번호처럼 다루세요.",
+        "lastUsed": "{time} 사용",
+        "neverUsed": "사용한 적 없음",
+        "revokeThisKey": "이 키 해지",
+        "created": {
+            "warning": "지금 이 키를 복사하세요. 다시는 표시되지 않아요.",
+            "copyKey": "키 복사",
+            "dismiss": "복사했어요"
+        },
+        "revoke": {
+            "title": "이 키를 해지할까요?",
+            "description": "{name} 키는 즉시 작동을 멈추고, 이 키로 돌아가는 모든 것이 워크스페이스에 접근할 수 없게 돼요. 해지한 키는 되살릴 수 없지만 새 키를 만들 수 있어요.",
+            "descriptionUnnamed": "이 키는 즉시 작동을 멈추고, 이 키로 돌아가는 모든 것이 워크스페이스에 접근할 수 없게 돼요. 해지한 키는 되살릴 수 없지만 새 키를 만들 수 있어요.",
+            "confirm": "해지"
+        }
+    },
+    "copy": {
+        "snippet": "{label} 복사",
+        "fullGuide": "전체 설정 가이드"
+    },
+    "servers": {
+        "title": "서버",
+        "description": "동료가 실행되는 머신이에요. 워크스페이스마다 하나씩 있어요.",
+        "connected": "연결됨",
+        "unreachable": "연결 불가",
+        "runningSummary": "{address} · {count, plural, other {동료 #명 실행 중}}",
+        "runningSummaryWithCommit": "{address} · {count, plural, other {동료 #명 실행 중}} · {commit}",
+        "unreachableSummary": "{address} · 지금은 앱에서 연결할 수 없어요",
+        "thisWorkspace": "이 워크스페이스의 서버",
+        "remove": "삭제",
+        "manualSection": "서버 직접 입력",
+        "address": "주소",
+        "apiKey": "API 키",
+        "apiKeyPlaceholder": "엔진의 RERUN_API_KEY",
+        "back": "뒤로",
+        "connect": "연결",
+        "addSection": "서버 추가",
+        "addIntro": "동료는 내 머신에서 실행돼요. Docker가 설치된 머신에서 이 명령을 실행하면 자동으로 연결돼요.",
+        "publicAddress": "앱이 연결할 주소(선택)",
+        "copyCommand": "명령 복사",
+        "waiting": "서버를 기다리는 중이에요. 명령은 15분 동안 한 번만 쓸 수 있어요.",
+        "enterManually": "주소와 키 입력",
+        "add": "서버 추가",
+        "removed": "서버를 삭제했어요",
+        "confirmRemove": {
+            "title": "이 서버를 삭제할까요?",
+            "description": "서버를 다시 연결할 때까지 동료가 응답하지 않아요. 동료가 아는 모든 것은 머신에 남아 있으니, 다시 연결하면 돌아와요.",
+            "confirm": "삭제"
+        }
+    },
+    "aiProviders": {
+        "title": "AI 제공업체",
+        "description": "동료가 사용하는 요금제와 API 키예요."
+    },
+    "knowledgeBase": {
+        "title": "브레인",
+        "description": "이 워크스페이스의 모든 동료가 아는 회사 정보와 함께 쓰는 파일, 테이블이에요."
+    },
+    "clearMemories": {
+        "title": "모든 기억을 지울까요?",
+        "description": "이 동료의 모든 기억이 영구 삭제돼요. 되돌릴 수 없어요.",
+        "confirm": "모두 지우기"
+    },
+    "deleteTable": {
+        "title": "“{table}” 테이블을 삭제할까요?",
+        "description": "테이블 전체와 모든 행이 영구 삭제돼요. 되돌릴 수 없어요.",
+        "confirm": "삭제"
+    },
+    "purgeTable": {
+        "title": "“{table}” 테이블을 비울까요?",
+        "description": "현재 검색으로 숨겨진 행을 포함해 테이블의 모든 행이 삭제돼요. 테이블과 열은 남아요. 되돌릴 수 없어요.",
+        "confirm": "비우기"
+    },
+    "notifications": {
+        "title": "알림",
+        "tabs": {
+            "coworkers": "동료",
+            "account": "계정"
+        },
+        "descriptions": {
+            "coworkers": "알림을 받을 만한 일을 고르세요. 바로 저장돼요.",
+            "account": "받을 계정 이메일을 고르세요."
+        },
+        "pickCoworker": "동료 선택"
+    },
+    "notificationPermission": {
+        "title": "동료가 일을 마치면 알림을 받을까요?",
+        "description": "이 탭을 닫아도 동료는 계속 일해요. 도움이 필요할 때 알려 드릴게요.",
+        "enable": "알림 켜기",
+        "later": "나중에"
+    },
+    "confirm": {
+        "confirm": "삭제"
+    },
+    "closeRunningTab": {
+        "title": "이 대화를 닫을까요?",
+        "description": "에이전트가 아직 이 대화에서 작업 중이에요. 탭을 닫아도 실행은 멈추지 않고 백그라운드에서 계속돼요.",
+        "confirm": "닫기"
+    },
+    "shortcuts": {
+        "title": "키보드 단축키",
+        "description": "단축키로 {brand}에서 더 빠르게 이동하세요.",
+        "groups": {
+            "general": "일반",
+            "chat": "대화",
+            "files": "파일",
+            "board": "보드"
+        },
+        "actions": {
+            "controlCenter": "제어 센터 열기",
+            "askRerun": "{named, select, yes {대화 밖에서 {name}에게 묻기} other {대화 밖에서 Chief of Staff에게 묻기}}",
+            "holdToTalk": "{named, select, yes {누른 채로 {name}에게 말하기} other {누른 채로 Chief of Staff에게 말하기}}",
+            "searchInPage": "페이지에서 검색",
+            "newConversation": "새 대화",
+            "closeTab": "현재 탭 닫기",
+            "sendMessage": "메시지 보내기",
+            "newLine": "줄 바꿈",
+            "selectMessage": "메시지 선택",
+            "editMessage": "선택한 메시지 편집",
+            "regenerateReply": "선택한 답변 다시 생성",
+            "quoteSelection": "선택한 텍스트에 답장",
+            "copyMessage": "선택한 메시지 복사",
+            "copyMessageLink": "선택한 메시지 링크 복사",
+            "deleteMessage": "선택한 메시지 삭제",
+            "deselectMessage": "선택 해제",
+            "previousFile": "이전 파일",
+            "nextFile": "다음 파일",
+            "zoomIn": "확대",
+            "zoomOut": "축소",
+            "fitBoard": "보드 전체 보기",
+            "fitBox": "Box 1~9 맞춰 보기"
+        }
+    },
+    "viewSettings": {
+        "layoutDescriptions": {
+            "table": "열별로 값을 비교해요.",
+            "list": "이름으로 읽는 행: 사람, 회사, 메시지.",
+            "gallery": "사진으로 알아보는 행: 제품, 매물.",
+            "board": "상태를 따라 이동하는 행: 파이프라인, 작업."
+        },
+        "editTitle": "보기 편집",
+        "newTitle": "새 보기",
+        "description": "<mono>{table}</mono> 테이블의 보기예요. 이 테이블을 여는 모든 사람에게 보이고, 동료가 대화에서 그려 보여 줄 수도 있어요.",
+        "name": "이름",
+        "namePlaceholder": "예: 파이프라인",
+        "layout": "레이아웃",
+        "columns": "열",
+        "columnsHint": "선택 해제한 열은 테이블에 그대로 있고, 이 보기에서만 숨겨져요.",
+        "groupBy": "그룹 기준",
+        "roles": {
+            "title": "제목",
+            "subtitle": "부제목",
+            "image": "이미지",
+            "badge": "배지",
+            "value": "값",
+            "date": "날짜"
+        },
+        "pictureShape": "사진 모양",
+        "shapes": {
+            "square": "정사각형",
+            "landscape": "가로",
+            "portrait": "세로"
+        },
+        "sortBy": "정렬 기준",
+        "insertionOrder": "추가된 순서",
+        "ascending": "오름차순",
+        "descending": "내림차순",
+        "formats": "형식",
+        "formatsHint": "각 값을 어떻게 보여 줄지 정해요: 가격, 날짜, 평점, 상태.",
+        "formatOf": "{column} 형식",
+        "plainFormat": "기본",
+        "colors": "색상",
+        "colorsBoardHint": "여기 나열된 열이 이 순서대로 먼저 표시돼요.",
+        "emptyValue": "비어 있음",
+        "colorOf": "{value} 색상",
+        "colorOfEmpty": "빈 값 색상",
+        "automaticColor": "자동",
+        "create": "보기 만들기",
+        "none": "없음",
+        "pickColumn": "열 선택",
+        "preview": "미리 보기",
+        "nameRequired": "보기 이름을 입력하세요",
+        "titleColumnRequired": "각 항목의 이름으로 쓸 열을 고르세요",
+        "groupByRequired": "값을 보드의 열로 쓸 열을 고르세요"
+    },
+    "engineWaitlist": {
+        "title": "지금은 수용 인원이 가득 찼어요",
+        "subtitle": "오늘 너무 많은 팀이 가입해 모든 머신이 사용 중이에요. 대기 목록에 올려 두었어요. 답변은 저장되어 있고, 머신이 비는 대로 이 페이지가 자동으로 열려요.",
+        "signedInAs": "로그인 계정: <b>{email}</b>",
+        "signOut": "로그아웃"
+    },
+    "sandboxReactivation": {
+        "title": "재활성화 요청",
+        "description": "요청이 승인되면 샌드박스가 돌아와요.",
+        "asideTitle": "샌드박스가 왜 보관됐나요?",
+        "points": {
+            "archived": {
+                "label": "30일 동안 쓰지 않아 보관됨",
+                "description": "샌드박스는 머신을 계속 켜 두기 때문에, 아무도 열지 않으면 머신을 반납해요."
+            },
+            "kept": {
+                "label": "버린 것은 없어요",
+                "description": "동료와 기억, 파일이 보관본에 함께 저장돼요."
+            },
+            "reviewed": {
+                "label": "모든 요청을 검토해요",
+                "description": "무엇을 만들고 있는지 알려 주시면 샌드박스를 되살려 드려요."
+            },
+            "restored": {
+                "label": "떠날 때 그대로 돌아와요",
+                "description": "승인되면 복원에 몇 분 정도 걸려요."
+            }
+        },
+        "noteLabel": "무엇을 만들 계획인가요?",
+        "noteHint": "한두 문장이면 충분해요.",
+        "submit": "요청 보내기",
+        "failed": "요청을 보내지 못했어요. 다시 시도하세요."
+    },
+    "paidApp": {
+        "slotAdded": "요금제에 슬롯을 추가했어요.",
+        "slotAddedTrial": "슬롯을 추가했어요. 체험 기간 가격: {price}",
+        "slotRemoved": "슬롯을 반납했어요. 다음 갱신일까지는 계속 쓸 수 있어요."
+    },
+    "linkedinPro": {
+        "description": "동료가 활동에 쓰는 LinkedIn 계정이에요.",
+        "connectDescription": "동료가 활동에 쓸 LinkedIn 계정을 연결하세요.",
+        "approvalNotSeen": "LinkedIn에서 아직 승인을 확인하지 못했어요. 앱에서 예를 누른 다음 다시 시도하세요.",
+        "codeResent": "새 코드를 보냈어요.",
+        "connect": {
+            "title": "LinkedIn 연결",
+            "reconnectTitle": "LinkedIn 다시 연결",
+            "back": "LinkedIn Pro로 돌아가기"
+        },
+        "checkpoint": {
+            "title": "본인 확인",
+            "hint": "LinkedIn에서 추가 인증을 요청해요",
+            "cancel": "로그인 취소"
+        }
+    },
+    "whatsappPro": {
+        "description": "동료가 활동에 쓰는 WhatsApp 번호예요.",
+        "connectDescription": "동료가 활동에 쓸 WhatsApp 번호를 연결하세요.",
+        "connect": {
+            "title": "WhatsApp 연결",
+            "reconnectTitle": "WhatsApp 다시 연결",
+            "back": "WhatsApp Pro로 돌아가기"
+        },
+        "link": {
+            "title": "휴대폰 연결",
+            "hint": "WhatsApp에 {brand} 앱이 연결된 기기로 추가돼요",
+            "cancel": "연결 취소"
+        }
+    },
+    "subscriptionOffer": {
+        "title": "Claude 또는 ChatGPT 요금제로 동료를 실행하세요",
+        "titleWithoutClaude": "ChatGPT 요금제나 API 키로 동료를 실행하세요",
+        "back": "뒤로",
+        "connect": "연결",
+        "or": "또는",
+        "useApiKey": "API 키 사용",
+        "plans": {
+            "claude": "Claude Pro 또는 Max",
+            "codex": "ChatGPT Plus 또는 Pro",
+            "grok": "SuperGrok"
+        },
+        "decline": {
+            "cloud": "{brand} 크레딧을 계속 쓸게요",
+            "selfHosted": "OpenRouter를 계속 쓸게요"
+        },
+        "offer": {
+            "title": "Claude나 ChatGPT 구독을 연결하면 {brand}에서 더 잘 작동해요",
+            "description": "연결하면 이미 결제 중인 요금제로 동료가 실행돼요.",
+            "titleWithoutClaude": "내 AI로 동료를 실행하세요",
+            "descriptionWithoutClaude": "ChatGPT 요금제나 API 키를 연결하면 동료가 그걸로 실행돼요."
+        },
+        "arguments": {
+            "ownPlan": {
+                "label": "각자 자기 요금제로",
+                "description": "팀원마다 자신이 결제하는 요금제를 연결해요. 계정을 돌려 쓸 필요가 없어요."
+            },
+            "password": {
+                "label": "{brand}에 비밀번호가 보이지 않아요",
+                "description": "제공업체의 공식 페이지에서만 승인해요."
+            },
+            "unplug": {
+                "label": "언제든 연결 해제",
+                "descriptionCloud": "클릭 한 번으로 연결을 해제하면 동료가 {brand} 크레딧으로 돌아가요.",
+                "descriptionSelfHosted": "클릭 한 번으로 연결을 해제하면 동료가 OpenRouter 키로 돌아가요."
+            }
+        },
+        "board": {
+            "title": "모든 동료가 내 연결로 실행돼요",
+            "description": "구독 두 개와 API 키 하나가 같은 보드에 나란히 있어요.",
+            "crew": {
+                "sales": "영업",
+                "customer_support": "고객 지원",
+                "accounting": "회계"
+            }
+        },
+        "plan": {
+            "title": "{name} 요금제 연결",
+            "linked": "동료가 {name} 요금제로 실행돼요",
+            "switching": "동료가 {name} 요금제로 전환돼요"
+        },
+        "key": {
+            "title": "API 키 사용",
+            "detail": "동료가 내 키로 실행되며, 제공업체가 토큰당 요금을 청구해요.",
+            "opencodeTitle": "OpenCode 연결",
+            "opencodeDetail": "OpenCode 키를 붙여 넣으세요. Go 모델은 요금제로, Console 모델은 크레딧으로 실행돼요.",
+            "field": "API 키",
+            "placeholder": "키 붙여 넣기",
+            "add": "키 추가",
+            "connecting": "연결 중…",
+            "failed": "키를 추가하지 못했어요",
+            "somethingWentWrong": "문제가 발생했어요. 다시 시도하세요."
+        },
+        "connected": {
+            "title": "{name} 연결됨",
+            "planDetail": "이제 동료가 {name} 요금제로 실행돼요.",
+            "opencodeDetail": "이제 동료가 OpenCode Go 요금제로 실행돼요.",
+            "keyDetail": "이제 동료가 이 키로 실행돼요.",
+            "done": "완료"
+        }
+    },
+    "boxPicker": {
+        "title": "Box 선택",
+        "description": "새 동료가 이 Box의 빈자리에 들어가요.",
+        "coworkers": "{count, plural, =0 {아직 동료가 없어요} other {동료 #명}}"
+    },
+    "mcpConnect": {
+        "otherClient": "기타",
+        "labels": {
+            "terminal": "터미널",
+            "shellProfile": "셸 프로필",
+            "coworkerPanel": "동료 패널, MCP, 새로 만들기",
+            "serverUrl": "서버 URL",
+            "header": "헤더",
+            "stdioClients": "stdio만 지원하는 클라이언트"
+        },
+        "hints": {
+            "codexCliOnly": "Codex CLI용이에요. ChatGPT 앱은 OAuth 연결만 받기 때문에 키로는 연결할 수 없어요.",
+            "coworkerReach": "동료 한 명에게 외부 클라이언트와 같은 수준으로 이 워크스페이스에 접근할 권한을 줘요."
+        }
+    },
+    "headerBar": {
+        "back": "뒤로",
+        "backTo": "{page} 화면으로 돌아가기"
+    }
+}

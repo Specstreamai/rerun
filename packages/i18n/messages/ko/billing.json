@@ -1,0 +1,1310 @@
+{
+    "credits": "{count, plural, other {#크레딧}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/월",
+            "yearly": "{price}/년"
+        },
+        "yourRenewal": "갱신일",
+        "status": {
+            "ends": "종료: {date}"
+        },
+        "success": {
+            "done": "완료",
+            "backOnTitle": "Pro를 다시 시작했어요",
+            "backOnBody": "요금제 갱신일: {date}"
+        },
+        "acceptTerms": "먼저 약관에 동의하세요",
+        "pleaseWait": "잠시 기다려 주세요",
+        "nextInvoice": "다음 청구서",
+        "overview": {
+            "title": "결제",
+            "invoices": "청구서",
+            "viewAll": "모두 보기",
+            "creditUsage": "크레딧 사용량",
+            "creditsLeft": "{credits} 남음"
+        },
+        "referrals": {
+            "title": "친구 추천",
+            "pitch": "친구가 내 링크로 구독하면 둘 다 한 달 무료예요.",
+            "linkLabel": "내 추천 링크",
+            "copy": "복사",
+            "copied": "복사됨",
+            "capped": "최대 {cap}개월을 모두 받았어요. 친구는 여전히 내 링크로 한 달 무료예요.",
+            "freeMonths": "무료 개월 수",
+            "monthsOf": "{earned} / {cap}",
+            "progressLabel": "무료 {cap}개월 중 {earned}개월 받음",
+            "firstPayment": "첫 결제 시 적용",
+            "friends": "친구",
+            "empty": "내 링크로 가입한 친구가 여기에 표시돼요.",
+            "more": "+{count}명 더",
+            "loadFailed": "추천 내역을 불러오지 못했어요.",
+            "status": {
+                "subscribed": "+1개월",
+                "trial": "체험 중",
+                "signed_up": "가입함",
+                "canceled": "취소됨"
+            }
+        },
+        "change": {
+            "changeScheduledTitle": "변경 예약됨",
+            "changeToSlots": "{count, plural, other {{provider} 슬롯 <n></n>개로 변경}}",
+            "changeAppSlots": "앱 슬롯 변경",
+            "dueTodayTaxIncluded": "오늘 결제 금액, 세금 포함",
+            "from": "{date}부터",
+            "until": "{date}까지",
+            "keepMyPlan": "요금제 유지",
+            "confirmAndPay": "확인 후 결제",
+            "scheduleFor": "예약: {date}",
+            "nothingToday": "오늘은 결제되지 않아요."
+        },
+        "cancelPending": {
+            "endOfPeriod": "현재 기간 종료일",
+            "resumeFailed": "요금제를 다시 시작하지 못했어요"
+        },
+        "card": {
+            "notSaved": "카드를 저장하지 못했어요"
+        },
+        "pastDue": {
+            "declinedOn": "{date}에 시도한 {amount} 결제가 거절됐어요.",
+            "lastDeclined": "마지막 결제가 거절됐어요.",
+            "paused": "워크스페이스가 일시 중지됐어요. 결제가 완료되면 바로 다시 시작돼요.",
+            "keepRunning": "워크스페이스를 계속 사용하려면 지금 결제하세요.",
+            "cta": "카드 변경 후 결제"
+        },
+        "invoices": {
+            "loadFailed": "청구서를 불러오지 못했어요",
+            "title": "청구서",
+            "empty": "아직 청구서가 없어요.",
+            "status": {
+                "draft": "초안",
+                "open": "미결제",
+                "uncollectible": "회수 불가",
+                "void": "무효"
+            }
+        },
+        "credit": {
+            "addedTitle": "크레딧 추가됨",
+            "addedBody": "{count, plural, other {#크레딧이 워크스페이스에 추가됐어요}}. 크레딧은 만료되지 않고, 동료는 멈춘 곳부터 다시 일해요.",
+            "title": "{brand} 크레딧 구매",
+            "eachPack": "팩 하나당 {count, plural, other {#크레딧}}, 가격 {price}, 1회 결제예요. 만료되지 않아요.",
+            "packs": "{count, plural, other {#팩}}",
+            "packCredits": "{count, plural, other {#크레딧}}, 만료 없음",
+            "lessAria": "팩 하나 빼기",
+            "moreAria": "팩 하나 추가",
+            "dueBeforeTax": "오늘 결제 금액, 세금 별도",
+            "buy": "크레딧 구매",
+            "payOnStripe": "Stripe에서 결제",
+            "chargedOnce": "이 카드로 한 번만 결제돼요.",
+            "checkoutFootnote": "안전한 Stripe 페이지에서 결제한 뒤 여기로 돌아와요."
+        }
+    },
+    "lifetime": {
+        "badge": "평생",
+        "title": "Rerun Lifetime",
+        "subtitle": "동료 무제한 · 한 번 결제로 평생 사용",
+        "appsDescription": "동료를 위한 추가 기능이에요. 평생 이용권과 별도로 매달 청구돼요.",
+        "overview": {
+            "deal": "평생 이용권",
+            "paidOnce": "1회 결제",
+            "apps": "앱",
+            "aiProviders": "AI 제공업체",
+            "machine": "머신"
+        },
+        "slots": {
+            "oneOnCheckout": "첫 결제에는 슬롯 하나, 그 직후에 더 추가하세요",
+            "oneDuringTrial": "무료 체험 중에는 앱당 슬롯 하나",
+            "slotLine": "{count, plural, other {{provider} 슬롯 #개}}",
+            "freeThen": "{days}일 무료, 이후 {price}",
+            "monthlyBill": "앱, 월별",
+            "billedToday": "오늘은 이번 달 남은 기간만큼 청구되고, 이후 다른 슬롯과 함께 매달 청구돼요.",
+            "freeDuringTrial": "체험이 끝날 때까지 무료, 이후 매달 청구돼요.",
+            "continueToPayment": "결제 계속하기",
+            "confirm": "확인",
+            "addedTitle": "슬롯 추가됨",
+            "addedBody": "앱에서 계정을 연결하면 바로 쓸 수 있어요.",
+            "scheduledBody": "반납한 슬롯은 {date}까지 쓸 수 있고, 그 후 청구에서 빠져요."
+        }
+    },
+    "apps": {
+        "title": "앱",
+        "description": "동료를 위한 추가 기능이에요. 요금제와 같은 청구서에 포함돼요.",
+        "unit": {
+            "monthly": "/월",
+            "yearly": "/년"
+        },
+        "lessReason": {
+            "freeUntil": "{date}까지 무료",
+            "loading": "계정을 불러오는 중",
+            "disconnectFirst": "먼저 {app}에서 계정 연결을 해제하세요"
+        },
+        "free": "무료",
+        "slots": {
+            "none": "아직 슬롯 없음",
+            "used": "{total, plural, other {슬롯 <n></n>개 중 <used></used>개 사용 중}}",
+            "count": "{total, plural, other {슬롯 <n></n>개}}",
+            "lineMonthly": "<slots></slots>, 개당 {price}/월",
+            "lineYearly": "<slots></slots>, 개당 {price}/년"
+        },
+        "trial": {
+            "free": "<b>{date}까지 슬롯 1개 무료</b>, 이후 {price}",
+            "withPaid": "{count, plural, other {<trial></trial>, 유료 슬롯 <n></n>개 추가}}",
+            "withPaidInUse": "{count, plural, other {<trial></trial>, 유료 슬롯 <n></n>개 추가 (<inUse></inUse>개 사용 중)}}"
+        },
+        "lessAria": "{provider} 슬롯 하나 빼기",
+        "moreAria": "{provider} 슬롯 하나 추가",
+        "leaving": "{count, plural, other {{date}에 슬롯 #개 제거 예정}}"
+    },
+    "business": {
+        "noAddress": "먼저 카드를 추가하세요",
+        "title": "사업자 정보",
+        "add": "추가",
+        "saved": "사업자 정보를 저장했어요",
+        "removeFailed": "번호를 삭제하지 못했어요",
+        "removed": "번호를 삭제했어요",
+        "noTaxId": "Stripe는 {country}의 세금 ID를 받지 않아요.",
+        "nameLabel": "사업자명",
+        "typeLabel": "유형",
+        "euVat": "EU 부가세",
+        "field": {
+            "vat": "부가세 번호",
+            "taxId": "세금 ID"
+        },
+        "confirm": {
+            "title": "이 번호를 삭제할까요?",
+            "description": "다음 청구서부터 표시되지 않아요.",
+            "confirm": "삭제"
+        },
+        "removeNumber": "번호 삭제",
+        "save": "저장",
+        "footnote": "다음 청구서부터 표시돼요.",
+        "status": {
+            "verified": "확인됨",
+            "pending": "확인 중",
+            "unverified": "확인 안 됨"
+        }
+    },
+    "dialog": {
+        "title": "결제",
+        "adminOnly": {
+            "title": "결제는 관리자가 관리해요",
+            "description": "요금제를 바꾸거나 크레딧을 추가하려면 이 워크스페이스의 관리자에게 요청하세요.",
+            "gotIt": "확인"
+        },
+        "error": {
+            "title": "요금제를 불러오지 못했어요",
+            "description": "Stripe가 응답하지 않았어요. 구독은 그대로예요. 잠시 후 다시 시도하세요.",
+            "retry": "다시 시도"
+        }
+    },
+    "postPayment": {
+        "title": "모두 준비됐어요",
+        "ready": {
+            "place": "요금제가 활성화됐어요. 보드에 \"{title}\" 배치하기",
+            "setUp": "요금제가 활성화됐어요. \"{title}\" 설정을 시작할까요?",
+            "first": "요금제가 활성화됐어요. 첫 동료를 만들어 볼까요?"
+        },
+        "finalizing": "구독을 마무리하고 있어요. 잠시만 기다려 주세요.",
+        "button": {
+            "placeOne": "동료 배치",
+            "placeMany": "동료 {count}명 배치",
+            "placingOne": "동료 배치 중",
+            "placingMany": "동료 {count}명 배치 중",
+            "startOne": "동료 시작",
+            "startMany": "동료 {count}명 시작",
+            "startingOne": "동료 시작 중",
+            "startingMany": "동료 {count}명 시작 중",
+            "finalizing": "구독 마무리 중"
+        }
+    },
+    "templatePurchase": {
+        "title": "구매해 주셔서 감사해요",
+        "waiting": "구매를 마무리하고 있어요. 잠시만 기다려 주세요.",
+        "timeout": "결제가 완료됐어요. 표시되기까지 평소보다 오래 걸리고 있으니 잠시 후 새로고침하세요.",
+        "fallbackTitle": "내 템플릿",
+        "readyOne": "\"{title}\" 구매 완료. 동료를 배치할까요?",
+        "readyMany": "\"{title}\" 구매 완료. 동료 {count}명을 배치할까요?",
+        "needsPlan": "\"{title}\" 구매 완료. 설치하려면 활성 {brand} 요금제가 필요해요.",
+        "finalizing": "구매 마무리 중",
+        "close": "닫기",
+        "placeOne": "동료 배치",
+        "placeMany": "동료 {count}명 배치",
+        "subscribe": "구독"
+    },
+    "checkout": {
+        "trialEndFallback": "체험 종료일",
+        "badge": {
+            "freeTrial": "무료 체험",
+            "freeTrialEndsToday": "무료 체험 · 오늘 종료",
+            "freeTrialDaysLeft": "무료 체험 · {count, plural, other {#일 남음}}",
+            "trialDays": "{days}일 무료 체험",
+            "complimentary": "무료 제공",
+            "paused": "일시 중지됨",
+            "pausedUntil": "일시 중지됨 · {date}까지 보관",
+            "yourCoworker": "내 동료",
+            "parkedMany": "{title} · 동료 {count}명"
+        },
+        "timeline": {
+            "today": "오늘",
+            "anytime": "언제든",
+            "cancelTitle": "클릭 한 번으로 취소",
+            "noNotice": "사전 통보 기간 없음",
+            "reminderDayBefore": "하루 전 알림",
+            "proStarts": "Pro 시작",
+            "unlimitedCoworkers": "동료 무제한",
+            "nextInvoice": "다음 청구서",
+            "billedExclVat": "<billed></billed>, 부가세 별도",
+            "trialEndsProStarts": "체험 종료, Pro 시작",
+            "chargedToday": "오늘 <billed></billed> 결제, 동료 무제한",
+            "trialRunning": "체험 진행 중",
+            "zeroToday": "오늘 $0",
+            "trialEnds": "체험 종료",
+            "nothingCharged": "결제 없음",
+            "reminder": "이메일 알림",
+            "reminderDetail": "하루 전에 보내드려서 여유 있게 결정할 수 있어요",
+            "firstCharge": "{charge}, 그 전에 취소하면 결제되지 않아요",
+            "trialStarts": "체험 시작",
+            "trialStartsDetail": "오늘 $0, 동료 {agents}명과 AI 사용량 {credits, plural, other {#크레딧}}",
+            "proStartsDetail": "{charge} 결제, 동료 무제한과 매달 {credits, plural, other {#크레딧}}",
+            "restoreStarts": "복원 시작",
+            "restoreDetail": "1분 안에 동료가 돌아와요",
+            "installs": "설치",
+            "placedCount": "{count, plural, other {동료 #명 배치됨}}",
+            "placedOnBoard": "보드에 배치됨"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "무료 체험 시작하기",
+                "subtitle": "카드 등록 필요, 오늘은 $0. 그 전에 취소하지 않으면 {date}에 {price} 결제돼요.",
+                "cta": "무료 체험 시작",
+                "footnote": "오늘은 $0. {date} 전에 취소하면 결제되지 않아요."
+            },
+            "trialCardless": {
+                "title": "Pro로 업그레이드",
+                "subtitle": "체험 중에 만든 모든 것이 그대로 남아 계속 실행돼요.",
+                "cta": "체험 종료 후 구독"
+            },
+            "trialCard": {
+                "title": "무료 체험",
+                "subtitle": "오늘은 결제할 금액이 없어요. Pro는 {date}에 자동으로 시작돼요.",
+                "subtitleWithReminder": "오늘은 결제할 금액이 없어요. Pro는 {date}에 자동으로 시작되고, 하루 전에 이메일로 알려드려요.",
+                "subtitleCancelled": "체험을 취소했어요. 동료는 {date}까지 계속 실행되고, 결제되지 않아요.",
+                "cta": "지금 Pro로 업그레이드"
+            },
+            "trialCardPayNow": {
+                "title": "Pro로 업그레이드",
+                "subtitle": "체험에서는 동료 {agents}명이 실행돼요. 지금 Pro를 시작해 동료를 무제한으로 쓰거나, {date}에 자동으로 Pro로 넘어가게 두세요.",
+                "cta": "체험 종료 후 지금 Pro 시작",
+                "footnote": "무료 체험이 오늘 끝나요. 오늘 결제하지 않으려면 체험을 유지하세요. Pro는 {date}에 자동으로 시작돼요."
+            },
+            "creditLocked": {
+                "title": "{brand} 크레딧은 Pro에 포함돼요",
+                "titleCoworker": "Pro로 계속하기",
+                "subtitle": "체험 크레딧 {trialCredits, number}개를 모두 썼어요. Pro에는 매달 {credits, plural, other {#크레딧}}이 포함되고, 언제든 더 추가할 수 있어요.",
+                "subtitleCoworker": "{coworker}의 작업이 멈춘 곳부터 이어져요.",
+                "cta": "체험 종료 후 구독",
+                "ctaCoworker": "결제 후 재개",
+                "payCta": "{amount} 결제 후 재개",
+                "footnote": "닫으면 결제되지 않아요. 체험은 그대로 유지돼요."
+            },
+            "noPlan": {
+                "title": "Pro 구독",
+                "subtitle": "동료 무제한, 하나의 가격. 언제든 취소할 수 있어요.",
+                "cta": "구독"
+            },
+            "complimentary": {
+                "title": "Pro 구독",
+                "subtitle": "워크스페이스에 무료 이용 권한이 있어요. 구독하면 크레딧을 추가할 수 있어요.",
+                "cta": "구독"
+            },
+            "paused": {
+                "title": "Pro 다시 시작",
+                "subtitle": "동료, 메모리, 파일이 보관돼 있어요. 두고 간 그대로 돌아와요.",
+                "cta": "Pro 다시 시작"
+            },
+            "template": {
+                "title": "설치하려면 Pro가 필요해요",
+                "subtitle": "준비됐어요. 구독하는 즉시 보드에 추가돼요.",
+                "cta": "구독"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} 체험은 그대로예요.",
+            "nothingCharged": "{message} 결제되지 않았고 체험은 그대로예요."
+        },
+        "usageBack": {
+            "trial": "체험",
+            "back": "뒤로"
+        },
+        "success": {
+            "plan": "요금제",
+            "planValue": "Pro · 동료 무제한",
+            "nextInvoice": "다음 청구서",
+            "backToBoard": "보드로 돌아가기",
+            "lastDayFallback": "체험 마지막 날",
+            "placeCoworkers": "동료 {count}명 배치",
+            "placeOnBoard": "보드에 배치",
+            "startCoworker": "동료 시작",
+            "paid": {
+                "title": "Pro를 시작했어요",
+                "body": "영수증을 이메일로 보내드렸어요."
+            },
+            "cardSaved": {
+                "title": "카드 저장됨",
+                "body": "체험은 계속돼요. Pro는 {date}에 시작되고, 이 카드로 {charge} 결제돼요."
+            },
+            "trialStarted": {
+                "title": "체험이 시작됐어요",
+                "body": "오늘은 결제되지 않아요. 그 전에 취소하지 않으면 {date}에 {charge} 결제돼요.",
+                "cta": "동료 만들기"
+            },
+            "restoring": {
+                "title": "다시 오신 걸 환영해요",
+                "body": "워크스페이스를 복원하고 있어요. 1분쯤 뒤에 동료가 깨어나요."
+            },
+            "creditUnlocked": {
+                "body": "{coworker}: 작업을 이어갈 준비가 됐어요. 영수증을 이메일로 보내드렸어요.",
+                "bodyNoCoworker": "동료가 작업을 이어갈 준비가 됐어요. 영수증을 이메일로 보내드렸어요.",
+                "credits": "크레딧",
+                "creditsValue": "매달 {credits, plural, other {#크레딧}}",
+                "coworkers": "동료",
+                "coworkersValue": "무제한",
+                "resume": "작업 재개"
+            }
+        },
+        "pay": {
+            "tryAgain": "다시 시도",
+            "trialRefused": "이 카드는 이미 무료 체험을 사용했어요",
+            "trialRefusedDescription": "오늘 결제로 구독할 수는 있어요.",
+            "genericError": "문제가 발생했어요",
+            "acceptTerms": "먼저 약관에 동의하세요",
+            "updateFailed": "요금제를 변경하지 못했어요",
+            "stillUpdating": "요금제를 아직 변경하고 있어요",
+            "pleaseWait": "잠시 기다려 주세요",
+            "freeFor": "{brand} Pro, {days}일 무료",
+            "subscribe": "{brand} Pro 구독",
+            "dueToday": "오늘 결제",
+            "perYear": "연간",
+            "perMonth": "월간",
+            "thenPerMonth": "이후 매달 <amount></amount>, 부가세 별도.",
+            "authorize": "구독하면 취소할 때까지 Rerun이 결제하는 데 동의하게 돼요."
+        },
+        "card": {
+            "exclVat": "부가세 별도, 주소에 따라 계산돼요.",
+            "payLaterFootnote": "지금 결제하면 무료 체험이 오늘 끝나고, 취소할 때까지 Rerun이 결제하는 데 동의하게 돼요. 체험을 끝까지 쓰고 싶다면? <later></later>",
+            "saving": "저장 중…",
+            "payOn": "{date}에 결제",
+            "payOnLastDay": "마지막 날에 결제"
+        },
+        "cardOnFile": {
+            "back": "내 체험",
+            "title": "오늘 Pro 시작",
+            "header": "체험 종료, {brand} Pro 시작",
+            "tax": "세금",
+            "taxFromAddress": "세금, 주소 기준",
+            "dueToday": "오늘 결제 금액",
+            "change": "변경"
+        },
+        "cancelTrial": "체험 취소",
+        "referral": {
+            "trial": "체험",
+            "trialValue": "{days, plural, other {#일 무료}}",
+            "invitedBy": "초대한 사람: {name}",
+            "invitedByFriend": "친구의 초대",
+            "secondMonthFree": "두 번째 달 무료"
+        },
+        "trial": {
+            "title": "무료 체험",
+            "included": "포함 사항",
+            "includedValue": "동료 {agents}명과 {credits, plural, other {#크레딧}}",
+            "slots": "{count, plural, other {{provider} 슬롯 × #}}",
+            "slotPriceMonthly": "지금 $0, {date}부터 {amount}/월",
+            "slotPriceYearly": "지금 $0, {date}부터 {amount}/년",
+            "ends": "체험 종료",
+            "reminder": "이메일 알림",
+            "firstCharge": "첫 결제",
+            "firstChargeValue": "{date}에 <charge></charge>",
+            "cancelBefore": "{date} 전에 취소하면 결제되지 않아요. 그때까지 동료는 계속 실행돼요.",
+            "continue": "체험 계속하기"
+        },
+        "trialCancelled": {
+            "resumeFailed": "체험을 다시 시작하지 못했어요",
+            "title": "체험 종료일",
+            "unit": "결제 없음",
+            "body": "체험을 취소했어요. 그때까지 동료는 계속 실행되고, 결제되지 않아요.",
+            "resume": "체험 다시 시작"
+        },
+        "paneError": "결제 양식을 열지 못했어요"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "월간",
+            "yearly": "연간",
+            "perYear": "<amount></amount>/년",
+            "perMonth": "<amount></amount>/월"
+        },
+        "features": {
+            "runs": "<b>무제한 실행</b>, 연중무휴",
+            "models": "<b>스마트 모델</b> 포함",
+            "autopilot": "비즈니스를 위한 <b>오토파일럿</b>",
+            "trial": {
+                "agents": "체험 중 <b>동료 {count}명</b>, Pro에서는 무제한",
+                "teammates": "첫날부터 <b>팀원</b> 초대",
+                "credit": "<b>AI 사용량 {credits, plural, other {#크레딧}}</b>, 이후 매달 {monthly, number}크레딧"
+            },
+            "pro": {
+                "agents": "<b>동료 무제한</b> 가동",
+                "teammates": "<b>모든 팀원</b> 초대",
+                "credit": "매달 <b>AI 사용량 {credits, plural, other {#크레딧}}</b>"
+            },
+            "lifetime": {
+                "ownAi": "<b>내 AI</b>로 실행",
+                "credit": "필요할 때 <b>{brand} 크레딧</b>"
+            }
+        },
+        "plan": {
+            "title": "Pro 요금제",
+            "freeTrialLine": "무료 체험 후 동료 무제한",
+            "freeTrialShort": "무료 체험",
+            "unlimited": "동료 무제한",
+            "billedYearly": "연 <amount></amount> 청구",
+            "billedMonthly": "월 청구",
+            "forDays": "{days}일 동안",
+            "perMonth": "월간"
+        },
+        "showTestimonial": "{company} 보기",
+        "quoted": "“{quote}”",
+        "cardOnFile": "등록된 카드",
+        "promo": {
+            "add": "프로모션 코드 추가",
+            "label": "프로모션 코드",
+            "apply": "적용",
+            "remove": "프로모션 코드 삭제"
+        },
+        "backToPlan": "요금제",
+        "terms": "<terms>약관</terms>에 동의하며 Rerun이 바로 시작하도록 요청해요. 소비자인 경우, 서비스가 시작되면 청약 철회권이 소멸돼요.",
+        "lifetime": {
+            "title": "평생 이용권",
+            "line": "동료 무제한 · 1회 결제",
+            "paidOnce": "1회 결제",
+            "forGood": "평생 사용"
+        },
+        "included": "포함 사항 ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "또는 카드로 결제",
+        "percentOff": "{percent}% 할인",
+        "amountOff": "{amount} 할인"
+    },
+    "perks": {
+        "feature": "기능",
+        "trial": "체험",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "AI 사용량",
+                "trial": "{credits, plural, other {#크레딧}}, 1회",
+                "pro": "매달 {credits, plural, other {#크레딧}}"
+            },
+            "coworkers": {
+                "title": "동료",
+                "trial": "{count}명 활성",
+                "pro": "무제한"
+            },
+            "team": {
+                "title": "팀원",
+                "trial": "나만",
+                "pro": "팀 전체 초대"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, other {#크레딧/월}}",
+            "coworkers": "동료 무제한",
+            "team": "팀 초대"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "취소 화면을 열지 못했어요",
+            "remindFailed": "알림을 설정하지 못했어요",
+            "claimFailed": "혜택을 적용하지 못했어요",
+            "cancelFailed": "구독을 취소하지 못했어요",
+            "resumeFailed": "구독을 다시 시작하지 못했어요",
+            "trialResumed": "체험이 다시 시작됐어요",
+            "subscriptionResumed": "구독이 다시 시작됐어요"
+        },
+        "header": {
+            "goodbyeTitle": "아직 고민 중인가요? {date}에 결정하세요",
+            "goodbyeTrialDescription": "체험을 계속 이용하세요. 첫 결제 하루 전에 이메일로 알려드려요.",
+            "goodbyePaidDescription": "동료를 계속 실행하세요. 결제 일주일 전에 이메일로 알려드리니, 그때 취소해도 돼요.",
+            "sunkTrialTitle": "동료 설정이 이미 끝났어요",
+            "sunkTrialDescription": "어려운 부분은 끝났어요. 지금 떠나면 동료도 일을 멈춰요.",
+            "sunkPaidTitle": "이미 결제한 기간이에요",
+            "sunkPaidDescription": "어차피 {date}까지는 이용할 수 있어요. 쓰지 않은 크레딧도 함께 사라져요.",
+            "reasonTitle": "떠나시는 이유가 뭔가요?",
+            "reasonDescription": "편하게 적어 주세요. 무엇부터 고칠지 알 수 있어요.",
+            "offerDescription": "요금제와 동료는 지금 그대로 유지돼요.",
+            "farewellTitle": "{date}에 동료가 멈춰요",
+            "farewellDescription": "일정이 더 이상 실행되지 않고 워크스페이스가 일시 중지돼요.",
+            "claimedTitle": "함께해 주셔서 감사해요",
+            "claimedDescription": "동료는 한 번도 멈추지 않았어요.",
+            "remindedTitle": "{date}에 알려드릴게요",
+            "remindedDescription": "그때까지 바뀌는 건 없어요. 동료는 계속 일해요.",
+            "cancelledTitle": "취소가 완료됐어요",
+            "cancelledDescription": "더 이상 청구되지 않아요. 동료는 {date}까지 일해요."
+        },
+        "offerTitle": {
+            "too_expensive": "떠나시는 것보다 가격을 낮춰 드릴게요",
+            "unused": "한 달만 더 써 보세요",
+            "too_complex": "한 달 더 시간을 갖고 설정해 보세요",
+            "low_quality": "기대에 못 미쳐 죄송해요",
+            "missing_features": "매주 새 기능을 출시해요",
+            "switched_service": "다른 서비스로 옮기기 전에",
+            "other": "떠나시기 전에"
+        },
+        "comeback": {
+            "coming_back": "다시 올게요!",
+            "maybe": "다시 올 수도 있어요.",
+            "not_coming_back": "아마 아닐 거예요."
+        },
+        "reason": {
+            "field": "떠나기로 한 이유가 뭔가요?",
+            "placeholder": "한 문장이면 충분해요",
+            "comebackField": "{brand} 다시 쓸 생각이 있나요?",
+            "missingComment": "떠나시는 이유를 짧게 알려 주세요",
+            "missingComeback": "다시 오실지 알려 주세요",
+            "required": "떠나시는 이유를 짧게 알려 주세요.",
+            "tooLong": "{max, number}자 이내로 적어 주세요.",
+            "notAReason": "이유로 보이지 않아요. 떠나기로 한 이유가 뭔가요?"
+        },
+        "milestones": {
+            "youStay": "유지",
+            "email": "이메일",
+            "reminder": "알림",
+            "firstCharge": "첫 결제",
+            "renewal": "갱신"
+        },
+        "daysLeft": {
+            "trial": "체험 기간이 <days>{count, plural, other {#일}}</days> 남았어요",
+            "paid": "요금제 기간이 <days>{count, plural, other {#일}}</days> 남았어요",
+            "runsSoFar": "{count, plural, other {지금까지 <figure>#</figure>회 실행}}",
+            "runsThisWeek": "{count, plural, other {이번 주 <figure>#</figure>회 실행}}"
+        },
+        "offerCard": {
+            "billedOn": "{date} 결제"
+        },
+        "offer": {
+            "trialHalf": {
+                "headline": "첫 달 50% 할인",
+                "terms": "{fullFrom}부터는 {full}/월이에요. {endsOn} 전에 이메일로 알려드리고, 그때까지는 무료로 취소할 수 있어요.",
+                "claim": "50% 할인 받기",
+                "claimed": "첫 청구서는 {endsOn}에 {price}, 이후 {full}/월이에요."
+            },
+            "nextMonth": {
+                "headline": "다음 달은 $1",
+                "terms": "{fullFrom}부터는 {full}/월이에요.",
+                "termsWithAddons": "추가 기능은 {addons}/월 그대로예요. {fullFrom}부터는 {full}/월이에요.",
+                "claim": "다음 달 $1에 이용하기",
+                "claimed": "다음 청구 금액: {price}. {fullFrom}부터 다시 {full}/월로 청구돼요."
+            }
+        },
+        "sunk": {
+            "paidCaption": "이번 달 이미 결제한 금액",
+            "creditsLeft": "남은 크레딧",
+            "runsThisMonth": "이번 달 실행",
+            "agents": "{count, plural, other {동료 #명}}",
+            "agentsCaption": "설정, 연결 완료, 작업 중",
+            "creditsCaption": "남은 {brand} 크레딧",
+            "runsSoFar": "지금까지 실행",
+            "schedules": "일정"
+        },
+        "remindMe": "{date}에 알려 주세요",
+        "keepRunning": "동료 계속 실행",
+        "keepCoworkers": "동료 유지",
+        "saved": {
+            "title": "{date}까지 보관",
+            "description": "메모리, 파일, 스킬이 보관돼요. 그 전에 다시 구독하면 모두 돌아와요."
+        },
+        "done": {
+            "emailTitle": "{date}에 이메일",
+            "emailTrialDescription": "첫 결제 하루 전이에요. 원하면 그 이메일에서 취소하세요.",
+            "emailPaidDescription": "{date} 요금제 갱신 일주일 전이에요.",
+            "activeTitle": "{date}까지 활성",
+            "activeTrialDescription": "체험은 끝까지 이용할 수 있어요. 결제되지 않아요.",
+            "activePaidDescription": "그때까지 모든 기능이 계속 작동해요.",
+            "changedMindTitle": "마음이 바뀌었나요?",
+            "changedMindDescription": "{endsOn} 전에 다시 시작하면 아무것도 멈추지 않아요. 그 후에는 {keptUntil}까지 워크스페이스가 보관돼요."
+        },
+        "buttons": {
+            "resumeTrial": "체험 다시 시작",
+            "resumeSubscription": "구독 다시 시작",
+            "done": "완료",
+            "goBack": "뒤로",
+            "continueToCancel": "계속해서 취소",
+            "continue": "계속",
+            "noThanks": "괜찮아요",
+            "cancelTrial": "체험 취소",
+            "cancelSubscription": "구독 취소"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "{brand} 크레딧",
+            "subtitle": "동료가 {brand} 모델과 유료 데이터에 사용한 크레딧",
+            "addCredits": "크레딧 추가",
+            "startProNow": "지금 Pro 시작",
+            "usedTrial": "사용량 · 체험 크레딧",
+            "used": "사용량",
+            "usedResets": "사용량 · {date} 초기화",
+            "usedOf": "{whole}크레딧 중 {used}",
+            "seeUsage": "사용량 보기"
+        },
+        "outOfCredits": {
+            "trialTitle": "체험 크레딧을 모두 썼어요",
+            "title": "크레딧을 모두 썼어요",
+            "trialDescription": "동료가 {brand} 모델이나 유료 데이터를 쓸 수 없어요. Pro에는 매달 {count, plural, other {#크레딧}}이 포함돼요.",
+            "description": "동료가 {brand} 모델이나 유료 데이터를 쓸 수 없어요.",
+            "descriptionUntil": "{date}까지 동료가 {brand} 모델이나 유료 데이터를 쓸 수 없어요."
+        },
+        "switch": {
+            "label": "지출 허용",
+            "on": "동료가 {brand} 모델과 유료 데이터를 쓸 수 있어요.",
+            "off": "일시 중지됨. 동료가 {brand} 모델이나 유료 데이터를 쓸 수 없어요."
+        },
+        "kind": {
+            "ai": "AI 모델",
+            "data": "유료 데이터"
+        },
+        "tier": {
+            "fast": "빠른 모델",
+            "balanced": "균형 모델",
+            "smart": "스마트 모델"
+        },
+        "bar": {
+            "aiSpent": "AI 모델 · {figure}크레딧",
+            "dataSpent": "유료 데이터 · {figure}크레딧",
+            "leftThisMonth": "이번 달 남음 · {figure}크레딧",
+            "left": "남음 · {figure}크레딧",
+            "topup": "충전분, 만료 없음 · {figure}크레딧"
+        },
+        "legendLeft": "남음",
+        "calls": "{count, plural, other {#회 호출}}",
+        "otherCoworker": "기타",
+        "pace": {
+            "onTopup": "이번 달 크레딧을 모두 썼어요. 이제 동료는 충전한 크레딧을 써요. {figure} 남음.",
+            "runsOutBeforeTrialEnds": "이 속도라면 {date}쯤, 체험 종료 {days, plural, other {#일}} 전에 크레딧이 떨어져요.",
+            "runsOutBeforeReset": "이 속도라면 {date}쯤, 초기화 {days, plural, other {#일}} 전에 크레딧이 떨어져요."
+        },
+        "pane": {
+            "title": "크레딧 사용량",
+            "loadFailed": "크레딧 사용량을 불러오지 못했어요. 잠시 후 다시 시도하세요.",
+            "creditsUsed": "{figure} <muted>크레딧 사용</muted>",
+            "periodLeft": "{start} ~ {end} · {left} 남음",
+            "perDay": "일별",
+            "pace": "누적",
+            "nothingSpentTrial": "이번 체험에서 아직 사용한 크레딧이 없어요.",
+            "nothingSpentPeriod": "이번 기간에 아직 사용한 크레딧이 없어요.",
+            "bySource": "출처별",
+            "byCoworker": "동료별",
+            "latestCharges": "최근 사용 내역"
+        },
+        "chart": {
+            "spentSoFar": "지금까지 <value>{figure}</value> 사용",
+            "ai": "AI <value>{figure}</value>",
+            "data": "데이터 <value>{figure}</value>",
+            "perDay": "일별 크레딧",
+            "paceCaption": "지금까지 사용량과 이 속도의 예상치",
+            "monthly": "월간 {figure}",
+            "trialCredits": "체험 크레딧 {figure}",
+            "topup": "+ 충전 {figure}",
+            "credits": "크레딧 {figure}",
+            "today": "오늘",
+            "trialEnds": "체험 종료 {date}",
+            "resets": "초기화 {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "프로필",
+                "email": {
+                    "find": "업무 이메일",
+                    "verify": "이메일 확인"
+                },
+                "phone": {
+                    "find": "전화번호"
+                },
+                "enrich": "인물 프로필",
+                "identity": {
+                    "resolve": "LinkedIn 조회"
+                }
+            },
+            "companies": {
+                "search": "회사",
+                "enrich": "회사 프로필",
+                "similar": "유사 회사 검색",
+                "jobs": {
+                    "search": "채용 공고 검색"
+                },
+                "news": "회사 뉴스 검색"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Google 순위",
+                    "maps": "Google Maps 검색",
+                    "local": "지역 순위",
+                    "news": "Google News 검색"
+                },
+                "keywords": {
+                    "volume": "키워드 검색량 확인",
+                    "ideas": "키워드 아이디어 목록",
+                    "trends": "트렌드 차트"
+                }
+            },
+            "ai-search": {
+                "perplexity": {
+                    "answer": "Perplexity 답변"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "백링크 보고서",
+                    "list": "백링크 목록"
+                },
+                "anchors": {
+                    "list": "앵커 텍스트 목록"
+                },
+                "url": {
+                    "metrics": "도메인 권위 확인"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "LinkedIn 프로필",
+                    "posts": "LinkedIn 게시물 목록"
+                },
+                "company": {
+                    "profile": "LinkedIn 회사 페이지"
+                },
+                "post": {
+                    "detail": "LinkedIn 게시물",
+                    "comments": "LinkedIn 댓글 목록",
+                    "reactions": "LinkedIn 반응 목록"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "TikTok 프로필",
+                    "videos": "TikTok 동영상 목록"
+                },
+                "search": {
+                    "users": "TikTok 계정 검색",
+                    "videos": "TikTok 동영상 검색"
+                },
+                "video": {
+                    "detail": "TikTok 동영상",
+                    "comments": "TikTok 댓글 목록"
+                },
+                "comment": {
+                    "replies": "TikTok 답글 목록"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Instagram 프로필",
+                    "posts": "Instagram 게시물 목록",
+                    "reels": "Instagram 릴스 목록"
+                },
+                "search": {
+                    "users": "Instagram 계정 검색",
+                    "reels": "Instagram 릴스 검색"
+                },
+                "hashtag": {
+                    "posts": "Instagram 해시태그 검색"
+                },
+                "post": {
+                    "detail": "Instagram 게시물",
+                    "comments": "Instagram 댓글 목록"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "X 프로필",
+                    "posts": "X 게시물 목록"
+                },
+                "search": {
+                    "posts": "X 검색"
+                },
+                "post": {
+                    "comments": "X 답글 목록"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "YouTube 채널",
+                    "videos": "YouTube 동영상 목록"
+                },
+                "search": {
+                    "videos": "YouTube 검색"
+                },
+                "video": {
+                    "detail": "YouTube 동영상",
+                    "comments": "YouTube 댓글 목록"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Facebook 페이지",
+                    "posts": "Facebook 게시물 목록"
+                },
+                "post": {
+                    "comments": "Facebook 댓글 목록"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Subreddit 피드"
+                },
+                "post": {
+                    "detail": "Reddit 게시물"
+                }
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "결제 정보 변경",
+            "freeTrial": "무료 체험",
+            "upgrade": "업그레이드",
+            "daysLeft": "{count}일 남음",
+            "underADayLeft": "'<'1일 남음"
+        },
+        "meter": {
+            "trialCredits": "체험 크레딧",
+            "credits": "크레딧",
+            "noTrialCreditsLeft": "체험 크레딧 없음",
+            "outOfCredits": "크레딧 소진",
+            "left": "{figure} 남음",
+            "ariaUsed": "사용한 {brand} 크레딧"
+        }
+    },
+    "creditsBar": {
+        "used": "사용한 크레딧",
+        "resetsOn": "{date}에 초기화"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "체험 중 동료 {agents}명과 {credits, plural, other {#크레딧}}.",
+        "chargeLine": "카드 등록 필요, 오늘은 $0. 그 전에 취소하지 않으면 {date}에 {price} 결제돼요.",
+        "cardlessLine": "카드 없이 오늘은 $0. 계속 쓰려면 {date} 전에 카드를 등록하세요. 요금: 월 {price}.",
+        "startTrial": "{days}일 무료 체험 시작",
+        "subscribe": "{price}/월 구독",
+        "billedToday": "오늘 결제돼요. 언제든 취소할 수 있어요.",
+        "trialUsed": "무료 체험을 이미 사용했어요. 오늘 결제되고, 언제든 취소할 수 있어요."
+    },
+    "startPlan": {
+        "trialFailed": "체험을 시작하지 못했어요",
+        "trialStarted": "체험이 시작됐어요"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "결제",
+            "home": {
+                "title": "결제",
+                "renews": "{brand} Pro · {date} 갱신",
+                "ends": "{brand} Pro · {date} 종료",
+                "declined": "{brand} Pro · 결제 거절됨",
+                "trial": "무료 체험 · {count, plural, other {#일 남음}}"
+            },
+            "plan": {
+                "title": "요금제 관리",
+                "description": "결제 방식과 Pro에 포함된 기능이에요.",
+                "trialTitle": "{brand} Pro 시작",
+                "trialDescription": "오늘 체험을 끝내고, 설정한 모든 것을 그대로 유지하세요."
+            },
+            "credits": {
+                "title": "{brand} 크레딧",
+                "description": "{brand} 모델과 유료 데이터 사용에 쓰여요.",
+                "trialDescription": "체험 크레딧은 Pro를 시작해도 그대로 이어져요."
+            },
+            "usage": {
+                "title": "크레딧 사용량",
+                "description": "동료가 무엇에 얼마를 썼는지 보여줘요."
+            },
+            "machine": {
+                "title": "머신",
+                "description": "워크스페이스당 머신 하나, 모든 동료가 함께 써요."
+            },
+            "apps": {
+                "title": "유료 앱",
+                "description": "동료가 쓰는 계정마다 슬롯 하나."
+            },
+            "payment": {
+                "title": "결제 수단",
+                "description": "결제할 카드와 청구서에 표시될 정보예요."
+            },
+            "card": {
+                "replaceTitle": "카드 교체",
+                "addTitle": "카드 추가",
+                "payTitle": "카드 변경 후 결제",
+                "description": "Stripe로 안전하게 보호돼요. 카드 정보는 {brand}에도 보이지 않아요."
+            },
+            "business": {
+                "title": "사업자 정보",
+                "description": "이제부터 모든 청구서에 표시돼요."
+            },
+            "invoices": {
+                "title": "청구서",
+                "description": "모든 결제 내역을 다운로드할 수 있어요."
+            },
+            "referral": {
+                "title": "친구 추천",
+                "description": "친구가 Pro를 결제하면 둘 다 한 달 무료예요."
+            },
+            "cancel": {
+                "title": "{brand} Pro 취소",
+                "trialTitle": "체험 취소",
+                "description": "앞으로 이렇게 진행돼요."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "만료 {date}",
+            "none": "등록된 카드 없음"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "{count, plural, other {#크레딧}}만 남았어요.",
+                "lowBody": "{brand} 모델을 쓰는 동료는 0이 되면 멈춰요.",
+                "addCredits": "크레딧 추가",
+                "endsTitle": "요금제가 {date}에 끝나요.",
+                "trialEndsTitle": "체험이 {date}에 끝나요.",
+                "endsBody": "그 후 워크스페이스가 일시 중지되고 {days}일 동안 보관돼요.",
+                "resumePro": "Pro 다시 시작",
+                "resumeTrial": "체험 다시 시작",
+                "trialResumedTitle": "체험이 다시 시작됐어요",
+                "trialResumedBody": "Pro는 {date}에 자동으로 시작돼요.",
+                "trialTitle": "{date}에 {amount}, 그 전에는 결제 없음.",
+                "trialBody": "하루 전에 이메일로 알려드려요."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "요금제 관리",
+                "startPro": "지금 Pro 시작",
+                "badge": {
+                    "monthly": "월간",
+                    "yearly": "연간",
+                    "trial": "체험",
+                    "declined": "결제 거절됨",
+                    "ends": "{date} 종료",
+                    "monthlyFrom": "{date}부터 월간"
+                },
+                "monthlyRenews": "월 {amount} · {date} 갱신",
+                "monthlyEnds": "월 {amount} · {date} 종료",
+                "yearlyRenews": "연 {amount} · {date} 갱신",
+                "yearlyEnds": "연 {amount} · {date} 종료",
+                "trialLine": "{date}까지 무료, 이후 월 {amount}"
+            },
+            "credits": {
+                "title": "{brand} 크레딧",
+                "add": "크레딧 추가",
+                "seeUsage": "사용량 보기",
+                "details": "자세히",
+                "leftLabel": "남은 크레딧",
+                "month": "이번 달 {total} 중 {month}",
+                "monthAndPacks": "이번 달 {total} 중 {month} · 팩 {packs}",
+                "trialLine": "체험 크레딧, Pro를 시작해도 이어져요",
+                "locked": {
+                    "pastDue": "거절된 청구서를 먼저 결제하세요.",
+                    "canceling": "크레딧을 추가하려면 Pro를 다시 시작하세요."
+                }
+            },
+            "machine": {
+                "title": "머신",
+                "change": "크기 변경",
+                "startPro": "지금 Pro 시작",
+                "trialReason": "머신 크기는 Pro에서 고를 수 있어요. 지금 Pro를 시작하세요.",
+                "locked": {
+                    "pastDue": "거절된 청구서를 먼저 결제하세요.",
+                    "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요."
+                },
+                "from": "{date}부터 {size}",
+                "diskLabel": "사용한 디스크",
+                "specs": "디스크 {disk}GB · 메모리 {memory}GB · vCPU {vcpus}개",
+                "specsUsed": "디스크 {disk}GB 중 {used}GB · 메모리 {memory}GB · vCPU {vcpus}개"
+            },
+            "apps": {
+                "title": "유료 앱",
+                "manage": "슬롯 관리",
+                "off": "꺼짐",
+                "slots": "{count} · {amount}"
+            },
+            "payment": {
+                "title": "결제 수단",
+                "update": "변경",
+                "add": "카드 추가",
+                "noCard": "아직 카드 없음"
+            },
+            "history": "내역",
+            "allInvoices": "모든 청구서",
+            "noInvoice": "아직 청구서가 없어요.",
+            "noInvoiceTrial": "아직 청구서가 없어요. 첫 청구서는 Pro가 시작될 때 발행돼요.",
+            "refer": "친구 추천",
+            "referEarned": "친구 추천 · {count, plural, other {#개월 받음}}",
+            "cancelPlan": "요금제 취소",
+            "cancelTrial": "체험 취소"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "매달 청구",
+            "billedYearly": "연 <amount></amount> 청구",
+            "perMonth": "<amount></amount><unit> / 월</unit>",
+            "included": {
+                "coworkers": "동료와 좌석 무제한",
+                "machine": "나만의 전용 머신",
+                "credits": "매달 {brand} 크레딧 {credits}개",
+                "apps": "라이브러리의 모든 앱, 내 AI 또는 저희 AI",
+                "api": "{brand} API, 무제한 실행"
+            },
+            "yearlySaves": "연간 결제로 요금제를 1년에 {amount} 아낄 수 있어요. 앱 슬롯 가격은 그대로예요.",
+            "proMonthly": "{brand} Pro, 월간",
+            "proYearly": "{brand} Pro, 연간",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "이번 기간 미사용분",
+            "dueToday": "오늘 결제 금액, 세금 포함",
+            "startPro": "체험 종료 후 지금 Pro 시작",
+            "switchYearly": "연간으로 전환",
+            "keepTrial": "또는 체험을 유지하세요. Pro는 {date}에 자동으로 시작돼요.",
+            "yearStartsToday": "오늘부터 1년이 시작돼요. 이번 기간 미사용분은 차감돼요.",
+            "acceptTerms": "먼저 약관에 동의하세요",
+            "until": "{date}까지",
+            "from": "{date}부터",
+            "yearlyAt": "연간 · {amount}",
+            "monthlyAt": "월 {amount}",
+            "switchOn": "{date}에 전환",
+            "nothingToday": "오늘은 결제할 금액이 없어요. 결제한 1년은 끝까지 유지돼요.",
+            "pendingSwitch": "{date}부터 월간 결제로 바뀌어요.",
+            "keepYearly": "연간 결제 유지",
+            "yourRenewal": "갱신일",
+            "locked": {
+                "pastDue": "결제 방식을 바꾸기 전에 거절된 청구서를 결제하세요.",
+                "canceling": "결제 방식을 바꾸기 전에 Pro를 다시 시작하세요."
+            },
+            "success": {
+                "proTitle": "Pro에 오신 걸 환영해요",
+                "proBody": "체험이 끝나고 오늘부터 Pro가 시작돼요. 꺼져 있던 동료가 다시 켜져요.",
+                "yearlyTitle": "연간 결제로 바뀌었어요",
+                "yearlyBody": "오늘부터 1년이 시작되고 {date}에 갱신돼요.",
+                "monthlyTitle": "{date}부터 월간",
+                "monthlyBody": "연간 요금제는 끝까지 유지되고, 그 후 월간 결제로 바뀌어요.",
+                "keptYearlyTitle": "연간 결제를 유지해요",
+                "keptYearlyBody": "요금제는 {date}에 연간으로 갱신돼요."
+            }
+        },
+        "credits": {
+            "leftLabel": "남은 크레딧",
+            "ownAi": "내 AI를 쓰는 동료는 크레딧을 쓰지 않아요.",
+            "thisMonth": "이번 달",
+            "thisMonthResets": "이번 달, {date} 초기화",
+            "monthOf": "{total} 중 {left}",
+            "fromPacks": "팩 크레딧, 만료 없음",
+            "packs": "크레딧 팩",
+            "packLine": "{count, plural, other {#크레딧}}, 가격 {price}, 1회 결제",
+            "lessAria": "팩 하나 빼기",
+            "moreAria": "팩 하나 추가",
+            "addsCredits": "+<n></n>{count, plural, other {크레딧}}",
+            "seeUsage": "사용량 보기",
+            "pay": "<amount></amount> 결제",
+            "payOnStripe": "Stripe에서 결제",
+            "chargedOnce": "한 번만 결제돼요. 크레딧은 바로 추가돼요.",
+            "checkoutFootnote": "안전한 Stripe 페이지에서 결제한 뒤 여기로 돌아와요.",
+            "acceptTerms": "먼저 약관에 동의하세요",
+            "trialLeft": "남은 체험 크레딧 (총 {trial}). Pro는 매달 {monthly}크레딧을 더 줘요.",
+            "packsAfterTrial": "크레딧 팩은 Pro를 시작하면 열려요.",
+            "startPro": "지금 Pro 시작",
+            "locked": {
+                "pastDue": "거절된 청구서를 먼저 결제하세요.",
+                "canceling": "크레딧을 추가하려면 Pro를 다시 시작하세요."
+            },
+            "success": {
+                "title": "{count, plural, other {#크레딧 추가됨}}",
+                "body": "이제 {count, plural, other {#크레딧}}이 있어요.",
+                "chargedTo": "결제 카드: {card}"
+            }
+        },
+        "usage": {
+            "lastDays": "{count, plural, one {최근 하루} other {최근 #일}} · {credits}크레딧",
+            "byCoworker": "동료별",
+            "empty": "이번 기간에 아직 사용한 크레딧이 없어요."
+        },
+        "apps": {
+            "inUse": "{count, plural, other {슬롯 #개}} 중 {used}개 사용 중",
+            "noSlotMonthly": "슬롯 없음 · 월 {price}",
+            "noSlotYearly": "슬롯 없음 · 연 {price}",
+            "freeUntil": "{date}까지 슬롯 하나 무료",
+            "lessAria": "{app} 슬롯 하나 빼기",
+            "moreAria": "{app} 슬롯 하나 추가",
+            "loading": "사용 중인 계정 확인 중…",
+            "disconnectFirst": "먼저 {app} 계정 연결을 해제하세요.",
+            "trialOneSlot": "체험에서는 슬롯 하나만 쓸 수 있어요. 더 쓰려면 Pro를 시작하세요.",
+            "trialKeepsSlot": "체험 슬롯은 Pro가 시작될 때까지 유지돼요.",
+            "connectHint": "앱에서 직접 계정을 연결하세요. 계정마다 슬롯 하나를 써요.",
+            "cantRemoveUsed": "계정이 연결된 슬롯은 뺄 수 없어요. 먼저 계정 연결을 해제하세요.",
+            "addedLine": "{app}, +{count, plural, other {슬롯 #개}}",
+            "removedLine": "{app}, -{count, plural, other {슬롯 #개}}",
+            "newTotal": "새 합계",
+            "dueToday": "오늘 결제 금액, 남은 기간분",
+            "dueTodayTrial": "오늘 결제 금액, 체험 중",
+            "removedNote": "뺀 슬롯은 {date}까지 요금제에 남아 있어요.",
+            "addAndPay": "{count, plural, other {슬롯 #개 추가}} · <amount></amount> 결제",
+            "save": "저장",
+            "acceptTerms": "먼저 약관에 동의하세요",
+            "yourRenewal": "갱신일",
+            "locked": {
+                "pastDue": "슬롯을 바꾸기 전에 거절된 청구서를 결제하세요.",
+                "canceling": "슬롯을 바꾸기 전에 Pro를 다시 시작하세요."
+            },
+            "success": {
+                "title": "슬롯 변경됨",
+                "addedBody": "앱에서 새 계정을 연결하면 슬롯을 바로 쓸 수 있어요.",
+                "removedBody": "슬롯은 {date}에 요금제에서 빠져요."
+            }
+        },
+        "payment": {
+            "card": "카드",
+            "replace": "교체",
+            "add": "추가",
+            "everyCharge": "모든 결제가 이 카드로 청구돼요.",
+            "onInvoices": "청구서 표시 정보",
+            "edit": "수정",
+            "company": "회사",
+            "country": "국가",
+            "taxId": "부가세 번호 또는 세금 ID",
+            "saveCard": "카드 저장",
+            "saveAndPay": "카드 저장 후 {amount} 결제",
+            "cardFootnote": "다음 청구서부터 이 카드로 결제돼요.",
+            "invoiceOf": "{date} 청구서",
+            "success": {
+                "cardTitle": "카드 저장됨",
+                "cardBody": "다음 결제부터 이 카드로 청구돼요.",
+                "paidTitle": "결제 완료",
+                "paidBody": "워크스페이스가 정상으로 돌아왔어요.",
+                "detailsTitle": "정보 저장됨",
+                "numberRemovedTitle": "번호 삭제됨",
+                "detailsBody": "다음 청구서부터 표시돼요."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "{size} 머신",
+            "storage": "{count, plural, one {스토리지 팩} other {스토리지 팩 × #}}",
+            "appSlots": "{count, plural, one {{app}} other {{app} × #}}",
+            "creditPacks": "{count, plural, one {크레딧 팩} other {크레딧 팩 × #}}",
+            "prorated": "{items} (일할 계산)",
+            "other": "청구서",
+            "paid": "결제됨",
+            "unpaid": "미결제",
+            "download": "청구서 다운로드"
+        },
+        "invoices": {
+            "empty": "아직 청구서가 없어요.",
+            "emptyTrial": "아직 청구서가 없어요. 첫 청구서는 Pro가 시작될 때 발행돼요."
+        },
+        "referral": {
+            "monthsEarned": "받은 무료 개월 수",
+            "takenOff": "다음 Pro 청구서에서 차감돼요."
+        },
+        "cancel": {
+            "periodEnd": "현재 기간 종료일",
+            "trial": {
+                "nothingCharged": "결제되지 않아요.",
+                "keepRunning": "체험이 끝날 때까지 동료는 계속 실행돼요. {count, plural, other {#일}} 남았어요.",
+                "saved": "그 후 워크스페이스가 일시 중지되고 {days}일 동안 보관돼요."
+            },
+            "paid": {
+                "keepRunning": "동료는 {date}까지 계속 실행돼요.",
+                "pauses": "그 후 일정이 멈추고 워크스페이스가 일시 중지돼요.",
+                "saved": "동료, 메모리, 스킬, 파일은 {days}일 동안 보관돼요.",
+                "restart": "언제든 Pro를 다시 시작하면 멈춘 곳부터 이어갈 수 있어요."
+            },
+            "keep": "요금제 유지",
+            "cancelPlan": "요금제 취소",
+            "cancelTrial": "체험 취소"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "카드 등록, 오늘 {amount}",
+        "addCard": "카드 등록"
+    },
+    "machine": {
+        "sizes": {
+            "small": "소형",
+            "medium": "중형",
+            "large": "대형"
+        },
+        "current": "현재",
+        "included": "포함",
+        "extraMonthly": "+{amount} / 월",
+        "extraYearly": "+{amount} / 월, 연간 결제",
+        "specs": {
+            "disk": "스토리지 {gb}GB",
+            "memory": "메모리 {gb}GB",
+            "vcpus": "vCPU {count}개",
+            "backups": "{days, plural, =0 {백업 없음} other {#일 백업}}"
+        },
+        "storage": {
+            "title": "추가 스토리지",
+            "line": "+{gb}GB, 개당 월 {amount}",
+            "less": "스토리지 팩 하나 빼기",
+            "more": "스토리지 팩 하나 추가",
+            "max": "최대 {count}팩까지 가능해요."
+        },
+        "trialReason": "머신 크기는 Pro에서 고를 수 있어요. 지금 Pro를 시작하세요.",
+        "lifetimeTrialReason": "앱 체험이 아직 진행 중이에요. 체험이 끝나면 머신 크기를 고르세요.",
+        "startPro": "지금 Pro 시작",
+        "locked": {
+            "pastDue": "거절된 청구서를 먼저 결제하세요.",
+            "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요."
+        },
+        "yourRenewal": "갱신일",
+        "tooFull": "머신에 {used}GB가 저장돼 있어 {size}GB로는 부족해요.",
+        "acceptTerms": "먼저 약관에 동의하세요",
+        "nothingToday": "오늘은 결제할 금액이 없어요.",
+        "rows": {
+            "storage": "스토리지",
+            "memory": "메모리",
+            "processor": "프로세서",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "오늘 결제 금액",
+            "until": "{date}까지",
+            "from": "{date}부터",
+            "machine": "{size}, {disk}GB",
+            "monthly": "매달",
+            "perMonth": "월 {amount}"
+        },
+        "notes": {
+            "restart": "실행 중인 동료가 없을 때 머신이 한 번 재시작돼요 (1분 미만). 파일, 동료, 대화는 그대로예요.",
+            "diskLive": "디스크는 그 자리에서 늘어나요. 재시작되지 않아요.",
+            "partLater": "반납한 부분은 {date}까지 유지돼요.",
+            "move": "{date}에 워크스페이스가 해당 크기의 새 머신으로 옮겨져요. 몇 분간 오프라인이 되고, 모든 데이터가 함께 옮겨져요.",
+            "pending": "{date}에 머신이 {size}, {disk}GB로 바뀌어요. 유지하려면 지금 크기를 선택하세요.",
+            "resizing": "머신 크기를 바꾸고 있어요. 몇 분 뒤에 준비돼요.",
+            "diskUsed": "디스크 {total}GB 중 {used}GB 사용 중. 더 큰 머신은 파일 공간이 넓고 더 많은 동료가 동시에 일할 수 있어요.",
+            "lifetimeCheckout": "오늘부터 앱 슬롯과 함께 매달 청구돼요.",
+            "lifetimeProrated": "오늘은 이번 달 남은 기간만큼 청구되고, 이후 앱 슬롯과 함께 매달 청구돼요."
+        },
+        "cta": {
+            "upgrade": "업그레이드 · <amount></amount> 결제",
+            "upgradePlain": "업그레이드",
+            "keep": "{size} 유지",
+            "switchOn": "{date}에 전환",
+            "subscribe": "구독 · 월 {amount}"
+        },
+        "success": {
+            "upTitle": "{size} 머신 준비 중",
+            "upBody": "몇 분 안에 머신이 커져요.",
+            "keptTitle": "{size} 머신 유지",
+            "keptBody": "청구 금액은 바뀌지 않아요.",
+            "downTitle": "{date}부터 {size} 머신",
+            "downBody": "그때까지는 더 큰 머신을 그대로 써요."
+        },
+        "lifetimeTitle": "머신"
+    }
+}

@@ -1,0 +1,644 @@
+{
+    "actions": {
+        "copy": "복사",
+        "copied": "복사됨",
+        "connect": "연결",
+        "cancel": "취소",
+        "continue": "계속",
+        "notNow": "나중에",
+        "copiedExclaim": "복사했어요!"
+    },
+    "messageActions": {
+        "edit": "편집",
+        "regenerate": "다시 생성",
+        "copy": "복사",
+        "copyLink": "링크 복사",
+        "link": "링크",
+        "delete": "삭제",
+        "editHint": "이 메시지 뒤의 답변은 새로 바뀌어요.",
+        "cancel": "취소",
+        "send": "보내기",
+        "copied": "메시지를 복사했어요",
+        "selectionCopied": "선택한 내용을 복사했어요",
+        "linkCopied": "링크를 복사했어요",
+        "deleted": "메시지를 삭제했어요",
+        "deleteTitle": "이 메시지를 삭제할까요?",
+        "deleteUserDescription": "{name}에게도 더 이상 보이지 않아요. 답변은 대화에 남아요.",
+        "deleteReplyDescription": "대화에서 사라지고, {name}에게도 더 이상 보이지 않아요.",
+        "voiceNotEditable": "음성 메시지는 편집할 수 없어요.",
+        "busy": "메시지를 바꾸려면 답변이 끝날 때까지 기다리세요.",
+        "engineOutdated": "메시지를 편집하려면 이 워크스페이스의 머신을 업데이트하세요.",
+        "notReady": "메시지를 아직 저장하는 중이에요. 잠시 후 다시 시도하세요.",
+        "failed": "메시지를 바꿀 수 없어요. 다시 시도하세요."
+    },
+    "sources": {
+        "used": "{count, plural, other {출처 #개 사용}}"
+    },
+    "draft": {
+        "label": "초안"
+    },
+    "mcpServer": {
+        "failed": "{name}에 연결할 수 없어요",
+        "notAdded": "추가 안 됨",
+        "added": "{name} 추가됨",
+        "custom": "사용자 지정 MCP 서버",
+        "customWithHost": "사용자 지정 MCP 서버 · {host}"
+    },
+    "mcpSignIn": {
+        "title": "{name} 로그인"
+    },
+    "mentions": {
+        "coworkers": "동료",
+        "skills": "스킬",
+        "computers": "컴퓨터",
+        "button": "동료, 스킬 또는 컴퓨터 언급",
+        "coworker": {
+            "action": "동료 언급",
+            "description": "이 대화에 동료 초대",
+            "empty": "아직 이 워크스페이스에 다른 동료가 없어요"
+        },
+        "skill": {
+            "action": "스킬 사용",
+            "description": "동료가 알고 있는 저장된 방법 실행",
+            "empty": "이 동료에게는 아직 스킬이 없어요"
+        },
+        "computer": {
+            "action": "컴퓨터 사용",
+            "description": "연결된 컴퓨터에서 동료가 작업하게 하기",
+            "empty": "아직 연결된 컴퓨터가 없어요"
+        }
+    },
+    "paidSources": {
+        "count": "{count, plural, other {출처 #개}}",
+        "emailsVerified": "이메일 {checked}개 중 {valid}개 확인됨"
+    },
+    "tableCard": {
+        "openDisabledReason": "데이터베이스를 보려면 보드에서 이 동료를 여세요."
+    },
+    "conversation": {
+        "emptyTitle": "아직 메시지가 없어요",
+        "emptyDescription": "대화를 시작하면 여기에 메시지가 표시돼요",
+        "scrollToLatest": "최신 메시지로 이동"
+    },
+    "brainProposal": {
+        "create": "새 브레인 페이지: {title}",
+        "edit": "브레인 변경: {title}",
+        "description": "검토를 위해 제안됐어요. 누군가 수락하기 전까지는 바뀌지 않아요.",
+        "review": "검토"
+    },
+    "attachments": {
+        "attach": "파일 첨부",
+        "open": "{name} 열기",
+        "position": "{current} / {total}",
+        "previous": "이전 첨부 파일",
+        "next": "다음 첨부 파일",
+        "download": "다운로드",
+        "waiting": "대기 중",
+        "finishing": "마무리 중",
+        "progress": "{percent}%",
+        "progressWithEta": "{percent}% · {eta}",
+        "fileFallback": "파일",
+        "uploading": "{name} 업로드 중",
+        "retryUpload": "업로드 다시 시도",
+        "cancelUpload": "업로드 취소",
+        "remove": "첨부 파일 삭제",
+        "openMore": "{count}개 더 열기",
+        "uploadFailed": "업로드 실패",
+        "uploadingProgress": "업로드 중 · {percent}%",
+        "retryUploading": "{name} 업로드 다시 시도",
+        "removeNamed": "{name} 삭제"
+    },
+    "screen": {
+        "openBrowser": "브라우저 열기",
+        "takeControl": "직접 조작"
+    },
+    "composer": {
+        "link": {
+            "open": "열기",
+            "unlink": "링크 해제"
+        },
+        "subscriptionCta": "이미 AI 구독료를 내고 있나요? 그 구독으로 이 동료를 실행하세요.",
+        "placeholder": "@ 동료, / 스킬, # 컴퓨터",
+        "placeholderNoSkill": "@ 동료, # 컴퓨터",
+        "attachmentsMissing": "일부 첨부 파일이 업로드되지 않았어요. 보내기 전에 삭제하고 다시 첨부하세요.",
+        "attachmentsFailed": "{count, plural, other {첨부 파일 #개를 업로드하지 못했어요. 보내기 전에 다시 시도하거나 삭제하세요.}}",
+        "noFiles": "이 대화에서는 아직 파일을 받을 수 없어요.",
+        "sendFailed": "메시지를 보낼 수 없어요",
+        "openEditor": "전체 편집기 열기",
+        "stop": "현재 실행 중지",
+        "editor": {
+            "title": "메시지 작성",
+            "description": "긴 메시지를 정리해서 쓸 수 있어요. Enter를 누르면 줄이 바뀌어요.",
+            "hint": "Cmd + Enter로 보내기",
+            "cancel": "취소",
+            "send": "보내기"
+        }
+    },
+    "message": {
+        "showLess": "간략히",
+        "showMore": "더 보기",
+        "openFile": "{path} 열기",
+        "branch": {
+            "previous": "이전 답변",
+            "next": "다음 답변",
+            "page": "{current}/{total}"
+        },
+        "goodResponse": "좋은 답변",
+        "badResponse": "나쁜 답변",
+        "regenerate": "다시 생성",
+        "relayedFor": "{named, select, yes {{person}님 대신 {name}} other {{person}님 대신 Chief of Staff}}"
+    },
+    "installGate": {
+        "title": "{name} 설정",
+        "inProgressTitle": "{name} 설정 중",
+        "inProgressHint": "다른 대화에서 진행 중",
+        "facts": "{apps, plural, =0 {~{minutes}분} other {앱 #개 · ~{minutes}분}}",
+        "continue": "설정 계속",
+        "installing": "설치 중",
+        "install": "{name} 설치",
+        "skip": "지금은 건너뛰기"
+    },
+    "activity": {
+        "thinking": "생각하는 중...",
+        "processing": "요청 처리 중...",
+        "crafting": "답변 작성 중...",
+        "writing": "작성 중...",
+        "runningTool": "{tool} 실행 중",
+        "waitingOn": "{name} 기다리는 중",
+        "building": "{name} 만드는 중",
+        "buildingCoworkers": "{count, plural, other {동료 #명}} 만드는 중 · {done}명 완료",
+        "waitingOnSubCoworkers": "{count, plural, other {하위 동료 #명}} 기다리는 중 · {done}명 완료"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {답변을 기다리는 질문} other {답변을 기다리는 질문 #개}}",
+        "approval": "{count, plural, =0 {승인 필요} other {승인 #건 필요}}",
+        "secret": "{count, plural, =0 {인증 정보 필요} other {인증 정보 #개 필요}}",
+        "mcpNamed": "{name} 로그인",
+        "mcp": "로그인 필요",
+        "service": "{count, plural, =0 {연결할 앱} other {연결할 앱 #개}}",
+        "takeover": "화면 조작할 차례예요",
+        "spend": "지출 승인 필요",
+        "computer": "#{computer}에서 명령 승인",
+        "feature": "{brand} 팀에 보낼 요청"
+    },
+    "pendingHitl": {
+        "goTo": "{label}, 이동"
+    },
+    "reasoning": {
+        "thinking": "생각하는 중...",
+        "thought": "생각"
+    },
+    "secretRequest": {
+        "saveFailed": "인증 정보를 저장할 수 없어요"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "브레인 업데이트: {title}",
+            "created": "새 브레인 페이지: {title}",
+            "deleted": "브레인에서 삭제: {title}",
+            "accepted": "변경 수락: {title}",
+            "acceptedBy": "{name}님의 변경 수락: {title}",
+            "dismissed": "변경 거절: {title}",
+            "dismissedBy": "{name}님의 변경 거절: {title}"
+        },
+        "notes": {
+            "saved": "저장했어요. 모든 동료가 다음 실행부터 읽어요.",
+            "deleted": "이제 아무 동료도 읽지 않아요. 기록은 보관돼요.",
+            "accepted": "저장했어요. 모든 동료가 다음 실행부터 읽어요.",
+            "dismissed": "페이지는 바뀌지 않았어요."
+        },
+        "undone": "되돌림: {title}",
+        "undoneNote": "이전 버전으로 돌아갔어요.",
+        "undo": "되돌리기",
+        "open": "열기"
+    },
+    "compaction": {
+        "running": "컨텍스트 압축 중…",
+        "failed": "컨텍스트 압축 실패",
+        "done": "컨텍스트 압축됨",
+        "summarized": "{count, plural, other {이전 메시지 #개 요약됨}}",
+        "recovered": "토큰 ~{tokens}개 확보됨"
+    },
+    "providerSwitch": {
+        "limit": "{plan} 한도 도달 · {model}",
+        "limitUntil": "{plan} 한도 도달 · {time}까지 {model}",
+        "limitUntilDate": "{plan} 한도 도달 · {date} {time}까지 {model}",
+        "back": "{plan} 한도 초기화. 다시 {model} 사용."
+    },
+    "scheduledRun": {
+        "label": "예약 실행",
+        "viewPrompt": "프롬프트 보기",
+        "promptTitle": "{name} 프롬프트"
+    },
+    "steps": {
+        "count": "{count, plural, other {#단계}}",
+        "countWithFailures": "{count, plural, other {#단계}}, {failed}개 실패",
+        "failed": "{failed}개 실패",
+        "thinking": "생각하는 중",
+        "compacting": "압축 중"
+    },
+    "subRun": {
+        "failuresInARow": "{count}회 연속 실패",
+        "idle": "{minutes}분 동안 멈춤",
+        "stopTask": "이 작업 중지",
+        "stopped": "중지됨, 진행한 작업은 유지됨",
+        "stoppedWithRun": "실행과 함께 중지됨",
+        "failed": "실패",
+        "earlier": "+이전 {count}개",
+        "verbs": {
+            "search": "검색 중 {summary}",
+            "read": "읽는 중 {summary}",
+            "browse": "탐색 중 {summary}",
+            "run": "실행 중 {summary}",
+            "write": "작성 중 {summary}",
+            "edit": "편집 중 {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "잘림",
+        "empty": "페이로드 없음",
+        "payload": "페이로드"
+    },
+    "voice": {
+        "sendFailed": "녹음을 보낼 수 없어요.",
+        "sendFailedHint": "다시 시도하거나 삭제하세요.",
+        "waitingForMicrophone": "마이크 기다리는 중...",
+        "microphone": "마이크...",
+        "transcribing": "받아쓰는 중...",
+        "hideTranscript": "받아쓰기 숨기기",
+        "transcript": "받아쓰기",
+        "copyTranscript": "받아쓰기 복사",
+        "pause": "일시 정지",
+        "play": "음성 메시지 재생",
+        "seek": "탐색",
+        "record": "음성 메시지 녹음",
+        "discard": "삭제",
+        "discardLabel": "녹음 삭제",
+        "retry": "다시 시도",
+        "send": "보내기",
+        "retryLabel": "녹음 다시 보내기",
+        "sendLabel": "녹음 보내기",
+        "unsupported": "이 브라우저에서는 음성 메시지를 지원하지 않아요.",
+        "microphoneBlocked": "마이크 접근이 차단됐어요. 녹음하려면 브라우저 설정에서 허용하세요.",
+        "noMicrophone": "사용할 수 있는 마이크가 없어요.",
+        "startFailed": "녹음을 시작할 수 없어요.",
+        "nothingHeard": "녹음에서 아무 소리도 들리지 않았어요.",
+        "voiceMessageFailed": "음성 메시지를 보낼 수 없어요.",
+        "nothingRecorded": "녹음된 내용이 없어요."
+    },
+    "agentInstall": {
+        "started": "설치 시작됨",
+        "complete": "설치 완료",
+        "viewGuide": "가이드 보기",
+        "guideTitle": "{name} 설치 가이드"
+    },
+    "setupEvents": {
+        "notificationSent": "알림을 보냈어요",
+        "read": "읽음",
+        "schedulesOn": "{count, plural, other {일정 #개 켜짐}}",
+        "triggersOn": "{count, plural, other {트리거 #개 켜짐}}",
+        "setUp": "{name} 설정 완료",
+        "setupComplete": "설정 완료",
+        "connectedHint": "연결됨, 동료가 사용할 수 있어요",
+        "signInHint": "동료가 쓸 수 있게 한 번 로그인하세요",
+        "connected": "연결됨",
+        "signIn": "로그인"
+    },
+    "takeover": {
+        "opened": "동료의 데스크톱에서 브라우저가 열렸어요. 끝나면 여기로 돌아오세요.",
+        "opensSite": "동료의 브라우저에서 {site} 사이트를 열고 직접 조작해요.",
+        "opens": "동료의 브라우저를 열고 직접 조작해요.",
+        "skipLabel": "브라우저 직접 조작 건너뛰기",
+        "privacy": "로그인한 정보는 내 머신에 있는 이 동료의 브라우저에만 남아요.",
+        "openAgain": "다시 열기",
+        "closing": "닫는 중…",
+        "done": "완료",
+        "skip": "건너뛰기",
+        "openBrowser": "브라우저 열기"
+    },
+    "video": {
+        "play": "{name} 재생",
+        "pause": "{name} 일시 정지",
+        "previewUnavailable": "미리보기 없음",
+        "openFullScreen": "{name} 전체 화면으로 열기"
+    },
+    "tool": {
+        "error": "오류",
+        "output": "출력",
+        "input": "입력",
+        "completedIn": "{duration} 만에 완료"
+    },
+    "webhookRun": {
+        "label": "웹훅 수신",
+        "viewPrompt": "프롬프트 보기",
+        "viewPayload": "페이로드 보기",
+        "promptTitle": "{name} 프롬프트",
+        "payloadTitle": "{name} 페이로드"
+    },
+    "question": {
+        "tooManyFiles": "파일은 최대 {max}개까지 첨부할 수 있어요. {rejected}개는 추가되지 않았어요.",
+        "uploadsFailed": "{count, plural, other {첨부 파일 #개를 업로드할 수 없어요. 답하기 전에 다시 시도하거나 삭제하세요.}}"
+    },
+    "queued": {
+        "stopping": "현재 실행 중지 중",
+        "badge": "대기 중",
+        "attachmentsOnly": "첨부 파일만",
+        "sendNowStops": "지금 보내기, 현재 실행은 중지돼요",
+        "sendNow": "지금 보내기",
+        "sendNowLabel": "대기 중인 메시지 지금 보내기",
+        "remove": "삭제",
+        "removeLabel": "대기 중인 메시지 삭제"
+    },
+    "quote": {
+        "reply": "답장",
+        "replyToBubble": "이 말풍선에 답장",
+        "placeholder": "이 부분에 답장…",
+        "remove": "인용 삭제",
+        "you": "나",
+        "showSource": "인용한 메시지로 이동"
+    },
+    "context": {
+        "usedLabel": "사용한 컨텍스트: {percent}%",
+        "title": "컨텍스트",
+        "input": "입력",
+        "cached": "캐시됨",
+        "reasoning": "추론",
+        "output": "출력",
+        "total": "합계"
+    },
+    "feedback": {
+        "negativeTitle": "부정적인 피드백 보내기",
+        "positiveTitle": "긍정적인 피드백 보내기",
+        "categoryLabel": "어떤 문제를 신고하고 싶나요?",
+        "categoryPlaceholder": "선택…",
+        "detailsLabel": "자세한 내용을 알려 주세요",
+        "negativePlaceholder": "이 답변의 어떤 점이 아쉬웠나요?",
+        "positivePlaceholder": "이 답변의 어떤 점이 좋았나요?",
+        "disclaimer": "신고를 보내면 동료 개선을 위해 이 대화가 {brand} 팀에 공유돼요.",
+        "cancel": "취소",
+        "submit": "보내기",
+        "categories": {
+            "ui_bug": "UI 버그",
+            "did_not_follow": "요청을 따르지 않음",
+            "not_factual": "사실과 다름",
+            "incomplete": "불완전한 답변",
+            "wrong_tool": "잘못된 도구나 앱 사용",
+            "tool_error": "도구 또는 연결 오류",
+            "too_slow": "너무 느림",
+            "memory": "기억 관련 문제",
+            "other": "기타"
+        },
+        "removeFailed": "피드백을 삭제할 수 없어요",
+        "saveFailed": "피드백을 저장할 수 없어요",
+        "thanks": "피드백 감사해요"
+    },
+    "providerError": {
+        "fallbackTitle": "문제가 발생했어요",
+        "runInFlight": "이전에 시작된 실행이 아직 이 대화를 붙잡고 있어요. 메시지를 보내려면 중지하세요.",
+        "stop": {
+            "title": "이 실행 중지",
+            "cta": "실행 중지",
+            "description": "메시지를 보낼 수 있게 대화를 비워요."
+        },
+        "newConversation": {
+            "title": "새 대화 시작",
+            "cta": "새 대화",
+            "description": "이 동료와 새 대화를 열어요."
+        },
+        "continue": {
+            "title": "실행 이어가기",
+            "cta": "계속",
+            "description": "동료가 끊긴 곳부터 이어서 해요."
+        },
+        "retry": {
+            "title": "다시 시도",
+            "cta": "다시 시도",
+            "description": "마지막 메시지를 다시 보내요."
+        },
+        "switch": {
+            "title": "다른 모델로 전환",
+            "cta": "전환",
+            "descriptionModel": "이 대화에 쓸 다른 모델을 고르세요.",
+            "descriptionConnection": "이 워크스페이스의 다른 연결을 고르세요."
+        },
+        "reconnect": {
+            "title": "다시 연결",
+            "cta": "다시 연결",
+            "description": "이 동료가 쓰는 연결에 다시 로그인하세요.",
+            "descriptionReplaceKey": "이 동료가 쓰는 연결에 새 키를 붙여넣으세요."
+        }
+    },
+    "budget": {
+        "title": "{brand} 크레딧",
+        "paused": {
+            "title": "{brand} 크레딧 일시 중지됨",
+            "body": "누군가 다시 시작하기 전까지 동료는 {brand} 모델이나 유료 데이터를 쓸 수 없어요.",
+            "actionTitle": "{brand} 크레딧 다시 시작",
+            "actionDescription": "바로 다시 지출이 시작돼요.",
+            "cta": "다시 시작"
+        },
+        "preTrial": {
+            "body": "새 계정에 주어진 크레딧({credits})을 모두 썼어요. 구독하면 나머지가 열려요.",
+            "actionDescription": "동료는 계속 일하고, 언제든 취소할 수 있어요."
+        },
+        "subscribe": {
+            "title": "지금 구독",
+            "cta": "구독",
+            "descriptionTrial": "오늘 체험이 끝나요. 매달 {credits} 포함.",
+            "description": "매달 {credits} 포함."
+        },
+        "topUp": {
+            "title": "{brand} 크레딧 충전",
+            "cta": "충전",
+            "description": "아니면 기다리세요. 다음 달에 초기화돼요."
+        },
+        "usedUp": {
+            "noCredit": "이 워크스페이스에는 아직 {brand} 크레딧이 없어요.",
+            "trial": "무료 체험 크레딧({credits})을 모두 썼어요.",
+            "period": "이번 기간의 {brand} 크레딧을 모두 썼어요."
+        },
+        "ownConnection": {
+            "body": "이 대화는 {brand}에서 실행됐고, {plan} 요금제가 연결돼 있어요."
+        },
+        "runOn": "{plan}에서 실행",
+        "or": "또는",
+        "connectProvider": {
+            "body": "이미 Claude나 ChatGPT 요금을 내고 있나요? 추가 비용 없이 그 요금제로 동료를 실행하세요.",
+            "claude": "Claude 연결",
+            "chatgpt": "ChatGPT 연결"
+        },
+        "subscribeToKeepWorking": "동료가 계속 일하게 하려면 구독하세요.",
+        "resetsNextMonth": "다음 달에 초기화돼요.",
+        "lifetime": {
+            "ownConnection": "평생 요금제는 내 AI로 실행되고, {plan} 요금제가 연결돼 있어요.",
+            "connectProvider": "평생 요금제는 내 AI로 실행돼요. 동료가 계속 일하게 하려면 API 키를 추가하거나 ChatGPT를 연결하세요.",
+            "connectProviderWithClaude": "평생 요금제는 내 AI로 실행돼요. 동료가 계속 일하게 하려면 API 키를 추가하거나 Claude 또는 ChatGPT를 연결하세요.",
+            "apiKeyTitle": "API 키 사용",
+            "apiKeyDescription": "Anthropic, OpenAI, Google, OpenRouter 또는 사용자 지정 엔드포인트.",
+            "apiKeyCta": "키 추가",
+            "body": "평생 요금제는 내 AI로 실행돼요.",
+            "connectTitle": "내 AI 연결",
+            "connectDescription": "API 키 또는 ChatGPT.",
+            "connectDescriptionWithClaude": "API 키, Claude 또는 ChatGPT.",
+            "connectCta": "연결"
+        },
+        "trial": {
+            "onPro": "Pro 요금제를 쓰고 있어요.",
+            "resuming": "동료가 작업을 다시 이어가요.",
+            "resumingNamed": "{name}님이 작업을 다시 이어가요.",
+            "title": "체험 크레딧을 모두 썼어요",
+            "stopped": "{name} 중지됨.",
+            "continueWithPro": "Pro로 계속 · {price}/월",
+            "useMyPlan": "또는 내 요금제 사용:"
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "연결됨",
+            "skipped": "건너뜀",
+            "notReconnected": "다시 연결 안 됨",
+            "notFound": "찾을 수 없음",
+            "stored": "저장됨",
+            "approved": "승인됨",
+            "notNow": "나중에"
+        },
+        "apps": {
+            "title": "앱",
+            "meta": "{total}개 중 {connected}개 연결됨",
+            "insteadOf": "{name} 대신"
+        },
+        "answers": {
+            "title": {
+                "one": "답변",
+                "other": "답변"
+            },
+            "meta": "{total}개 중 {answered}개 답변함"
+        },
+        "keys": {
+            "title": "키",
+            "meta": "{total}개 중 {stored}개 저장됨",
+            "note": "Box에 저장됐어요. 동료는 이름만 볼 수 있어요.",
+            "vaultNote": "Vault에 저장됐어요. Chief of Staff는 이름만 볼 수 있어요."
+        },
+        "approvals": {
+            "title": {
+                "one": "승인",
+                "other": "승인"
+            },
+            "metaBoth": "{approved}건 승인, {declined}건 나중에",
+            "metaApproved": "{approved}건 승인",
+            "metaDeclined": "{declined}건 나중에"
+        },
+        "mcp": {
+            "title": "MCP 서버"
+        },
+        "takeover": {
+            "handedBackOn": "{url}에서 브라우저를 돌려줬어요",
+            "handedBack": "브라우저를 돌려줬어요"
+        },
+        "dismissed": {
+            "service": "앱 설정을 닫았어요",
+            "question": "질문을 건너뛰었어요",
+            "secret": "키 공유를 거절했어요",
+            "mcp": "로그인을 건너뛰었어요",
+            "takeover": "브라우저를 동료에게 맡겼어요",
+            "feature": "요청을 보내지 않음"
+        },
+        "computer": {
+            "status": {
+                "allowed": "허용됨",
+                "always": "항상 허용됨",
+                "denied": "거부됨"
+            },
+            "screen": "화면, 마우스, 키보드"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "현재 실행을 중지할 수 없어요. 실행이 끝나면 메시지가 전송돼요.",
+        "selectModel": "시작하려면 모델을 선택하세요: 아래 모델 메뉴를 여세요.",
+        "emptyTitle": "대화 시작",
+        "emptyDescription": "이 동료에게 메시지 보내기",
+        "runStoppedResponding": "실행이 응답하지 않아요. 다른 메시지를 보내려면 중지하세요.",
+        "continueWhereLeftOff": "멈춘 곳부터 이어서 해 줘요.",
+        "alwaysAllowFailed": "\"묻지 않고 지출\"을 켤 수 없어요. 이번 승인은 예상 금액까지 그대로 유효해요."
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, =1 {{names} 파일은 너무 커서 첨부할 수 없어요.} =2 {{names} 파일은 너무 커서 첨부할 수 없어요.} other {{names} 외 {more}개 파일은 너무 커서 첨부할 수 없어요.}}",
+        "addFiles": "사진 또는 파일 추가",
+        "takeScreenshot": "스크린샷 찍기",
+        "noMatchingFiles": "허용된 형식의 파일이 없어요.",
+        "tooManyFiles": "파일은 최대 {max}개까지 첨부할 수 있어요. {rejected}개는 추가되지 않았어요.",
+        "uploadFiles": "파일 업로드",
+        "dropFiles": "첨부할 파일을 끌어다 놓으세요",
+        "placeholder": "무엇이 궁금한가요?",
+        "stop": "중지",
+        "submit": "보내기"
+    },
+    "spend": {
+        "estimatedTotal": "예상 합계",
+        "creditsUnit": "{count, plural, other {크레딧}}",
+        "creditsLeft": "{amount} {count, plural, other {크레딧}} 남음",
+        "creditsMissing": "{amount} 부족",
+        "notNow": "나중에",
+        "alwaysAllow": "항상 허용",
+        "approveOnce": "한 번 승인",
+        "addCredits": "크레딧 추가",
+        "receipt": {
+            "approvedOnce": "한 번 승인함",
+            "alwaysAllowed": "항상 허용함",
+            "notNow": "나중에",
+            "ofTotal": "/ {amount} {count, plural, other {크레딧}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "<computer></computer>에서 명령 실행",
+        "titleCommands": "<computer></computer>에서 명령 {count}개 실행",
+        "titleScreen": "<computer></computer> 화면 사용",
+        "deny": "거부",
+        "allow": "허용",
+        "alwaysAllow": "{program} 항상 허용",
+        "interpreterWarning": "{program} 프로그램을 항상 허용하면 그 프로그램이 실행하는 모든 코드가 허용돼요",
+        "alwaysFailed": "컴퓨터에 규칙을 저장할 수 없어서 이번만 허용했어요.",
+        "titleFiles": "{count, plural, other {<computer></computer>의 파일 #개 사용}}",
+        "alwaysAllowFolder": "이 폴더 항상 허용",
+        "folderNote": "“항상”을 누르면 {folder}의 모든 파일이 허용돼요",
+        "inFolder": "위치: {folder}"
+    },
+    "computerJob": {
+        "state": {
+            "running": "실행 중",
+            "succeeded": "완료",
+            "failed": "실패",
+            "stopped": "중지됨",
+            "lost": "끊김",
+            "offline": "컴퓨터 오프라인",
+            "gone": "사용할 수 없음"
+        },
+        "stop": "중지",
+        "offlineNote": "컴퓨터에서는 계속 실행 중이에요. 컴퓨터가 다시 연결되면 동료가 결과를 받아요.",
+        "lostNote": "실행 중에 컴퓨터에서 {brand} 앱이 종료됐어요.",
+        "goneNote": "이 작업을 더 이상 읽을 수 없어요. 컴퓨터가 삭제됐거나 작업 정보가 없어요."
+    },
+    "jobEnd": {
+        "label": "<computer>#{handle}</computer>에서 작업 종료",
+        "viewReport": "보고서 보기",
+        "reportTitle": "#{computer} 보고 내용"
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "기능",
+            "bug": "버그",
+            "improvement": "개선"
+        },
+        "today": "<strong>지금 할 수 있는 방법:</strong> {workaround}",
+        "notNow": "나중에",
+        "edit": "편집",
+        "done": "완료",
+        "send": "팀에 보내기",
+        "titleLabel": "제목",
+        "descriptionLabel": "설명",
+        "sent": "{brand} 팀에 보냄: <muted>{title}</muted>",
+        "reviewIt": "검토하기",
+        "sendFailed": "요청을 보낼 수 없어요. 다시 시도하세요."
+    }
+}

@@ -1,0 +1,102 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {{name} 대화 열기} actions {{name} 처리할 일 열기} services {{name} 앱 열기} mcp {{name} MCP 열기} skills {{name} 스킬 열기} data {{name} 데이터베이스 열기} memories {{name} 지식 열기} files {{name} 파일 열기} scheduled {{name} 루틴 열기} triggers {{name} 트리거 열기} other {{name}}}"
+    },
+    "connect": {
+        "added": "{name} 추가됨",
+        "connectedNote": "연결됨, 동료가 사용할 수 있어요",
+        "signInNote": "동료가 쓸 수 있도록 한 번 로그인하세요",
+        "connected": "연결됨",
+        "signingIn": "로그인 중…",
+        "signIn": "로그인",
+        "connectNew": "새 계정",
+        "signInNeeded": "로그인 필요",
+        "unreachable": "연결할 수 없음",
+        "couldNotConnect": "{name} 연결 실패",
+        "notAdded": "추가 안 됨",
+        "customServer": "사용자 지정 MCP 서버",
+        "customServerAt": "사용자 지정 MCP 서버 · {host}",
+        "connecting": "연결 중…",
+        "connect": "연결",
+        "installed": "{name} 설치됨",
+        "availableNextTurn": "다음 차례부터 사용 가능: {tools}"
+    },
+    "event": {
+        "notification": "알림을 보냈어요",
+        "setUp": "{name} 설정 완료",
+        "setupComplete": "설정 완료",
+        "schedules": "{count, plural, other {일정 #개 켜짐}}",
+        "triggers": "{count, plural, other {트리거 #개 켜짐}}",
+        "newBrainPage": "새 브레인 페이지: {title}",
+        "brainChange": "브레인 변경: {title}",
+        "proposedNote": "검토를 위해 제안됐어요. 누군가 수락하기 전까지는 바뀌지 않아요.",
+        "undone": "되돌림: {title}",
+        "undoneNote": "이전 버전으로 돌아왔어요.",
+        "undo": "되돌리기",
+        "undoFailed": "이 변경을 되돌리지 못했어요",
+        "tryAgainShortly": "잠시 후 다시 시도하세요."
+    },
+    "brain": {
+        "saved": "브레인 업데이트: {title}",
+        "created": "새 브레인 페이지: {title}",
+        "deleted": "브레인에서 삭제: {title}",
+        "accepted": "변경 사항 수락: {title}",
+        "acceptedBy": "{name}의 변경 사항 수락: {title}",
+        "dismissed": "변경 사항 거절: {title}",
+        "dismissedBy": "{name}의 변경 사항 거절: {title}",
+        "notes": {
+            "saved": "저장했어요. 모든 동료가 다음 실행부터 읽어요.",
+            "deleted": "이제 어떤 동료도 읽지 않아요. 기록은 보관돼요.",
+            "accepted": "저장했어요. 모든 동료가 다음 실행부터 읽어요.",
+            "dismissed": "페이지는 그대로예요."
+        }
+    },
+    "file": {
+        "open": "{name} 열기",
+        "title": "{count, plural, =0 {파일} one {파일} other {파일 #개}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "기억하는 중",
+        "remembered": "기억함",
+        "failed": "기억하지 못했어요",
+        "retry": "다시 시도",
+        "dismiss": "닫기",
+        "notRemembered": "기억 안 함",
+        "remember": "기억하기",
+        "no": "아니요",
+        "hideDetails": "세부 정보 숨기기",
+        "showDetails": "세부 정보 보기"
+    },
+    "sources": {
+        "count": "{count, plural, other {출처 #개}}"
+    },
+    "table": {
+        "partial": "{total} 중 {shown}"
+    },
+    "published": {
+        "asksPublic": "{coworker}: 링크가 있는 누구나 열 수 있게 해 달라는 요청이에요",
+        "keepPrivate": "비공개 유지",
+        "makePublic": "공개하기",
+        "madePublicByYou": "내가 공개함",
+        "madePublic": "공개됨",
+        "keptFor": "{workspace} 멤버에게만 공개",
+        "unpublished": "게시 취소됨",
+        "copy": "링크 복사",
+        "copied": "복사됨",
+        "open": "열기",
+        "updateFailed": "링크를 업데이트하지 못했어요",
+        "fallbackCoworker": "내 동료",
+        "fallbackWorkspace": "워크스페이스",
+        "access": {
+            "public": "링크가 있는 모든 사람",
+            "workspace": "{workspace} 멤버",
+            "password": "비밀번호를 아는 모든 사람",
+            "invited": "초대한 사람만"
+        }
+    }
+}

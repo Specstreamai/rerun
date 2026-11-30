@@ -1,0 +1,40 @@
+{
+    "contact": "{manager}에 문의",
+    "removeAsk": "멤버 제거는 {manager}에 요청하세요",
+    "templateUnavailable": "이 워크스페이스에서는 사용할 수 없어요",
+    "paused": {
+        "title": "이 워크스페이스는 일시 중지됐어요.",
+        "body": "다시 사용하려면 {manager}에 문의하세요.",
+        "reason": "이 워크스페이스는 일시 중지됐어요. {manager}에 문의하세요.",
+        "coworker": "{manager}에 문의하면 {name}의 작업이 멈춘 지점에서 그대로 이어져요."
+    },
+    "restoring": {
+        "waiting": "이 워크스페이스가 대기열 맨 앞에 있어요.",
+        "failed": "알림을 받았고, 직접 복구하고 있어요."
+    },
+    "credit": {
+        "title": "크레딧",
+        "providedBy": "제공: {manager}",
+        "outTitle": "크레딧 소진",
+        "out": "더 받으려면 {manager}에 문의하세요.",
+        "outOwnPlan": "더 받으려면 {manager}에 문의하거나, 이미 연결된 {plan} 요금제로 실행하세요.",
+        "outOwnAi": "더 받으려면 {manager}에 문의하거나, 내 AI로 동료를 실행하세요.",
+        "usedUp": "크레딧을 모두 썼어요. {manager}에 문의하세요.",
+        "usage": "크레딧 {percent}% 사용",
+        "detailUsedUp": "이 크레딧으로 실행되는 동료는 일시 중지됐어요. 더 받으려면 {manager}에 문의하거나, 계속 일하게 하려면 다른 기본 모델을 고르세요.",
+        "detailIncluded": "제공: {manager}. 키도, 설정할 것도 없어요.",
+        "defaultPick": "크레딧을 모두 써서 자체 모델이 없는 동료가 일시 중지됐어요. {manager}에 문의하거나, 계속 일하게 하려면 다른 모델을 고르세요.",
+        "defaultAdd": "크레딧을 모두 써서 자체 모델이 없는 동료가 일시 중지됐어요. {manager}에 문의하거나, 계속 일하게 하려면 요금제나 API 키를 추가하세요."
+    },
+    "host": {
+        "noAccess": {
+            "title": "접근 권한이 없어요",
+            "body": "{email} 계정은 여기에 워크스페이스가 없어요. {brand}에 초대를 요청하세요.",
+            "bodyUnnamed": "이 계정은 여기에 워크스페이스가 없어요. {brand}에 초대를 요청하세요."
+        },
+        "unavailable": {
+            "title": "지금은 {brand}에 접속할 수 없어요",
+            "body": "나중에 다시 와 주세요."
+        }
+    }
+}

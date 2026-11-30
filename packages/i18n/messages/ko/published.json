@@ -1,0 +1,141 @@
+{
+    "access": {
+        "short": {
+            "public": "공개",
+            "workspace": "워크스페이스",
+            "password": "비밀번호",
+            "invited": "초대"
+        },
+        "hint": {
+            "public": "로그인 필요 없음",
+            "workspace": "로그인한 멤버만",
+            "password": "방문자가 한 번 입력",
+            "invited": "방문자가 이메일 인증"
+        },
+        "label": {
+            "public": "링크가 있는 누구나",
+            "workspace": "{workspace} 멤버",
+            "password": "비밀번호를 아는 누구나",
+            "invited": "초대한 사람만"
+        },
+        "anyoneAt": "{domain} 도메인의 누구나",
+        "workspaceFallback": "워크스페이스"
+    },
+    "gate": {
+        "madeWith": "제작 도구: {brand}",
+        "locked": "{workspace} 페이지, 잠김",
+        "code": "코드",
+        "switchAccount": "계정 전환"
+    },
+    "viewer": {
+        "download": "다운로드",
+        "report": "신고",
+        "updated": "업데이트: {when}",
+        "slides": "{count, plural, other {슬라이드 #장}}",
+        "page": "{page}페이지",
+        "previousSlide": "이전 슬라이드",
+        "nextSlide": "다음 슬라이드"
+    },
+    "csv": {
+        "meta": "{rows, plural, other {#행}}{truncated, select, true {+} other {}} · {columns, plural, other {#열}}",
+        "truncated": "처음 {rows, plural, other {#행}}만 표시돼요. 나머지는 파일을 다운로드하세요."
+    },
+    "row": {
+        "more": "더 보기",
+        "open": "열기",
+        "copyLink": "링크 복사",
+        "shareSettings": "공유 설정",
+        "unpublish": "게시 취소",
+        "unpublishFailed": "게시를 취소하지 못했어요"
+    },
+    "unpublishConfirm": {
+        "title": "{title} 게시를 취소할까요?",
+        "description": "링크를 가진 모든 사람에게서 링크가 즉시 작동하지 않아요.",
+        "confirm": "게시 취소"
+    },
+    "panel": {
+        "emptyTitle": "아직 게시된 항목이 없어요",
+        "emptyDescription": "{agent} 동료가 공유한 페이지, 리포트, 파일이 여기에 표시돼요.",
+        "updated": "업데이트: {when}",
+        "copyLink": "링크 복사"
+    },
+    "list": {
+        "filterAll": "전체 {count}",
+        "emptyTitle": "아직 게시된 항목이 없어요",
+        "emptyDescription": "동료가 공유한 페이지, 리포트, 파일이 여기에 표시돼요.",
+        "fallbackCoworker": "동료"
+    },
+    "chat": {
+        "unpublished": "게시 취소됨",
+        "updateFailed": "링크를 업데이트하지 못했어요",
+        "copy": "복사",
+        "open": "열기",
+        "fallbackCoworker": "내 동료",
+        "asksPublic": "{coworker} 동료가 링크가 있는 누구나 열 수 있게 하려고 해요",
+        "keepPrivate": "비공개 유지",
+        "makePublic": "공개로 전환",
+        "madePublicByYou": "내가 공개로 전환함",
+        "madePublic": "공개로 전환됨",
+        "keptFor": "{workspace} 멤버 전용으로 유지됨"
+    },
+    "share": {
+        "title": "공유",
+        "description": "이 페이지를 열 수 있는 사람과 페이지가 데이터로 할 수 있는 일.",
+        "updateFailed": "링크를 업데이트하지 못했어요",
+        "unpublishFailed": "게시를 취소하지 못했어요",
+        "unpublish": "게시 취소",
+        "publicOff": "{workspace}에서 꺼져 있음",
+        "noEmail": "이 서버는 이메일을 보내지 않아요",
+        "passwordSet": "비밀번호 설정됨",
+        "setPassword": "비밀번호 설정",
+        "password": "비밀번호",
+        "invitePlaceholder": "이메일 또는 @company.com",
+        "invite": "이메일이나 도메인 초대",
+        "removeInvite": "{entry} 삭제",
+        "copyLink": "링크 복사",
+        "copied": "복사했어요",
+        "data": {
+            "title": "실시간 데이터",
+            "empty": "이 페이지는 게시할 때의 내용을 보여 줘요.",
+            "addTable": "테이블 추가",
+            "rows": "{count, plural, other {#행}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "워크스페이스",
+            "grant": {
+                "read": {
+                    "label": "보기 가능",
+                    "hint": "방문자가 행을 실시간으로 봐요"
+                },
+                "write": {
+                    "label": "보기 및 추가 가능",
+                    "hint": "방문자가 행을 추가하고 편집할 수도 있어요"
+                },
+                "off": {
+                    "label": "접근 불가",
+                    "hint": "페이지에서 이 테이블을 볼 수 없어요"
+                }
+            },
+            "publicWrite": "링크가 있는 누구나 이 페이지의 테이블에 행을 추가할 수 있어요.",
+            "updateFailed": "이 페이지의 데이터 권한을 바꾸지 못했어요",
+            "loadFailed": "이 워크스페이스의 테이블을 읽지 못했어요"
+        }
+    },
+    "policy": {
+        "label": "공개 링크",
+        "people": {
+            "title": "사람만 링크를 공개할 수 있음",
+            "hint": "동료는 {workspace} 대상으로 게시하고 공개 전에 물어봐요"
+        },
+        "anyone": {
+            "title": "동료도 링크를 공개할 수 있음",
+            "hint": "동료가 접근 권한을 직접 정해요"
+        },
+        "never": {
+            "title": "공개 링크 없음",
+            "hint": "워크스페이스, 비밀번호, 초대 링크만"
+        },
+        "turnOffTitle": "공개 링크를 끌까요?",
+        "turnOffDescription": "{count, plural, other {저장하면 공개 링크 #개가 {workspace} 멤버 전용으로 바뀌어요.}}",
+        "turnOff": "끄기"
+    }
+}

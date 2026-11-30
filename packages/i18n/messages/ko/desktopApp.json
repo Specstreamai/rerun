@@ -1,0 +1,137 @@
+{
+    "menu": {
+        "app": {
+            "about": "{name} 정보",
+            "hide": "{name} 가리기",
+            "hideOthers": "기타 가리기",
+            "showAll": "모두 보기",
+            "quit": "{name} 종료",
+            "checkForUpdates": "업데이트 확인…",
+            "changeServer": "서버 변경…"
+        },
+        "file": {
+            "title": "파일",
+            "closeWindow": "창 닫기",
+            "newWindow": "새 창"
+        },
+        "edit": {
+            "title": "편집",
+            "undo": "실행 취소",
+            "redo": "다시 실행",
+            "cut": "오려두기",
+            "copy": "복사하기",
+            "paste": "붙여넣기",
+            "pasteAndMatchStyle": "붙여넣기 및 스타일 일치시키기",
+            "delete": "삭제",
+            "selectAll": "모두 선택",
+            "find": "찾기…"
+        },
+        "view": {
+            "title": "보기",
+            "reload": "새로고침",
+            "forceReload": "강제 새로고침",
+            "toggleDevTools": "개발자 도구 토글",
+            "actualSize": "실제 크기",
+            "zoomIn": "확대",
+            "zoomOut": "축소",
+            "toggleFullScreen": "전체 화면 토글"
+        },
+        "window": {
+            "title": "창",
+            "minimize": "최소화",
+            "zoom": "확대/축소",
+            "front": "모두 앞으로 가져오기"
+        },
+        "help": {
+            "title": "도움말",
+            "docs": "문서"
+        }
+    },
+    "offline": {
+        "title": "Rerun에 연결할 수 없어요",
+        "body": "연결 상태를 확인하세요. 앱이 {host}에 자동으로 다시 연결해요.",
+        "unavailable": "지금 {host}에서 응답이 없어요. 앱이 자동으로 다시 시도해요.",
+        "retry": "다시 시도"
+    },
+    "incompatible": {
+        "title": "계속하려면 Rerun을 업데이트하세요",
+        "body": "이 앱 버전은 {host}에 쓰기엔 너무 오래됐어요.",
+        "download": "최신 버전 다운로드",
+        "downloading": "업데이트 다운로드 중… {percent}%",
+        "restart": "재시작해서 업데이트"
+    },
+    "unload": {
+        "message": "이 페이지를 나갈까요?",
+        "detail": "동료가 아직 작업 중이거나 저장하지 않은 파일 변경 사항이 있어요.",
+        "leave": "나가기",
+        "stay": "머무르기"
+    },
+    "find": {
+        "placeholder": "페이지에서 찾기",
+        "matches": "{active}/{total}",
+        "noMatches": "결과 없음",
+        "previous": "이전 결과",
+        "next": "다음 결과",
+        "close": "닫기"
+    },
+    "server": {
+        "title": "서버에 연결",
+        "description": "사용하는 Rerun 서버 주소를 입력하세요.",
+        "label": "서버 주소",
+        "connect": "연결",
+        "invalid": "rerun.example.com 같은 주소를 입력하세요.",
+        "unreachable": "이 주소에서 응답이 없어요.",
+        "notRerun": "이 주소는 Rerun 서버가 아니에요.",
+        "tooOld": "이 서버를 쓰려면 앱 버전 {version} 이상이 필요해요.",
+        "insecure": "이 주소는 암호화되지 않았어요. 서버가 이 컴퓨터에서 실행 중이 아니라면 https://를 사용하세요.",
+        "useRerunCloud": "Rerun Cloud 사용",
+        "cancel": "취소"
+    },
+    "updates": {
+        "upToDate": "최신 버전이에요",
+        "upToDateDetail": "Rerun {version} 버전이 최신이에요.",
+        "failed": "업데이트를 확인할 수 없어요",
+        "readyToInstall": "Rerun {version} 설치 준비 완료",
+        "readyDetail": "업데이트를 마치려면 앱이 재시작돼요.",
+        "restartNow": "지금 재시작",
+        "later": "나중에"
+    },
+    "tray": {
+        "open": "{name} 열기",
+        "waiting": "{count, plural, other {#개가 기다리는 중}}",
+        "openAtLogin": "로그인 시 열기",
+        "stillRunning": "{name} 앱은 여기서 계속 실행돼요. 이 아이콘에서 종료하세요.",
+        "quickAsk": "빠른 질문",
+        "quickAskVoice": "음성 빠른 질문"
+    },
+    "context": {
+        "addToDictionary": "사전에 추가",
+        "openLink": "브라우저에서 링크 열기",
+        "copyLink": "링크 복사",
+        "copyImage": "이미지 복사",
+        "saveImage": "이미지 저장"
+    },
+    "computer": {
+        "defaultName": "내 컴퓨터",
+        "chooseFolder": "동료가 작업할 폴더 선택",
+        "trayOnline": "이 컴퓨터: 온라인",
+        "trayOffline": "이 컴퓨터: 오프라인",
+        "trayPaused": "이 컴퓨터: 일시 중지됨",
+        "trayJobs": "{count, plural, other {이 컴퓨터: 작업 #개 실행 중}}",
+        "pause": "이 컴퓨터에서 동료 일시 중지",
+        "resume": "이 컴퓨터에서 동료 재개",
+        "quitWithJobs": "{count, plural, other {이 컴퓨터에서 동료 작업 #개가 실행 중이에요}}",
+        "quitWithJobsDetail": "Rerun을 종료하면 작업이 멈춰요. 계속 실행하려면 대신 창을 닫으세요.",
+        "quitAnyway": "그래도 종료",
+        "keepRunning": "계속 실행"
+    },
+    "dock": {
+        "collapse": "접기",
+        "expand": "펼치기",
+        "moveLeft": "왼쪽 가장자리로 이동",
+        "moveRight": "오른쪽 가장자리로 이동",
+        "hide": "Dock 숨기기",
+        "hideCoworker": "Dock에서 {name} 숨기기",
+        "showInDock": "Dock에 표시"
+    }
+}

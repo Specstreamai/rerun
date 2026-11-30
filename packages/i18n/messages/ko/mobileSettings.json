@@ -1,0 +1,143 @@
+{
+    "preferences": {
+        "title": "환경설정",
+        "close": "닫기",
+        "yourAccount": "내 계정",
+        "workspace": "워크스페이스",
+        "aiProviders": "AI 제공업체",
+        "appearance": "화면 모드",
+        "appearanceSystem": "시스템",
+        "appearanceLight": "라이트",
+        "appearanceDark": "다크",
+        "coworkers": "동료",
+        "groupRecent": "최근",
+        "groupByBox": "Box별",
+        "openLinksIn": "링크 열기",
+        "linksBrowser": "브라우저",
+        "linksRerun": "Rerun",
+        "language": "언어",
+        "notifications": "알림",
+        "pushOff": "푸시 꺼짐",
+        "support": "지원",
+        "contactSupport": "고객 지원 문의",
+        "privacy": "개인정보처리방침",
+        "terms": "서비스 약관",
+        "about": "정보",
+        "version": "버전",
+        "environment": "환경",
+        "signOut": "로그아웃",
+        "deleteAccount": "계정 삭제",
+        "server": "서버"
+    },
+    "notifications": {
+        "title": "알림",
+        "saveFailed": "저장하지 못했어요",
+        "tryAgainShortly": "잠시 후 다시 시도하세요.",
+        "loadFailed": "설정을 불러오지 못했어요. 잠시 후 다시 시도하세요.",
+        "push": {
+            "label": "푸시 알림",
+            "off": "꺼짐",
+            "turnOn": "켜기",
+            "openSettings": "{platform, select, android {Android 설정 열기} other {iOS 설정 열기}}",
+            "footnote": "{platform, select, android {푸시를 켜기 전에는 아래 알림이 이 휴대폰에 오지 않아요.} other {푸시를 켜기 전에는 아래 알림이 이 iPhone에 오지 않아요.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "동료 메시지",
+                "description": "동료에게 도움이 필요하거나 전할 말이 있을 때"
+            },
+            "silent": {
+                "name": "완료된 작업",
+                "description": "동료가 작업을 끝냈을 때, 소리 없이"
+            },
+            "crew": {
+                "name": "작업 중인 팀",
+                "description": "누가 작업 중이고 누가 응답을 기다리는지, 진행되는 동안 맨 위에 표시돼요."
+            }
+        },
+        "scopeTitle": "알림 받을 항목",
+        "recommended": "추천",
+        "scopes": {
+            "everything": {
+                "label": "모두",
+                "detail": "누가 시작했든 워크스페이스의 모든 실행"
+            },
+            "mine": {
+                "label": "내 실행과 팔로우 중인 항목",
+                "detail": "내가 시작한 실행, 참여 중인 대화, 팔로우하는 동료"
+            },
+            "needed": {
+                "label": "내가 필요할 때만",
+                "detail": "내 실행의 질문, 승인, 오류. 완료된 실행은 알리지 않아요."
+            },
+            "nothing": {
+                "label": "받지 않음",
+                "detail": "받은 편지함을 직접 확인할게요."
+            }
+        },
+        "email": {
+            "label": "이메일",
+            "footnote": "자리를 비운 사이 내가 필요할 때 보내요. 건당 이메일 1통, 하루 최대 3통이에요."
+        },
+        "perCoworker": {
+            "title": "동료별",
+            "add": "동료 추가",
+            "pickTitle": "이 동료의 모든 실행 알림 받기",
+            "cancel": "취소",
+            "empty": "모든 동료가 위의 규칙을 따라요.",
+            "detail": "각 동료의 상세 정보에서도 설정할 수 있어요.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "작업 팔로우 중",
+            "yourSetting": "내 설정"
+        },
+        "accountEmails": {
+            "title": "계정 이메일",
+            "billing": "체험 및 결제",
+            "product": "제품 업데이트"
+        },
+        "modes": {
+            "default": {
+                "label": "기본값",
+                "hint": "내 설정을 따라요."
+            },
+            "everything": {
+                "label": "모든 활동",
+                "hint": "누가 시작했든 모든 실행"
+            },
+            "muted": {
+                "label": "알림 끔",
+                "hint": "알리지 않아요. 보드에는 계속 표시돼요."
+            }
+        },
+        "coworker": {
+            "title": "{name} 알림 받기",
+            "yourSetting": "내 설정",
+            "quotedScope": "“{scope}”",
+            "follow": "예약된 작업 팔로우",
+            "nothingScheduled": "아직 예약된 작업이 없어요.",
+            "scheduled": "예약된 작업 {count}개, 내 실행처럼 알림을 받아요.",
+            "reachYou": "내 실행처럼 알림을 받아요.",
+            "tasksTitle": "예약된 작업",
+            "tasksFailed": "작업을 불러오지 못했어요. 잠시 후 다시 시도하세요.",
+            "taskSwitch": "{name} 알림 받기",
+            "muted": "{name} 알림을 껐어요."
+        },
+        "actions": {
+            "approve": "승인",
+            "deny": "거절",
+            "answer": "답변",
+            "reply": "답장",
+            "open": "열기",
+            "replyPlaceholder": "답변 입력",
+            "send": "보내기"
+        },
+        "receipts": {
+            "approve": "승인했어요. {agent}의 작업이 진행돼요.",
+            "deny": "거절했어요. {agent}의 작업은 진행되지 않아요.",
+            "reply": "보냈어요. {agent}의 작업이 진행돼요.",
+            "failed": "보내지 못함: {reason}",
+            "signedOut": "Rerun을 열어 다시 로그인하세요.",
+            "fallbackAgent": "동료"
+        }
+    }
+}

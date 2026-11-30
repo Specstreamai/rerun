@@ -1,0 +1,88 @@
+{
+    "access": {
+        "boxManage": "이 Box의 관리자나 매니저만 변경할 수 있어요.",
+        "aiProvidersAdminOnly": "관리자만 AI 제공자를 변경할 수 있어요.",
+        "noManagedBox": "동료를 추가하려면 내가 관리하는 Box가 필요해요. {host}에서 만들거나 관리자에게 요청하세요.",
+        "boxesFailed": "Boxes를 불러오지 못했어요. 잠시 후 다시 시도하세요.",
+        "noBoxYet": "이 워크스페이스에는 아직 Box가 없어요. {host}에서 만드세요.",
+        "foremanAdminOnly": "관리자만 Chief of Staff를 변경할 수 있어요."
+    },
+    "page": {
+        "loadFailed": "불러오지 못했어요. 잠시 후 다시 시도하세요."
+    },
+    "details": {
+        "back": "뒤로",
+        "more": "더 보기",
+        "delete": "동료 삭제",
+        "edit": "편집",
+        "files": "파일",
+        "apps": "앱",
+        "routines": "루틴",
+        "computer": "컴퓨터",
+        "notifications": "알림",
+        "working": "작업 중",
+        "idle": "대기 중",
+        "off": "꺼짐",
+        "none": "없음",
+        "appsToConnect": "{count}개 연결 필요",
+        "appsConnected": "{count}개 연결됨",
+        "filesCount": "{count}",
+        "filesTruncated": "{count}+",
+        "routinesOn": "{count}개 켜짐",
+        "renameTitle": "이름 바꾸기",
+        "save": "저장",
+        "renameFailed": "이름을 바꾸지 못했어요",
+        "deleteTitle": "{name} 동료를 삭제할까요?",
+        "deleteMessage": "동료와 데이터가 영구히 삭제돼요. 되돌릴 수 없어요.",
+        "deleteConfirm": "삭제",
+        "deleteFailed": "삭제하지 못했어요"
+    },
+    "apps": {
+        "title": "앱",
+        "status": {
+            "needsSignIn": "로그인 필요",
+            "needsSetup": "설정 필요",
+            "error": "오류"
+        },
+        "connect": "연결",
+        "connectNew": "새 계정",
+        "empty": "아직 앱이 없어요.",
+        "askInChat": "채팅에서 {name}에게 앱 추가를 요청하세요.",
+        "connectFailed": "{name} 연결에 실패했어요"
+    },
+    "files": {
+        "title": "파일",
+        "media": "미디어",
+        "docs": "문서",
+        "earlier": "이전",
+        "thisMonth": "이번 달",
+        "open": "{name} 열기",
+        "fileFallback": "파일",
+        "noMedia": "미디어 없음",
+        "noDocs": "문서 없음",
+        "emptyHint": "{name} 동료가 만든 결과물이 여기에 표시돼요.",
+        "truncated": "최신 파일만 표시돼요. 전체 파일은 웹에서 볼 수 있어요."
+    },
+    "routines": {
+        "title": "루틴",
+        "once": "한 번, {date}",
+        "webhook": "웹훅",
+        "empty": "아직 루틴이 없어요.",
+        "askInChat": "채팅에서 {name}에게 루틴 설정을 요청하세요.",
+        "turnOnFailed": "{name} 루틴을 켜지 못했어요",
+        "turnOffFailed": "{name} 루틴을 끄지 못했어요"
+    },
+    "create": {
+        "title": "새 동료",
+        "nameLabel": "이름",
+        "namePlaceholder": "Scout",
+        "descriptionLabel": "어떤 일을 맡길까요?",
+        "descriptionPlaceholder": "리옹의 마케팅 에이전시를 찾아 각각 첫 이메일 초안을 써 주세요",
+        "descriptionHelp": "첫 번째 작업이에요. 바로 시작해요.",
+        "boxLabel": "Box",
+        "submit": "만들기",
+        "pausedTitle": "{name} 동료가 일시 중지됨",
+        "pausedMessage": "요금제에 남은 동료 자리가 없어요. rerun.build에서 Pro를 시작하면 동료를 무제한으로 쓸 수 있어요.",
+        "failed": "동료를 만들지 못했어요"
+    }
+}

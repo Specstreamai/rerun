@@ -1,0 +1,142 @@
+{
+    "contextMenu": {
+        "newCoworker": "새 동료",
+        "openChat": "대화 열기",
+        "rename": "이름 변경",
+        "settings": "설정",
+        "share": "공유",
+        "duplicate": "복제",
+        "moveToBox": "Box로 이동",
+        "noOtherBox": "관리하는 다른 Box가 없어요",
+        "delete": "삭제",
+        "manageAccess": "접근 권한 관리",
+        "boxAccessAdminOnly": "관리자만 Box 접근 권한을 바꿀 수 있어요",
+        "manageReason": "관리자나 이 Box의 관리자만 할 수 있어요",
+        "untitledBox": "이름 없는 Box",
+        "thisCoworker": "이 동료"
+    },
+    "toolbar": {
+        "placementPrompt": "{name} 동료를 Box에 배치하세요",
+        "placementPromptDefault": "동료를 Box에 배치하세요",
+        "placementProgress": "동료 {current}/{total}",
+        "newCoworker": "새 동료",
+        "template": "템플릿",
+        "create": "만들기",
+        "search": "검색",
+        "unplaced": "미배치 {count}"
+    },
+    "isoBoard": {
+        "boxCta": "{name} 템플릿 둘러보기",
+        "boxCtaFallback": "템플릿 둘러보기",
+        "recruitFirst": "클릭해 첫 동료를 영입하세요",
+        "createBox": "클릭해 Box 만들기",
+        "preparingSandbox": "샌드박스 준비 중…",
+        "settingUpTemplate": "{title} 설정 중…",
+        "settingUpCoworker": "동료 설정 중…",
+        "installTemplate": "클릭해 {title} 설치",
+        "addBoxOnSide": "이쪽에 Box 추가",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "보드 전체",
+            "noBox": "{number}번 Box 없음"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "{name} 알아보는 중",
+        "statusDone": "한눈에 보는 {name}",
+        "found": "{count}개 찾음",
+        "sources": {
+            "website": "웹사이트",
+            "domain": "도메인",
+            "registry": "공공 등록부",
+            "web": "웹"
+        },
+        "teasers": {
+            "profile": "{domain} 읽는 중…",
+            "stack": "{domain} 내부 살펴보는 중…",
+            "dns": "이메일 운영 방식 확인 중…",
+            "registry": "공공 등록부에서 찾는 중…",
+            "site": "{domain}의 모든 페이지 읽는 중…",
+            "search": "웹에서 {name} 검색 중…",
+            "linkedinPerson": "LinkedIn에서 찾는 중…",
+            "linkedinCompany": "LinkedIn에서 {name} 찾는 중…",
+            "googleBusiness": "Google 리뷰 읽는 중…",
+            "catalog": "{domain} 스토어 둘러보는 중…",
+            "synthesis": "모두 종합하는 중…"
+        },
+        "cards": {
+            "identity": {
+                "title": "찾았어요"
+            },
+            "audience": {
+                "title": "고객층"
+            },
+            "tools": {
+                "title": "발견한 도구"
+            },
+            "mail": {
+                "title": "받은편지함",
+                "runsOn": "이메일 서비스: <b>{provider}</b>"
+            },
+            "social": {
+                "title": "활동 채널"
+            },
+            "brand": {
+                "title": "브랜드"
+            },
+            "registry": {
+                "title": "공식 정보",
+                "since": "<b>{year}</b>년부터",
+                "people": "<b>{headcount}</b>명"
+            },
+            "person": {
+                "title": "{firstName} 님이 맞나요?"
+            },
+            "linkedin": {
+                "title": "LinkedIn 페이지",
+                "followers": "팔로워",
+                "team": "팀원"
+            },
+            "reviews": {
+                "title": "고객 리뷰",
+                "count": "Google 리뷰 <n>{count}</n>개"
+            },
+            "products": {
+                "title": "판매 상품"
+            },
+            "competitors": {
+                "title": "경쟁사"
+            },
+            "customers": {
+                "title": "기존 고객"
+            },
+            "brain": {
+                "title": "회사 브레인",
+                "pages": "에이전트가 시작 전에 읽는 {count, plural, other {#페이지}}",
+                "productsAndCompetitors": "+ {products, plural, other {상품 #개}}, {competitors, plural, other {경쟁사 #곳}}",
+                "productsOnly": "+ {products, plural, other {상품 #개}}",
+                "competitorsOnly": "+ {competitors, plural, other {경쟁사 #곳}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "\"{name}\" 동료를 만들었지만 비활성 상태예요",
+        "createdInactiveHint": "요금제에 남은 동료 슬롯이 없어요. 동료 패널에서 활성화하세요.",
+        "addFailed": "이 동료를 추가하지 못했어요",
+        "lookFailed": "이 동료의 모습을 바꾸지 못했어요",
+        "duplicateFailed": "이 동료를 복제하지 못했어요",
+        "importFailed": "이 템플릿을 가져오지 못했어요",
+        "importInterrupted": "가져오기가 중단됐어요",
+        "importInterruptedHint": "다시 가져오기 전에 머신을 확인하세요.",
+        "moveAgentFailed": "이 동료를 옮기지 못했어요",
+        "moveBoxFailed": "이 Box를 옮기지 못했어요",
+        "deleteBoxFailed": "이 Box를 삭제하지 못했어요",
+        "checkConnection": "연결을 확인하고 다시 시도하세요.",
+        "shareLinkGone": "이 공유 링크는 더 이상 사용할 수 없어요",
+        "prepareBoxFailed": "Box를 준비하지 못했어요",
+        "startCoworkerFailed": "동료를 시작하지 못했어요",
+        "placeOutsideBox": "Box 안의 빈자리를 누르세요",
+        "placeOnTakenSpot": "이미 찬 자리예요. 빈자리를 누르세요.",
+        "placeInBox": "{box} 안의 빈자리를 누르세요"
+    }
+}

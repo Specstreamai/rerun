@@ -1,0 +1,520 @@
+{
+    "close": "닫기",
+    "chat": {
+        "actionApproval": {
+            "title": "승인 필요",
+            "previous": "이전 승인",
+            "next": "다음 승인",
+            "decline": "나중에",
+            "explain": "이유 설명",
+            "approve": "승인",
+            "approved": "승인됨"
+        },
+        "alert": {
+            "title": "알림",
+            "markAsRead": "읽음으로 표시"
+        },
+        "approval": {
+            "title": "승인 필요: {label}",
+            "responded": "응답: <b>{choice}</b>",
+            "choices": {
+                "once": "한 번 허용",
+                "session": "이 세션 동안",
+                "always": "항상",
+                "deny": "거부"
+            }
+        },
+        "decline": {
+            "placeholder": "거절 이유(선택)",
+            "back": "뒤로",
+            "confirm": "확인"
+        },
+        "question": {
+            "typeAnswer": "답변 입력…",
+            "somethingElse": "직접 입력",
+            "attachFiles": "파일 첨부",
+            "dropFiles": "파일을 놓아 첨부하세요",
+            "record": "음성으로 답변",
+            "useRecording": "이 녹음 사용",
+            "discardRecording": "녹음 삭제",
+            "selectAll": "해당하는 항목을 모두 선택하세요",
+            "dismiss": "질문 닫기",
+            "skip": "건너뛰기",
+            "submit": "답변 제출",
+            "next": "다음 질문"
+        },
+        "reasoning": {
+            "thinking": "생각 중...",
+            "thoughtFor": "{duration} 동안 생각함",
+            "thought": "생각 완료"
+        },
+        "secret": {
+            "saveFailed": "인증 정보를 저장하지 못했어요",
+            "titleOne": "인증 정보 필요",
+            "titleMany": "인증 정보 필요",
+            "dismiss": "인증 정보 요청 닫기",
+            "storedAs": "{key}에 저장됨",
+            "replacePlaceholder": "이미 저장됨. 바꾸려면 새 값을 입력하세요",
+            "placeholder": "값 붙여 넣기",
+            "whereToFind": "찾는 위치",
+            "storageNote": "엔진에 동료 변수로 저장돼요. 모델에는 절대 전송되지 않아요.",
+            "vaultNote": "워크스페이스의 Vault에 저장돼요. 모델에는 절대 전송되지 않아요.",
+            "skip": "건너뛰기",
+            "saving": "저장 중…",
+            "save": "저장"
+        },
+        "skillProposal": {
+            "remembering": "기억하는 중",
+            "remembered": "기억함",
+            "failed": "기억하지 못했어요",
+            "retry": "다시 시도",
+            "dismiss": "닫기",
+            "notRemembered": "기억하지 않음",
+            "remember": "기억하기",
+            "no": "아니요",
+            "view": "보기",
+            "hideDetails": "자세히 숨기기",
+            "showDetails": "자세히 보기"
+        },
+        "steps": {
+            "previous": "이전 단계",
+            "next": "다음 단계",
+            "goTo": "{step}단계로 이동"
+        },
+        "table": {
+            "boxDatabase": "Box 데이터베이스",
+            "coworkerDatabase": "동료 데이터베이스",
+            "rows": "{count, plural, other {#행}}",
+            "columnsHidden": "일부 열 숨김",
+            "groupedBy": "그룹 기준: {column}",
+            "open": "데이터베이스 열기",
+            "empty": "아직 행이 없어요.",
+            "more": "+ {count}개 더",
+            "rating": "5점 중 {value}점"
+        }
+    },
+    "canvas": {
+        "zoomIn": "확대",
+        "zoomOut": "축소",
+        "recenter": "가운데로",
+        "recenterView": "보기 가운데로"
+    },
+    "consent": {
+        "rejectAll": "모두 거부",
+        "acceptAll": "모두 허용",
+        "region": "쿠키 동의",
+        "title": "쿠키",
+        "short": "분석 쿠키를 사용해요. <policy>쿠키 정책</policy>",
+        "long": "{brand} 이용 방식을 파악하기 위해 분석 쿠키를 사용해요. 로그인, 지원 채팅, 환경설정 저장에 필요한 쿠키는 항상 켜져 있어요. <policy>쿠키 정책</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "프로필 정보",
+                    "description": "사진, 배너, 이름, 활동 방식."
+                },
+                "about": {
+                    "title": "소개",
+                    "description": "활동 지역과 하는 일."
+                },
+                "pricing": {
+                    "title": "요금 및 가능 여부",
+                    "description": "가능 여부와 대략적인 요금."
+                },
+                "expertise": {
+                    "title": "전문 분야",
+                    "description": "다루는 스킬과 언어. 선택 사항이에요."
+                },
+                "links": {
+                    "title": "링크 및 게시",
+                    "description": "링크를 추가한 다음 프로필을 게시하세요."
+                }
+            },
+            "name": "이름",
+            "namePlaceholder": "예: Mira Labs",
+            "email": "이메일",
+            "emailHelper": "비공개예요. Rerun 팀만 볼 수 있어요.",
+            "type": "유형",
+            "location": "지역",
+            "locationPlaceholder": "예: 서울",
+            "bio": "소개",
+            "bioPlaceholder": "무엇을 만들고 누구를 돕는지 알려 주세요.",
+            "availability": "가능 여부",
+            "budget": "예산",
+            "budgetPlaceholder": "범위 선택",
+            "skills": "스킬",
+            "skillsPlaceholder": "스킬 선택",
+            "languages": "언어",
+            "languagesPlaceholder": "언어 선택",
+            "website": "웹사이트",
+            "back": "뒤로",
+            "continue": "계속"
+        },
+        "types": {
+            "studio": {
+                "title": "스튜디오",
+                "description": "고객을 위해 만드는 에이전시나 팀"
+            },
+            "freelancer": {
+                "title": "프리랜서",
+                "description": "혼자 만드는 독립 빌더"
+            },
+            "expert": {
+                "title": "전문가",
+                "description": "조언과 가이드를 제공하는 전문가"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "가능",
+                "hint": "지금 새 일을 받고 있어요"
+            },
+            "soon": {
+                "label": "곧 가능",
+                "hint": "곧 일정이 비어요"
+            },
+            "unavailable": {
+                "label": "불가",
+                "hint": "지금은 일정이 꽉 찼어요"
+            }
+        },
+        "validation": {
+            "nameRequired": "이름을 입력하세요",
+            "nameTooLong": "이름이 너무 길어요",
+            "nameInvalid": "이름에 < 또는 >를 넣을 수 없어요",
+            "emailRequired": "이메일을 입력하세요",
+            "emailInvalid": "올바르지 않은 이메일",
+            "bioTooLong": "소개가 너무 길어요",
+            "budgetInvalid": "올바르지 않은 예산",
+            "skillInvalid": "올바르지 않은 스킬",
+            "languageInvalid": "올바르지 않은 언어"
+        },
+        "images": {
+            "title": "사진 및 배너",
+            "drop": "놓기",
+            "dropBanner": "배너를 여기에 놓으세요",
+            "dropPhoto": "사진을 여기에 놓으세요",
+            "upload": "업로드",
+            "uploading": "업로드 중…",
+            "changeBanner": "배너 변경",
+            "uploadPhoto": "사진 업로드",
+            "remove": "삭제",
+            "notAnImage": "이미지 파일을 선택하세요."
+        },
+        "card": {
+            "location": "지역",
+            "status": "유형",
+            "links": "링크",
+            "namePlaceholder": "이름",
+            "rolePlaceholder": "Rerun Expert"
+        },
+        "preview": {
+            "hire": "의뢰"
+        },
+        "skills": {
+            "agentDesign": "에이전트 설계",
+            "workflowAutomation": "워크플로 자동화",
+            "ragKnowledgeBases": "RAG 및 지식 베이스",
+            "integrationsApis": "통합 및 API",
+            "mcpServers": "MCP 서버",
+            "promptEngineering": "프롬프트 엔지니어링",
+            "dataPipelines": "데이터 파이프라인",
+            "chatbotsSupport": "챗봇 및 고객 지원",
+            "voiceAgents": "음성 에이전트",
+            "leadGenOutreach": "리드 발굴 및 아웃리치",
+            "crmAutomation": "CRM 자동화",
+            "webScraping": "웹 스크래핑",
+            "ecommerceAutomation": "이커머스 자동화",
+            "analyticsReporting": "분석 및 리포팅",
+            "fineTuning": "파인튜닝",
+            "noCodeAutomation": "노코드 자동화"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Chief of Staff에게 묻기",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "워크스페이스에 대해 무엇이든 물어보세요",
+            "description": "Chief of Staff가 함께 동료를 만들고 운영해요"
+        },
+        "header": {
+            "closeChat": "대화 닫기",
+            "resize": "대화창 크기 조절"
+        },
+        "tabs": {
+            "assistant": "질문",
+            "tasks": "작업",
+            "routines": "루틴",
+            "card": "카드"
+        },
+        "periods": {
+            "running": "실행 중",
+            "morning": "오늘 아침",
+            "afternoon": "오늘 오후",
+            "tonight": "오늘 밤",
+            "tomorrow": "내일",
+            "week": "이번 주",
+            "later": "나중에",
+            "paused": "일시 중지됨"
+        },
+        "routines": {
+            "setupFirst": "먼저 설정을 마치세요",
+            "pause": "{name} 일시 중지",
+            "resume": "{name} 다시 시작",
+            "nameLabel": "루틴 이름",
+            "runningJustNow": "실행 중 · 1분 미만",
+            "runningMinutes": "실행 중 · {minutes}분",
+            "runningHours": "실행 중 · {hours}시간",
+            "startsNow": "지금 시작",
+            "startsInMinutes": "{minutes}분 후 시작",
+            "startsInHours": "{hours}시간 후 시작"
+        },
+        "agentPicker": {
+            "openTab": "{name}의 {tab} 열기"
+        }
+    },
+    "forms": {
+        "optional": "선택",
+        "hidePassword": "비밀번호 숨기기",
+        "showPassword": "비밀번호 보기",
+        "select": "선택…",
+        "search": "입력해 검색…",
+        "noResults": "결과 없음",
+        "dropFile": "파일을 여기에 놓으세요",
+        "remove": "{item} 삭제"
+    },
+    "primitives": {
+        "loading": "불러오는 중",
+        "scrollLeft": "왼쪽으로 스크롤",
+        "scrollRight": "오른쪽으로 스크롤",
+        "carousel": {
+            "previous": "이전 {label}",
+            "next": "다음 {label}",
+            "goTo": "{label} {index}번으로 이동"
+        }
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "횟수",
+            "totalTokens": "전체 토큰",
+            "inputTokens": "입력 토큰",
+            "outputTokens": "출력 토큰",
+            "cachedInputTokens": "캐시된 토큰",
+            "reasoningTokens": "추론 토큰",
+            "cost": "비용",
+            "avgDurationMs": "평균 소요 시간",
+            "errorCount": "오류",
+            "errorRate": "오류율"
+        },
+        "live": "실시간",
+        "runStatus": {
+            "running": "실행 중",
+            "done": "완료",
+            "error": "오류",
+            "cancelled": "취소됨"
+        },
+        "runs": {
+            "emptyTitle": "아직 실행이 없어요",
+            "emptyDescription": "동료의 모든 실행이 여기에 기록돼요",
+            "steps": "{count, plural, other {#단계}}",
+            "tokens": "{tokens} 토큰"
+        },
+        "agentStatus": {
+            "idle": "대기",
+            "working": "작업 중",
+            "error": "오류",
+            "waiting_human": "사람 응답 대기 중",
+            "offline": "오프라인",
+            "empty": "표시할 동료가 없어요."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "실행 {count}회",
+                "runSteps": "실행 단계 {count}개",
+                "toolCalls": "도구 호출 {count}회",
+                "sessions": "세션 {count}개"
+            },
+            "other": "기타",
+            "loading": "불러오는 중...",
+            "noData": "이 기간에는 데이터가 없어요."
+        },
+        "usage": {
+            "input": "입력",
+            "output": "출력",
+            "cached": "캐시됨",
+            "cost": "비용",
+            "tokens": "토큰",
+            "totalCost": "총비용",
+            "totalTokens": "전체 토큰",
+            "runs": "{count, plural, other {실행 #회}}",
+            "noUsage": "이 기간에는 사용량이 없어요."
+        }
+    },
+    "inbox": {
+        "title": "알림",
+        "resize": "알림 크기 조절",
+        "close": "알림 닫기",
+        "preferences": "환경설정",
+        "preferencesUnavailable": "여기서는 환경설정을 쓸 수 없어요",
+        "markAllRead": "모두 읽음으로 표시",
+        "nothingToMark": "읽음으로 표시할 항목이 없어요",
+        "markRead": "읽음으로 표시",
+        "noUpdates": "새 소식 없음",
+        "pillLabel": "알림: {summary}",
+        "pillLabelEmpty": "알림: 새 소식 없음",
+        "needsYouRow": "확인 필요",
+        "needsYouCount": "{count, plural, other {확인 필요 #건}}",
+        "doneCount": "{count, plural, other {완료 #건}}",
+        "needsYouRich": "{count, plural, other {확인 필요 <b>#</b>건}}",
+        "doneRich": "{count, plural, other {완료 <b>#</b>건}}",
+        "newUpdates": "{count, plural, other {새 소식 <b>#</b>건}}",
+        "running": "{count, plural, other {작업 <n>#</n>개 실행 중}}",
+        "empty": {
+            "title": "처리할 일이 없어요",
+            "description": "동료에게 도움이 필요하거나 작업을 마치면 여기에 표시돼요."
+        },
+        "sections": {
+            "needsYou": "확인 필요",
+            "headsUps": "알아 둘 일",
+            "errors": "오류",
+            "done": "완료"
+        },
+        "sentences": {
+            "awaiting_question": "{agent}에게서 질문이 왔어요",
+            "awaiting_approval": "{agent}에게 승인이 필요해요",
+            "awaiting_connector": "{agent}에게 앱 연결이 필요해요",
+            "waiting_human": "{agent} 동료가 응답을 기다리고 있어요",
+            "awaiting_ack": "{agent}에게서 확인 요청이 왔어요",
+            "error": "{agent}에서 오류가 발생했어요",
+            "done": "{agent} 실행 완료"
+        }
+    },
+    "richText": {
+        "bold": "굵게",
+        "italic": "기울임꼴",
+        "heading": "제목",
+        "subheading": "부제목",
+        "bulletList": "글머리 기호 목록",
+        "numberedList": "번호 목록",
+        "quote": "인용",
+        "inlineCode": "인라인 코드",
+        "codeBlock": "코드 블록",
+        "link": "링크",
+        "linkPrompt": "링크 URL"
+    },
+    "theme": {
+        "label": "테마",
+        "options": {
+            "system": "시스템",
+            "light": "라이트",
+            "dark": "다크"
+        }
+    },
+    "newAgent": {
+        "create": "{name} 만들기",
+        "createCoworker": "동료 만들기",
+        "apps": "앱",
+        "pickedApps": "앱: {apps}",
+        "or": "또는",
+        "browseTemplates": "템플릿 둘러보기",
+        "job": {
+            "placeholder": "팀원에게 설명하듯 할 일을 적어 주세요.",
+            "label": "새 동료에게 어떤 일을 맡길까요?"
+        },
+        "name": {
+            "placeholder": "동료 이름 정하기",
+            "label": "동료 이름"
+        },
+        "forYou": {
+            "heading": "또는 나를 위한 추천에서 시작하세요",
+            "closeToIdea": "내 아이디어와 비슷한 동료",
+            "otherIdeas": "다른 아이디어"
+        },
+        "appsPicker": {
+            "search": "앱 검색",
+            "all": "전체",
+            "empty": "그런 이름의 앱이 없어요.",
+            "limit": "처음에는 앱을 최대 {max}개까지 고를 수 있어요. 나중에 에이전트가 더 연결할 수 있어요.",
+            "categories": {
+                "payments": "결제",
+                "ecommerce": "이커머스",
+                "crm": "CRM",
+                "marketing": "마케팅",
+                "seo": "SEO",
+                "analytics": "분석",
+                "dev": "개발자",
+                "productivity": "생산성",
+                "other": "기타"
+            }
+        },
+        "schedule": {
+            "button": "일정",
+            "readFromDescription": "설명에서 읽어 왔어요",
+            "onASchedule": "일정에 따라",
+            "custom": "직접 설정",
+            "noSchedule": "일정 없음",
+            "onDemand": "요청할 때만",
+            "timeOfDay": "시간",
+            "presets": {
+                "weekday": {
+                    "label": "평일 매일 9:00",
+                    "detail": "월요일~금요일"
+                },
+                "monday": {
+                    "label": "매주 월요일 9:00",
+                    "detail": "주 1회"
+                }
+            },
+            "everyDay": "매일 {time}",
+            "everyWeekday": "평일 매일 {time}",
+            "everyDays": "매주 {days} {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "동료 보드",
+        "addBlock": "이쪽에 블록 추가",
+        "status": {
+            "idle": "대기",
+            "working": "작업 중",
+            "error": "오류",
+            "offline": "오프라인",
+            "waiting_human": "내 응답 대기 중",
+            "disabled": "비활성",
+            "paused": "일시 중지됨",
+            "restoring": "복원 중"
+        },
+        "countdown": {
+            "seconds": "{count}초",
+            "minutes": "{count}분",
+            "hours": "{count}시간",
+            "days": "{count}일"
+        },
+        "untitledBox": "이름 없는 Box",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} other {, 처리할 일 #건}}{results, plural, =0 {} other {, 새 결과 #건}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "실행 중",
+            "approval": "확인 필요",
+            "success": "완료",
+            "done": "완료"
+        },
+        "approve": "승인",
+        "edit": "편집"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "마케팅",
+            "sales": "영업",
+            "ops": "운영"
+        },
+        "roles": {
+            "headOfGrowth": "그로스 책임자",
+            "accountExecutive": "영업 담당자",
+            "operationsSpecialist": "운영 담당자"
+        }
+    }
+}

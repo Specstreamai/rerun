@@ -1,0 +1,43 @@
+{
+    "group": {
+        "steps": "{count, plural, other {#단계}}",
+        "stepsWithFailures": "{count, plural, other {#단계}}, {failed}개 실패",
+        "failed": "{failed}개 실패"
+    },
+    "tool": {
+        "input": "입력",
+        "error": "오류",
+        "output": "출력",
+        "completedInMs": "{ms}ms 만에 완료",
+        "completedInSeconds": "{seconds}초 만에 완료"
+    },
+    "reasoning": {
+        "thinking": "생각하는 중...",
+        "thought": "생각"
+    },
+    "compaction": {
+        "running": "컨텍스트 압축 중…",
+        "failed": "컨텍스트 압축 실패",
+        "done": "컨텍스트 압축 완료",
+        "summarized": "이전 메시지 {count}개 요약됨",
+        "recovered": "토큰 약 {count}개 확보"
+    },
+    "subRun": {
+        "failures": "{count, plural, other {#개 실패}}",
+        "idle": "{minutes}분 동안 대기",
+        "stop": "이 작업 중지",
+        "failed": "실패",
+        "stopped": "중지됨, 진행한 작업은 유지",
+        "stoppedWithRun": "실행과 함께 중지됨",
+        "earlier": "이전 {count}개 더",
+        "verbs": {
+            "web_search": "{summary} 검색 중",
+            "web_fetch": "{summary} 읽는 중",
+            "browser_navigate": "{summary} 탐색 중",
+            "shell_exec": "{summary} 실행 중",
+            "fs_read": "{summary} 읽는 중",
+            "fs_write": "{summary} 쓰는 중",
+            "fs_edit": "{summary} 편집 중"
+        }
+    }
+}

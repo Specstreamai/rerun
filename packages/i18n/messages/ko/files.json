@@ -1,0 +1,97 @@
+{
+    "detail": {
+        "readOnly": "읽기 전용 파일이에요",
+        "stillLoading": "파일을 불러오는 중이에요",
+        "previousFile": "이전 파일",
+        "nextFile": "다음 파일",
+        "editNotText": "여기서는 텍스트 파일만 편집할 수 있어요.",
+        "editTruncated": "이 파일은 {limit}자를 넘어서 여기서 편집할 수 없어요. 다운로드하거나 동료에게 편집을 요청하세요.",
+        "editBinary": "텍스트 파일이 아니라서 여기서 편집하면 파일이 손상돼요."
+    },
+    "actions": {
+        "truncated": "일부만 표시",
+        "edit": "편집",
+        "download": "다운로드",
+        "deleteFile": "파일 삭제"
+    },
+    "delete": {
+        "title": "{name} 항목을 삭제할까요?",
+        "file": "머신에서 파일이 삭제돼요. 되돌릴 수 없어요.",
+        "folder": "머신에서 폴더와 그 안의 모든 항목이 삭제돼요. 되돌릴 수 없어요."
+    },
+    "editor": {
+        "unsaved": "저장 안 됨",
+        "cancel": "취소",
+        "noChanges": "저장할 변경 사항이 없어요",
+        "save": "변경 사항 저장",
+        "conflictTitle": "Box에서 {name} 파일이 변경되었어요",
+        "conflictDescription": "파일을 연 뒤에 다른 사람이나 동료가 이 파일을 수정했어요. 지금 저장하면 그 버전이 내 버전으로 바뀌어요.",
+        "overwrite": "덮어쓰기",
+        "keepTheirs": "상대 버전 유지",
+        "discardTitle": "변경 사항을 버릴까요?",
+        "discardDescription": "{name} 파일의 수정 내용이 아직 저장되지 않았어요. 편집기를 닫으면 사라져요.",
+        "discard": "변경 사항 버리기",
+        "keepEditing": "계속 편집"
+    },
+    "preview": {
+        "noPreview": "이 파일 형식은 미리보기를 지원하지 않아요",
+        "download": "다운로드",
+        "readFailed": "이 파일을 읽을 수 없어요",
+        "showSource": "소스 보기",
+        "showRendered": "페이지로 보기"
+    },
+    "publish": {
+        "publish": "게시",
+        "publishPublicly": "공개 게시",
+        "publishedLink": "게시된 링크",
+        "publicLink": "공개 링크",
+        "open": "열기",
+        "openPublicLink": "공개 링크 열기",
+        "copyLink": "링크 복사",
+        "copyPublicLink": "공개 링크 복사",
+        "shareSettings": "공유 설정",
+        "unpublish": "게시 취소",
+        "unshare": "공유 중지",
+        "unpublishTitle": "{name} 게시를 취소할까요?",
+        "unshareTitle": "{name} 공유를 중지할까요?",
+        "unpublishDescription": "링크를 가진 모든 사람에게 링크가 즉시 작동하지 않아요.",
+        "unshareDescription": "공개 링크가 즉시 작동하지 않아요. 링크를 가진 사람은 404 오류를 보게 돼요."
+    },
+    "empty": {
+        "title": "빈 폴더",
+        "goUp": "상위 폴더로"
+    },
+    "grid": {
+        "parentDirectory": "상위 폴더",
+        "openFolder": "폴더 열기",
+        "open": "열기",
+        "download": "다운로드",
+        "rename": "이름 바꾸기",
+        "delete": "삭제",
+        "published": "게시됨"
+    },
+    "list": {
+        "newName": "새 이름",
+        "dropHere": "업로드할 파일이나 폴더를 여기에 끌어다 놓으세요",
+        "name": "이름",
+        "size": "크기",
+        "type": "유형",
+        "empty": "아직 아무것도 없어요. 동료가 워크스페이스 전체를 위해 다운로드하거나 만들거나 수정한 파일, 그리고 이 페이지에 끌어다 놓은 파일이 이 폴더에 저장돼요.",
+        "actionsFor": "{name} 작업",
+        "folder": "폴더",
+        "file": "파일"
+    },
+    "uploadOutcome": {
+        "allFailed": "업로드 실패",
+        "someFailed": "{total, plural, other {파일 #개}} 중 {failed}개 업로드 실패",
+        "uploaded": "{count, plural, other {파일 #개}} 업로드됨",
+        "sessionExpired": "세션이 만료되었어요. 페이지를 새로고침하고 다시 시도하세요.",
+        "tooLarge": "파일이 너무 커서 업로드할 수 없어요.",
+        "retryLater": "업로드에 실패했어요. 잠시 후 다시 시도하세요.",
+        "networkFailed": "업로드에 실패했어요. 연결을 확인하고 다시 시도하세요.",
+        "oversized": "{names}{more, plural, =0 {} other { 외 #개}}: {count, plural, other {파일 #개가}} {limit}MB 제한을 넘어요.",
+        "machineUpdating": "이 워크스페이스의 머신이 업데이트 중이었어요. 업로드를 다시 시도하세요.",
+        "engineUpdateNeeded": "이 워크스페이스의 머신은 {limit}MB가 넘는 파일을 받으려면 엔진 업데이트가 필요해요. 자동으로 업데이트되니 몇 분 후 다시 시도하세요.",
+        "machineUnreachable": "{name} 파일을 업로드하지 못했어요. 머신에 연결할 수 없는 것 같아요."
+    }
+}

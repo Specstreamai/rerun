@@ -1,0 +1,31 @@
+{
+    "settings": {
+        "coworkersLanguage": "동료 언어",
+        "coworkersLanguageHint": "동료가 일정이나 트리거로 혼자 일할 때 쓰는 언어예요.",
+        "fallbackName": "워크스페이스",
+        "adminOnly": "관리자만 워크스페이스 설정을 변경할 수 있어요",
+        "nameRequired": "이름을 입력하세요",
+        "nameTooLong": "{max}자 미만으로 입력하세요",
+        "title": "워크스페이스 설정",
+        "description": "팀과 초대장에 표시되는 워크스페이스 이름과 로고예요.",
+        "uploadLogo": "로고 업로드",
+        "name": "이름",
+        "namePlaceholder": "예: Acme Inc.",
+        "logoLink": "웹사이트나 링크에서 로고 가져오기",
+        "noLogoFound": "이 주소에서 로고를 찾지 못했어요",
+        "pickIllustration": "또는 일러스트 선택",
+        "showLess": "간단히 보기",
+        "showAll": "{count}개 모두 보기",
+        "illustrationOption": "일러스트 {number}"
+    },
+    "access": {
+        "paused": "먼저 구독해서 워크스페이스를 복원하세요",
+        "restoring": "워크스페이스가 복원되면 사용할 수 있어요",
+        "paymentFailed": "먼저 결제 정보를 업데이트해서 워크스페이스를 복원하세요",
+        "sandboxArchived": "샌드박스가 다시 활성화되면 사용할 수 있어요",
+        "sandboxNone": "전문가 샌드박스에는 이 항목이 따로 없어요",
+        "adminsOnly": "관리자 전용",
+        "apiNotIncluded": "AppSumo 등급에 포함되지 않아요",
+        "sandboxSingleBox": "샌드박스에는 Box가 하나뿐이에요"
+    }
+}

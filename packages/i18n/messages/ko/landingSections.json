@@ -1,0 +1,588 @@
+{
+    "jobs": {
+        "bookkeeper": "회계 담당",
+        "executiveAssistant": "비서",
+        "contentMarketer": "콘텐츠 마케터",
+        "outreach": "아웃리치",
+        "sdr": "SDR",
+        "customerSupport": "고객 지원",
+        "seoWriter": "SEO 작가",
+        "cashController": "자금 관리",
+        "officeManager": "사무 관리",
+        "salesRep": "영업 담당",
+        "socialManager": "SNS 관리",
+        "newsletterWriter": "뉴스레터 작가"
+    },
+    "heroSuggestions": {
+        "leads": {
+            "title": "리드 수집",
+            "description": "매일 아침 새 리드 목록을 드려요.",
+            "name": "리드 탐색",
+            "kickoff": "매일 아침 새 리드를 찾아 내 목록에 추가해 주세요"
+        },
+        "ads": {
+            "title": "광고와 매출",
+            "description": "내 수치를 보고 줄일 것과 늘릴 것을 알려 드려요.",
+            "name": "광고 모니터",
+            "kickoff": "광고비와 매출을 지켜보고 줄일 것을 알려 주세요"
+        },
+        "inbound": {
+            "title": "인바운드 응대",
+            "description": "관심이 식기 전에 새 리드에 답해요.",
+            "name": "리드 응대",
+            "kickoff": "새 리드에 몇 시간이 아니라 몇 분 안에 답해 주세요"
+        },
+        "seo": {
+            "title": "SEO 작가",
+            "description": "매주 글 하나를 조사하고 써서 게시해요.",
+            "name": "SEO 작가",
+            "kickoff": "매주 월요일 글을 하나 써서 게시해 주세요"
+        }
+    },
+    "boards": {
+        "crew": {
+            "label": "워크스페이스",
+            "invite": "팀원 초대"
+        }
+    },
+    "plan": {
+        "cards": {
+            "model": {
+                "title": "원하는 모델 사용",
+                "body": "내 Claude나 ChatGPT 구독, API 키, 또는 포함된 Rerun 크레딧을 연결하세요."
+            },
+            "team": {
+                "title": "팀을 위해 만들었어요",
+                "body": "추가 비용 없이 팀 전체를 무료로 초대하세요."
+            },
+            "runs": {
+                "title": "작업 예약과 트리거",
+                "body": "매일 아침, 매주 월요일, 또는 앱이 호출할 때."
+            }
+        },
+        "machine": {
+            "connected": "연결됨",
+            "usage": "세션 23% 사용, 2시간 후 초기화",
+            "subscriptions": "내 구독",
+            "keys": "내 API 키"
+        },
+        "sources": {
+            "claude": {
+                "name": "Claude Pro 또는 Max",
+                "hint": "Claude 계정으로 로그인함"
+            },
+            "chatgpt": {
+                "name": "ChatGPT Plus 또는 Pro",
+                "hint": "ChatGPT 계정으로 로그인함"
+            },
+            "anthropic": {
+                "name": "Anthropic",
+                "hint": "Claude 모델, 토큰당 과금"
+            },
+            "openai": {
+                "name": "OpenAI",
+                "hint": "GPT 모델, 토큰당 과금"
+            },
+            "google": {
+                "name": "Google",
+                "hint": "Gemini 모델, 토큰당 과금"
+            },
+            "openrouter": {
+                "name": "OpenRouter",
+                "hint": "키 하나로 모든 모델 사용"
+            }
+        },
+        "composer": "두바이 물류 회사의 CFO 30명을 찾아 주세요.",
+        "members": {
+            "title": "멤버",
+            "lead": "팀원을 초대해 이 워크스페이스에서 함께 일하세요.",
+            "field": "이메일로 초대",
+            "action": "초대",
+            "owner": "소유자",
+            "pending": "대기 중"
+        },
+        "routines": {
+            "title": "루틴",
+            "action": "새로 만들기",
+            "items": {
+                "invoices": {
+                    "name": "미수금 청구서 독촉",
+                    "when": "평일 매일 07:00 · Europe/Paris",
+                    "badge": "34분 후"
+                },
+                "payment": {
+                    "name": "결제 실패 알림",
+                    "when": "Stripe가 웹훅을 호출할 때",
+                    "badge": "대기 중"
+                },
+                "drafts": {
+                    "name": "오늘의 초안 3개 게시",
+                    "when": "매일 11:30",
+                    "badge": "11:30"
+                },
+                "welcome": {
+                    "name": "새 고객 환영",
+                    "when": "CRM이 웹훅을 호출할 때",
+                    "badge": "대기 중"
+                },
+                "ranking": {
+                    "name": "주간 순위 보고서",
+                    "when": "매주 금요일 09:00",
+                    "badge": "금 09:00"
+                },
+                "close": {
+                    "name": "월 마감",
+                    "when": "매월 마지막 날 18:00",
+                    "badge": "10/31"
+                }
+            }
+        },
+        "schedule": {
+            "repeat": "반복",
+            "every": "평일 매일",
+            "hook": "웹훅 URL",
+            "next": "다음 실행: 오늘 07:00",
+            "save": "저장"
+        },
+        "bring": {
+            "title": "이미 결제한 AI를 그대로",
+            "body": "이미 쓰고 있는 <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude>, <opencode>OpenCode</opencode> 요금제나 내 API 키, 또는 포함된 Rerun 크레딧을 연결하세요."
+        }
+    },
+    "steps": {
+        "label": "시작하는 방법",
+        "title": "간단한 세 단계로 <br></br>무료로 시작하세요.",
+        "items": {
+            "connect": {
+                "title": "이미 결제한 AI 연결",
+                "body": "Claude나 ChatGPT 계정에 한 번 로그인하면 돼요. 또는 키나 요금제에 포함된 크레딧을 쓰세요."
+            },
+            "hire": {
+                "title": "동료 채용",
+                "body": "준비된 동료 중 하나를 골라 질문에 답하세요. 또는 할 일을 한 문장으로 설명하세요."
+            },
+            "run": {
+                "title": "동료가 일을 끝내요",
+                "body": "일정에 따라, 트리거로, 또는 필요할 때, 동료에게 맡길 모든 일을 처리해요."
+            }
+        },
+        "rail": {
+            "board": "보드",
+            "hire": "새 동료",
+            "inbox": "받은편지함",
+            "brain": "브레인",
+            "providers": "AI 제공자"
+        },
+        "connect": {
+            "label": "AI 제공자",
+            "description": "동료가 사용하는 요금제와 API 키예요.",
+            "subscriptions": "내 구독",
+            "keys": "내 API 키",
+            "ready": "준비됨",
+            "connect": "연결",
+            "connecting": "연결 중",
+            "sources": {
+                "chatgpt": {
+                    "name": "ChatGPT 요금제",
+                    "summary": "내 구독으로 쓰는 Codex."
+                },
+                "claude": {
+                    "name": "Claude 요금제",
+                    "summary": "내 구독으로 쓰는 Claude Code."
+                },
+                "google": {
+                    "name": "Google API 키",
+                    "summary": "Gemini 모델, 토큰당 과금."
+                },
+                "openrouter": {
+                    "name": "OpenRouter API 키",
+                    "summary": "키 하나로 모든 모델 사용."
+                },
+                "anthropic": {
+                    "name": "Anthropic API 키",
+                    "summary": "Claude 모델, 토큰당 과금."
+                }
+            }
+        },
+        "hire": {
+            "label": "새 동료",
+            "description": "할 일을 설명하거나 추천된 동료로 시작하세요.",
+            "job": "미수금 청구서를 모두 독촉하고, 월요일에 결과를 알려 주세요.",
+            "mark": "월요일에",
+            "schedule": "매주 월요일",
+            "title": "새 동료에게 어떤 일을 맡길까요?",
+            "titleNamed": "{name}에게 어떤 일을 맡길까요?"
+        },
+        "board": {
+            "box": "운영",
+            "beats": {
+                "chased": "월 7:00. 청구서 3건 독촉함",
+                "drafted": "Acme 메일 도착. 답장 초안 작성함",
+                "closed": "Acme 입금. 청구서 마감함",
+                "followUp": "요청대로 후속 메일 보냄"
+            }
+        }
+    },
+    "layer": {
+        "eyebrows": {
+            "live": "내 워크스페이스",
+            "gains": "내 워크스페이스",
+            "week": "평범한 한 주",
+            "anatomy": "동료란 무엇인가요",
+            "jobs": "아직도 손으로 하는 일",
+            "steps": "시작하는 방법",
+            "cloud": "맡길 수 있는 일"
+        },
+        "gainTitles": {
+            "tidy": {
+                "lead": "회사 전체가",
+                "mid": "정리돼요."
+            },
+            "organized": {
+                "lead": "회사 전체가",
+                "mid": "정리돼요.",
+                "tail": "그리고 그 상태가 저절로 유지돼요."
+            },
+            "never": {
+                "lead": "이제 비즈니스 정리에",
+                "mid": "한 시간도",
+                "tail": "더 쓰지 마세요."
+            },
+            "once": {
+                "lead": "비즈니스 정리는",
+                "mid": "한 번이면 돼요.",
+                "tail": "다시는 흐트러지지 않아요."
+            },
+            "board": {
+                "lead": "한눈에",
+                "mid": "보이는 비즈니스,",
+                "tail": "뒤적여야 하는 폴더가 아니라요."
+            },
+            "mess": {
+                "lead": "동료",
+                "mid": "스무 명.",
+                "tail": "뒷정리할 일은 하나도 없어요."
+            },
+            "files": {
+                "lead": "모든 것이",
+                "mid": "제자리에,",
+                "tail": "직접 정리한 건 하나도 없는데도요."
+            },
+            "brief": {
+                "lead": "워크스페이스는",
+                "mid": "한 번만 설정하세요.",
+                "tail": "동료에게 같은 설명을 두 번 할 필요가 없어요."
+            },
+            "workspace": {
+                "lead": "내 비즈니스를",
+                "mid": "잘 아는",
+                "tail": "워크스페이스."
+            },
+            "concretely": {
+                "lead": "Rerun은",
+                "mid": "실제로",
+                "tail": "내 비즈니스에 무엇을 해 줄까요?"
+            },
+            "needs": {
+                "lead": "Rerun은",
+                "mid": "비즈니스에 필요한",
+                "tail": "모든 것이에요."
+            }
+        },
+        "boxes": {
+            "marketing": "마케팅",
+            "sales": "영업",
+            "finance": "재무",
+            "admin": "관리",
+            "support": "고객 지원"
+        },
+        "says": {
+            "posts": "이번 주 게시물 6개 예약됨",
+            "founders": "오늘 창업자 40명에게 메일 보냄",
+            "invoices": "연체 청구서 3건 독촉 중",
+            "emails": "새 메일 41통 분류 중",
+            "demos": "이번 주 데모 12건 예약됨",
+            "inbox": "받은편지함 0건"
+        },
+        "live": {
+            "tablist": "워크스페이스 단계",
+            "steps": {
+                "boxes": {
+                    "tab": "Boxes",
+                    "title": "업무를 Boxes로 정리하세요",
+                    "body": "마케팅, 영업, 재무, 관리. 부서, 고객, 프로젝트마다 Box 하나씩."
+                },
+                "coworkers": {
+                    "tab": "동료",
+                    "title": "필요한 동료를 채용하세요",
+                    "body": "아웃리치, 회계, 고객 지원: 동료마다 자기 Box에 들어가 고유한 메모리와 앱을 가져요."
+                },
+                "brain": {
+                    "tab": "회사 브레인",
+                    "title": "회사를 위한 하나의 브레인",
+                    "body": "제품, 시장, 어조. 한 번만 쓰면 모든 동료가 실행할 때마다 먼저 읽어요."
+                },
+                "workspaces": {
+                    "tab": "워크스페이스",
+                    "title": "여러 워크스페이스를 함께 운영하세요",
+                    "body": "고객, 브랜드, 부업. 각각 고유한 동료와 머신을 가져요."
+                }
+            },
+            "brain": "회사 브레인",
+            "workspaces": {
+                "company": "내 회사",
+                "studio": "두 번째 회사",
+                "spare": "사이드 프로젝트"
+            },
+            "plan": "{coworkers, plural, other {동료 #명}} · {seats, plural, other {좌석 #개}}",
+            "menu": {
+                "settings": "설정",
+                "invite": "초대",
+                "brain": "브레인",
+                "aiProviders": "AI 제공자",
+                "apiKeys": "API 키 및 MCP",
+                "pro": "PRO",
+                "billing": "결제",
+                "newWorkspace": "새 워크스페이스"
+            }
+        },
+        "brain": {
+            "title": "브레인",
+            "search": "검색",
+            "company": "회사",
+            "lead": "모든 동료가 읽는 내용이에요.",
+            "pages": {
+                "offering": "제품",
+                "market": "시장",
+                "voice": "어조",
+                "team": "팀",
+                "stack": "사용 도구"
+            },
+            "sources": {
+                "pricingPage": "가격 페이지",
+                "webSearch": "웹 검색",
+                "website": "웹사이트"
+            }
+        },
+        "workspaces": {
+            "new": "새 워크스페이스",
+            "newHint": "고유한 동료, 머신, 멤버"
+        }
+    },
+    "testimonials": {
+        "label": "고객",
+        "title": "<keep>그들의 <chip>동료</chip></keep>는 이미 일하고 있어요.",
+        "sub": "실제 워크스페이스가 직접 전하는 이야기예요.",
+        "role": "{role} ·<org>{company}</org>",
+        "carousel": "고객 후기",
+        "slide": "{index}/{total}",
+        "dots": "후기 선택",
+        "dot": "{company}, 후기 {index}/{total}"
+    },
+    "faq": {
+        "label": "질문",
+        "title": "자주 묻는 <mark>질문</mark>.",
+        "sub": "첫 동료를 채용하기 전에 많이 묻는 질문을 모았어요. 궁금한 내용이 없다면 바로 아래에서 창업자에게 물어보세요.",
+        "categories": {
+            "general": "일반",
+            "how": "작동 방식",
+            "features": "기능 및 사용",
+            "billing": "요금제 및 결제"
+        },
+        "migrate": {
+            "label": "기존 환경을 5분 만에 그대로 옮기세요.",
+            "aria": "다른 도구에서 옮겨 오기"
+        },
+        "team": {
+            "role": "공동 창업자",
+            "title": "아직 궁금한 점이 있나요? <fade>창업자에게 물어보세요.</fade>",
+            "sub": "저희는 두 명이고 Rerun을 직접 만들어요. 이메일을 보내거나 Discord에서 물어보세요.",
+            "email": "창업자에게 이메일 보내기",
+            "discord": "Discord 참여"
+        },
+        "items": {
+            "better": {
+                "question": "같은 일을 할 때 동료가 Claude나 ChatGPT보다 나은 이유는 무엇인가요?",
+                "answer": "챗봇은 답을 주는 데서 멈추기 때문이에요. 이메일은 써 주지만, 탭을 열고 글을 복사하고 오래된 포털에 로그인해 보내는 건 여전히 내 몫이죠. 동료는 자기 컴퓨터와 내 앱을 갖고 있어서 이 단계를 직접 처리하고, 내가 아무것도 열지 않아도 아침 7시에 알아서 시작해요."
+            },
+            "flows": {
+                "question": "Zapier, Make, n8n과 무엇이 다른가요?",
+                "answer": "그런 도구는 정해진 흐름을 단계별로 실행하고, 페이지나 이메일이 바뀌면 멈춰요. 동료는 목표를 갖고 일해요. 상황에 맞춰 움직이고, 거친 모든 단계를 보여 줘요."
+            },
+            "start": {
+                "question": "처음에 무엇을 맡겨야 할지 모르겠어요. 어디서 시작하나요?",
+                "answer": "매주 반복하면서 하기 싫은 일을 고르세요. 청구서 독촉, 받은편지함 정리, 월요일 보고서 같은 일이요. 이 페이지의 예시가 사람들이 가장 먼저 맡기는 일이에요."
+            },
+            "code": {
+                "question": "코딩을 알아야 하나요?",
+                "answer": "아니요. 할 일을 평범한 말로 설명하거나 준비된 동료를 설치하세요. 동료가 스스로 스킬을 만들고 필요한 앱을 연결해요."
+            },
+            "readyMade": {
+                "question": "미리 만들어진 것으로 시작할 수 있나요?",
+                "answer": "네. 라이브러리에는 에이전시, 이커머스, SaaS, 영업, 채용 등 업종별로 만든 동료가 있어요. 하나를 설치해 내 앱에 연결하고, 내 방식과 다른 부분만 바꾸세요."
+            },
+            "experts": {
+                "question": "누군가 동료 설정을 대신해 줄 수 있나요?",
+                "answer": "네. Rerun 전문가는 동료를 만들고 설치하는 일을 하는 사람들이에요. 둘러보고 한 명을 고용할 수 있어요. Rerun을 만드는 저희 두 사람도 Discord에서 무료로 답해 드려요.",
+                "link": "전문가"
+            },
+            "whiteLabel": {
+                "question": "에이전시를 운영해요. Rerun을 제 브랜드로 판매할 수 있나요?",
+                "answer": "네. 화이트 라벨을 쓰면 Rerun이 내 이름, 로고, 도메인으로 실행되고 고객마다 워크스페이스가 생겨요. 설정하려면 창업자에게 연락하세요."
+            },
+            "safe": {
+                "question": "내 데이터는 안전한가요?",
+                "answer": "워크스페이스마다 다른 고객과 완전히 분리된 전용 머신이 있고, 데이터는 그 안에 머물러요. 저희는 내 콘텐츠로 모델을 학습시키지 않으며, 저희가 호출하는 모델 제공자도 계약상 그렇게 할 수 없어요."
+            },
+            "setup": {
+                "question": "실제로 무엇을 설정해야 하나요?",
+                "answer": "세 가지를 한 번만 하면 돼요. 비즈니스에서 이미 쓰는 앱을 연결하고, 동료를 채용해 할 일을 알려 주고, 언제 실행할지 정하세요. 나머지는 동료가 알아서 해요."
+            },
+            "howLong": {
+                "question": "첫 동료가 일을 시작하기까지 얼마나 걸리나요?",
+                "answer": "몇 분이면 돼요. 준비된 동료를 고르거나 할 일을 내 말로 설명하고, 도구 한두 개를 연결하면 시작해요."
+            },
+            "where": {
+                "question": "동료는 실제로 어디에서 실행되나요?",
+                "answer": "유럽의 클라우드에 있는 전용 머신에서 실행돼요. 워크스페이스마다 하나씩, 다른 사람과 분리되어 있어요. 항상 켜져 있고, 파일, 메모리, 데이터베이스가 그 안에 머물러요."
+            },
+            "selfHost": {
+                "question": "Rerun을 직접 호스팅할 수 있나요?",
+                "answer": "네. Rerun은 AGPL-3.0 오픈 소스이며, Docker로 내 컴퓨터나 서버에서 실행할 수 있어요."
+            },
+            "laptop": {
+                "question": "노트북을 닫아도 계속 실행되나요?",
+                "answer": "네. 동료는 잠들지 않는 클라우드의 전용 머신에서 일해요. 노트북을 닫고 잠자리에 들어도 아침 7시 실행은 그대로 진행되고, 돌아오면 결과가 기다리고 있어요."
+            },
+            "memory": {
+                "question": "동료는 실행 사이에도 내 비즈니스를 기억하나요?",
+                "answer": "네, 그게 가장 큰 가치예요. 동료는 자기 파일과 메모, 그리고 내 제품, 시장, 고객에 대해 배운 것을 간직해요. 그래서 Acme가 60일 후에 결제한다는 걸 두 번 말할 필요가 없어요. 월요일에 챗봇은 처음부터 시작하지만, 동료는 몇 주째 채워 온 파일을 열어요."
+            },
+            "unwanted": {
+                "question": "동료가 내가 원하지 않은 일을 하면 어떻게 하나요?",
+                "answer": "먼저 멈추고 물어봐요. 돈을 쓰거나, 고객에게 메일을 보내거나, 무언가를 삭제하는 것처럼 중요한 일 전에는 멈추고 내 승인을 기다려요. 그리고 모든 실행이 보드에 남아서, 나중에 볼 수 없는 일은 일어나지 않아요."
+            },
+            "tools": {
+                "question": "동료는 어떤 도구를 쓸 수 있나요?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive 외 {connectors}개 이상의 도구와 모든 MCP 서버를 쓸 수 있고, 동료가 할 일에 필요한 도구를 스스로 연결해요. 커넥터가 없는 도구도 사람처럼 자기 컴퓨터에서 직접 열어서 써요."
+            },
+            "together": {
+                "question": "동료끼리 함께 일할 수 있나요?",
+                "answer": "네. 서로 일을 넘겨줘요. 한 명이 리드를 찾고, 다음이 연락하고, 세 번째가 결과를 정리해요. 한 번만 요청하면 중간에 내가 없어도 이어서 진행돼요."
+            },
+            "team": {
+                "question": "팀 전체가 쓸 수 있나요?",
+                "answer": "네, 추가 비용 없이 원하는 만큼 팀원을 초대할 수 있어요. 모두 하나의 보드를 함께 쓰고, 누구든 대기 중인 동료에게 답할 수 있어요. 누가 떠나도 동료의 메모리와 스킬은 워크스페이스에 남아요."
+            },
+            "watch": {
+                "question": "일하는 모습을 실시간으로 볼 수 있나요?",
+                "answer": "네, 그게 핵심이에요. 모든 동료가 하나의 보드에 있고 일하는 동안 실시간으로 업데이트되며, 자세히 보고 싶을 때는 모든 실행의 전체 기록을 볼 수 있어요."
+            },
+            "takeOver": {
+                "question": "실행 중간에 직접 넘겨받을 수 있나요?",
+                "answer": "네. 동료의 화면을 열고 마우스를 잡으세요. 직접 로그인하거나 잘못 입력한 필드를 고친 다음 다시 넘겨주면 그 페이지에서 이어서 진행해요."
+            },
+            "wrong": {
+                "question": "문제가 생기면 어떻게 알 수 있나요?",
+                "answer": "동료가 알려 줘요. 실패한 실행, 질문, 대기 중인 승인, 연결이 끊긴 앱이 생기면 보드에서 해당 동료가 위로 올라오고, 원하는 항목에 대해 이메일이나 알림으로 알려 드려요."
+            },
+            "stuck": {
+                "question": "내가 없는 동안 동료가 막히면 어떻게 되나요?",
+                "answer": "기다려요. 팀의 누구든 답할 수 있고, 답을 받으면 몇 초 안에 멈춘 곳에서 그대로 이어가요. 스스로 답할 규칙을 남겨 두면 내가 직접 정하고 싶은 일만 기다리게 할 수도 있어요."
+            },
+            "phone": {
+                "question": "휴대폰에서 Rerun을 쓸 수 있나요?",
+                "answer": "네. Rerun은 App Store와 Google Play에 전용 앱이 있어요. 보드, 대화, 승인을 작은 화면에 맞게 만들었어요."
+            },
+            "billing": {
+                "question": "결제는 어떻게 되나요? 사람 수만큼 내나요?",
+                "answer": "사람 수로 과금하지 않아요. 월 {price} 요금에 동료 무제한, 전용 머신, 원하는 만큼의 팀원이 추가 비용 없이 포함돼요. 사용량에 따라 늘어나는 건 Rerun 크레딧뿐이에요. 이 크레딧은 저희가 호스팅하는 모델뿐 아니라 동료가 {connectors}개 이상의 도구에 보내는 요청 비용에도 쓰여요."
+            },
+            "subscription": {
+                "question": "Claude나 ChatGPT 구독이 꼭 필요한가요?",
+                "answer": "아니요. 모든 요금제에 저희가 호스팅하는 모델용 크레딧이 포함되어 있어서, 아무것도 연결하지 않아도 첫날부터 동료가 일해요. 이미 Claude나 ChatGPT 요금제를 결제하고 있다면 연결할 수 있어요. 그 실행은 저희 쪽에서 비용이 들지 않고, 저희가 집계하지도 않아요."
+            },
+            "models": {
+                "question": "어떤 AI 모델을 쓸 수 있나요?",
+                "answer": "Claude, ChatGPT, Grok 등을 쓸 수 있고, 동료마다 고를 수 있어요. 받은편지함 분류에는 빠르고 저렴한 모델을, 정확해야 하는 일에는 가장 강력한 모델을 쓰세요."
+            },
+            "data": {
+                "question": "이메일, 전화번호 같은 데이터는 비용이 얼마인가요?",
+                "answer": "Rerun 크레딧에서 차감되며, 이메일이나 전화번호는 찾았을 때만 과금돼요. 검색 전에 동료가 비용을 알려 주고 내 승인을 기다려요. 따로 구독할 데이터 제공자는 없어요."
+            },
+            "social": {
+                "question": "LinkedIn과 WhatsApp도 포함되나요?",
+                "answer": "별도로 판매하는 유료 추가 기능이에요. 리드 보강은 내 Apollo, Clay, Prospeo 계정으로도 실행할 수 있어요."
+            }
+        }
+    },
+    "foreman": {
+        "role": "나의 Chief of Staff",
+        "title": "새로운 최고의 팀원을 만나 보세요.",
+        "powers": {
+            "voice": {
+                "title": "음성으로 동료 관리",
+                "detail": "<kbd>Space</kbd>를 누른 채 필요한 것을 말하세요. 알맞은 동료에게 전달해요."
+            },
+            "partner": {
+                "title": "비즈니스를 위한 능동적인 파트너",
+                "detail": "비즈니스 전체와 모든 동료를 살피며 요청하기 전에 먼저 움직여요."
+            },
+            "autopilot": {
+                "title": "비즈니스를 오토파일럿으로",
+                "detail": "내가 자리를 비우면 동료를 관리하고 내 규칙대로 답해요."
+            }
+        },
+        "voice": {
+            "listening": "듣는 중 · Space에서 손을 떼면 전송",
+            "transcribing": "받아쓰는 중...",
+            "thinking": "생각하는 중...",
+            "running": "동료에게 메시지 보내기 실행 중",
+            "space": "Space",
+            "prompts": {
+                "lastNight": "어젯밤에 무엇이 실행됐나요?",
+                "failed": "그 실행은 왜 실패했나요?",
+                "build": "새 동료를 만들어 주세요"
+            },
+            "reply": "바로 할게요! 🙌 영업 개발 담당에게 이번 주 새 리드를 요청했어요. 정오까지 받은편지함에 도착할 거예요.",
+            "open": "대화 열기"
+        },
+        "partner": {
+            "thinking": "생각하는 중...",
+            "pastDue": "이번 주에 청구서 12건이 연체됐어요.",
+            "offer": "매주 월요일 독촉할 회계 담당을 채용할까요?",
+            "yes": "네, 그렇게 해 주세요.",
+            "running": "동료 만들기 실행 중",
+            "steps": "{count, plural, other {#단계}}",
+            "done": "완료! 회계 담당이 월요일 9시에 시작해요."
+        },
+        "autopilot": {
+            "name": "오토파일럿",
+            "answering": "{job}에게 답하는 중...",
+            "leftForYou": "내가 처리할 일",
+            "answered": "답함",
+            "rules": "내 규칙대로 답해요",
+            "now": "지금",
+            "waiting": "내 답을 기다리는 중",
+            "byAutopilot": "오토파일럿이 답함",
+            "to": "오토파일럿 · 받는 동료: {job}",
+            "asks": {
+                "reminder": {
+                    "topic": "미수금 청구서",
+                    "question": "오늘 Acme에 세 번째 알림을 보낼까요?",
+                    "answer": "네, 오늘 보내 주세요. 친근하게요."
+                },
+                "leads": {
+                    "topic": "새 리드",
+                    "question": "새 리드 12명에게 지금 메일을 보낼까요?",
+                    "answer": "네, 4월 템플릿으로요."
+                },
+                "verify": {
+                    "topic": "리드 조사",
+                    "question": "리드 50명을 검증할까요? 비용: {amount}",
+                    "answer": "지출은 내 승인을 기다려요."
+                }
+            }
+        }
+    }
+}

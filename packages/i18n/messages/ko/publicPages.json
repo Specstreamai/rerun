@@ -1,0 +1,55 @@
+{
+    "linkOff": {
+        "title": "더 이상 작동하지 않는 링크예요",
+        "subtitle": "공유한 사람이 링크를 껐어요."
+    },
+    "unsubscribe": {
+        "title": "이메일 수신 설정",
+        "subtitle": "{brand}에서 받을 이메일을 바꾸세요. 로그인할 필요 없어요.",
+        "subtitleRuns": "동료가 나에게 이메일을 보낼 수 있는지 선택하세요. 로그인할 필요 없어요.",
+        "invalid": "잘못되었거나 만료된 수신 거부 링크예요.",
+        "logIn": "로그인해서 설정 관리하기"
+    },
+    "publishedView": {
+        "protectedTitle": "보호된 페이지",
+        "protectedDescription": "공유한 곳: {workspace}. 열려면 로그인하거나 이메일을 확인하세요.",
+        "publishedBy": "{workspace}의 {agent} 동료가 게시함",
+        "publishedByUnknown": "{workspace}의 동료가 게시함",
+        "untitled": "게시된 페이지"
+    },
+    "publishedAuth": {
+        "metaTitle": "페이지 열기",
+        "noAccess": "접근 권한이 없어요",
+        "signedInAs": "{email} 계정으로 로그인했어요. 이 페이지는 {workspace} 멤버 전용이에요.",
+        "signedInAsOther": "다른 계정으로 로그인했어요. 이 페이지는 {workspace} 멤버 전용이에요."
+    },
+    "gate": {
+        "open": "열기",
+        "errors": {
+            "limited": "시도 횟수가 너무 많아요. 몇 분 기다리세요.",
+            "password": "비밀번호가 틀렸어요",
+            "code": "코드가 틀렸거나 만료되었어요",
+            "email": "올바른 이메일을 입력하세요"
+        },
+        "password": {
+            "subtitle": "{workspace}에서 이 페이지를 비밀번호로 보호했어요",
+            "placeholder": "비밀번호"
+        },
+        "code": {
+            "title": "받은편지함을 확인하세요",
+            "subtitle": "{email} 주소로 이 페이지를 열 수 있다면 코드가 발송되고 있어요",
+            "otherEmail": "다른 이메일 사용"
+        },
+        "email": {
+            "subtitle": "열려면 이메일을 확인하세요",
+            "submit": "코드 보내기"
+        },
+        "members": {
+            "subtitle": "{workspace} 멤버 전용",
+            "continue": "{brand} 계정으로 계속하기"
+        }
+    },
+    "publishedSite": {
+        "notFound": "찾을 수 없음"
+    }
+}

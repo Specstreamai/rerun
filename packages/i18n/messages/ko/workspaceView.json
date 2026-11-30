@@ -1,0 +1,74 @@
+{
+    "switch": {
+        "label": "보기",
+        "board": "보드",
+        "simple": "클래식"
+    },
+    "list": {
+        "label": "동료",
+        "search": "검색",
+        "empty": "아직 동료가 없어요",
+        "newBox": "새 Box",
+        "emptyBox": "동료 없음",
+        "boxMore": "{name} 작업"
+    },
+    "tile": {
+        "more": "{name} 더 보기",
+        "newConversation": "새 대화",
+        "allConversations": "모든 대화",
+        "card": "동료 카드",
+        "pin": "맨 위에 고정",
+        "unpin": "고정 해제"
+    },
+    "chat": {
+        "allConversations": "모든 대화",
+        "pick": "왼쪽에서 동료를 고르세요.",
+        "card": "동료 카드"
+    },
+    "line": {
+        "paused": "일시 중지됨",
+        "waiting": "내 응답 대기 중",
+        "error": "문제가 생겼어요",
+        "working": "작업 중",
+        "workingOn": "작업 중 · {detail}",
+        "asleep": "잠자는 중",
+        "asleepAbout": "잠자는 중 · {about}",
+        "you": "나: {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "무엇이든 물어보세요",
+        "card": "{named, select, yes {{name} 카드} other {Chief of Staff 카드}}",
+        "rename": "Chief of Staff 이름 짓기"
+    },
+    "details": {
+        "label": "{name} 카드"
+    },
+    "phone": {
+        "pinned": "고정됨",
+        "recent": "최근",
+        "byBox": "Box별",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "체크인",
+        "toggle": "알아서 체크인",
+        "next": "다음 확인: {when}",
+        "waiting": "누군가 먼저 메시지를 쓰길 기다려요",
+        "off": "꺼짐",
+        "unavailable": "이 서버에서 꺼져 있어요",
+        "switchedOff": "먼저 체크인을 켜세요",
+        "recent": "최근",
+        "runNow": "지금 체크인",
+        "started": "체크인 중이에요. 할 말이 있을 때만 메시지를 보내요.",
+        "empty": "아직 체크인이 없어요",
+        "reasons": {
+            "pulse": "일일 확인, 특이 사항 없음",
+            "promise": "약속대로 다시 확인, 새 소식 없음",
+            "manual": "체크인 완료, 특이 사항 없음"
+        },
+        "failed": "체크인이 끝나지 않았어요",
+        "running": "체크인 중",
+        "stopped": "체크인 중지됨"
+    }
+}

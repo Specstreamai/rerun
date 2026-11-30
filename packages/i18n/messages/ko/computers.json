@@ -1,0 +1,96 @@
+{
+    "title": "컴퓨터",
+    "description": "동료가 명령과 긴 작업을 실행하는 내 컴퓨터",
+    "thisComputer": {
+        "heading": "이 컴퓨터",
+        "offer": "동료가 여기서 명령과 긴 작업을 실행하도록 허용",
+        "offerLong": "동료가 여기서 명령과 긴 작업을 실행할 수 있어요. 새 프로그램마다 내 승인이 필요해요",
+        "link": "연결",
+        "inWorkspace": "{workspace} 워크스페이스",
+        "pause": "일시 중지",
+        "pauseHint": "다시 시작할 때까지 여기서 아무것도 실행되지 않아요",
+        "folder": "작업 폴더",
+        "changeFolder": "변경",
+        "unlink": "이 컴퓨터 연결 해제",
+        "unlinkTitle": "이 컴퓨터를 연결 해제할까요?",
+        "unlinkBody": "{workspace} 워크스페이스의 동료는 더 이상 여기서 아무것도 실행하지 않아요. 나중에 다시 연결할 수 있어요.",
+        "unlinkConfirm": "연결 해제",
+        "noKeychain": "이 시스템에는 키체인이 없어요. 연결 정보는 내 계정만 읽을 수 있는 파일에 보관돼요."
+    },
+    "linked": "연결됨",
+    "linkFromApp": "데스크톱 앱에서 컴퓨터를 연결하세요.",
+    "getTheApp": "앱 받기",
+    "lastSeen": "마지막 접속 {when}",
+    "neverConnected": "아직 연결되지 않음",
+    "engineNeedsUpdate": "컴퓨터는 이 워크스페이스 머신의 다음 업데이트에 추가돼요. 그 전까지는 오프라인으로 표시돼요.",
+    "engineUnreachable": "워크스페이스의 머신이 응답하지 않아 지금은 컴퓨터가 오프라인으로 표시돼요.",
+    "managersOnly": "관리자나 연결한 사람만 바꿀 수 있어요",
+    "settingsNeedEngine": "워크스페이스의 머신이 응답하면 사용할 수 있어요",
+    "empty": {
+        "title": "연결된 컴퓨터가 없어요",
+        "body": "동료가 내 컴퓨터에서 동영상, 로컬 모델, GPU 같은 무거운 작업을 실행해요.",
+        "getApp": "데스크톱 앱 받기"
+    },
+    "status": {
+        "online": "온라인",
+        "busy": "{count, plural, =1 {작업 실행 중} other {작업 #개 실행 중}}",
+        "paused": "일시 중지됨",
+        "offline": "오프라인"
+    },
+    "modes": {
+        "ask": {
+            "label": "매번 묻기",
+            "description": "모든 명령이 승인을 기다려요"
+        },
+        "remember": {
+            "label": "묻고 기억하기",
+            "description": "신뢰하는 프로그램은 항상 허용"
+        },
+        "full": {
+            "label": "전체 권한",
+            "description": "민감한 폴더를 빼고 묻지 않고 실행해요"
+        }
+    },
+    "detail": {
+        "back": "컴퓨터 목록으로",
+        "linkedBy": "연결한 사람: {name}",
+        "offlineSince": "{when}부터 오프라인이에요. 동료는 아무것도 실행하지 않고 그렇게 알려요.",
+        "neverConnected": "아직 연결되지 않았어요. 이 컴퓨터에서 {brand} 앱을 실행하면 온라인으로 표시돼요.",
+        "paused": "컴퓨터에서 직접 일시 중지했어요. 거기서 다시 시작할 때까지 아무것도 실행되지 않아요.",
+        "approvals": "승인",
+        "commands": "명령",
+        "modeLabel": "승인 모드",
+        "unattended": "대화에 아무도 없을 때",
+        "unattendedHint": "일정, 트리거, 다른 동료, 작업 종료 시에 사용할 수 있어요",
+        "alwaysAllowed": "항상 허용됨",
+        "nothingAllowed": "아직 없어요. 대화의 승인 요청에서 “항상 허용”을 선택하세요.",
+        "interpreterWarning": "인터프리터를 허용하면 그 인터프리터가 실행하는 모든 코드가 허용돼요",
+        "stopAllowing": "{label} 허용 중지",
+        "screen": "화면",
+        "screenOn": "켜짐. 동료가 한 번에 한 대화씩 화면을 보고 사용할 수 있어요.",
+        "screenOff": "꺼짐. 이 컴퓨터의 {brand} 앱에서만 켤 수 있어요.",
+        "machine": "머신",
+        "system": "시스템",
+        "processor": "프로세서",
+        "graphics": "그래픽",
+        "memory": "메모리",
+        "folder": "폴더",
+        "remove": "컴퓨터 삭제",
+        "removeTitle": "{name} 삭제할까요?",
+        "removeBody": "동료는 더 이상 이 컴퓨터에서 아무것도 실행하지 않아요. 규칙은 삭제되고, 데스크톱 앱에서 다시 연결할 수 있어요.",
+        "removeConfirm": "삭제",
+        "jobs": "작업"
+    },
+    "linkDialog": {
+        "title": "이 컴퓨터 연결",
+        "description": "이 워크스페이스의 동료가 여기서 명령을 실행할 수 있게 돼요",
+        "name": "이름",
+        "handle": "대화에서: <handle></handle>",
+        "everyone": "이 워크스페이스의 모든 사람이 자기 동료를 통해 사용할 수 있어요",
+        "approval": "새 프로그램은 먼저 내 승인을 받아요",
+        "pauseAnyTime": "여기나 트레이에서 언제든 일시 중지하거나 연결 해제하세요",
+        "cancel": "취소",
+        "link": "연결",
+        "linked": "연결했어요. 동료는 #{handle} 이름으로 접근해요"
+    }
+}

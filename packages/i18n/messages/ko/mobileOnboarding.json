@@ -1,0 +1,80 @@
+{
+    "intake": {
+        "steps": {
+            "company": {
+                "title": "회사 웹사이트 주소가 뭔가요?",
+                "description": "웹사이트를 읽고 무엇을 누구에게 판매하는지 파악해요."
+            },
+            "industry": {
+                "title": "어떤 분야에서 일하시나요?",
+                "description": "보드에 어떤 팀을 그릴지 정해져요."
+            },
+            "role": {
+                "title": "그곳에서 어떤 일을 하시나요?",
+                "description": "어떤 동료를 먼저 만들지 정해져요."
+            },
+            "name": {
+                "title": "마지막으로, 이름이 뭔가요?",
+                "description": "워크스페이스가 아닌 사람과 이야기하고 싶어서요."
+            }
+        },
+        "progress": "질문 {current}/{total}",
+        "website": {
+            "label": "회사 웹사이트",
+            "placeholder": "acme.com",
+            "none": "웹사이트가 없어요"
+        },
+        "industry": {
+            "placeholder": "분야"
+        },
+        "industries": {
+            "agencies": "에이전시",
+            "ecommerce": "이커머스",
+            "saas": "SaaS",
+            "sales": "영업",
+            "recruiting": "채용",
+            "real-estate": "부동산",
+            "legal": "법무 및 컴플라이언스",
+            "creators": "크리에이터",
+            "productivity": "생산성",
+            "other": "기타"
+        },
+        "role": {
+            "placeholder": "그로스 책임자"
+        },
+        "name": {
+            "placeholder": "민준"
+        },
+        "back": "뒤로",
+        "next": "다음",
+        "continue": "계속",
+        "saveFailed": "저장하지 못했어요. 다시 시도하세요."
+    },
+    "setup": {
+        "starting": {
+            "title": "워크스페이스 준비 중",
+            "body": "Chief of Staff를 깨우는 중…"
+        },
+        "failed": {
+            "title": "처리되지 않았어요",
+            "body": "잃어버린 것은 없어요. 잠시 후 다시 시도하세요."
+        },
+        "blocked": {
+            "title": "이 워크스페이스는 여기서 시작할 수 없어요",
+            "body": "{host}에서 설정을 마치세요."
+        },
+        "tryAgain": "다시 시도"
+    },
+    "waitlist": {
+        "title": "지금은 수용 인원이 가득 찼어요",
+        "body": "모든 머신이 사용 중이에요. 대기 목록에 올려 두었어요. 답변은 저장되어 있고, 머신이 비는 대로 자동으로 열려요."
+    },
+    "noPlan": {
+        "title": "이 워크스페이스는 일시 중지됐어요",
+        "body": "위 메뉴에서 워크스페이스나 계정을 바꾸세요."
+    },
+    "update": {
+        "title": "업데이트 필요",
+        "body": "이 버전은 더 이상 지원되지 않아요."
+    }
+}

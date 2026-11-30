@@ -1,0 +1,154 @@
+{
+    "title": "사용량",
+    "description": "모든 동료의 토큰, 모델, 지출을 실행되는 대로 보여 줘요.",
+    "live": "실시간",
+    "truncated": "이 기간의 최근 실행만 표시돼요. 모두 보려면 더 짧은 기간을 고르세요.",
+    "lessThan": "<{amount}",
+    "noPrice": "가격 없음",
+    "noPriceHint": "이 모델은 제공업체가 직접 과금해요(구독, 내 API 키 또는 사용자 지정 엔드포인트). 토큰은 {brand}에서 집계하지만 가격은 매길 수 없어요.",
+    "runsCount": "{count, plural, other {실행 #회}}",
+    "coworker": {
+        "gone": "삭제된 동료"
+    },
+    "model": {
+        "unknown": "알 수 없는 모델",
+        "subscription": "{model} (구독)"
+    },
+    "starter": {
+        "member": "멤버",
+        "formerMember": "이전 멤버",
+        "one": {
+            "coworker": "다른 동료",
+            "schedule": "일정",
+            "webhook": "웹훅",
+            "checkin": "체크인",
+            "job": "컴퓨터 작업",
+            "api": "API",
+            "unknown": "기록 없음"
+        },
+        "many": {
+            "coworker": "다른 동료",
+            "schedule": "일정",
+            "webhook": "웹훅",
+            "checkin": "체크인",
+            "job": "컴퓨터 작업",
+            "api": "API",
+            "unknown": "기록 없음"
+        },
+        "sub": {
+            "coworker": "위임받은 작업",
+            "schedule": "사람이 시작하지 않음",
+            "webhook": "외부에서 시작됨",
+            "checkin": "Chief of Staff가 스스로 실행",
+            "job": "컴퓨터에서 끝난 작업",
+            "api": "API 또는 MCP 클라이언트",
+            "unknown": "기록 시작 전 실행"
+        }
+    },
+    "pricing": {
+        "priced": "가격 있음",
+        "unpriced": "가격 없음"
+    },
+    "period": {
+        "today": "오늘",
+        "7d": "최근 7일",
+        "30d": "최근 30일",
+        "90d": "최근 90일",
+        "mtd": "이번 달",
+        "range": "{from} - {to}",
+        "cancel": "취소",
+        "apply": "적용"
+    },
+    "filters": {
+        "coworkers": "동료",
+        "starters": "시작한 주체",
+        "models": "모델",
+        "pricing": "비용",
+        "export": "CSV 내보내기",
+        "remove": "필터 제거",
+        "clearAll": "모두 지우기",
+        "shown": "{total, plural, other {실행 {totalText}회}} 중 {shownText}회"
+    },
+    "kpi": {
+        "runs": "실행",
+        "same": "이전과 같음",
+        "vsPrevious": "{percent}%<muted>이전 대비</muted>",
+        "tokens": "입력 · 출력",
+        "inOut": "{input} · {output}",
+        "tokensDetail": "읽고 쓴 토큰",
+        "notPriced": "가격 없음",
+        "notPricedDetail": "구독 또는 사용자 지정 모델",
+        "notRecorded": "기록 없음",
+        "notRecordedDetail": "시작한 주체를 알 수 없음"
+    },
+    "chart": {
+        "spend": "지출",
+        "tokens": "토큰",
+        "total": {
+            "cost": "총 지출",
+            "tokens": "총 토큰"
+        },
+        "average": {
+            "hour": "시간당 평균",
+            "day": "일 평균",
+            "week": "주 평균"
+        },
+        "busiest": "{label} · 최다 사용",
+        "soFar": "{label} · 지금까지",
+        "before": "이전 <value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "기타",
+        "by": {
+            "coworker": "동료별",
+            "starter": "시작한 주체별",
+            "model": "모델별"
+        },
+        "granularity": {
+            "hour": "시간별",
+            "day": "일별",
+            "week": "주별"
+        }
+    },
+    "rankings": {
+        "coworker": "동료별",
+        "starter": "시작한 주체",
+        "model": "모델별"
+    },
+    "coverage": {
+        "unpriced": "{count, plural, other {실행 #회는 {brand}에서 가격을 매길 수 없는 모델(구독, 내 키 또는 사용자 지정 엔드포인트)을 사용했어요. 토큰은 집계되지만 비용은 빠져요.}}",
+        "unattributed": "{count, plural, other {실행 #회는 시작한 주체가 기록되지 않아 어떤 사람에게도 청구되지 않아요.}}"
+    },
+    "runs": {
+        "title": "실행",
+        "search": "실행 검색",
+        "when": "시간",
+        "coworker": "동료",
+        "startedBy": "시작한 주체",
+        "model": "모델",
+        "input": "입력",
+        "output": "출력",
+        "cost": "비용",
+        "running": "실행 중",
+        "inOut": "입력 {input} · 출력 {output}",
+        "none": "이 필터에 맞는 실행이 없어요.",
+        "more": "{count}개 더 보기"
+    },
+    "empty": {
+        "short": "이 기간에는 실행이 없어요."
+    },
+    "error": {
+        "noEngine": {
+            "title": "아직 머신이 없어요",
+            "description": "워크스페이스의 머신이 첫 동료를 실행하면 사용량이 표시돼요."
+        },
+        "unreachable": {
+            "title": "지금은 사용량을 볼 수 없어요",
+            "description": "워크스페이스의 머신이 응답하지 않았어요. 다시 연결되면 자동으로 새로고침돼요."
+        },
+        "outdated": {
+            "title": "사용량을 보려면 더 새로운 머신이 필요해요",
+            "description": "워크스페이스의 머신이 이전 버전으로 실행 중이에요. 업데이트되면 사용량이 표시돼요."
+        }
+    }
+}

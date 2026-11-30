@@ -1,0 +1,63 @@
+{
+    "close": "닫기",
+    "back": "뒤로",
+    "moreOptions": "더 보기",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "명령 팔레트",
+        "description": "실행할 명령 검색..."
+    },
+    "combobox": {
+        "placeholder": "옵션 선택",
+        "placeholderMultiple": "옵션 선택",
+        "search": "검색…",
+        "empty": "결과가 없어요",
+        "selected": "선택됨",
+        "remove": "삭제: {option}",
+        "reorder": "순서 변경: {option}"
+    },
+    "filter": {
+        "search": "검색: {label}…",
+        "empty": "일치 항목 없음",
+        "clear": "지우기"
+    },
+    "phone": {
+        "code": "국가 번호, 번호나 국가를 입력하세요",
+        "noCountry": "국가를 찾을 수 없어요"
+    },
+    "powerBars": "성능 {filled}/{max}",
+    "markdown": {
+        "openEditor": "전체 편집기 열기",
+        "done": "완료"
+    },
+    "upload": {
+        "menu": "업로드",
+        "files": "파일 업로드",
+        "folder": "폴더 업로드",
+        "failed": "업로드 실패",
+        "finishing": "마무리 중",
+        "waiting": "대기 중 · {size}",
+        "progress": "업로드 진행률",
+        "uploadingFile": "업로드 중: {name}",
+        "totalProgress": "전체 업로드 진행률",
+        "retry": "다시 시도",
+        "cancel": "취소",
+        "cancelAll": "모두 취소",
+        "dismiss": "닫기",
+        "headingFailed": "파일 {total}개 중 {failed}개 업로드 실패",
+        "headingDone": "{count, plural, other {파일 #개 업로드됨}}",
+        "headingUploading": "{total}개 중 {current}번째 업로드 중",
+        "more": "+ {count}개 더 보기"
+    },
+    "waveform": {
+        "live": "실시간 오디오 파형",
+        "processing": "오디오 처리 중",
+        "idle": "오디오 파형 대기 중"
+    },
+    "colorPicker": {
+        "saturationBrightness": "채도 및 밝기",
+        "saturationBrightnessValue": "채도 {saturation}%, 밝기 {brightness}%",
+        "hue": "색조",
+        "hex": "Hex 색상"
+    }
+}

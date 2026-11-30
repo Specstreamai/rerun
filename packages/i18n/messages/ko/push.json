@@ -1,0 +1,13 @@
+{
+    "states": {
+        "done": "완료",
+        "error": "실패",
+        "question": "질문",
+        "approval": "승인 필요",
+        "connector": "앱 연결 필요",
+        "info": "업데이트"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "동료"
+}

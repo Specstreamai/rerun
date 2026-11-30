@@ -1,0 +1,159 @@
+{
+    "actions": {
+        "notNow": "나중에",
+        "explain": "이유 설명",
+        "skip": "건너뛰기",
+        "connect": "연결",
+        "connectNew": "새 계정",
+        "connecting": "연결 중…",
+        "continue": "계속",
+        "loading": "불러오는 중…",
+        "openOnWeb": "웹에서 열기",
+        "back": "뒤로",
+        "confirm": "확인",
+        "send": "보내기",
+        "next": "다음",
+        "save": "저장",
+        "saving": "저장 중…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {답변을 기다리는 질문} other {답변을 기다리는 질문 #개}}",
+        "approval": "{count, plural, =0 {승인 필요} other {승인 #건 필요}}",
+        "secret": "{count, plural, =0 {인증 정보 필요} other {인증 정보 #개 필요}}",
+        "mcpNamed": "{name} 로그인",
+        "mcp": "로그인 필요",
+        "service": "{count, plural, =0 {연결할 앱} other {연결할 앱 #개}}",
+        "takeover": "화면 조작할 차례예요",
+        "jumpTo": "{label}, 이동",
+        "spend": "지출 승인 필요",
+        "computer": "#{computer}에서 명령 승인",
+        "feature": "Rerun 팀에 보낼 요청"
+    },
+    "alert": {
+        "label": "알림",
+        "failed": "읽음으로 표시할 수 없어요. 다시 시도하세요.",
+        "marking": "표시 중…",
+        "markAsRead": "읽음으로 표시"
+    },
+    "approval": {
+        "label": "승인 필요",
+        "approved": "승인됨",
+        "approve": "승인"
+    },
+    "decline": {
+        "placeholder": "이유가 있나요? (선택)",
+        "reason": "이유"
+    },
+    "fallback": {
+        "replyBelow": "아래에 답하거나",
+        "typeOnWeb": "웹의 Rerun에서 입력하세요. 이 대화에는 절대 입력하지 마세요.",
+        "needsYou": "{name}님이 기다리고 있어요"
+    },
+    "steps": {
+        "previous": "이전 단계",
+        "next": "다음 단계",
+        "goTo": "{count}단계 중 {step}단계로 이동",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "로그인 필요",
+        "connected": "연결됨",
+        "signInNeeded": "로그인 필요",
+        "unreachable": "연결 불가",
+        "customServer": "사용자 지정 MCP 서버",
+        "customServerAt": "사용자 지정 MCP 서버 · {host}",
+        "signInTo": "{name} 로그인",
+        "loadFailed": "이 서버를 불러올 수 없어요. 웹에서 연결하거나 건너뛰세요."
+    },
+    "question": {
+        "dismiss": "질문 닫기",
+        "selectAll": "해당하는 항목을 모두 선택하세요",
+        "typeAnswer": "답변을 입력하세요…",
+        "somethingElse": "기타",
+        "yourAnswer": "내 답변",
+        "record": "음성으로 답하기",
+        "useRecording": "이 녹음 사용",
+        "discardRecording": "녹음 삭제",
+        "retryRecording": "다시 받아쓰기",
+        "uploadFailed": "파일을 첨부할 수 없어요. 다시 시도하세요."
+    },
+    "secret": {
+        "labelOne": "인증 정보 필요",
+        "labelMany": "인증 정보 필요",
+        "dismiss": "인증 정보 요청 닫기",
+        "storedAs": "저장 이름: {key}",
+        "alreadySaved": "이미 저장됨. 바꾸려면 입력하세요",
+        "paste": "값 붙여넣기",
+        "whereToFind": "찾는 방법",
+        "storedNote": "Box에 동료 변수로 저장돼요. 모델에는 절대 보내지 않아요.",
+        "saveFailed": "인증 정보를 저장할 수 없어요"
+    },
+    "service": {
+        "label": "연결할 앱",
+        "loadFailed": "앱을 불러올 수 없어요. 웹에서 연결하거나 건너뛰세요.",
+        "loading": "앱 불러오는 중…",
+        "webOnly": "이 앱은 웹에서 계정을 선택해요. 웹에서 연결하거나 건너뛰세요.",
+        "connectFailed": "앱을 연결할 수 없어요",
+        "connected": "{name} 연결됨",
+        "notFound": "카탈로그에 없어서 건너뛰었어요.",
+        "skipped": "건너뜀."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "질문을 건너뛰었어요",
+            "service": "앱 설정을 닫았어요",
+            "secret": "키 공유를 거절했어요",
+            "mcp": "로그인을 건너뛰었어요",
+            "takeover": "브라우저를 동료에게 맡겼어요",
+            "feature": "요청을 보내지 않음"
+        },
+        "answer": "답변",
+        "answers": "답변",
+        "answeredCount": "{total}개 중 {answered}개 답변함",
+        "skipped": "건너뜀",
+        "approval": "승인",
+        "approvals": "승인",
+        "approvalCount": "{approved}건 승인, {declined}건 나중에",
+        "approved": "승인됨",
+        "notNow": "나중에",
+        "quotedNote": "“{note}”",
+        "connected": "연결됨",
+        "notReconnected": "다시 연결 안 됨",
+        "notFound": "찾을 수 없음",
+        "apps": "앱",
+        "appsConnected": "{total}개 중 {connected}개 연결됨",
+        "instead": "{name} ({replaced} 대신)",
+        "keys": "키",
+        "keysStored": "{total}개 중 {stored}개 저장됨",
+        "stored": "저장됨",
+        "storedOnBox": "Box에 저장됐어요. 동료는 이름만 볼 수 있어요.",
+        "mcpServer": "MCP 서버",
+        "handedBackOn": "{url}에서 브라우저를 돌려줬어요",
+        "handedBack": "브라우저를 돌려줬어요",
+        "spend": "유료 데이터",
+        "approvedOnce": "한 번 승인함",
+        "alwaysAllowed": "항상 허용함",
+        "featureSent": "Rerun 팀에 보냄: {title}"
+    },
+    "spend": {
+        "estimatedTotal": "예상 합계",
+        "creditsUnit": "{count, plural, other {크레딧}}",
+        "creditsShort": "{amount} {count, plural, other {크레딧}}만 남았어요. 웹에서 크레딧을 추가하거나 나중에 하세요.",
+        "alwaysAllow": "항상 허용",
+        "approveOnce": "한 번 승인",
+        "addCredits": "크레딧 추가",
+        "alwaysAllowFailed": "\"묻지 않고 지출\"을 켤 수 없어요. 이번 승인은 예상 금액까지 그대로 유효해요."
+    },
+    "computer": {
+        "runOn": "#{computer}에서 실행",
+        "filesOn": "#{computer}의 파일 사용",
+        "deny": "거부",
+        "allow": "허용",
+        "alwaysProgram": "{program} 항상 허용",
+        "alwaysFolder": "이 폴더 항상 허용",
+        "interpreterWarning": "{program} 프로그램을 항상 허용하면 그 프로그램이 실행하는 모든 코드가 허용돼요",
+        "alwaysFailed": "컴퓨터에 규칙을 저장할 수 없어서 이번만 허용했어요.",
+        "inFolder": "위치: {folder}",
+        "folderNote": "“항상”을 누르면 {folder}의 모든 파일이 허용돼요"
+    }
+}

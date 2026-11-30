@@ -1,0 +1,558 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "\"{title}\" 템플릿은 더 이상 이용할 수 없어요",
+        "buyFailed": "\"{title}\" 템플릿을 구매하지 못했어요",
+        "alreadyOnBoard": "\"{title}\" 템플릿이 이미 보드에 있어요",
+        "alreadyOnBoardHint": "동료가 마지막 위치에서 열리고 있어요.",
+        "notImported": "가져오지 못했어요: {name}",
+        "inactiveCount": "{count, plural, other {#명은 비활성 상태예요. 요금제에 빈 동료 슬롯이 없어요.}}",
+        "landed": "{count, plural, other {\"{title}\"의 동료 #명이 보드에 도착했어요}}",
+        "openOne": "하나를 열고 설치를 시작하세요. 필요한 것을 함께 연결해요.",
+        "landedInactive": "비활성 상태로 도착했어요. 요금제에 빈 동료 슬롯이 없어요.",
+        "agentLanded": "\"{name}\" 동료가 보드에 도착했어요",
+        "openIt": "동료를 열고 설치를 시작하세요. 필요한 것을 함께 연결해요.",
+        "webhooksMoved": "{count, plural, other {웹훅 #개의 URL이 바뀌었어요. 서비스가 복사본의 주소를 가리키도록 바꾸세요.}}",
+        "schedulesDoubled": "{count, plural, other {일정 #개가 복사본에서도 실행돼요. 작업이 두 번 실행되면 안 된다면 끄세요.}}",
+        "copyReady": "원본의 모든 것을 그대로 가져와 바로 실행할 수 있어요.",
+        "prepareBoxFailed": "Box를 준비하지 못했어요",
+        "settingUp": "\"{title}\" 설정 중",
+        "settingUpHint": "잠시 후 보드에 동료가 나타나요.",
+        "setUpFailed": "\"{title}\" 템플릿을 설정하지 못했어요"
+    },
+    "price": {
+        "free": "무료",
+        "monthly": "{amount}/월",
+        "useForFree": "무료로 사용",
+        "hire": "{count, plural, other {동료 #명 채용 · {price}}}",
+        "hireCard": "채용 · {price}",
+        "purchased": "구매함",
+        "expired": "만료됨",
+        "install": "설치",
+        "renew": "갱신"
+    },
+    "connectors": {
+        "none": "필요한 앱 없음",
+        "label": "앱: {names}"
+    },
+    "creator": {
+        "templateCount": "{count, plural, other {템플릿 #개}}",
+        "rerunTeam": "{brand} 팀",
+        "verified": "인증된 크리에이터"
+    },
+    "spotlight": {
+        "viewProfile": "{name} 프로필 보기",
+        "workWith": "{name} 님과 협업",
+        "badge": "이번 주 크리에이터",
+        "website": "웹사이트",
+        "socialLabel": "{network}의 {name}",
+        "openTemplate": "템플릿 열기",
+        "recognizedFor": "대표작"
+    },
+    "about": {
+        "showMore": "더 보기",
+        "showLess": "접기"
+    },
+    "agentCard": {
+        "comesWith": "포함 항목",
+        "apps": "앱",
+        "skills": "스킬",
+        "schedules": "예약 작업",
+        "webhooks": "웹훅",
+        "more": "+{count}개 더"
+    },
+    "detail": {
+        "price": "가격",
+        "coworkers": "동료",
+        "useCases": "활용 사례",
+        "alsoDoes": "{coworker}의 다른 업무",
+        "apps": "앱",
+        "setupTime": "설정 시간",
+        "minutes": "{minutes}분",
+        "category": "카테고리",
+        "about": "소개",
+        "whatYouNeed": "필요한 것",
+        "carousel": "이 템플릿의 동료",
+        "securityTitle": "보안",
+        "securityBody": "이 템플릿에서 인증 정보와 개인 데이터는 제거되었어요. 앱은 연결 해제 상태로 오고, 가져온 뒤 직접 승인해요.",
+        "cancelAnytime": "결제 설정에서 언제든 취소할 수 있어요."
+    },
+    "library": {
+        "title": "템플릿 라이브러리",
+        "templates": "템플릿",
+        "hideDetails": "세부 정보 숨기기",
+        "newCoworker": "새 동료",
+        "createCoworker": "새 동료 만들기",
+        "viewProfile": "프로필 보기",
+        "filters": {
+            "app": "앱",
+            "status": "상태"
+        },
+        "search": {
+            "placeholder": "템플릿 검색",
+            "clear": "검색 지우기"
+        },
+        "mode": {
+            "coworkers": "동료",
+            "use-cases": "활용 사례"
+        },
+        "nav": {
+            "discover": "둘러보기",
+            "all": "전체"
+        },
+        "heading": {
+            "coworkers": "{count, plural, other {동료 #명}}",
+            "useCases": "{count, plural, other {활용 사례 #개}}",
+            "results": "“{query}” 검색 결과",
+            "discoverEmpty": "내가 만든 템플릿이 여기에 표시돼요.",
+            "discover": "직접 운영하는 사람들이 만든, 바로 쓸 수 있는 동료.",
+            "creator": "크리에이터"
+        },
+        "discover": {
+            "seeAll": "모두 보기",
+            "creators": "크리에이터",
+            "creatorsSubtitle": "템플릿을 만든 사람들.",
+            "allCreators": "모든 크리에이터",
+            "forYou": "추천",
+            "forYouSubtitle": "내 업종과 사용하는 앱에 맞췄어요.",
+            "featured": "주목할 템플릿",
+            "featuredSubtitle": "먼저 살펴볼 만한 엄선된 구성.",
+            "justAdded": "새로 추가됨",
+            "justAddedSubtitle": "{brand}에 최근 게시된 템플릿."
+        },
+        "empty": {
+            "filtered": "이 필터에 맞는 템플릿이 없어요",
+            "none": "아직 템플릿이 없어요",
+            "selfHosted": "동료를 채용한 다음 템플릿으로 저장하세요.",
+            "cloud": "직접 만들어 Rerun에서 판매하세요.",
+            "become": "Rerun 전문가 되기"
+        }
+    },
+    "scratch": {
+        "title": "처음부터 시작",
+        "description": "템플릿 없이 동료 이름을 정하고 그리드에 놓으세요."
+    },
+    "section": {
+        "back": "모든 템플릿으로 돌아가기",
+        "filterBy": "{title} 기준으로 필터"
+    },
+    "authoring": {
+        "prefill": "자동 채우기",
+        "altText": "대체 텍스트 작성",
+        "content": {
+            "title": "콘텐츠",
+            "tagline": "한 줄 소개",
+            "taglineHelp": "{count}/{limit}, 한 문장.",
+            "taglinePlaceholder": "잠재 고객을 찾고, 첫 연락을 쓰고, 답장이 올 때까지 후속 연락해요.",
+            "longDescription": "상세 설명",
+            "longDescriptionPlaceholder": "이 템플릿이 하는 일, 대상, 실행에 필요한 것."
+        },
+        "faq": {
+            "title": "FAQ",
+            "hint": "공개 페이지에 표시되고 검색 엔진에 FAQ 구조화 데이터로 전송돼요.",
+            "empty": "아직 질문이 없어요. 자동으로 채우거나 직접 추가하세요.",
+            "question": "질문",
+            "questionPlaceholder": "어떤 계정을 연결해야 하나요?",
+            "answer": "답변",
+            "answerPlaceholder": "질문만 봐도 이해되는 두세 문장의 답변.",
+            "remove": "이 질문 삭제",
+            "add": "질문 추가"
+        },
+        "media": {
+            "title": "미디어",
+            "videoUrl": "동영상 URL",
+            "videoPlaceholder": "https://youtube.com/watch?v=… 또는 Loom 링크",
+            "ogImage": "OG 이미지 직접 지정",
+            "ogImagePlaceholder": "비워 두면 자동으로 만들어요",
+            "ogImageHelp": "맞춤 소셜 카드가 필요할 때만 설정하세요.",
+            "gallery": "갤러리",
+            "galleryHelp": "선택 사항: 카드에는 대신 동료 보드가 그려져요. 이 이미지는 상세 페이지를 꾸미며, 첫 번째 이미지가 맨 앞에, 자동 생성 이미지가 그 뒤에 와요. 저장해야 반영돼요. 색인되는 페이지에 실리므로 대체 텍스트를 권장해요.",
+            "altCover": "대체 텍스트 (커버)",
+            "alt": "대체 텍스트",
+            "cover": "커버",
+            "remove": "삭제",
+            "dropOverlay": "이미지 놓기",
+            "uploading": "업로드 중…",
+            "drop": "이미지를 여기에 놓거나 클릭해서 선택"
+        },
+        "meta": {
+            "title": "메타데이터",
+            "titleLabel": "제목",
+            "titlePlaceholder": "아웃바운드 SDR",
+            "slug": "슬러그",
+            "category": "카테고리",
+            "setupTime": "설정 시간 (분)",
+            "setupTimeHelp": "공개 페이지에 표시돼요. 앱 설정 시간을 솔직하게 적으세요.",
+            "tags": "태그",
+            "tagsPlaceholder": "아웃리치, 영업, 자동화",
+            "tagsHelp": "쉼표로 구분해요. 공개 페이지의 필터에 사용돼요.",
+            "metaTitle": "메타 제목",
+            "metaTitlePlaceholder": "{title}, AI 동료 템플릿",
+            "metaTitleDefault": "기본값은 제목이에요",
+            "metaDescription": "메타 설명",
+            "metaDescriptionHelp": "{count}/{limit}, 게시하려면 {min}~{limit}자.",
+            "metaDescriptionPlaceholder": "검색 결과에 표시할 한두 문장."
+        }
+    },
+    "capture": {
+        "failedRequest": "요청을 처리하지 못했어요. 연결을 확인하고 다시 시도하세요.",
+        "steps": {
+            "select": {
+                "title": "동료 캡처",
+                "description": "폴더를 이 템플릿으로 만들 동료를 고르세요."
+            },
+            "review": {
+                "title": "보안 검토",
+                "description": "각 동료가 가진 것을 확인하고, 캡처하기 전에 승인하세요."
+            },
+            "done": {
+                "title": "캡처 완료",
+                "description": "아카이브가 저장되었고, 이제 템플릿이 이 동료를 설명해요."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "템플릿 이름 정하기",
+                "description": "확인하는 즉시 초안이 저장돼요.",
+                "points": {
+                    "private": "게시 전까지 비공개",
+                    "signed": "내 이름으로 서명"
+                }
+            },
+            "select": {
+                "title": "동료 선택",
+                "description": "동료 폴더를 현재 상태 그대로 스냅샷으로 저장해요.",
+                "points": {
+                    "snapshot": "링크가 아닌 스냅샷",
+                    "edits": "이후 수정은 내 쪽에만 남아요"
+                }
+            },
+            "review": {
+                "title": "보안 검토",
+                "description": "box 밖으로 나가기 전에 시크릿을 제거해요.",
+                "points": {
+                    "env": "환경 변수 값 삭제",
+                    "apps": "앱 초기화",
+                    "scan": "파일과 경로의 시크릿 검사",
+                    "memories": "기억은 남겨 둠"
+                }
+            },
+            "done": {
+                "title": "캡처",
+                "description": "아카이브는 비공개로 저장되고 템플릿을 설명해요.",
+                "points": {
+                    "stored": "접근할 수 없는 곳에 저장",
+                    "warnings": "예상치 못한 일 대신 경고"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "캡처할 동료가 없어요",
+            "emptyDescription": "먼저 Box에 동료를 만든 다음 다시 오세요.",
+            "box": "Box",
+            "boxPlaceholder": "동료가 있는 Box를 선택하세요",
+            "boxFallback": "Box",
+            "coworkers": "동료",
+            "coworkersIn": "{box}의 동료",
+            "search": "이름이나 핸들로 검색",
+            "selected": "{total}개 중 {selected}개 선택됨",
+            "clear": "지우기",
+            "selectAll": "모두 선택",
+            "noMatch": "검색과 일치하는 동료가 없어요."
+        },
+        "review": {
+            "reviewed": "{total, plural, other {동료 #명}} 중 {approved}명 검토함",
+            "files": "파일 {total}개 중 {kept}개, {size}",
+            "tools": "도구",
+            "apps": "앱",
+            "skills": "스킬",
+            "schedules": "일정",
+            "oneShot": "일회성",
+            "webhooks": "웹훅",
+            "memories": "기억",
+            "memoriesNote": "{count}개 기록됨, 기본적으로 아카이브에서 제외",
+            "removed": "내보낼 때 제거됨",
+            "toProvide": "복사본에서 다시 입력할 것",
+            "envKeys": "환경 변수 키",
+            "flagged": "표시된 파일",
+            "flaggedKept": "인증 정보가 있어 보이는 파일 {total}개 중 {kept}개가 아직 포함되어 있어요. 아카이브에 함께 들어가요.",
+            "flaggedOut": "{count, plural, other {파일 #개}}에 인증 정보가 있어 보여요. 아카이브에서 제외돼요.",
+            "install": "설치",
+            "filesGroup": "파일",
+            "hideFolder": "폴더 숨기기",
+            "showFolder": "폴더 보기",
+            "kept": "{total}개 중 {kept}개 유지",
+            "confirm": "이 동료가 가진 것을 검토했어요",
+            "answerFirst": "먼저 위의 설치 질문에 답하세요.",
+            "writeFirst": "먼저 위에 설치 안내를 작성하세요.",
+            "flaggedTravel": "표시된 파일 {count}개가 아카이브에 함께 들어가요.",
+            "nothingSecret": "이 목록에 내보내면 안 되는 시크릿은 없어요.",
+            "more": "+{count}개 더"
+        },
+        "tree": {
+            "collapse": "접기",
+            "expand": "펼치기",
+            "flagged": "{count}개 표시됨"
+        },
+        "done": "{count, plural, other {동료 #명}} 캡처 완료. 이제 이 동료의 스킬, 일정, 앱이 템플릿을 설명해요.",
+        "panel": {
+            "inspect": "{count, plural, =0 {동료} other {동료 #명}} 검사",
+            "reviewEach": "캡처하려면 각 동료를 검토하세요 ({approved}/{total})",
+            "back": "뒤로",
+            "capture": "캡처"
+        },
+        "dialog": {
+            "cancel": "취소",
+            "done": "완료"
+        }
+    },
+    "expert": {
+        "agents": {
+            "title": "동료 ({count})",
+            "empty": "아직 캡처된 동료가 없어요. 다른 사람이 이 구성을 설치할 수 있게 샌드박스에서 캡처하세요.",
+            "noRole": "아직 역할 없음",
+            "connectors": "{count, plural, other {커넥터 #개}}",
+            "setup": {
+                "guided": "안내형 설치",
+                "none": "설치 없음",
+                "missing": "설치 답변 없음"
+            },
+            "removeTitle": "{name} 삭제할까요?",
+            "removeDescription": "폴더에서 캡처한 아카이브도 함께 삭제돼요. 동료를 다시 추가하려면 다시 캡처해야 해요.",
+            "removeConfirm": "삭제",
+            "removeLabel": "{name} 삭제",
+            "capture": "샌드박스에서 캡처",
+            "removeNote": "동료를 삭제하면 폴더에서 캡처한 아카이브도 삭제돼요. 다시 추가하려면 다시 캡처해야 해요."
+        },
+        "list": {
+            "newTemplate": "새 템플릿",
+            "emptyTitle": "아직 템플릿이 없어요",
+            "emptyDescription": "동료 구성을 한 번 설명하면, 마켓플레이스에 올리기 전에 저희가 검토해요."
+        },
+        "row": {
+            "agents": "{count, plural, other {에이전트 #개}}"
+        },
+        "tabs": {
+            "details": "세부 정보",
+            "pricing": "가격",
+            "media": "미디어",
+            "faq": "FAQ",
+            "agents": "동료"
+        },
+        "dialog": {
+            "title": "내 템플릿",
+            "description": "샌드박스에서 템플릿 초안을 만들어 제출하세요. 공개 전에 저희가 검토해요.",
+            "pickTitle": "템플릿 선택",
+            "pickDescription": "또는 새 템플릿을 시작해 샌드박스의 동료를 캡처해 넣으세요."
+        },
+        "toasts": {
+            "saved": "템플릿을 저장했어요.",
+            "submitted": "제출했어요. 곧 연락드릴게요."
+        },
+        "footer": {
+            "requirements": {
+                "title": "제목",
+                "tagline": "한 줄 소개",
+                "description": "설명",
+                "metaDescription": "{min}~{max}자의 메타 설명",
+                "agent": "캡처된 동료 한 명 이상",
+                "installAnswers": "모든 동료의 설치 답변",
+                "payouts": "정산을 받을 수 있는 Stripe 계정"
+            },
+            "live": "이 템플릿은 마켓플레이스에 공개되어 있어요. 바꾸려면 Rerun 팀에 연락하세요.",
+            "inReview": "이 템플릿을 검토하고 있어요. 계속 수정하려면 철회하세요.",
+            "withdraw": "철회",
+            "completeChecklist": "먼저 체크리스트를 완료하세요",
+            "saveFirst": "먼저 변경 사항을 저장하세요",
+            "sentBack": "반려된 템플릿이에요",
+            "deleteTitle": "이 템플릿을 영구 삭제할까요?",
+            "deleteDescription": "템플릿, 미디어, 이 템플릿용으로 캡처한 모든 동료가 삭제돼요. 되돌릴 수 없어요.",
+            "deleteTooltip": "이 템플릿 영구 삭제",
+            "deleteLabel": "템플릿 삭제",
+            "checklistLabel": "제출 체크리스트: {total}개 중 {met}개 완료",
+            "ready": "제출 준비 완료",
+            "checklistHint": "검토 전에 템플릿에 필요한 것.",
+            "setUpPayouts": "정산 설정",
+            "save": "저장",
+            "submit": "검토 요청"
+        }
+    },
+    "pricing": {
+        "title": "가격",
+        "models": {
+            "free": "무료",
+            "one_time": "일회성 구매",
+            "recurring": "월 구독"
+        },
+        "helpers": {
+            "free": "Rerun 요금제가 있으면 누구나 설치할 수 있어요.",
+            "one_time": "한 번 결제해요. 구매자가 영구히 보유해요.",
+            "recurring": "매달 결제해요. 구매자가 취소하면 이용이 끝나요."
+        },
+        "modelHelp": "{helper} 구매자가 템플릿을 설치하려면 활성 Rerun 요금제도 필요해요.",
+        "priceLabel": "가격 (USD)",
+        "priceHelp": "최소 {min}. 나중에 바꾸면 새 구매자에게만 적용돼요.",
+        "payoutsTitle": "정산이 활성화되지 않았어요",
+        "payoutsBody": "지금 가격을 저장할 수는 있지만, Stripe 정산을 활성화하기 전에는 유료 템플릿 검토를 요청할 수 없어요.",
+        "setUpPayouts": "정산 설정",
+        "payout": {
+            "yourPrice": "내 가격{recurring, select, true { (월)} other {}}",
+            "fee": "Rerun 수수료 ({fee})",
+            "earn": "내 수익{recurring, select, true { (월)} other {}}",
+            "vat": "부가세는 결제 시 가격에 더해져 구매자가 내므로 내 몫에서 빠지지 않아요. 구매자가 어디에 있든 내 수익은 같아요."
+        }
+    },
+    "payouts": {
+        "expired": "설정 링크가 만료되어 Stripe를 다시 열어요.",
+        "title": "정산",
+        "subtitle": "유료 템플릿 수익이 입금되는 곳.",
+        "yourPrice": "내 가격",
+        "yourPriceValue": "템플릿마다 설정, 부가세 제외",
+        "commission": "Rerun 수수료",
+        "schedule": "정산 주기",
+        "scheduleValue": "Stripe 기본",
+        "planNote": "구매자가 템플릿을 설치하려면 활성 Rerun 요금제도 필요하므로, 구매하면 템플릿만 이용할 수 있어요.",
+        "states": {
+            "not_started": {
+                "headline": "템플릿으로 수익 얻기",
+                "body": "Rerun은 판매마다 {fee} 수수료를 받아요. 수익은 Stripe를 통해 은행 계좌로 입금돼요.",
+                "cta": "정산 설정"
+            },
+            "incomplete": {
+                "headline": "Stripe 설정을 마치세요",
+                "body": "정산하려면 Stripe에 몇 가지 정보가 더 필요해요.",
+                "cta": "설정 마치기"
+            },
+            "pending_verification": {
+                "headline": "Stripe에서 정보를 확인하고 있어요",
+                "body": "보통 몇 분 걸려요. 그동안 템플릿 초안을 계속 작성할 수 있어요.",
+                "cta": "상태 확인"
+            },
+            "restricted": {
+                "headline": "정산이 일시 중지되었어요",
+                "body": "Stripe에서 이 계정을 제한했어요. 게시한 템플릿은 계속 공개되지만, 해결될 때까지 아무도 구매할 수 없어요.",
+                "cta": "Stripe에서 해결"
+            },
+            "ready": {
+                "headline": "정산 준비가 끝났어요",
+                "body": "템플릿에 가격을 정하면 검토 후 판매가 시작돼요. Rerun은 판매마다 {fee} 수수료를 받아요.",
+                "cta": "Stripe 대시보드 열기"
+            }
+        },
+        "stripeReported": "Stripe 알림: {reason}",
+        "terms": "계속하면 환불 및 지불 거절 처리 방식을 포함한 <link>마켓플레이스 크리에이터 약관</link>에 동의하게 돼요.",
+        "sidebar": {
+            "payouts": "정산",
+            "revenue": "수익"
+        },
+        "stateLabels": {
+            "not_started": "설정 안 됨",
+            "incomplete": "조치 필요",
+            "pending_verification": "검토 중",
+            "restricted": "제한됨",
+            "ready": "준비됨"
+        },
+        "requirements": {
+            "business_profile": {
+                "url": "사업 웹사이트",
+                "mcc": "업종"
+            },
+            "external_account": "은행 계좌",
+            "individual": {
+                "verification": {
+                    "document": "신분증",
+                    "additional_document": "주소 증명서"
+                },
+                "id_number": "신분증 번호",
+                "address": {
+                    "line1": "주소"
+                },
+                "dob": {
+                    "day": "생년월일"
+                }
+            },
+            "tos_acceptance": {
+                "date": "Stripe 약관 동의"
+            }
+        },
+        "saleKinds": {
+            "one_time": "일회성",
+            "recurring": "월간",
+            "refund": "환불"
+        }
+    },
+    "revenue": {
+        "ranges": {
+            "30d": "30일",
+            "12m": "12개월",
+            "all": "전체 기간"
+        },
+        "noAccountTitle": "아직 정산 계정이 없어요",
+        "noAccountDescription": "템플릿 판매를 시작하려면 정산을 설정하세요.",
+        "setUpPayouts": "정산 설정",
+        "title": "수익",
+        "openDashboard": "Stripe 대시보드 열기",
+        "youEarned": "내 수익",
+        "noSales": "이 기간에 판매가 없어요.",
+        "recentSales": "최근 판매",
+        "date": "날짜",
+        "template": "템플릿",
+        "type": "유형",
+        "sales": "판매",
+        "gross": "총액",
+        "fee": "Rerun 수수료",
+        "pending": "정산 대기",
+        "available": "지금 사용 가능",
+        "subscriptions": "{count, plural, other {활성 구독 #개}}",
+        "perMonth": "{amount}/월"
+    },
+    "categories": {
+        "agencies": "에이전시",
+        "ecommerce": "이커머스",
+        "saas": "SaaS",
+        "sales": "영업",
+        "recruiting": "채용",
+        "real-estate": "부동산",
+        "legal": "법률 및 규정 준수",
+        "creators": "크리에이터",
+        "productivity": "생산성",
+        "other": "기타"
+    },
+    "status": {
+        "draft": "초안",
+        "in_review": "검토 중",
+        "published": "게시됨",
+        "unlisted": "목록에 없음",
+        "archived": "보관됨"
+    },
+    "creatorKind": {
+        "studio": "스튜디오",
+        "freelancer": "프리랜서",
+        "expert": "전문가"
+    },
+    "cta": {
+        "place": "{count, plural, other {동료 #명 배치}}",
+        "placeCaption": "{count, plural, other {보드로 끌어다 놓으면 바로 실행할 수 있어요.}}",
+        "trialInstall": "무료 체험 시작 및 설치",
+        "trialThenSubscribe": "무료 체험 시작 후 월 {price} 구독",
+        "trialThenPay": "무료 체험 시작 후 {price} 결제",
+        "planInstall": "월 {plan} 구독 및 설치",
+        "planThenSubscribe": "월 {plan} 구독 후 월 {price} 구독",
+        "planThenPay": "월 {plan} 구독 후 {price} 결제",
+        "subscribe": "월 {price} 구독",
+        "pay": "{price} 결제",
+        "payCaption": "이 템플릿은 별도로 청구돼요.",
+        "useTemplate": "이 템플릿 사용",
+        "nothingCaptured": "아직 이 템플릿에 캡처된 동료가 없어요.",
+        "open": "{name} 열기",
+        "alreadyOnBoard": "이미 보드에 있어요.",
+        "installAgain": "다시 설치",
+        "sandboxCannotBuy": "템플릿을 구매하려면 워크스페이스로 전환하세요.",
+        "trialBilledSeparately": "{terms} 이 템플릿은 별도로 청구돼요.",
+        "trialUsedBilledSeparately": "무료 체험을 이미 사용했어요. 오늘 청구되며, 이 템플릿은 별도로 청구돼요.",
+        "resubscribe": "월 {price} 다시 구독",
+        "lapsed": "구독이 끝났어요. 이 템플릿으로 설치한 동료는 비활성화되었어요.",
+        "billedTo": "청구 대상: {workspace}. {brand} 요금제는 이미 활성 상태예요.",
+        "yours": "내 템플릿이라 무료예요."
+    },
+    "boardAlt": "{title} 동료 보드"
+}

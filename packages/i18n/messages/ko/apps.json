@@ -1,0 +1,219 @@
+{
+    "menu": {
+        "label": "앱"
+    },
+    "linkedToRerun": "{brand}에 연결된 {provider}",
+    "slotPrice": {
+        "monthly": "{price}/월",
+        "yearly": "{price}/년"
+    },
+    "blocked": {
+        "notSubscribed": "먼저 {brand} 구독을 시작하세요",
+        "paused": "워크스페이스가 일시 중지됐어요",
+        "trialSlot": "체험에서는 {provider} 슬롯 하나만 쓸 수 있어요. 더 추가하려면 요금제를 업그레이드하세요.",
+        "lifetimeTrialSlot": "무료 체험에서는 {provider} 슬롯 하나만 쓸 수 있어요. 체험이 끝나면 더 추가하세요.",
+        "adminOnly": "관리자만 유료 앱을 관리할 수 있어요"
+    },
+    "slots": {
+        "footer": "<b>{total, plural, other {슬롯 #개}} 중 {used}개 사용</b>, {description}",
+        "subscriberTrial": "첫 슬롯은 {date}까지 무료, 이후 {price}",
+        "workspaceTrial": "체험 중 $0, 이후 요금제와 함께 청구",
+        "paid": "개당 {price}, 요금제와 함께 청구",
+        "lifetime": "개당 {price}, 매달 청구",
+        "lifetimeTrial": "체험 중 무료, 이후 개당 {price}",
+        "lifetimeEnding": "{date}에 종료"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "{days}일 무료",
+            "detail": "이후 계정당 {price}, 요금제와 함께 청구"
+        },
+        "workspaceTrial": {
+            "headline": "체험 중 $0",
+            "detail": "이후 계정당 {price}, 요금제와 함께 청구"
+        },
+        "lifetimeTrial": {
+            "detail": "이후 계정당 {price}, 매달 청구"
+        },
+        "freeSlot": {
+            "headline": "빈 슬롯이 있어요",
+            "detail": "이미 요금제에 포함돼 있어요",
+            "detailLifetime": "이미 월간 슬롯에 포함돼 있어요",
+            "detailLifetimeEnding": "슬롯이 {date}에 종료돼요"
+        },
+        "buySlot": {
+            "headline": "계정당 {price}",
+            "detail": "요금제에 추가되고, 남은 기간분은 오늘 청구돼요"
+        },
+        "lifetimeSlot": {
+            "detail": "평생 요금제와 별도로 매달 청구"
+        }
+    },
+    "connectHint": {
+        "reconnect": "{label} 계정으로 다시 로그인",
+        "subscriberTrial": "{days}일 무료, 이후 {price}",
+        "workspaceTrial": "체험 중 $0, 이후 요금제와 함께 {price}",
+        "default": "동료가 사용할 계정"
+    },
+    "addSlot": {
+        "title": "{provider} 슬롯을 추가할까요?",
+        "description": "요금제에 추가되는 금액: {price}. 현재 기간의 남은 부분은 오늘 청구돼요.",
+        "descriptionLifetime": "월간 슬롯에 추가되는 금액: {price}. 이번 달 남은 기간분은 오늘 청구돼요.",
+        "confirm": "슬롯 추가",
+        "button": "슬롯 추가",
+        "startTrial": "무료 체험 시작"
+    },
+    "intro": {
+        "connect": "{provider} 연결"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "동료가 내 LinkedIn 계정으로 잠재 고객을 발굴해요. 메시지를 쓰고, 일촌을 맺고, 후속 연락까지 해요.",
+            "whatsapp": "동료가 내 WhatsApp 번호로 답장해요. 대화를 읽고, 답하고, 후속 연락까지 해요."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "메시지와 초대",
+                "text": "LinkedIn 일일 한도 안에서 잠재 고객에게 메시지를 쓰고 후속 연락해요."
+            },
+            "linkedinSearch": {
+                "title": "프로필 검색 및 확인",
+                "text": "알맞은 사람을 찾고, 메시지를 쓰기 전에 프로필을 읽어요."
+            },
+            "linkedinReplies": {
+                "title": "답장이 오면 시작",
+                "text": "답장이나 초대 수락이 오면 동료가 바로 시작해요."
+            },
+            "whatsappReplies": {
+                "title": "답장과 후속 연락",
+                "text": "연락해 온 사람에게 텍스트, 파일, 음성 메시지로 답해요."
+            },
+            "whatsappMessages": {
+                "title": "메시지가 오면 시작",
+                "text": "새 메시지가 오면 동료가 바로 시작해요."
+            },
+            "whatsappCareful": {
+                "title": "번호를 안전하게",
+                "text": "WhatsApp 일일 한도를 지키고, 모르는 사람에게는 절대 먼저 연락하지 않아요."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "워크스페이스가 일시 중지돼 {provider} 계정이 로그아웃됐어요. 워크스페이스를 다시 시작한 뒤 다시 연결하세요.",
+        "freeSlot": "빈 슬롯",
+        "freeSlotHint": {
+            "subscriberTrial": "계정을 연결하세요, {days}일 무료",
+            "workspaceTrial": "계정을 연결하세요, 체험 중 $0",
+            "default": "{provider} 계정을 연결해 채우세요"
+        },
+        "addAnother": "다른 계정 추가",
+        "addAnotherHint": "요금제에 {price} 슬롯 추가",
+        "addAnotherHintLifetime": "{price} 슬롯 추가",
+        "status": {
+            "connected": "준비됨",
+            "needsReconnect": "다시 로그인",
+            "paused": "일시 중지됨",
+            "connecting": "연결 중",
+            "disconnected": "연결 해제됨"
+        },
+        "summary": {
+            "signedOutWhilePaused": "워크스페이스가 일시 중지된 동안 로그아웃됨",
+            "signedOut": "{provider}에서 이 계정을 로그아웃시켰어요",
+            "rateLimited": "{provider}의 속도 제한으로 하루 동안 쉬는 중",
+            "unpaid": "슬롯이 결제되지 않았어요",
+            "unused": "아직 쓰는 동료가 없어요. 동료의 서비스에서 선택하세요.",
+            "usedBy": "사용 중인 동료: {names}"
+        },
+        "defaultName": "{provider} 계정",
+        "reconnect": "다시 연결",
+        "resume": "재개",
+        "disconnectLabel": "{name} 연결 해제",
+        "disconnectTitle": "{name} 연결을 해제할까요?",
+        "disconnectDescription": "이 계정을 쓰는 동료는 바로 {provider} 도구를 잃어요. 슬롯은 결제에서 삭제할 때까지 요금제에 남아요.",
+        "disconnectDescriptionLifetime": "이 계정을 쓰는 동료는 바로 {provider} 도구를 잃어요. 슬롯은 여기서 반납할 때까지 유지돼요.",
+        "disconnect": "연결 해제",
+        "disconnectTooltip": "이 계정 연결 해제",
+        "giveBack": "반납",
+        "giveBackTitle": "이 {provider} 슬롯을 반납할까요?",
+        "giveBackDescription": "다음 갱신부터 청구되지 않고, 그때까지는 계속 쓸 수 있어요."
+    },
+    "success": {
+        "connectedIcon": "{provider} 연결됨",
+        "title": "{app} 켜짐",
+        "body": "<b>{label}</b> 연결 완료. 동료의 서비스에서 선택하면 바로 쓸 수 있어요.",
+        "yourAccount": "내 계정",
+        "done": "완료"
+    },
+    "linkedin": {
+        "method": {
+            "password": "이메일과 비밀번호",
+            "cookie": "세션 쿠키"
+        },
+        "cookieLabel": "세션 쿠키 (li_at)",
+        "cookieHelp": "Google이나 Apple로 로그인하는 계정용이에요. 브라우저에서 linkedin.com의 li_at 쿠키를 복사하세요.",
+        "emailLabel": "LinkedIn 이메일",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "LinkedIn 비밀번호",
+        "passwordPlaceholder": "LinkedIn 비밀번호",
+        "signInFrom": "로그인 국가",
+        "signInFromHelp": "LinkedIn은 평소 일하는 국가에서의 로그인을 신뢰해요.",
+        "searchCountry": "국가 검색",
+        "noCountry": "국가를 찾을 수 없어요",
+        "neverStored": "{brand}에는 비밀번호와 쿠키가 저장되지 않아요.",
+        "connect": "연결",
+        "approval": {
+            "figureLabel": "로그인 요청이 표시되고 승인 버튼이 켜진 휴대폰",
+            "title": "휴대폰에서 승인하세요",
+            "body": "LinkedIn이 휴대폰으로 로그인 요청을 보냈어요. LinkedIn 앱을 열고 <b>예</b>를 탭하세요.",
+            "approved": "승인했어요",
+            "polling": "승인을 기다리는 중",
+            "slow": "아직 안 왔나요? LinkedIn 앱을 확인한 뒤 아래를 탭하세요."
+        },
+        "code": {
+            "title": "코드 입력",
+            "description": "{where} {length}자리 코드예요.",
+            "where": {
+                "authenticator": "인증 앱의",
+                "sentTo": "LinkedIn이 {sentTo}에 보낸",
+                "sms": "LinkedIn이 문자로 보낸",
+                "email": "LinkedIn이 이메일로 보낸"
+            },
+            "resend": "새 코드 보내기",
+            "verify": "확인"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "WhatsApp 번호",
+            "invalidPhone": "전체 전화번호가 아닌 것 같아요.",
+            "linkBy": "연결 방법",
+            "linkByQr": "여기 표시된 코드를 휴대폰으로 스캔해요.",
+            "linkByCode": "이 페이지를 그 휴대폰에서 열었을 때: 대신 WhatsApp에 코드를 입력해요.",
+            "method": {
+                "qr": "QR 코드 스캔",
+                "code": "코드 입력"
+            },
+            "linkedDevice": "WhatsApp Web과 같은 방식으로 {brand} 연결 기기가 추가돼요. 휴대폰은 평소처럼 쓸 수 있어요.",
+            "submit": "코드 받기"
+        },
+        "link": {
+            "steps": {
+                "open": "휴대폰에서 WhatsApp 열기",
+                "settings": "설정 > 연결된 기기 > 기기 연결",
+                "pointQr": "휴대폰을 이 코드에 비추기",
+                "typeCode": "대신 전화번호로 연결하기를 탭한 뒤 이 코드 입력"
+            },
+            "expiredTitle": "코드가 만료됐어요",
+            "scanTitle": "WhatsApp으로 스캔",
+            "typeTitle": "WhatsApp에 이 코드 입력",
+            "expiredBody": "코드는 3분 동안 유효해요. 새 코드를 받은 뒤 바로 휴대폰을 연결하세요.",
+            "onPhone": "<b>{phone}</b> 휴대폰에서",
+            "waiting": "휴대폰을 기다리는 중",
+            "switchToCode": "대신 코드 입력",
+            "switchToQr": "대신 QR 코드 스캔",
+            "newCode": "새 코드",
+            "codeLabel": "코드 {code}",
+            "qrAlt": "WhatsApp 연결용 QR 코드"
+        }
+    }
+}

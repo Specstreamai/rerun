@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "오늘",
+        "yesterday": "어제",
+        "now": "방금",
+        "minutesAgo": "{count}분",
+        "hoursAgo": "{count}시간",
+        "daysAgo": "{count}일"
+    },
+    "actions": {
+        "close": "닫기",
+        "cancel": "취소",
+        "done": "완료",
+        "share": "공유",
+        "update": "업데이트"
+    },
+    "errors": {
+        "tryAgainShortly": "잠시 후 다시 시도하세요.",
+        "generic": "문제가 생겼어요. 다시 시도하세요.",
+        "requestFailed": "요청 실패 ({status})",
+        "uploadFailed": "업로드 실패 ({status})"
+    },
+    "unread": "읽지 않음",
+    "viewer": {
+        "shareFailed": "파일을 공유하지 못했어요",
+        "noPreview": "이 파일은 미리 볼 수 없어요. 공유해서 다른 앱에서 여세요.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "이미 Vault에 있음",
+        "useAccount": "{label} 사용",
+        "manageBox": "이 동료의 Box를 관리할 권한이 없어요",
+        "lendFailed": "이 계정을 사용하지 못했어요"
+    }
+}
