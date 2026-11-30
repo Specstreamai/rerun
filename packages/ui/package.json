@@ -20,6 +20,7 @@
         "./iso-grid/buddy-look": "./src/iso-grid/components/buddy/buddy-look.ts",
         "./iso-grid/card-capture": "./src/iso-grid/card-capture.ts",
         "./iso-grid/iso": "./src/iso-grid/iso.ts",
+        "./iso-grid/link-route": "./src/iso-grid/link-route.ts",
         "./kit": "./src/kit/index.ts",
         "./locale": "./src/locale/index.tsx",
         "./logo": "./src/logo/index.ts",

@@ -1,11 +1,9 @@
 'use client'
 
 import { memo, useMemo } from 'react'
-import { DEFAULT_SPAN, ISO_DIM_MS, ISO_DIM_OPACITY, TILE_H, TILE_W, hashUnit, isPlaced } from '../iso'
+import { DEFAULT_SPAN, ISO_DIM_MS, ISO_DIM_OPACITY, hashUnit, isPlaced } from '../iso'
+import { axisToWorld, routeAround, tileAxis, tileAxisBox, type AxisBox, type AxisPoint } from '../link-route'
 import type { Container, Tile, TileLink, WorldOffset } from '../types'
-
-const HALF_W = TILE_W / 2
-const HALF_H = TILE_H / 2
 
 // Période du motif pointillé du « courant » : longueur du tiret + longueur du vide.
 // Animer le dash-offset sur exactement une période → boucle sans saut visible.
@@ -47,84 +45,6 @@ type Link = {
     color?: string
 }
 
-// Coordonnées le long des deux axes iso : u suit l'axe « col », v l'axe « row ». Le centre d'une
-// tile de footprint span ancrée en (col,row) tombe en (col + span/2, row + span/2), et son losange
-// s'étend de span/2 de part et d'autre sur chaque axe. Une arête du losange est donc un u ou un v
-// constant, et son milieu (le centre d'une face) est le point où un segment aligné sur l'autre axe
-// la traverse.
-type TileAxis = { u: number; v: number; half: number }
-type AxisPoint = { u: number; v: number }
-
-function tileAxis(tile: Tile): TileAxis {
-    const span = tile.span ?? DEFAULT_SPAN
-    return { u: tile.position.col + span / 2, v: tile.position.row + span / 2, half: span / 2 }
-}
-
-// Même convention d'écran que tileBox/ContainerBlock : isoPosition().left + TILE_W/2.
-function axisToWorld(point: AxisPoint, worldOffset: WorldOffset) {
-    return {
-        x: (point.u - point.v) * HALF_W + HALF_W + worldOffset.left,
-        y: (point.u + point.v) * HALF_H + worldOffset.top,
-    }
-}
-
-// Tracé du câble entre deux tiles, en segments alignés sur les axes de la grille. Les extrémités
-// sont posées au milieu d'une face (jamais vers un coin) : un segment ne peut servir de sortie que
-// s'il est assez long pour franchir le losange de sa tile, sinon c'est l'autre segment qui perce
-// le bloc, et il le fait hors du centre de face. On essaie donc le coude simple sur chaque axe,
-// puis, si aucun des deux ne tient, un tracé en Z qui rentre perpendiculairement des deux côtés.
-function routeLink(source: TileAxis, target: TileAxis): AxisPoint[] {
-    const du = target.u - source.u
-    const dv = target.v - source.v
-    const su = Math.sign(du) || 1
-    const sv = Math.sign(dv) || 1
-
-    if (Math.abs(du) >= source.half && Math.abs(dv) > target.half) {
-        return [
-            { u: source.u + su * source.half, v: source.v },
-            { u: target.u, v: source.v },
-            { u: target.u, v: target.v - sv * target.half },
-        ]
-    }
-
-    if (Math.abs(dv) >= source.half && Math.abs(du) > target.half) {
-        return [
-            { u: source.u, v: source.v + sv * source.half },
-            { u: source.u, v: target.v },
-            { u: target.u - su * target.half, v: target.v },
-        ]
-    }
-
-    if (Math.abs(du) >= source.half + target.half) {
-        const from = source.u + su * source.half
-        const to = target.u - su * target.half
-        const mid = (from + to) / 2
-        return [
-            { u: from, v: source.v },
-            { u: mid, v: source.v },
-            { u: mid, v: target.v },
-            { u: to, v: target.v },
-        ]
-    }
-
-    if (Math.abs(dv) >= source.half + target.half) {
-        const from = source.v + sv * source.half
-        const to = target.v - sv * target.half
-        const mid = (from + to) / 2
-        return [
-            { u: source.u, v: from },
-            { u: source.u, v: mid },
-            { u: target.u, v: mid },
-            { u: target.u, v: to },
-        ]
-    }
-
-    return [
-        { u: source.u, v: source.v },
-        { u: target.u, v: target.v },
-    ]
-}
-
 // Chaque câble a sa propre vitesse, sa propre pause et son propre point de départ dans le cycle :
 // deux câbles ne pulsent jamais ensemble et ne se réalignent jamais.
 function cableTiming(id: string) {
@@ -132,10 +52,6 @@ function cableTiming(id: string) {
     const rest = 0.5 + hashUnit(id, 2) * 2
     const period = travel + rest
     return { period, travelRatio: travel / period, phase: hashUnit(id, 3) * period }
-}
-
-function dedupe(points: AxisPoint[]) {
-    return points.filter((point, index) => index === 0 || point.u !== points[index - 1].u || point.v !== points[index - 1].v)
 }
 
 type ScreenPoint = { x: number; y: number }
@@ -204,12 +120,28 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
         return m
     }, [containers])
 
+    // Le tracé ne dépend que de la place des tuiles. `tiles` change d'identité à chaque statut de
+    // coworker : les tracés sont donc gardés tant que cette clé ne bouge pas.
+    const geometryKey = useMemo(() => tiles.map(tile => `${tile.id}:${tile.position.col}:${tile.position.row}:${tile.span ?? DEFAULT_SPAN}`).join('|'), [tiles])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- un cache neuf chaque fois que le plateau bouge
+    const routeCache = useMemo(() => new Map<string, AxisPoint[]>(), [geometryKey])
+
     // Géométrie écran de chaque lien, dans le repère du SVG (origine décalée de svgHalfW/H). Le calque
     // des comètes est un frère du SVG calé sur la même origine, donc il partage ces coordonnées.
     const routes = useMemo<Route[]>(() => {
         const out: Route[] = []
+        // Un lien contourne les autres tuiles posées : passer sur un coworker brouille la lecture du
+        // plateau. Une même paire garde un seul tracé, que le beam et le câble partagent.
+        let boxById: Map<string, AxisBox> | undefined
         for (const link of links) {
-            const route = dedupe(routeLink(tileAxis(link.source), tileAxis(link.target)))
+            let route = routeCache.get(link.id)
+            if (!route) {
+                boxById ??= new Map(tiles.map(tile => [tile.id, tileAxisBox(tile)]))
+                const obstacles: AxisBox[] = []
+                for (const [id, box] of boxById) if (id !== link.source.id && id !== link.target.id) obstacles.push(box)
+                route = routeAround(tileAxis(link.source), tileAxis(link.target), obstacles)
+                routeCache.set(link.id, route)
+            }
             if (route.length < 2) continue
             const points = route.map(point => {
                 const world = axisToWorld(point, worldOffset)
@@ -218,7 +150,7 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
             out.push({ link, points, d: points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' '), length: polylineLength(points) })
         }
         return out
-    }, [links, worldOffset, svgHalfW, svgHalfH])
+    }, [links, tiles, routeCache, worldOffset, svgHalfW, svgHalfH])
 
     if (routes.length === 0) return null
 

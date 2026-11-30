@@ -1,104 +1,17 @@
-import { DEFAULT_SPAN, TILE_H, TILE_W } from '@rerun/ui/iso-grid/iso'
+import { dedupe, routeLink, tileAxis, type AxisPoint, type AxisTile } from '@rerun/ui/iso-grid/link-route'
 
 // Le tracé des liens, et les prédicats qui permettent de savoir ce qu'un tracé rencontre : de quoi
 // choisir où poser une tuile en connaissant à l'avance le câble qu'elle va tirer.
 //
-// C'est une transcription du routage que `TileLinks` applique au rendu, côté app parce que le
-// package reste tel quel. Les deux doivent donc rester d'accord : si `routeLink` change dans
-// `packages/ui/src/iso-grid/components/TileLinks.tsx`, le placement d'ici raisonne sur un tracé qui
-// n'est plus celui qu'on dessine, et les tests de `auth-stage-board.test.ts` ne le verront pas.
+// Le routage vit dans le package (`@rerun/ui/iso-grid/link-route`), celui que `TileLinks` dessine.
+// `routeBetween` en garde le coude simple, que le rendu ne quitte que pour contourner une tuile : un
+// câble posé pour ne passer sous aucune tuile est donc dessiné tel quel, un beam qui en traverse une
+// fait un détour que ce placement ne voit pas.
 
-const HALF_W = TILE_W / 2
-const HALF_H = TILE_H / 2
+export { routeHitsBox, tileAxisBox } from '@rerun/ui/iso-grid/link-route'
 
 // Durée du branchement d'un câble qui porte un appearDelay.
 export const CABLE_DRAW_MS = 420
-
-// Coordonnées le long des deux axes iso : u suit l'axe « col », v l'axe « row ». Le centre d'une
-// tile de footprint span ancrée en (col,row) tombe en (col + span/2, row + span/2), et son losange
-// s'étend de span/2 de part et d'autre sur chaque axe. Une arête du losange est donc un u ou un v
-// constant, et son milieu (le centre d'une face) est le point où un segment aligné sur l'autre axe
-// la traverse.
-export type TileAxis = { u: number; v: number; half: number }
-export type AxisPoint = { u: number; v: number }
-
-// Le paramètre est typé sur sa forme et non sur Tile : une cellule candidate, qui n'est pas encore
-// une tuile, doit pouvoir être routée.
-export type AxisTile = { position: { col: number; row: number }; span?: number }
-
-export function tileAxis(tile: AxisTile): TileAxis {
-    const span = tile.span ?? DEFAULT_SPAN
-    return { u: tile.position.col + span / 2, v: tile.position.row + span / 2, half: span / 2 }
-}
-
-// Même convention d'écran que tileBox/ContainerBlock : isoPosition().left + TILE_W/2.
-export function axisToWorld(point: AxisPoint, worldOffset: { left: number; top: number }) {
-    return {
-        x: (point.u - point.v) * HALF_W + HALF_W + worldOffset.left,
-        y: (point.u + point.v) * HALF_H + worldOffset.top,
-    }
-}
-
-// Tracé du câble entre deux tiles, en segments alignés sur les axes de la grille. Les extrémités
-// sont posées au milieu d'une face (jamais vers un coin) : un segment ne peut servir de sortie que
-// s'il est assez long pour franchir le losange de sa tile, sinon c'est l'autre segment qui perce
-// le bloc, et il le fait hors du centre de face. On essaie donc le coude simple sur chaque axe,
-// puis, si aucun des deux ne tient, un tracé en Z qui rentre perpendiculairement des deux côtés.
-export function routeLink(source: TileAxis, target: TileAxis): AxisPoint[] {
-    const du = target.u - source.u
-    const dv = target.v - source.v
-    const su = Math.sign(du) || 1
-    const sv = Math.sign(dv) || 1
-
-    if (Math.abs(du) >= source.half && Math.abs(dv) > target.half) {
-        return [
-            { u: source.u + su * source.half, v: source.v },
-            { u: target.u, v: source.v },
-            { u: target.u, v: target.v - sv * target.half },
-        ]
-    }
-
-    if (Math.abs(dv) >= source.half && Math.abs(du) > target.half) {
-        return [
-            { u: source.u, v: source.v + sv * source.half },
-            { u: source.u, v: target.v },
-            { u: target.u - su * target.half, v: target.v },
-        ]
-    }
-
-    if (Math.abs(du) >= source.half + target.half) {
-        const from = source.u + su * source.half
-        const to = target.u - su * target.half
-        const mid = (from + to) / 2
-        return [
-            { u: from, v: source.v },
-            { u: mid, v: source.v },
-            { u: mid, v: target.v },
-            { u: to, v: target.v },
-        ]
-    }
-
-    if (Math.abs(dv) >= source.half + target.half) {
-        const from = source.v + sv * source.half
-        const to = target.v - sv * target.half
-        const mid = (from + to) / 2
-        return [
-            { u: source.u, v: from },
-            { u: source.u, v: mid },
-            { u: target.u, v: mid },
-            { u: target.u, v: to },
-        ]
-    }
-
-    return [
-        { u: source.u, v: source.v },
-        { u: target.u, v: target.v },
-    ]
-}
-
-export function dedupe(points: AxisPoint[]) {
-    return points.filter((point, index) => index === 0 || point.u !== points[index - 1].u || point.v !== points[index - 1].v)
-}
 
 export function routeBetween(source: AxisTile, target: AxisTile): AxisPoint[] {
     return dedupe(routeLink(tileAxis(source), tileAxis(target)))
@@ -195,51 +108,5 @@ export function routesCross(a: AxisRoute, b: AxisRoute): boolean {
         }
     }
 
-    return false
-}
-
-// L'empreinte d'une tuile en (u,v) : un carré aligné sur les axes, qui se projette exactement sur
-// son losange à l'écran.
-export type AxisBox = { u0: number; v0: number; u1: number; v1: number }
-
-export function tileAxisBox(tile: AxisTile): AxisBox {
-    const span = tile.span ?? DEFAULT_SPAN
-    return { u0: tile.position.col, v0: tile.position.row, u1: tile.position.col + span, v1: tile.position.row + span }
-}
-
-// Liang-Barsky : le clip paramétrique gère les segments parallèles à une bande sans division par
-// zéro, ce qui est le cas courant ici puisque toute route est alignée sur un axe. `margin` dilate
-// le carré ; à 0 même raser une arête compte, puisqu'un câble posé sur l'arête d'un losange
-// disparaît sous la silhouette du bloc, qui est peinte au-dessus des liens.
-export function segmentHitsBox(a: AxisPoint, b: AxisPoint, box: AxisBox, margin = 0): boolean {
-    const u0 = box.u0 - margin
-    const u1 = box.u1 + margin
-    const v0 = box.v0 - margin
-    const v1 = box.v1 + margin
-    const du = b.u - a.u
-    const dv = b.v - a.v
-    let t0 = 0
-    let t1 = 1
-
-    const clip = (p: number, q: number) => {
-        if (p === 0) return q >= 0
-        const r = q / p
-        if (p < 0) {
-            if (r > t1) return false
-            if (r > t0) t0 = r
-        } else {
-            if (r < t0) return false
-            if (r < t1) t1 = r
-        }
-        return true
-    }
-
-    return clip(-du, a.u - u0) && clip(du, u1 - a.u) && clip(-dv, a.v - v0) && clip(dv, v1 - a.v) && t0 <= t1
-}
-
-export function routeHitsBox(points: AxisPoint[], box: AxisBox, margin = 0): boolean {
-    for (let i = 0; i + 1 < points.length; i++) {
-        if (segmentHitsBox(points[i], points[i + 1], box, margin)) return true
-    }
     return false
 }
