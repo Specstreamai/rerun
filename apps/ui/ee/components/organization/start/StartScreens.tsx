@@ -120,11 +120,13 @@ export function StartDoneView({ state, retryHref, closeHref }: { state: StartDon
 }
 
 const POLL_MS = 2_000
+const SLOW_POLL_MS = 10_000
 const SLOW_AFTER_MS = 30_000
 const MAX_FAILURES = 5
 
-// Asks the server every two seconds; the server opens the organization itself as soon as Stripe says
-// the payment went through, without waiting for the webhook.
+// Asks the server every two seconds, then every ten once it is slow; the server opens the organization
+// itself as soon as Stripe says the payment went through, without waiting for the webhook. A check that
+// keeps failing stops asking: the page says to reload.
 export function StartDoneScreen({ sessionId, initial, retryHref, closeHref }: { sessionId: string; initial: 'pending' | 'canceled'; retryHref: string; closeHref: string }) {
     const [state, setState] = useState<StartDoneState>(initial)
     useEffect(() => {
@@ -136,11 +138,13 @@ export function StartDoneScreen({ sessionId, initial, retryHref, closeHref }: { 
         const poll = async () => {
             const result = await readOrganizationCheckoutAction(sessionId).catch(() => null)
             if (stopped) return
-            if (result?.ok && result.state === 'ready') return window.location.assign(`${CONSOLE_HOME}?welcome=1`)
+            if (result?.ok && result.state === 'ready') return window.location.assign(CONSOLE_HOME)
             if (result?.ok && result.state === 'canceled') return setState('canceled')
             failures = result?.ok ? 0 : failures + 1
-            setState(failures >= MAX_FAILURES ? 'failed' : Date.now() - startedAt > SLOW_AFTER_MS ? 'slow' : 'pending')
-            timer = setTimeout(poll, POLL_MS)
+            if (failures >= MAX_FAILURES) return setState('failed')
+            const slow = Date.now() - startedAt > SLOW_AFTER_MS
+            setState(slow ? 'slow' : 'pending')
+            timer = setTimeout(poll, slow ? SLOW_POLL_MS : POLL_MS)
         }
         timer = setTimeout(poll, POLL_MS)
         return () => {

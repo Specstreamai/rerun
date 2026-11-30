@@ -41,6 +41,7 @@ export function organizationRow(overrides: MemoryRow = {}): MemoryRow {
         terms_accepted_at: null,
         ended_at: null,
         deletion_notice_at: null,
+        suspended_by: null,
         ...overrides,
     }
 }

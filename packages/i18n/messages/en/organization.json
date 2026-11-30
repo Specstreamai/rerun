@@ -638,7 +638,7 @@
         "perWorkspace": "Per workspace",
         "monthly": "Per month, taxes excluded",
         "up": "{amount} is charged today for the rest of the month, then the new price every month.",
-        "down": "The new price starts on {date}: {amount} per month. Nothing is refunded for this month.",
+        "down": "Your number of workspaces goes down today. The new price starts on {date}: {amount} per month. Nothing is refunded for this month.",
         "quoting": "Working out the price…",
         "quoteFailed": "The price could not be worked out. Try again.",
         "unchanged": "Pick another number",

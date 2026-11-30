@@ -587,7 +587,7 @@
         "perWorkspace": "每個工作區",
         "monthly": "每月，不含稅",
         "up": "今天會收取 {amount} 作為本月剩餘期間的費用，之後每月按新價格計費。",
-        "down": "新價格自 {date} 起生效：每月 {amount}。本月不予退款。",
+        "down": "工作區數量自今天起減少。新價格自 {date} 起生效：每月 {amount}。本月不予退款。",
         "quoting": "正在計算價格…",
         "quoteFailed": "無法計算價格。請再試一次。",
         "unchanged": "請選擇其他數量",

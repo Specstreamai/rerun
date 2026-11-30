@@ -1,4 +1,4 @@
-import { isSelfServeWorkspaceCount } from '@rerun/contracts'
+import { isSelfServeWorkspaceCount, WHITE_LABEL_DELETION_NOTICE_DAYS, WHITE_LABEL_RETENTION_DAYS } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 // What Stripe carries for an organization billed on its own: the subscription whose quantity is how
@@ -78,4 +78,20 @@ export function organizationBillingStatus({ subscriptionStatus, cancelAt, endedA
     if (subscriptionStatus === 'past_due' || subscriptionStatus === 'incomplete') return 'past_due'
     if (cancelAt) return 'canceling'
     return 'active'
+}
+
+// Suspended by Rerun's team, not by the end of its subscription: no payment lifts that. A suspended
+// organization that does not say who did it was suspended by hand.
+export function isHeldByRerun({ status, suspended_by }: { status: string; suspended_by: string | null }): boolean {
+    return status !== 'active' && suspended_by !== 'billing'
+}
+
+const DAY_MS = 86_400_000
+
+// When an organization whose subscription ended is deleted: 90 days after the end, and never sooner
+// than 14 days after its owners were told.
+export function deletionDayOf(endedAt: string, noticedAt: string | null): Date {
+    const retainedUntil = Date.parse(endedAt) + WHITE_LABEL_RETENTION_DAYS * DAY_MS
+    const noticedUntil = noticedAt ? Date.parse(noticedAt) + WHITE_LABEL_DELETION_NOTICE_DAYS * DAY_MS : 0
+    return new Date(Math.max(retainedUntil, noticedUntil))
 }

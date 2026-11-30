@@ -105,7 +105,7 @@ describe('keeping the subscription in step', () => {
     it('suspends the organization once when Stripe gives up, and dates the end once', async () => {
         await billing.applyOrganizationSubscription(subscription({ status: 'unpaid' }))
         const endedAt = organization().ended_at
-        expect(organization()).toMatchObject({ status: 'suspended', subscription_status: 'unpaid' })
+        expect(organization()).toMatchObject({ status: 'suspended', suspended_by: 'billing', subscription_status: 'unpaid' })
         expect(endedAt).toEqual(expect.any(String))
         expect(world.rows('workspaces').find(row => row.id === CLIENT)).toMatchObject({ subscription_status: 'canceled' })
         expect(mocks.archive).toHaveBeenCalledExactlyOnceWith(CLIENT)
@@ -119,7 +119,7 @@ describe('keeping the subscription in step', () => {
     it('reopens what the billing suspended once the invoice is paid', async () => {
         await billing.applyOrganizationSubscription(subscription({ status: 'unpaid' }))
         await billing.applyOrganizationSubscription(subscription({ status: 'active' }))
-        expect(organization()).toMatchObject({ status: 'active', ended_at: null })
+        expect(organization()).toMatchObject({ status: 'active', suspended_by: null, ended_at: null })
         expect(world.rows('workspaces').find(row => row.id === CLIENT)).toMatchObject({ subscription_status: 'active' })
         expect(mocks.restore).toHaveBeenCalledWith(CLIENT)
     })
@@ -129,6 +129,21 @@ describe('keeping the subscription in step', () => {
         await billing.applyOrganizationSubscription(subscription({ status: 'active' }))
         expect(organization().status).toBe('suspended')
         expect(mocks.restore).not.toHaveBeenCalled()
+    })
+
+    it('nor once its subscription ended and was paid again', async () => {
+        open(paidOrganization({ status: 'suspended', suspended_by: 'rerun' }))
+        await billing.applyOrganizationSubscription(subscription({ status: 'unpaid' }))
+        expect(organization()).toMatchObject({ status: 'suspended', suspended_by: 'rerun', ended_at: expect.any(String) })
+        await billing.applyOrganizationSubscription(subscription({ status: 'active' }))
+        expect(organization()).toMatchObject({ status: 'suspended', suspended_by: 'rerun', ended_at: null })
+        expect(mocks.restore).not.toHaveBeenCalled()
+    })
+
+    it('sells no new subscription to an organization Rerun holds', async () => {
+        open(paidOrganization({ status: 'suspended', suspended_by: 'rerun', subscription_status: 'canceled', ended_at: '2026-11-01T00:00:00.000Z' }))
+        await expect(billing.createOrganizationRenewalCheckout(ctx(), 10)).rejects.toMatchObject({ code: 'organizationSuspended' })
+        expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
     })
 })
 
@@ -217,6 +232,16 @@ describe('the console’s Billing', () => {
 
     it('counts the price of every workspace at the total, and when an ended one is deleted', async () => {
         open(paidOrganization({ ended_at: '2026-12-01T00:00:00.000Z', subscription_status: 'canceled' }))
-        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ mode: 'stripe', status: 'ended', seats: 10, activeWorkspaces: 1, workspaceCents: 1500, monthlyCents: 15_000, deletionAt: '2027-03-01T00:00:00.000Z' })
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ mode: 'stripe', status: 'ended', seats: 10, activeWorkspaces: 1, workspaceCents: 1500, monthlyCents: 15_000, deletionAt: '2027-03-01T00:00:00.000Z', heldByRerun: false })
+    })
+
+    it('puts the deletion 14 days after a notice that came late', async () => {
+        open(paidOrganization({ status: 'suspended', suspended_by: 'billing', ended_at: '2026-12-01T00:00:00.000Z', deletion_notice_at: '2027-03-05T00:00:00.000Z', subscription_status: 'canceled' }))
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ deletionAt: '2027-03-19T00:00:00.000Z', heldByRerun: false })
+    })
+
+    it('says when Rerun is who suspended it', async () => {
+        open(paidOrganization({ status: 'suspended', suspended_by: 'rerun', ended_at: '2026-12-01T00:00:00.000Z', subscription_status: 'canceled' }))
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ status: 'ended', heldByRerun: true })
     })
 })

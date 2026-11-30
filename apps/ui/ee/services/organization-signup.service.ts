@@ -7,9 +7,10 @@ import type Stripe from 'stripe'
 import { UnauthenticatedError } from '@/app/api/_auth/errors'
 import type { Database } from '@/app/api/database.types'
 import { WHITE_LABEL_TERMS_VERSION, whiteLabelSubscriptionConsent } from '@/ee/lib/billing/consent'
+import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { idOf, stripe } from '@/ee/lib/billing/stripe'
 import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
-import { organizationCheckoutMetadata, readOrganizationCheckoutMetadata, seatsOfSubscription, whiteLabelPriceId, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
+import { isHeldByRerun, organizationCheckoutMetadata, readOrganizationCheckoutMetadata, seatsOfSubscription, whiteLabelPriceId, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
 import { START_DONE_PATH, START_PATH } from '@/ee/lib/organizations/console-routes'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { slugProblem } from '@/ee/lib/organizations/slugs'
@@ -177,9 +178,10 @@ async function addOwner(supabase: Client, organizationId: string, userId: string
 }
 
 // A subscription opened again for an organization whose last one ended: it takes the new one and its
-// workspaces come back.
+// workspaces come back, unless Rerun's team is who suspended it. The subscription it replaces is
+// cancelled with its open invoices: left `unpaid`, paying its last invoice would bill a second one.
 async function renewOrganization(supabase: Client, meta: OrganizationCheckoutMetadata & { organizationId: string }, subscription: Stripe.Subscription, acceptedAt: string): Promise<Opened> {
-    const { data: organization, error } = await selectMaybeSingle(supabase, 'organizations', ['id', 'status', 'stripe_subscription_id'] as const, { id: meta.organizationId })
+    const { data: organization, error } = await selectMaybeSingle(supabase, 'organizations', ['id', 'status', 'suspended_by', 'stripe_customer_id', 'stripe_subscription_id'] as const, { id: meta.organizationId })
     if (error) throw new Error(error.message)
     if (!organization) throw new Error(`The organization ${meta.organizationId} renewed by ${subscription.id} is gone`)
     if (organization.stripe_subscription_id === subscription.id) return { organizationId: organization.id, created: false }
@@ -189,7 +191,9 @@ async function renewOrganization(supabase: Client, meta: OrganizationCheckoutMet
         .update<OrganizationUpdate>({ ...subscriptionColumns(subscription), billing: 'stripe', terms_version: meta.termsVersion, terms_accepted_at: acceptedAt, ended_at: null, deletion_notice_at: null })
         .eq('id', organization.id)
     if (writeError) throw new Error(writeError.message)
-    if (organization.status !== 'active') await resumeOrganization(supabase, organization.id)
+    const billingError = await stopBilling(organization.stripe_customer_id, { keep: subscription.id })
+    if (billingError) console.error('[organizations] the subscription a renewal replaces is still open at Stripe', { organizationId: organization.id, replacedBy: subscription.id, billingError })
+    if (organization.status !== 'active' && !isHeldByRerun(organization)) await resumeOrganization(supabase, organization.id)
     return { organizationId: organization.id, created: false }
 }
 

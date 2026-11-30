@@ -184,6 +184,14 @@ describe('the settings of an organization', () => {
         expect(world.rows('organizations')[0].max_workspaces).toBe(9)
     })
 
+    it('leaves the maximum of an organization that pays on its own to its subscription', async () => {
+        open({ tables: { organizations: [organizationRow({ billing: 'stripe', max_workspaces: 10 })] } })
+        const ctx = await nordlys()
+        world.rows('organizations')[0].max_workspaces = 12
+        await updateOrganization(ctx, { name: 'Nordlys Nord', slug: 'nordlys', maxWorkspaces: 3 })
+        expect(world.rows('organizations')[0]).toMatchObject({ name: 'Nordlys Nord', max_workspaces: 12 })
+    })
+
     it('does not know an organization that does not exist', async () => {
         await expect(rerunOrganizationContext(world.client, RERUN, request(1))).rejects.toMatchObject({ reason: 'organizationNotFound' })
     })

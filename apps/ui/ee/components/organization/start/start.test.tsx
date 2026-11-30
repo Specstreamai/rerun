@@ -7,8 +7,11 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn(), replace: vi.fn() }), usePathname: () => '/organization', useSearchParams: () => new URLSearchParams() }))
 
+const actions = vi.hoisted(() => ({ checkOrganizationSlugAction: vi.fn(), startOrganizationAction: vi.fn(), readOrganizationCheckoutAction: vi.fn() }))
+vi.mock('@/ee/actions/organization-billing.actions', () => actions)
+
 const { StartView } = await import('./StartView')
-const { StartDoneView } = await import('./StartScreens')
+const { StartDoneScreen, StartDoneView } = await import('./StartScreens')
 
 let container: HTMLDivElement
 let root: Root
@@ -109,5 +112,27 @@ describe('the white label sign-up', () => {
         expect(text()).toContain('This is taking longer than usual')
         await render(<StartDoneView state="canceled" retryHref="/organization/start?workspaces=12" closeHref="/" />)
         expect(document.querySelector('a[href="/organization/start?workspaces=12"]')?.textContent).toBe('Back to the form')
+    })
+
+    it('stops asking once the check keeps failing, and says to reload', async () => {
+        vi.useFakeTimers()
+        actions.readOrganizationCheckoutAction.mockResolvedValue({ ok: false, error: 'down' })
+        await render(<StartDoneScreen sessionId="cs_1" initial="pending" retryHref="/organization/start" closeHref="/" />)
+        await act(async () => vi.advanceTimersByTimeAsync(10_000))
+        expect(text()).toContain('We can’t check your organization right now')
+        expect(actions.readOrganizationCheckoutAction).toHaveBeenCalledTimes(5)
+        await act(async () => vi.advanceTimersByTimeAsync(120_000))
+        expect(actions.readOrganizationCheckoutAction).toHaveBeenCalledTimes(5)
+    })
+
+    it('asks less often once the organization takes long', async () => {
+        vi.useFakeTimers()
+        actions.readOrganizationCheckoutAction.mockResolvedValue({ ok: true, state: 'pending' })
+        await render(<StartDoneScreen sessionId="cs_1" initial="pending" retryHref="/organization/start" closeHref="/" />)
+        await act(async () => vi.advanceTimersByTimeAsync(32_000))
+        expect(text()).toContain('This is taking longer than usual')
+        const asked = actions.readOrganizationCheckoutAction.mock.calls.length
+        await act(async () => vi.advanceTimersByTimeAsync(30_000))
+        expect(actions.readOrganizationCheckoutAction).toHaveBeenCalledTimes(asked + 3)
     })
 })

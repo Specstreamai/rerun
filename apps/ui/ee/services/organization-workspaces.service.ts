@@ -341,19 +341,20 @@ async function moveEveryoneOut(supabase: Client, workspaceId: number): Promise<v
 }
 
 // Suspending an organization cuts every workspace off; resuming gives back the ones its team had not
-// put away itself. Rerun's own decision, so neither asks who the caller is.
-export async function suspendOrganization(supabase: Client, organizationId: string): Promise<void> {
-    await setOrganizationStatus(supabase, organizationId, 'suspended')
+// put away itself. Rerun's own decision, so neither asks who the caller is. Who suspended it is kept:
+// the end of a subscription (`billing`) is lifted by a payment, Rerun's team (`rerun`) only by itself.
+export async function suspendOrganization(supabase: Client, organizationId: string, by: 'rerun' | 'billing' = 'rerun'): Promise<void> {
+    await setOrganizationStatus(supabase, organizationId, { status: 'suspended', suspended_by: by })
     for (const { id } of await switchWorkspaces(supabase, organizationId, 'canceled')) await stopRunning(id)
 }
 
 export async function resumeOrganization(supabase: Client, organizationId: string): Promise<void> {
-    await setOrganizationStatus(supabase, organizationId, 'active')
+    await setOrganizationStatus(supabase, organizationId, { status: 'active', suspended_by: null })
     for (const workspace of await switchWorkspaces(supabase, organizationId, 'active')) await startRunning(workspace)
 }
 
-async function setOrganizationStatus(supabase: Client, organizationId: string, status: 'active' | 'suspended'): Promise<void> {
-    const { error } = await supabase.from('organizations').update<Database['public']['Tables']['organizations']['Update']>({ status }).eq('id', organizationId)
+async function setOrganizationStatus(supabase: Client, organizationId: string, status: { status: 'active'; suspended_by: null } | { status: 'suspended'; suspended_by: 'rerun' | 'billing' }): Promise<void> {
+    const { error } = await supabase.from('organizations').update<Database['public']['Tables']['organizations']['Update']>(status).eq('id', organizationId)
     if (error) throw new Error(error.message)
 }
 

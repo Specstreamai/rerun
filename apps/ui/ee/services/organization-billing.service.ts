@@ -7,7 +7,9 @@ import type { Database } from '@/app/api/database.types'
 import { WHITE_LABEL_TERMS_VERSION, whiteLabelSubscriptionConsent } from '@/ee/lib/billing/consent'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import {
+    deletionDayOf,
     ENDED_SUBSCRIPTION_STATUSES,
+    isHeldByRerun,
     isOrganizationSubscription,
     organizationBillingStatus,
     organizationCheckoutMetadata,
@@ -17,7 +19,7 @@ import {
 } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME, START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
 import { savedCard, updateWithPayment, type SavedCard } from '@/ee/services/billing.service'
-import { deletionDayOf, noticeOrganizationPaymentFailed, noticeOrganizationSuspended } from '@/ee/services/organization-billing-notices.service'
+import { noticeOrganizationPaymentFailed, noticeOrganizationSuspended } from '@/ee/services/organization-billing-notices.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
 import { subscriptionColumns } from '@/ee/services/organization-signup.service'
 import { countActiveWorkspaces, resumeOrganization, suspendOrganization } from '@/ee/services/organization-workspaces.service'
@@ -39,7 +41,7 @@ const CONSOLE_BILLING = `${CONSOLE_HOME}/billing`
 // The column's own bound: a quantity typed by hand in the dashboard never breaks the write.
 const MAX_SEATS_COLUMN = 1000
 
-const BILLING_COLUMNS = ['id', 'name', 'status', 'billing', 'max_workspaces', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'current_period_end', 'cancel_at', 'ended_at'] as const
+const BILLING_COLUMNS = ['id', 'name', 'status', 'billing', 'max_workspaces', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'current_period_end', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by'] as const
 
 type BillingRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BILLING_COLUMNS)[number]>
 
@@ -99,7 +101,7 @@ async function endOrganization(supabase: Client, organization: BillingRow): Prom
         .select('id')
     if (error) throw new Error(error.message)
     if (!claimed?.length) return
-    if (organization.status === 'active') await suspendOrganization(supabase, organization.id)
+    if (organization.status === 'active') await suspendOrganization(supabase, organization.id, 'billing')
     await noticeOrganizationSuspended(supabase, organization.id).catch(err => console.error('[organizations] the suspension email did not leave', organization.id, err))
 }
 
@@ -108,7 +110,7 @@ async function endOrganization(supabase: Client, organization: BillingRow): Prom
 async function reopenOrganization(supabase: Client, organization: BillingRow): Promise<void> {
     const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ ended_at: null, deletion_notice_at: null }).eq('id', organization.id)
     if (error) throw new Error(error.message)
-    if (organization.status !== 'active') await resumeOrganization(supabase, organization.id)
+    if (organization.status !== 'active' && !isHeldByRerun(organization)) await resumeOrganization(supabase, organization.id)
 }
 
 // The invoice of a raise held while the bank asks for 3-D Secure: Stripe calls it failed, yet nothing
@@ -147,6 +149,8 @@ export type OrganizationBilling =
           endedAt: string | null
           // When everything goes, for an organization whose subscription ended.
           deletionAt: string | null
+          // Rerun's team suspended it: subscribing again would not bring it back.
+          heldByRerun?: boolean
           card: SavedCard | null
       }
 
@@ -178,7 +182,8 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
         periodEnd: row.current_period_end,
         cancelAt: row.cancel_at,
         endedAt: row.ended_at,
-        deletionAt: row.ended_at ? deletionDayOf(row.ended_at).toISOString() : null,
+        deletionAt: row.ended_at ? deletionDayOf(row.ended_at, row.deletion_notice_at).toISOString() : null,
+        heldByRerun: isHeldByRerun(row),
         card,
     }
 }
@@ -294,12 +299,14 @@ export async function keepOrganizationSubscription({ supabase, organization }: O
 }
 
 // A new subscription for an organization whose last one ended, inside the 90 days: its workspaces come
-// back when it is paid. Enough of them to hold every workspace it has not archived.
+// back when it is paid. Enough of them to hold every workspace it has not archived. Never sold to an
+// organization Rerun's team suspended: paying would not bring it back.
 export async function createOrganizationRenewalCheckout(ctx: OrganizationContext, workspaces: number): Promise<{ url: string }> {
     const { supabase, organization, userId } = ctx
     const row = await readBillingRow(supabase, organization.id)
     if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
     if (!row.ended_at) throw new AppError('organizationStillSubscribed')
+    if (isHeldByRerun(row)) throw new AppError('organizationSuspended')
     const activeWorkspaces = await countActiveWorkspaces(supabase, row.id)
     const floor = Math.max(WHITE_LABEL_MIN_WORKSPACES, activeWorkspaces)
     if (!Number.isInteger(workspaces) || workspaces < floor || workspaces > WHITE_LABEL_SELF_SERVE_MAX) throw new AppError('organizationWorkspaceCount', { min: floor, max: WHITE_LABEL_SELF_SERVE_MAX })

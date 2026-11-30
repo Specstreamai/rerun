@@ -128,8 +128,8 @@ export type OrganizationSettings = { name: string; slug: string; maxWorkspaces: 
 // own keeps the maximum its subscription pays for: its console changes it, at Stripe.
 export async function updateOrganization({ supabase, organization }: OrganizationContext, { name, slug, maxWorkspaces }: OrganizationSettings): Promise<void> {
     if (slug !== organization.slug) assertSlug(slug)
-    const max = organization.billing === 'stripe' ? organization.max_workspaces : maxWorkspaces
-    const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ name: name.trim(), slug, max_workspaces: max }).eq('id', organization.id)
+    const maximum: OrganizationUpdate = organization.billing === 'stripe' ? {} : { max_workspaces: maxWorkspaces }
+    const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ name: name.trim(), slug, ...maximum }).eq('id', organization.id)
     if (error?.code === UNIQUE_VIOLATION) throw new OrganizationAdminError('slugTaken')
     if (error) throw new Error(error.message)
 }

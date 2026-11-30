@@ -32,7 +32,7 @@ export default async function StartDonePage({ searchParams }: { searchParams: Pr
         if (err instanceof AppError) notFound()
         throw err
     }
-    if (outcome.state === 'ready') redirect(`${CONSOLE_HOME}?welcome=1`)
+    if (outcome.state === 'ready') redirect(CONSOLE_HOME)
     const retryHref = outcome.state === 'canceled' && outcome.workspaces ? `${START_PATH}?workspaces=${outcome.workspaces}` : START_PATH
     return <StartDoneScreen sessionId={sessionId} initial={outcome.state} retryHref={retryHref} closeHref={routes.home} />
 }

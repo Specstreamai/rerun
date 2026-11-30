@@ -101,15 +101,44 @@ describe('opening a paid organization', () => {
         expect(opened()).toBeUndefined()
     })
 
-    it('renews an ended organization in place and brings its workspaces back', async () => {
-        world.rows('organizations')[0]!.status = 'suspended'
-        Object.assign(world.rows('organizations')[0]!, { billing: 'stripe', stripe_subscription_id: 'sub_old', ended_at: '2026-11-01T00:00:00.000Z', deletion_notice_at: '2026-11-20T00:00:00.000Z' })
+    const ended = (overrides: Record<string, unknown> = {}) => {
+        Object.assign(world.rows('organizations')[0]!, { status: 'suspended', suspended_by: 'billing', billing: 'stripe', stripe_subscription_id: 'sub_old', ended_at: '2026-11-01T00:00:00.000Z', deletion_notice_at: '2026-11-20T00:00:00.000Z', ...overrides })
         world.rows('workspaces').find(row => row.id === CLIENT)!.subscription_status = 'canceled'
-        await signup.deliverOrganizationCheckout(session({ meta: { organization_id: NORDLYS, user_id: OWNER } }))
-        expect(world.rows('organizations')[0]).toMatchObject({ status: 'active', stripe_subscription_id: 'sub_new', max_workspaces: 12, ended_at: null, deletion_notice_at: null })
+    }
+    const renewal = () => signup.deliverOrganizationCheckout(session({ meta: { organization_id: NORDLYS, user_id: OWNER } }))
+
+    it('renews an ended organization in place and brings its workspaces back', async () => {
+        ended()
+        await renewal()
+        expect(world.rows('organizations')[0]).toMatchObject({ status: 'active', suspended_by: null, stripe_subscription_id: 'sub_new', max_workspaces: 12, ended_at: null, deletion_notice_at: null })
         expect(world.rows('workspaces').find(row => row.id === CLIENT)?.subscription_status).toBe('active')
         expect(mocks.restore).toHaveBeenCalledWith(CLIENT)
         expect(mocks.announce).not.toHaveBeenCalled()
+    })
+
+    it('takes the renewal of an organization Rerun holds, and leaves it suspended', async () => {
+        ended({ suspended_by: 'rerun' })
+        await renewal()
+        expect(world.rows('organizations')[0]).toMatchObject({ status: 'suspended', suspended_by: 'rerun', stripe_subscription_id: 'sub_new', ended_at: null })
+        expect(world.rows('workspaces').find(row => row.id === CLIENT)?.subscription_status).toBe('canceled')
+        expect(mocks.restore).not.toHaveBeenCalled()
+    })
+
+    it('cancels the subscription a renewal replaces, with its open invoices, and keeps the new one', async () => {
+        ended({ stripe_customer_id: 'cus_old' })
+        mocks.stripe.subscriptions.list.mockResolvedValue({ data: [{ id: 'sub_old', status: 'unpaid' }, { id: 'sub_new', status: 'active' }] })
+        mocks.stripe.invoices.list.mockResolvedValue({ data: [{ id: 'in_old' }] })
+        await renewal()
+        expect(mocks.stripe.subscriptions.list).toHaveBeenCalledWith(expect.objectContaining({ customer: 'cus_old' }))
+        expect(mocks.stripe.subscriptions.cancel).toHaveBeenCalledExactlyOnceWith('sub_old', { invoice_now: false, prorate: false })
+        expect(mocks.stripe.invoices.voidInvoice).toHaveBeenCalledExactlyOnceWith('in_old')
+    })
+
+    it('keeps a paid renewal even when the old subscription could not be cancelled', async () => {
+        ended({ stripe_customer_id: 'cus_old' })
+        mocks.stripe.subscriptions.list.mockRejectedValue(new Error('Stripe is down'))
+        await renewal()
+        expect(world.rows('organizations')[0]).toMatchObject({ status: 'active', stripe_subscription_id: 'sub_new' })
     })
 })
 

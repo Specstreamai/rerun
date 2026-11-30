@@ -70,6 +70,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
     const locale = useLocale()
     const errorText = useErrorText()
     const blockReason = useBlockReason(block)
+    const heldReason = useBlockReason(billing.heldByRerun ? 'suspended' : null)
     const [changing, setChanging] = useState(false)
     const [pending, setPending] = useState<Pending>(null)
     const [error, setError] = useState<string | null>(null)
@@ -131,9 +132,11 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                             </Button>
                         </TooltipDisabledReason>
                     ) : (
-                        <Button loading={pending === 'renew'} onClick={() => run('renew', () => onRenew(renewSeats))}>
-                            {t('renew')}
-                        </Button>
+                        <TooltipDisabledReason reason={heldReason}>
+                            <Button loading={pending === 'renew'} disabled={!!heldReason} onClick={() => run('renew', () => onRenew(renewSeats))}>
+                                {t('renew')}
+                            </Button>
+                        </TooltipDisabledReason>
                     )}
                 </div>
             )}

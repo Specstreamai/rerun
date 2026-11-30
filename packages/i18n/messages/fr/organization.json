@@ -587,7 +587,7 @@
         "perWorkspace": "Par workspace",
         "monthly": "Par mois, hors taxes",
         "up": "{amount} sont débités aujourd’hui pour le reste du mois, puis le nouveau prix chaque mois.",
-        "down": "Le nouveau prix s’applique dès le {date} : {amount} par mois. Rien n’est remboursé pour ce mois.",
+        "down": "Votre nombre de workspaces baisse dès aujourd’hui. Le nouveau prix s’applique dès le {date} : {amount} par mois. Rien n’est remboursé pour ce mois.",
         "quoting": "Calcul du prix…",
         "quoteFailed": "Le prix n’a pas pu être calculé. Réessayez.",
         "unchanged": "Choisissez un autre nombre",

@@ -587,7 +587,7 @@
         "perWorkspace": "Çalışma alanı başına",
         "monthly": "Aylık, vergiler hariç",
         "up": "Ayın geri kalanı için bugün {amount} tahsil edilir, sonra her ay yeni fiyat uygulanır.",
-        "down": "Yeni fiyat {date} tarihinde başlar: aylık {amount}. Bu ay için iade yapılmaz.",
+        "down": "Çalışma alanı sayınız bugün düşer. Yeni fiyat {date} tarihinde başlar: aylık {amount}. Bu ay için iade yapılmaz.",
         "quoting": "Fiyat hesaplanıyor…",
         "quoteFailed": "Fiyat hesaplanamadı. Tekrar deneyin.",
         "unchanged": "Başka bir sayı seçin",

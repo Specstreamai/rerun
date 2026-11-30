@@ -1,11 +1,12 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { formatAmount, WHITE_LABEL_RETENTION_DAYS } from '@rerun/contracts'
+import { formatAmount } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import type { Locale } from '@rerun/i18n'
 
 import { sendOrganizationBillingEmail } from '@/app/api/_services/email.service'
 import type { Database } from '@/app/api/database.types'
+import { deletionDayOf } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
 import { loadEmailRecipient } from '@/lib/email/recipient'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -17,7 +18,6 @@ import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
-const DAY_MS = 86_400_000
 const APP_ORIGIN = (process.env.NEXT_PUBLIC_APP_URL ?? site.url).replace(/\/$/, '')
 const CONSOLE_URL = `${APP_ORIGIN}${CONSOLE_HOME}`
 const BILLING_URL = `${CONSOLE_URL}/billing`
@@ -37,20 +37,18 @@ async function ownersOf(supabase: Client, organizationId: string): Promise<Owner
 }
 
 async function organizationOf(supabase: Client, organizationId: string) {
-    const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['name', 'max_workspaces', 'ended_at'] as const, { id: organizationId })
+    const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['name', 'max_workspaces', 'ended_at', 'deletion_notice_at'] as const, { id: organizationId })
     if (error) throw new Error(error.message)
     return data
 }
 
-// True when at least one owner was written to: a notice nobody got is tried again.
+// False when it has owners and none was written to: that notice is tried again. With no owner left to
+// tell, there is nothing to try again.
 async function tellOwners(supabase: Client, organizationId: string, write: (owner: Owner) => Promise<{ ok: boolean }>): Promise<boolean> {
     const owners = await ownersOf(supabase, organizationId)
+    if (owners.length === 0) return true
     const results = await Promise.allSettled(owners.map(write))
     return results.some(result => result.status === 'fulfilled' && result.value.ok)
-}
-
-export function deletionDayOf(endedAt: string): Date {
-    return new Date(Date.parse(endedAt) + WHITE_LABEL_RETENTION_DAYS * DAY_MS)
 }
 
 // To the account that paid, in the language it paid in.
@@ -72,7 +70,7 @@ export async function noticeOrganizationPaymentFailed(supabase: Client, organiza
 async function noticeDeletion(supabase: Client, organizationId: string, kind: 'suspended' | 'deletion'): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization?.ended_at) return false
-    const deletionDay = deletionDayOf(organization.ended_at)
+    const deletionDay = deletionDayOf(organization.ended_at, organization.deletion_notice_at)
     return tellOwners(supabase, organizationId, owner => sendOrganizationBillingEmail({ to: owner.email, kind, organizationName: organization.name, deletionLabel: longDate(deletionDay, owner.locale), actionUrl: BILLING_URL, locale: owner.locale }))
 }
 

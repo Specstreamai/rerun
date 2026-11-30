@@ -2343,6 +2343,7 @@ export type Database = {
           stripe_customer_id: string | null
           stripe_subscription_id: string | null
           subscription_status: string | null
+          suspended_by: string | null
           support_email: string | null
           terms_accepted_at: string | null
           terms_url: string | null
@@ -2369,6 +2370,7 @@ export type Database = {
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
           subscription_status?: string | null
+          suspended_by?: string | null
           support_email?: string | null
           terms_accepted_at?: string | null
           terms_url?: string | null
@@ -2395,6 +2397,7 @@ export type Database = {
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
           subscription_status?: string | null
+          suspended_by?: string | null
           support_email?: string | null
           terms_accepted_at?: string | null
           terms_url?: string | null

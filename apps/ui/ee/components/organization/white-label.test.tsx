@@ -84,4 +84,12 @@ describe('the console’s Billing', () => {
         await act(async () => button('Subscribe again')!.click())
         expect(actions.onRenew).toHaveBeenCalledExactlyOnceWith(8)
     })
+
+    it('greys Subscribe again out while Rerun holds the organization', async () => {
+        const actions = handlers()
+        await render(<BillingView billing={stripe({ status: 'ended', endedAt: '2026-12-01T00:00:00.000Z', deletionAt: '2027-03-01T00:00:00.000Z', heldByRerun: true })} block="suspended" {...actions} />)
+        expect(button('Subscribe again')!.disabled).toBe(true)
+        await act(async () => button('Subscribe again')!.click())
+        expect(actions.onRenew).not.toHaveBeenCalled()
+    })
 })
