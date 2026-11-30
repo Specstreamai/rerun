@@ -57,7 +57,11 @@
         "sandboxIdle": "除非您開啟，否則您的 {brand} 沙盒將於 {date} 封存",
         "renewalReminder": "{daysLeft, plural, =1 {您的 {brand} 方案將於明天續訂} other {您的 {brand} 方案將於 # 天後續訂}}",
         "creatorPitch": "販售您在 Rerun 上建立的同事",
-        "organizationCreditOut": "{workspaceName} 的點數已用完"
+        "organizationCreditOut": "{workspaceName} 的點數已用完",
+        "organizationBillingWelcome": "{organization} 已在 {brand} 上準備就緒",
+        "organizationBillingPaymentFailed": "{organization} 的付款被拒",
+        "organizationBillingSuspended": "{organization} 已停用",
+        "organizationBillingDeletion": "{organization} 及其工作區將於 {date} 刪除"
     },
     "reasons": {
         "mine": "這次執行是您啟動的。",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "您的其中一個工作區已用完您提供的點數。它的排程執行與觸發執行已暫停，直到您加購為止。",
         "members": "它的成員會看到點數已用完，並被請求與您聯絡。",
         "button": "加購點數"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "歡迎使用 {brand}，{organization}",
+            "body": "您的組織已開通，可容納 {count, plural, other {# 個客戶工作區}}。新增您的標誌與品牌色、連結您的網域、邀請您的團隊，然後開啟您的第一位客戶。",
+            "button": "開啟您的主控台"
+        },
+        "paymentFailed": {
+            "heading": "您的付款被拒",
+            "bodyWithAmount": "我們無法為 {organization} 扣款 {amount}。接下來幾天會再次嘗試：請支付帳單或更換信用卡，讓您的客戶工作區持續運作。",
+            "body": "我們無法為 {organization} 的訂閱扣款。接下來幾天會再次嘗試：請支付帳單或更換信用卡，讓您的客戶工作區持續運作。",
+            "button": "支付帳單"
+        },
+        "suspended": {
+            "heading": "{organization} 已停用",
+            "body": "您的訂閱已結束，因此您的客戶工作區已停止，其機器也已封存。請在 {date} 前重新訂閱，即可恢復一切。逾期後，組織、其工作區與封存檔都會被刪除。",
+            "button": "重新訂閱"
+        },
+        "deletion": {
+            "heading": "{organization} 將於 {date} 刪除",
+            "body": "您的訂閱已結束，客戶工作區已封存。{date} 當天，組織、其工作區與封存檔將永久刪除。請在此之前重新訂閱以保留它們。",
+            "button": "重新訂閱"
+        }
     }
 }

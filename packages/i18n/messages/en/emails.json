@@ -17,7 +17,9 @@
         "accountSignedOut": "Email to the admins of a workspace when the AI account its coworkers run on stopped working. {account} is a provider (\"Claude\", \"ChatGPT\", \"OpenAI\"), {coworkers} an already formatted list of names, {workspace} the workspace's name.",
         "accountSignedOut.more": "Last item of the list of coworkers: \"Lead Scout, Blog Writer and 2 more\".",
         "paymentFailed": "{pausedAt} is a day and an hour in UTC (\"25 November, 16:00 UTC\"), {amount} an amount with its currency.",
-        "organizationCreditOut.bodyNamed": "To the team of an agency: one of the workspaces it runs for a client has no AI credits left."
+        "organizationCreditOut.bodyNamed": "To the team of an agency: one of the workspaces it runs for a client has no AI credits left.",
+        "organizationBilling": "To the owners of an organization: an agency that resells Rerun to its own clients under its own brand, and pays Rerun a monthly subscription for a number of client workspaces. {organization} is the agency's name, kept as is.",
+        "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\"."
     },
     "common": {
         "footer": {
@@ -77,7 +79,11 @@
         "sandboxIdle": "Your {brand} sandbox is archived on {date} unless you open it",
         "renewalReminder": "{daysLeft, plural, =1 {Your {brand} plan renews tomorrow} other {Your {brand} plan renews in # days}}",
         "creatorPitch": "Sell the coworkers you build on Rerun",
-        "organizationCreditOut": "{workspaceName} is out of credits"
+        "organizationCreditOut": "{workspaceName} is out of credits",
+        "organizationBillingWelcome": "{organization} is ready on {brand}",
+        "organizationBillingPaymentFailed": "Payment declined for {organization}",
+        "organizationBillingSuspended": "{organization} is suspended",
+        "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -324,5 +330,28 @@
         "bodyUnnamed": "One of your workspaces has used the credits you gave it. Its scheduled and triggered runs are paused until you add more.",
         "members": "Its members see that it is out of credits, and are asked to contact you.",
         "button": "Add credits"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Welcome to {brand}, {organization}",
+            "body": "Your organization is open, with room for {count, plural, one {# client workspace} other {# client workspaces}}. Add your logo and your colour, connect your domain, invite your team, then open your first client.",
+            "button": "Open your console"
+        },
+        "paymentFailed": {
+            "heading": "Your payment was declined",
+            "bodyWithAmount": "We could not charge {amount} for {organization}. We will try again over the next days: pay the invoice or change your card to keep your client workspaces running.",
+            "body": "We could not charge the subscription of {organization}. We will try again over the next days: pay the invoice or change your card to keep your client workspaces running.",
+            "button": "Pay the invoice"
+        },
+        "suspended": {
+            "heading": "{organization} is suspended",
+            "body": "Your subscription ended, so your client workspaces are stopped and their machines archived. Subscribe again before {date} to get everything back. After that day, the organization, its workspaces and their archives are deleted.",
+            "button": "Subscribe again"
+        },
+        "deletion": {
+            "heading": "{organization} is deleted on {date}",
+            "body": "Your subscription ended and your client workspaces are archived. On {date}, the organization, its workspaces and their archives are deleted for good. Subscribe again before then to keep them.",
+            "button": "Subscribe again"
+        }
     }
 }

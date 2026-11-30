@@ -57,7 +57,11 @@
         "sandboxIdle": "{brand} sandbox'ınızı açmazsanız {date} tarihinde arşivlenecek",
         "renewalReminder": "{daysLeft, plural, =1 {{brand} planınız yarın yenileniyor} other {{brand} planınız # gün içinde yenileniyor}}",
         "creatorPitch": "Rerun'da oluşturduğunuz coworker'ları satın",
-        "organizationCreditOut": "{workspaceName} çalışma alanının kredisi kalmadı"
+        "organizationCreditOut": "{workspaceName} çalışma alanının kredisi kalmadı",
+        "organizationBillingWelcome": "{organization}, {brand} üzerinde hazır",
+        "organizationBillingPaymentFailed": "{organization} için ödeme reddedildi",
+        "organizationBillingSuspended": "{organization} askıya alındı",
+        "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek"
     },
     "reasons": {
         "mine": "Bu çalıştırmayı siz başlattınız.",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "Çalışma alanlarınızdan biri verdiğiniz kredileri kullandı. Zamanlanmış ve tetiklenmiş çalıştırmaları, siz yenilerini ekleyene kadar duraklatıldı.",
         "members": "Üyeler kredinin kalmadığını görür ve sizinle iletişime geçmeleri istenir.",
         "button": "Kredi ekle"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "{brand}'a hoş geldiniz, {organization}",
+            "body": "Kuruluşunuz açıldı ve {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için yeriniz var. Logonuzu ve rengenizi ekleyin, alan adınızı bağlayın, ekibinizi davet edin, ardından ilk müşterinizi açın.",
+            "button": "Konsolunuzu açın"
+        },
+        "paymentFailed": {
+            "heading": "Ödemeniz reddedildi",
+            "bodyWithAmount": "{organization} için {amount} tahsil edemedik. Önümüzdeki günlerde yeniden deneyeceğiz: müşteri çalışma alanlarınızın çalışmaya devam etmesi için faturayı ödeyin ya da kartınızı değiştirin.",
+            "body": "{organization} aboneliğini tahsil edemedik. Önümüzdeki günlerde yeniden deneyeceğiz: müşteri çalışma alanlarınızın çalışmaya devam etmesi için faturayı ödeyin ya da kartınızı değiştirin.",
+            "button": "Faturayı öde"
+        },
+        "suspended": {
+            "heading": "{organization} askıya alındı",
+            "body": "Aboneliğiniz sona erdi; bu yüzden müşteri çalışma alanlarınız durduruldu ve makineleri arşivlendi. Her şeyi geri almak için {date} tarihinden önce yeniden abone olun. O günden sonra kuruluş, çalışma alanları ve arşivleri silinir.",
+            "button": "Yeniden abone ol"
+        },
+        "deletion": {
+            "heading": "{organization} {date} tarihinde silinecek",
+            "body": "Aboneliğiniz sona erdi ve müşteri çalışma alanlarınız arşivlendi. {date} tarihinde kuruluş, çalışma alanları ve arşivleri kalıcı olarak silinir. Saklamak için bundan önce yeniden abone olun.",
+            "button": "Yeniden abone ol"
+        }
     }
 }

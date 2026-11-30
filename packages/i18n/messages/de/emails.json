@@ -57,7 +57,11 @@
         "sandboxIdle": "Deine {brand}-Sandbox wird am {date} archiviert, wenn du sie nicht öffnest",
         "renewalReminder": "{daysLeft, plural, =1 {Dein {brand}-Tarif verlängert sich morgen} other {Dein {brand}-Tarif verlängert sich in # Tagen}}",
         "creatorPitch": "Verkaufe die Coworker, die du auf Rerun baust",
-        "organizationCreditOut": "Guthaben von {workspaceName} aufgebraucht"
+        "organizationCreditOut": "Guthaben von {workspaceName} aufgebraucht",
+        "organizationBillingWelcome": "{organization} ist bereit auf {brand}",
+        "organizationBillingPaymentFailed": "Zahlung für {organization} abgelehnt",
+        "organizationBillingSuspended": "{organization} ist gesperrt",
+        "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht"
     },
     "reasons": {
         "mine": "Du hast diese Ausführung gestartet.",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "Einer deiner Workspaces hat das Guthaben verbraucht, das du zugeteilt hast. Geplante und ausgelöste Ausführungen sind pausiert, bis du mehr hinzufügst.",
         "members": "Die Mitglieder sehen, dass das Guthaben aufgebraucht ist, und werden gebeten, sich an dich zu wenden.",
         "button": "Guthaben hinzufügen"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Willkommen bei {brand}, {organization}",
+            "body": "Deine Organisation ist eröffnet, mit Platz für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}. Füge dein Logo und deine Farbe hinzu, verbinde deine Domain, lade dein Team ein und öffne dann deinen ersten Kunden.",
+            "button": "Konsole öffnen"
+        },
+        "paymentFailed": {
+            "heading": "Deine Zahlung wurde abgelehnt",
+            "bodyWithAmount": "Wir konnten {amount} für {organization} nicht abbuchen. Wir versuchen es in den nächsten Tagen erneut: Bezahle die Rechnung oder ändere deine Karte, damit deine Kunden-Workspaces weiterlaufen.",
+            "body": "Wir konnten das Abo von {organization} nicht abbuchen. Wir versuchen es in den nächsten Tagen erneut: Bezahle die Rechnung oder ändere deine Karte, damit deine Kunden-Workspaces weiterlaufen.",
+            "button": "Rechnung bezahlen"
+        },
+        "suspended": {
+            "heading": "{organization} ist gesperrt",
+            "body": "Dein Abo ist beendet, daher sind deine Kunden-Workspaces gestoppt und ihre Maschinen archiviert. Schließe bis zum {date} ein neues Abo ab, um alles zurückzubekommen. Danach werden die Organisation, ihre Workspaces und deren Archive gelöscht.",
+            "button": "Erneut abonnieren"
+        },
+        "deletion": {
+            "heading": "{organization} wird am {date} gelöscht",
+            "body": "Dein Abo ist beendet und deine Kunden-Workspaces sind archiviert. Am {date} werden die Organisation, ihre Workspaces und deren Archive endgültig gelöscht. Schließe vorher ein neues Abo ab, um sie zu behalten.",
+            "button": "Erneut abonnieren"
+        }
     }
 }

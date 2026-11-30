@@ -8,6 +8,7 @@ import AgentRecommendations from "../emails/agent-recommendations";
 import AutomateAgent from "../emails/automate-agent";
 import BudgetExhausted from "../emails/budget-exhausted";
 import OrganizationCreditOut from "../emails/organization-credit-out";
+import OrganizationBilling from "../emails/organization-billing";
 import CreatorInvite from "../emails/creator-invite";
 import CreatorPitch from "../emails/creator-pitch";
 import LifetimeCode from "../emails/lifetime-code";
@@ -278,6 +279,62 @@ export const EMAIL_PREVIEWS: EmailPreview[] = [
       <OrganizationCreditOut
         workspaceName="Acme"
         consoleUrl={`${APP_URL}/organization`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/welcome",
+    group: "Organization billing",
+    label: "Welcome",
+    element: (
+      <OrganizationBilling
+        kind="welcome"
+        organizationName="Nordlys"
+        workspaces={10}
+        actionUrl={`${APP_URL}/organization/billing`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/paymentFailed",
+    group: "Organization billing",
+    label: "Payment declined",
+    element: (
+      <OrganizationBilling
+        kind="paymentFailed"
+        organizationName="Nordlys"
+        amountLabel="$150.00"
+        actionUrl={`${APP_URL}/organization/billing`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/suspended",
+    group: "Organization billing",
+    label: "Suspended",
+    element: (
+      <OrganizationBilling
+        kind="suspended"
+        organizationName="Nordlys"
+        deletionLabel="28 February 2027"
+        actionUrl={`${APP_URL}/organization/billing`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/deletion",
+    group: "Organization billing",
+    label: "Deletion notice",
+    element: (
+      <OrganizationBilling
+        kind="deletion"
+        organizationName="Nordlys"
+        deletionLabel="28 February 2027"
+        actionUrl={`${APP_URL}/organization/billing`}
         appUrl={APP_URL}
       />
     ),

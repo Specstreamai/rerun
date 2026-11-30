@@ -57,7 +57,11 @@
         "sandboxIdle": "除非您打开，否则您的 {brand} 沙盒将于 {date} 归档",
         "renewalReminder": "{daysLeft, plural, =1 {您的 {brand} 套餐将于明天续订} other {您的 {brand} 套餐将于 # 天后续订}}",
         "creatorPitch": "出售您在 Rerun 上创建的同事",
-        "organizationCreditOut": "{workspaceName} 的积分已用完"
+        "organizationCreditOut": "{workspaceName} 的积分已用完",
+        "organizationBillingWelcome": "{organization} 已在 {brand} 上开通",
+        "organizationBillingPaymentFailed": "{organization} 的付款被拒绝",
+        "organizationBillingSuspended": "{organization} 已被暂停",
+        "organizationBillingDeletion": "{organization} 及其工作区将于 {date} 删除"
     },
     "reasons": {
         "mine": "这次运行由您发起。",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "您的某个工作区已用完您分配的积分。在您补充之前，其定时和触发的运行将暂停。",
         "members": "其成员会看到积分已用完，并被提示联系您。",
         "button": "添加积分"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "欢迎来到 {brand}，{organization}",
+            "body": "您的组织已开通，可容纳 {count, plural, other {# 个客户工作区}}。添加您的标志和品牌色，绑定您的域名，邀请您的团队，然后打开您的第一个客户。",
+            "button": "打开您的控制台"
+        },
+        "paymentFailed": {
+            "heading": "您的付款被拒绝",
+            "bodyWithAmount": "我们无法为 {organization} 扣款 {amount}。接下来几天我们会再次尝试：请支付账单或更换银行卡，以保持您的客户工作区正常运行。",
+            "body": "我们无法扣取 {organization} 的订阅费用。接下来几天我们会再次尝试：请支付账单或更换银行卡，以保持您的客户工作区正常运行。",
+            "button": "支付账单"
+        },
+        "suspended": {
+            "heading": "{organization} 已被暂停",
+            "body": "您的订阅已结束，因此您的客户工作区已停止，其机器已归档。请在 {date} 前重新订阅以恢复一切。过了这一天，组织、其工作区及其归档将被删除。",
+            "button": "重新订阅"
+        },
+        "deletion": {
+            "heading": "{organization} 将于 {date} 删除",
+            "body": "您的订阅已结束，您的客户工作区已归档。{date} 当天，组织、其工作区及其归档将被永久删除。请在此之前重新订阅以保留它们。",
+            "button": "重新订阅"
+        }
     }
 }

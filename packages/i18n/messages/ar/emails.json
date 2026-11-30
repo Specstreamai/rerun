@@ -57,7 +57,11 @@
         "sandboxIdle": "تُؤرشف بيئتك التجريبية في {brand} في {date} ما لم تفتحها",
         "renewalReminder": "{daysLeft, plural, =1 {تتجدد خطة {brand} غدًا} zero {تتجدد خطة {brand} اليوم} one {تتجدد خطة {brand} غدًا} two {تتجدد خطة {brand} خلال يومين} few {تتجدد خطة {brand} خلال # أيام} many {تتجدد خطة {brand} خلال # يومًا} other {تتجدد خطة {brand} خلال # يوم}}",
         "creatorPitch": "بِع الزملاء الذين تبنيهم على Rerun",
-        "organizationCreditOut": "نفدت أرصدة {workspaceName}"
+        "organizationCreditOut": "نفدت أرصدة {workspaceName}",
+        "organizationBillingWelcome": "{organization} جاهزة على {brand}",
+        "organizationBillingPaymentFailed": "تم رفض الدفع لمنظمة {organization}",
+        "organizationBillingSuspended": "تم تعليق {organization}",
+        "organizationBillingDeletion": "سيتم حذف {organization} ومساحات عملها في {date}"
     },
     "reasons": {
         "mine": "أنت من بدأ هذا التشغيل.",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "استهلكت إحدى مساحات عملك الأرصدة التي منحتها إياها. تم إيقاف عمليات التشغيل المجدولة والمُفعَّلة مؤقتًا إلى أن تضيف المزيد.",
         "members": "يرى أعضاؤها أن الأرصدة نفدت، ويُطلب منهم التواصل معك.",
         "button": "إضافة أرصدة"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "مرحبًا بك في {brand}، {organization}",
+            "body": "منظمتك مفتوحة، وتتسع لـ{count, plural, zero {لا مساحات عمل للعملاء} one {مساحة عمل واحدة للعملاء} two {مساحتي عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}}. أضف شعارك ولونك، واربط نطاقك، وادعُ فريقك، ثم افتح أول عميل لك.",
+            "button": "افتح وحدة التحكم"
+        },
+        "paymentFailed": {
+            "heading": "تم رفض الدفع",
+            "bodyWithAmount": "تعذّر خصم {amount} لمنظمة {organization}. سنحاول مرة أخرى خلال الأيام القادمة: ادفع الفاتورة أو غيّر بطاقتك لإبقاء مساحات عمل عملائك قيد التشغيل.",
+            "body": "تعذّر خصم اشتراك {organization}. سنحاول مرة أخرى خلال الأيام القادمة: ادفع الفاتورة أو غيّر بطاقتك لإبقاء مساحات عمل عملائك قيد التشغيل.",
+            "button": "ادفع الفاتورة"
+        },
+        "suspended": {
+            "heading": "تم تعليق {organization}",
+            "body": "انتهى اشتراكك، لذا توقفت مساحات عمل عملائك وتمت أرشفة أجهزتها. اشترك مجددًا قبل {date} لاستعادة كل شيء. بعد ذلك التاريخ، تُحذف المنظمة ومساحات عملها وأرشيفاتها.",
+            "button": "اشترك مجددًا"
+        },
+        "deletion": {
+            "heading": "سيتم حذف {organization} في {date}",
+            "body": "انتهى اشتراكك وتمت أرشفة مساحات عمل عملائك. في {date}، تُحذف المنظمة ومساحات عملها وأرشيفاتها نهائيًا. اشترك مجددًا قبل ذلك للاحتفاظ بها.",
+            "button": "اشترك مجددًا"
+        }
     }
 }

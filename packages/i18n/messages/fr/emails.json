@@ -57,7 +57,11 @@
         "sandboxIdle": "Votre sandbox {brand} sera archivée le {date} si vous ne l'ouvrez pas",
         "renewalReminder": "{daysLeft, plural, =1 {Votre abonnement {brand} se renouvelle demain} other {Votre abonnement {brand} se renouvelle dans # jours}}",
         "creatorPitch": "Vendez les coworkers que vous créez sur Rerun",
-        "organizationCreditOut": "{workspaceName} n'a plus de crédits"
+        "organizationCreditOut": "{workspaceName} n'a plus de crédits",
+        "organizationBillingWelcome": "{organization} est prête sur {brand}",
+        "organizationBillingPaymentFailed": "Paiement refusé pour {organization}",
+        "organizationBillingSuspended": "{organization} est suspendue",
+        "organizationBillingDeletion": "{organization} et ses workspaces seront supprimés le {date}"
     },
     "reasons": {
         "mine": "Vous avez lancé cette exécution.",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "Un de vos workspaces a utilisé les crédits que vous lui avez donnés. Ses exécutions planifiées et déclenchées sont en pause jusqu'à ce que vous en ajoutiez.",
         "members": "Ses membres voient qu'il n'a plus de crédits et sont invités à vous contacter.",
         "button": "Ajouter des crédits"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Bienvenue sur {brand}, {organization}",
+            "body": "Votre organisation est ouverte, avec de la place pour {count, plural, one {# workspace client} other {# workspaces clients}}. Ajoutez votre logo et votre couleur, connectez votre domaine, invitez votre équipe, puis ouvrez votre premier client.",
+            "button": "Ouvrir votre console"
+        },
+        "paymentFailed": {
+            "heading": "Votre paiement a été refusé",
+            "bodyWithAmount": "Nous n’avons pas pu prélever {amount} pour {organization}. Nous réessaierons dans les jours qui viennent : réglez la facture ou changez de carte pour que vos workspaces clients continuent de tourner.",
+            "body": "Nous n’avons pas pu prélever l’abonnement de {organization}. Nous réessaierons dans les jours qui viennent : réglez la facture ou changez de carte pour que vos workspaces clients continuent de tourner.",
+            "button": "Régler la facture"
+        },
+        "suspended": {
+            "heading": "{organization} est suspendue",
+            "body": "Votre abonnement est terminé : vos workspaces clients sont arrêtés et leurs machines archivées. Réabonnez-vous avant le {date} pour tout retrouver. Passé ce jour, l’organisation, ses workspaces et leurs archives sont supprimés.",
+            "button": "Se réabonner"
+        },
+        "deletion": {
+            "heading": "{organization} sera supprimée le {date}",
+            "body": "Votre abonnement est terminé et vos workspaces clients sont archivés. Le {date}, l’organisation, ses workspaces et leurs archives seront supprimés définitivement. Réabonnez-vous avant pour les conserver.",
+            "button": "Se réabonner"
+        }
     }
 }

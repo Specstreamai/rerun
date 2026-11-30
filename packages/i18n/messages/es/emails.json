@@ -57,7 +57,11 @@
         "sandboxIdle": "Tu sandbox de {brand} se archiva el {date} si no lo abres",
         "renewalReminder": "{daysLeft, plural, =1 {Tu plan de {brand} se renueva mañana} other {Tu plan de {brand} se renueva en # días}}",
         "creatorPitch": "Vende los coworkers que creas en Rerun",
-        "organizationCreditOut": "{workspaceName} se quedó sin créditos"
+        "organizationCreditOut": "{workspaceName} se quedó sin créditos",
+        "organizationBillingWelcome": "{organization} ya está lista en {brand}",
+        "organizationBillingPaymentFailed": "Pago rechazado para {organization}",
+        "organizationBillingSuspended": "{organization} está suspendida",
+        "organizationBillingDeletion": "{organization} y sus workspaces se eliminan el {date}"
     },
     "reasons": {
         "mine": "Tú iniciaste esta ejecución.",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "Uno de tus workspaces ha usado los créditos que le diste. Sus ejecuciones programadas y activadas están en pausa hasta que añadas más.",
         "members": "Sus miembros ven que no le quedan créditos y se les pide que te contacten.",
         "button": "Añadir créditos"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Te damos la bienvenida a {brand}, {organization}",
+            "body": "Tu organización está abierta, con espacio para {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}. Añade tu logo y tu color, conecta tu dominio, invita a tu equipo y abre tu primer cliente.",
+            "button": "Abre tu consola"
+        },
+        "paymentFailed": {
+            "heading": "Tu pago fue rechazado",
+            "bodyWithAmount": "No pudimos cobrar {amount} a {organization}. Lo intentaremos de nuevo en los próximos días: paga la factura o cambia tu tarjeta para que tus workspaces de clientes sigan funcionando.",
+            "body": "No pudimos cobrar la suscripción de {organization}. Lo intentaremos de nuevo en los próximos días: paga la factura o cambia tu tarjeta para que tus workspaces de clientes sigan funcionando.",
+            "button": "Pagar la factura"
+        },
+        "suspended": {
+            "heading": "{organization} está suspendida",
+            "body": "Tu suscripción terminó, así que tus workspaces de clientes están detenidos y sus máquinas archivadas. Suscríbete de nuevo antes del {date} para recuperarlo todo. Pasada esa fecha, la organización, sus workspaces y sus archivos se eliminan.",
+            "button": "Suscribirme de nuevo"
+        },
+        "deletion": {
+            "heading": "{organization} se elimina el {date}",
+            "body": "Tu suscripción terminó y tus workspaces de clientes están archivados. El {date}, la organización, sus workspaces y sus archivos se eliminan para siempre. Suscríbete de nuevo antes para conservarlos.",
+            "button": "Suscribirme de nuevo"
+        }
     }
 }

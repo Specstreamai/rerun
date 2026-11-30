@@ -1,6 +1,6 @@
 import 'server-only'
 import * as React from 'react'
-import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, OrganizationCreditOut, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps } from '@rerun/emails'
+import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
@@ -135,6 +135,37 @@ export async function sendOrganizationCreditOutEmail(input: OrganizationCreditOu
     )
     if (error) {
         console.error('[email] failed to send organization credit email', error)
+        return { ok: false, error: error.message }
+    }
+    return { ok: true, id: data?.id ?? null }
+}
+
+type OrganizationBillingEmailInput = {
+    to: string
+    kind: OrganizationBillingKind
+    organizationName: string
+    workspaces?: number
+    amountLabel?: string
+    deletionLabel?: string
+    actionUrl: string
+    locale?: Locale
+}
+
+// To an owner of an organization, about what it pays Rerun: always in Rerun's own brand, since Rerun is
+// who bills the agency, whatever brand its clients see.
+export async function sendOrganizationBillingEmail({ to, ...props }: OrganizationBillingEmailInput): Promise<SendEmailResult> {
+    const resend = getClient()
+    if (!resend) {
+        if (IS_PRODUCTION_MAILER) console.error(`[email] RESEND_API_KEY missing, skipping organization ${props.kind} email`)
+        else console.warn(`[email] RESEND_API_KEY missing, organization ${props.kind} email for ${to}: ${props.actionUrl}`)
+        return { ok: true, id: null }
+    }
+
+    const { html, text } = await renderEmail(React.createElement(OrganizationBilling, { ...props, appUrl: APP_URL, brand: RERUN_BRAND }))
+    const delivery = redirectDelivery(to, organizationBillingSubject(props.kind, props.organizationName, props.locale, props.deletionLabel))
+    const { data, error } = await sendThrottled(() => resend.emails.send({ ...emailSender(RERUN_BRAND), to: delivery.to, subject: delivery.subject, html, text }))
+    if (error) {
+        console.error(`[email] failed to send organization ${props.kind} email`, error)
         return { ok: false, error: error.message }
     }
     return { ok: true, id: data?.id ?? null }

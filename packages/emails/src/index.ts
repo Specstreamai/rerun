@@ -9,6 +9,9 @@ export type { BudgetExhaustedProps } from "../emails/budget-exhausted";
 export { default as OrganizationCreditOut } from "../emails/organization-credit-out";
 export type { OrganizationCreditOutProps } from "../emails/organization-credit-out";
 
+export { default as OrganizationBilling, organizationBillingSubject } from "../emails/organization-billing";
+export type { OrganizationBillingKind, OrganizationBillingProps } from "../emails/organization-billing";
+
 export { default as AgentNotification, agentNotificationTitle } from "../emails/agent-notification";
 export type { AgentNotificationKind, AgentNotificationProps } from "../emails/agent-notification";
 

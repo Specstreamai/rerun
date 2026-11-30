@@ -57,7 +57,11 @@
         "sandboxIdle": "Sua sandbox do {brand} será arquivada em {date} se você não abri-la",
         "renewalReminder": "{daysLeft, plural, =1 {Seu plano {brand} renova amanhã} one {Seu plano {brand} renova em # dia} other {Seu plano {brand} renova em # dias}}",
         "creatorPitch": "Venda os coworkers que você cria no Rerun",
-        "organizationCreditOut": "{workspaceName} ficou sem créditos"
+        "organizationCreditOut": "{workspaceName} ficou sem créditos",
+        "organizationBillingWelcome": "{organization} está pronta na {brand}",
+        "organizationBillingPaymentFailed": "Pagamento recusado para {organization}",
+        "organizationBillingSuspended": "{organization} está suspensa",
+        "organizationBillingDeletion": "{organization} e seus workspaces serão apagados em {date}"
     },
     "reasons": {
         "mine": "Você iniciou esta execução.",
@@ -304,5 +308,28 @@
         "bodyUnnamed": "Um dos seus workspaces usou os créditos que você deu. As execuções agendadas e acionadas ficam pausadas até você adicionar mais.",
         "members": "Os membros veem que ele está sem créditos e são orientados a falar com você.",
         "button": "Adicionar créditos"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Boas-vindas à {brand}, {organization}",
+            "body": "Sua organização está aberta, com espaço para {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}. Adicione seu logo e sua cor, conecte seu domínio, convide sua equipe e abra seu primeiro cliente.",
+            "button": "Abrir seu console"
+        },
+        "paymentFailed": {
+            "heading": "Seu pagamento foi recusado",
+            "bodyWithAmount": "Não conseguimos cobrar {amount} de {organization}. Vamos tentar de novo nos próximos dias: pague a fatura ou troque seu cartão para manter os workspaces dos seus clientes funcionando.",
+            "body": "Não conseguimos cobrar a assinatura de {organization}. Vamos tentar de novo nos próximos dias: pague a fatura ou troque seu cartão para manter os workspaces dos seus clientes funcionando.",
+            "button": "Pagar a fatura"
+        },
+        "suspended": {
+            "heading": "{organization} está suspensa",
+            "body": "Sua assinatura terminou, então os workspaces dos seus clientes foram parados e suas máquinas arquivadas. Assine de novo antes de {date} para recuperar tudo. Depois desse dia, a organização, seus workspaces e seus arquivos são apagados.",
+            "button": "Assinar de novo"
+        },
+        "deletion": {
+            "heading": "{organization} será apagada em {date}",
+            "body": "Sua assinatura terminou e os workspaces dos seus clientes estão arquivados. Em {date}, a organização, seus workspaces e seus arquivos serão apagados de vez. Assine de novo antes disso para mantê-los.",
+            "button": "Assinar de novo"
+        }
     }
 }
