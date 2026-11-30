@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { isPaid, priceLabel, templateCardCtaLabel, type TemplatePricing } from '@rerun/contracts'
@@ -60,7 +61,7 @@ function FlippingPrice({ owned, lapsed, pricing }: PriceState) {
     const t = useTranslations('templates.price')
     const locale = useLocale()
     const { ref, active } = useCardActive<HTMLSpanElement>()
-    const reduceMotion = useReducedMotion()
+    const reduceMotion = usePrefersReducedMotion()
 
     return (
         <span ref={ref} className="grid shrink-0 items-center justify-items-end [perspective:600px]">

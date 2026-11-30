@@ -1,4 +1,5 @@
 import { MARK_PATH } from '@rerun/ui/logo'
+import { prefersReducedMotion } from '@rerun/ui/motion'
 import type { Options, Shape } from 'canvas-confetti'
 
 const DURATION_MS = 2500
@@ -24,7 +25,7 @@ function confettiColors() {
 
 export async function fireRerunConfetti() {
     if (firing) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersReducedMotion()) return
     firing = true
 
     // `shapeFromPath` est typé comme export nommé (merge de namespace) mais le build ESM de

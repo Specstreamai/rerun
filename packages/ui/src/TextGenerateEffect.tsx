@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from './motion'
 import { cn } from './cn'
 
 /**
@@ -28,7 +29,7 @@ export function TextGenerateEffect({
     delay?: number
     blur?: number
 }) {
-    const reduceMotion = useReducedMotion() ?? false
+    const reduceMotion = usePrefersReducedMotion()
     const words = text.split(' ')
 
     if (reduceMotion) return <span className={className}>{text}</span>

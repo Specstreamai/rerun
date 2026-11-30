@@ -2,6 +2,9 @@
     "settings": {
         "coworkersLanguage": "동료 언어",
         "coworkersLanguageHint": "동료가 일정이나 트리거로 혼자 일할 때 쓰는 언어예요.",
+        "reduceMotion": "동작 줄이기",
+        "reduceMotionHint": "이 기기에서만",
+        "reduceMotionSystem": "시스템에서 이미 동작을 줄이고 있어요",
         "fallbackName": "워크스페이스",
         "adminOnly": "관리자만 워크스페이스 설정을 변경할 수 있어요",
         "nameRequired": "이름을 입력하세요",

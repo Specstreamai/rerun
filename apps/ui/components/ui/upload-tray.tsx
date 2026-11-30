@@ -7,7 +7,8 @@ import type { UploadItem } from '@/hooks/useFileUploads'
 import { CheckIcon, ChevronDownIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { Stripes } from '@rerun/ui/primitives'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { useId, useState } from 'react'
 
@@ -71,7 +72,7 @@ export function UploadTray({ items, totalProgress, onCancel, onRetry, onDismiss 
     const [expanded, setExpanded] = useState(false)
     // `null` = personne n'a touché au chevron, le tray suit la règle automatique.
     const [open, setOpen] = useState<boolean | null>(null)
-    const reduceMotion = useReducedMotion()
+    const reduceMotion = usePrefersReducedMotion()
     const listId = useId()
 
     if (items.length === 0) return null

@@ -1,7 +1,7 @@
 'use client'
 
 import { GrainGradient } from '@paper-design/shaders-react'
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useState } from 'react'
 
 // Paper draws at twice the screen's density even on a 1x screen, up to 8 million pixels a frame: a
@@ -14,7 +14,7 @@ const drawsWebGl = () => document.createElement('canvas').getContext('webgl2') !
 // pauses on its own in a hidden tab, stands still for reduced motion, and leaves the panel's flat
 // color where there is no WebGL.
 export function PanelGround() {
-    const still = useReducedMotion()
+    const still = usePrefersReducedMotion()
     const [drawn] = useState(drawsWebGl)
     if (!drawn) return null
     return (

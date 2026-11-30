@@ -1,6 +1,7 @@
 'use client'
 
-import { animate, motion, useDragControls, useMotionValue, useReducedMotion } from 'motion/react'
+import { animate, motion, useDragControls, useMotionValue } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 
@@ -54,7 +55,7 @@ type FloatingScreenProps = {
 // along that edge only: let go, it lands on the nearer side and stays there. Its inner bottom corner resizes it.
 export function FloatingScreen({ takeControlLabel, children, onTakeControl, className }: FloatingScreenProps) {
     const t = useTranslations('desktop.screen')
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const dragControls = useDragControls()
     const trackRef = useRef<HTMLDivElement>(null)
     const [side, setSide] = useState<ScreenSide>(loadSide)

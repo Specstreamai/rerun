@@ -14,7 +14,7 @@ import { ContainerDrawPreview } from './components/ContainerDrawPreview'
 import { ContainerAddHandles } from './components/ContainerAddHandles'
 import { BuddyZoomProvider, detailZoom } from './components/buddy/buddy-zoom'
 import { useTouchGestures } from './hooks/useTouchGestures'
-import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion'
+import { usePrefersReducedMotion } from '../motion'
 import { useOnScreen } from './hooks/useOnScreen'
 import { CanvasViewControls } from '../CanvasViewControls'
 import { useTransientTransition } from '../useTransientTransition'
@@ -1342,7 +1342,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                     )
                 })}
 
-                {resolvedShowLinks && <TileLinks tiles={placedTiles} liveLinks={liveLinks} containers={containers} worldOffset={worldOffset} svgHalfW={svgHalfW} svgHalfH={svgHalfH} />}
+                {resolvedShowLinks && <TileLinks tiles={placedTiles} liveLinks={liveLinks} containers={containers} worldOffset={worldOffset} svgHalfW={svgHalfW} svgHalfH={svgHalfH} reducedMotion={reducedMotion} />}
 
                 {drawStart && drawEnd && <ContainerDrawPreview start={drawStart} end={drawEnd} worldOffset={worldOffset} color={drawColor} />}
 

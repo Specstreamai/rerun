@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useEffect, useState } from 'react'
 
 import type { StageFrame, StageScript, StageStatus } from './auth-stage-board'
@@ -90,7 +90,7 @@ function samePlayback(a: StagePlayback, b: StagePlayback) {
 
 export function useStageScript({ script, enabled }: { script: StageScript; enabled: boolean }): StagePlayback {
     const [playback, setPlayback] = useState<StagePlayback>(RESTING)
-    const reducedMotion = useReducedMotion() ?? false
+    const reducedMotion = usePrefersReducedMotion()
 
     const running = enabled && !reducedMotion && script.frames.length > 0
 

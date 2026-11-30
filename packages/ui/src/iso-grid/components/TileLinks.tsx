@@ -30,6 +30,8 @@ type TileLinksProps = {
     worldOffset: WorldOffset
     svgHalfW: number
     svgHalfH: number
+    // Nothing flows: no current along the beams, no comet along the cables. Those layers cost even frozen.
+    reducedMotion?: boolean
 }
 
 type Link = {
@@ -91,7 +93,7 @@ function cometPath(points: ScreenPoint[], overshoot: number) {
     return `${d} L ${at(all[all.length - 1])}`
 }
 
-export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers, worldOffset, svgHalfW, svgHalfH }: TileLinksProps) {
+export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers, worldOffset, svgHalfW, svgHalfH, reducedMotion }: TileLinksProps) {
     // Un lien par paire source→target *et par variante* : un câble est une installation, un beam est
     // l'appel qui y passe, et les deux coexistent sur la même paire — le beam se superpose alors
     // exactement au tracé du câble, qui reste branché dessous. Le dédoublonnage ne vaut donc que
@@ -154,7 +156,7 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
 
     if (routes.length === 0) return null
 
-    const cables = routes.filter(route => route.link.variant === 'cable')
+    const cables = reducedMotion ? [] : routes.filter(route => route.link.variant === 'cable')
 
     return (
         <>
@@ -227,18 +229,20 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                             {/* Lueur : couleur du container source, floutée */}
                             <path d={d} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} filter="url(#agentlink-glow)" />
                             {/* Courant : pointillés qui circulent de la source vers la destination */}
-                            <path
-                                d={d}
-                                className="iso-link-current"
-                                fill="none"
-                                stroke={color}
-                                strokeWidth={1.5}
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeDasharray={DASH}
-                                opacity={0.95}
-                                style={{ ['--iso-link-dash-period' as string]: `${DASH_PERIOD}` }}
-                            />
+                            {!reducedMotion && (
+                                <path
+                                    d={d}
+                                    className="iso-link-current"
+                                    fill="none"
+                                    stroke={color}
+                                    strokeWidth={1.5}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeDasharray={DASH}
+                                    opacity={0.95}
+                                    style={{ ['--iso-link-dash-period' as string]: `${DASH_PERIOD}` }}
+                                />
+                            )}
                         </g>
                     )
                 })}

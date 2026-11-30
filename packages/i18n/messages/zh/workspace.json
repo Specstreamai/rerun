@@ -2,6 +2,9 @@
     "settings": {
         "coworkersLanguage": "同事的语言",
         "coworkersLanguageHint": "您的同事按计划或触发器独立工作时使用的语言。",
+        "reduceMotion": "减弱动态效果",
+        "reduceMotionHint": "仅限此设备",
+        "reduceMotionSystem": "您的系统已开启减弱动态效果",
         "fallbackName": "工作区",
         "adminOnly": "只有管理员可以更改工作区设置",
         "nameRequired": "名称为必填项",

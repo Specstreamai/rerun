@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useEffect, useState } from 'react'
 
 import { AppLoader } from '@/components/layout/AppLoader'
@@ -16,7 +17,7 @@ const BOOT_HOLD_MAX_MS = 2500
 export function AppBootCover() {
     const boardReady = useAppBootStore(state => state.boardReady)
     const held = useAppBootStore(state => state.holds > 0)
-    const reduceMotion = useReducedMotion()
+    const reduceMotion = usePrefersReducedMotion()
     const [holdExpired, setHoldExpired] = useState(false)
     const [revealed, setRevealed] = useState(false)
 

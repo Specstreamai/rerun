@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { type CSSProperties, type ReactNode, useRef, useState } from 'react'
 
 import { SidePanelResizeHandle } from '@/components/layout/SidePanelResizeHandle'
@@ -32,7 +33,7 @@ const SLIDE = { type: 'tween', ease: [0.32, 0.72, 0, 1], duration: 0.22 } as con
  */
 export function DetailsColumn({ label, open, slideIn, onClose, children }: DetailsColumnProps) {
     const columnRef = useRef<HTMLElement>(null)
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const besideChat = useDetailsBesideChat()
     // Holds the column's room until it has slid out.
     const [inFlow, setInFlow] = useState(open)

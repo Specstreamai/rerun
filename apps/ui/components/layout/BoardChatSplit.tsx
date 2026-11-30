@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { type CSSProperties, useEffect, type ReactNode } from 'react'
 
 import { ForemanColumn } from '@/components/foreman/ForemanColumn'
@@ -45,7 +45,7 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
     const placement: ForemanPlacement = simple ? { ...chosenPlacement, mode: 'dock', side: 'right' } : chosenPlacement
     const dragging = useForemanStore(state => state.dropTarget !== null)
     const docked = dockedForemanSide({ open, placement, dragging })
-    const reduceMotion = useReducedMotion()
+    const reduceMotion = usePrefersReducedMotion()
     const accountSwitches = useForemanStore(state => state.accountSwitches)
     const onboarded = useForemanStore(state => state.funnel === 'companion')
 

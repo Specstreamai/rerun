@@ -5,7 +5,8 @@ import { TemplateTile } from '@/components/templates/TemplateTile'
 import type { LibraryTemplate } from '@/lib/templates/library'
 import { LEAVING, LIBRARY_EASE, LIBRARY_SETTLE, SETTLE_FROM, SETTLED } from '@/lib/templates/motion'
 import { cn } from '@/lib/utils'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import type { ReactNode } from 'react'
 
 // Cards land one after the other, but the tail is capped: at this step a filter that lets thirty
@@ -37,7 +38,7 @@ export function TemplateLibraryGrid({
     revealKey: string
     onScratch?: () => void
 }) {
-    const reduceMotion = useReducedMotion() ?? false
+    const reduceMotion = usePrefersReducedMotion()
 
     const cells = (
         // relative because popLayout takes a leaving card out of the flow and positions it

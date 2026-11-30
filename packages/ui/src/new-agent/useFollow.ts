@@ -3,6 +3,8 @@
 import type { OrbGaze } from '../foreman'
 import { type RefObject, useEffect, useRef } from 'react'
 
+import { usePrefersReducedMotion } from '../motion'
+
 type Point = { x: number; y: number }
 
 // How the Foreman answers the pointer. The eyes take its direction over a short reach, the creature
@@ -30,11 +32,12 @@ const clamp = (value: number, max: number) => Math.max(-max, Math.min(max, value
 // Someone who asked for less motion gets an Orb that stays put and a light that falls straight.
 export function useFollow({ rootRef, anchorRef, cursorRef, aim, fieldDrop = DIALOG_FIELD_DROP }: { rootRef: RefObject<HTMLElement | null>; anchorRef: RefObject<HTMLElement | null>; cursorRef?: RefObject<HTMLElement | null>; aim?: string; fieldDrop?: number }) {
     const gazeRef = useRef<OrbGaze | null>(null)
+    const still = usePrefersReducedMotion()
 
     useEffect(() => {
         const root = rootRef.current
         if (!root) return
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        if (still) return
         let pointer: Point | null = aim ? aimAt(root, aim) : null
         let anchor = anchorIn(root, anchorRef.current)
         const current = { ox: 0, oy: 0, angle: 0 }
@@ -99,7 +102,7 @@ export function useFollow({ rootRef, anchorRef, cursorRef, aim, fieldDrop = DIAL
             root.removeEventListener('pointermove', onMove)
             root.removeEventListener('pointerleave', onLeave)
         }
-    }, [rootRef, anchorRef, cursorRef, aim, fieldDrop])
+    }, [rootRef, anchorRef, cursorRef, aim, fieldDrop, still])
 
     return gazeRef
 }

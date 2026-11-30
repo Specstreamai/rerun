@@ -1,7 +1,8 @@
 'use client'
 
 import type { UIMessage } from 'ai'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import { MessageView, type MessageViewProps } from '@/components/chat/MessageView'
@@ -29,7 +30,7 @@ type FloatingMessageProps = {
 }
 
 export function FloatingMessage({ message, index, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onDraftReply, onOpenTable }: FloatingMessageProps) {
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
 
     return (
         <motion.div

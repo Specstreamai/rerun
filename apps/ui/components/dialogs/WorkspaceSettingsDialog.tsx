@@ -8,6 +8,7 @@ import type { ActionResult } from '@/app/api/_actions/space.actions'
 import { updatePublishPolicyAction } from '@/app/api/_actions/publish.actions'
 import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import { PublishPolicyField, usePublishPolicyDraft } from '@/components/published/PublishPolicyField'
+import { ReduceMotionField } from '@/components/settings/ReduceMotionField'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
@@ -57,11 +58,17 @@ export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }:
     }
 
     const policyField = policy.settings ? <PublishPolicyField value={policy.draft} onChange={policy.setDraft} publicLinks={policy.settings.publicLinks} workspaceName={workspace.name || t('fallbackName')} /> : null
+    const extra = (
+        <>
+            {policyField}
+            <ReduceMotionField />
+        </>
+    )
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="flex flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
-                {open && <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={() => onOpenChange(false)} extra={policyField} showLanguage disabledReason={isAdmin ? undefined : t('adminOnly')} />}
+                {open && <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={() => onOpenChange(false)} extra={extra} showLanguage disabledReason={isAdmin ? undefined : t('adminOnly')} />}
             </DialogContent>
         </Dialog>
     )

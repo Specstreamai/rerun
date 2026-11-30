@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
@@ -24,7 +25,7 @@ const LETTER = { hidden: { opacity: 0, y: '0.3em' }, shown: { opacity: 1, y: 0 }
 // after the other. It inherits its type and colour from the line it sits in.
 export function NamePlaceholder({ names, effect }: { names: string[]; effect: PlaceholderEffect }) {
     const t = useTranslations('dialogs.newBox')
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const still = effect === 'static' || reducedMotion || names.length < 2
 
     if (still) return names[0] ?? t('placeholderName')

@@ -4,7 +4,8 @@ import { PanelCaption } from '@/components/onboarding/panels/OnboardingPanel'
 import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
 import { usePageUnattended } from '@rerun/ui/primitives'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { DoneSlide, TaskSlide } from './ChatSlides'
@@ -54,7 +55,7 @@ export function Showcase() {
 // alone, so the pictures above never redraw with it, and stands still for reduced motion.
 function ChapterTabs({ index, onPick, onEnd }: { index: number; onPick: (index: number) => void; onEnd: () => void }) {
     const t = useTranslations('onboarding.showcase')
-    const still = useReducedMotion()
+    const still = usePrefersReducedMotion()
     const unattended = usePageUnattended()
     const [clock, setClock] = useState({ index, percent: 0 })
     const shown = useRef({ index, ms: 0 })

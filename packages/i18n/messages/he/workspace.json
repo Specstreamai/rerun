@@ -2,6 +2,9 @@
     "settings": {
         "coworkersLanguage": "השפה של העמיתים",
         "coworkersLanguageHint": "השפה שבה העמיתים שלך כותבים כשהם עובדים לבד, לפי לוח זמנים או טריגר.",
+        "reduceMotion": "הפחתת תנועה",
+        "reduceMotionHint": "רק במכשיר הזה",
+        "reduceMotionSystem": "המערכת שלך כבר מפחיתה תנועה",
         "fallbackName": "סביבת העבודה",
         "adminOnly": "רק מנהל יכול לשנות את הגדרות סביבת העבודה",
         "nameRequired": "חובה להזין שם",

@@ -1,6 +1,7 @@
 'use client'
 
-import { useAnimationFrame, useReducedMotion } from 'motion/react'
+import { useAnimationFrame } from 'motion/react'
+import { usePrefersReducedMotion } from '../motion'
 import { useId, useMemo, useRef } from 'react'
 
 import { cn } from '../cn'
@@ -44,7 +45,7 @@ const LOOK_Y = RADIUS * 0.18
  */
 export function NeonOrb({ state = 'idle', size, onClick, label, paused = false, gaze, className }: OrbProps) {
     const t = useKitTranslations()
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     // Les ids de React 19 contiennent des caractères qu'un `url(#…)` ne sait pas lire.
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const { rx, ry } = eyeSize(size)

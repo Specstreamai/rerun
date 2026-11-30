@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '../motion'
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { cn } from '../cn'
@@ -58,7 +59,7 @@ export function CardStack({ label, className, children }: { label: string; class
     const [dragging, setDragging] = useState(false)
     const draggedRef = useRef(false)
     const observerRef = useRef<ResizeObserver | null>(null)
-    const reduceMotion = useReducedMotion() ?? false
+    const reduceMotion = usePrefersReducedMotion()
 
     // Every card shares the one grid cell, so the first one measures them all. It is measured
     // through a ref rather than once on mount because calling it back to the front remounts it, and

@@ -1,7 +1,8 @@
 'use client'
 
 import { ChromePill } from '@rerun/ui/chrome'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 
@@ -26,7 +27,7 @@ const HOVER_CLOSE_DELAY_MS = 150
  */
 export function GettingStartedPopover({ progress, reward, open, onOpenChange, onStep, onHide, pulse = 0 }: GettingStartedPopoverProps) {
     const t = useTranslations('foreman.gettingStarted')
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const done = doneCount(progress)
     const total = stepsOf(progress).length
     const complete = done === total

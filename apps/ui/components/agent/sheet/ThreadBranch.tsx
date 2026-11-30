@@ -2,7 +2,8 @@
 
 import { Badge, Button, Stripes } from '@rerun/ui/primitives'
 import { AnimatedSize } from '@rerun/ui/steps'
-import { AnimatePresence, motion, useReducedMotion, type Transition } from 'motion/react'
+import { AnimatePresence, motion, type Transition } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useLayoutEffect, useState } from 'react'
 
@@ -123,7 +124,7 @@ export function ThreadBranch({ thread, onOpen, owner }: { thread: ThreadRow; onO
  */
 function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread: ThreadRow; state: ThreadState; peekable: boolean; owner: ThreadPeekOwner; title: string | undefined; onOpen: () => void }) {
     const t = useTranslations('notifications.inbox.peek')
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const [expanded, setExpanded] = useState(false)
     // The thread moves when it is answered too: read again only once the answer and its receipt are
     // over, so neither loses the request it is about.

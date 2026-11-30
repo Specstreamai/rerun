@@ -1,7 +1,8 @@
 'use client'
 
 import { GlobeIcon } from '../icons'
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform, type Variants } from 'motion/react'
+import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform, type Variants } from 'motion/react'
+import { usePrefersReducedMotion } from '../motion'
 import { type CSSProperties, type PointerEvent, type ReactNode, useCallback, useEffect, useRef } from 'react'
 
 import { cn } from '../cn'
@@ -122,7 +123,7 @@ const SCANLINES = [
 
 export function HoloExpertCard({ data, className, revealed = true }: { data: HoloExpertData; className?: string; revealed?: boolean }) {
     const t = useKitTranslations()
-    const reduceMotion = useReducedMotion()
+    const reduceMotion = usePrefersReducedMotion()
     const ref = useRef<HTMLDivElement>(null)
 
     const pointerX = useMotionValue(0.5)

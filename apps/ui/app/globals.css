@@ -15,6 +15,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The Reduce motion switch of the workspace menu (REDUCE_MOTION_ATTRIBUTE) counts as the system setting. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where(html[data-reduce-motion] *) {
+    @slot;
+  }
+}
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(html:not([data-reduce-motion]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Core design tokens (background/foreground/card/popover/primary/secondary/muted/
    accent/destructive/border/input/ring + radius-sm..xl) : source partagée dans
    @rerun/ui/theme.css. Ici uniquement les tokens spécifiques à apps/ui. */
@@ -486,6 +503,39 @@ pre {
   [data-sd-animate] {
     animation: none;
   }
+}
+html[data-reduce-motion] [data-sd-animate] {
+  animation: none;
+}
+
+/* Less motion, asked by the system or by the Reduce motion switch of the workspace menu
+   (REDUCE_MOTION_ATTRIBUTE): every animation and transition lands on its last frame at once,
+   inline ones included (the tiles falling onto the board), hence !important. Spinners and the
+   indeterminate progress bar keep moving: a frozen one reads as an app that hangs. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin, .progress-indeterminate),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduce-motion] *:not(.animate-spin, .progress-indeterminate),
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+html[data-reduce-motion] {
+  scroll-behavior: auto !important;
 }
 
 /* Wider, softer border beam for selected cards (CreateAgentDialog): the bright band

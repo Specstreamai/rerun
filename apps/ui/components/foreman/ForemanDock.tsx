@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
+import { AnimatePresence, animate, motion, useMotionValue } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { CHROME_SIZE } from '@rerun/ui/chrome'
@@ -55,7 +56,7 @@ export function ForemanDock() {
     const open = useForemanStore(selectForemanOpen)
     const activity = useForemanStore(state => state.activity)
     const toggle = useForemanStore(state => state.toggle)
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const placement = useForemanStore(state => state.placement)
     const [orbCorner, setOrbCorner] = useState<ForemanCorner>(loadForemanOrbCorner)
     const x = useMotionValue(0)

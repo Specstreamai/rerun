@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
 import type { TemplateCategory } from '@rerun/contracts'
 import { useIsMobile } from '@rerun/ui/primitives'
 import { StepTransition } from '@rerun/ui/steps'
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
@@ -47,7 +47,7 @@ export function TemplateLibraryDialog({
 }) {
     const t = useTranslations('templates.library')
     const isAdmin = useIsAdmin()
-    const reduceMotion = useReducedMotion() ?? false
+    const reduceMotion = usePrefersReducedMotion()
 
     const templates = useLibraryTemplates(open)
     const directory = useLibraryCreators(open)

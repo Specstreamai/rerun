@@ -1,7 +1,7 @@
 'use client'
 
 import { useIsMobile } from '../../primitives/use-is-mobile'
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '../../motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FocusEvent as ReactFocusEvent, PointerEvent as ReactPointerEvent } from 'react'
 
@@ -16,7 +16,7 @@ const INTENT_DELAY = 260
 // state is the card's own: only one card is ever under the cursor, so nothing has to be arbitrated
 // higher up.
 export function useBoardOnHover(available: boolean) {
-    const reduceMotion = useReducedMotion() ?? false
+    const reduceMotion = usePrefersReducedMotion()
     // Neither a live board nor a hover means anything on a phone, and drawing one is precisely what
     // "reduce motion" asks us not to do.
     const isMobile = useIsMobile()

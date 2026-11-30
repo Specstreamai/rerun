@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
@@ -92,7 +93,7 @@ export function GettingStartedList({ progress, onStep, className }: { progress: 
 }
 
 function Celebration({ title, description, className }: { title: string; description: string; className?: string }) {
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     return (
         <motion.div
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 6 }}

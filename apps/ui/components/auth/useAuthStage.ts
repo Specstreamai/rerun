@@ -1,7 +1,7 @@
 'use client'
 
 import { agentTileStyle } from '@rerun/ui/iso-grid'
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useMemo } from 'react'
 
 import { buildAuthStage, stageLinkId } from './auth-stage-board'
@@ -12,7 +12,7 @@ import { useStageScript } from './useStageScript'
 // diffèrent que par leur caméra.
 export function useAuthStage() {
     const stage = useMemo(() => buildAuthStage(), [])
-    const animated = !useReducedMotion()
+    const animated = !usePrefersReducedMotion()
 
     const { statuses, hotLinks } = useStageScript({ script: stage.script, enabled: animated })
 

@@ -4,7 +4,8 @@ import type { SkillProposalDecision } from '@rerun/contracts'
 import { AttentionBuddy, type InboxEntry } from '@rerun/ui/inbox'
 import { Button, useScrollFade } from '@rerun/ui/primitives'
 import { shortRelativeTime } from '@rerun/ui/time'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
@@ -47,7 +48,7 @@ export function InboxPeekCard({ entry, peek, onAnswer, onDecide, onClose, onBack
     }, [])
     const widgetRef = useRef<HTMLDivElement>(null)
     const mask = useScrollFade(bodyEl)
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const tHitlCue = useTranslations('chat.hitlCue')
     const maxHeight = useRoomToGrow(anchor)
 

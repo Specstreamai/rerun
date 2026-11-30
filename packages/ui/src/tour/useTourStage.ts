@@ -7,7 +7,7 @@ import { TOUR_MODEL_BEATS, TOUR_MODEL_PILLS_START, type TourModelPill, type Tour
 import { TOUR_TEAM_BEATS, TOUR_TEAM_STILL_BEAT, tourTeamStateAt } from './tour-team'
 import { ISO_DIM_MS } from '../iso-grid/iso'
 import { agentTileStyle } from '../iso-grid/presets'
-import { usePrefersReducedMotion } from '../iso-grid/hooks/usePrefersReducedMotion'
+import { usePrefersReducedMotion } from '../motion'
 import { useKitTranslations } from '../locale'
 import type { Tile, TileLink } from '../iso-grid/types'
 import { useEffect, useMemo, useState } from 'react'

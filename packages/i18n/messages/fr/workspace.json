@@ -2,6 +2,9 @@
     "settings": {
         "coworkersLanguage": "Langue des coworkers",
         "coworkersLanguageHint": "La langue de vos coworkers quand ils travaillent seuls, sur un planning ou un déclencheur.",
+        "reduceMotion": "Réduire les animations",
+        "reduceMotionHint": "Seulement sur cet appareil",
+        "reduceMotionSystem": "Votre système réduit déjà les animations",
         "fallbackName": "Workspace",
         "adminOnly": "Seul un admin peut modifier les réglages du workspace",
         "nameRequired": "Le nom est obligatoire",

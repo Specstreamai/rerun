@@ -17,7 +17,7 @@ vi.mock('motion/react', async () => {
     const { createElement: h, forwardRef } = await import('react')
     const strip = ({ initial: _initial, animate: _animate, exit: _exit, transition: _transition, ...rest }: Record<string, unknown>) => rest
     const div = forwardRef<HTMLDivElement, Record<string, unknown>>((props, ref) => h('div', { ...strip(props), ref }))
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div }, useReducedMotion: () => false }
+    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div } }
 })
 
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { agents: [] }) => unknown) => select({ agents: [] }) }))

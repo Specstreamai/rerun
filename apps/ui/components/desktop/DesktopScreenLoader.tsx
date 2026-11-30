@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useEffect, useRef, useState } from 'react'
 
 import { Shimmer } from '@/components/ai-elements/shimmer'
@@ -27,7 +27,7 @@ type DesktopScreenLoaderProps = {
 
 export function DesktopScreenLoader({ label, compact = false, fading = false, className }: DesktopScreenLoaderProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
-    const still = useReducedMotion() ?? false
+    const still = usePrefersReducedMotion()
     const [fadedOut, setFadedOut] = useState(false)
     const running = !(fading && fadedOut)
 

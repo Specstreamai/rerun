@@ -1,7 +1,8 @@
 'use client'
 
 import { NEEDS_YOU_STATUSES } from '@rerun/contracts'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '../motion'
 import { memo, startTransition, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ComponentType, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -154,7 +155,7 @@ export function InboxSurface<T extends InboxEntry>({
     trigger = 'pill',
 }: InboxSurfaceProps<T>) {
     const t = useKitTranslations()
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const cardId = useId()
     const rootRef = useRef<HTMLDivElement>(null)
     const dropLayerRef = useRef<HTMLDivElement>(null)

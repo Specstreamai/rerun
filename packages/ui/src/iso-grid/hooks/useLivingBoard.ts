@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { AgentStatus } from '../presets'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { usePrefersReducedMotion } from '../../motion'
 
 // Fait battre un board en lecture seule. Un ordonnanceur PAR AGENT, pas un pour tout le board : un
 // battement global ferait bouger les agents à tour de rôle, ce qui se lit comme une rotation. Ici

@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import type { ReactNode } from 'react'
 import { BorderBeam, type BorderBeamProps } from '@rerun/ui'
 
@@ -27,7 +28,7 @@ type ForemanDockBubbleProps = { corner: ForemanCorner; tone?: BorderBeamProps['t
 
 /** What the parked Foreman holds up above its pill: a question it stopped on, or its answer. */
 export function ForemanDockBubble({ corner, tone, children }: ForemanDockBubbleProps) {
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const rise = corner.startsWith('bottom') ? 6 : -6
     const away = reducedMotion ? { opacity: 0 } : { opacity: 0, y: rise }
 

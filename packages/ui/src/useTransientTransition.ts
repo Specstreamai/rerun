@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { usePrefersReducedMotion } from './iso-grid/hooks/usePrefersReducedMotion'
+import { usePrefersReducedMotion } from './motion'
 
 // Active brièvement une transition CSS (le temps d'une action : zoom/recenter, ou un changement de
 // cadrage piloté par l'hôte) puis la coupe. Le pan/drag/molette appelle cancel() pour rester en

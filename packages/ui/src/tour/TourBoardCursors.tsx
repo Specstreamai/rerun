@@ -3,7 +3,7 @@
 import { TOUR_CURSOR_OFFSETS, TOUR_TEAMMATES, type TourTeammate } from './tour-team'
 import { tourAgentWorldCenter } from './tour-board'
 import { CursorMark } from '../cursors'
-import { usePrefersReducedMotion } from '../iso-grid/hooks/usePrefersReducedMotion'
+import { usePrefersReducedMotion } from '../motion'
 import { useKitTranslations } from '../locale'
 import { useIsMobile } from '../primitives/use-is-mobile'
 import { AnimatePresence, arc, motion } from 'motion/react'

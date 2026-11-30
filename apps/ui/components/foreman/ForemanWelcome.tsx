@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 
 import { Shimmer } from '@/components/ai-elements/shimmer'
@@ -18,7 +19,7 @@ const EASE = [0.22, 1, 0.36, 1] as const
 // `orbPaused`: the column is folded away, its orb is out of sight and stops moving.
 export function ForemanWelcome({ thinking, title, subtitle, orbPaused }: { thinking?: boolean; title?: string; subtitle?: string; orbPaused?: boolean }) {
     const t = useTranslations('foreman.welcome')
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const enter = (delay: number) => ({
         initial: reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, filter: 'blur(8px)' },
         animate: reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' },

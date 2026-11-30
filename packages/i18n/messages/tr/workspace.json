@@ -2,6 +2,9 @@
     "settings": {
         "coworkersLanguage": "Coworker'ların dili",
         "coworkersLanguageHint": "Coworker'larınızın bir zamanlamayla veya tetikleyiciyle kendi başlarına çalışırken yazdığı dil.",
+        "reduceMotion": "Hareketi azalt",
+        "reduceMotionHint": "Yalnızca bu cihazda",
+        "reduceMotionSystem": "Sisteminiz hareketi zaten azaltıyor",
         "fallbackName": "Çalışma alanı",
         "adminOnly": "Çalışma alanı ayarlarını yalnızca bir yönetici değiştirebilir",
         "nameRequired": "Ad zorunludur",

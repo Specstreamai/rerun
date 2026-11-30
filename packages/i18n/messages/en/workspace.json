@@ -1,6 +1,7 @@
 {
     "_context": {
         "settings.coworkersLanguage": "Label of a setting: the language AI coworkers write in when they work alone (schedules, triggers), with nobody talking to them.",
+        "settings.reduceMotion": "Label of a switch in the workspace settings that stops the animations of the app, for this person on this device only, not for the whole workspace.",
         "settings.fallbackName": "Shown in place of the workspace's name when it has none.",
         "settings.showAll": "Button expanding the grid of illustrations. {count} is how many there are.",
         "access.paused": "Tooltip of a disabled control while the workspace is paused (its plan ended and its machine was archived).",
@@ -10,6 +11,9 @@
     "settings": {
         "coworkersLanguage": "Coworkers' language",
         "coworkersLanguageHint": "What your coworkers write in when they work on their own, on a schedule or a trigger.",
+        "reduceMotion": "Reduce motion",
+        "reduceMotionHint": "Only on this device",
+        "reduceMotionSystem": "Your system already reduces motion",
         "fallbackName": "Workspace",
         "adminOnly": "Only an admin can change the workspace settings",
         "nameRequired": "Name is required",

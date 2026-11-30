@@ -49,6 +49,7 @@ const KEYFRAMES = `
 @media (prefers-reduced-motion: reduce) {
   [data-slot="animated-logo"] [data-buddy] { animation: none !important; }
 }
+html[data-reduce-motion] [data-slot="animated-logo"] [data-buddy] { animation: none !important; }
 `
 
 const RISE_SECONDS = 0.6

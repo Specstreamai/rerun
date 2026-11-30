@@ -49,3 +49,7 @@
         animation: none;
     }
 }
+
+html[data-reduce-motion] :is(.foreman-buddy-sheen, [data-foreman-motion] .foreman-ball-body, [data-foreman-motion] .foreman-ball-shadow) {
+    animation: none;
+}

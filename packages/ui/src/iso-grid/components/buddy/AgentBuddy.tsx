@@ -3,7 +3,7 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '../../../cn'
 import { useBuddyBlinks } from '../../hooks/useBuddyBlinks'
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
+import { usePrefersReducedMotion } from '../../../motion'
 import { hashUnit } from '../../iso'
 import type { BuddyEyes, BuddyLook } from '../../types'
 import { BUDDY_GEOMETRY, BuddyArt } from './BuddyArt'

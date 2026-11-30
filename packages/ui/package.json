@@ -48,6 +48,7 @@
         "./chrome": "./src/chrome/index.ts",
         "./cursors": "./src/cursors/index.ts",
         "./monitoring": "./src/monitoring/index.ts",
+        "./motion": "./src/motion/index.ts",
         "./new-agent": "./src/new-agent/index.ts",
         "./new-agent/apps": "./src/new-agent/apps.ts",
         "./new-agent/declared-agent-name": "./src/new-agent/declared-agent-name.ts",

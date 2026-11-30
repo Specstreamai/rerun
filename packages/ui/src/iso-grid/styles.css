@@ -338,6 +338,12 @@
     }
 }
 
+/* The app's Reduce motion switch (REDUCE_MOTION_ATTRIBUTE), the twin of the system setting above. */
+html[data-reduce-motion] :is(.iso-buddy-eyes, .iso-buddy-lids, .iso-buddy-pupils, .iso-buddy-sweep),
+html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
+    animation: none;
+}
+
 /* Sortie de la pastille de statut (TileStatusBubble) : le miroir d'agent-toast-in, qui la fait
    monter depuis la tuile. Elle redescend donc vers elle au lieu de s'évaporer vers le haut. */
 @keyframes iso-status-out {
@@ -866,6 +872,22 @@
     .iso-cable-comet {
         display: none;
     }
+}
+
+html[data-reduce-motion] :is(.iso-placeholder-outline, .iso-placeholder-label, .iso-draw-preview-dash, .iso-space-dash-ghost, .iso-space-draw, .iso-space-draw-label, .iso-beam-run, .iso-link-current, .iso-add-mark) {
+    animation: none;
+}
+html[data-reduce-motion] .iso-space-draw {
+    stroke-dasharray: none;
+}
+html[data-reduce-motion] :is(.iso-space-shape, .iso-space-label, .iso-space-dash, .iso-resize-corner, .iso-resize-corner-hit, .iso-add-mark-glyph) {
+    transition: none;
+}
+html[data-reduce-motion] .iso-placeholder-label[data-over] {
+    scale: none;
+}
+html[data-reduce-motion] .iso-cable-comet {
+    display: none;
 }
 
 /* Appui tenu sur une prise tactile : l'anneau se referme sur le doigt pendant HOLD_TO_GRAB_MS.

@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 
 import { FLOAT_CORNER_CLASSES, FLOAT_SIZE_CLASSES, floatSizeStyle } from '@/components/foreman/placement-classes'
 import type { ForemanPlacement } from '@/lib/foreman-layout'
@@ -16,7 +17,7 @@ function targetClasses(target: ForemanPlacement): string {
 /** Le fantôme de la place où la colonne tenue par son en-tête atterrira si on la lâche. */
 export function ForemanDropPreview() {
     const target = useForemanStore(state => state.dropTarget)
-    const reduceMotion = useReducedMotion()
+    const reduceMotion = usePrefersReducedMotion()
 
     return (
         <AnimatePresence>

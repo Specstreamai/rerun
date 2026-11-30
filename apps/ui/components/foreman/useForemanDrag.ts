@@ -1,6 +1,7 @@
 'use client'
 
-import { animate, useReducedMotion } from 'motion/react'
+import { animate } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { type PointerEvent as ReactPointerEvent, type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { type ForemanPlacement, clampForemanFloatSize, resolveDropTarget, sameForemanPlacement, serializeForemanPlacement } from '@/lib/foreman-layout'
@@ -23,7 +24,7 @@ const LANDING_DURATION_S = 0.22
  */
 export function useForemanDrag({ panelRef, placement }: { panelRef: RefObject<HTMLDivElement | null>; placement: ForemanPlacement }) {
     const direction = useUiDirection()
-    const reduceMotion = useReducedMotion()
+    const reduceMotion = usePrefersReducedMotion()
     const [dragOrigin, setDragOrigin] = useState<Point | null>(null)
     const [landing, setLanding] = useState(0)
     const landingFromRef = useRef<DOMRect | null>(null)

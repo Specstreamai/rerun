@@ -2,6 +2,9 @@
     "settings": {
         "coworkersLanguage": "Idioma de los coworkers",
         "coworkersLanguageHint": "En qué escriben tus coworkers cuando trabajan solos, con una programación o un disparador.",
+        "reduceMotion": "Reducir movimiento",
+        "reduceMotionHint": "Solo en este dispositivo",
+        "reduceMotionSystem": "Tu sistema ya reduce el movimiento",
         "fallbackName": "Workspace",
         "adminOnly": "Solo un admin puede cambiar los ajustes del workspace",
         "nameRequired": "El nombre es obligatorio",

@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '../motion'
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 import { cn } from '../cn'
@@ -59,7 +59,7 @@ export type OrbProps = {
  */
 export function Orb({ state = 'idle', size, onClick, label, paused = false, gaze, facing = 'left', className }: OrbProps) {
     const t = useKitTranslations()
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const rest = foremanFaceRest(facing)
     // Un état et non un `useRef` : la racine passe de `button` à `span` quand `onClick` tombe (le
     // dock, une fois ouvert), React remonte tout le sous-arbre, et l'observer de `useOnScreen` resterait

@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, type RefObject } from 'react'
 import { ChromeButton } from '@rerun/ui/chrome'
@@ -40,7 +40,7 @@ type ForemanPillFieldProps = {
 export function ForemanPillField({ inputRef, mod, draft, focused, hidden = false, onDraftChange, onFocusChange, onEngage, onSubmit }: ForemanPillFieldProps) {
     const t = useTranslations('foreman.pill')
     const foremanName = useForemanName()
-    const reducedMotion = useReducedMotion()
+    const reducedMotion = usePrefersReducedMotion()
     const prompts = useMemo(() => [t('prompts.lastNight'), t('prompts.failedRun'), t('prompts.newCoworker')], [t])
     const unattended = usePageAttention() !== 'focused'
     const suggestion = useTypewriter(prompts, { paused: !!reducedMotion || focused, frozen: unattended || hidden })

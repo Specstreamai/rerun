@@ -2,6 +2,9 @@
     "settings": {
         "coworkersLanguage": "لغة الزملاء",
         "coworkersLanguageHint": "اللغة التي يكتب بها زملاؤك عندما يعملون بمفردهم، وفق جدول أو مشغّل.",
+        "reduceMotion": "تقليل الحركة",
+        "reduceMotionHint": "على هذا الجهاز فقط",
+        "reduceMotionSystem": "نظامك يقلّل الحركة بالفعل",
         "fallbackName": "مساحة العمل",
         "adminOnly": "لا يمكن إلا للمسؤول تغيير إعدادات مساحة العمل",
         "nameRequired": "الاسم مطلوب",
