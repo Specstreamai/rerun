@@ -258,6 +258,24 @@
             "cannotAdd": "已用 {used} GB，共 {total} GB。写满后，同事将无法保存工作。请删除他们不再需要的文件。"
         },
         "addStorage": "添加 {gb} GB · {price}/月",
-        "dismiss": "关闭磁盘提醒"
+        "dismiss": "关闭磁盘提醒",
+        "cleaned": "机器已自行清空 {size} GB 缓存。"
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "你的机器已饱和",
+            "description": "它太忙了，无法响应：同时运行的任务太多。负载下降后会自行恢复；正在输入的人仍然优先。"
+        },
+        "memory": {
+            "title": "你的机器内存已满",
+            "description": "同事共享的 {limit} GB 用完时，命令会被停止。关闭他们不再需要的浏览器，或把工作拆成更小的步骤。",
+            "top": "{name} 占用最多：{size} GB。"
+        },
+        "cpu": {
+            "title": "你的机器满负荷运行",
+            "description": "所有处理器都在忙：同事运行变慢，正在输入的人优先于例行任务。"
+        },
+        "upgrade": "更大的机器",
+        "noUpgrade": "请工作区管理员换一台更大的机器。"
     }
 }

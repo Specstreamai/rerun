@@ -6,7 +6,7 @@ import { type CSSProperties, useEffect, type ReactNode } from 'react'
 import { ForemanColumn } from '@/components/foreman/ForemanColumn'
 import { ForemanDropPreview } from '@/components/foreman/ForemanDropPreview'
 import { AppBootCover } from '@/components/layout/AppBootCover'
-import { MachineDiskBanner } from '@/components/layout/MachineDiskBanner'
+import { MachineHealthBanner } from '@/components/layout/MachineHealthBanner'
 import { ProviderStatusBanner } from '@/components/layout/ProviderStatusBanner'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useWorkspaceView } from '@/components/workspace-view/WorkspaceViewProvider'
@@ -94,7 +94,7 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
             )}
         >
             {onboarded && <ProviderStatusBanner />}
-            {onboarded && <MachineDiskBanner />}
+            {onboarded && <MachineHealthBanner />}
             <div
                 data-foreman-grid
                 className={cn(

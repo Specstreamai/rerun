@@ -22,7 +22,10 @@
         "thinking_replay": "Çalıştırma devam edemedi",
         "interrupted": "Çalıştırma kesildi",
         "run_in_flight": "Bu konuşma hâlâ meşgul",
-        "session_gone": "Konuşma kullanılamıyor"
+        "session_gone": "Konuşma kullanılamıyor",
+        "machine_memory": "Makinenin belleği dolu",
+        "machine_disk": "Makinenin diski dolu",
+        "machine_busy": "Makine çok meşgul"
     },
     "messages": {
         "budget": "Bu dönemin {brand} kredileri tükendi. Kredi ekleyin veya aylık yenilenmeyi bekleyin.",
@@ -32,7 +35,10 @@
         "provider_error": "Model sağlayıcısı bu isteği reddetti ve yeniden göndermek aynı yanıtı alacak. Devam etmek için başka bir modele geçin.",
         "thinking_replay": "Motor bu turu, model sağlayıcısının reddettiği bir şekilde yeniden oynattı. Bu bir motor hatası, modelle ilgili değil: model değiştirmek işe yaramaz. Tekrar deneyin ve sorun sürerse motoru güncelleyin.",
         "interrupted": "Çalıştırma tamamlanamadan kesildi.",
-        "session_gone": "Bu coworker artık bu konuşmaya erişemiyor, bu yüzden mesaj gönderilmedi. Devam etmek için yeni bir konuşma başlatın."
+        "session_gone": "Bu coworker artık bu konuşmaya erişemiyor, bu yüzden mesaj gönderilmedi. Devam etmek için yeni bir konuşma başlatın.",
+        "machine_memory": "Makinenizin belleği doldu ve bir komut durduruldu. Coworker'ların artık ihtiyaç duymadığı tarayıcıları kapatın, onlara daha küçük adımlar verin ya da daha büyük bir makineye geçin.",
+        "machine_disk": "Makinenizin diski dolu, artık hiçbir şey kaydedilemiyor. Coworker'ların artık ihtiyaç duymadığı dosyaları silin ya da depolama ekleyin.",
+        "machine_busy": "Makineniz zamanında yanıt veremeyecek kadar meşguldü: aynı anda çok fazla şey çalışıyor. Birazdan tekrar deneyin ya da daha büyük bir makineye geçin."
     },
     "limits": {
         "titles": {

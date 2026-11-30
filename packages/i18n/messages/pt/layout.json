@@ -258,6 +258,24 @@
             "cannotAdd": "{used} de {total} GB usados. Quando encher, seus coworkers não poderão mais salvar o trabalho. Apague os arquivos de que eles não precisam mais."
         },
         "addStorage": "Adicionar {gb} GB · {price}/mês",
-        "dismiss": "Dispensar o aviso de disco"
+        "dismiss": "Dispensar o aviso de disco",
+        "cleaned": "A máquina já esvaziou {size} GB de caches sozinha."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Sua máquina está saturada",
+            "description": "Ela está ocupada demais para responder: há coisas demais ao mesmo tempo. Ela se recupera sozinha quando a carga cai; quem escreve continua com prioridade."
+        },
+        "memory": {
+            "title": "A memória da sua máquina está cheia",
+            "description": "Os comandos são interrompidos quando os {limit} GB que os coworkers compartilham acabam. Feche os navegadores de que eles não precisam mais ou dê etapas menores a eles.",
+            "top": "{name} é quem mais ocupa: {size} GB."
+        },
+        "cpu": {
+            "title": "Sua máquina está em capacidade máxima",
+            "description": "Todos os processadores estão ocupados: os coworkers ficam mais lentos, e quem escreve mantém a prioridade sobre as rotinas."
+        },
+        "upgrade": "Máquina maior",
+        "noUpgrade": "Peça uma máquina maior a um admin do workspace."
     }
 }

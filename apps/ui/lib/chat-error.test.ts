@@ -38,6 +38,17 @@ describe('unwrapChatError', () => {
     })
 })
 
+describe('machine errors', () => {
+    it('names the machine, not the model, when its memory or disk ran out or it answered too late', () => {
+        expect(classifyChatError('Command stopped: the memory of the machine is full (limit 6.8 GB).')).toBe('machine_memory')
+        expect(classifyChatError('spawn ENOMEM')).toBe('machine_memory')
+        expect(classifyChatError('The disk of the machine is full: nothing more can be saved until space is freed.')).toBe('machine_disk')
+        expect(classifyChatError('SQLITE_FULL: database or disk is full')).toBe('machine_disk')
+        expect(classifyChatError('TypeError: fetch failed (UND_ERR_BODY_TIMEOUT: Body Timeout Error)')).toBe('machine_busy')
+        expect(classifyChatError('The provider is overloaded')).toBe('overloaded')
+    })
+})
+
 describe('friendlyError', () => {
     it('falls back to a generic message when the error carries no text', () => {
         expect(friendlyError('')).toBe('Something went wrong. Try sending your message again.')

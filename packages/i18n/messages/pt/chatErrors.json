@@ -22,7 +22,10 @@
         "thinking_replay": "A execução não pôde continuar",
         "interrupted": "Execução interrompida",
         "run_in_flight": "Esta conversa ainda está ocupada",
-        "session_gone": "Conversa indisponível"
+        "session_gone": "Conversa indisponível",
+        "machine_memory": "Memória da máquina cheia",
+        "machine_disk": "Disco da máquina cheio",
+        "machine_busy": "Máquina ocupada demais"
     },
     "messages": {
         "budget": "Os créditos {brand} deste período acabaram. Adicione créditos ou aguarde a renovação mensal.",
@@ -32,7 +35,10 @@
         "provider_error": "O provedor do modelo recusou esta solicitação, e enviá-la de novo vai dar a mesma resposta. Mude para outro modelo para continuar.",
         "thinking_replay": "O engine reproduziu este turno de um jeito que o provedor do modelo rejeita. É um bug do engine, não do modelo: trocar de modelo não vai ajudar. Tente de novo e atualize o engine se continuar acontecendo.",
         "interrupted": "A execução foi interrompida antes de terminar.",
-        "session_gone": "Este coworker não consegue mais acessar esta conversa, então a mensagem não foi enviada. Comece uma nova conversa para continuar."
+        "session_gone": "Este coworker não consegue mais acessar esta conversa, então a mensagem não foi enviada. Comece uma nova conversa para continuar.",
+        "machine_memory": "A memória da sua máquina encheu e um comando foi interrompido. Feche os navegadores de que os coworkers não precisam mais, dê etapas menores a eles ou passe para uma máquina maior.",
+        "machine_disk": "O disco da sua máquina está cheio: nada mais pode ser salvo. Apague os arquivos de que os coworkers não precisam mais ou adicione armazenamento.",
+        "machine_busy": "Sua máquina estava ocupada demais para responder a tempo: há coisas demais rodando ao mesmo tempo. Tente de novo em instantes ou passe para uma máquina maior."
     },
     "limits": {
         "titles": {

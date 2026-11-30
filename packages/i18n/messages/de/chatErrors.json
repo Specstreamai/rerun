@@ -22,7 +22,10 @@
         "thinking_replay": "Die Ausführung konnte nicht fortgesetzt werden",
         "interrupted": "Ausführung unterbrochen",
         "run_in_flight": "Diese Unterhaltung ist noch beschäftigt",
-        "session_gone": "Unterhaltung nicht verfügbar"
+        "session_gone": "Unterhaltung nicht verfügbar",
+        "machine_memory": "Arbeitsspeicher der Maschine voll",
+        "machine_disk": "Festplatte der Maschine voll",
+        "machine_busy": "Maschine überlastet"
     },
     "messages": {
         "budget": "{brand}-Guthaben für diesen Zeitraum aufgebraucht. Lade Guthaben auf oder warte auf die monatliche Erneuerung.",
@@ -32,7 +35,10 @@
         "provider_error": "Der Modellanbieter hat diese Anfrage abgelehnt, und ein erneutes Senden bringt dieselbe Antwort. Wechsle zu einem anderen Modell, um weiterzumachen.",
         "thinking_replay": "Die Engine hat diese Runde so wiederholt, dass der Modellanbieter sie ablehnt. Das ist ein Fehler der Engine, nicht des Modells: Ein Modellwechsel hilft nicht. Versuch es erneut und aktualisiere die Engine, falls es wieder passiert.",
         "interrupted": "Die Ausführung wurde abgebrochen, bevor sie fertig war.",
-        "session_gone": "Dieser Coworker erreicht diese Unterhaltung nicht mehr, daher wurde die Nachricht nicht gesendet. Starte eine neue Unterhaltung, um weiterzumachen."
+        "session_gone": "Dieser Coworker erreicht diese Unterhaltung nicht mehr, daher wurde die Nachricht nicht gesendet. Starte eine neue Unterhaltung, um weiterzumachen.",
+        "machine_memory": "Der Arbeitsspeicher deiner Maschine ist voll gelaufen, und ein Befehl wurde gestoppt. Schließe die Browser, die die Coworker nicht mehr brauchen, gib ihnen kleinere Schritte oder wechsle zu einer größeren Maschine.",
+        "machine_disk": "Die Festplatte deiner Maschine ist voll, es kann nichts mehr gespeichert werden. Lösche Dateien, die die Coworker nicht mehr brauchen, oder füge Speicher hinzu.",
+        "machine_busy": "Deine Maschine war zu ausgelastet, um rechtzeitig zu antworten: Zu viel läuft gleichzeitig. Versuche es gleich noch einmal oder wechsle zu einer größeren Maschine."
     },
     "limits": {
         "titles": {

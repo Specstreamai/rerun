@@ -1,6 +1,6 @@
 // What the chat can say something useful about. `generic` is the catch-all, and still gets a block
 // of its own rather than the raw provider text.
-export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'generic'
+export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'generic'
 
 // The AI SDK throws `new Error(await response.text())` on a failed /api/chat request, so
 // what reaches the UI is the raw response body: the `Response.json({ error })` envelope of
@@ -117,6 +117,12 @@ export const PROVIDER_OVERLOADED = /overloaded|rate.?limit|too many requests|at 
 // is a larger model or a fresh conversation. Shared with the engine's `classifyProviderError`.
 export const CONTEXT_WINDOW = /context.?window|too many tokens|prompt is too long/i
 
+// The machine of the workspace, not the model: its memory or its disk ran out (the engine's own
+// sentences, SQLite, the kernel), or it was too busy to answer the hub in time (undici's timeouts).
+export const MACHINE_MEMORY = /memory of the machine (is full|filled up)|cannot allocate memory|\benomem\b/i
+export const MACHINE_DISK = /disk of the machine is full|sqlite_full|database or disk is full|no space left on device|\benospc\b|\bdisk_full\b/i
+export const MACHINE_BUSY = /body timeout|und_err_body_timeout|headers timeout|und_err_headers_timeout/i
+
 // The API quotes the field names ("Invalid `signature` in `thinking` block"), a copy pasted out of a
 // chat often loses the backticks.
 const THINKING_REPLAY_REJECTED = /invalid `?signature`? in `?thinking`? block/i
@@ -153,6 +159,9 @@ export function classifyChatError(message: string): ChatErrorKind {
     if (SUBSCRIPTION_LIMIT.test(m)) return 'usage_limit'
     if (m.includes('interrupted: engine restarted') || m.includes('interrupted: claude sign-in renewed') || m.includes('ended the turn without a result')) return 'interrupted'
     if (PROVIDER_UNAUTHORIZED.test(m) || ANTHROPIC_KEY_NOT_SCOPED.test(m)) return 'unauthorized'
+    if (MACHINE_DISK.test(m)) return 'machine_disk'
+    if (MACHINE_MEMORY.test(m)) return 'machine_memory'
+    if (MACHINE_BUSY.test(m)) return 'machine_busy'
     if (PROVIDER_OVERLOADED.test(m)) return 'overloaded'
     if (CONTEXT_WINDOW.test(m)) return 'context_window'
     // OpenRouter's own wording when the model provider behind it refuses the request. The refusal

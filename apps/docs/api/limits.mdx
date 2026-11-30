@@ -95,4 +95,4 @@ A key can be read only, or set group by group to None, Read or Write: see [Key t
 
 ## Availability
 
-The MCP endpoint and the webhook front door run on the Rerun app. The coworkers themselves run on your workspace machine. A machine that is shut down or restarting makes coworker-facing tools fail with a reachability error, while catalog tools like `list_connectors` keep working. `get_team_status` still answers then, and reports those coworkers as `offline`.
+The MCP endpoint and the webhook front door run on the Rerun app. The coworkers themselves run on your workspace machine. A machine that is shut down or restarting makes coworker-facing tools fail with a reachability error, while catalog tools like `list_connectors` keep working. `get_team_status` still answers then, and reports those coworkers as `offline`. A machine whose memory or disk is full answers runs and tools with an error saying so (see [Machine resources](/machine-resources)); a write that fails for want of space answers `507` on the engine.

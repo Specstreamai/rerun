@@ -258,6 +258,24 @@
             "cannotAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Lösche die Dateien, die sie nicht mehr brauchen."
         },
         "addStorage": "{gb} GB hinzufügen · {price}/Monat",
-        "dismiss": "Festplattenwarnung ausblenden"
+        "dismiss": "Festplattenwarnung ausblenden",
+        "cleaned": "Die Maschine hat bereits selbst {size} GB Caches geleert."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Deine Maschine ist überlastet",
+            "description": "Sie ist zu ausgelastet, um zu antworten: Zu viel läuft gleichzeitig. Sie fängt sich von selbst, sobald die Last sinkt; wer schreibt, bleibt vorne."
+        },
+        "memory": {
+            "title": "Der Arbeitsspeicher deiner Maschine ist voll",
+            "description": "Befehle werden gestoppt, wenn die {limit} GB, die sich die Coworker teilen, aufgebraucht sind. Schließe Browser, die sie nicht mehr brauchen, oder gib ihnen kleinere Schritte.",
+            "top": "{name} belegt am meisten: {size} GB."
+        },
+        "cpu": {
+            "title": "Deine Maschine läuft am Anschlag",
+            "description": "Alle Prozessoren sind belegt: Die Coworker arbeiten langsamer, und wer schreibt, behält Vorrang vor Routinen."
+        },
+        "upgrade": "Größere Maschine",
+        "noUpgrade": "Bitte einen Admin des Workspaces um eine größere Maschine."
     }
 }

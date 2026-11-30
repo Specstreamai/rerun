@@ -25,16 +25,16 @@ function readDismissed(): boolean {
     }
 }
 
-export function MachineDiskBanner() {
+export function useMachineDiskAlert(): MachineDiskAlert | null {
     const [alert, setAlert] = useState<MachineDiskAlert | null>(null)
     const sync = useCallback(async () => setAlert(await getMachineDiskAlertAction()), [])
     useVisibleInterval(sync, POLL_INTERVAL)
-    if (!alert) return null
-    return <MachineDiskAlertView alert={alert} />
+    return alert
 }
 
 // A warning can be put away until the disk is nearly full; nearly full stays until there is room again.
-export function MachineDiskAlertView({ alert }: { alert: MachineDiskAlert }) {
+// `cleanedMb` is what the engine already freed on its own (its regenerable caches).
+export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskAlert; cleanedMb?: number }) {
     const t = useTranslations('layout.machineDisk')
     const locale = useLocale()
     const openBilling = useBillingStore(s => s.openBilling)
@@ -67,7 +67,10 @@ export function MachineDiskAlertView({ alert }: { alert: MachineDiskAlert }) {
                 <ServerIcon className="size-4 shrink-0" />
                 <div className="min-w-0 flex-1 basis-56">
                     <AlertTitle>{full ? t('full.title', usage) : t('warn.title', usage)}</AlertTitle>
-                    <AlertDescription>{alert.canAddStorage ? t(full ? 'full.canAdd' : 'warn.canAdd', usage) : t(full ? 'full.cannotAdd' : 'warn.cannotAdd', usage)}</AlertDescription>
+                    <AlertDescription>
+                        {alert.canAddStorage ? t(full ? 'full.canAdd' : 'warn.canAdd', usage) : t(full ? 'full.cannotAdd' : 'warn.cannotAdd', usage)}
+                        {cleanedMb ? <span className="block">{t('cleaned', { size: formatNumber(cleanedMb / 1024, locale, { maximumFractionDigits: 1 }) })}</span> : null}
+                    </AlertDescription>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                     {alert.canAddStorage && (

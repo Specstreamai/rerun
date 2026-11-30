@@ -258,6 +258,24 @@
             "cannotAdd": "已使用 {used} GB，共 {total} GB。寫滿後，同事將無法儲存工作。請刪除他們不再需要的檔案。"
         },
         "addStorage": "新增 {gb} GB · {price}/月",
-        "dismiss": "關閉磁碟提醒"
+        "dismiss": "關閉磁碟提醒",
+        "cleaned": "機器已自行清空 {size} GB 快取。"
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "你的機器已飽和",
+            "description": "它太忙了，無法回應：同時執行的工作太多。負載下降後會自行恢復；正在輸入的人仍然優先。"
+        },
+        "memory": {
+            "title": "你的機器記憶體已滿",
+            "description": "同事共用的 {limit} GB 用完時，指令會被停止。關閉他們不再需要的瀏覽器，或把工作拆成更小的步驟。",
+            "top": "{name} 佔用最多：{size} GB。"
+        },
+        "cpu": {
+            "title": "你的機器滿載運作",
+            "description": "所有處理器都在忙：同事執行變慢，正在輸入的人優先於例行工作。"
+        },
+        "upgrade": "更大的機器",
+        "noUpgrade": "請工作區管理員換一台更大的機器。"
     }
 }

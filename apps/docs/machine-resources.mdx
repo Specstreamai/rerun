@@ -1,0 +1,32 @@
+---
+title: "Machine resources"
+description: "What happens when the memory, the processors or the disk of your workspace's machine fill up, and what to do."
+---
+
+Every coworker of the workspace runs on the same [machine](/concepts#workspace): they share its memory, its processors and its disk, with the system the machine runs on. When one of them fills up, Rerun keeps the machine answering, tells you at the top of the app, and says what to do.
+
+## Who goes first
+
+The machine keeps a part of itself for Rerun: 1.25 GB of memory nobody else can take, and most of the processor when it is busy. What the coworkers start (commands, browsers, apps) shares the rest.
+
+- **People first.** What a coworker runs because someone wrote to it goes ahead of routines, check-ins, triggers and the coworkers another one called. When the machine is saturated, the person who writes keeps a quick answer and the routines slow down without stopping. No run waits for another, and none is refused.
+- **Memory full.** When the coworkers fill their share of memory, the system stops the heaviest command: the tabs of a browser first, then the commands of routines, then those of a run someone started. The coworker is told its command was stopped for lack of memory, and the run goes on. While the memory is full, no new browser opens: the coworker reads the page another way.
+- **Disk filling up.** Under 2 GB free, the machine empties the caches that installs leave behind (pip, npm, apt) and fills up again only with what the coworkers need. Under 500 MB, it frees a reserve kept for that moment and empties the downloaded AI models (Hugging Face) too. It never deletes the files of your coworkers. A coworker that cannot save says the disk is full.
+
+## The banner
+
+One banner at a time, the one that stops your coworkers soonest:
+
+| Banner | When | What to do |
+| --- | --- | --- |
+| **Your machine is saturated** | The machine is too busy to answer the app | Wait a moment, or take a larger machine |
+| **Your machine's memory is full** | The coworkers use all the memory they share | Close the browsers they no longer need, give them smaller steps, or take a larger machine |
+| **Your machine's disk is nearly full** | The disk is 90% full | Delete files the coworkers no longer need, or add storage |
+| **Your machine runs at full capacity** | Every processor is busy | People who write keep the priority; take a larger machine if it lasts |
+| **Your machine's disk is 80% full** | The disk is 80% full | The same, before it fills up. This one can be dismissed |
+
+An admin of a workspace that sells machines and storage (Pro once its trial is over, or the lifetime plan) gets **Larger machine** or **Add 50 GB** on the banner, which opens the **Machine** tile of [Billing](/billing#machine-sizes). Admins are also emailed when the disk is 80% full, then 95% full.
+
+A busy or full machine also shows in a conversation: a run that stops on it says **Machine out of memory**, **Machine disk full** or **Machine too busy** rather than a technical error, and offers to try again when the load clears up.
+
+A self-hosted server shows no banner: see [The engine stops answering while coworkers work](/self-host/troubleshooting#the-engine-stops-answering-while-coworkers-work).

@@ -22,7 +22,10 @@
         "thinking_replay": "L'exécution n'a pas pu continuer",
         "interrupted": "Exécution interrompue",
         "run_in_flight": "Cette conversation est encore occupée",
-        "session_gone": "Conversation indisponible"
+        "session_gone": "Conversation indisponible",
+        "machine_memory": "Mémoire de la machine pleine",
+        "machine_disk": "Disque de la machine plein",
+        "machine_busy": "Machine trop occupée"
     },
     "messages": {
         "budget": "Crédits {brand} épuisés pour cette période. Ajoutez des crédits ou attendez la remise à zéro mensuelle.",
@@ -32,7 +35,10 @@
         "provider_error": "Le fournisseur du modèle a refusé cette demande, et la renvoyer donnera la même réponse. Passez à un autre modèle pour continuer.",
         "thinking_replay": "Le moteur a rejoué ce tour d'une façon que le fournisseur du modèle refuse. C'est un bug du moteur, pas du modèle : changer de modèle n'y changera rien. Réessayez, et mettez à jour le moteur si cela se reproduit.",
         "interrupted": "L'exécution a été coupée avant de pouvoir se terminer.",
-        "session_gone": "Ce coworker n'a plus accès à cette conversation, le message n'a donc pas été envoyé. Démarrez une nouvelle conversation pour continuer."
+        "session_gone": "Ce coworker n'a plus accès à cette conversation, le message n'a donc pas été envoyé. Démarrez une nouvelle conversation pour continuer.",
+        "machine_memory": "La mémoire de votre machine s’est remplie et une commande a été arrêtée. Fermez les navigateurs dont les coworkers n’ont plus besoin, donnez-leur des étapes plus petites, ou passez à une machine plus grande.",
+        "machine_disk": "Le disque de votre machine est plein : plus rien ne peut être enregistré. Supprimez les fichiers dont les coworkers n’ont plus besoin, ou ajoutez du stockage.",
+        "machine_busy": "Votre machine était trop occupée pour répondre à temps : trop de choses y tournent à la fois. Réessayez dans un instant, ou passez à une machine plus grande."
     },
     "limits": {
         "titles": {

@@ -307,6 +307,24 @@
             "cannotAdd": "{used} of {total} GB used. Once it is full, your coworkers can no longer save their work. Delete the files they no longer need."
         },
         "addStorage": "Add {gb} GB · {price}/mo",
-        "dismiss": "Dismiss the disk warning"
+        "dismiss": "Dismiss the disk warning",
+        "cleaned": "The machine already emptied {size} GB of caches on its own."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Your machine is saturated",
+            "description": "It is too busy to answer: too much runs on it at once. It catches up on its own once the load drops; people who write stay first in line."
+        },
+        "memory": {
+            "title": "Your machine’s memory is full",
+            "description": "Commands are stopped when the {limit} GB the coworkers share run out. Close the browsers they no longer need, or give them smaller steps.",
+            "top": "{name} holds the most: {size} GB."
+        },
+        "cpu": {
+            "title": "Your machine runs at full capacity",
+            "description": "Every processor is busy: the coworkers run slower, and people who write keep the priority over routines."
+        },
+        "upgrade": "Larger machine",
+        "noUpgrade": "Ask an admin of the workspace for a larger machine."
     }
 }

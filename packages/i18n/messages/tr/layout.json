@@ -258,6 +258,24 @@
             "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Artık ihtiyaç duymadıkları dosyaları silin."
         },
         "addStorage": "{gb} GB ekle · {price}/ay",
-        "dismiss": "Disk uyarısını kapat"
+        "dismiss": "Disk uyarısını kapat",
+        "cleaned": "Makine {size} GB önbelleği kendi kendine boşalttı."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Makineniz aşırı yüklü",
+            "description": "Yanıt veremeyecek kadar meşgul: aynı anda çok fazla şey çalışıyor. Yük düşünce kendini toparlar; yazan kişiler önde kalır."
+        },
+        "memory": {
+            "title": "Makinenizin belleği dolu",
+            "description": "Coworker'ların paylaştığı {limit} GB bittiğinde komutlar durdurulur. Artık ihtiyaç duymadıkları tarayıcıları kapatın ya da onlara daha küçük adımlar verin.",
+            "top": "En çok yer kaplayan {name}: {size} GB."
+        },
+        "cpu": {
+            "title": "Makineniz tam kapasitede çalışıyor",
+            "description": "Tüm işlemciler meşgul: coworker'lar daha yavaş çalışıyor, yazan kişiler rutinlere göre önceliğini koruyor."
+        },
+        "upgrade": "Daha büyük makine",
+        "noUpgrade": "Daha büyük bir makine için workspace'in bir yöneticisine başvurun."
     }
 }

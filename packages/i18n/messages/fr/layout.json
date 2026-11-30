@@ -258,6 +258,24 @@
             "cannotAdd": "{used} Go utilisés sur {total}. Une fois plein, vos coworkers ne pourront plus enregistrer leur travail. Supprimez les fichiers dont ils n’ont plus besoin."
         },
         "addStorage": "Ajouter {gb} Go · {price}/mois",
-        "dismiss": "Masquer l’alerte disque"
+        "dismiss": "Masquer l’alerte disque",
+        "cleaned": "La machine a déjà vidé {size} Go de caches toute seule."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Votre machine est saturée",
+            "description": "Elle est trop occupée pour répondre : trop de choses y tournent à la fois. Elle se rattrape seule dès que la charge baisse ; les personnes qui écrivent restent prioritaires."
+        },
+        "memory": {
+            "title": "La mémoire de votre machine est pleine",
+            "description": "Les commandes sont arrêtées quand les {limit} Go que partagent les coworkers sont épuisés. Fermez les navigateurs dont ils n’ont plus besoin, ou donnez-leur des étapes plus petites.",
+            "top": "{name} en occupe le plus : {size} Go."
+        },
+        "cpu": {
+            "title": "Votre machine tourne à pleine capacité",
+            "description": "Tous les processeurs sont occupés : les coworkers vont plus lentement, et les personnes qui écrivent gardent la priorité sur les routines."
+        },
+        "upgrade": "Machine plus grande",
+        "noUpgrade": "Demandez une machine plus grande à un admin du workspace."
     }
 }

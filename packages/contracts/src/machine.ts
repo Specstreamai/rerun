@@ -81,3 +81,15 @@ export function diskAlertLevel(usedDiskGib: number | null, diskGib: number): Dis
     if (share >= DISK_ALERT_FULL_SHARE) return 'full'
     return share >= DISK_ALERT_WARN_SHARE ? 'warn' : null
 }
+
+// What the VM of a workspace has left, read by its host from inside it every minute: what tells a
+// machine too busy to answer from one that is gone, when the engine itself no longer answers.
+export type MachinePressure = { sampledAt: string; memAvailableMb: number | null; memoryPressure: number | null; cpuPressure: number | null; load1: number | null }
+
+// A sample older than this says nothing of the machine now.
+export const MACHINE_PRESSURE_FRESH_MS = 3 * 60_000
+
+export function isMachineSaturated(pressure: MachinePressure | null, now: Date = new Date()): boolean {
+    if (!pressure || now.getTime() - new Date(pressure.sampledAt).getTime() > MACHINE_PRESSURE_FRESH_MS) return false
+    return (pressure.cpuPressure ?? 0) >= 80 || (pressure.memoryPressure ?? 0) >= 40 || (pressure.memAvailableMb !== null && pressure.memAvailableMb < 300)
+}
