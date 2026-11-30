@@ -712,3 +712,16 @@ html[data-desktop-shell] :is([data-radix-popper-content-wrapper], [role='dialog'
 :lang(zh-TW) {
   --font-han: "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei";
 }
+
+/* The Han fonts of the stack carry no Hangul, and a Korean line breaks between words, never inside one. */
+:lang(ko) {
+  --font-han: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic";
+}
+
+/* In the base layer, so `break-all` and `wrap-anywhere` still win on the elements that ask for them. */
+@layer base {
+  :lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}

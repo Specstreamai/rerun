@@ -150,6 +150,21 @@ import heMobileSettings from '@rerun/i18n/messages/he/mobileSettings.json'
 import heMobileSteps from '@rerun/i18n/messages/he/mobileSteps.json'
 import heSubRuns from '@rerun/i18n/messages/he/subRuns.json'
 import heTools from '@rerun/i18n/messages/he/tools.json'
+import koChatErrors from '@rerun/i18n/messages/ko/chatErrors.json'
+import koErrors from '@rerun/i18n/messages/ko/errors.json'
+import koMobileAuth from '@rerun/i18n/messages/ko/mobileAuth.json'
+import koMobileCards from '@rerun/i18n/messages/ko/mobileCards.json'
+import koMobileChat from '@rerun/i18n/messages/ko/mobileChat.json'
+import koMobileCommon from '@rerun/i18n/messages/ko/mobileCommon.json'
+import koMobileCoworker from '@rerun/i18n/messages/ko/mobileCoworker.json'
+import koMobileHitl from '@rerun/i18n/messages/ko/mobileHitl.json'
+import koMobileHome from '@rerun/i18n/messages/ko/mobileHome.json'
+import koMobileOnboarding from '@rerun/i18n/messages/ko/mobileOnboarding.json'
+import koMobileProviders from '@rerun/i18n/messages/ko/mobileProviders.json'
+import koMobileSettings from '@rerun/i18n/messages/ko/mobileSettings.json'
+import koMobileSteps from '@rerun/i18n/messages/ko/mobileSteps.json'
+import koSubRuns from '@rerun/i18n/messages/ko/subRuns.json'
+import koTools from '@rerun/i18n/messages/ko/tools.json'
 
 // Only the app's own namespaces ship in the bundle: the web's strings would weigh on every launch.
 const english = fillBrand({ chatErrors: enChatErrors, errors: enErrors, mobileAuth: enMobileAuth, mobileCards: enMobileCards, mobileChat: enMobileChat, mobileCommon: enMobileCommon, mobileCoworker: enMobileCoworker, mobileHitl: enMobileHitl, mobileHome: enMobileHome, mobileOnboarding: enMobileOnboarding, mobileProviders: enMobileProviders, mobileSettings: enMobileSettings, mobileSteps: enMobileSteps, subRuns: enSubRuns, tools: enTools })
@@ -162,10 +177,11 @@ const arabic = { chatErrors: arChatErrors, errors: arErrors, mobileAuth: arMobil
 const chinese = { chatErrors: zhChatErrors, errors: zhErrors, mobileAuth: zhMobileAuth, mobileCards: zhMobileCards, mobileChat: zhMobileChat, mobileCommon: zhMobileCommon, mobileCoworker: zhMobileCoworker, mobileHitl: zhMobileHitl, mobileHome: zhMobileHome, mobileOnboarding: zhMobileOnboarding, mobileProviders: zhMobileProviders, mobileSettings: zhMobileSettings, mobileSteps: zhMobileSteps, subRuns: zhSubRuns, tools: zhTools }
 const taiwanese = { chatErrors: zhTwChatErrors, errors: zhTwErrors, mobileAuth: zhTwMobileAuth, mobileCards: zhTwMobileCards, mobileChat: zhTwMobileChat, mobileCommon: zhTwMobileCommon, mobileCoworker: zhTwMobileCoworker, mobileHitl: zhTwMobileHitl, mobileHome: zhTwMobileHome, mobileOnboarding: zhTwMobileOnboarding, mobileProviders: zhTwMobileProviders, mobileSettings: zhTwMobileSettings, mobileSteps: zhTwMobileSteps, subRuns: zhTwSubRuns, tools: zhTwTools }
 const hebrew = { chatErrors: heChatErrors, errors: heErrors, mobileAuth: heMobileAuth, mobileCards: heMobileCards, mobileChat: heMobileChat, mobileCommon: heMobileCommon, mobileCoworker: heMobileCoworker, mobileHitl: heMobileHitl, mobileHome: heMobileHome, mobileOnboarding: heMobileOnboarding, mobileProviders: heMobileProviders, mobileSettings: heMobileSettings, mobileSteps: heMobileSteps, subRuns: heSubRuns, tools: heTools }
+const korean = { chatErrors: koChatErrors, errors: koErrors, mobileAuth: koMobileAuth, mobileCards: koMobileCards, mobileChat: koMobileChat, mobileCommon: koMobileCommon, mobileCoworker: koMobileCoworker, mobileHitl: koMobileHitl, mobileHome: koMobileHome, mobileOnboarding: koMobileOnboarding, mobileProviders: koMobileProviders, mobileSettings: koMobileSettings, mobileSteps: koMobileSteps, subRuns: koSubRuns, tools: koTools }
 
 export type MobileMessages = typeof english
 
-const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew }
+const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean }
 
 const merged = new Map<Locale, MobileMessages>()
 

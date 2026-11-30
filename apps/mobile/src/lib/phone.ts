@@ -6,6 +6,7 @@ import english from 'i18n-iso-countries/langs/en.json'
 import spanish from 'i18n-iso-countries/langs/es.json'
 import french from 'i18n-iso-countries/langs/fr.json'
 import hebrew from 'i18n-iso-countries/langs/he.json'
+import korean from 'i18n-iso-countries/langs/ko.json'
 import portuguese from 'i18n-iso-countries/langs/pt.json'
 import turkish from 'i18n-iso-countries/langs/tr.json'
 import chinese from 'i18n-iso-countries/langs/zh.json'
@@ -25,6 +26,7 @@ countries.registerLocale(chinese)
 // i18n-iso-countries only has the Simplified names: these come from the CLDR names of zh-TW.
 countries.registerLocale(taiwanese)
 countries.registerLocale(hebrew)
+countries.registerLocale(korean)
 
 export type PhoneCountry = { code: CountryCode; name: string; callingCode: string; flag: string }
 
@@ -45,6 +47,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     zh: { AC: '阿森松岛', TA: '特里斯坦-达库尼亚' },
     'zh-TW': { AC: '阿森松島', TA: '特里斯坦達庫尼亞群島' },
     he: { AC: 'האי אסנשן', TA: 'טריסטן דה קונה' },
+    ko: { AC: '어센션섬', TA: '트리스탄다쿠냐' },
 }
 
 // i18n-iso-countries only has European Portuguese: these are the names Brazil writes differently.

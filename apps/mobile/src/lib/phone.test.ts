@@ -29,6 +29,8 @@ describe('phone helpers', () => {
         expect(countryByCode('FR', 'de').name).toBe('Frankreich')
         expect(countryByCode('DE', 'tr').name).toBe('Almanya')
         expect(countryByCode('AC', 'tr').name).toBe('Ascension Adası')
+        expect(countryByCode('DE', 'ko').name).toBe('독일')
+        expect(countryByCode('AC', 'ko').name).toBe('어센션섬')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

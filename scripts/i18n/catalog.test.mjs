@@ -69,6 +69,7 @@ describe('isPageTitleKey', () => {
 describe('targetLocales', () => {
     it('reads a locale with a region, written as a quoted key', () => {
         expect(targetLocales()).toContain('zh-TW')
+        expect(targetLocales()).toContain('ko')
         expect(targetLocales()).not.toContain('en')
     })
 })

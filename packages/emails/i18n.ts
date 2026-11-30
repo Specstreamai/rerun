@@ -5,6 +5,7 @@ import english from "@rerun/i18n/messages/en/emails.json";
 import spanish from "@rerun/i18n/messages/es/emails.json";
 import french from "@rerun/i18n/messages/fr/emails.json";
 import hebrew from "@rerun/i18n/messages/he/emails.json";
+import korean from "@rerun/i18n/messages/ko/emails.json";
 import portuguese from "@rerun/i18n/messages/pt/emails.json";
 import turkish from "@rerun/i18n/messages/tr/emails.json";
 import chinese from "@rerun/i18n/messages/zh/emails.json";
@@ -24,6 +25,7 @@ const PACKS: Record<Locale, typeof english | Partial<typeof english>> = {
   zh: chinese,
   "zh-TW": taiwanese,
   he: hebrew,
+  ko: korean,
 };
 
 // Built synchronously: an email is rendered once, outside any request, by code that already knows
