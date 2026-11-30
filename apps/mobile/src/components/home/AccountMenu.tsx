@@ -12,7 +12,9 @@ import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { onCustomServer } from '@/config/environment'
 import { useTheme } from '@/theme/theme'
 
-export function AccountMenu() {
+// Outside the app's Stack (onboarding, no plan), a push piles up a copy of the root layout whose
+// Preferences can never be closed (RER-524): the menu there leaves them out.
+export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
     const theme = useTheme()
     const { me, signOut } = useAuth()
     const initials = initialsOf(me?.user)
@@ -38,7 +40,7 @@ export function AccountMenu() {
             }
         >
             <WorkspaceSubmenu />
-            <MenuItem label={t('account.preferences')} icon="settings" onPress={() => router.push('/settings')} />
+            {preferences && <MenuItem label={t('account.preferences')} icon="settings" onPress={() => router.push('/settings')} />}
             {!onCustomServer && <MenuItem label={t('account.contactSupport')} icon="message-circle" onPress={() => contactSupport(me?.user)} />}
             <MenuItem label={t('account.signOut')} icon="log-out" destructive onPress={signOut} />
         </NativeMenu>

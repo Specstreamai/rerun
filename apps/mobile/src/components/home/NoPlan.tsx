@@ -20,7 +20,7 @@ export function NoPlan() {
     return (
         <View style={{ flex: 1, backgroundColor: theme.background, paddingTop: insets.top + spacing.xs, paddingLeft: pane.left, paddingRight: pane.right }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.lg }}>
-                <AccountMenu />
+                <AccountMenu preferences={false} />
                 <View style={{ flex: 1 }} />
                 <WorkspaceMenu />
             </View>
