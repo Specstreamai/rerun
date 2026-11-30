@@ -367,6 +367,77 @@ describe('CreditView', () => {
     })
 })
 
+describe('buying credit', () => {
+    type View = Parameters<typeof CreditView>[0]
+    const onBuy = vi.fn<NonNullable<View['onBuy']>>()
+    beforeEach(() => void onBuy.mockReset().mockResolvedValue({ ok: true }))
+    const view = (reserve: number, props: Partial<View> = {}) => <CreditView reserveMicros={reserve * MICROS_PER_CREDIT} workspaces={[workspace('a', 40, 'active', { id: 1 })]} movements={[]} hasMore={false} loadingMore={false} block={null} onLoadMore={noop} onGive={async () => new Map()} onTakeBack={ok} onBuy={onBuy} {...props} />
+    const choice = (title: string) => [...document.querySelectorAll<HTMLElement>('[role="button"][aria-pressed]')].find(candidate => candidate.textContent?.startsWith(title))!
+
+    it('says the reserve is empty, and gives nothing until credit is bought', async () => {
+        await render(view(0))
+        expect(container.textContent).toContain('Your reserve is empty')
+        expect(await reasonOf(document.querySelector<HTMLElement>('input[aria-label="Credit for Client a"]')!)).toBe('Buy credit first')
+        await render(view(500))
+        expect(container.textContent).not.toContain('Your reserve is empty')
+        expect(document.querySelector<HTMLInputElement>('input[aria-label="Credit for Client a"]')!.disabled).toBe(false)
+    })
+
+    it('opens on $100 and pays the pack picked on Stripe', async () => {
+        await render(view(0))
+        await click(button('Buy credit'))
+        expect(document.body.textContent).toContain('It goes to your reserve, then you hand it out.')
+        expect(choice('$100').getAttribute('aria-pressed')).toBe('true')
+        expect(document.body.textContent).toContain('10,000 credits')
+        await click(choice('$250'))
+        expect(document.body.textContent).toContain('25,000 credits')
+        await click(lastButton('Pay $250 on Stripe'))
+        expect(onBuy).toHaveBeenCalledWith(250)
+    })
+
+    it('takes another amount between $20 and $10,000', async () => {
+        await render(view(0))
+        await click(button('Buy credit'))
+        await click(choice('Other'))
+        expect(lastButton('Pay $20 on Stripe').disabled).toBe(false)
+        await type('input[aria-label="Amount in dollars"]', '5')
+        expect(await reasonOf(lastButton('Pay $5 on Stripe'))).toBe('At least $20')
+        await type('input[aria-label="Amount in dollars"]', '20000')
+        expect(await reasonOf(lastButton('Pay $20,000 on Stripe'))).toBe('At most $10,000')
+        await type('input[aria-label="Amount in dollars"]', '75')
+        await click(lastButton('Pay $75 on Stripe'))
+        expect(onBuy).toHaveBeenCalledWith(75)
+    })
+
+    it('keeps the dialog and says why when Stripe could not be reached', async () => {
+        onBuy.mockResolvedValue({ ok: false, error: 'Stripe is down' })
+        await render(view(0))
+        await click(button('Buy credit'))
+        await click(lastButton('Pay $100 on Stripe'))
+        expect(lastButton('Pay $100 on Stripe').disabled).toBe(false)
+    })
+
+    it('is not offered where nothing is sold, nor under a suspended organization', async () => {
+        await render(view(0, { onBuy: undefined }))
+        expect(buttons().some(candidate => candidate.textContent?.trim() === 'Buy credit')).toBe(false)
+        expect(container.textContent).not.toContain('Your reserve is empty')
+        await render(view(0, { block: 'suspended' }))
+        expect(await reasonOf(button('Buy credit'))).toContain('suspended')
+        expect(container.textContent).not.toContain('Your reserve is empty')
+    })
+
+    it('is offered on the page of a workspace while the reserve is empty', async () => {
+        await render(detail({ workspace: workspace('a', 0, 'outOfCredit'), reserveMicros: 0, onBuy }))
+        expect(document.body.textContent).toContain('Your reserve is empty. Buy credit to give some to Client a.')
+        expect(document.querySelector('#workspace-credit-amount')).toBeNull()
+        await click(button('Buy credit'))
+        await click(lastButton('Pay $100 on Stripe'))
+        expect(onBuy).toHaveBeenCalledWith(100)
+        await render(detail({ workspace: workspace('a', 0, 'outOfCredit'), reserveMicros: 500 * MICROS_PER_CREDIT, onBuy }))
+        expect(document.querySelector('#workspace-credit-amount')).not.toBeNull()
+    })
+})
+
 describe('credit of a workspace', () => {
     const onAllocate = vi.fn<(transfer: CreditTransfer) => Promise<ConsoleResult>>(async () => ({ ok: true }))
     beforeEach(() => onAllocate.mockClear())

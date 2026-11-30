@@ -235,7 +235,29 @@
         "giveAll": "{count, plural, other {# 크레딧 지급}}",
         "clear": "지우기",
         "tooMuch": "보유분보다 많아요",
-        "notGiven": "{count, plural, other {워크스페이스 #개가 크레딧을 받지 못했어요}}"
+        "notGiven": "{count, plural, other {워크스페이스 #개가 크레딧을 받지 못했어요}}",
+        "buy": {
+            "action": "크레딧 구매",
+            "title": "크레딧 구매",
+            "description": "보유분에 먼저 들어가고, 그다음 직접 나눠 줘요.",
+            "credits": "{count, plural, other {# 크레딧}}",
+            "other": "기타",
+            "from": "{price}부터",
+            "amountLabel": "금액(달러)",
+            "goesToReserve": "보유분에 추가",
+            "dueToday": "오늘 결제 금액, 세금 별도",
+            "footnote": "한 번만 결제해요. 크레딧은 만료되지 않아요.",
+            "cancel": "취소",
+            "pay": "Stripe에서 {price} 결제",
+            "atLeast": "최소 {price}",
+            "atMost": "최대 {price}",
+            "emptyTitle": "보유분이 비어 있어요",
+            "emptyBody": "크레딧을 구매한 다음 워크스페이스에 나눠 주세요.",
+            "first": "먼저 크레딧을 구매하세요",
+            "forWorkspace": "보유분이 비어 있어요. {workspace}에 주려면 크레딧을 구매하세요.",
+            "addedTitle": "보유분에 크레딧이 추가됐어요",
+            "addedBody": "{count, plural, other {크레딧 #개를 나눠 줄 수 있어요.}}"
+        }
     },
     "team": {
         "title": "팀",

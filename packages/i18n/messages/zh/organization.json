@@ -235,7 +235,29 @@
         "giveAll": "{count, plural, other {分配 # 积分}}",
         "clear": "清除",
         "tooMuch": "超出储备",
-        "notGiven": "{count, plural, other {# 个工作区未收到积分}}"
+        "notGiven": "{count, plural, other {# 个工作区未收到积分}}",
+        "buy": {
+            "action": "购买积分",
+            "title": "购买积分",
+            "description": "积分先进入您的储备，再由您分配。",
+            "credits": "{count, plural, other {# 积分}}",
+            "other": "其他",
+            "from": "{price} 起",
+            "amountLabel": "金额（美元）",
+            "goesToReserve": "进入您的储备",
+            "dueToday": "今日应付（税前）",
+            "footnote": "一次性付款。积分永不过期。",
+            "cancel": "取消",
+            "pay": "在 Stripe 上支付 {price}",
+            "atLeast": "至少 {price}",
+            "atMost": "最多 {price}",
+            "emptyTitle": "您的储备为空",
+            "emptyBody": "购买积分，然后分配给您的工作区。",
+            "first": "请先购买积分",
+            "forWorkspace": "您的储备为空。购买积分后即可分配给 {workspace}。",
+            "addedTitle": "积分已加入您的储备",
+            "addedBody": "{count, plural, other {# 积分可供分配。}}"
+        }
     },
     "team": {
         "title": "团队",

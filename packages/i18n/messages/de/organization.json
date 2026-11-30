@@ -235,7 +235,29 @@
         "giveAll": "{count, plural, one {# Credit geben} other {# Credits geben}}",
         "clear": "Leeren",
         "tooMuch": "Mehr als die Reserve",
-        "notGiven": "{count, plural, one {# Workspace hat sein Guthaben nicht bekommen} other {# Workspaces haben ihr Guthaben nicht bekommen}}"
+        "notGiven": "{count, plural, one {# Workspace hat sein Guthaben nicht bekommen} other {# Workspaces haben ihr Guthaben nicht bekommen}}",
+        "buy": {
+            "action": "Guthaben kaufen",
+            "title": "Guthaben kaufen",
+            "description": "Es landet in deiner Reserve, dann verteilst du es.",
+            "credits": "{count, plural, one {# Credit} other {# Credits}}",
+            "other": "Anderer Betrag",
+            "from": "Ab {price}",
+            "amountLabel": "Betrag in Dollar",
+            "goesToReserve": "Geht in deine Reserve",
+            "dueToday": "Heute fällig, zzgl. Steuern",
+            "footnote": "Einmal bezahlt. Guthaben verfällt nie.",
+            "cancel": "Abbrechen",
+            "pay": "{price} bei Stripe bezahlen",
+            "atLeast": "Mindestens {price}",
+            "atMost": "Höchstens {price}",
+            "emptyTitle": "Deine Reserve ist leer",
+            "emptyBody": "Kauf Guthaben und gib es dann deinen Workspaces.",
+            "first": "Kauf zuerst Guthaben",
+            "forWorkspace": "Deine Reserve ist leer. Kauf Guthaben, um {workspace} etwas zu geben.",
+            "addedTitle": "Guthaben zu deiner Reserve hinzugefügt",
+            "addedBody": "{count, plural, one {# Credit ist bereit zum Verteilen.} other {# Credits sind bereit zum Verteilen.}}"
+        }
     },
     "team": {
         "title": "Team",

@@ -18,6 +18,7 @@ import { InvitationList, PeopleList, PeopleSkeleton } from './PeopleList'
 import { SquareLogo } from './SquareLogo'
 import { isBusy, isOpenable, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type CreditTransfer, type InviteAnswer, type WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
+import type { BuyCredit } from './BuyCreditDialog'
 import { WorkspaceCredit } from './WorkspaceCredit'
 import { WorkspaceMenu, type LifecycleAction } from './WorkspaceMenu'
 import { WorkspaceSetup } from './WorkspaceSetup'
@@ -47,6 +48,8 @@ type WorkspaceDetailViewProps = {
     onResend: () => void
     onCopyLink: () => void
     onAllocate: (transfer: CreditTransfer) => Promise<ConsoleResult>
+    // Absent where nothing is sold.
+    onBuy?: BuyCredit
     onTakeBack: (transfer: CreditTransfer) => Promise<ConsoleResult>
     onRestart: () => void
     onArchive: () => void
@@ -55,7 +58,7 @@ type WorkspaceDetailViewProps = {
 }
 
 export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
-    const { workspace, members, invitations, reserveMicros, machine, usage, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack } = props
+    const { workspace, members, invitations, reserveMicros, machine, usage, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
     const t = useTranslations('organization')
     const blockReason = useBlockReason(block)
     const [inviting, setInviting] = useState(false)
@@ -90,7 +93,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                         <ClientBoard workspace={workspace} maxZoom={1.4} className={cn('h-72 lg:h-[22rem]', isQuiet(workspace) && 'opacity-40 grayscale')} />
                     )}
                     <div className="flex min-w-0 flex-col justify-between gap-6 border-border p-5 max-lg:border-t lg:border-s">
-                        <WorkspaceCredit workspace={workspace} reserveMicros={reserveMicros} reason={blockReason ?? unavailable} onAllocate={onAllocate} />
+                        <WorkspaceCredit workspace={workspace} reserveMicros={reserveMicros} reason={blockReason ?? unavailable} onAllocate={onAllocate} onBuy={onBuy} />
                         <dl className="space-y-3 border-t border-border pt-4">
                             <Line label={t('detail.status')}>
                                 <StatusLine workspace={workspace} />

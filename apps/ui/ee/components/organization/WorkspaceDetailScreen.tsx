@@ -35,6 +35,7 @@ import { consoleStatusOf, isBusy, type CreditTransfer } from './types'
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
 import { useTakeBackNotice } from './useTakeBackNotice'
+import { useBuyCredit } from './useBuyCredit'
 import { WorkspaceDetailView, type DetailAction } from './WorkspaceDetailView'
 import { WorkspaceUsage } from './WorkspaceUsage'
 
@@ -49,6 +50,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage }: Workspa
     const t = useTranslations('organization')
     const router = useRouter()
     const { userId, reserveMicros, reload: reloadConsole } = useConsole()
+    const buy = useBuyCredit(workspaceId)
     const block = useWriteBlock()
     const { data, reload: reloadWorkspace } = useConsoleData(initial, () => loadOrganizationWorkspaceAction(workspaceId), { waiting: isWaiting })
     const people = useConsoleData(initialPeople, () => listOrganizationWorkspaceMembersAction(workspaceId))
@@ -139,6 +141,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage }: Workspa
             onResend={resend}
             onCopyLink={copyLink}
             onAllocate={transfer => credit.submit(() => allocateOrganizationCreditAction(transfer))}
+            onBuy={buy}
             onTakeBack={takeBack}
             onRestart={() => run('restart', () => restartOrganizationWorkspaceAction(workspaceId), { done: () => toast.success(t('machine.restarting')) })}
             onArchive={() => run('archive', () => archiveOrganizationWorkspaceAction(workspaceId))}

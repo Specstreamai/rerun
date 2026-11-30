@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { EmptyState } from '@/components/ui/empty-state'
@@ -13,10 +14,11 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
-import { ArrowLeftIcon, CoinsIcon, EllipsisIcon } from '@/lib/icons'
+import { ArrowLeftIcon, CoinsIcon, EllipsisIcon, PlusIcon } from '@/lib/icons'
 import { randomUuid } from '@/lib/random-uuid'
 import { cn } from '@/lib/utils'
 
+import { BuyCreditDialog, type BuyCredit } from './BuyCreditDialog'
 import { byRunway, LOW_RUNWAY_DAYS, runwayDays } from './console-alerts'
 import { CreditTransferDialog } from './CreditTransferDialog'
 import { readCredits, wholeCredits } from './input'
@@ -46,9 +48,11 @@ type CreditViewProps = {
     // The ones that did not go through, by workspace.
     onGive: (transfers: CreditTransfer[]) => Promise<Map<number, ConsoleRefusal>>
     onTakeBack: (transfer: CreditTransfer) => Promise<ConsoleResult>
+    // Absent where nothing is sold.
+    onBuy?: BuyCredit
 }
 
-export function CreditView({ reserveMicros, workspaces, movements, hasMore, loadingMore, block, onLoadMore, onGive, onTakeBack }: CreditViewProps) {
+export function CreditView({ reserveMicros, workspaces, movements, hasMore, loadingMore, block, onLoadMore, onGive, onTakeBack, onBuy }: CreditViewProps) {
     const t = useTranslations('organization.credit')
     const blockReason = useBlockReason(block)
     const [drafts, setDrafts] = useState<ReadonlyMap<number, Draft>>(new Map())
@@ -56,6 +60,7 @@ export function CreditView({ reserveMicros, workspaces, movements, hasMore, load
     const [sending, setSending] = useState(false)
     const sendingNow = useRef(false)
     const [takingBack, setTakingBack] = useState(false)
+    const [buying, setBuying] = useState(false)
 
     const rows = byRunway(workspaces)
     const given = rows.flatMap(({ id }) => {
@@ -91,6 +96,8 @@ export function CreditView({ reserveMicros, workspaces, movements, hasMore, load
         setDrafts(current => new Map([...current].filter(([id]) => refused.has(id))))
     }
 
+    const emptyReserve = reserve < 1
+    const giveReason = blockReason ?? (emptyReserve ? t(onBuy ? 'buy.first' : 'reserveEmpty') : undefined)
     const takeBackReason = blockReason ?? (workspaces.some(workspace => wholeCredits(workspace.creditMicros) >= 1) ? undefined : t('nothingToTakeBack'))
 
     return (
@@ -99,24 +106,48 @@ export function CreditView({ reserveMicros, workspaces, movements, hasMore, load
                 <Heading
                     title={t('title')}
                     actions={
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="outline" size="icon" aria-label={t('more')}>
-                                    <EllipsisIcon />
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-48">
-                                <TooltipDisabledReason reason={takeBackReason} side="left" className="flex w-full">
-                                    <DropdownMenuItem disabled={!!takeBackReason} onSelect={() => setTakingBack(true)} className="w-full">
-                                        <ArrowLeftIcon />
-                                        {t('takeBack')}
-                                    </DropdownMenuItem>
+                        <>
+                            {onBuy && (
+                                <TooltipDisabledReason reason={blockReason}>
+                                    <Button disabled={!!blockReason} onClick={() => setBuying(true)}>
+                                        <PlusIcon />
+                                        {t('buy.action')}
+                                    </Button>
                                 </TooltipDisabledReason>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                            )}
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="outline" size="icon" aria-label={t('more')}>
+                                        <EllipsisIcon />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="w-48">
+                                    <TooltipDisabledReason reason={takeBackReason} side="left" className="flex w-full">
+                                        <DropdownMenuItem disabled={!!takeBackReason} onSelect={() => setTakingBack(true)} className="w-full">
+                                            <ArrowLeftIcon />
+                                            {t('takeBack')}
+                                        </DropdownMenuItem>
+                                    </TooltipDisabledReason>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </>
                     }
                 />
-                <Distribution reserveMicros={reserveMicros - movedMicros} heldMicros={held + movedMicros} />
+                <div className="space-y-4">
+                    <Distribution reserveMicros={reserveMicros - movedMicros} heldMicros={held + movedMicros} />
+                    {onBuy && emptyReserve && !blockReason && (
+                        <Alert variant="brand" className="flex flex-wrap items-center gap-3">
+                            <CoinsIcon className="size-4 shrink-0" />
+                            <div className="min-w-0 flex-1 basis-48">
+                                <AlertTitle>{t('buy.emptyTitle')}</AlertTitle>
+                                <AlertDescription>{t('buy.emptyBody')}</AlertDescription>
+                            </div>
+                            <Button size="sm" onClick={() => setBuying(true)}>
+                                {t('buy.action')}
+                            </Button>
+                        </Alert>
+                    )}
+                </div>
                 {rows.length === 0 ? (
                     <EmptyState icon={CoinsIcon} title={t('noWorkspace')} className="py-12" />
                 ) : (
@@ -129,7 +160,7 @@ export function CreditView({ reserveMicros, workspaces, movements, hasMore, load
                             <span className={COLUMNS.then}>{t('columns.then')}</span>
                         </div>
                         {rows.map(workspace => (
-                            <GiveRow key={workspace.id} workspace={workspace} credits={drafts.get(workspace.id)?.credits ?? null} refusal={refusals.get(workspace.id)} blockReason={blockReason} disabled={sending} onType={credits => type(workspace.id, credits)} />
+                            <GiveRow key={workspace.id} workspace={workspace} credits={drafts.get(workspace.id)?.credits ?? null} refusal={refusals.get(workspace.id)} blockReason={giveReason} disabled={sending} onType={credits => type(workspace.id, credits)} />
                         ))}
                     </form>
                 )}
@@ -152,6 +183,7 @@ export function CreditView({ reserveMicros, workspaces, movements, hasMore, load
                     )}
                 </Section>
             </div>
+            {onBuy && <BuyCreditDialog open={buying} onOpenChange={setBuying} onBuy={onBuy} />}
             <CreditTransferDialog direction={takingBack ? 'takeBack' : null} onOpenChange={setTakingBack} reserveMicros={reserveMicros} workspaces={workspaces} onSubmit={onTakeBack} />
         </Page>
     )

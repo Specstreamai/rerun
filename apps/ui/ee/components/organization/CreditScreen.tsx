@@ -10,6 +10,7 @@ import { CreditView } from './CreditView'
 import type { ConsoleRefusal, CreditTransfer } from './types'
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
+import { useBuyCredit } from './useBuyCredit'
 import { useTakeBackNotice } from './useTakeBackNotice'
 
 export function CreditScreen({ initial }: { initial: OrganizationCredit }) {
@@ -19,6 +20,7 @@ export function CreditScreen({ initial }: { initial: OrganizationCredit }) {
     const { submit } = useConsoleChange(() => Promise.all([reload(), reloadConsole()]))
     const history = useConsoleChange<'more'>(async () => {})
     const noticeTakeBack = useTakeBackNotice()
+    const buy = useBuyCredit()
 
     const loadMore = () =>
         history.run('more', async () => {
@@ -46,5 +48,5 @@ export function CreditScreen({ initial }: { initial: OrganizationCredit }) {
         return refusals
     }
 
-    return <CreditView reserveMicros={reserveMicros} workspaces={workspaces} movements={data.movements} hasMore={data.nextBeforeSeq !== null} loadingMore={history.pending === 'more'} block={block} onLoadMore={loadMore} onGive={give} onTakeBack={takeBack} />
+    return <CreditView reserveMicros={reserveMicros} workspaces={workspaces} movements={data.movements} hasMore={data.nextBeforeSeq !== null} loadingMore={history.pending === 'more'} block={block} onLoadMore={loadMore} onGive={give} onTakeBack={takeBack} onBuy={buy} />
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, type ComponentType, type ReactNode } from 'react'
+import { Suspense, useEffect, type ComponentType, type ReactNode } from 'react'
 
 import { CONSOLE_NEW_WORKSPACE, CONSOLE_SECTIONS, consoleSectionOf, consoleWorkspaceIdOf } from '@/ee/lib/organizations/console-routes'
 import { routes } from '@/lib/routes'
@@ -9,6 +9,7 @@ import { abortWorkspaceSwitch } from '@/lib/workspace/workspace-switch'
 
 import { BrandSkeleton } from './BrandView'
 import { countAlerts } from './console-alerts'
+import { CreditCheckoutReturn } from './CreditCheckoutReturn'
 import { useConsole } from './ConsoleProvider'
 import { CreditSkeleton } from './CreditView'
 import { DomainsSkeleton } from './DomainsView'
@@ -44,6 +45,9 @@ export function ConsoleFrame({ organization, hosted, children }: ConsoleFramePro
             alerts={countAlerts(workspaces)}
             current={current && { workspace: current, workspaces }}
         >
+            <Suspense>
+                <CreditCheckoutReturn />
+            </Suspense>
             {children}
         </OrganizationShell>
     )

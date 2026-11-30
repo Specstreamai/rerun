@@ -235,7 +235,29 @@
         "giveAll": "{count, plural, one {# kredi aktar} other {# kredi aktar}}",
         "clear": "Temizle",
         "tooMuch": "Rezervi aşıyor",
-        "notGiven": "{count, plural, one {# çalışma alanı kredisini alamadı} other {# çalışma alanı kredisini alamadı}}"
+        "notGiven": "{count, plural, one {# çalışma alanı kredisini alamadı} other {# çalışma alanı kredisini alamadı}}",
+        "buy": {
+            "action": "Kredi satın al",
+            "title": "Kredi satın al",
+            "description": "Rezervinize gider, sonra siz dağıtırsınız.",
+            "credits": "{count, plural, one {# kredi} other {# kredi}}",
+            "other": "Diğer",
+            "from": "{price} ve üzeri",
+            "amountLabel": "Dolar cinsinden tutar",
+            "goesToReserve": "Rezervinize gider",
+            "dueToday": "Bugün ödenecek, vergi hariç",
+            "footnote": "Tek seferlik ödeme. Kredinin süresi dolmaz.",
+            "cancel": "İptal",
+            "pay": "Stripe’ta {price} öde",
+            "atLeast": "En az {price}",
+            "atMost": "En fazla {price}",
+            "emptyTitle": "Rezerviniz boş",
+            "emptyBody": "Kredi satın alın, sonra çalışma alanlarınıza verin.",
+            "first": "Önce kredi satın alın",
+            "forWorkspace": "Rezerviniz boş. {workspace} için kredi vermek üzere kredi satın alın.",
+            "addedTitle": "Kredi rezervinize eklendi",
+            "addedBody": "{count, plural, one {# kredi vermeye hazır.} other {# kredi vermeye hazır.}}"
+        }
     },
     "team": {
         "title": "Ekip",

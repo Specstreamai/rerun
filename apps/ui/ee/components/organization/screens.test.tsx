@@ -15,15 +15,17 @@ const actions = vi.hoisted(() => Object.fromEntries(
         'removeOrganizationWorkspaceMemberAction', 'revokeOrganizationWorkspaceInvitationAction', 'setOrganizationWorkspaceMemberRoleAction', 'loadOrganizationCreditAction', 'allocateOrganizationCreditAction',
         'takeBackOrganizationCreditAction', 'listOrganizationTeamAction', 'inviteOrganizationTeamMemberAction', 'revokeOrganizationTeamInvitationAction', 'setOrganizationTeamRoleAction', 'removeOrganizationTeamMemberAction',
         'loadOrganizationBrandAction', 'updateOrganizationBrandAction', 'listOrganizationDomainsAction', 'addOrganizationDomainAction', 'checkOrganizationDomainAction', 'removeOrganizationDomainAction',
+        'buyOrganizationCreditAction', 'confirmOrganizationCreditCheckoutAction',
     ].map(name => [name, vi.fn()]),
 ))
-const place = vi.hoisted(() => ({ pathname: '/organization' }))
+const place = vi.hoisted(() => ({ pathname: '/organization', search: new URLSearchParams() }))
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }))
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn() }))
 const enterActiveWorkspace = vi.hoisted(() => vi.fn())
 
 vi.mock('@/ee/actions/organization.actions', () => actions)
-vi.mock('next/navigation', () => ({ useRouter: () => router, usePathname: () => place.pathname }))
+vi.mock('next/navigation', () => ({ useRouter: () => router, usePathname: () => place.pathname, useSearchParams: () => place.search }))
+vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), BILLING_ENABLED: true }))
 vi.mock('sonner', () => ({ toast }))
 vi.mock('@/lib/workspace/workspace-switch', () => ({ enterActiveWorkspace, abortWorkspaceSwitch: vi.fn() }))
 
@@ -34,6 +36,7 @@ const { WorkspacesScreen } = await import('./WorkspacesScreen')
 const { WorkspaceDetailScreen } = await import('./WorkspaceDetailScreen')
 const { CreditScreen } = await import('./CreditScreen')
 const { TeamScreen } = await import('./TeamScreen')
+const { CreditCheckoutReturn } = await import('./CreditCheckoutReturn')
 
 const ME = '00000000-0000-4000-8000-000000000001'
 const LEA = '00000000-0000-4000-8000-000000000002'
@@ -53,6 +56,7 @@ beforeEach(() => {
     actions.loadOrganizationCreditAction.mockImplementation(async () => ({ ok: true, ...credit() }))
     actions.listOrganizationTeamAction.mockImplementation(async () => ({ ok: true, ...team() }))
     place.pathname = '/organization'
+    place.search = new URLSearchParams()
     sessionStorage.clear()
     container = document.createElement('div')
     document.body.appendChild(container)
@@ -470,6 +474,43 @@ describe('CreditScreen, several at once', () => {
         expect(container.querySelector('form')!.textContent).toContain('There is not enough credit left in your balance.')
         expect(document.querySelector<HTMLInputElement>('input[aria-label="Credit for Acme"]')!.value).toBe('')
         expect(document.querySelector<HTMLInputElement>('input[aria-label="Credit for Globex"]')!.value).toBe('20')
+    })
+})
+
+describe('buying credit', () => {
+    it('sends the amount picked to Stripe from the Credit page, and from a workspace with its id', async () => {
+        actions.buyOrganizationCreditAction.mockResolvedValue(REFUSED)
+        await inConsole(<CreditScreen initial={credit({ balanceMicros: 0, movements: [] })} />, { shown: overview([workspace()], 0) })
+        await click(button('Buy credit'))
+        await click(lastButton('Pay $100 on Stripe'))
+        expect(actions.buyOrganizationCreditAction).toHaveBeenCalledWith({ dollars: 100, workspaceId: undefined })
+        expect(toast.error).toHaveBeenCalled()
+
+        await act(async () => root.render(null))
+        await detail({ coworkerCount: 0, leftMicros: 0 }, { shown: overview([workspace({ coworkerCount: 0, leftMicros: 0 })], 0) })
+        await click(button('Buy credit'))
+        await click(lastButton('Pay $100 on Stripe'))
+        expect(actions.buyOrganizationCreditAction).toHaveBeenLastCalledWith({ dollars: 100, workspaceId: 7 })
+    })
+
+    it('confirms the purchase back from Stripe, once, then reads the reserve again', async () => {
+        window.history.replaceState(null, '', '/organization/credit?credit=success&session_id=cs_1')
+        place.search = new URLSearchParams('credit=success&session_id=cs_1')
+        actions.confirmOrganizationCreditCheckoutAction.mockResolvedValue({ ok: true, credits: 10_000 })
+        await inConsole(<CreditCheckoutReturn />)
+        expect(actions.confirmOrganizationCreditCheckoutAction).toHaveBeenCalledTimes(1)
+        expect(actions.confirmOrganizationCreditCheckoutAction).toHaveBeenCalledWith('cs_1')
+        expect(window.location.search).toBe('')
+        expect(router.refresh).toHaveBeenCalled()
+        expect(toast.success).toHaveBeenCalledWith('Credit added to your reserve', { description: '10,000 credits are ready to give.' })
+    })
+
+    it('says why a purchase could not be confirmed', async () => {
+        place.search = new URLSearchParams('credit=success&session_id=cs_1')
+        actions.confirmOrganizationCreditCheckoutAction.mockResolvedValue(REFUSED)
+        await inConsole(<CreditCheckoutReturn />)
+        expect(toast.error).toHaveBeenCalled()
+        expect(toast.success).not.toHaveBeenCalled()
     })
 })
 

@@ -235,7 +235,29 @@
         "giveAll": "{count, plural, other {分配 # 點}}",
         "clear": "清除",
         "tooMuch": "超過儲備",
-        "notGiven": "{count, plural, other {# 個工作區未收到點數}}"
+        "notGiven": "{count, plural, other {# 個工作區未收到點數}}",
+        "buy": {
+            "action": "購買點數",
+            "title": "購買點數",
+            "description": "點數會先進入您的儲備，再由您分配。",
+            "credits": "{count, plural, other {# 點}}",
+            "other": "其他",
+            "from": "{price} 起",
+            "amountLabel": "金額（美元）",
+            "goesToReserve": "進入您的儲備",
+            "dueToday": "今日應付（未稅）",
+            "footnote": "一次付清。點數永不過期。",
+            "cancel": "取消",
+            "pay": "在 Stripe 上支付 {price}",
+            "atLeast": "至少 {price}",
+            "atMost": "最多 {price}",
+            "emptyTitle": "您的儲備已用完",
+            "emptyBody": "購買點數，再分配給您的工作區。",
+            "first": "請先購買點數",
+            "forWorkspace": "您的儲備已用完。購買點數後即可分配給 {workspace}。",
+            "addedTitle": "點數已加入您的儲備",
+            "addedBody": "{count, plural, other {# 點可供分配。}}"
+        }
     },
     "team": {
         "title": "團隊",

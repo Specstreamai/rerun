@@ -235,7 +235,29 @@
         "giveAll": "{count, plural, one {Asignar # crédito} other {Asignar # créditos}}",
         "clear": "Borrar",
         "tooMuch": "Más que la reserva",
-        "notGiven": "{count, plural, one {# workspace no recibió su crédito} other {# workspaces no recibieron su crédito}}"
+        "notGiven": "{count, plural, one {# workspace no recibió su crédito} other {# workspaces no recibieron su crédito}}",
+        "buy": {
+            "action": "Comprar crédito",
+            "title": "Comprar crédito",
+            "description": "Va a tu reserva y luego lo repartes.",
+            "credits": "{count, plural, one {# crédito} other {# créditos}}",
+            "other": "Otro",
+            "from": "Desde {price}",
+            "amountLabel": "Importe en dólares",
+            "goesToReserve": "Va a tu reserva",
+            "dueToday": "A pagar hoy, sin impuestos",
+            "footnote": "Pago único. El crédito nunca caduca.",
+            "cancel": "Cancelar",
+            "pay": "Pagar {price} en Stripe",
+            "atLeast": "Al menos {price}",
+            "atMost": "Como máximo {price}",
+            "emptyTitle": "Tu reserva está vacía",
+            "emptyBody": "Compra crédito y luego dáselo a tus workspaces.",
+            "first": "Compra crédito primero",
+            "forWorkspace": "Tu reserva está vacía. Compra crédito para darle a {workspace}.",
+            "addedTitle": "Crédito añadido a tu reserva",
+            "addedBody": "{count, plural, one {# crédito listo para dar.} other {# créditos listos para dar.}}"
+        }
     },
     "team": {
         "title": "Equipo",

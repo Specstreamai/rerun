@@ -274,7 +274,29 @@
         "giveAll": "{count, plural, one {Give # credit} other {Give # credits}}",
         "clear": "Clear",
         "tooMuch": "More than the reserve",
-        "notGiven": "{count, plural, one {# workspace did not get its credit} other {# workspaces did not get their credit}}"
+        "notGiven": "{count, plural, one {# workspace did not get its credit} other {# workspaces did not get their credit}}",
+        "buy": {
+            "action": "Buy credit",
+            "title": "Buy credit",
+            "description": "It goes to your reserve, then you hand it out.",
+            "credits": "{count, plural, one {# credit} other {# credits}}",
+            "other": "Other",
+            "from": "From {price}",
+            "amountLabel": "Amount in dollars",
+            "goesToReserve": "Goes to your reserve",
+            "dueToday": "Due today, before tax",
+            "footnote": "Paid once. Credit never expires.",
+            "cancel": "Cancel",
+            "pay": "Pay {price} on Stripe",
+            "atLeast": "At least {price}",
+            "atMost": "At most {price}",
+            "emptyTitle": "Your reserve is empty",
+            "emptyBody": "Buy credit, then give it to your workspaces.",
+            "first": "Buy credit first",
+            "forWorkspace": "Your reserve is empty. Buy credit to give some to {workspace}.",
+            "addedTitle": "Credit added to your reserve",
+            "addedBody": "{count, plural, one {# credit is ready to give.} other {# credits are ready to give.}}"
+        }
     },
     "team": {
         "title": "Team",
