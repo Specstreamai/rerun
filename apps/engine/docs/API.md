@@ -62,7 +62,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -82,7 +82,8 @@ version the folder is at against the one this build takes it to.
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `mcp.file-secrets`
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
-  (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), and `desktop`
+  (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
+  (`POST /agents/:id/side-question`), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -887,6 +888,24 @@ Errors, before the stream opens:
   setup already runs in another conversation.
 
 A client that lost the stream picks it up with `GET /agents/:id/runs/:rid/stream`.
+
+### `POST /agents/:id/side-question`
+
+A quick question beside a conversation (the `/btw` of the chat). One call to the model, with no tool:
+it takes no claim on the session, so a run in flight goes on, and writes no message, so neither the
+question nor the answer enters the history.
+
+```json
+{ "sessionId": "sess_…", "question": "how many deals are left?", "connectionId": "conn_…", "model": "claude-sonnet-4-5" }
+```
+
+- `question`: 1 to 4,000 characters. `sessionId` is optional: without it the coworker answers from
+  nothing. `connectionId` and `model` name the model the conversation is set to; absent, the agent's own.
+- The model reads the summary of the compacted turns, the messages after it and what the run in
+  flight has done so far in its turn, the newest first up to 120,000 characters.
+- `200 { "answer": "…" }`. A refusal carries a `code`: `404 session_not_found`,
+  `402 rerun_budget_exhausted`, `429 provider_usage_limit`, `502 side_question_failed` (the model
+  failed or took more than 3 minutes).
 
 ---
 

@@ -98,6 +98,10 @@ export const ENGINE_CAPABILITY_MEMORY_UPDATE = 'memories.update'
 // `GET /brain/search` searches the Brain by meaning and keyword, the way a coworker's brain_search does.
 export const ENGINE_CAPABILITY_BRAIN_SEARCH = 'brain.search'
 
+// `POST /agents/:id/side-question` answers a quick question beside a conversation, without touching
+// its run nor its history.
+export const ENGINE_CAPABILITY_SIDE_QUESTION = 'chat.side-question'
+
 // What the last `rerun update` on a box did, as `/health` reports it.
 export const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),

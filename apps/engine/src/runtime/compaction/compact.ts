@@ -97,7 +97,7 @@ function cutBody(piece: SummaryPiece, cap: number): string {
     return `${body.slice(0, head)}${cutMarker(piece, body.length - cap)}${body.slice(body.length - (cap - head))}`
 }
 
-function serializeForSummary(messages: ModelMessage[], budgetChars: number): string {
+export function serializeForSummary(messages: ModelMessage[], budgetChars: number): string {
     const turns = messages.map(message => {
         const content = message.content as unknown
         const parts = typeof content === 'string' ? [content] : Array.isArray(content) ? content : []

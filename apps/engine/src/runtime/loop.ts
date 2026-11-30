@@ -54,7 +54,7 @@ import { offersTeamRequests, runsReadOnly, runsUnattended, type PartialResult, t
 import { partialResultsNote } from './partial-results.js'
 import { stoppedTurn } from './stopped-turn.js'
 import { streamedTurn } from './streamed-turn.js'
-import { registerRunAbort, setRunCancel, unregisterRunAbort } from './run-control.js'
+import { registerRunAbort, setRunCancel, setRunProgress, unregisterRunAbort } from './run-control.js'
 import { runCurator } from './curator.js'
 import { repairToolCall } from './tool-repair.js'
 import { createScreenBudget } from './screen-budget.js'
@@ -316,6 +316,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const partialResults: PartialResult[] = []
     const skillProposals: SkillProposalNotice[] = []
     const streamed = streamedTurn()
+    setRunProgress(run.id, () => streamed.messages())
 
     // The CLI process owns the bridged MCP server that calls back into `tools`, so it goes down
     // first. Codex's own token refresh only lands in auth.json once it has exited, hence the sync
@@ -356,6 +357,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             const row = await appendMessage(agent.id, sessionId, message).catch(() => undefined)
             if (row) rows.push(row)
         }
+        // The turn is in the transcript now: a side question asked before the run lets go of the
+        // session would otherwise read it twice.
+        setRunProgress(run.id, () => [])
         return rows
     }
 

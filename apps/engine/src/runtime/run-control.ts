@@ -1,4 +1,6 @@
-type RunHandle = { controller: AbortController; agentId: string; script: boolean; cancel?: () => Promise<void> }
+import type { ModelMessage } from 'ai'
+
+type RunHandle = { controller: AbortController; agentId: string; script: boolean; cancel?: () => Promise<void>; progress?: () => ModelMessage[] }
 
 const controllers = new Map<string, RunHandle>()
 
@@ -25,6 +27,19 @@ export function registerRunAbort(runId: string, agentId: string, { script = fals
 export function setRunCancel(runId: string, cancel: () => Promise<void>): void {
     const handle = controllers.get(runId)
     if (handle) handle.cancel = cancel
+}
+
+// What the run has done so far in its turn, rebuilt from its stream: the transcript only holds it once
+// the turn is over. A side question reads it to answer with what the coworker is in the middle of.
+export function setRunProgress(runId: string, progress: () => ModelMessage[]): void {
+    const handle = controllers.get(runId)
+    if (handle) handle.progress = progress
+}
+
+export function liveTurnOf(sessionId: string): ModelMessage[] {
+    const runId = sessionClaims.get(sessionId)?.runId
+    const progress = runId ? controllers.get(runId)?.progress : undefined
+    return progress?.() ?? []
 }
 
 export function unregisterRunAbort(runId: string): void {

@@ -164,6 +164,7 @@ PUT|DELETE /agents/:id/mcp/:name/token   POST /agents/:id/duplicate   POST /agen
 GET /agents/:id/archive   GET /agents/:id/archive/plan
 
 POST   /agents/:id/chat                      stream a run (AI SDK UI message stream)
+POST   /agents/:id/side-question             answer a quick question beside a conversation, outside it
 GET    /agents/:id/sessions   /sessions/:sid   /sessions/:sid/messages
 DELETE /agents/:id/sessions/:sid/messages/:mid
 GET    /agents/:id/runs   /runs/:rid   /runs/:rid/stream   /runs/:rid/steps   /runs/:rid/tools
