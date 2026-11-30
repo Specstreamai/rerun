@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, other {# 个模型}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "{brand} 积分已暂停",
+        "creditNotIncluded": "您的方案未包含",
         "creditUsed": "本月积分已使用 {percent}%",
         "creditUsedUpOn": "本月积分已用完，将于 {date} 恢复",
         "creditUsedUpNextMonth": "本月积分已用完，将于下月恢复",
@@ -142,6 +143,7 @@
     },
     "status": {
         "paused": "已暂停",
+        "notIncluded": "未包含",
         "creditsUsedUp": "积分已用完",
         "signInAgain": "重新登录",
         "keyRejected": "密钥被拒",
@@ -151,6 +153,7 @@
     "backToProviders": "返回 AI 提供商",
     "subtitle": {
         "included": "包含在您的方案中",
+        "notIncluded": "您的方案未包含",
         "apiKey": "{provider} API 密钥"
     },
     "key": {
@@ -244,6 +247,7 @@
         "creditsUsedUpOn": "使用 {brand} 运行的同事已暂停，直到积分于 {date} 恢复。充值或选择另一个默认模型，让它们继续工作。",
         "creditsUsedUpNextMonth": "使用 {brand} 运行的同事已暂停，直到积分于下月恢复。充值或选择另一个默认模型，让它们继续工作。",
         "creditsIncluded": "随您的 {brand} 方案附带。无需密钥，无需设置。",
+        "creditsNotIncluded": "您的方案不含 {brand} 积分。添加订阅方案或 API 密钥并设为默认，让同事继续工作，或充值 {brand} 积分。",
         "signInRejected": "此次登录被拒绝。使用它的同事将停止工作，直到您重新登录。",
         "signInExpired": "此次登录已过期。使用它的同事将停止工作，直到您重新登录。",
         "reconnected": "您的同事已重新开始工作",
@@ -269,6 +273,8 @@
             "via": "通过 {source}。未单独设置模型的同事使用它运行。",
             "pausedPick": "{brand} 积分已暂停，因此未单独设置模型的同事也已暂停。选择另一个模型，让它们继续工作。",
             "pausedAdd": "{brand} 积分已暂停，因此未单独设置模型的同事也已暂停。添加订阅方案或 API 密钥，让它们继续工作。",
+            "notIncludedPick": "您的方案不含 {brand} 积分，因此未单独设置模型的同事无法运行。选择其他模型，让它们继续工作。",
+            "notIncludedAdd": "您的方案不含 {brand} 积分，因此未单独设置模型的同事无法运行。添加订阅方案或 API 密钥，让它们继续工作。",
             "usedUpOnPick": "{brand} 积分已用完，将于 {date} 恢复，因此未单独设置模型的同事已暂停。选择另一个模型，让它们继续工作。",
             "usedUpOnAdd": "{brand} 积分已用完，将于 {date} 恢复，因此未单独设置模型的同事已暂停。添加订阅方案或 API 密钥，让它们继续工作。",
             "usedUpNextMonthPick": "{brand} 积分已用完，将于下月恢复，因此未单独设置模型的同事已暂停。选择另一个模型，让它们继续工作。",

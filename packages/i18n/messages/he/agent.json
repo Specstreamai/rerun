@@ -496,7 +496,8 @@
     },
     "modelsShared": {
         "boxManageReason": "רק מנהל מערכת או מנהל של ה-Box הזה יכול לשנות את זה",
-        "creditPaused": "קרדיטי {brand} מושהים"
+        "creditPaused": "קרדיטי {brand} מושהים",
+        "creditNotIncluded": "המנוי שלך לא כולל קרדיטים של {brand}"
     },
     "modelSelector": {
         "setUp": "להגדיר מודל",
@@ -577,6 +578,7 @@
         "windowUsed": "{name}: נוצלו {percent}",
         "windowResets": "{name}: נוצלו {percent}, מתאפס {when}",
         "paused": "מושהה",
+        "notIncluded": "לא כלול",
         "credit": {
             "usedUpOn": "הקרדיטים החודשיים נגמרו, חוזרים ב-{date}",
             "usedUpNextMonth": "הקרדיטים החודשיים נגמרו, חוזרים בחודש הבא",

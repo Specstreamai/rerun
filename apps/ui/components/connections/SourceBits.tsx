@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { EditableName } from '@/components/ui/editable-name'
 import { Progress } from '@/components/ui/progress'
-import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isRerunPaused, planLimitTone, type AddableProvider, type RerunCredit } from '@/lib/engine/ai-sources'
+import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isRerunNotIncluded, isRerunPaused, planLimitTone, type AddableProvider, type RerunCredit } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection } from '@/lib/engine/types'
 import { ChevronLeftIcon } from '@/lib/icons'
@@ -15,6 +15,13 @@ import { useTranslations } from 'next-intl'
 
 export function SourceStatus({ source, credit }: { source: BoxConnection; credit: RerunCredit }) {
     const t = useTranslations('connections.status')
+    if (isRerunNotIncluded(source, credit)) {
+        return (
+            <Badge size="xs" tone="neutral" className="shrink-0">
+                {t('notIncluded')}
+            </Badge>
+        )
+    }
     if (isRerunPaused(source, credit)) {
         return (
             <Badge size="xs" tone="orange" className="shrink-0">
@@ -75,7 +82,7 @@ function SourceSubtitle({ source, credit }: { source: BoxConnection; credit: Rer
     const tManaged = useTranslations('managed.credit')
     const { name: brandName } = useBrand()
     const tConnections = useTranslations('connections')
-    if (source.id === RERUN_CONNECTION_ID) return credit.managed ? tManaged('providedBy', { manager: brandName }) : t('included')
+    if (source.id === RERUN_CONNECTION_ID) return credit.managed ? tManaged('providedBy', { manager: brandName }) : credit.none ? t('notIncluded') : t('included')
     const provider = addableProviderSchema.safeParse(source.provider)
     if (!provider.success) return source.provider
     const pitch = providerPitch(provider.data, tConnections)

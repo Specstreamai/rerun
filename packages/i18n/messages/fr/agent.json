@@ -496,7 +496,8 @@
     },
     "modelsShared": {
         "boxManageReason": "Seul un admin ou un manager de cette Box peut modifier ceci",
-        "creditPaused": "Les crédits {brand} sont en pause"
+        "creditPaused": "Les crédits {brand} sont en pause",
+        "creditNotIncluded": "Votre forfait n’inclut aucun crédit {brand}"
     },
     "modelSelector": {
         "setUp": "Configurer un modèle",
@@ -577,6 +578,7 @@
         "windowUsed": "{name} : {percent} utilisé",
         "windowResets": "{name} : {percent} utilisé, réinitialisé {when}",
         "paused": "En pause",
+        "notIncluded": "Non inclus",
         "credit": {
             "usedUpOn": "Crédits du mois épuisés, de retour le {date}",
             "usedUpNextMonth": "Crédits du mois épuisés, de retour le mois prochain",

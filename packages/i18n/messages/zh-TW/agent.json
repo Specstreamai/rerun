@@ -496,7 +496,8 @@
     },
     "modelsShared": {
         "boxManageReason": "只有此 Box 的管理員或經理可以變更",
-        "creditPaused": "{brand} 點數已暫停"
+        "creditPaused": "{brand} 點數已暫停",
+        "creditNotIncluded": "您的方案不含 {brand} 點數"
     },
     "modelSelector": {
         "setUp": "設定模型",
@@ -577,6 +578,7 @@
         "windowUsed": "{name}：已使用 {percent}",
         "windowResets": "{name}：已使用 {percent}，{when}重置",
         "paused": "已暫停",
+        "notIncluded": "未包含",
         "credit": {
             "usedUpOn": "每月點數已用完，{date} 恢復",
             "usedUpNextMonth": "每月點數已用完，下個月恢復",

@@ -496,7 +496,8 @@
     },
     "modelsShared": {
         "boxManageReason": "Bunu yalnızca bu Box'ın yöneticisi veya sorumlusu değiştirebilir",
-        "creditPaused": "{brand} kredileri duraklatıldı"
+        "creditPaused": "{brand} kredileri duraklatıldı",
+        "creditNotIncluded": "Planınız {brand} kredisi içermiyor"
     },
     "modelSelector": {
         "setUp": "Model kur",
@@ -577,6 +578,7 @@
         "windowUsed": "{name}: {percent} kullanıldı",
         "windowResets": "{name}: {percent} kullanıldı, sıfırlanma: {when}",
         "paused": "Duraklatıldı",
+        "notIncluded": "Dahil değil",
         "credit": {
             "usedUpOn": "Aylık krediler tükendi, yenilenme: {date}",
             "usedUpNextMonth": "Aylık krediler tükendi, gelecek ay yenilenir",

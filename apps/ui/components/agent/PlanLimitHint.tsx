@@ -91,6 +91,13 @@ export function RerunCreditHint({ credit }: { credit: RerunCredit }) {
     const locale = useLocale()
     const creditDetail = useRerunCreditDetail()
 
+    if (credit.none) {
+        return (
+            <TooltipLabeled label={tShared('creditNotIncluded')} side="right">
+                <span className="ms-auto shrink-0 ps-2 font-normal text-muted-foreground">{t('notIncluded')}</span>
+            </TooltipLabeled>
+        )
+    }
     if (credit.paused) {
         return (
             <TooltipLabeled label={tShared('creditPaused')} side="right">

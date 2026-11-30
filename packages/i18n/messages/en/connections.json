@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, one {# model} other {# models}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "{brand} credits are paused",
+        "creditNotIncluded": "Not included in your plan",
         "creditUsed": "{percent}% of this month's credits used",
         "creditUsedUpOn": "Monthly credits used up, back on {date}",
         "creditUsedUpNextMonth": "Monthly credits used up, back next month",
@@ -150,6 +151,7 @@
         "sources.summary": "One line under a connection in the AI providers list. {kind} is already translated, such as Plan, API key or Custom endpoint.",
         "sources.summaryWindow": "One usage figure of a subscription, in the line under it. {name} is a plan window such as Session or Weekly, {percent} is already formatted, such as 42%. Several are joined with ' · '.",
         "sources.creditPaused": "Line under the Rerun connection: a member paused the Rerun credit.",
+        "sources.creditNotIncluded": "Line under the Rerun connection: the workspace plan comes with no Rerun credits.",
         "sources.creditUsed": "Line under the Rerun connection. {percent} is a whole number from 0 to 100.",
         "sources.creditUsedUpOn": "Line under the Rerun connection. {date} is a short date already localized, such as Nov 12.",
         "sources.creditBackOn": "A fragment the iOS app sets inside its own sentence \"credits used up, back {backOn}\". {date} is a short date already localized, such as Nov 12. Keep the preposition the target sentence needs.",
@@ -218,6 +220,7 @@
     },
     "status": {
         "paused": "Paused",
+        "notIncluded": "Not included",
         "creditsUsedUp": "Credits used up",
         "signInAgain": "Sign in again",
         "keyRejected": "Key rejected",
@@ -227,6 +230,7 @@
     "backToProviders": "Back to AI providers",
     "subtitle": {
         "included": "Included with your plan",
+        "notIncluded": "Not included in your plan",
         "apiKey": "{provider} API key"
     },
     "key": {
@@ -320,6 +324,7 @@
         "creditsUsedUpOn": "Coworkers running on {brand} are paused until the credits are back on {date}. Top up or pick another default model to keep them going.",
         "creditsUsedUpNextMonth": "Coworkers running on {brand} are paused until the credits are back next month. Top up or pick another default model to keep them going.",
         "creditsIncluded": "Comes with your {brand} plan. No key, nothing to set up.",
+        "creditsNotIncluded": "Your plan includes no {brand} credits. Add a plan or an API key and pick it as the default to keep your coworkers working, or top up {brand} credits.",
         "signInRejected": "This sign-in was rejected. Coworkers using it are stopped until you sign in again.",
         "signInExpired": "This sign-in expired. Coworkers using it are stopped until you sign in again.",
         "reconnected": "Your coworkers start again",
@@ -345,6 +350,8 @@
             "via": "Via {source}. Coworkers with no model of their own run on it.",
             "pausedPick": "{brand} credits are paused, so coworkers with no model of their own are paused too. Pick another model to keep them going.",
             "pausedAdd": "{brand} credits are paused, so coworkers with no model of their own are paused too. Add a plan or an API key to keep them going.",
+            "notIncludedPick": "Your plan includes no {brand} credits, so coworkers with no model of their own cannot run. Pick another model to keep them going.",
+            "notIncludedAdd": "Your plan includes no {brand} credits, so coworkers with no model of their own cannot run. Add a plan or an API key to keep them going.",
             "usedUpOnPick": "{brand} credits are used up until they are back on {date}, so coworkers with no model of their own are paused. Pick another model to keep them going.",
             "usedUpOnAdd": "{brand} credits are used up until they are back on {date}, so coworkers with no model of their own are paused. Add a plan or an API key to keep them going.",
             "usedUpNextMonthPick": "{brand} credits are used up until they are back next month, so coworkers with no model of their own are paused. Pick another model to keep them going.",

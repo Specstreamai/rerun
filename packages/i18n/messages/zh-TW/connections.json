@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, other {# 個模型}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "{brand} 點數已暫停",
+        "creditNotIncluded": "您的方案未包含",
         "creditUsed": "本月點數已使用 {percent}%",
         "creditUsedUpOn": "本月點數已用完，將於 {date} 恢復",
         "creditUsedUpNextMonth": "本月點數已用完，將於下個月恢復",
@@ -142,6 +143,7 @@
     },
     "status": {
         "paused": "已暫停",
+        "notIncluded": "未包含",
         "creditsUsedUp": "點數已用完",
         "signInAgain": "重新登入",
         "keyRejected": "金鑰遭拒",
@@ -151,6 +153,7 @@
     "backToProviders": "返回 AI 供應商",
     "subtitle": {
         "included": "包含在您的方案中",
+        "notIncluded": "您的方案未包含",
         "apiKey": "{provider} API 金鑰"
     },
     "key": {
@@ -244,6 +247,7 @@
         "creditsUsedUpOn": "使用 {brand} 的同事已暫停，直到點數於 {date} 恢復。請儲值或選擇其他預設模型，讓他們繼續工作。",
         "creditsUsedUpNextMonth": "使用 {brand} 的同事已暫停，直到點數於下個月恢復。請儲值或選擇其他預設模型，讓他們繼續工作。",
         "creditsIncluded": "隨附於您的 {brand} 方案。不需要金鑰，也不用設定。",
+        "creditsNotIncluded": "您的方案不含 {brand} 點數。請新增方案或 API 金鑰並設為預設，讓同事繼續工作，或儲值 {brand} 點數。",
         "signInRejected": "此登入遭到拒絕。使用它的同事已停止，直到您重新登入。",
         "signInExpired": "此登入已過期。使用它的同事已停止，直到您重新登入。",
         "reconnected": "您的同事已重新開始工作",
@@ -269,6 +273,8 @@
             "via": "透過 {source}。沒有自己模型的同事會使用它執行。",
             "pausedPick": "{brand} 點數已暫停，因此沒有自己模型的同事也已暫停。請選擇其他模型，讓他們繼續工作。",
             "pausedAdd": "{brand} 點數已暫停，因此沒有自己模型的同事也已暫停。請新增方案或 API 金鑰，讓他們繼續工作。",
+            "notIncludedPick": "您的方案不含 {brand} 點數，因此沒有自己模型的同事無法執行。請選擇其他模型，讓他們繼續工作。",
+            "notIncludedAdd": "您的方案不含 {brand} 點數，因此沒有自己模型的同事無法執行。請新增方案或 API 金鑰，讓他們繼續工作。",
             "usedUpOnPick": "{brand} 點數已用完，將於 {date} 恢復，因此沒有自己模型的同事已暫停。請選擇其他模型，讓他們繼續工作。",
             "usedUpOnAdd": "{brand} 點數已用完，將於 {date} 恢復，因此沒有自己模型的同事已暫停。請新增方案或 API 金鑰，讓他們繼續工作。",
             "usedUpNextMonthPick": "{brand} 點數已用完，將於下個月恢復，因此沒有自己模型的同事已暫停。請選擇其他模型，讓他們繼續工作。",

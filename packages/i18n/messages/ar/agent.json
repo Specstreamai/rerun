@@ -496,7 +496,8 @@
     },
     "modelsShared": {
         "boxManageReason": "يمكن للمسؤول أو مدير هذا Box فقط تغيير هذا",
-        "creditPaused": "رصيد {brand} متوقف"
+        "creditPaused": "رصيد {brand} متوقف",
+        "creditNotIncluded": "لا يتضمن اشتراكك أي رصيد {brand}"
     },
     "modelSelector": {
         "setUp": "إعداد نموذج",
@@ -577,6 +578,7 @@
         "windowUsed": "{name}: استُخدم {percent}",
         "windowResets": "{name}: استُخدم {percent}، يُعاد ضبطه {when}",
         "paused": "متوقف",
+        "notIncluded": "غير مضمَّن",
         "credit": {
             "usedUpOn": "نفد الرصيد الشهري، يعود في {date}",
             "usedUpNextMonth": "نفد الرصيد الشهري، يعود الشهر القادم",

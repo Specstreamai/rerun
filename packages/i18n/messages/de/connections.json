@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, one {# Modell} other {# Modelle}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "{brand}-Guthaben ist pausiert",
+        "creditNotIncluded": "Nicht in deinem Tarif enthalten",
         "creditUsed": "{percent} % des Guthabens dieses Monats verbraucht",
         "creditUsedUpOn": "Monatsguthaben aufgebraucht, zurück am {date}",
         "creditUsedUpNextMonth": "Monatsguthaben aufgebraucht, zurück nächsten Monat",
@@ -142,6 +143,7 @@
     },
     "status": {
         "paused": "Pausiert",
+        "notIncluded": "Nicht enthalten",
         "creditsUsedUp": "Guthaben aufgebraucht",
         "signInAgain": "Neu anmelden",
         "keyRejected": "Schlüssel abgelehnt",
@@ -151,6 +153,7 @@
     "backToProviders": "Zurück zu den KI-Anbietern",
     "subtitle": {
         "included": "In deinem Tarif enthalten",
+        "notIncluded": "Nicht in deinem Tarif enthalten",
         "apiKey": "{provider}-API-Schlüssel"
     },
     "key": {
@@ -244,6 +247,7 @@
         "creditsUsedUpOn": "Coworker, die mit {brand} laufen, sind pausiert, bis das Guthaben am {date} zurück ist. Lade auf oder wähle ein anderes Standardmodell, damit sie weiterarbeiten.",
         "creditsUsedUpNextMonth": "Coworker, die mit {brand} laufen, sind pausiert, bis das Guthaben nächsten Monat zurück ist. Lade auf oder wähle ein anderes Standardmodell, damit sie weiterarbeiten.",
         "creditsIncluded": "In deinem {brand}-Tarif enthalten. Kein Schlüssel, nichts einzurichten.",
+        "creditsNotIncluded": "Dein Tarif enthält kein {brand}-Guthaben. Füge einen Tarif oder einen API-Schlüssel hinzu und wähle ihn als Standard, damit deine Coworker weiterarbeiten, oder lade {brand}-Guthaben auf.",
         "signInRejected": "Diese Anmeldung wurde abgelehnt. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
         "signInExpired": "Diese Anmeldung ist abgelaufen. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
         "reconnected": "Deine Coworker legen wieder los",
@@ -269,6 +273,8 @@
             "via": "Über {source}. Coworker ohne eigenes Modell laufen damit.",
             "pausedPick": "Das {brand}-Guthaben ist pausiert, daher sind auch Coworker ohne eigenes Modell pausiert. Wähle ein anderes Modell, damit sie weiterarbeiten.",
             "pausedAdd": "Das {brand}-Guthaben ist pausiert, daher sind auch Coworker ohne eigenes Modell pausiert. Füge einen Tarif oder einen API-Schlüssel hinzu, damit sie weiterarbeiten.",
+            "notIncludedPick": "Dein Tarif enthält kein {brand}-Guthaben, daher können Coworker ohne eigenes Modell nicht laufen. Wähle ein anderes Modell, damit sie weiterarbeiten.",
+            "notIncludedAdd": "Dein Tarif enthält kein {brand}-Guthaben, daher können Coworker ohne eigenes Modell nicht laufen. Füge einen Tarif oder einen API-Schlüssel hinzu, damit sie weiterarbeiten.",
             "usedUpOnPick": "Das {brand}-Guthaben ist aufgebraucht, bis es am {date} zurück ist, daher sind Coworker ohne eigenes Modell pausiert. Wähle ein anderes Modell, damit sie weiterarbeiten.",
             "usedUpOnAdd": "Das {brand}-Guthaben ist aufgebraucht, bis es am {date} zurück ist, daher sind Coworker ohne eigenes Modell pausiert. Füge einen Tarif oder einen API-Schlüssel hinzu, damit sie weiterarbeiten.",
             "usedUpNextMonthPick": "Das {brand}-Guthaben ist aufgebraucht, bis es nächsten Monat zurück ist, daher sind Coworker ohne eigenes Modell pausiert. Wähle ein anderes Modell, damit sie weiterarbeiten.",

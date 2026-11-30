@@ -29,12 +29,14 @@ type BackupsGroupProps = {
 // credit closes the list behind its own switch, off until someone turns it on.
 export function BackupsGroup({ connections, backups, current, credit, onChange, readOnlyReason }: BackupsGroupProps) {
     const t = useTranslations('connections')
+    const tShared = useTranslations('agent.modelsShared')
     const { name: brandName } = useBrand()
     const list = backups.backups
     const taken = new Set([pickKey(current), ...list.map(pickKey)])
     const anyLeft = connections.some(c => c.id !== RERUN_CONNECTION_ID && isUsable(c, credit) && enabledModels(c).some(model => !taken.has(pickKey({ connectionId: c.id, model: model.id }))))
     const addDisabledReason = readOnlyReason ?? (list.length >= MAX_BOX_BACKUPS ? t('panel.backups.full', { max: MAX_BOX_BACKUPS }) : anyLeft ? undefined : t('panel.backups.noneLeft'))
     const hasCredit = connections.some(c => c.id === RERUN_CONNECTION_ID)
+    const creditReason = readOnlyReason ?? (credit.none && !backups.rerunCreditLastResort ? tShared('creditNotIncluded') : undefined)
 
     const write = (next: Partial<BoxBackupModels>) => onChange({ ...backups, ...next })
     const move = (index: number, by: -1 | 1) => {
@@ -87,8 +89,8 @@ export function BackupsGroup({ connections, backups, current, credit, onChange, 
                     title={t('panel.backups.credit.title')}
                     description={t('panel.backups.credit.description')}
                     actions={
-                        <TooltipDisabledReason reason={readOnlyReason}>
-                            <Switch checked={backups.rerunCreditLastResort} disabled={!!readOnlyReason} onCheckedChange={on => write({ rerunCreditLastResort: on })} aria-label={t('panel.backups.credit.title')} />
+                        <TooltipDisabledReason reason={creditReason}>
+                            <Switch checked={backups.rerunCreditLastResort} disabled={!!creditReason} onCheckedChange={on => write({ rerunCreditLastResort: on })} aria-label={t('panel.backups.credit.title')} />
                         </TooltipDisabledReason>
                     }
                 />

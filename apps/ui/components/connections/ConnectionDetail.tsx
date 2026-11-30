@@ -157,6 +157,22 @@ function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedI
     const openBilling = useBillingStore(s => s.openBilling)
     const kind = sourceKind(connection.provider)
 
+    if (kind === 'included' && credit.none) {
+        return (
+            <DetailBlock
+                title={t('detail.creditsTitle')}
+                aside={
+                    <Button size="xs" variant="outline" onClick={() => openBilling('credit_pack', 'ai_providers')}>
+                        <CoinsIcon />
+                        {t('detail.topUp')}
+                    </Button>
+                }
+            >
+                <p className="text-[11px] text-muted-foreground">{t('detail.creditsNotIncluded')}</p>
+            </DetailBlock>
+        )
+    }
+
     if (kind === 'included') {
         const usedUp = isCreditUsedUp(credit)
         return (

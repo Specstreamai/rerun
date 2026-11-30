@@ -496,7 +496,8 @@
     },
     "modelsShared": {
         "boxManageReason": "Nur ein Admin oder Manager dieser Box kann das ändern",
-        "creditPaused": "{brand}-Guthaben ist pausiert"
+        "creditPaused": "{brand}-Guthaben ist pausiert",
+        "creditNotIncluded": "Dein Tarif enthält kein {brand}-Guthaben"
     },
     "modelSelector": {
         "setUp": "Modell einrichten",
@@ -577,6 +578,7 @@
         "windowUsed": "{name}: {percent} genutzt",
         "windowResets": "{name}: {percent} genutzt, Reset {when}",
         "paused": "Pausiert",
+        "notIncluded": "Nicht enthalten",
         "credit": {
             "usedUpOn": "Monatsguthaben aufgebraucht, wieder ab {date}",
             "usedUpNextMonth": "Monatsguthaben aufgebraucht, wieder ab nächstem Monat",

@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, one {# model} other {# model}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "{brand} kredileri duraklatıldı",
+        "creditNotIncluded": "Planınıza dahil değil",
         "creditUsed": "Bu ayın kredilerinin %{percent} kadarı kullanıldı",
         "creditUsedUpOn": "Aylık krediler tükendi, yenilenme: {date}",
         "creditUsedUpNextMonth": "Aylık krediler tükendi, gelecek ay yenilenir",
@@ -142,6 +143,7 @@
     },
     "status": {
         "paused": "Duraklatıldı",
+        "notIncluded": "Dahil değil",
         "creditsUsedUp": "Krediler tükendi",
         "signInAgain": "Yeniden giriş yapın",
         "keyRejected": "Anahtar reddedildi",
@@ -151,6 +153,7 @@
     "backToProviders": "Yapay zeka sağlayıcılarına dön",
     "subtitle": {
         "included": "Planınıza dahil",
+        "notIncluded": "Planınıza dahil değil",
         "apiKey": "{provider} API anahtarı"
     },
     "key": {
@@ -244,6 +247,7 @@
         "creditsUsedUpOn": "{brand} ile çalışan coworker'lar, krediler {date} tarihinde yenilenene kadar duraklatıldı. Devam etmeleri için kredi yükleyin veya başka bir varsayılan model seçin.",
         "creditsUsedUpNextMonth": "{brand} ile çalışan coworker'lar, krediler gelecek ay yenilenene kadar duraklatıldı. Devam etmeleri için kredi yükleyin veya başka bir varsayılan model seçin.",
         "creditsIncluded": "{brand} planınızla birlikte gelir. Anahtar yok, kurulacak bir şey yok.",
+        "creditsNotIncluded": "Planınız {brand} kredisi içermiyor. coworker'larınızın çalışmaya devam etmesi için bir plan veya API anahtarı ekleyip varsayılan olarak seçin ya da {brand} kredisi yükleyin.",
         "signInRejected": "Bu giriş reddedildi. Bunu kullanan coworker'lar siz yeniden giriş yapana kadar durduruldu.",
         "signInExpired": "Bu girişin süresi doldu. Bunu kullanan coworker'lar siz yeniden giriş yapana kadar durduruldu.",
         "reconnected": "Coworker'larınız yeniden başlıyor",
@@ -269,6 +273,8 @@
             "via": "{source} üzerinden. Kendi modeli olmayan coworker'lar bununla çalışır.",
             "pausedPick": "{brand} kredileri duraklatıldı, bu yüzden kendi modeli olmayan coworker'lar da duraklatıldı. Devam etmeleri için başka bir model seçin.",
             "pausedAdd": "{brand} kredileri duraklatıldı, bu yüzden kendi modeli olmayan coworker'lar da duraklatıldı. Devam etmeleri için bir plan veya API anahtarı ekleyin.",
+            "notIncludedPick": "Planınız {brand} kredisi içermiyor, bu yüzden kendi modeli olmayan coworker'lar çalışamaz. Devam etmeleri için başka bir model seçin.",
+            "notIncludedAdd": "Planınız {brand} kredisi içermiyor, bu yüzden kendi modeli olmayan coworker'lar çalışamaz. Devam etmeleri için bir plan veya API anahtarı ekleyin.",
             "usedUpOnPick": "{brand} kredileri {date} tarihinde yenilenene kadar tükendi, bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. Devam etmeleri için başka bir model seçin.",
             "usedUpOnAdd": "{brand} kredileri {date} tarihinde yenilenene kadar tükendi, bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. Devam etmeleri için bir plan veya API anahtarı ekleyin.",
             "usedUpNextMonthPick": "{brand} kredileri gelecek ay yenilenene kadar tükendi, bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. Devam etmeleri için başka bir model seçin.",

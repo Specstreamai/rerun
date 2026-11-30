@@ -41,8 +41,8 @@ afterEach(() => {
     container.remove()
 })
 
-function render(onChange: (next: BoxBackupModels) => void, readOnlyReason?: string, connections = CONNECTIONS) {
-    act(() => root.render(createElement(TooltipProvider, null, createElement(BackupsGroup, { connections, backups: BACKUPS, current: { connectionId: 'claude', model: 'claude-opus-5-5' }, credit: CREDIT, onChange, readOnlyReason }))))
+function render(onChange: (next: BoxBackupModels) => void, readOnlyReason?: string, connections = CONNECTIONS, credit = CREDIT, backups = BACKUPS) {
+    act(() => root.render(createElement(TooltipProvider, null, createElement(BackupsGroup, { connections, backups, current: { connectionId: 'claude', model: 'claude-opus-5-5' }, credit, onChange, readOnlyReason }))))
 }
 
 const button = (label: string) => {
@@ -93,5 +93,25 @@ describe('BackupsGroup', () => {
         expect(button('Move GPT-6 Sol down').disabled).toBe(true)
         expect(button('Remove GPT-6 Sol').disabled).toBe(true)
         expect(button('Rerun credit as last resort').disabled).toBe(true)
+    })
+
+    // A lifetime plan carries no Rerun credit: the switch stays in sight, off and out of reach (RER-498).
+    it('keeps the Rerun credit switch out of reach of a plan that carries none', () => {
+        const onChange = vi.fn()
+        render(onChange, undefined, CONNECTIONS, { ...(CREDIT as object), none: true } as never)
+        const toggle = button('Rerun credit as last resort')
+        expect(toggle.disabled).toBe(true)
+        act(() => toggle.click())
+        expect(onChange).not.toHaveBeenCalled()
+    })
+
+    it('still lets a plan that carries none turn off a switch left on', () => {
+        const onChange = vi.fn()
+        const on = { ...BACKUPS, rerunCreditLastResort: true }
+        render(onChange, undefined, CONNECTIONS, { ...(CREDIT as object), none: true } as never, on)
+        const toggle = button('Rerun credit as last resort')
+        expect(toggle.disabled).toBe(false)
+        act(() => toggle.click())
+        expect(onChange).toHaveBeenLastCalledWith({ ...on, rerunCreditLastResort: false })
     })
 })

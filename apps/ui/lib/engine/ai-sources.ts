@@ -1,4 +1,4 @@
-import { rerunCreditTotalMicros, type RerunCreditColumns } from '@rerun/cloud/billing'
+import { BILLING_ENABLED, isLifetimePlan, rerunCreditTotalMicros, type RerunCreditColumns } from '@rerun/cloud/billing'
 import { catalogFor, modelLabel, modelPower, type CatalogModel } from '@/lib/engine/models'
 import type { BoxConnection, BoxConnectionsList, BoxDefault } from '@/lib/engine/types'
 import { shortUntil } from '@/lib/time'
@@ -58,6 +58,7 @@ export type SourceCopy = (
         | 'sources.summary'
         | 'sources.summaryWindow'
         | 'sources.creditPaused'
+        | 'sources.creditNotIncluded'
         | 'sources.creditUsed'
         | 'sources.creditUsedUpOn'
         | 'sources.creditUsedUpNextMonth'
@@ -130,14 +131,27 @@ export function effectiveDefault(boxDefault: BoxDefault | null): BoxDefault {
 
 // `paused`: a member turned the credit off, and the hub refuses every Rerun call until it is resumed.
 // `managed`: the organization that runs the workspace hands it out, so no month brings it back.
-export type RerunCredit = { usedMicros: number; budgetMicros: number; resetAt: string | null; percent: number; paused?: boolean; managed?: boolean }
+// `none`: a workspace whose plan carries no Rerun credit at all (a lifetime plan): nothing ran out, the
+// Rerun models were never its to run. A self-hosted install meters no credit, so it is never `none`.
+export type RerunCredit = { usedMicros: number; budgetMicros: number; resetAt: string | null; percent: number; paused?: boolean; managed?: boolean; none?: boolean }
 
-export function rerunCreditOf(workspace: (RerunCreditColumns & { current_period_end?: string | null; rerun_credit_paused_at?: string | null; organization_id?: string | null }) | null | undefined): RerunCredit {
+type RerunCreditWorkspace = RerunCreditColumns & { plan?: string | null; current_period_end?: string | null; rerun_credit_paused_at?: string | null; organization_id?: string | null }
+
+// A lifetime plan has no month that brings credit back: once nothing is left of what it held (the
+// signup credit spent before its code, a pack it bought), its Rerun models are simply not its to run.
+function carriesNoCredit(workspace: RerunCreditWorkspace | null | undefined, totalMicros: number): boolean {
+    if (totalMicros === 0) return true
+    return isLifetimePlan({ plan: workspace?.plan ?? null }) && !workspace?.rerun_budget_micros && !workspace?.rerun_topup_micros
+}
+
+export function rerunCreditOf(workspace: RerunCreditWorkspace | null | undefined): RerunCredit {
     const usedMicros = workspace?.rerun_used_micros ?? 0
-    const budgetMicros = rerunCreditTotalMicros(workspace)
     const managed = isManagedWorkspace(workspace)
+    const totalMicros = rerunCreditTotalMicros(workspace)
+    const none = BILLING_ENABLED && !managed && carriesNoCredit(workspace, totalMicros)
+    const budgetMicros = none ? 0 : totalMicros
     const percent = budgetMicros > 0 ? Math.min(100, Math.round((usedMicros / budgetMicros) * 100)) : managed ? 100 : 0
-    return { usedMicros, budgetMicros, resetAt: managed ? null : (workspace?.current_period_end ?? null), percent, paused: !!workspace?.rerun_credit_paused_at, ...(managed ? { managed } : {}) }
+    return { usedMicros, budgetMicros, resetAt: managed ? null : (workspace?.current_period_end ?? null), percent, paused: !!workspace?.rerun_credit_paused_at, ...(managed ? { managed } : {}), ...(none ? { none } : {}) }
 }
 
 export function isCreditUsedUp(credit: RerunCredit) {
@@ -285,8 +299,12 @@ export function isRerunPaused(source: BoxConnection, credit: RerunCredit) {
     return source.id === RERUN_CONNECTION_ID && !!credit.paused
 }
 
+export function isRerunNotIncluded(source: BoxConnection, credit: RerunCredit) {
+    return source.id === RERUN_CONNECTION_ID && !!credit.none
+}
+
 export function isUsable(source: BoxConnection, credit: RerunCredit) {
-    return source.connected && !source.credentialRejected && !isCreditExhausted(source, credit) && !isRerunPaused(source, credit)
+    return source.connected && !source.credentialRejected && !isCreditExhausted(source, credit) && !isRerunPaused(source, credit) && !isRerunNotIncluded(source, credit)
 }
 
 // Where a subscription stands against its plan, as of now rather than as of the reading: a window
@@ -355,6 +373,7 @@ export function creditWindowView(credit: RerunCredit, t: SourceCopy, locale: str
 }
 
 function creditSummary(credit: RerunCredit, t: SourceCopy, locale: string): string {
+    if (credit.none) return t('sources.creditNotIncluded')
     if (credit.paused) return t('sources.creditPaused')
     if (credit.managed) return isCreditUsedUp(credit) ? t('sources.creditManagedUsedUp') : t('sources.creditManagedUsed', { percent: credit.percent })
     if (!isCreditUsedUp(credit)) return t('sources.creditUsed', { percent: credit.percent })

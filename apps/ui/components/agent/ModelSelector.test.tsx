@@ -7,7 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // One it writes on its own pins the conversation for good: a workspace running on Claude ended up
 // spending its Rerun credit, and being told it was used up, after a single failed read of the agent.
 
-const mocks = vi.hoisted(() => ({ getAgentContextAction: vi.fn(), listAiConnectionsAction: vi.fn(), updateAgentConfigAction: vi.fn(), canManage: true, boardAgentIds: [] as string[] }))
+const TRIALING = { id: 1, subscription_status: 'trialing', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 2_000_000 }
+
+const mocks = vi.hoisted(() => ({ getAgentContextAction: vi.fn(), listAiConnectionsAction: vi.fn(), updateAgentConfigAction: vi.fn(), canManage: true, boardAgentIds: [] as string[], workspace: null as Record<string, unknown> | null }))
 
 vi.mock('@/app/api/_actions/agent.actions', () => ({ getAgentContextAction: mocks.getAgentContextAction, updateAgentConfigAction: mocks.updateAgentConfigAction }))
 vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({
@@ -20,10 +22,16 @@ vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({
     updateAiConnectionKeysAction: vi.fn(),
 }))
 vi.mock('@/supabase/session/SessionProvider', () => ({
-    useSession: () => ({ workspace: { id: 1, subscription_status: 'trialing', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 } }),
+    useSession: () => ({ workspace: mocks.workspace ?? TRIALING }),
     useOptionalSession: () => null,
 }))
 vi.mock('@rerun/analytics/client', () => ({ track: vi.fn() }))
+// Rerun Cloud's credit, whatever the build resolves @rerun/cloud/billing to.
+vi.mock('@rerun/cloud/billing', async () => ({
+    ...(await vi.importActual<object>('@/cloud-oss/billing')),
+    BILLING_ENABLED: true,
+    rerunCreditTotalMicros: (await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')).rerunCreditTotalMicros,
+}))
 vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => mocks.canManage }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { agents: { id: string }[] }) => unknown) => select({ agents: mocks.boardAgentIds.map(id => ({ id })) }) }))
 
@@ -578,5 +586,40 @@ describe('ModelSelector reasoning effort', REIMPORT_TIMEOUT, () => {
         await mount('pinned-level')
         expect(pill()).toContain('Opus 5.5 · Low')
         expect(storedOverride('pinned-level')).toBeNull()
+    })
+})
+
+// A lifetime plan carries no Rerun credit: its Rerun models stay in sight, greyed with the reason,
+// instead of running into a refusal that says the credit ran out (RER-498).
+describe('ModelSelector on a plan without Rerun credit', REIMPORT_TIMEOUT, () => {
+    const rerunRows = () => [...document.querySelectorAll<HTMLElement>('[role="option"]')].filter(item => /rerun/i.test(item.getAttribute('data-value') ?? ''))
+
+    beforeEach(() => {
+        vi.resetModules()
+        localStorage.clear()
+        mocks.getAgentContextAction.mockResolvedValue(FOLLOWS_CLAUDE)
+        mocks.listAiConnectionsAction.mockResolvedValue(CLAUDE_DEFAULT)
+    })
+    afterEach(() => {
+        act(() => root?.unmount())
+        root = null
+        container?.remove()
+        mocks.workspace = null
+    })
+
+    it('greys the Rerun models of a lifetime workspace', async () => {
+        mocks.workspace = { id: 1, plan: 'lifetime', subscription_status: 'active', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
+        await mount('lifetime')
+        await openPicker()
+        expect(rerunRows().length).toBeGreaterThan(0)
+        for (const row of rerunRows()) expect(row.getAttribute('aria-disabled')).toBe('true')
+        expect(document.body.textContent).toContain('Not included')
+    })
+
+    it('leaves them open to a workspace that holds some credit', async () => {
+        await mount('trialing')
+        await openPicker()
+        expect(rerunRows().length).toBeGreaterThan(0)
+        for (const row of rerunRows()) expect(row.getAttribute('aria-disabled')).not.toBe('true')
     })
 })

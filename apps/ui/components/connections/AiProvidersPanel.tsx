@@ -27,6 +27,7 @@ import {
     providerPitch,
     effectiveDefault,
     isCreditExhausted,
+    isRerunNotIncluded,
     isRerunPaused,
     isUsable,
     livePlanWindows,
@@ -165,7 +166,7 @@ export function AiProvidersPanel({
                     <Group title={t('panel.groups.included')}>
                         {byKind('included').map(source => (
                             <SourceRow key={source.id} source={source} credit={credit} onClick={() => open(source.id)}>
-                                <CreditMeter percent={credit.percent} className="mt-1.5 max-w-56" />
+                                {!credit.none && <CreditMeter percent={credit.percent} className="mt-1.5 max-w-56" />}
                             </SourceRow>
                         ))}
                     </Group>
@@ -237,11 +238,14 @@ function DefaultRow({ connections, current, credit, onPick, onFix, readOnlyReaso
     const broken = source && !isUsable(source, credit)
     const creditGone = source && isCreditExhausted(source, credit)
     const creditPaused = source && isRerunPaused(source, credit)
+    const creditNotIncluded = source && isRerunNotIncluded(source, credit)
     const canChange = connections.some(c => isUsable(c, credit))
 
     const description = !broken
         ? t('panel.default.via', { source: source?.name ?? brandName })
-        : creditPaused
+        : creditNotIncluded
+          ? t(canChange ? 'panel.default.notIncludedPick' : 'panel.default.notIncludedAdd')
+          : creditPaused
           ? canChange
               ? t('panel.default.pausedPick')
               : t('panel.default.pausedAdd')
@@ -263,7 +267,7 @@ function DefaultRow({ connections, current, credit, onPick, onFix, readOnlyReaso
                 description={description}
                 actions={
                     <>
-                        {broken && !creditGone && (
+                        {broken && !creditGone && !creditNotIncluded && (
                             <TooltipDisabledReason reason={readOnlyReason}>
                                 <Button size="xs" variant="outline" disabled={!!readOnlyReason} onClick={() => onFix(source.id)}>
                                     {connectMethod(source.provider) === 'key' ? t('addProvider.addKey') : t('status.signInAgain')}

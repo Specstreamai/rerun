@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, one {# modèle} other {# modèles}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "Les crédits {brand} sont en pause",
+        "creditNotIncluded": "Non inclus dans votre forfait",
         "creditUsed": "{percent} % des crédits du mois utilisés",
         "creditUsedUpOn": "Crédits du mois épuisés, de retour le {date}",
         "creditUsedUpNextMonth": "Crédits du mois épuisés, de retour le mois prochain",
@@ -142,6 +143,7 @@
     },
     "status": {
         "paused": "En pause",
+        "notIncluded": "Non inclus",
         "creditsUsedUp": "Crédits épuisés",
         "signInAgain": "Se reconnecter",
         "keyRejected": "Clé refusée",
@@ -151,6 +153,7 @@
     "backToProviders": "Retour aux fournisseurs d’IA",
     "subtitle": {
         "included": "Inclus dans votre forfait",
+        "notIncluded": "Non inclus dans votre forfait",
         "apiKey": "Clé API {provider}"
     },
     "key": {
@@ -244,6 +247,7 @@
         "creditsUsedUpOn": "Les coworkers qui tournent sur {brand} sont en pause jusqu’au retour des crédits le {date}. Rechargez ou choisissez un autre modèle par défaut pour les relancer.",
         "creditsUsedUpNextMonth": "Les coworkers qui tournent sur {brand} sont en pause jusqu’au retour des crédits le mois prochain. Rechargez ou choisissez un autre modèle par défaut pour les relancer.",
         "creditsIncluded": "Inclus dans votre forfait {brand}. Pas de clé, rien à configurer.",
+        "creditsNotIncluded": "Votre forfait n’inclut aucun crédit {brand}. Ajoutez un forfait ou une clé API et choisissez-le par défaut pour que vos coworkers continuent, ou rechargez des crédits {brand}.",
         "signInRejected": "Cette connexion a été refusée. Les coworkers qui l’utilisent sont arrêtés jusqu’à ce que vous vous reconnectiez.",
         "signInExpired": "Cette connexion a expiré. Les coworkers qui l’utilisent sont arrêtés jusqu’à ce que vous vous reconnectiez.",
         "reconnected": "Vos coworkers redémarrent",
@@ -269,6 +273,8 @@
             "via": "Via {source}. Les coworkers sans modèle propre l’utilisent.",
             "pausedPick": "Les crédits {brand} sont en pause, donc les coworkers sans modèle propre le sont aussi. Choisissez un autre modèle pour les relancer.",
             "pausedAdd": "Les crédits {brand} sont en pause, donc les coworkers sans modèle propre le sont aussi. Ajoutez un forfait ou une clé API pour les relancer.",
+            "notIncludedPick": "Votre forfait n’inclut aucun crédit {brand}, donc les coworkers sans modèle propre ne peuvent pas tourner. Choisissez un autre modèle pour les relancer.",
+            "notIncludedAdd": "Votre forfait n’inclut aucun crédit {brand}, donc les coworkers sans modèle propre ne peuvent pas tourner. Ajoutez un forfait ou une clé API pour les relancer.",
             "usedUpOnPick": "Les crédits {brand} sont épuisés jusqu’au {date}, donc les coworkers sans modèle propre sont en pause. Choisissez un autre modèle pour les relancer.",
             "usedUpOnAdd": "Les crédits {brand} sont épuisés jusqu’au {date}, donc les coworkers sans modèle propre sont en pause. Ajoutez un forfait ou une clé API pour les relancer.",
             "usedUpNextMonthPick": "Les crédits {brand} sont épuisés jusqu’au mois prochain, donc les coworkers sans modèle propre sont en pause. Choisissez un autre modèle pour les relancer.",

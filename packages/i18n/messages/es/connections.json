@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, one {# modelo} other {# modelos}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "Los créditos de {brand} están en pausa",
+        "creditNotIncluded": "No incluido en tu plan",
         "creditUsed": "{percent} % de los créditos del mes usados",
         "creditUsedUpOn": "Créditos del mes agotados, vuelven el {date}",
         "creditUsedUpNextMonth": "Créditos del mes agotados, vuelven el mes que viene",
@@ -142,6 +143,7 @@
     },
     "status": {
         "paused": "En pausa",
+        "notIncluded": "No incluido",
         "creditsUsedUp": "Créditos agotados",
         "signInAgain": "Volver a iniciar sesión",
         "keyRejected": "Clave rechazada",
@@ -151,6 +153,7 @@
     "backToProviders": "Volver a los proveedores de IA",
     "subtitle": {
         "included": "Incluido en tu plan",
+        "notIncluded": "No incluido en tu plan",
         "apiKey": "Clave API de {provider}"
     },
     "key": {
@@ -244,6 +247,7 @@
         "creditsUsedUpOn": "Los coworkers que usan {brand} están en pausa hasta que vuelvan los créditos el {date}. Recarga o elige otro modelo predeterminado para que sigan.",
         "creditsUsedUpNextMonth": "Los coworkers que usan {brand} están en pausa hasta que vuelvan los créditos el mes que viene. Recarga o elige otro modelo predeterminado para que sigan.",
         "creditsIncluded": "Viene con tu plan de {brand}. Sin clave, nada que configurar.",
+        "creditsNotIncluded": "Tu plan no incluye créditos de {brand}. Añade un plan o una clave API y elígelo como predeterminado para que tus coworkers sigan trabajando, o recarga créditos de {brand}.",
         "signInRejected": "Este inicio de sesión fue rechazado. Los coworkers que lo usan están detenidos hasta que vuelvas a iniciar sesión.",
         "signInExpired": "Este inicio de sesión caducó. Los coworkers que lo usan están detenidos hasta que vuelvas a iniciar sesión.",
         "reconnected": "Tus coworkers vuelven a funcionar",
@@ -269,6 +273,8 @@
             "via": "Mediante {source}. Los coworkers sin modelo propio lo usan.",
             "pausedPick": "Los créditos de {brand} están en pausa, así que los coworkers sin modelo propio también. Elige otro modelo para que sigan.",
             "pausedAdd": "Los créditos de {brand} están en pausa, así que los coworkers sin modelo propio también. Añade un plan o una clave API para que sigan.",
+            "notIncludedPick": "Tu plan no incluye créditos de {brand}, así que los coworkers sin modelo propio no pueden funcionar. Elige otro modelo para que sigan.",
+            "notIncludedAdd": "Tu plan no incluye créditos de {brand}, así que los coworkers sin modelo propio no pueden funcionar. Añade un plan o una clave API para que sigan.",
             "usedUpOnPick": "Los créditos de {brand} están agotados hasta el {date}, así que los coworkers sin modelo propio están en pausa. Elige otro modelo para que sigan.",
             "usedUpOnAdd": "Los créditos de {brand} están agotados hasta el {date}, así que los coworkers sin modelo propio están en pausa. Añade un plan o una clave API para que sigan.",
             "usedUpNextMonthPick": "Los créditos de {brand} están agotados hasta el mes que viene, así que los coworkers sin modelo propio están en pausa. Elige otro modelo para que sigan.",

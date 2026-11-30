@@ -496,7 +496,8 @@
     },
     "modelsShared": {
         "boxManageReason": "Solo un admin o un manager de esta Box puede cambiar esto",
-        "creditPaused": "Los créditos de {brand} están en pausa"
+        "creditPaused": "Los créditos de {brand} están en pausa",
+        "creditNotIncluded": "Tu plan no incluye créditos de {brand}"
     },
     "modelSelector": {
         "setUp": "Configura un modelo",
@@ -577,6 +578,7 @@
         "windowUsed": "{name}: {percent} usado",
         "windowResets": "{name}: {percent} usado, se reinicia {when}",
         "paused": "En pausa",
+        "notIncluded": "No incluido",
         "credit": {
             "usedUpOn": "Créditos del mes agotados, vuelven el {date}",
             "usedUpNextMonth": "Créditos del mes agotados, vuelven el mes que viene",

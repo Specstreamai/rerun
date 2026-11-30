@@ -46,6 +46,7 @@
         "summary": "{kind} · {count, plural, one {# modelo} other {# modelos}}",
         "summaryWindow": "{name} {percent}",
         "creditPaused": "Os créditos {brand} estão pausados",
+        "creditNotIncluded": "Não incluído no seu plano",
         "creditUsed": "{percent}% dos créditos deste mês usados",
         "creditUsedUpOn": "Créditos mensais esgotados, voltam em {date}",
         "creditUsedUpNextMonth": "Créditos mensais esgotados, voltam no próximo mês",
@@ -142,6 +143,7 @@
     },
     "status": {
         "paused": "Pausado",
+        "notIncluded": "Não incluído",
         "creditsUsedUp": "Créditos esgotados",
         "signInAgain": "Entrar de novo",
         "keyRejected": "Chave recusada",
@@ -151,6 +153,7 @@
     "backToProviders": "Voltar aos provedores de IA",
     "subtitle": {
         "included": "Incluído no seu plano",
+        "notIncluded": "Não incluído no seu plano",
         "apiKey": "Chave de API da {provider}"
     },
     "key": {
@@ -244,6 +247,7 @@
         "creditsUsedUpOn": "Os coworkers que rodam no {brand} estão pausados até os créditos voltarem em {date}. Recarregue ou escolha outro modelo padrão para mantê-los funcionando.",
         "creditsUsedUpNextMonth": "Os coworkers que rodam no {brand} estão pausados até os créditos voltarem no próximo mês. Recarregue ou escolha outro modelo padrão para mantê-los funcionando.",
         "creditsIncluded": "Vem com seu plano {brand}. Sem chave, nada para configurar.",
+        "creditsNotIncluded": "Seu plano não inclui créditos {brand}. Adicione um plano ou uma chave de API e defina como padrão para manter seus coworkers funcionando, ou recarregue créditos {brand}.",
         "signInRejected": "Este login foi recusado. Os coworkers que o usam estão parados até você entrar de novo.",
         "signInExpired": "Este login expirou. Os coworkers que o usam estão parados até você entrar de novo.",
         "reconnected": "Seus coworkers voltam a funcionar",
@@ -269,6 +273,8 @@
             "via": "Via {source}. Os coworkers sem modelo próprio rodam nele.",
             "pausedPick": "Os créditos {brand} estão pausados, então os coworkers sem modelo próprio também estão. Escolha outro modelo para mantê-los funcionando.",
             "pausedAdd": "Os créditos {brand} estão pausados, então os coworkers sem modelo próprio também estão. Adicione um plano ou uma chave de API para mantê-los funcionando.",
+            "notIncludedPick": "Seu plano não inclui créditos {brand}, então os coworkers sem modelo próprio não podem rodar. Escolha outro modelo para mantê-los funcionando.",
+            "notIncludedAdd": "Seu plano não inclui créditos {brand}, então os coworkers sem modelo próprio não podem rodar. Adicione um plano ou uma chave de API para mantê-los funcionando.",
             "usedUpOnPick": "Os créditos {brand} acabaram até voltarem em {date}, então os coworkers sem modelo próprio estão pausados. Escolha outro modelo para mantê-los funcionando.",
             "usedUpOnAdd": "Os créditos {brand} acabaram até voltarem em {date}, então os coworkers sem modelo próprio estão pausados. Adicione um plano ou uma chave de API para mantê-los funcionando.",
             "usedUpNextMonthPick": "Os créditos {brand} acabaram até voltarem no próximo mês, então os coworkers sem modelo próprio estão pausados. Escolha outro modelo para mantê-los funcionando.",
