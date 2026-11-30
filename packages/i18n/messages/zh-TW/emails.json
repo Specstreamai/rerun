@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization} 已在 {brand} 上準備就緒",
         "organizationBillingPaymentFailed": "{organization} 的付款被拒",
         "organizationBillingSuspended": "{organization} 已停用",
-        "organizationBillingDeletion": "{organization} 及其工作區將於 {date} 刪除"
+        "organizationBillingDeletion": "{organization} 及其工作區將於 {date} 刪除",
+        "machineDisk": "{level, select, nearlyFull {{workspace} 的磁碟快滿了} other {{workspace} 的磁碟已使用 {percent}}}"
     },
     "reasons": {
         "mine": "這次執行是您啟動的。",
@@ -331,5 +332,18 @@
             "body": "您的訂閱已結束，客戶工作區已封存。{date} 當天，組織、其工作區與封存檔將永久刪除。請在此之前重新訂閱以保留它們。",
             "button": "重新訂閱"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "你的機器磁碟已使用 {percent}",
+            "canAdd": "已使用 {used} GB，共 {total} GB。請在寫滿前以每月 {price} 新增 {gb} GB：磁碟立即擴充，不需重新啟動。",
+            "cannotAdd": "已使用 {used} GB，共 {total} GB。請在寫滿前刪除同事不再需要的檔案。"
+        },
+        "nearlyFull": {
+            "heading": "你的機器磁碟快滿了",
+            "canAdd": "已使用 {used} GB，共 {total} GB。寫滿後，同事將無法儲存工作。以每月 {price} 新增 {gb} GB：磁碟立即擴充，不需重新啟動。",
+            "cannotAdd": "已使用 {used} GB，共 {total} GB。寫滿後，同事將無法儲存工作。請刪除他們不再需要的檔案。"
+        },
+        "addStorage": "新增儲存空間"
     }
 }

@@ -146,12 +146,14 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     // Every end-of-access email links here: open billing straight away, once the account is known.
     // Back from the Checkout of a lifetime workspace's first machine size, the size is settled first,
     // without waiting for the webhook, and billing opens on it.
+    // The email about a disk filling up links to `billing=storage`, which opens on the storage.
     useEffect(() => {
-        if (searchParams.get('billing') !== '1' || loading || !workspace) return
+        const billing = searchParams.get('billing')
+        if ((billing !== '1' && billing !== 'storage') || loading || !workspace) return
         const machineSession = searchParams.get(MACHINE_CHECKOUT_PARAM)
         clearSearchParams('billing', MACHINE_CHECKOUT_PARAM)
         if (isManagedWorkspace(workspace)) return
-        if (!machineSession) return useBillingStore.getState().openBilling(undefined, 'email_link')
+        if (!machineSession) return useBillingStore.getState().openBilling(billing === 'storage' ? 'storage_pack' : undefined, 'email_link')
         void settleLifetimeMachineCheckoutAction(machineSession).finally(() => useBillingStore.getState().openBilling('machine', 'machine_checkout'))
     }, [searchParams, loading, workspace])
 

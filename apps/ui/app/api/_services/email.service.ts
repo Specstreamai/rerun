@@ -1,6 +1,6 @@
 import 'server-only'
 import * as React from 'react'
-import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps } from '@rerun/emails'
+import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
@@ -103,6 +103,31 @@ export async function sendBudgetExhaustedEmail(input: BudgetExhaustedEmailInput)
     )
     if (error) {
         console.error('[email] failed to send budget exhausted email', error)
+        return { ok: false, error: error.message }
+    }
+    return { ok: true, id: data?.id ?? null }
+}
+
+type MachineDiskEmailInput = Omit<MachineDiskProps, 'appUrl' | 'brand'> & { to: string; workspaceName: string | null; brand?: Brand }
+
+export async function sendMachineDiskEmail({ to, workspaceName, ...input }: MachineDiskEmailInput): Promise<SendEmailResult> {
+    const brand = input.brand ?? RERUN_BRAND
+    const resend = getClient()
+    if (!resend) {
+        console.warn('[email] RESEND_API_KEY missing, skipping machine disk email')
+        return { ok: true, id: null }
+    }
+
+    const t = emailTranslator(input.locale, brand.name)
+    const { html, text } = await renderEmail(React.createElement(MachineDisk, { ...input, appUrl: brandAppUrl(brand), brand }))
+    const subject = t('subjects.machineDisk', { level: input.level, workspace: workspaceName ?? t('common.yourWorkspace'), percent: input.percent })
+    const delivery = redirectDelivery(to, subject)
+
+    const { data, error } = await sendThrottled(() =>
+        resend.emails.send({ ...emailSender(brand), to: delivery.to, subject: delivery.subject, html, text, headers: listUnsubscribeHeaders(input.unsubscribeUrl) }),
+    )
+    if (error) {
+        console.error('[email] failed to send machine disk email', error)
         return { ok: false, error: error.message }
     }
     return { ok: true, id: data?.id ?? null }

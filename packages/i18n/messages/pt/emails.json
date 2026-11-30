@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization} está pronta na {brand}",
         "organizationBillingPaymentFailed": "Pagamento recusado para {organization}",
         "organizationBillingSuspended": "{organization} está suspensa",
-        "organizationBillingDeletion": "{organization} e seus workspaces serão apagados em {date}"
+        "organizationBillingDeletion": "{organization} e seus workspaces serão apagados em {date}",
+        "machineDisk": "{level, select, nearlyFull {O disco de {workspace} está quase cheio} other {O disco de {workspace} está {percent} cheio}}"
     },
     "reasons": {
         "mine": "Você iniciou esta execução.",
@@ -331,5 +332,18 @@
             "body": "Sua assinatura terminou e os workspaces dos seus clientes estão arquivados. Em {date}, a organização, seus workspaces e seus arquivos serão apagados de vez. Assine de novo antes disso para mantê-los.",
             "button": "Assinar de novo"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "O disco da sua máquina está {percent} cheio",
+            "canAdd": "{used} de {total} GB em uso. Adicione {gb} GB por {price} por mês antes que ele encha: o disco cresce na hora, nada reinicia.",
+            "cannotAdd": "{used} de {total} GB em uso. Apague os arquivos de que seus coworkers não precisam mais antes que ele encha."
+        },
+        "nearlyFull": {
+            "heading": "O disco da sua máquina está quase cheio",
+            "canAdd": "{used} de {total} GB em uso. Quando encher, seus coworkers não poderão mais salvar o trabalho. Adicione {gb} GB por {price} por mês: o disco cresce na hora, nada reinicia.",
+            "cannotAdd": "{used} de {total} GB em uso. Quando encher, seus coworkers não poderão mais salvar o trabalho. Apague os arquivos de que eles não precisam mais."
+        },
+        "addStorage": "Adicionar armazenamento"
     }
 }

@@ -11,6 +11,8 @@ export type { OrganizationCreditOutProps } from "../emails/organization-credit-o
 
 export { default as OrganizationBilling, organizationBillingSubject } from "../emails/organization-billing";
 export type { OrganizationBillingKind, OrganizationBillingProps } from "../emails/organization-billing";
+export { default as MachineDisk } from "../emails/machine-disk";
+export type { MachineDiskProps } from "../emails/machine-disk";
 
 export { default as AgentNotification, agentNotificationTitle } from "../emails/agent-notification";
 export type { AgentNotificationKind, AgentNotificationProps } from "../emails/agent-notification";

@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization}, {brand} üzerinde hazır",
         "organizationBillingPaymentFailed": "{organization} için ödeme reddedildi",
         "organizationBillingSuspended": "{organization} askıya alındı",
-        "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek"
+        "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
+        "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}"
     },
     "reasons": {
         "mine": "Bu çalıştırmayı siz başlattınız.",
@@ -331,5 +332,18 @@
             "body": "Aboneliğiniz sona erdi ve müşteri çalışma alanlarınız arşivlendi. {date} tarihinde kuruluş, çalışma alanları ve arşivleri kalıcı olarak silinir. Saklamak için bundan önce yeniden abone olun.",
             "button": "Yeniden abone ol"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "Makinenizin diski {percent} dolu",
+            "canAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolmadan ayda {price} karşılığında {gb} GB ekleyin: disk hemen büyür, hiçbir şey yeniden başlamaz.",
+            "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolmadan önce coworker'larınızın artık ihtiyaç duymadığı dosyaları silin."
+        },
+        "nearlyFull": {
+            "heading": "Makinenizin diski neredeyse dolu",
+            "canAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Ayda {price} karşılığında {gb} GB ekleyin: disk hemen büyür, hiçbir şey yeniden başlamaz.",
+            "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Artık ihtiyaç duymadıkları dosyaları silin."
+        },
+        "addStorage": "Depolama ekle"
     }
 }

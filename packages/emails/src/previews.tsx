@@ -9,6 +9,7 @@ import AutomateAgent from "../emails/automate-agent";
 import BudgetExhausted from "../emails/budget-exhausted";
 import OrganizationCreditOut from "../emails/organization-credit-out";
 import OrganizationBilling from "../emails/organization-billing";
+import MachineDisk from "../emails/machine-disk";
 import CreatorInvite from "../emails/creator-invite";
 import CreatorPitch from "../emails/creator-pitch";
 import LifetimeCode from "../emails/lifetime-code";
@@ -257,6 +258,28 @@ export const EMAIL_PREVIEWS: EmailPreview[] = [
     element: (
       <BudgetExhausted creditsUrl={BILLING_URL} appUrl={APP_URL} />
     ),
+  },
+  {
+    id: "machine-disk/filling",
+    group: "Machine disk",
+    label: "80% full, storage to buy",
+    element: (
+      <MachineDisk
+        level="filling"
+        percent="84%"
+        usedGb="17"
+        totalGb="20"
+        storage={{ gb: 50, price: "$10", url: `${APP_URL}/?billing=storage` }}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
+  },
+  {
+    id: "machine-disk/nearly-full",
+    group: "Machine disk",
+    label: "95% full, nothing to buy",
+    element: <MachineDisk level="nearlyFull" percent="96%" usedGb="20" totalGb="20" appUrl={APP_URL} />,
   },
   {
     id: "app-notice",

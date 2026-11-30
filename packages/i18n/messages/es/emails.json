@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization} ya está lista en {brand}",
         "organizationBillingPaymentFailed": "Pago rechazado para {organization}",
         "organizationBillingSuspended": "{organization} está suspendida",
-        "organizationBillingDeletion": "{organization} y sus workspaces se eliminan el {date}"
+        "organizationBillingDeletion": "{organization} y sus workspaces se eliminan el {date}",
+        "machineDisk": "{level, select, nearlyFull {El disco de {workspace} está casi lleno} other {El disco de {workspace} está al {percent}}}"
     },
     "reasons": {
         "mine": "Tú iniciaste esta ejecución.",
@@ -331,5 +332,18 @@
             "body": "Tu suscripción terminó y tus workspaces de clientes están archivados. El {date}, la organización, sus workspaces y sus archivos se eliminan para siempre. Suscríbete de nuevo antes para conservarlos.",
             "button": "Suscribirme de nuevo"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "El disco de tu máquina está al {percent}",
+            "canAdd": "{used} de {total} GB en uso. Añade {gb} GB por {price} al mes antes de que se llene: el disco crece al instante, nada se reinicia.",
+            "cannotAdd": "{used} de {total} GB en uso. Borra los archivos que tus coworkers ya no necesitan antes de que se llene."
+        },
+        "nearlyFull": {
+            "heading": "El disco de tu máquina está casi lleno",
+            "canAdd": "{used} de {total} GB en uso. Cuando se llene, tus coworkers ya no podrán guardar su trabajo. Añade {gb} GB por {price} al mes: el disco crece al instante, nada se reinicia.",
+            "cannotAdd": "{used} de {total} GB en uso. Cuando se llene, tus coworkers ya no podrán guardar su trabajo. Borra los archivos que ya no necesitan."
+        },
+        "addStorage": "Añadir almacenamiento"
     }
 }

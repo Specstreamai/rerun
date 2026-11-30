@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization} جاهزة على {brand}",
         "organizationBillingPaymentFailed": "تم رفض الدفع لمنظمة {organization}",
         "organizationBillingSuspended": "تم تعليق {organization}",
-        "organizationBillingDeletion": "سيتم حذف {organization} ومساحات عملها في {date}"
+        "organizationBillingDeletion": "سيتم حذف {organization} ومساحات عملها في {date}",
+        "machineDisk": "{level, select, nearlyFull {قرص {workspace} ممتلئ تقريبًا} other {قرص {workspace} ممتلئ بنسبة {percent}}}"
     },
     "reasons": {
         "mine": "أنت من بدأ هذا التشغيل.",
@@ -331,5 +332,18 @@
             "body": "انتهى اشتراكك وتمت أرشفة مساحات عمل عملائك. في {date}، تُحذف المنظمة ومساحات عملها وأرشيفاتها نهائيًا. اشترك مجددًا قبل ذلك للاحتفاظ بها.",
             "button": "اشترك مجددًا"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "قرص جهازك ممتلئ بنسبة {percent}",
+            "canAdd": "تم استخدام {used} من {total} غيغابايت. أضِف {gb} غيغابايت مقابل {price} شهريًا قبل أن يمتلئ: يكبر القرص فورًا ولا يُعاد تشغيل أي شيء.",
+            "cannotAdd": "تم استخدام {used} من {total} غيغابايت. احذف الملفات التي لم يعد زملاؤك بحاجة إليها قبل أن يمتلئ."
+        },
+        "nearlyFull": {
+            "heading": "قرص جهازك ممتلئ تقريبًا",
+            "canAdd": "تم استخدام {used} من {total} غيغابايت. عندما يمتلئ، لن يتمكن زملاؤك من حفظ عملهم. أضِف {gb} غيغابايت مقابل {price} شهريًا: يكبر القرص فورًا ولا يُعاد تشغيل أي شيء.",
+            "cannotAdd": "تم استخدام {used} من {total} غيغابايت. عندما يمتلئ، لن يتمكن زملاؤك من حفظ عملهم. احذف الملفات التي لم يعودوا بحاجة إليها."
+        },
+        "addStorage": "إضافة مساحة تخزين"
     }
 }

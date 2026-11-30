@@ -83,7 +83,8 @@
         "organizationBillingWelcome": "{organization} is ready on {brand}",
         "organizationBillingPaymentFailed": "Payment declined for {organization}",
         "organizationBillingSuspended": "{organization} is suspended",
-        "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}"
+        "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}",
+        "machineDisk": "{level, select, nearlyFull {The disk of {workspace} is nearly full} other {The disk of {workspace} is {percent} full}}"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -353,5 +354,18 @@
             "body": "Your subscription ended and your client workspaces are archived. On {date}, the organization, its workspaces and their archives are deleted for good. Subscribe again before then to keep them.",
             "button": "Subscribe again"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "Your machine’s disk is {percent} full",
+            "canAdd": "{used} of {total} GB are in use. Add {gb} GB for {price} a month before it fills up: the disk grows at once, nothing restarts.",
+            "cannotAdd": "{used} of {total} GB are in use. Delete the files your coworkers no longer need before it fills up."
+        },
+        "nearlyFull": {
+            "heading": "Your machine’s disk is nearly full",
+            "canAdd": "{used} of {total} GB are in use. Once it is full, your coworkers can no longer save their work. Add {gb} GB for {price} a month: the disk grows at once, nothing restarts.",
+            "cannotAdd": "{used} of {total} GB are in use. Once it is full, your coworkers can no longer save their work. Delete the files they no longer need."
+        },
+        "addStorage": "Add storage"
     }
 }

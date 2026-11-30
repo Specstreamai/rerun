@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization} est prête sur {brand}",
         "organizationBillingPaymentFailed": "Paiement refusé pour {organization}",
         "organizationBillingSuspended": "{organization} est suspendue",
-        "organizationBillingDeletion": "{organization} et ses workspaces seront supprimés le {date}"
+        "organizationBillingDeletion": "{organization} et ses workspaces seront supprimés le {date}",
+        "machineDisk": "{level, select, nearlyFull {Le disque de {workspace} est presque plein} other {Le disque de {workspace} est plein à {percent}}}"
     },
     "reasons": {
         "mine": "Vous avez lancé cette exécution.",
@@ -331,5 +332,18 @@
             "body": "Votre abonnement est terminé et vos workspaces clients sont archivés. Le {date}, l’organisation, ses workspaces et leurs archives seront supprimés définitivement. Réabonnez-vous avant pour les conserver.",
             "button": "Se réabonner"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "Le disque de votre machine est plein à {percent}",
+            "canAdd": "{used} Go utilisés sur {total}. Ajoutez {gb} Go pour {price} par mois avant qu’il soit plein : le disque grandit tout de suite, rien ne redémarre.",
+            "cannotAdd": "{used} Go utilisés sur {total}. Supprimez les fichiers dont vos coworkers n’ont plus besoin avant qu’il soit plein."
+        },
+        "nearlyFull": {
+            "heading": "Le disque de votre machine est presque plein",
+            "canAdd": "{used} Go utilisés sur {total}. Une fois plein, vos coworkers ne pourront plus enregistrer leur travail. Ajoutez {gb} Go pour {price} par mois : le disque grandit tout de suite, rien ne redémarre.",
+            "cannotAdd": "{used} Go utilisés sur {total}. Une fois plein, vos coworkers ne pourront plus enregistrer leur travail. Supprimez les fichiers dont ils n’ont plus besoin."
+        },
+        "addStorage": "Ajouter du stockage"
     }
 }

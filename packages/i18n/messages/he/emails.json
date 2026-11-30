@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization} מוכן ב-{brand}",
         "organizationBillingPaymentFailed": "התשלום של {organization} נדחה",
         "organizationBillingSuspended": "{organization} מושעה",
-        "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}"
+        "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
+        "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}"
     },
     "reasons": {
         "mine": "אתה התחלת את ההרצה הזו.",
@@ -331,5 +332,18 @@
             "body": "המנוי שלך הסתיים וסביבות העבודה של הלקוחות שלך בארכיון. ב-{date} הארגון, סביבות העבודה שלו והארכיונים שלהן יימחקו לצמיתות. להירשם שוב לפני כן כדי לשמור אותם.",
             "button": "להירשם שוב"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "הדיסק של המכונה שלך מלא ב-{percent}",
+            "canAdd": "בשימוש {used} מתוך {total} GB. הוסיפו {gb} GB תמורת {price} לחודש לפני שהוא יתמלא: הדיסק גדל מיד, שום דבר לא מופעל מחדש.",
+            "cannotAdd": "בשימוש {used} מתוך {total} GB. מחקו את הקבצים שהעמיתים שלכם כבר לא צריכים לפני שהוא יתמלא."
+        },
+        "nearlyFull": {
+            "heading": "הדיסק של המכונה שלך כמעט מלא",
+            "canAdd": "בשימוש {used} מתוך {total} GB. כשהוא יתמלא, העמיתים שלכם לא יוכלו לשמור את העבודה שלהם. הוסיפו {gb} GB תמורת {price} לחודש: הדיסק גדל מיד, שום דבר לא מופעל מחדש.",
+            "cannotAdd": "בשימוש {used} מתוך {total} GB. כשהוא יתמלא, העמיתים שלכם לא יוכלו לשמור את העבודה שלהם. מחקו את הקבצים שהם כבר לא צריכים."
+        },
+        "addStorage": "הוספת אחסון"
     }
 }

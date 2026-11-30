@@ -61,7 +61,8 @@
         "organizationBillingWelcome": "{organization} ist bereit auf {brand}",
         "organizationBillingPaymentFailed": "Zahlung für {organization} abgelehnt",
         "organizationBillingSuspended": "{organization} ist gesperrt",
-        "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht"
+        "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht",
+        "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}"
     },
     "reasons": {
         "mine": "Du hast diese Ausführung gestartet.",
@@ -331,5 +332,18 @@
             "body": "Dein Abo ist beendet und deine Kunden-Workspaces sind archiviert. Am {date} werden die Organisation, ihre Workspaces und deren Archive endgültig gelöscht. Schließe vorher ein neues Abo ab, um sie zu behalten.",
             "button": "Erneut abonnieren"
         }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "Die Festplatte deiner Maschine ist zu {percent} voll",
+            "canAdd": "{used} von {total} GB belegt. Füge {gb} GB für {price} im Monat hinzu, bevor sie voll ist: Die Festplatte wächst sofort, nichts startet neu.",
+            "cannotAdd": "{used} von {total} GB belegt. Lösche die Dateien, die deine Coworker nicht mehr brauchen, bevor sie voll ist."
+        },
+        "nearlyFull": {
+            "heading": "Die Festplatte deiner Maschine ist fast voll",
+            "canAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Füge {gb} GB für {price} im Monat hinzu: Die Festplatte wächst sofort, nichts startet neu.",
+            "cannotAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Lösche die Dateien, die sie nicht mehr brauchen."
+        },
+        "addStorage": "Speicher hinzufügen"
     }
 }
