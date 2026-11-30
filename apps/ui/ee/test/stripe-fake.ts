@@ -17,14 +17,16 @@ export const TEST_WEBHOOK_SECRET = 'whsec_vitest'
 export function fakeStripe() {
     return {
         webhooks: offline.webhooks,
-        customers: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), createTaxId: vi.fn(), deleteTaxId: vi.fn() },
+        customers: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), del: vi.fn(), createTaxId: vi.fn(), deleteTaxId: vi.fn() },
         subscriptions: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), list: vi.fn(), cancel: vi.fn() },
         subscriptionSchedules: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), release: vi.fn() },
         checkout: { sessions: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), list: vi.fn() } },
         setupIntents: { retrieve: vi.fn() },
         paymentMethods: { retrieve: vi.fn() },
         paymentIntents: { retrieve: vi.fn() },
+        prices: { retrieve: vi.fn() },
         charges: { retrieve: vi.fn() },
+        refunds: { list: vi.fn() },
         transfers: { create: vi.fn(), createReversal: vi.fn(), retrieve: vi.fn() },
         invoices: { create: vi.fn(), createPreview: vi.fn(), del: vi.fn(), finalizeInvoice: vi.fn(), list: vi.fn(), retrieve: vi.fn(), voidInvoice: vi.fn(), pay: vi.fn() },
         invoiceItems: { create: vi.fn() },

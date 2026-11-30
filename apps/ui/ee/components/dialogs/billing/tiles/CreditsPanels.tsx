@@ -6,6 +6,7 @@ import { useState } from 'react'
 
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
+import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { runCreditPurchase } from '@/ee/lib/billing/plan-payment'
 import type { SubscriptionState } from '@/ee/services/billing.service'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -18,7 +19,7 @@ import { UsageChart } from '../credit-usage/UsageChart'
 import type { CreditUsageState } from '../credit-usage/useCreditUsage'
 import { CountFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd } from '../parts'
 import { LOW_CREDITS } from './account'
-import { billingDate, cardBrandName, CardLine, Explain, Note, Panel, Stepper, TILE_FRAME } from './bits'
+import { billingDate, CardLine, Explain, Note, Panel, Stepper, TILE_FRAME } from './bits'
 import type { PanelProps, TilesData } from './views'
 
 export function creditsLeftOf(credit: CreditUsageState): { left: number; whole: number } {

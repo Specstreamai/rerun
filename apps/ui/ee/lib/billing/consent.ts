@@ -31,6 +31,14 @@ export const CREDIT_PURCHASE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams, 
     custom_text: { terms_of_service_acceptance: { message: IMMEDIATE_CREDIT_NOTICE } },
 }
 
+const IMMEDIATE_ORGANIZATION_CREDIT_NOTICE =
+    'The Rerun credit is added to your organization’s reserve as soon as the payment succeeds, and never expires. By continuing you ask for that immediate delivery and, if you are a consumer, you accept that your right of withdrawal ends with it.'
+
+export const ORGANIZATION_CREDIT_PURCHASE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> = {
+    consent_collection: { terms_of_service: 'required' },
+    custom_text: { terms_of_service_acceptance: { message: IMMEDIATE_ORGANIZATION_CREDIT_NOTICE } },
+}
+
 const IMMEDIATE_LIFETIME_NOTICE =
     'Your lifetime code is shown as soon as the payment succeeds. By continuing you ask for that immediate delivery and, if you are a consumer, you accept that your right of withdrawal ends with it.'
 

@@ -27,8 +27,12 @@ vi.mock('@/lib/workspace/read-logo', () => ({ readWorkspaceLogo: async () => ({ 
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn(async () => {}) }))
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: async () => null }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn(async () => {}) }))
+vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
+vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'console.nordlys.test' }) }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
 
 const actions = await import('./organization.actions')
+const { stripe } = await import('@/ee/lib/billing/stripe')
 
 type ActionName = keyof typeof actions
 type Call = (workspaceId: number, person: string, invitation: string) => unknown[]
@@ -65,6 +69,10 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     loadOrganizationCreditAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     allocateOrganizationCreditAction: { args: id => [{ workspaceId: id, credits: 10, requestId: REQUEST }], min: 'admin', workspace: true },
     takeBackOrganizationCreditAction: { args: id => [{ workspaceId: id, credits: 10, requestId: REQUEST }], min: 'admin', workspace: true },
+    // Its workspace is optional, where the page it comes back to: see its own tests.
+    buyOrganizationCreditAction: { args: () => [{ dollars: 100 }], min: 'admin', workspace: false },
+    // Answers while suspended: the payment has gone through, the credit it paid for has to land.
+    confirmOrganizationCreditCheckoutAction: { args: () => ['cs_paid'], reads: true, min: 'admin', workspace: false },
     listOrganizationTeamAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     inviteOrganizationTeamMemberAction: { args: () => ['new@nordlys.test', 'admin'], min: 'owner', workspace: false },
     revokeOrganizationTeamInvitationAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
@@ -110,6 +118,18 @@ beforeEach(() => {
     Object.assign(world.rows('workspaces').find(row => row.id === RIVAL_WORKSPACE)!, { rerun_topup_micros: 5_000_000 })
     mocks.client = world.client
     signedIn(OWNER)
+    process.env.STRIPE_PRICE_CREDIT_ONCE = 'price_credit'
+    vi.mocked(stripe.prices.retrieve).mockResolvedValue({ product: 'prod_credit' } as never)
+    vi.mocked(stripe.customers.create).mockResolvedValue({ id: 'cus_org' } as never)
+    vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/cs_paid' } as never)
+    vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValue({
+        id: 'cs_paid',
+        payment_status: 'paid',
+        payment_intent: 'pi_paid',
+        amount_subtotal: 10_000,
+        metadata: { kind: 'organization_credit_purchase', organization_id: NORDLYS, user_id: OWNER, dollars: '100' },
+    } as never)
+    vi.mocked(stripe.paymentIntents.retrieve).mockResolvedValue({ id: 'pi_paid', payment_method: null } as never)
 })
 
 it('covers every action the console exports', () => {
@@ -209,6 +229,19 @@ describe('what the browser sends', () => {
         for (const credits of [0, -5, 1.5, Number.NaN, Number.POSITIVE_INFINITY, '10', null, 10_000_001]) expect(await run(name, [{ workspaceId: CLIENT, credits, requestId: REQUEST }])).toMatchObject({ ok: false, code: 'invalidRequest' })
         for (const requestId of ['', 'x', null, 7]) expect(await run(name, [{ workspaceId: CLIENT, credits: 5, requestId }])).toMatchObject({ ok: false, code: 'invalidRequest' })
         expect(world.rows('organization_credit_movements')).toHaveLength(2)
+    })
+
+    it('refuses an amount to buy that is not whole dollars between the bounds', async () => {
+        for (const dollars of [0, 19, 20.5, 10_001, Number.NaN, '100', null]) expect(await run('buyOrganizationCreditAction', [{ dollars }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        expect(stripe.checkout.sessions.create).not.toHaveBeenCalled()
+        expect(await run('buyOrganizationCreditAction', [{ dollars: 20 }])).toMatchObject({ ok: true, url: 'https://checkout.stripe.test/cs_paid' })
+    })
+
+    it('comes back from buying only to a workspace of its own', async () => {
+        for (const workspaceId of [0, -1, 1.5, '20', null, 2 ** 60]) expect(await run('buyOrganizationCreditAction', [{ dollars: 100, workspaceId }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        expect(await run('buyOrganizationCreditAction', [{ dollars: 100, workspaceId: RIVAL_WORKSPACE }])).toMatchObject({ ok: false, code: 'workspaceNotFound' })
+        expect(stripe.checkout.sessions.create).not.toHaveBeenCalled()
+        expect(await run('buyOrganizationCreditAction', [{ dollars: 100, workspaceId: CLIENT }])).toMatchObject({ ok: true })
     })
 
     it('refuses a role that is not one', async () => {

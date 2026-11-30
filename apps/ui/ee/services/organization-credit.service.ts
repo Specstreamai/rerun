@@ -118,6 +118,30 @@ export async function purchaseOrganizationCredit(supabase: Client, { organizatio
     return movement.balance_after
 }
 
+export type OrganizationPurchase = MovementRow
+
+export async function findOrganizationPurchase(supabase: Client, requestId: string): Promise<OrganizationPurchase | null> {
+    const movement = await movementOfRequest(supabase, requestId)
+    return movement?.kind === 'purchase' ? movement : null
+}
+
+type PurchaseRefund = { requestId: string; refundedCents: number; chargedCents: number }
+
+// Its share of the purchase, in whole credits, as much of it as the reserve still holds: what the team
+// already handed out stays with its workspaces. Answers the micros taken back.
+export async function refundOrganizationPurchase(supabase: Client, purchase: OrganizationPurchase, { requestId, refundedCents, chargedCents }: PurchaseRefund): Promise<number> {
+    const done = await movementOfRequest(supabase, requestId)
+    if (done) return -done.micros
+
+    const owed = Math.floor((purchase.micros * Math.min(refundedCents, chargedCents)) / chargedCents / MICROS_PER_CREDIT) * MICROS_PER_CREDIT
+    const taken = Math.min(owed, await reserveBalanceMicros(supabase, purchase.organization_id))
+    if (taken < owed) console.error('[organizations] a refund found its credit already handed out: the rest is to take back by hand', { organizationId: purchase.organization_id, purchaseId: purchase.id, owedMicros: owed, takenMicros: Math.max(taken, 0), requestId })
+    if (taken <= 0) return 0
+
+    await appendMovement(supabase, { organizationId: purchase.organization_id, kind: 'adjustment', micros: -taken, actorUserId: null, note: purchase.note, requestId, appliedAt: new Date().toISOString() })
+    return taken
+}
+
 // A correction by Rerun, either way.
 export async function adjustOrganizationCredit(supabase: Client, { organizationId, credits, ...rest }: ReserveChange): Promise<number> {
     const micros = microsOf(Math.abs(credits)) * Math.sign(credits)

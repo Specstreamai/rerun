@@ -13,6 +13,7 @@ import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.serv
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
 import { applyTemplateSubscription, recordTemplatePurchase, recordTemplateRenewal, refundTemplatePurchase, revokeTemplateSubscription } from '@/ee/services/template-purchase.service'
 import { recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
+import { recordOrganizationCreditCheckoutSession, refundOrganizationCreditPurchase } from '@/ee/services/organization-credit-purchase.service'
 import { deliverLifetimeCheckout, refundLifetimePurchase } from '@/ee/services/lifetime-deal.service'
 import { applyLifetimeAddonsSubscription, finishPendingLifetimeMachineChange } from '@/ee/services/lifetime-addons.service'
 import { rewardReferral } from '@/ee/services/referral.service'
@@ -51,6 +52,11 @@ vi.mock('@/ee/services/credit-purchase.service', async importOriginal => ({
     recordCreditCheckoutSession: vi.fn(),
     recordCreditInvoice: vi.fn(),
     refundCreditPurchase: vi.fn(),
+}))
+vi.mock('@/ee/services/organization-credit-purchase.service', async importOriginal => ({
+    isOrganizationCreditCheckoutSession: (await importOriginal<typeof import('@/ee/services/organization-credit-purchase.service')>()).isOrganizationCreditCheckoutSession,
+    recordOrganizationCreditCheckoutSession: vi.fn(),
+    refundOrganizationCreditPurchase: vi.fn(),
 }))
 vi.mock('@/ee/services/lifetime-deal.service', async importOriginal => ({
     isLifetimeCheckoutSession: (await importOriginal<typeof import('@/ee/services/lifetime-deal.service')>()).isLifetimeCheckoutSession,
@@ -172,6 +178,14 @@ describe('checkout.session.completed', () => {
         await deliver('checkout.session.completed', session)
         expect(recordCreditCheckoutSession).toHaveBeenCalledWith(expect.objectContaining({ id: 'cs_1' }))
         expect(recordTemplatePurchase).not.toHaveBeenCalled()
+        expect(stripe.subscriptions.retrieve).not.toHaveBeenCalled()
+    })
+
+    it('adds the credit an organization bought to its reserve, and nothing to a workspace', async () => {
+        const session = { id: 'cs_2', mode: 'payment', payment_status: 'paid', metadata: { kind: 'organization_credit_purchase', organization_id: 'org_1', dollars: '100' } }
+        await deliver('checkout.session.completed', session)
+        expect(recordOrganizationCreditCheckoutSession).toHaveBeenCalledWith(expect.objectContaining({ id: 'cs_2' }))
+        expect(recordCreditCheckoutSession).not.toHaveBeenCalled()
         expect(stripe.subscriptions.retrieve).not.toHaveBeenCalled()
     })
 
@@ -378,6 +392,11 @@ describe('charge.refunded', () => {
     it('takes back the Rerun credit of a refunded purchase', async () => {
         await deliver('charge.refunded', { id: 'ch_1' })
         expect(refundCreditPurchase).toHaveBeenCalledWith(expect.objectContaining({ id: 'ch_1' }))
+    })
+
+    it('takes back what an organization bought from its reserve', async () => {
+        await deliver('charge.refunded', { id: 'ch_1' })
+        expect(refundOrganizationCreditPurchase).toHaveBeenCalledWith(expect.objectContaining({ id: 'ch_1' }))
     })
 
     it('takes back the code of a refunded lifetime deal', async () => {

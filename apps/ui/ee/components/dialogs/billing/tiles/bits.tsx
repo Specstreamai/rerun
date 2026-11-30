@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import type { SavedCard } from '@/ee/services/billing.service'
 import { CreditCardIcon, InfoIcon, MinusIcon, PlusIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -55,13 +56,6 @@ export function Stepper({ value, min, max, onChange, lessLabel, moreLabel, lessR
             </TooltipDisabledReason>
         </div>
     )
-}
-
-// The networks' own names, never translated.
-const CARD_BRAND_NAMES: Record<string, string> = { visa: 'Visa', mastercard: 'Mastercard', amex: 'American Express', discover: 'Discover', jcb: 'JCB', diners: 'Diners Club', unionpay: 'UnionPay' }
-
-export function cardBrandName(brand: string): string {
-    return CARD_BRAND_NAMES[brand] ?? brand.charAt(0).toUpperCase() + brand.slice(1)
 }
 
 // A card's network as a small white card with its wordmark, the way payment forms show it.

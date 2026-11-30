@@ -20,6 +20,7 @@ import {
 } from '@/ee/services/template-purchase.service'
 import { isTemplateCheckoutSession, isTemplateSubscription } from '@/ee/lib/billing/marketplace'
 import { isCreditCheckoutSession, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
+import { isOrganizationCreditCheckoutSession, recordOrganizationCreditCheckoutSession, refundOrganizationCreditPurchase } from '@/ee/services/organization-credit-purchase.service'
 import { deliverLifetimeCheckout, isLifetimeCheckoutSession, refundLifetimePurchase } from '@/ee/services/lifetime-deal.service'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { isLifetimeAddonsCheckoutSession, isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
@@ -61,6 +62,10 @@ export async function POST(req: Request) {
                 const session = event.data.object
                 if (isTemplateCheckoutSession(session)) {
                     if (session.payment_status === 'paid') await recordTemplatePurchase(session)
+                    break
+                }
+                if (isOrganizationCreditCheckoutSession(session)) {
+                    await recordOrganizationCreditCheckoutSession(session)
                     break
                 }
                 if (isCreditCheckoutSession(session)) {
@@ -175,7 +180,12 @@ export async function POST(req: Request) {
                 break
             }
             case 'charge.refunded':
-                await runEach([() => refundTemplatePurchase(event.data.object), () => refundCreditPurchase(event.data.object), () => refundLifetimePurchase(event.data.object)])
+                await runEach([
+                    () => refundTemplatePurchase(event.data.object),
+                    () => refundCreditPurchase(event.data.object),
+                    () => refundOrganizationCreditPurchase(event.data.object),
+                    () => refundLifetimePurchase(event.data.object),
+                ])
                 break
         }
         await markStripeEventProcessed(event.id)

@@ -1,11 +1,13 @@
 'use server'
 
+import { ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { InviteEntry, MemberEntry } from '@/app/api/_services/members.service'
 import { brandOfOrganization } from '@/ee/services/organization-brand.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
+import { confirmOrganizationCreditCheckout, createOrganizationCreditCheckout } from '@/ee/services/organization-credit-purchase.service'
 import { allocateOrganizationCredit, loadOrganizationCredit, MAX_CREDITS_PER_MOVEMENT, takeBackOrganizationCredit, type OrganizationCredit } from '@/ee/services/organization-credit.service'
 import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains, removeOrganizationDomain, type OrganizationDomains } from '@/ee/services/organization-domains.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, readOrganizationWorkspaceInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
@@ -41,6 +43,8 @@ const tokenSchema = z.string().min(1).max(100)
 const creditChangeSchema = z.object({ workspaceId: workspaceIdSchema, credits: z.number().int().min(1).max(MAX_CREDITS_PER_MOVEMENT), requestId: uuidSchema })
 const startingCreditSchema = creditChangeSchema.omit({ workspaceId: true }).optional()
 const hostnameSchema = z.string().max(300)
+const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATION_CREDIT_MIN_USD).max(ORGANIZATION_CREDIT_MAX_USD), workspaceId: workspaceIdSchema.optional() })
+const stripeIdSchema = z.string().trim().min(1).max(200)
 const seqSchema = z.number().int().positive().optional()
 
 // What a person in an agency reads is one of ours: a database or a machine error stays in the logs.
@@ -229,6 +233,25 @@ export async function takeBackOrganizationCreditAction(change: { workspaceId: nu
         return { ok: true, micros: await takeBackOrganizationCredit(ctx, creditChangeSchema.parse(change)) }
     } catch (err) {
         return refused(err, 'organizationCreditFailed')
+    }
+}
+
+// Paid on Stripe: the credit lands in the reserve once the payment succeeds, never here.
+export async function buyOrganizationCreditAction(purchase: { dollars: number; workspaceId?: number }): Promise<Result<{ url: string }>> {
+    try {
+        const ctx = await requireActiveOrganization()
+        return { ok: true, url: await createOrganizationCreditCheckout(ctx, creditPurchaseSchema.parse(purchase)) }
+    } catch (err) {
+        return refused(err, 'buyCreditFailed')
+    }
+}
+
+export async function confirmOrganizationCreditCheckoutAction(sessionId: string): Promise<Result<{ credits: number }>> {
+    try {
+        const ctx = await requireOrganizationContext()
+        return { ok: true, ...(await confirmOrganizationCreditCheckout(ctx, stripeIdSchema.parse(sessionId))) }
+    } catch (err) {
+        return refused(err, 'confirmPurchaseFailed')
     }
 }
 
