@@ -17,7 +17,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => {
 })
 vi.mock('./rerunBudget.service', async importOriginal => ({ ...(await importOriginal<object>()), getWorkspaceBudget: vi.fn() }))
 
-const BUDGET = { workspaceId: 7, budgetMicros: 20_000_000, usedMicros: 20_000_000, topupMicros: 0, periodAnchor: '2026-11-01T00:00:00.000Z', currentPeriodEnd: null, paused: false }
+const BUDGET = { workspaceId: 7, budgetMicros: 20_000_000, usedMicros: 20_000_000, topupMicros: 0, periodAnchor: '2026-11-01T00:00:00.000Z', currentPeriodEnd: null, paused: false, managed: false }
 let usage: number
 let tables: Record<string, object[]>
 let db: FakeSupabase

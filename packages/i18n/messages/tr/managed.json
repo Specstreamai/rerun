@@ -24,7 +24,10 @@
         "detailUsedUp": "Bu kredilerle çalışan coworker'lar duraklatıldı. Daha fazlası için {manager} ile iletişime geçin ya da devam etmeleri için başka bir varsayılan model seçin.",
         "detailIncluded": "{manager} tarafından sağlanır. Anahtar yok, kurulacak bir şey yok.",
         "defaultPick": "Krediler tükendi, bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. {manager} ile iletişime geçin ya da devam etmeleri için başka bir model seçin.",
-        "defaultAdd": "Krediler tükendi, bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. {manager} ile iletişime geçin ya da devam etmeleri için bir plan veya API anahtarı ekleyin."
+        "defaultAdd": "Krediler tükendi, bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. {manager} ile iletişime geçin ya da devam etmeleri için bir plan veya API anahtarı ekleyin.",
+        "noneTitle": "Kredi dahil değil",
+        "noneBody": "Coworker'larınız bağladığınız yapay zekâyla çalışıyor. Kredi isterseniz {manager} ile iletişime geçin.",
+        "notGiven": "{manager} bu çalışma alanına kredi vermedi. Coworker'larınızı kendi yapay zekânızla çalıştırın."
     },
     "host": {
         "noAccess": {

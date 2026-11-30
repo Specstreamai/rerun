@@ -72,8 +72,8 @@ describe('a workspace whose plan carries no Rerun credit', () => {
         expect(isCreditUsedUp(credit)).toBe(true)
     })
 
-    it('leaves an organization to say its credit is used up', () => {
-        const credit = rerunCreditOf({ ...lifetime, organization_id: 'org-nordlys' })
+    it('leaves an organization to say the credit it gave is used up', () => {
+        const credit = rerunCreditOf({ ...lifetime, organization_id: 'org-nordlys', rerun_used_micros: 2_000_000 })
         expect(credit).not.toHaveProperty('none')
         expect(isCreditExhausted(rerun, credit)).toBe(true)
     })
@@ -83,5 +83,31 @@ describe('a workspace whose plan carries no Rerun credit', () => {
         const credit = rerunCreditOf(lifetime)
         expect(credit).not.toHaveProperty('none')
         expect(isUsable(rerun, credit)).toBe(true)
+    })
+})
+
+// RER-502: a white label agency gives no credit to a client who runs on their own Claude or ChatGPT.
+describe('a workspace its organization never gave credit', () => {
+    const t = englishTranslator('connections')
+    const managed = (columns: object = {}) => rerunCreditOf({ ...lifetime, plan: 'organization', organization_id: 'org-nordlys', ...columns })
+
+    beforeEach(() => {
+        billing.enabled = true
+    })
+
+    it('has nothing to run out of, so nothing reads as used up', () => {
+        const credit = managed()
+        expect(credit).toMatchObject({ managed: true, none: true, budgetMicros: 0, percent: 0 })
+        expect(isCreditUsedUp(credit)).toBe(false)
+        expect(isCreditExhausted(rerun, credit)).toBe(false)
+        expect(creditWindowView(credit, t, 'en')).toBeNull()
+        expect(isUsable(claude, credit)).toBe(true)
+    })
+
+    it('runs on what it is given, and is used up once it spent it', () => {
+        expect(managed({ rerun_topup_micros: 2_000_000 })).not.toHaveProperty('none')
+        const spent = managed({ rerun_used_micros: 2_000_000 })
+        expect(spent).not.toHaveProperty('none')
+        expect(isCreditUsedUp(spent)).toBe(true)
     })
 })

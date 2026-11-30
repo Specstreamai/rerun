@@ -169,6 +169,7 @@
         "signedOut": "{provider}, {account, select, none {hesaplarınızdan birinin} other {{account} hesabının}} oturumunu kapattı. Coworker'larınızın yeniden kullanabilmesi için Ayarlar → Uygulamalar bölümünden yeniden bağlayın.",
         "budgetExhausted": "Bu ayki {brand} kredileriniz tükendi. {brand} modelleriyle zamanlanmış ve tetiklenmiş çalıştırmalar duraklatıldı; krediler sıfırlanana veya siz kredi ekleyene kadar coworker'lar potansiyel müşteri, SEO veya sosyal medya verisi satın alamaz.",
         "rerunCreditNotIncluded": "Planınız {brand} kredisi içermiyor, bu yüzden coworker'lar {brand} modelleriyle çalışamaz ve potansiyel müşteri, SEO veya sosyal medya verisi satın alamaz. Onları Yapay zeka sağlayıcıları bölümünde kendi yapay zekanızla çalıştırın ya da {brand} kredisi satın alın.",
-        "managedCreditOut": "Bu çalışma alanının kredisi bitti. Daha fazlası için {manager} ile iletişime geçin: o zamana kadar zamanlanmış ve tetiklenmiş çalıştırmalar durdurulur, coworker'lar lead, SEO veya sosyal veri satın alamaz."
+        "managedCreditOut": "Bu çalışma alanının kredisi bitti. Daha fazlası için {manager} ile iletişime geçin: o zamana kadar zamanlanmış ve tetiklenmiş çalıştırmalar durdurulur, coworker'lar lead, SEO veya sosyal veri satın alamaz.",
+        "managedCreditNotGiven": "{manager} bu çalışma alanına kredi vermedi, bu yüzden coworker'lar {manager} modelleriyle çalışamaz ve potansiyel müşteri, SEO veya sosyal medya verisi satın alamaz. Onları Yapay zeka sağlayıcıları bölümünde kendi yapay zekanızla çalıştırın."
     }
 }

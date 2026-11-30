@@ -9,20 +9,22 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { DialogContent } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatCredits } from '@/ee/lib/billing/plans'
-import { CoinsIcon, TriangleAlertIcon } from '@/lib/icons'
+import { CoinsIcon, InfoIcon, TriangleAlertIcon } from '@/lib/icons'
 
 import { KindLegend, SplitBar } from './credit-usage/parts'
 import { RerunCreditSwitch } from './credit-usage/RerunCreditSwitch'
 import { useCreditUsage } from './credit-usage/useCreditUsage'
 
 // Every openBilling() of a workspace an organization runs lands here: what its credit stands at, and
-// the switch that pauses it for an admin. Nothing is sold.
+// the switch that pauses it for an admin. Nothing is sold. One its organization never gave credit runs on
+// the AI its people connected: nothing ran out, so nothing is red and there is nothing to pause.
 export function ManagedCreditDialog({ manager, canPause }: { manager: WorkspaceManager; canPause: boolean }) {
     const t = useTranslations('managed.credit')
     const tBilling = useTranslations('billing')
     const locale = useLocale()
     const { balance, paused } = useCreditUsage()
-    const out = !paused && !!balance && balance.leftMicros <= 0
+    const notGiven = !!balance && balance.wholeMicros <= 0
+    const out = !paused && !notGiven && !!balance && balance.leftMicros <= 0
 
     return (
         <DialogContent className="max-h-[calc(100dvh_-_2rem)] overflow-y-auto sm:max-w-md">
@@ -37,7 +39,13 @@ export function ManagedCreditDialog({ manager, canPause }: { manager: WorkspaceM
                     <ContactManagerButton manager={manager} size="sm" />
                 </Alert>
             )}
-            {balance ? (
+            {notGiven ? (
+                <Alert>
+                    <InfoIcon />
+                    <AlertTitle>{t('noneTitle')}</AlertTitle>
+                    <AlertDescription>{t('noneBody', { manager: manager.name })}</AlertDescription>
+                </Alert>
+            ) : balance ? (
                 <div className="flex flex-col gap-2.5">
                     <div className="flex items-baseline justify-between gap-2 text-sm">
                         <span className="text-muted-foreground">{tBilling('usage.card.used')}</span>
@@ -53,7 +61,7 @@ export function ManagedCreditDialog({ manager, canPause }: { manager: WorkspaceM
                     <Skeleton className="h-3.5 w-56 max-w-full" />
                 </div>
             )}
-            {canPause && (
+            {canPause && !notGiven && (
                 <div className="border-t pt-4">
                     <RerunCreditSwitch paused={paused} />
                 </div>

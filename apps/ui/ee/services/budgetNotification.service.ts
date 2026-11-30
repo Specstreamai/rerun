@@ -40,6 +40,12 @@ const managedNotice = (manager: string): BudgetNotice => ({
     copy: { key: 'managedCreditOut', values: { manager } },
 })
 
+// A workspace its organization never gave credit runs on the AI its people connected: nothing ran out.
+const managedNotGivenNotice = (manager: string): BudgetNotice => ({
+    message: `${manager} gave this workspace no credits, so coworkers cannot run on ${manager} models nor buy leads, SEO or social data. Run them on your own AI in AI providers.`,
+    copy: { key: 'managedCreditNotGiven', values: { manager } },
+})
+
 /**
  * One workspace-level notice per 24h window instead of one error email per failing occurrence.
  * Called from the LLM proxy's 402 path after the response is flushed, so it must never throw and
@@ -67,7 +73,9 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
         const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'is_sandbox', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
         if (!workspace) return
         const { organization_id } = workspace
-        if (organization_id) await alertOrganizationOutOfCredit(supabase, { ...workspace, organization_id }).catch(err => console.error('[notification] organization credit alert failed', err))
+        const managedBudget = organization_id ? await getWorkspaceBudget(workspaceId) : null
+        const creditNotGiven = !!managedBudget && !(await everHadCredit(supabase, workspaceId, managedBudget))
+        if (organization_id && !creditNotGiven) await alertOrganizationOutOfCredit(supabase, { ...workspace, organization_id }).catch(err => console.error('[notification] organization credit alert failed', err))
 
         const { insert, email } = decideBudgetNotice({ recentNoticeExists: (recent?.length ?? 0) > 0, isSandbox: workspace.is_sandbox })
         if (!insert) return
@@ -77,7 +85,8 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
 
         const budget = organization_id ? null : await getWorkspaceBudget(workspaceId)
         const notIncluded = !!budget && carriesNoCredit(workspace.plan, budget)
-        const notice = organization_id ? managedNotice((await workspaceBrand(workspaceId)).name) : budget && !notIncluded ? OWN_NOTICE : NOT_INCLUDED_NOTICE
+        const managerName = organization_id ? (await workspaceBrand(workspaceId)).name : null
+        const notice = managerName ? (creditNotGiven ? managedNotGivenNotice(managerName) : managedNotice(managerName)) : budget && !notIncluded ? OWN_NOTICE : NOT_INCLUDED_NOTICE
         const { error: insertError } = await supabase.from('notifications').insert<NotificationInsert>({
             workspace_id: workspaceId,
             space_id: null,
@@ -120,9 +129,11 @@ function carriesNoCredit(plan: string | null, budget: WorkspaceBudget): boolean 
     return !!rerunCreditOf({ plan, rerun_budget_micros: budget.budgetMicros, rerun_used_micros: budget.usedMicros, rerun_topup_micros: budget.topupMicros }).none
 }
 
-// A lifetime workspace runs on its own keys and never had a credit to run out of.
-async function everHadCredit(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number, { budgetMicros, topupMicros }: WorkspaceBudget): Promise<boolean> {
-    if (budgetMicros > 0 || topupMicros > 0) return true
+// A lifetime workspace runs on its own keys, and a managed one its organization never gave credit runs
+// on its people's AI: neither had a credit to run out of. Billed usage still
+// counts once a new month has reset what it spent.
+async function everHadCredit(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number, { budgetMicros, usedMicros, topupMicros }: WorkspaceBudget): Promise<boolean> {
+    if (budgetMicros > 0 || usedMicros > 0 || topupMicros > 0) return true
     const { data: spent } = await selectCount(supabase, 'rerun_usage_events', { workspace_id: workspaceId, billed: true })
     return (spent ?? 0) > 0
 }

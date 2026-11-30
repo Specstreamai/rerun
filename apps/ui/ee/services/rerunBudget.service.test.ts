@@ -9,7 +9,7 @@ const eq = vi.fn()
 const update = vi.fn((_payload: Record<string, unknown>) => ({ eq }))
 
 function budgetWith(periodAnchor: string | null): WorkspaceBudget {
-    return { workspaceId: 42, budgetMicros: 5_000_000, usedMicros: 4_800_000, topupMicros: 0, periodAnchor, currentPeriodEnd: null, paused: false }
+    return { workspaceId: 42, budgetMicros: 5_000_000, usedMicros: 4_800_000, topupMicros: 0, periodAnchor, currentPeriodEnd: null, paused: false, managed: false }
 }
 
 beforeEach(() => {
@@ -47,6 +47,35 @@ describe('ensureCurrentPeriod', () => {
         expect(update.mock.calls[0][0]).not.toHaveProperty('rerun_used_micros')
         expect(result.usedMicros).toBe(4_800_000)
         expect(result.periodAnchor).toBe('2026-09-14T10:00:00.000Z')
+    })
+
+    // RER-502: the client tells credit used up from credit never given by what was spent.
+    it('keeps what a managed workspace spent once its organization credit is used up', async () => {
+        const spent = { ...budgetWith('2026-08-01T10:00:00.000Z'), budgetMicros: 0, usedMicros: 500_000_000, managed: true }
+
+        expect(await ensureCurrentPeriod(spent)).toEqual(spent)
+        expect(update).not.toHaveBeenCalled()
+    })
+
+    it('writes nothing for a managed workspace never given credit', async () => {
+        const never = { ...budgetWith(null), budgetMicros: 0, usedMicros: 0, managed: true }
+
+        expect(await ensureCurrentPeriod(never)).toEqual(never)
+        expect(update).not.toHaveBeenCalled()
+    })
+
+    it('starts a new month for a managed workspace given credit again', async () => {
+        const result = await ensureCurrentPeriod({ ...budgetWith('2026-08-01T10:00:00.000Z'), budgetMicros: 0, usedMicros: 500_000_000, topupMicros: 250_000_000, managed: true })
+
+        expect(update).toHaveBeenCalledWith({ rerun_used_micros: 0, rerun_period_anchor: '2026-09-14T10:00:00.000Z' })
+        expect(result.usedMicros).toBe(0)
+    })
+
+    it('still starts a new month for a workspace of its own with nothing left', async () => {
+        const result = await ensureCurrentPeriod({ ...budgetWith('2026-08-01T10:00:00.000Z'), budgetMicros: 0, topupMicros: 0 })
+
+        expect(update).toHaveBeenCalledWith({ rerun_used_micros: 0, rerun_period_anchor: '2026-09-14T10:00:00.000Z' })
+        expect(result.usedMicros).toBe(0)
     })
 })
 

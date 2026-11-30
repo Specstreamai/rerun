@@ -131,16 +131,21 @@ export function effectiveDefault(boxDefault: BoxDefault | null): BoxDefault {
 
 // `paused`: a member turned the credit off, and the hub refuses every Rerun call until it is resumed.
 // `managed`: the organization that runs the workspace hands it out, so no month brings it back.
-// `none`: a workspace whose plan carries no Rerun credit at all (a lifetime plan): nothing ran out, the
-// Rerun models were never its to run. A self-hosted install meters no credit, so it is never `none`.
+// `none`: a workspace whose plan carries no Rerun credit at all (a lifetime plan), or one its organization
+// never gave any: nothing ran out, the Rerun models were never its to run. A self-hosted install meters no
+// credit, so it is never `none`.
 export type RerunCredit = { usedMicros: number; budgetMicros: number; resetAt: string | null; percent: number; paused?: boolean; managed?: boolean; none?: boolean }
 
 type RerunCreditWorkspace = RerunCreditColumns & { plan?: string | null; current_period_end?: string | null; rerun_credit_paused_at?: string | null; organization_id?: string | null }
 
 // A lifetime plan has no month that brings credit back: once nothing is left of what it held (the
 // signup credit spent before its code, a pack it bought), its Rerun models are simply not its to run.
-function carriesNoCredit(workspace: RerunCreditWorkspace | null | undefined, totalMicros: number): boolean {
+// A managed workspace spends what it was given into `rerun_used_micros`, which the monthly reset leaves
+// alone once nothing is left (`ensureCurrentPeriod`), so its total stays above zero once it had any:
+// zero means its organization never gave it credit, not that it ran out.
+function carriesNoCredit(workspace: RerunCreditWorkspace | null | undefined, totalMicros: number, managed: boolean): boolean {
     if (totalMicros === 0) return true
+    if (managed) return false
     return isLifetimePlan({ plan: workspace?.plan ?? null }) && !workspace?.rerun_budget_micros && !workspace?.rerun_topup_micros
 }
 
@@ -148,14 +153,14 @@ export function rerunCreditOf(workspace: RerunCreditWorkspace | null | undefined
     const usedMicros = workspace?.rerun_used_micros ?? 0
     const managed = isManagedWorkspace(workspace)
     const totalMicros = rerunCreditTotalMicros(workspace)
-    const none = BILLING_ENABLED && !managed && carriesNoCredit(workspace, totalMicros)
+    const none = BILLING_ENABLED && carriesNoCredit(workspace, totalMicros, managed)
     const budgetMicros = none ? 0 : totalMicros
-    const percent = budgetMicros > 0 ? Math.min(100, Math.round((usedMicros / budgetMicros) * 100)) : managed ? 100 : 0
+    const percent = budgetMicros > 0 ? Math.min(100, Math.round((usedMicros / budgetMicros) * 100)) : managed && !none ? 100 : 0
     return { usedMicros, budgetMicros, resetAt: managed ? null : (workspace?.current_period_end ?? null), percent, paused: !!workspace?.rerun_credit_paused_at, ...(managed ? { managed } : {}), ...(none ? { none } : {}) }
 }
 
 export function isCreditUsedUp(credit: RerunCredit) {
-    return (credit.budgetMicros > 0 || !!credit.managed) && credit.usedMicros >= credit.budgetMicros
+    return !credit.none && (credit.budgetMicros > 0 || !!credit.managed) && credit.usedMicros >= credit.budgetMicros
 }
 
 // Set inside a sentence of the iOS app ("back {backOn}"), which is why it carries its own preposition.
@@ -367,7 +372,7 @@ export function planWindowView(window: PlanLimitWindow, t: SourceCopy, provider:
 // The Rerun credit as one more gauge, shown where the web picker's RerunCreditHint shows it. The credit an
 // organization hands out comes back with no month, so its gauge is not named after one.
 export function creditWindowView(credit: RerunCredit, t: SourceCopy, locale: string): PlanWindowView | null {
-    if (credit.paused || (credit.budgetMicros <= 0 && !credit.managed)) return null
+    if (credit.paused || credit.none || (credit.budgetMicros <= 0 && !credit.managed)) return null
     const name = credit.managed ? t('sources.windows.credit') : t('sources.windows.monthlyCredit')
     return { name, usedPercent: credit.percent, reset: credit.resetAt ? t('sources.windowResets', { when: shortDate(credit.resetAt, locale) }) : null }
 }

@@ -5,7 +5,9 @@
         "paused.reason": "Tooltip of a disabled button. {manager} is the organization that runs the workspace.",
         "paused.coworker": "{name} is a coworker (an AI agent), {manager} the organization that runs the workspace.",
         "credit.providedBy": "Under \"Credits\". {manager} is the organization that gives the workspace its AI credits.",
-        "credit.outOwnPlan": "{plan} is \"Claude\" or \"ChatGPT\". {manager} is the organization that gives the workspace its AI credits."
+        "credit.outOwnPlan": "{plan} is \"Claude\" or \"ChatGPT\". {manager} is the organization that gives the workspace its AI credits.",
+        "credit.notGiven": "{manager} is the organization (an agency) that runs the workspace. It gave the workspace no AI credits on purpose: its people use their own Claude or ChatGPT.",
+        "credit.noneBody": "{manager} is the organization (an agency) that runs the workspace."
     },
     "contact": "Contact {manager}",
     "removeAsk": "Ask {manager} to remove someone",
@@ -32,7 +34,10 @@
         "detailUsedUp": "Coworkers running on these credits are paused. Contact {manager} to get more, or pick another default model to keep them going.",
         "detailIncluded": "Provided by {manager}. No key, nothing to set up.",
         "defaultPick": "Credits are used up, so coworkers with no model of their own are paused. Contact {manager}, or pick another model to keep them going.",
-        "defaultAdd": "Credits are used up, so coworkers with no model of their own are paused. Contact {manager}, or add a plan or an API key to keep them going."
+        "defaultAdd": "Credits are used up, so coworkers with no model of their own are paused. Contact {manager}, or add a plan or an API key to keep them going.",
+        "noneTitle": "No credits included",
+        "noneBody": "Your coworkers run on the AI you connected. Ask {manager} if you want credits.",
+        "notGiven": "{manager} gave this workspace no credits. Run your coworkers on your own AI."
     },
     "host": {
         "noAccess": {

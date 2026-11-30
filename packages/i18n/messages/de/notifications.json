@@ -169,6 +169,7 @@
         "signedOut": "{provider} hat {account, select, none {eines deiner Konten} other {{account}}} abgemeldet. Verbinde es unter Einstellungen → Apps neu, damit deine Coworker es wieder nutzen können.",
         "budgetExhausted": "Dein {brand} Guthaben für diesen Monat ist aufgebraucht. Geplante und ausgelöste Ausführungen mit {brand} Modellen sind pausiert, und Coworker können keine Leads, SEO- oder Social-Daten kaufen, bis es zurückgesetzt wird oder du Guthaben auflädst.",
         "rerunCreditNotIncluded": "Dein Tarif enthält kein {brand}-Guthaben, daher können Coworker weder mit {brand}-Modellen laufen noch Leads, SEO- oder Social-Daten kaufen. Lass sie unter KI-Anbieter mit deiner eigenen KI laufen, oder kaufe {brand}-Guthaben.",
-        "managedCreditOut": "Das Guthaben dieses Workspace ist aufgebraucht. Wende dich an {manager}, um mehr zu erhalten: Bis dahin sind geplante und ausgelöste Ausführungen pausiert, und Coworker können keine Leads, SEO- oder Social-Daten kaufen."
+        "managedCreditOut": "Das Guthaben dieses Workspace ist aufgebraucht. Wende dich an {manager}, um mehr zu erhalten: Bis dahin sind geplante und ausgelöste Ausführungen pausiert, und Coworker können keine Leads, SEO- oder Social-Daten kaufen.",
+        "managedCreditNotGiven": "{manager} hat diesem Workspace kein Guthaben gegeben, daher können Coworker weder mit {manager}-Modellen laufen noch Leads, SEO- oder Social-Daten kaufen. Lass sie unter KI-Anbieter mit deiner eigenen KI laufen."
     }
 }

@@ -616,6 +616,21 @@ describe('ModelSelector on a plan without Rerun credit', REIMPORT_TIMEOUT, () =>
         expect(document.body.textContent).toContain('Not included')
     })
 
+    // RER-502: a client of an agency has no plan, only an agency that gave it no credit.
+    it('says so in the words of a workspace its organization never gave credit', async () => {
+        mocks.workspace = { id: 1, plan: 'organization', organization_id: 'org-nordlys', subscription_status: 'active', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
+        await mount('managed')
+        await openPicker()
+        const [row] = rerunRows()
+        expect(row.getAttribute('aria-disabled')).toBe('true')
+        const wrapper = row.closest<HTMLElement>('[tabindex="0"]')!
+        await act(async () => wrapper.focus())
+        await settle()
+        const reason = document.querySelector('[role="tooltip"]')?.textContent ?? ''
+        expect(reason).toContain('gave this workspace no credits')
+        expect(reason).not.toContain('Your plan')
+    })
+
     it('leaves them open to a workspace that holds some credit', async () => {
         await mount('trialing')
         await openPicker()

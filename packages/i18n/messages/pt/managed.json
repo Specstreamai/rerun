@@ -24,7 +24,10 @@
         "detailUsedUp": "Os coworkers que usam estes créditos estão pausados. Fale com {manager} para obter mais, ou escolha outro modelo padrão para que continuem.",
         "detailIncluded": "Fornecido por {manager}. Sem chave, nada para configurar.",
         "defaultPick": "Os créditos acabaram, então os coworkers sem modelo próprio estão pausados. Fale com {manager}, ou escolha outro modelo para que continuem.",
-        "defaultAdd": "Os créditos acabaram, então os coworkers sem modelo próprio estão pausados. Fale com {manager}, ou adicione um plano ou uma chave de API para que continuem."
+        "defaultAdd": "Os créditos acabaram, então os coworkers sem modelo próprio estão pausados. Fale com {manager}, ou adicione um plano ou uma chave de API para que continuem.",
+        "noneTitle": "Nenhum crédito incluído",
+        "noneBody": "Seus coworkers rodam na IA que você conectou. Peça créditos a {manager} se quiser.",
+        "notGiven": "{manager} não deu créditos a este workspace. Rode seus coworkers na sua própria IA."
     },
     "host": {
         "noAccess": {

@@ -24,7 +24,10 @@
         "detailUsedUp": "Coworker, die mit diesem Guthaben laufen, sind pausiert. Wende dich an {manager}, um mehr zu erhalten, oder wähle ein anderes Standardmodell, damit sie weiterlaufen.",
         "detailIncluded": "Bereitgestellt von {manager}. Kein Schlüssel, nichts einzurichten.",
         "defaultPick": "Das Guthaben ist aufgebraucht, daher sind Coworker ohne eigenes Modell pausiert. Wende dich an {manager} oder wähle ein anderes Modell, damit sie weiterlaufen.",
-        "defaultAdd": "Das Guthaben ist aufgebraucht, daher sind Coworker ohne eigenes Modell pausiert. Wende dich an {manager} oder füge einen Plan oder einen API-Schlüssel hinzu, damit sie weiterlaufen."
+        "defaultAdd": "Das Guthaben ist aufgebraucht, daher sind Coworker ohne eigenes Modell pausiert. Wende dich an {manager} oder füge einen Plan oder einen API-Schlüssel hinzu, damit sie weiterlaufen.",
+        "noneTitle": "Kein Guthaben enthalten",
+        "noneBody": "Deine Coworker laufen mit der KI, die du verbunden hast. Frag {manager}, wenn du Guthaben möchtest.",
+        "notGiven": "{manager} hat diesem Workspace kein Guthaben gegeben. Lass deine Coworker mit deiner eigenen KI laufen."
     },
     "host": {
         "noAccess": {

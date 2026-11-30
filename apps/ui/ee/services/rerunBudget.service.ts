@@ -1,6 +1,7 @@
 import type { RerunTier } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -15,6 +16,8 @@ export type WorkspaceBudget = {
     currentPeriodEnd: string | null
     // A member paused the credit: nothing may spend it until someone resumes it.
     paused: boolean
+    // An organization runs the workspace and hands its credit out: no month brings any back.
+    managed: boolean
 }
 
 // The 402 body of a call refused because the credit is paused, so it is never read as used up.
@@ -24,7 +27,7 @@ export const RERUN_CREDIT_PAUSED_ERROR = 'rerun_credit_paused'
 // where a box asks for it through its engine key.
 export async function getWorkspaceBudget(workspaceId: number): Promise<WorkspaceBudget | null> {
     const supabase = createServiceRoleClient()
-    const { data: ws } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'current_period_end', 'rerun_credit_paused_at'] as const, { id: workspaceId })
+    const { data: ws } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'current_period_end', 'rerun_credit_paused_at', 'organization_id'] as const, { id: workspaceId })
     if (!ws) return null
 
     return {
@@ -35,6 +38,7 @@ export async function getWorkspaceBudget(workspaceId: number): Promise<Workspace
         periodAnchor: ws.rerun_period_anchor,
         currentPeriodEnd: ws.current_period_end,
         paused: ws.rerun_credit_paused_at !== null,
+        managed: isManagedWorkspace(ws),
     }
 }
 
@@ -60,6 +64,9 @@ function addOneMonth(iso: string): number {
 // current_period_end: that date is the webhook's job to advance, and a stale
 // (past) value would otherwise wipe usage on every request.
 export async function ensureCurrentPeriod(budget: WorkspaceBudget): Promise<WorkspaceBudget> {
+    // A managed workspace with nothing left keeps what it spent: zeroing it would make credit given then
+    // used up read as credit never given. The next allocation leaves a top-up, and the reset runs again.
+    if (budget.managed && budget.budgetMicros === 0 && budget.topupMicros === 0) return budget
     // A workspace that never went through a Stripe renewal (retired invitation code, admin comp) carries no
     // anchor, and without one the reset below can never fire: its credit would be spent once and
     // never refill. Stamp one and leave the usage alone, so the first month starts here.

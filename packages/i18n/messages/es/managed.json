@@ -24,7 +24,10 @@
         "detailUsedUp": "Los coworkers que usan estos créditos están en pausa. Contacta con {manager} para conseguir más, o elige otro modelo predeterminado para que sigan.",
         "detailIncluded": "Lo proporciona {manager}. Sin clave, nada que configurar.",
         "defaultPick": "Los créditos se agotaron, así que los coworkers sin modelo propio están en pausa. Contacta con {manager}, o elige otro modelo para que sigan.",
-        "defaultAdd": "Los créditos se agotaron, así que los coworkers sin modelo propio están en pausa. Contacta con {manager}, o añade un plan o una clave de API para que sigan."
+        "defaultAdd": "Los créditos se agotaron, así que los coworkers sin modelo propio están en pausa. Contacta con {manager}, o añade un plan o una clave de API para que sigan.",
+        "noneTitle": "Sin créditos incluidos",
+        "noneBody": "Tus coworkers funcionan con la IA que conectaste. Pídele créditos a {manager} si los quieres.",
+        "notGiven": "{manager} no le dio créditos a este workspace. Usa tu propia IA para tus coworkers."
     },
     "host": {
         "noAccess": {

@@ -24,7 +24,10 @@
         "detailUsedUp": "Les coworkers qui tournent sur ces crédits sont en pause. Contactez {manager} pour en obtenir, ou choisissez un autre modèle par défaut pour qu'ils continuent.",
         "detailIncluded": "Fourni par {manager}. Pas de clé, rien à configurer.",
         "defaultPick": "Les crédits sont épuisés : les coworkers sans modèle à eux sont en pause. Contactez {manager}, ou choisissez un autre modèle pour qu'ils continuent.",
-        "defaultAdd": "Les crédits sont épuisés : les coworkers sans modèle à eux sont en pause. Contactez {manager}, ou ajoutez un plan ou une clé API pour qu'ils continuent."
+        "defaultAdd": "Les crédits sont épuisés : les coworkers sans modèle à eux sont en pause. Contactez {manager}, ou ajoutez un plan ou une clé API pour qu'ils continuent.",
+        "noneTitle": "Aucun crédit inclus",
+        "noneBody": "Vos coworkers tournent sur l’IA que vous avez connectée. Demandez à {manager} si vous voulez des crédits.",
+        "notGiven": "{manager} n’a donné aucun crédit à ce workspace. Faites tourner vos coworkers sur votre propre IA."
     },
     "host": {
         "noAccess": {

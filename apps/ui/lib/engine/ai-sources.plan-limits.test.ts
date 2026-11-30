@@ -47,14 +47,12 @@ describe('the credit of a workspace an organization runs', () => {
         expect(rerunCreditOf({ organization_id: null, current_period_end: '2026-12-01T00:00:00.000Z', rerun_topup_micros: 1_000_000 })).not.toHaveProperty('managed')
     })
 
-    it('is used up with nothing left, whether some was ever given or the month started over', () => {
-        for (const columns of [{}, { rerun_used_micros: 5_000_000 }]) {
-            const credit = managed(columns)
-            expect(isCreditUsedUp(credit)).toBe(true)
-            expect(credit.percent).toBe(100)
-            expect(isUsable(rerun, credit)).toBe(false)
-            expect(sourceSummary(rerun, credit, t, 'en')).toBe('Credits used up')
-        }
+    it('is used up once what it was given is spent', () => {
+        const credit = managed({ rerun_used_micros: 5_000_000 })
+        expect(isCreditUsedUp(credit)).toBe(true)
+        expect(credit.percent).toBe(100)
+        expect(isUsable(rerun, credit)).toBe(false)
+        expect(sourceSummary(rerun, credit, t, 'en')).toBe('Credits used up')
         expect(isCreditUsedUp(rerunCreditOf({ organization_id: null }))).toBe(false)
     })
 
@@ -180,6 +178,6 @@ describe('creditWindowView', () => {
     it('names the credit an organization hands out without a month, and gauges it even when none is left', () => {
         const managed = (columns: object) => rerunCreditOf({ organization_id: 'org-nordlys', current_period_end: '2026-12-01T12:00:00.000Z', ...columns })
         expect(creditWindowView(managed({ rerun_budget_micros: 10_000_000, rerun_used_micros: 2_300_000 }), t, 'en')).toEqual({ name: 'Credits', usedPercent: 23, reset: null })
-        expect(creditWindowView(managed({}), t, 'en')).toEqual({ name: 'Credits', usedPercent: 100, reset: null })
+        expect(creditWindowView(managed({ rerun_used_micros: 5_000_000 }), t, 'en')).toEqual({ name: 'Credits', usedPercent: 100, reset: null })
     })
 })

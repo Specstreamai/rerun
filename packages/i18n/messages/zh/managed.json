@@ -24,7 +24,10 @@
         "detailUsedUp": "使用这些积分的同事已暂停。请联系 {manager} 获取更多，或选择其他默认模型以继续运行。",
         "detailIncluded": "由 {manager} 提供。无需密钥，无需设置。",
         "defaultPick": "积分已用完，因此没有专属模型的同事已暂停。请联系 {manager}，或选择其他模型以继续运行。",
-        "defaultAdd": "积分已用完，因此没有专属模型的同事已暂停。请联系 {manager}，或添加套餐或 API 密钥以继续运行。"
+        "defaultAdd": "积分已用完，因此没有专属模型的同事已暂停。请联系 {manager}，或添加套餐或 API 密钥以继续运行。",
+        "noneTitle": "不含积分",
+        "noneBody": "您的同事使用您连接的 AI 运行。如需积分，请联系 {manager}。",
+        "notGiven": "{manager} 未给此工作区任何积分。请让您的同事使用您自己的 AI。"
     },
     "host": {
         "noAccess": {

@@ -169,6 +169,7 @@
         "signedOut": "{provider} desconectou {account, select, none {uma das suas contas} other {{account}}}. Reconecte-a em Configurações → Apps para que seus coworkers possam usá-la de novo.",
         "budgetExhausted": "Seus créditos {brand} deste mês acabaram. As execuções agendadas e acionadas nos modelos {brand} estão pausadas, e os coworkers não podem comprar leads nem dados de SEO ou redes sociais, até a renovação ou até você adicionar créditos.",
         "rerunCreditNotIncluded": "Seu plano não inclui créditos {brand}, então os coworkers não podem rodar em modelos {brand} nem comprar leads ou dados de SEO ou redes sociais. Rode-os na sua própria IA em Provedores de IA, ou compre créditos {brand}.",
-        "managedCreditOut": "Este workspace ficou sem créditos. Fale com {manager} para obter mais: até lá, as execuções agendadas e acionadas ficam pausadas, e os coworkers não podem comprar leads, dados de SEO ou de redes sociais."
+        "managedCreditOut": "Este workspace ficou sem créditos. Fale com {manager} para obter mais: até lá, as execuções agendadas e acionadas ficam pausadas, e os coworkers não podem comprar leads, dados de SEO ou de redes sociais.",
+        "managedCreditNotGiven": "{manager} não deu créditos a este workspace, então os coworkers não podem rodar em modelos {manager} nem comprar leads ou dados de SEO ou redes sociais. Rode-os na sua própria IA em Provedores de IA."
     }
 }

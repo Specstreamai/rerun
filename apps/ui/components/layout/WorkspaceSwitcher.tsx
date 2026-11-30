@@ -178,7 +178,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const trialing = workspace.subscription_status === 'trialing'
     // Refer a friend lives in the plan dialog, which only a paying Stripe subscriber gets.
     const canRefer = !whiteLabel && !managed && BILLING_ENABLED && !workspace.is_sandbox && workspace.subscription_status === 'active' && !!workspace.stripe_customer_id && !isLifetimePlan(workspace)
-    const showCredit = !workspace.is_sandbox && (credit.budgetMicros > 0 || managed) && workspace.subscription_status !== 'past_due'
+    const showCredit = !workspace.is_sandbox && !credit.none && (credit.budgetMicros > 0 || managed) && workspace.subscription_status !== 'past_due'
 
     const apiKeysItem = (
         <DisabledWithReason allowed={workspaceAdmin && !apiLocked && !apiPaused} reason={apiLocked ? tAccess('apiNotIncluded') : workspaceAdmin ? needsPlanReason : t('adminOnly.apiKeys')}>

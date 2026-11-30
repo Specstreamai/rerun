@@ -24,7 +24,10 @@
         "detailUsedUp": "使用這些點數執行的同事已暫停。請聯絡 {manager} 取得更多點數，或選擇其他預設模型讓他們繼續工作。",
         "detailIncluded": "由 {manager} 提供。無需金鑰，也不用設定。",
         "defaultPick": "點數已用完，沒有專屬模型的同事已暫停。請聯絡 {manager}，或選擇其他模型讓他們繼續工作。",
-        "defaultAdd": "點數已用完，沒有專屬模型的同事已暫停。請聯絡 {manager}，或新增方案或 API 金鑰讓他們繼續工作。"
+        "defaultAdd": "點數已用完，沒有專屬模型的同事已暫停。請聯絡 {manager}，或新增方案或 API 金鑰讓他們繼續工作。",
+        "noneTitle": "不含點數",
+        "noneBody": "您的同事使用您連結的 AI 執行。如需點數，請聯絡 {manager}。",
+        "notGiven": "{manager} 未給此工作區任何點數。請讓同事改用您自己的 AI 執行。"
     },
     "host": {
         "noAccess": {

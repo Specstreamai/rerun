@@ -22,6 +22,9 @@ const { allocateOrganizationCredit, purchaseOrganizationCredit, takeBackOrganiza
 // `.test` is a reserved domain, which no email is ever sent to.
 const INBOXES = { [OWNER]: 'owner@nordlys.io', [ADMIN]: 'admin@nordlys.io', [RIVAL]: 'owner@havre.io', [CLIENT_ADMIN]: 'client@acme.io' }
 
+// What the organization gave it and it spent, so it ran out rather than never had any.
+const SPENT_MICROS = 50 * MICROS_PER_CREDIT
+
 const request = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
 
 let world: OrganizationWorld
@@ -31,7 +34,7 @@ type Before = (table: string, calls: readonly SupabaseCall[]) => { error: unknow
 function open({ client = {}, before }: { client?: Record<string, unknown>; before?: Before } = {}): void {
     const tables = organizationTables({ notifications: [] })
     tables.users = tables.users.map(user => ({ email_notification_prefs: null, ...user }))
-    world = organizationWorld({ ...tables, workspaces: [...tables.workspaces.filter(row => row.id !== CLIENT), workspaceRow(CLIENT, { name: 'Acme', is_sandbox: false, rerun_credit_paused_at: null, organization_credit_alerted_at: null, ...client })] }, before, INBOXES)
+    world = organizationWorld({ ...tables, workspaces: [...tables.workspaces.filter(row => row.id !== CLIENT), workspaceRow(CLIENT, { name: 'Acme', is_sandbox: false, rerun_credit_paused_at: null, organization_credit_alerted_at: null, rerun_used_micros: SPENT_MICROS, ...client })] }, before, INBOXES)
     mocks.client = world.client
 }
 
@@ -80,6 +83,15 @@ describe('a workspace of an organization that runs out of credit', () => {
         expect(notice).toMatchObject({ workspace_id: CLIENT, metadata: { notice: { key: 'managedCreditOut', values: { manager: 'Nordlys' } } } })
         expect(notice.message).not.toContain('Rerun')
         expect(Object.keys(notice.recipients as object)).not.toContain(OWNER)
+    })
+
+    it('says nothing to the organization, and nothing ran out to its members, when it never gave it credit', async () => {
+        open({ client: { rerun_used_micros: 0 } })
+        await notifyBudgetExhausted(CLIENT)
+        expect(mocks.send).not.toHaveBeenCalled()
+        expect(clientRow().organization_credit_alerted_at).toBeNull()
+        const [notice] = world.rows('notifications')
+        expect(notice).toMatchObject({ workspace_id: CLIENT, metadata: { notice: { key: 'managedCreditNotGiven', values: { manager: 'Nordlys' } } } })
     })
 
     it('writes again after an allocation that ran out in turn', async () => {

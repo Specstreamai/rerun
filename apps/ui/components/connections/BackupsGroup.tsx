@@ -35,7 +35,8 @@ export function BackupsGroup({ connections, backups, current, credit, onChange, 
     const taken = new Set([pickKey(current), ...list.map(pickKey)])
     const anyLeft = connections.some(c => c.id !== RERUN_CONNECTION_ID && isUsable(c, credit) && enabledModels(c).some(model => !taken.has(pickKey({ connectionId: c.id, model: model.id }))))
     const addDisabledReason = readOnlyReason ?? (list.length >= MAX_BOX_BACKUPS ? t('panel.backups.full', { max: MAX_BOX_BACKUPS }) : anyLeft ? undefined : t('panel.backups.noneLeft'))
-    const hasCredit = connections.some(c => c.id === RERUN_CONNECTION_ID)
+    // An organization that gave the workspace no credit leaves nothing to fall back on.
+    const hasCredit = connections.some(c => c.id === RERUN_CONNECTION_ID) && !(credit.managed && credit.none && !backups.rerunCreditLastResort)
     const creditReason = readOnlyReason ?? (credit.none && !backups.rerunCreditLastResort ? tShared('creditNotIncluded') : undefined)
 
     const write = (next: Partial<BoxBackupModels>) => onChange({ ...backups, ...next })

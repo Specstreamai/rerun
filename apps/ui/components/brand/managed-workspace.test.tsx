@@ -152,13 +152,20 @@ describe('a managed workspace out of credit', () => {
         ['the chat of a coworker', { onConnectProvider: () => {} }],
         ['a chat with nowhere to connect', {}],
         ['a chat with a plan already connected', { ownConnection: { label: 'Claude', provider: 'claude', onUse: () => {} } }],
-        ['a chat whose workspace never had credit', { noCredit: true }],
         ['a paused workspace', { preTrial: true }],
     ])('is told to contact its organization in %s', async (_where, props) => {
         const text = await draw(createElement(BudgetExhaustedNotice, { ...props, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test' } }))
         expect(text).toContain('Contact Nordlys')
         expect(text).not.toMatch(/subscribe|top up|upgrade|free trial|next month|lifetime/i)
         expect(mailto()).toEqual(['mailto:help@nordlys.test'])
+    })
+
+    it('is not told it ran out when its organization never gave it credit, and is pointed to its own AI', async () => {
+        const text = await draw(createElement(BudgetExhaustedNotice, { noCredit: true, onConnectProvider: () => {}, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test' } }))
+        expect(text).toContain('Nordlys gave this workspace no credits')
+        expect(text).not.toContain('Out of credits')
+        expect(text).toContain('Connect Claude')
+        expect(mailto()).toEqual([])
     })
 
     it('still offers its own AI', async () => {
@@ -183,7 +190,8 @@ describe('the billing dialog of a managed workspace', () => {
             await act(async () => useBillingStore.getState().openBilling(highlight, 'manual'))
             const text = await draw(createElement(BillingDialog))
             expect(text).toContain('Provided by Nordlys')
-            expect(text).toContain('Out of credits')
+            expect(text).toContain('No credits included')
+            expect(text).not.toContain('Out of credits')
             expect(text).not.toMatch(/CHECKOUT|PLAN|LIFETIME|CREDIT_PANE/)
             await act(async () => useBillingStore.getState().setOpen(false))
         }

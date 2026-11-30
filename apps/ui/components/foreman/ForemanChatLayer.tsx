@@ -21,6 +21,7 @@ import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import type { FileAccess } from '@/components/chat/FileCard'
 import { useArriveByTop } from '@/hooks/useArriveByTop'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
+import { useRerunCredit } from '@/hooks/useRerunCredit'
 import type { ChatErrorKind } from '@/lib/chat-error'
 import { HITL_CANCELLED, hitlKindOf, pendingTakeover } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
@@ -124,6 +125,7 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
     const { workspace } = useSession()
     const entitled = isSubscriptionEntitled(workspace?.subscription_status)
     const manager = useWorkspaceManager()
+    const rerunCredit = useRerunCredit()
     // `Conversation` possède son conteneur de défilement : on le récupère par son contexte, une
     // fois monté, pour que le fondu sache ce qu'il reste au-dessus et en dessous.
     const conversationRef = useRef<ConversationHandle | null>(null)
@@ -200,7 +202,7 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
                 <MessageContent>
                     {/* Pas de cellule « abonnement » : il n'y a pas de Box derrière le Foreman, donc
                         nulle part où brancher un plan Claude ou ChatGPT. */}
-                    {error.kind === 'budget' ? <BudgetExhaustedNotice preTrial={!entitled} trialing={workspace?.subscription_status === 'trialing'} paused={!!workspace?.rerun_credit_paused_at} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} /> : <ProviderErrorNotice kind={error.kind} message={error.message} onStopRun={onStop} onRetry={onRetry} />}
+                    {error.kind === 'budget' ? <BudgetExhaustedNotice preTrial={!entitled} trialing={workspace?.subscription_status === 'trialing'} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} /> : <ProviderErrorNotice kind={error.kind} message={error.message} onStopRun={onStop} onRetry={onRetry} />}
                 </MessageContent>
             </Message>
         )

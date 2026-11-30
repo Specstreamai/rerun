@@ -157,6 +157,14 @@ function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedI
     const openBilling = useBillingStore(s => s.openBilling)
     const kind = sourceKind(connection.provider)
 
+    if (kind === 'included' && credit.none && manager) {
+        return (
+            <DetailBlock title={tManaged('title')}>
+                <p className="text-[11px] text-muted-foreground">{tManaged('notGiven', { manager: manager.name })}</p>
+            </DetailBlock>
+        )
+    }
+
     if (kind === 'included' && credit.none) {
         return (
             <DetailBlock

@@ -132,6 +132,7 @@ type ModelSelectorProps = {
 export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, onConnectionChange, onRefusedModelChange, pickerKey, onPicked, conversationId }: ModelSelectorProps) {
     const t = useTranslations('agent.modelSelector')
     const tShared = useTranslations('agent.modelsShared')
+    const tManaged = useTranslations('managed.credit')
     const { name: brandName } = useBrand()
     const creditDetail = useRerunCreditDetail()
     const windowsSummary = usePlanWindowsSummary()
@@ -377,7 +378,7 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
                                     // The default is a model and its level: the coworker's model on another level
                                     // offers the star again, to save that level.
                                     const isDefault = pinnedConnectionId === group.connectionId && pinnedModel === m.id && levelOfRow === pinnedEffort
-                                    const disabledReason = group.connectionId !== RERUN_CONNECTION_ID ? m.unavailable : rerunCredit.none ? tShared('creditNotIncluded') : rerunCredit.paused ? tShared('creditPaused') : m.unavailable
+                                    const disabledReason = group.connectionId !== RERUN_CONNECTION_ID ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable
                                     if (disabledReason) {
                                         return (
                                             <TooltipDisabledReason key={m.id} reason={disabledReason} side="right" className="flex w-full">

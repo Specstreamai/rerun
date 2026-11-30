@@ -88,12 +88,14 @@ export function PlanLimitHint({ windows, provider }: { windows: PlanLimitWindow[
 export function RerunCreditHint({ credit }: { credit: RerunCredit }) {
     const t = useTranslations('agent.planLimitHint')
     const tShared = useTranslations('agent.modelsShared')
+    const tManaged = useTranslations('managed.credit')
+    const { name: manager } = useBrand()
     const locale = useLocale()
     const creditDetail = useRerunCreditDetail()
 
     if (credit.none) {
         return (
-            <TooltipLabeled label={tShared('creditNotIncluded')} side="right">
+            <TooltipLabeled label={credit.managed ? tManaged('notGiven', { manager }) : tShared('creditNotIncluded')} side="right">
                 <span className="ms-auto shrink-0 ps-2 font-normal text-muted-foreground">{t('notIncluded')}</span>
             </TooltipLabeled>
         )

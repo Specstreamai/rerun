@@ -19,7 +19,8 @@
         "toast.coworker": "Title of a notification from a coworker whose name is not known.",
         "toast.scheduledTask": "Title of a notification from a scheduled run. {name} is the coworker.",
         "inbox.reasons": "Line under a notification row: why it reached the user. {agentName} is a coworker.",
-        "notices.managedCreditOut": "{manager} is the name of the organization (an agency) that runs the workspace and gives it its AI credits."
+        "notices.managedCreditOut": "{manager} is the name of the organization (an agency) that runs the workspace and gives it its AI credits.",
+        "notices.managedCreditNotGiven": "{manager} is the name of the organization (an agency) that runs the workspace. It gave the workspace no AI credits: its people run their coworkers on their own Claude or ChatGPT."
     },
     "toast": {
         "close": "Close notification",
@@ -191,6 +192,7 @@
         "signedOut": "{provider} signed {account, select, none {one of your accounts} other {{account}}} out. Reconnect it from Settings → Apps so your coworkers can use it again.",
         "budgetExhausted": "Your {brand} credits for this month are used up. Scheduled and triggered runs on {brand} models are paused, and coworkers cannot buy leads, SEO or social data, until they reset or you add credits.",
         "rerunCreditNotIncluded": "Your plan includes no {brand} credits, so coworkers cannot run on {brand} models nor buy leads, SEO or social data. Run them on your own AI in AI providers, or buy {brand} credits.",
-        "managedCreditOut": "This workspace is out of credits. Contact {manager} to get more: until then, scheduled and triggered runs are paused, and coworkers cannot buy leads, SEO or social data."
+        "managedCreditOut": "This workspace is out of credits. Contact {manager} to get more: until then, scheduled and triggered runs are paused, and coworkers cannot buy leads, SEO or social data.",
+        "managedCreditNotGiven": "{manager} gave this workspace no credits, so coworkers cannot run on {manager} models nor buy leads, SEO or social data. Run them on your own AI in AI providers."
     }
 }

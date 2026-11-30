@@ -11,6 +11,7 @@ import { NoticeActions, type NoticeAction } from '@/components/chat/NoticeAction
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
+import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { BorderBeam } from '@rerun/ui'
@@ -47,7 +48,8 @@ type SubscriptionProvider = 'claude' | 'codex'
 // offered only when `claudePlanOffered`: the restricted lifetime plan, set by support, leaves it out.
 //
 // `manager` is the organization that runs the workspace: it hands the credit out, so it is the one to
-// ask for more, and the workspace's own AI is the other way out.
+// ask for more, and the workspace's own AI is the other way out. With `noCredit` it never gave any: the
+// workspace runs on its own AI by design, so the notice points there without saying anything ran out.
 //
 // On a trial, `coworker` names who stopped, `onPaid` hands the checkout a way to pick the task back
 // up, and `resuming` is the moment between paying and the plan landing, when the notice turns into
@@ -90,7 +92,7 @@ export function BudgetExhaustedNotice({
         )
     }
 
-    if (manager) return <ManagedNotice manager={manager} onConnectProvider={onConnectProvider} ownConnection={ownConnection} />
+    if (manager) return <ManagedNotice manager={manager} notGiven={!!noCredit} onConnectProvider={onConnectProvider} ownConnection={ownConnection} />
 
     if (preTrial) {
         return (
@@ -183,20 +185,20 @@ export function BudgetExhaustedNotice({
     )
 }
 
-function ManagedNotice({ manager, onConnectProvider, ownConnection }: { manager: WorkspaceManager; onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection }) {
+function ManagedNotice({ manager, notGiven, onConnectProvider, ownConnection }: { manager: WorkspaceManager; notGiven: boolean; onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection }) {
     const t = useTranslations('chat.budget')
     const tManaged = useTranslations('managed.credit')
     const openAiProviders = useWorkspaceSettingsStore(s => s.openAiProviders)
 
     return (
-        <div className="relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4">
-            <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />
+        <div className={cn('relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4', notGiven && 'border border-border')}>
+            {!notGiven && <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />}
             <div className="flex items-center gap-2.5 text-sm">
-                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-red-500/10 text-foreground" />
-                <span className="font-medium">{tManaged('outTitle')}</span>
+                {notGiven ? <Icon size="sm" icon={CoinsIcon} /> : <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-red-500/10 text-foreground" />}
+                <span className="font-medium">{tManaged(notGiven ? 'noneTitle' : 'outTitle')}</span>
             </div>
-            <p className="text-sm">{ownConnection ? tManaged('outOwnPlan', { manager: manager.name, plan: ownConnection.label }) : tManaged('outOwnAi', { manager: manager.name })}</p>
-            <ContactManagerButton manager={manager} size="sm" className="w-full" />
+            <p className="text-sm">{notGiven ? tManaged('notGiven', { manager: manager.name }) : ownConnection ? tManaged('outOwnPlan', { manager: manager.name, plan: ownConnection.label }) : tManaged('outOwnAi', { manager: manager.name })}</p>
+            {!notGiven && <ContactManagerButton manager={manager} size="sm" className="w-full" />}
             {ownConnection ? (
                 <Button size="sm" variant="outline" className="w-full" onClick={ownConnection.onUse}>
                     <ProviderIcon provider={ownConnection.provider} className="size-3.5" />

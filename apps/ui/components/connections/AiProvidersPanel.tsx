@@ -163,13 +163,15 @@ export function AiProvidersPanel({
 
                     <BackupsGroup connections={connections} backups={backups} current={current} credit={credit} onChange={saveBackups} readOnlyReason={readOnlyReason} />
 
-                    <Group title={t('panel.groups.included')}>
-                        {byKind('included').map(source => (
-                            <SourceRow key={source.id} source={source} credit={credit} onClick={() => open(source.id)}>
-                                {!credit.none && <CreditMeter percent={credit.percent} className="mt-1.5 max-w-56" />}
-                            </SourceRow>
-                        ))}
-                    </Group>
+                    {!(credit.managed && credit.none) && (
+                        <Group title={t('panel.groups.included')}>
+                            {byKind('included').map(source => (
+                                <SourceRow key={source.id} source={source} credit={credit} onClick={() => open(source.id)}>
+                                    {!credit.none && <CreditMeter percent={credit.percent} className="mt-1.5 max-w-56" />}
+                                </SourceRow>
+                            ))}
+                        </Group>
+                    )}
 
                     <SourceGroup
                         title={t('panel.groups.plans')}
@@ -244,7 +246,9 @@ function DefaultRow({ connections, current, credit, onPick, onFix, readOnlyReaso
     const description = !broken
         ? t('panel.default.via', { source: source?.name ?? brandName })
         : creditNotIncluded
-          ? t(canChange ? 'panel.default.notIncludedPick' : 'panel.default.notIncludedAdd')
+          ? credit.managed
+              ? tManaged('notGiven', { manager: brandName })
+              : t(canChange ? 'panel.default.notIncludedPick' : 'panel.default.notIncludedAdd')
           : creditPaused
           ? canChange
               ? t('panel.default.pausedPick')
