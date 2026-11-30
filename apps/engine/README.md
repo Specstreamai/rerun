@@ -267,6 +267,15 @@ engine keeps 90% of a CPU and answers `/health`, and a command that fills the me
 alone at the ceiling. There is no `memory.high`: past it the kernel throttles a process without
 ever killing it.
 
+`work/` has two halves. `interactive/` (`cpu.weight` 100) holds what a run started by a person in
+the chat runs, `background/` (`cpu.weight` 20) the rest: routines, check-ins, triggers, a coworker
+called by another, scripts, MCP servers and the engine's own installs. The engine writes
+`RERUN_RUN_CLASS=interactive` in the environment of what it starts for a person's run, and the sweep
+reads it; a process without it goes to `background/`, where it also gets an `oom_score_adj` of 200.
+When the machine saturates, a person who writes keeps the hand and the routines slow down without
+stopping; at the memory ceiling the kernel kills Chromium's tabs first (300 and more), then the
+commands of the routines, then those of a person's run. No run waits nor is refused.
+
 Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the engine logs
 `coworker processes share the engine cgroup` once and runs as before.
 

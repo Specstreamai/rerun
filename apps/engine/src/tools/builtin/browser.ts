@@ -296,7 +296,7 @@ export function browserTools(ctx: RunContext): ToolSet {
                         let screen: DisplayHold | undefined
                         try {
                             screen = await holdDisplay(id)
-                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id } }, { blockHeavyResources: !visit.screenshotPath })
+                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath })
                             return await readPage(ctx, context.pages()[0] ?? (await context.newPage()), visit)
                         } catch (e) {
                             return navigationFailed(e)

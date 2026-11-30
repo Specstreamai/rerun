@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type CgroupIo, ENGINE_MEMORY_LOW, serviceCgroupPath, setupWorkCgroup, sweepIntoWork, WORK_PIDS_MAX, WORK_SWAP_MAX, workMemoryMax } from './cgroups.js'
+import { BACKGROUND_OOM_SCORE_ADJ, type CgroupIo, ENGINE_MEMORY_LOW, runClassOf, serviceCgroupPath, setupWorkCgroup, sweepIntoWork, WORK_PIDS_MAX, WORK_SWAP_MAX, workMemoryMax } from './cgroups.js'
 
 const GIB = 1024 ** 3
 const FS = '/cg'
@@ -14,8 +14,11 @@ function fakeTree({ delegated = true, controllers = 'cpuset cpu io memory pids',
     ])
     const procs = new Map<string, Set<number>>([[SERVICE, new Set(pids)]])
     const writes: string[] = []
+    const environs = new Map<number, string>()
     const io: CgroupIo = {
         read: path => {
+            const environ = path.match(/^\/proc\/(\d+)\/environ$/)
+            if (environ) return environs.get(Number(environ[1])) ?? null
             if (path.endsWith('/cgroup.procs')) {
                 const set = procs.get(path.slice(0, -'/cgroup.procs'.length))
                 return set ? [...set].join('\n') : null
@@ -25,6 +28,10 @@ function fakeTree({ delegated = true, controllers = 'cpuset cpu io memory pids',
         write: (path, value) => {
             writes.push(`${path.replace(`${SERVICE}/`, '')}=${value}`)
             if (refuse.some(knob => path.endsWith(knob))) throw new Error('EINVAL')
+            if (path.startsWith('/proc/')) {
+                files.set(path, value)
+                return
+            }
             if (path.endsWith('/cgroup.procs')) {
                 const pid = Number(value)
                 if (pid === 999) throw new Error('ESRCH')
@@ -39,7 +46,11 @@ function fakeTree({ delegated = true, controllers = 'cpuset cpu io memory pids',
         },
         writable: () => delegated,
     }
-    return { io, files, procs, writes, spawn: (pid: number) => procs.get(`${SERVICE}/engine`)!.add(pid) }
+    const spawn = (pid: number, environ = 'PATH=/bin') => {
+        environs.set(pid, environ)
+        procs.get(`${SERVICE}/engine`)!.add(pid)
+    }
+    return { io, files, procs, writes, spawn }
 }
 
 describe('serviceCgroupPath', () => {
@@ -56,7 +67,11 @@ describe('setupWorkCgroup', () => {
         const tree = fakeTree()
         const setup = setupWorkCgroup({ io: tree.io, fs: FS, selfCgroup: '0::/system.slice/rerun.service', totalMemory: 8 * GIB })
 
-        expect(setup).toEqual({ ok: true, cgroup: { service: SERVICE, engine: `${SERVICE}/engine`, work: `${SERVICE}/work`, memoryMax: 8 * GIB - 1.25 * GIB }, skipped: [] })
+        expect(setup).toEqual({
+            ok: true,
+            cgroup: { service: SERVICE, engine: `${SERVICE}/engine`, work: `${SERVICE}/work`, interactive: `${SERVICE}/work/interactive`, background: `${SERVICE}/work/background`, memoryMax: 8 * GIB - 1.25 * GIB },
+            skipped: [],
+        })
         expect([...tree.procs.get(SERVICE)!]).toEqual([])
         expect([...tree.procs.get(`${SERVICE}/engine`)!]).toEqual([100, 101])
         expect(tree.files.get(`${SERVICE}/cgroup.subtree_control`)).toBe('+cpu +memory +pids')
@@ -68,6 +83,9 @@ describe('setupWorkCgroup', () => {
         expect(tree.files.get(`${SERVICE}/work/memory.oom.group`)).toBe('0')
         expect(tree.files.get(`${SERVICE}/work/pids.max`)).toBe(String(WORK_PIDS_MAX))
         expect(tree.files.get(`${SERVICE}/work/cpu.weight`)).toBe('100')
+        expect(tree.files.get(`${SERVICE}/work/cgroup.subtree_control`)).toBe('+cpu +memory +pids')
+        expect(tree.files.get(`${SERVICE}/work/interactive/cpu.weight`)).toBe('100')
+        expect(tree.files.get(`${SERVICE}/work/background/cpu.weight`)).toBe('20')
         // The processes leave the service before its controllers are enabled, or the kernel refuses.
         expect(tree.writes.indexOf('engine/cgroup.procs=101')).toBeLessThan(tree.writes.indexOf('cgroup.subtree_control=+cpu +memory +pids'))
     })
@@ -96,17 +114,33 @@ describe('setupWorkCgroup', () => {
 })
 
 describe('sweepIntoWork', () => {
-    it('moves every process but the engine from engine/ to work/, and skips one already gone', () => {
+    it('moves every process but the engine to the half of work/ its run belongs to, and skips one already gone', () => {
         const tree = fakeTree({ pids: [100] })
         const setup = setupWorkCgroup({ io: tree.io, fs: FS, selfCgroup: '0::/system.slice/rerun.service', totalMemory: 8 * GIB })
         if (!setup.ok) throw new Error(setup.reason)
-        tree.spawn(200)
-        tree.spawn(201)
+        tree.spawn(200, 'RERUN_AGENT_ID=ada\0RERUN_RUN_CLASS=interactive\0PATH=/bin')
+        tree.spawn(201, 'RERUN_AGENT_ID=ada\0RERUN_RUN_CLASS=background')
+        tree.spawn(202)
         tree.spawn(999)
 
-        expect(sweepIntoWork(setup.cgroup, 100, tree.io)).toEqual([200, 201])
+        expect(sweepIntoWork(setup.cgroup, 100, tree.io)).toEqual([200, 201, 202])
         expect([...tree.procs.get(`${SERVICE}/engine`)!]).toEqual([100, 999])
-        expect([...tree.procs.get(`${SERVICE}/work`)!]).toEqual([200, 201])
+        expect([...tree.procs.get(`${SERVICE}/work/interactive`)!]).toEqual([200])
+        expect([...tree.procs.get(`${SERVICE}/work/background`)!]).toEqual([201, 202])
+        expect([...tree.procs.get(`${SERVICE}/work`)!]).toEqual([])
+        // The routines' commands are killed before those of a person's run.
+        expect(tree.files.get('/proc/201/oom_score_adj')).toBe(String(BACKGROUND_OOM_SCORE_ADJ))
+        expect(tree.files.get('/proc/202/oom_score_adj')).toBe(String(BACKGROUND_OOM_SCORE_ADJ))
+        expect(tree.files.has('/proc/200/oom_score_adj')).toBe(false)
         expect(sweepIntoWork(setup.cgroup, 100, tree.io)).toEqual([])
+    })
+})
+
+describe('runClassOf', () => {
+    it('is interactive only when the engine said so', () => {
+        expect(runClassOf('A=1\0RERUN_RUN_CLASS=interactive\0B=2')).toBe('interactive')
+        expect(runClassOf('RERUN_RUN_CLASS=background')).toBe('background')
+        expect(runClassOf('X_RERUN_RUN_CLASS=interactive')).toBe('background')
+        expect(runClassOf(null)).toBe('background')
     })
 })

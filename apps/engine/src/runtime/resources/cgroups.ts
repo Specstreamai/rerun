@@ -1,6 +1,7 @@
 import { accessSync, constants, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { totalmem } from 'node:os'
 import { dirname, join } from 'node:path'
+import type { RunClass } from '../../agents/types.js'
 import { logger } from '../../lib/logger.js'
 
 // The engine and everything its coworkers start (CLIs, shell commands, browsers, MCP servers) share one
@@ -10,6 +11,8 @@ import { logger } from '../../lib/logger.js'
 //   rerun.service/          Delegate=cpu memory pids: the engine owns this subtree
 //     engine/               the engine alone: memory.low, cpu.weight 1000
 //     work/                 the rest: a memory ceiling under the machine's RAM, cpu.weight 100
+//       interactive/        what a run a person started runs: cpu.weight 100
+//       background/         routines, check-ins, delegations, scripts: cpu.weight 20, killed first
 //
 // Nothing here is required: without a delegated cgroup v2 (Docker, macOS, an older systemd) the engine
 // runs as before, and the measures of the monitor still work from /proc.
@@ -23,6 +26,12 @@ const MIB = 1024 ** 2
 export const ENGINE_MEMORY_LOW = GIB
 export const ENGINE_CPU_WEIGHT = 1000
 export const WORK_CPU_WEIGHT = 100
+// Inside work/: a person who writes keeps the hand over the routines, which slow down without stopping.
+export const INTERACTIVE_CPU_WEIGHT = 100
+export const BACKGROUND_CPU_WEIGHT = 20
+// Chromium gives its tabs 300 and more: at the ceiling the tabs go first, then the commands of the
+// routines, then those of a run a person started.
+export const BACKGROUND_OOM_SCORE_ADJ = 200
 // What the coworkers' processes may never take from the engine and the system.
 export const WORK_MEMORY_RESERVE = 1.25 * GIB
 export const WORK_SWAP_MAX = 512 * MIB
@@ -59,7 +68,7 @@ export const nodeCgroupIo: CgroupIo = {
     },
 }
 
-export type WorkCgroup = { service: string; engine: string; work: string; memoryMax: number }
+export type WorkCgroup = { service: string; engine: string; work: string; interactive: string; background: string; memoryMax: number }
 
 export type CgroupSetup = { ok: true; cgroup: WorkCgroup; skipped: string[] } | { ok: false; reason: string }
 
@@ -118,14 +127,18 @@ export function setupWorkCgroup({
 
     const engine = join(service, 'engine')
     const work = join(service, 'work')
-    io.mkdir(engine)
-    io.mkdir(work)
+    const interactive = join(work, 'interactive')
+    const background = join(work, 'background')
+    for (const cgroup of [engine, work, interactive, background]) io.mkdir(cgroup)
     // A cgroup that hands controllers to its children may hold no process itself: everything moves down.
     for (const pid of pidsIn(io.read(join(service, 'cgroup.procs')))) movePid(io, engine, pid)
-    try {
-        io.write(join(service, 'cgroup.subtree_control'), CONTROLLERS.map(controller => `+${controller}`).join(' '))
-    } catch (err) {
-        return { ok: false, reason: `controllers not enabled: ${err instanceof Error ? err.message : String(err)}` }
+    // work/ hands them on to its two halves; it holds no process itself, every one goes to a half.
+    for (const parent of [service, work]) {
+        try {
+            io.write(join(parent, 'cgroup.subtree_control'), CONTROLLERS.map(controller => `+${controller}`).join(' '))
+        } catch (err) {
+            return { ok: false, reason: `controllers not enabled: ${err instanceof Error ? err.message : String(err)}` }
+        }
     }
 
     const skipped: string[] = []
@@ -141,13 +154,33 @@ export function setupWorkCgroup({
     setKnob(io, work, 'memory.oom.group', 0, skipped)
     setKnob(io, work, 'pids.max', WORK_PIDS_MAX, skipped)
     setKnob(io, work, 'cpu.weight', WORK_CPU_WEIGHT, skipped)
-    return { ok: true, cgroup: { service, engine, work, memoryMax }, skipped }
+    setKnob(io, interactive, 'cpu.weight', INTERACTIVE_CPU_WEIGHT, skipped)
+    setKnob(io, background, 'cpu.weight', BACKGROUND_CPU_WEIGHT, skipped)
+    return { ok: true, cgroup: { service, engine, work, interactive, background, memoryMax }, skipped }
+}
+
+// What the engine wrote in the environment of a process it started for a run (agentProcessEnv, the
+// browsers). Anything else (an MCP server, a script, an install of the engine) is background.
+export function runClassOf(environ: string | null): RunClass {
+    return environ?.split('\0').includes('RERUN_RUN_CLASS=interactive') ? 'interactive' : 'background'
 }
 
 // A child starts in its parent's cgroup: every process of `engine/` other than the engine moves to
-// `work/`, and its own children follow it there. Returns the pids moved.
+// the half of `work/` its run belongs to, and its own children follow it there. Returns the pids moved.
 export function sweepIntoWork(cgroup: WorkCgroup, enginePid: number = process.pid, io: CgroupIo = nodeCgroupIo): number[] {
-    return pidsIn(io.read(join(cgroup.engine, 'cgroup.procs'))).filter(pid => pid !== enginePid && movePid(io, cgroup.work, pid))
+    return pidsIn(io.read(join(cgroup.engine, 'cgroup.procs'))).filter(pid => {
+        if (pid === enginePid) return false
+        const runClass = runClassOf(io.read(`/proc/${pid}/environ`))
+        if (!movePid(io, runClass === 'interactive' ? cgroup.interactive : cgroup.background, pid)) return false
+        if (runClass === 'background') {
+            try {
+                io.write(`/proc/${pid}/oom_score_adj`, String(BACKGROUND_OOM_SCORE_ADJ))
+            } catch {
+                // Already gone, or a process of another user: it keeps the kernel's own score.
+            }
+        }
+        return true
+    })
 }
 
 export const SWEEP_INTERVAL_MS = 1000

@@ -570,7 +570,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // off a view of the agent bound to the connection it will actually bill. The connection object
         // itself stays the shared instance, so a token refreshed here is refreshed for everyone.
         const resolved = handover ? handover.to : await servedOpening()
-        agent = resolved === baseAgent.resolved ? baseAgent : { ...baseAgent, resolved }
+        agent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive' }
         ;({ connection, provider, model } = resolved)
         if (connection) tried.add(connection.id)
         const t0 = Date.now()

@@ -33,4 +33,9 @@ export type LoadedAgent = {
     // the engine, so it calls the hub's apps as the coworker that spawned it. Set at runtime, never
     // read from the config, which the agent can edit.
     hubAgentId?: string
+    // Who started the run this view of the agent serves: a person in the chat (`interactive`) or
+    // anything else (`background`). Its processes land in the matching cgroup. Set per run, never on disk.
+    runClass?: RunClass
 }
+
+export type RunClass = 'interactive' | 'background'

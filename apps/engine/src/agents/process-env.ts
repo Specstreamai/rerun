@@ -5,7 +5,7 @@ import { vaultEnvFor } from '../vault/runtime.js'
 
 export type AgentProcessEnv = { cwd: string; env: Record<string, string> }
 
-type VariableHolder = Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>
+type VariableHolder = Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId' | 'runClass'>
 
 // The Vault wins over the coworker's own `.env`: it holds the value the workspace means today.
 export function agentVariables(agent: VariableHolder): Record<string, string> {
@@ -31,6 +31,8 @@ export function agentProcessEnv(agent: VariableHolder, { vault = true }: { vault
     mkdirSync(agentDataDir(agent.id), { recursive: true })
     // RERUN_AGENT_ID lets the resource monitor tell whose process holds the memory.
     const env: Record<string, string> = { ...COWORKER_DEFAULTS, ...(vault ? agentVariables(agent) : agent.env), RERUN_AGENT_DB: agentDataDbPath(agent.id), RERUN_WORKSPACE: cwd, RERUN_AGENT_ID: agent.id }
+    // Read by the cgroup sweep: a process without it, or started outside a run, is background.
+    if (agent.runClass) env.RERUN_RUN_CLASS = agent.runClass
     if (agent.config.tools.sharedDb) {
         mkdirSync(sharedDbDir(), { recursive: true })
         env.RERUN_SHARED_DB = sharedDbPath()
