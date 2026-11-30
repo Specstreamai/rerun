@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { brainProposalInputSchema, FOREMAN_AGENT_ID, normalizeBrainTags } from '@rerun/contracts'
+import { BRAIN_SEARCH_MAX_HITS, brainProposalInputSchema, FOREMAN_AGENT_ID, normalizeBrainTags } from '@rerun/contracts'
 import { deletePage, getPage, listPages, listRevisions, pageHash, readPageFile, writePage } from '../../brain/pages.js'
 import { searchBrain } from '../../brain/search.js'
 import { agentSpaceId } from '../../brain/boxes.js'
@@ -51,7 +51,7 @@ function readTools(ownBox: OwnBox): ToolSet {
                 'Search the company brain, what is known about this company (offering, products, pricing, customers, competitors, team, voice, tools, decisions), by meaning and by keyword. Returns the best passages of each matching page and the pages linked to them. brain_read a page to get all of it. Your Box\'s pages come first; tags or onlyMyBox narrow the search, null for the whole brain.',
             inputSchema: z.object({
                 query: z.string().min(1),
-                limit: z.number().int().positive().max(10).default(5),
+                limit: z.number().int().positive().max(BRAIN_SEARCH_MAX_HITS).default(5),
                 tags: z.array(z.string()).nullable().default(null),
                 onlyMyBox: z.boolean().nullable().default(null),
             }),

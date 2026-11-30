@@ -18,6 +18,8 @@ const mocks = vi.hoisted(() => ({
     listFiles: vi.fn(),
     readFileText: vi.fn(),
     listBrainPages: vi.fn(),
+    searchBrain: vi.fn(),
+    supportsBrainSearch: vi.fn(),
     readBrainPage: vi.fn(),
     writeBrainPage: vi.fn(),
     setBrainPageMeta: vi.fn(),
@@ -53,6 +55,8 @@ vi.mock('@/lib/engine/client', () => ({
     listFiles: mocks.listFiles,
     readFileText: mocks.readFileText,
     listBrainPages: mocks.listBrainPages,
+    searchBrain: mocks.searchBrain,
+    supportsBrainSearch: mocks.supportsBrainSearch,
     readBrainPage: mocks.readBrainPage,
     writeBrainPage: mocks.writeBrainPage,
     setBrainPageMeta: mocks.setBrainPageMeta,
@@ -194,6 +198,42 @@ describe('the Brain', () => {
 
         await expect(dispatchKnowledgeTool(MEMBER, 'list_brain_pages', { spaceId: 'box-hr' })).resolves.toEqual({ pages: [] })
         await expect(dispatchKnowledgeTool(MEMBER, 'list_brain_pages', { type: 'offering' })).resolves.toMatchObject({ pages: [{ slug: 'pricing' }] })
+    })
+
+    it('searches the Brain, a page filed under a Box the caller cannot open reading as filed for everyone', async () => {
+        mocks.supportsBrainSearch.mockResolvedValue(true)
+        const hit = (slug: string, spaceId: string | null) => ({ slug, title: slug, type: 'decision', tags: ['billing'], spaceId, score: 0.03, passages: [{ heading: 'Policy', content: `about ${slug}` }] })
+        mocks.searchBrain.mockResolvedValue({ hits: [hit('refunds', 'box-sales'), hit('payroll', 'box-hr')], related: [{ slug: 'support', title: 'Support' }] })
+
+        const out = await dispatchKnowledgeTool(MEMBER, 'search_brain', { query: '  refunds  ', limit: 50, tags: ['#Billing', ''] })
+        expect(mocks.searchBrain).toHaveBeenCalledWith(conn, { query: 'refunds', limit: 10, tags: ['billing'], spaceId: undefined })
+        expect(out).toEqual({
+            hits: [
+                { slug: 'refunds', title: 'refunds', type: 'decision', tags: ['billing'], spaceId: 'box-sales', passages: [{ heading: 'Policy', content: 'about refunds' }] },
+                { slug: 'payroll', title: 'payroll', type: 'decision', tags: ['billing'], spaceId: null, passages: [{ heading: 'Policy', content: 'about payroll' }] },
+            ],
+            related: [{ slug: 'support', title: 'Support' }],
+        })
+    })
+
+    it('finds nothing under a Box the caller cannot open, without asking the machine', async () => {
+        mocks.supportsBrainSearch.mockResolvedValue(true)
+        await expect(dispatchKnowledgeTool(MEMBER, 'search_brain', { query: 'payroll', spaceId: 'box-hr' })).resolves.toEqual({ hits: [], related: [] })
+        expect(mocks.searchBrain).not.toHaveBeenCalled()
+
+        mocks.searchBrain.mockResolvedValue({ hits: [], related: [] })
+        await dispatchKnowledgeTool(MEMBER, 'search_brain', { query: 'deals', spaceId: 'box-sales' })
+        expect(mocks.searchBrain).toHaveBeenCalledWith(conn, { query: 'deals', limit: 5, tags: [], spaceId: 'box-sales' })
+    })
+
+    it('asks for a query, and says a machine that cannot search its Brain yet must be updated', async () => {
+        await expect(dispatchKnowledgeTool(MEMBER, 'search_brain', { query: '  ' })).rejects.toThrow('query')
+        mocks.supportsBrainSearch.mockResolvedValue(false)
+        mocks.getEngineHealth.mockResolvedValue({ capabilities: [] })
+        await expect(dispatchKnowledgeTool(MEMBER, 'search_brain', { query: 'refunds' })).rejects.toThrow('must be updated')
+        mocks.getEngineHealth.mockRejectedValue(new Error('timeout'))
+        await expect(dispatchKnowledgeTool(MEMBER, 'search_brain', { query: 'refunds' })).rejects.toThrow('not answering right now')
+        expect(mocks.searchBrain).not.toHaveBeenCalled()
     })
 
     it('writes a page signed by the member, then files it under a Box they reach', async () => {

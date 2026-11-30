@@ -1,9 +1,10 @@
 import { Hono } from 'hono'
-import { brainAgentBoxesSchema, brainConfirmSectionsSchema, brainFilesMetaWriteSchema, brainItemMetaPatchSchema, brainRevertSchema, brainPageWriteSchema, brainProposalAcceptSchema, brainProposalDismissSchema, brainProposalStatusSchema, brainSeedInputSchema } from '@rerun/contracts'
+import { brainAgentBoxesSchema, brainConfirmSectionsSchema, brainFilesMetaWriteSchema, brainItemMetaPatchSchema, brainRevertSchema, brainPageWriteSchema, brainProposalAcceptSchema, brainProposalDismissSchema, brainProposalStatusSchema, brainSearchQuerySchema, brainSeedInputSchema } from '@rerun/contracts'
 import { confirmSections, deletePage, getPage, getRevision, listPages, listRevisions, revertPage, setPageMeta, writePage } from '../../brain/pages.js'
 import { listFileMeta, setFileMeta } from '../../brain/files.js'
 import { setAgentBoxes } from '../../brain/boxes.js'
 import { acceptProposal, countOpenProposals, dismissProposal, listProposals } from '../../brain/proposals.js'
+import { searchBrain } from '../../brain/search.js'
 import { seedBrain } from '../../brain/seed.js'
 import { notFound } from '../../lib/errors.js'
 
@@ -18,6 +19,12 @@ async function pageResponse(slug: string) {
 }
 
 brainRoutes.get('/pages', async c => c.json({ pages: await listPages() }))
+
+// A member searching has no Box of their own, so no Box is preferred: the hub decides which Boxes they see.
+brainRoutes.get('/search', async c => {
+    const { q, limit, tags, spaceId } = brainSearchQuerySchema.parse(c.req.query())
+    return c.json(await searchBrain(q, { limit, tags, onlySpaceId: spaceId }))
+})
 
 brainRoutes.get('/pages/:slug', async c => c.json(await pageResponse(c.req.param('slug'))))
 

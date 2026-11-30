@@ -9,7 +9,7 @@ Rerun exposes two programmatic surfaces, and only two.
 
 <CardGroup cols={2}>
   <Card title="The MCP server" icon="plug" href="/api/protocol">
-    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 87 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links, the template library and template authoring.
+    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 88 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links, the template library and template authoring.
   </Card>
   <Card title="Webhook triggers" icon="bolt" href="/api/webhooks">
     A public URL per trigger. Anything that can send an HTTP request can start a coworker run, with no SDK and no key exchange.
@@ -57,7 +57,7 @@ An API key belongs to one workspace and acts with the access of the member who c
     `write_memory` `list_memories` `recall_memories` `update_memory` `delete_memory` `upload_workspace_file` `list_files` `read_file`
   </Card>
   <Card title="Brain" icon="library" href="/api/tools/brain">
-    `list_brain_pages` `get_brain_page` `write_brain_page` `delete_brain_page`
+    `list_brain_pages` `search_brain` `get_brain_page` `write_brain_page` `delete_brain_page`
   </Card>
   <Card title="Scheduled tasks" icon="clock" href="/api/tools/schedules">
     `list_schedules` `upsert_schedule` `run_schedule_now` `delete_schedule`

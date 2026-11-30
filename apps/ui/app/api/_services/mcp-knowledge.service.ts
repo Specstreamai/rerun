@@ -1,10 +1,10 @@
 import 'server-only'
 
-import { brainPageTypeSchema, ENGINE_CAPABILITY_MEMORY_UPDATE, brainSlugSchema, type BrainPageSummary, type Memory } from '@rerun/contracts'
+import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEARCH, ENGINE_CAPABILITY_MEMORY_UPDATE, brainSlugSchema, normalizeBrainTags, type BrainPageSummary, type Memory } from '@rerun/contracts'
 
 import { assertSpaceAccess, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { brainAuthorOf } from '@/app/api/_auth/signature'
-import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, setBrainPageMeta, SHARED_FILES_BASE, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
+import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, searchBrain, setBrainPageMeta, SHARED_FILES_BASE, supportsBrainSearch, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { readTextFilePage } from '@/lib/files/text-page'
 import { asNumber, asString, asStringArray, clamp, requireConfirmation, requireString } from '@/lib/mcp/args'
@@ -137,18 +137,38 @@ async function readFolderFile(actor: Actor, args: Record<string, unknown>) {
 
 // A Box the caller cannot open stays out of what they read, and its pages read as filed for
 // everyone, the way the Brain shows them in the app.
+type VisibleSpaces = Awaited<ReturnType<typeof visibleSpaceIds>>
+
+const filedFor = (visible: VisibleSpaces) => (page: Pick<BrainPageSummary, 'spaceId'>) => (page.spaceId && (visible === 'all' || visible.has(page.spaceId)) ? page.spaceId : null)
+
 async function listPages(actor: Actor, args: Record<string, unknown>) {
     const conn = await workspaceMachine(actor.workspaceId)
     const type = asString(args.type)
     const spaceId = asString(args.spaceId)
     const [pages, visible] = await Promise.all([listBrainPages(conn).catch(err => Promise.reject(brainError(err))), visibleSpaceIds(actor)])
-    const filedUnder = (page: BrainPageSummary) => (page.spaceId && (visible === 'all' || visible.has(page.spaceId)) ? page.spaceId : null)
+    const filedUnder = filedFor(visible)
     return {
         pages: pages
             .map(page => ({ ...page, spaceId: filedUnder(page) }))
             .filter(page => (!type || page.type === type) && (!spaceId || page.spaceId === spaceId))
             .map(({ slug, title, type, tags, spaceId, updatedAt, updatedBy, hash }) => ({ slug, title, type, tags, spaceId, updatedAt, updatedBy, hash })),
     }
+}
+
+async function searchPages(actor: Actor, args: Record<string, unknown>) {
+    const query = requireString(asString(args.query)?.trim(), 'query')
+    const limit = clamp(asNumber(args.limit), 5, BRAIN_SEARCH_MAX_HITS)
+    const tags = normalizeBrainTags(asStringArray(args.tags))
+    const spaceId = asString(args.spaceId)
+    const conn = await workspaceMachine(actor.workspaceId)
+    const [canSearch, visible] = await Promise.all([supportsBrainSearch(conn), visibleSpaceIds(actor)])
+    await requireCapability(conn, canSearch, ENGINE_CAPABILITY_BRAIN_SEARCH, 'The machine of this workspace must be updated before its Brain can be searched. Until then, list_brain_pages and get_brain_page read it.')
+    const filedUnder = filedFor(visible)
+    // A Box the caller cannot open files nothing they can see under it, as in list_brain_pages.
+    if (spaceId && filedUnder({ spaceId }) === null) return { hits: [], related: [] }
+
+    const { hits, related } = await searchBrain(conn, { query, limit, tags, spaceId }).catch(err => Promise.reject(brainError(err)))
+    return { hits: hits.map(({ slug, title, type, tags, passages, ...hit }) => ({ slug, title, type, tags, spaceId: filedUnder(hit), passages })), related }
 }
 
 async function getPage(actor: Actor, args: Record<string, unknown>) {
@@ -224,6 +244,8 @@ export async function dispatchKnowledgeTool(actor: Actor, name: string, args: Re
             return readFolderFile(actor, args)
         case 'list_brain_pages':
             return listPages(actor, args)
+        case 'search_brain':
+            return searchPages(actor, args)
         case 'get_brain_page':
             return getPage(actor, args)
         case 'write_brain_page':

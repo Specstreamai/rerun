@@ -1,4 +1,4 @@
-import { BRAIN_CARD_TYPES, BRAIN_ENTITY_TYPES, TEXT_FILE_PAGE_CHARS } from '@rerun/contracts'
+import { BRAIN_CARD_TYPES, BRAIN_ENTITY_TYPES, BRAIN_SEARCH_MAX_HITS, TEXT_FILE_PAGE_CHARS } from '@rerun/contracts'
 
 export const MAX_MEMORY_CHARS = 20_000
 export const MAX_MEMORIES_LISTED = 200
@@ -97,6 +97,20 @@ export const KNOWLEDGE_TOOL_DEFS = [
                 type: { type: 'string', enum: BRAIN_PAGE_TYPES, description: 'Only the pages of this type.' },
                 spaceId: { type: 'string', description: 'Only the pages filed under this Box.' },
             },
+        },
+    },
+    {
+        name: 'search_brain',
+        description: `Search the Brain about a subject, by meaning and by keyword, the way a coworker searches it during a run: the pages that match, best first, each with its two best passages, and the pages linked to them. Up to ${BRAIN_SEARCH_MAX_HITS} pages per call. Read a page in full with get_brain_page.`,
+        inputSchema: {
+            type: 'object',
+            properties: {
+                query: { type: 'string', description: 'What to look for, in plain words, e.g. "how we handle refunds".' },
+                limit: { type: 'number', description: `Default 5, max ${BRAIN_SEARCH_MAX_HITS}.` },
+                tags: { type: 'array', items: { type: 'string' }, description: 'Only the pages carrying at least one of these tags.' },
+                spaceId: { type: 'string', description: 'Only the pages filed under this Box.' },
+            },
+            required: ['query'],
         },
     },
     {

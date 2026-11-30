@@ -26,6 +26,7 @@ import {
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
+    ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
     ENGINE_CAPABILITY_VAULT_RENAME,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
@@ -52,6 +53,7 @@ import {
     type ReasoningEffort,
     brainPageResponseSchema,
     brainPagesListSchema,
+    brainSearchResultSchema,
     brainSkillSchema,
     brainSkillsListSchema,
     type BrainSkill,
@@ -68,6 +70,7 @@ import {
     type BrainItemMetaPatch,
     type BrainPage,
     type BrainPageSummary,
+    type BrainSearchResult,
     type BrainPageWrite,
     type BrainProposal,
     type BrainProposalAccept,
@@ -791,6 +794,10 @@ export async function supportsMemoryUpdate(conn: EngineConnection): Promise<bool
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MEMORY_UPDATE)
 }
 
+export async function supportsBrainSearch(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_BRAIN_SEARCH)
+}
+
 export async function supportsScriptRoutines(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SCRIPT_ROUTINES)
 }
@@ -1106,6 +1113,13 @@ export type BrainPageDetail = { page: BrainPage; revisions: BrainRevision[] }
 
 export async function listBrainPages(conn: EngineConnection): Promise<BrainPageSummary[]> {
     return request(conn, '/brain/pages', { method: 'GET' }, d => brainPagesListSchema.parse(d).pages)
+}
+
+export async function searchBrain(conn: EngineConnection, params: { query: string; limit: number; tags: string[]; spaceId?: string }): Promise<BrainSearchResult> {
+    const qs = new URLSearchParams({ q: params.query, limit: String(params.limit) })
+    if (params.tags.length > 0) qs.set('tags', params.tags.join(','))
+    if (params.spaceId) qs.set('spaceId', params.spaceId)
+    return request(conn, `/brain/search?${qs.toString()}`, { method: 'GET' }, d => brainSearchResultSchema.parse(d))
 }
 
 export async function readBrainPage(conn: EngineConnection, slug: string): Promise<BrainPageDetail> {

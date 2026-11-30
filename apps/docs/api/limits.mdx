@@ -28,6 +28,7 @@ description: "What the API caps, what it refuses, and what it promises."
 | `list_conversations` | 200 conversations per page |
 | `search_conversations` | 20 conversations, 8 for a coworker without a query |
 | `write_brain_page` | 60,000 characters of content, a title of 120, 50 sources |
+| `search_brain` | 5 pages by default, between 1 and 10, 2 passages each |
 | `search_template_library` | 20 templates |
 | `get_run` and `read_conversation` tool call `input` and `result` | 2,000 characters each, the rest replaced by a truncation marker |
 | One tool result | 200,000 characters. A larger one is refused with an error asking for a narrower request |

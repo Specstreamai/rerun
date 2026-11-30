@@ -62,7 +62,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -82,7 +82,7 @@ version the folder is at against the one this build takes it to.
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `mcp.file-secrets`
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
-  (`PATCH /agents/:id/memories/:memoryId`), and `desktop`
+  (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -1294,6 +1294,20 @@ creates is filed under that coworker's Box, as the app last sent it (`PUT /brain
 ### `GET /brain/pages`
 
 `{ "pages": [ { "slug", "title", "type", "hash", "updatedAt", "updatedBy", "tags", "createdBy", "spaceId" } ] }`
+
+### `GET /brain/search`
+
+The search a coworker runs with `brain_search`, by meaning (when the app's `/api/embed` is
+reachable) and by keyword: `?q=<words>`, `limit` 5 by default (1 to 10), `tags` comma-separated
+(a page carrying any of them), `spaceId` for the pages filed under one Box. Each page found brings
+its two best passages, and `related` lists the pages linked to them.
+
+```json
+{
+  "hits": [ { "slug": "refunds", "title": "Refunds", "type": "decision", "passages": [ { "heading": "Policy", "content": "Refunds are granted within 30 days…" } ], "score": 0.03, "tags": ["billing"], "spaceId": null } ],
+  "related": [ { "slug": "support-desk", "title": "Support desk" } ]
+}
+```
 
 ### `GET /brain/pages/:slug`
 

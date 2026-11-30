@@ -142,3 +142,35 @@ describe('filing routes', () => {
         expect((await app.request('/brain/files/meta', json('PUT', { paths: [] }))).status).toBe(400)
     })
 })
+
+describe('search route', () => {
+    type Search = { hits: { slug: string; title: string; type: string; passages: { heading: string; content: string }[]; tags: string[]; spaceId: string | null }[]; related: { slug: string }[] }
+    const search = async (query: string) => app.request(`/brain/search?${query}`)
+
+    it('finds pages by the words of their content, filed or not, and narrows them by tag and Box', async () => {
+        await app.request('/brain/pages/refunds', json('PUT', { title: 'Refunds', type: 'decision', content: '## Policy\n\nRefunds are granted within 30 days, see [[support-desk]].', sources: [], baseHash: null, author: 'user:theo' }))
+        await app.request('/brain/pages/support-desk', json('PUT', { title: 'Support desk', type: 'team', content: 'The support desk answers refunds questions in French and English.', sources: [], baseHash: null, author: 'user:theo' }))
+        await app.request('/brain/pages/refunds/meta', json('PATCH', { tags: ['billing'], spaceId: 'box-support' }))
+
+        const all = (await (await search('q=refunds')).json()) as Search
+        expect(all.hits.map(hit => hit.slug).sort()).toEqual(['refunds', 'support-desk'])
+        expect(all.hits.find(hit => hit.slug === 'refunds')).toMatchObject({ title: 'Refunds', type: 'decision', tags: ['billing'], spaceId: 'box-support' })
+        expect(all.hits.find(hit => hit.slug === 'refunds')?.passages[0].content).toContain('30 days')
+
+        const tagged = (await (await search('q=refunds&tags=Billing,other')).json()) as Search
+        expect(tagged.hits.map(hit => hit.slug)).toEqual(['refunds'])
+        expect(tagged.related.map(page => page.slug)).toEqual(['support-desk'])
+
+        const boxed = (await (await search('q=refunds&spaceId=box-sales')).json()) as Search
+        expect(boxed.hits).toEqual([])
+
+        const one = (await (await search('q=refunds&limit=1')).json()) as Search
+        expect(one.hits).toHaveLength(1)
+    })
+
+    it('rejects an empty query or a limit out of range', async () => {
+        expect((await search('q=')).status).toBe(400)
+        expect((await search('q=%20%20')).status).toBe(400)
+        expect((await search('q=refunds&limit=11')).status).toBe(400)
+    })
+})

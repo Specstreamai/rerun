@@ -95,6 +95,9 @@ export const ENGINE_CAPABILITY_MCP_FILE_SECRETS = 'mcp.file-secrets'
 // `PATCH /agents/:id/memories/:memoryId` rewrites a memory in place, its id, kind and tags kept.
 export const ENGINE_CAPABILITY_MEMORY_UPDATE = 'memories.update'
 
+// `GET /brain/search` searches the Brain by meaning and keyword, the way a coworker's brain_search does.
+export const ENGINE_CAPABILITY_BRAIN_SEARCH = 'brain.search'
+
 // What the last `rerun update` on a box did, as `/health` reports it.
 export const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),

@@ -67,6 +67,31 @@ export const brainPageSchema = brainPageSummarySchema.extend({
 })
 export type BrainPage = z.infer<typeof brainPageSchema>
 
+export const BRAIN_SEARCH_MAX_HITS = 10
+
+// `GET /brain/search`: tags arrive comma-separated in the query string.
+export const brainSearchQuerySchema = z.object({
+    q: z.string().trim().min(1),
+    limit: z.coerce.number().int().min(1).max(BRAIN_SEARCH_MAX_HITS).default(5),
+    tags: z
+        .string()
+        .optional()
+        .transform(raw => (raw ? normalizeBrainTags(raw.split(',')) : [])),
+    spaceId: z.string().min(1).max(64).optional(),
+})
+
+const brainSearchHitSchema = z.object({
+    slug: z.string(),
+    title: z.string(),
+    type: brainPageTypeSchema,
+    passages: z.array(z.object({ heading: z.string(), content: z.string() })),
+    score: z.number(),
+    tags: z.array(z.string()),
+    spaceId: z.string().nullable(),
+})
+export const brainSearchResultSchema = z.object({ hits: z.array(brainSearchHitSchema), related: z.array(brainPageRefSchema) })
+export type BrainSearchResult = z.infer<typeof brainSearchResultSchema>
+
 export const brainRevisionSchema = z.object({
     id: z.string(),
     slug: z.string(),

@@ -3,7 +3,7 @@ title: "Brain"
 description: "Read and write the pages every coworker of the workspace reads."
 ---
 
-The [Brain](/brain) holds what the company is, sells and decides, written once and read by every coworker of the workspace from its next run. These tools read and write its pages. Writing needs a member behind the key: a write is signed in the page history with the name of the member who created it. A key that acts for the workspace still lists, reads and deletes pages.
+The [Brain](/brain) holds what the company is, sells and decides, written once and read by every coworker of the workspace from its next run. These tools read and write its pages. Writing needs a member behind the key: a write is signed in the page history with the name of the member who created it. A key that acts for the workspace still lists, searches, reads and deletes pages.
 
 Like the app, they are open to every member of the workspace. A page filed under a Box the key cannot open reads as filed for everyone.
 
@@ -28,6 +28,44 @@ Lists the pages of the Brain, without their content.
 ```
 
 The types are `company`, `offering`, `market`, `team`, `voice`, `stack` and `priorities` for the cards of the company, and `customer`, `competitor`, `person`, `product`, `decision` and `note` for pages about one thing.
+
+## search_brain
+
+Searches the Brain about a subject, by meaning and by keyword, the way a coworker searches it during a run. Returns the pages that match, best first, each with its two best passages, and in `related` the pages linked to them.
+
+<ParamField body="query" type="string" required>
+  What to look for, in plain words.
+</ParamField>
+
+<ParamField body="limit" type="number">
+  Default `5`, between `1` and `10`.
+</ParamField>
+
+<ParamField body="tags" type="string[]">
+  Only the pages carrying at least one of these tags.
+</ParamField>
+
+<ParamField body="spaceId" type="string">
+  Only the pages filed under this Box. A Box the key cannot open finds nothing.
+</ParamField>
+
+```json Response
+{
+  "hits": [
+    {
+      "slug": "refunds",
+      "title": "Refunds",
+      "type": "decision",
+      "tags": ["billing"],
+      "spaceId": null,
+      "passages": [{ "heading": "Policy", "content": "Refunds are granted within 30 days…" }]
+    }
+  ],
+  "related": [{ "slug": "support-desk", "title": "Support desk" }]
+}
+```
+
+Read a page in full with `get_brain_page`. A machine that has not been updated since this tool shipped answers that it must be updated first: until then, `list_brain_pages` and `get_brain_page` read the Brain.
 
 ## get_brain_page
 
