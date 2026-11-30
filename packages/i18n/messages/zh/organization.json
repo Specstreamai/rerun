@@ -293,6 +293,8 @@
         "docs": "帮助中心",
         "terms": "条款",
         "privacy": "隐私政策",
+        "paymentPage": "付款页面",
+        "paymentPageHint": "您的 Stripe 客户门户，或客户付款的任意页面。",
         "urlInvalid": "请使用完整地址，以 https:// 开头",
         "unsaved": "有未保存的更改",
         "discard": "放弃",
@@ -305,6 +307,7 @@
         "identity": "标识",
         "contact": "联系方式",
         "legal": "法律",
+        "billing": "账单",
         "compare": {
             "light": "浅色",
             "dark": "深色",

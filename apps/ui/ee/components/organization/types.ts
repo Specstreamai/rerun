@@ -54,7 +54,7 @@ type MachineState = OrganizationMachineState | 'stopped'
 
 export type ConsoleMachine = { state: MachineState; disk: { usedMb: number; totalMb: number } | null }
 
-export type BrandFields = { name: string; color: string; supportEmail: string; docsUrl: string; termsUrl: string; privacyUrl: string }
+export type BrandFields = { name: string; color: string; supportEmail: string; docsUrl: string; termsUrl: string; privacyUrl: string; billingUrl: string }
 
 export type DnsRecord = { type: 'CNAME' | 'TXT'; name: string; value: string }
 

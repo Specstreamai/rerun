@@ -293,6 +293,8 @@
         "docs": "Yardım merkezi",
         "terms": "Şartlar",
         "privacy": "Gizlilik politikası",
+        "paymentPage": "Ödeme sayfası",
+        "paymentPageHint": "Stripe müşteri portalınız veya müşterilerinizin ödeme yaptığı herhangi bir sayfa.",
         "urlInvalid": "https:// ile başlayan tam bir adres kullanın",
         "unsaved": "Kaydedilmemiş değişiklikler",
         "discard": "Vazgeç",
@@ -305,6 +307,7 @@
         "identity": "Kimlik",
         "contact": "İletişim",
         "legal": "Yasal",
+        "billing": "Faturalandırma",
         "compare": {
             "light": "Açık",
             "dark": "Koyu",

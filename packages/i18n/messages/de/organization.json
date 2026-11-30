@@ -293,6 +293,8 @@
         "docs": "Hilfecenter",
         "terms": "Nutzungsbedingungen",
         "privacy": "Datenschutzerklärung",
+        "paymentPage": "Zahlungsseite",
+        "paymentPageHint": "Dein Stripe-Kundenportal oder jede Seite, auf der deine Kunden bezahlen.",
         "urlInvalid": "Gib eine vollständige Adresse mit https:// ein",
         "unsaved": "Nicht gespeicherte Änderungen",
         "discard": "Verwerfen",
@@ -305,6 +307,7 @@
         "identity": "Identität",
         "contact": "Kontakt",
         "legal": "Rechtliches",
+        "billing": "Abrechnung",
         "compare": {
             "light": "Hell",
             "dark": "Dunkel",

@@ -124,7 +124,7 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
                         }
                     />
                     <BrandCompare brand={draftBrand} />
-                    <form id={FORM_ID} onSubmit={save} className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-3">
+                    <form id={FORM_ID} onSubmit={save} className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-2">
                         <Section title={t('identity')}>
                             <fieldset disabled={blocked} className="space-y-5 pt-4">
                                 <Field label={t('icon')} helperText={t('iconHint')} error={iconProblem ? t(`iconProblems.${iconProblem.kind}`, { width: iconProblem.width, height: iconProblem.height }) : undefined}>
@@ -173,6 +173,11 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
                                 <LinkField name="privacyUrl" label={t('privacy')} value={draft.privacyUrl} error={problemText('privacyUrl')} onChange={value => set('privacyUrl', value)} />
                             </fieldset>
                         </Section>
+                        <Section title={t('billing')}>
+                            <fieldset disabled={blocked} className="space-y-5 pt-4">
+                                <LinkField name="billingUrl" label={t('paymentPage')} hint={t('paymentPageHint')} value={draft.billingUrl} error={problemText('billingUrl')} onChange={value => set('billingUrl', value)} />
+                            </fieldset>
+                        </Section>
                     </form>
                 </div>
             </Page>
@@ -181,9 +186,9 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
     )
 }
 
-function LinkField({ name, label, value, error, onChange }: { name: keyof BrandFields; label: string; value: string; error?: string; onChange: (value: string) => void }) {
+function LinkField({ name, label, hint, value, error, onChange }: { name: keyof BrandFields; label: string; hint?: string; value: string; error?: string; onChange: (value: string) => void }) {
     return (
-        <Field label={label} optional htmlFor={`brand-${name}`} error={error}>
+        <Field label={label} optional htmlFor={`brand-${name}`} helperText={hint} error={error}>
             <Input id={`brand-${name}`} inputMode="url" placeholder="https://" value={value} aria-invalid={!!error || undefined} onChange={event => onChange(event.target.value)} />
         </Field>
     )
@@ -293,13 +298,14 @@ export function BrandSkeleton() {
         { title: t('identity'), fields: [t('icon'), t('name'), t('color')] },
         { title: t('contact'), fields: [t('support'), t('docs')] },
         { title: t('legal'), fields: [t('terms'), t('privacy')] },
+        { title: t('billing'), fields: [t('paymentPage')] },
     ]
     return (
         <Page>
             <div className="space-y-10">
                 <Heading title={t('title')} actions={<Skeleton className="h-9 w-16 rounded-lg" />} />
                 <Skeleton className="aspect-[1.9] w-full rounded-xl" />
-                <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-3">
+                <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-2">
                     {sections.map(({ title, fields }) => (
                         <Section key={title} title={title}>
                             <div className="space-y-5 pt-4">

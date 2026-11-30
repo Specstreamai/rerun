@@ -27,6 +27,7 @@ function brandSettingsOf(organization: OrganizationRow): OrganizationBrandSettin
             docsUrl: organization.docs_url ?? '',
             termsUrl: organization.terms_url ?? '',
             privacyUrl: organization.privacy_url ?? '',
+            billingUrl: organization.billing_url ?? '',
         },
         iconUrl: organization.icon_url,
     }
@@ -40,7 +41,7 @@ export async function loadOrganizationBrandSettings({ supabase, organization }: 
 
 function fieldsOf(formData: FormData): BrandFields {
     const text = (key: keyof BrandFields) => String(formData.get(key) ?? '').trim()
-    return { name: text('name'), color: text('color'), supportEmail: text('supportEmail'), docsUrl: text('docsUrl'), termsUrl: text('termsUrl'), privacyUrl: text('privacyUrl') }
+    return { name: text('name'), color: text('color'), supportEmail: text('supportEmail'), docsUrl: text('docsUrl'), termsUrl: text('termsUrl'), privacyUrl: text('privacyUrl'), billingUrl: text('billingUrl') }
 }
 
 // The fields of the page, and `icon` when another one was picked.
@@ -59,6 +60,7 @@ export async function updateOrganizationBrand({ supabase, organization }: Organi
             docs_url: fields.docsUrl || null,
             terms_url: fields.termsUrl || null,
             privacy_url: fields.privacyUrl || null,
+            billing_url: fields.billingUrl || null,
             ...(iconUrl ? { icon_url: iconUrl } : {}),
         })
         .eq('id', organization.id)

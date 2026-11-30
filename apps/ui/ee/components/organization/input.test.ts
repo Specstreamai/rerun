@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { brandProblems, iconProblem, isHttpsUrl, readCredits, readHostname, wholeCredits } from './input'
 import type { BrandFields } from './types'
 
-const FIELDS: BrandFields = { name: 'Nordlys', color: '#1668e3', supportEmail: 'help@nordlys.agency', docsUrl: 'https://help.nordlys.agency', termsUrl: '', privacyUrl: '' }
+const FIELDS: BrandFields = { name: 'Nordlys', color: '#1668e3', supportEmail: 'help@nordlys.agency', docsUrl: 'https://help.nordlys.agency', termsUrl: '', privacyUrl: '', billingUrl: 'https://billing.stripe.com/p/login/nordlys' }
 
 describe('readCredits', () => {
     it('reads whole credits through whatever separates the digits', () => {
@@ -47,7 +47,7 @@ describe('readHostname', () => {
 describe('brandProblems', () => {
     it('accepts a complete brand and one with only a name', () => {
         expect(brandProblems(FIELDS)).toEqual({})
-        expect(brandProblems({ name: 'A', color: '', supportEmail: '', docsUrl: '', termsUrl: '', privacyUrl: '' })).toEqual({})
+        expect(brandProblems({ name: 'A', color: '', supportEmail: '', docsUrl: '', termsUrl: '', privacyUrl: '', billingUrl: '' })).toEqual({})
     })
 
     it.each(['', '   ', 'x'.repeat(41), 'Nord{lys}', 'Nord<lys', 'Nord#1', 'a|b'])('refuses the name %j', name => {
@@ -55,7 +55,7 @@ describe('brandProblems', () => {
     })
 
     it('refuses a half typed color, email and address', () => {
-        expect(brandProblems({ ...FIELDS, color: '#12', supportEmail: 'help@', docsUrl: 'http://help.com', termsUrl: 'help.com', privacyUrl: 'javascript:alert(1)' })).toEqual({ color: 'colorInvalid', supportEmail: 'emailInvalid', docsUrl: 'urlInvalid', termsUrl: 'urlInvalid', privacyUrl: 'urlInvalid' })
+        expect(brandProblems({ ...FIELDS, color: '#12', supportEmail: 'help@', docsUrl: 'http://help.com', termsUrl: 'help.com', privacyUrl: 'javascript:alert(1)', billingUrl: 'http://pay.com' })).toEqual({ color: 'colorInvalid', supportEmail: 'emailInvalid', docsUrl: 'urlInvalid', termsUrl: 'urlInvalid', privacyUrl: 'urlInvalid', billingUrl: 'urlInvalid' })
     })
 
     it('only takes https', () => {

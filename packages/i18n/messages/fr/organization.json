@@ -293,6 +293,8 @@
         "docs": "Centre d’aide",
         "terms": "Conditions",
         "privacy": "Politique de confidentialité",
+        "paymentPage": "Page de paiement",
+        "paymentPageHint": "Votre portail client Stripe, ou toute page où vos clients vous paient.",
         "urlInvalid": "Utilisez une adresse complète, en https://",
         "unsaved": "Modifications non enregistrées",
         "discard": "Annuler",
@@ -305,6 +307,7 @@
         "identity": "Identité",
         "contact": "Contact",
         "legal": "Mentions légales",
+        "billing": "Facturation",
         "compare": {
             "light": "Clair",
             "dark": "Sombre",

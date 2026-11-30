@@ -701,7 +701,7 @@ describe('TeamView', () => {
 })
 
 describe('BrandView', () => {
-    const FIELDS: BrandFields = { name: 'Nordlys', color: '#1668e3', supportEmail: '', docsUrl: '', termsUrl: '', privacyUrl: '' }
+    const FIELDS: BrandFields = { name: 'Nordlys', color: '#1668e3', supportEmail: '', docsUrl: '', termsUrl: '', privacyUrl: '', billingUrl: '' }
     const bar = () => document.body.textContent?.includes('Unsaved changes')
     const view = (onSave = vi.fn(ok), block: 'ownerOnly' | null = null) => (
         <>
@@ -760,6 +760,17 @@ describe('BrandView', () => {
         await type('#brand-color', '#16E')
         await submit()
         expect(onSave).toHaveBeenCalledWith({ ...FIELDS, color: '#1166ee' }, null)
+    })
+
+    it('takes the payment page of the agency, over https only', async () => {
+        const onSave = vi.fn(ok)
+        await render(view(onSave))
+        expect(document.body.textContent).toContain('Payment page')
+        await type('#brand-billingUrl', 'http://billing.stripe.com/p/login/nordlys')
+        expect(button('Save').disabled).toBe(true)
+        await type('#brand-billingUrl', 'https://billing.stripe.com/p/login/nordlys')
+        await submit()
+        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, billingUrl: 'https://billing.stripe.com/p/login/nordlys' }, null)
     })
 
     it('says when a color is kept off the signals', async () => {

@@ -53,7 +53,7 @@ export function brandProblems(fields: BrandFields): Partial<Record<keyof BrandFi
     if (!name || name.length > BRAND_NAME_MAX || /[{}<>#|\p{Cc}]/u.test(name)) problems.name = 'nameInvalid'
     if (fields.color && !normalizeHex(fields.color)) problems.color = 'colorInvalid'
     if (fields.supportEmail && !isEmail(fields.supportEmail.trim())) problems.supportEmail = 'emailInvalid'
-    for (const key of ['docsUrl', 'termsUrl', 'privacyUrl'] as const) if (fields[key] && !isHttpsUrl(fields[key].trim())) problems[key] = 'urlInvalid'
+    for (const key of ['docsUrl', 'termsUrl', 'privacyUrl', 'billingUrl'] as const) if (fields[key] && !isHttpsUrl(fields[key].trim())) problems[key] = 'urlInvalid'
     return problems
 }
 

@@ -293,6 +293,8 @@
         "docs": "說明中心",
         "terms": "服務條款",
         "privacy": "隱私權政策",
+        "paymentPage": "付款頁面",
+        "paymentPageHint": "您的 Stripe 客戶入口網站，或客戶付款的任何頁面。",
         "urlInvalid": "請使用完整網址，以 https:// 開頭",
         "unsaved": "有未儲存的變更",
         "discard": "捨棄",
@@ -305,6 +307,7 @@
         "identity": "識別",
         "contact": "聯絡方式",
         "legal": "法律資訊",
+        "billing": "帳務",
         "compare": {
             "light": "淺色",
             "dark": "深色",

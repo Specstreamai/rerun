@@ -327,7 +327,7 @@ export async function loadOrganizationBrandAction(): Promise<Result<Organization
     }
 }
 
-// name, color, supportEmail, docsUrl, termsUrl, privacyUrl, and `icon` when another one was picked.
+// name, color, supportEmail, docsUrl, termsUrl, privacyUrl, billingUrl, and `icon` when another one was picked.
 export async function updateOrganizationBrandAction(formData: FormData): Promise<Result> {
     try {
         const ctx = await requireActiveOrganization('owner')
