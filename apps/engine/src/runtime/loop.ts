@@ -54,6 +54,7 @@ import { refreshBrand } from '../brand/brand.js'
 import { starterOf } from './run-starter.js'
 import { offersTeamRequests, runsReadOnly, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from './context.js'
 import { partialResultsNote } from './partial-results.js'
+import { memoryNoteForTurn, workOomKills } from './resources/monitor.js'
 import { stoppedTurn } from './stopped-turn.js'
 import { streamedTurn } from './streamed-turn.js'
 import { registerRunAbort, setRunCancel, setRunProgress, unregisterRunAbort } from './run-control.js'
@@ -319,6 +320,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const skillProposals: SkillProposalNotice[] = []
     const streamed = streamedTurn()
     setRunProgress(run.id, () => streamed.messages())
+    const oomKillsAtStart = workOomKills()
 
     // The CLI process owns the bridged MCP server that calls back into `tools`, so it goes down
     // first. Codex's own token refresh only lands in auth.json once it has exited, hence the sync
@@ -470,6 +472,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             await failRun(agent.id, run.id, errorMessage).catch(() => {})
             outcome = { kind: 'error', error: errorMessage, errorCode }
         }
+        const memoryNote = memoryNoteForTurn(provider, oomKillsAtStart)
+        if (memoryNote) await appendMessage(agent.id, sessionId, { role: 'assistant', content: memoryNote }).catch(() => {})
         resolveStored()
 
         await setAgentStatus(agent.id, 'idle').catch(() => {})

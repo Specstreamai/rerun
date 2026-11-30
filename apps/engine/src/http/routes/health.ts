@@ -10,6 +10,7 @@ import { readDataVersion } from '../../datadir/version.js'
 import { desktopAvailable, desktopViewerCount } from '../../desktop/session.js'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { liveConnectionCount } from '../../remote/registry.js'
+import { machineResources } from '../../runtime/resources/monitor.js'
 
 export const healthRoutes = new Hono()
 
@@ -55,5 +56,6 @@ healthRoutes.get('/health', c =>
         lastUpdate: readLastUpdate(),
         dataVersion: readDataVersion(),
         dataVersionTarget: DATA_DIR_VERSION,
+        ...(machineResources() ? { resources: machineResources() } : {}),
     }),
 )

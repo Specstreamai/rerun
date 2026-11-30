@@ -5,6 +5,9 @@ import { resolve } from 'node:path'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-shell-'))
 
 const { describe, expect, it, vi } = await import('vitest')
+const oomKills = vi.hoisted(() => ({ value: null as number | null }))
+vi.mock('../../runtime/resources/monitor.js', () => ({ workOomKills: () => oomKills.value }))
+vi.mock('../../runtime/resources/cgroups.js', () => ({ activeWorkCgroup: () => (oomKills.value === null ? null : { memoryMax: 6.75 * 1024 ** 3 }) }))
 const { HostBreaker, BLOCKED_SOURCE_PREFIX } = await import('../host-breaker.js')
 const { shellTools } = await import('./shell.js')
 
@@ -23,6 +26,28 @@ function failure(code: number, stderr: string): Error {
 }
 
 describe('shell_exec', () => {
+    it('tells the coworker its command was stopped because the memory of the machine was full', async () => {
+        oomKills.value = 4
+        const run = vi.fn(async () => {
+            oomKills.value = 5
+            throw Object.assign(new Error('Command failed: python3 big.py'), { code: null, stdout: '', stderr: '', killed: false, signal: 'SIGKILL' })
+        })
+        const text = await exec(ctxWith(), run, 'python3 big.py')
+        expect(text).toMatch(/^Command stopped: the memory of the machine is full \(limit 6\.8 GB\)\. Free some memory/)
+        oomKills.value = null
+    })
+
+    it('leaves a SIGKILL nobody gave for memory as a plain failure', async () => {
+        oomKills.value = 4
+        const run = vi.fn(async () => {
+            throw Object.assign(new Error('Command failed: kill -9 $$'), { code: 137, stdout: '', stderr: '', killed: false, signal: null })
+        })
+        const text = await exec(ctxWith(), run, 'kill -9 $$')
+        expect(text).toMatch(/^Command failed: /)
+        expect(text).not.toContain('memory')
+        oomKills.value = null
+    })
+
     it('closes a host whose curl keeps answering 403 even though curl exits 0', async () => {
         const run = vi.fn(async () => ({ stdout: 'HTTP/2 403 \ncontent-type: text/html\n', stderr: '' }))
         const ctx = ctxWith()

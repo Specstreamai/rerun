@@ -137,10 +137,13 @@ vi.mock('patchright', () => ({
     },
 }))
 
+const memory = vi.hoisted(() => ({ full: false }))
+vi.mock('../../runtime/resources/monitor.js', () => ({ memoryIsFull: () => memory.full }))
+
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { HostBreaker, BLOCKED_SOURCE_PREFIX } = await import('../host-breaker.js')
 const { browserProfileDir, workspaceDir } = await import('../../config/paths.js')
-const { browserTools, launchContext, publicRequestsOnly } = await import('./browser.js')
+const { browserTools, launchContext, MEMORY_FULL_BROWSER, publicRequestsOnly } = await import('./browser.js')
 const { chromium } = await import('patchright')
 
 const agentId = 'browsing-agent'
@@ -249,10 +252,22 @@ describe('browser_navigate', () => {
         expect(pw.displayReleases).toBe(1)
     })
 
+    it('opens no new browser while the memory of the machine is full, and says what to do instead', async () => {
+        memory.full = true
+        try {
+            expect(await navigate(ctxWith(), { url: 'https://example.com/' })).toBe(MEMORY_FULL_BROWSER)
+            expect(pw.launches).toHaveLength(0)
+        } finally {
+            memory.full = false
+        }
+    })
+
     it('falls back to headless without a display', async () => {
         await navigate(ctxWith(), { url: 'https://example.com/' })
         expect(pw.launches[0].options).toMatchObject({ channel: 'chromium', headless: true })
-        expect(pw.launches[0].options).not.toHaveProperty('env')
+        expect(pw.launches[0].options.env).not.toHaveProperty('DISPLAY')
+        // The resource monitor reads whose browser holds the memory from its environment.
+        expect(pw.launches[0].options.env).toMatchObject({ RERUN_AGENT_ID: expect.any(String) })
     })
 
     it('blocks images, media and fonts unless a screenshot is wanted', async () => {

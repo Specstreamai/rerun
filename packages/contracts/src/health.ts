@@ -2,6 +2,27 @@ import { z } from 'zod'
 
 // `capabilities` stays optional with an empty default: Boxes self-update on their own schedule, so
 // the UI keeps talking to engines that predate any given feature and has to detect them, not assume.
+export const RESOURCE_STATES = ['ok', 'tight', 'full'] as const
+export type ResourceState = (typeof RESOURCE_STATES)[number]
+
+const resourceStateSchema = z.enum(RESOURCE_STATES)
+
+// The coworkers holding the most memory, read off the processes they started (shell, CLIs, browsers).
+export const resourceTopConsumerSchema = z.object({ agentId: z.string(), memoryMb: z.number(), processes: z.number(), browserProcesses: z.number() })
+export type ResourceTopConsumer = z.infer<typeof resourceTopConsumerSchema>
+
+// What the machine has left, as the engine last sampled it. `isolated` says the coworkers' processes
+// run in their own cgroup, under a memory ceiling that leaves the engine room (`limitMb`).
+export const machineResourcesSchema = z.object({
+    sampledAt: z.string(),
+    isolated: z.boolean(),
+    memory: z.object({ state: resourceStateSchema, usedMb: z.number(), limitMb: z.number(), availableMb: z.number(), pressure: z.number().nullable(), oomKills: z.number() }),
+    cpu: z.object({ state: resourceStateSchema, pressure: z.number() }),
+    disk: z.object({ state: resourceStateSchema, freeMb: z.number().nullable(), totalMb: z.number().nullable(), cleanedMb: z.number().optional() }),
+    top: z.array(resourceTopConsumerSchema),
+})
+export type MachineResources = z.infer<typeof machineResourcesSchema>
+
 export const healthSchema = z.object({
     status: z.string(),
     activeAgents: z.number(),
@@ -9,6 +30,8 @@ export const healthSchema = z.object({
     // The data-dir migration ladder: where the folder is, and where this build takes it.
     dataVersion: z.number().optional(),
     dataVersionTarget: z.number().optional(),
+    // Absent on an engine that predates the resource monitor, or that cannot read its machine.
+    resources: machineResourcesSchema.optional(),
 })
 export type Health = z.infer<typeof healthSchema>
 

@@ -29,7 +29,8 @@ export function agentProcessEnv(agent: VariableHolder, { vault = true }: { vault
     const cwd = workspaceDir(agent.id)
     mkdirSync(cwd, { recursive: true })
     mkdirSync(agentDataDir(agent.id), { recursive: true })
-    const env: Record<string, string> = { ...COWORKER_DEFAULTS, ...(vault ? agentVariables(agent) : agent.env), RERUN_AGENT_DB: agentDataDbPath(agent.id), RERUN_WORKSPACE: cwd }
+    // RERUN_AGENT_ID lets the resource monitor tell whose process holds the memory.
+    const env: Record<string, string> = { ...COWORKER_DEFAULTS, ...(vault ? agentVariables(agent) : agent.env), RERUN_AGENT_DB: agentDataDbPath(agent.id), RERUN_WORKSPACE: cwd, RERUN_AGENT_ID: agent.id }
     if (agent.config.tools.sharedDb) {
         mkdirSync(sharedDbDir(), { recursive: true })
         env.RERUN_SHARED_DB = sharedDbPath()

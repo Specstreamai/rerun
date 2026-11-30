@@ -1,0 +1,199 @@
+import { readdirSync, readFileSync, statfsSync } from 'node:fs'
+import { join } from 'node:path'
+import type { MachineResources, ResourceState, ResourceTopConsumer } from '@rerun/contracts'
+import { dataDir } from '../../config/paths.js'
+import { logger } from '../../lib/logger.js'
+import { activeWorkCgroup, type WorkCgroup } from './cgroups.js'
+
+// What the machine has left, sampled every few seconds and kept in memory: /health answers from the
+// last sample and never measures anything itself, so a saturated machine still answers at once.
+
+export const SAMPLE_INTERVAL_MS = 5000
+
+const MIB = 1024 ** 2
+
+// Each state is entered at its threshold and left only once the measure is back under it by a margin,
+// so a machine hovering on a line does not flicker between two states.
+type Thresholds = { tight: number; full: number; margin: number }
+
+// Share of the memory the coworkers may use (work/memory.max, or the machine without the split).
+export const MEMORY_SHARE: Thresholds = { tight: 0.85, full: 0.95, margin: 0.05 }
+// PSI cpu `some avg10`: the share of the last 10 s some task waited for a processor.
+export const CPU_PRESSURE: Thresholds = { tight: 60, full: 90, margin: 15 }
+// Free bytes of the data-dir's filesystem: lower is worse.
+export const DISK_FREE_BYTES = { tight: 2 * 1024 ** 3, full: 500 * MIB, margin: 256 * MIB }
+
+export function nextState(previous: ResourceState, value: number, { tight, full, margin }: Thresholds): ResourceState {
+    if (value >= full) return 'full'
+    if (previous === 'full' && value >= full - margin) return 'full'
+    if (value >= tight) return 'tight'
+    if (previous !== 'ok' && value >= tight - margin) return 'tight'
+    return 'ok'
+}
+
+export function nextDiskState(previous: ResourceState, freeBytes: number): ResourceState {
+    const { tight, full, margin } = DISK_FREE_BYTES
+    if (freeBytes <= full) return 'full'
+    if (previous === 'full' && freeBytes <= full + margin) return 'full'
+    if (freeBytes <= tight) return 'tight'
+    if (previous !== 'ok' && freeBytes <= tight + margin) return 'tight'
+    return 'ok'
+}
+
+export type ProcSource = {
+    read: (path: string) => string | null
+    pids: (cgroup: WorkCgroup | null) => number[]
+    statfs: (path: string) => { freeBytes: number; totalBytes: number } | null
+}
+
+const readOrNull = (path: string): string | null => {
+    try {
+        return readFileSync(path, 'utf8')
+    } catch {
+        return null
+    }
+}
+
+export const procSource: ProcSource = {
+    read: readOrNull,
+    pids: cgroup =>
+        cgroup
+            ? (readOrNull(join(cgroup.work, 'cgroup.procs')) ?? '').split('\n').map(Number).filter(pid => pid > 0)
+            : readdirSync('/proc')
+                  .filter(name => /^\d+$/.test(name))
+                  .map(Number),
+    statfs: path => {
+        try {
+            const stats = statfsSync(path)
+            return { freeBytes: Number(stats.bavail) * Number(stats.bsize), totalBytes: Number(stats.blocks) * Number(stats.bsize) }
+        } catch {
+            return null
+        }
+    },
+}
+
+export function meminfoKb(meminfo: string | null, key: string): number | null {
+    const match = meminfo?.match(new RegExp(`^${key}:\\s+(\\d+) kB`, 'm'))
+    return match ? Number(match[1]) : null
+}
+
+export function pressureAvg10(pressure: string | null): number | null {
+    const match = pressure?.match(/^some avg10=([\d.]+)/m)
+    return match ? Number(match[1]) : null
+}
+
+export function oomKills(events: string | null): number {
+    return Number(events?.match(/^oom_kill (\d+)/m)?.[1] ?? 0)
+}
+
+const environVar = (environ: string | null, name: string): string | null => environ?.split('\0').find(entry => entry.startsWith(`${name}=`))?.slice(name.length + 1) ?? null
+
+// A process belongs to the coworker whose id the engine put in its environment (agentProcessEnv, the
+// browsers): its resident memory is counted for it. Shared pages count twice: an order, not a bill.
+const environCache = new Map<number, string | null>()
+
+export function topConsumers(source: ProcSource, cgroup: WorkCgroup | null, limit = 5): ResourceTopConsumer[] {
+    const byAgent = new Map<string, { processes: number; browsers: number; rssKb: number }>()
+    const seen = new Set<number>()
+    for (const pid of source.pids(cgroup)) {
+        seen.add(pid)
+        if (!environCache.has(pid)) environCache.set(pid, environVar(source.read(`/proc/${pid}/environ`), 'RERUN_AGENT_ID'))
+        const agentId = environCache.get(pid)
+        if (!agentId) continue
+        const rssKb = Number(source.read(`/proc/${pid}/status`)?.match(/^VmRSS:\s+(\d+) kB/m)?.[1] ?? 0)
+        const browser = /chrom/i.test(source.read(`/proc/${pid}/comm`) ?? '')
+        const entry = byAgent.get(agentId) ?? { processes: 0, browsers: 0, rssKb: 0 }
+        entry.processes += 1
+        if (browser) entry.browsers += 1
+        entry.rssKb += rssKb
+        byAgent.set(agentId, entry)
+    }
+    for (const pid of environCache.keys()) if (!seen.has(pid)) environCache.delete(pid)
+    return [...byAgent]
+        .map(([agentId, entry]) => ({ agentId, memoryMb: Math.round(entry.rssKb / 1024), processes: entry.processes, browserProcesses: entry.browsers }))
+        .sort((a, b) => b.memoryMb - a.memoryMb)
+        .slice(0, limit)
+}
+
+type Previous = { memory: ResourceState; cpu: ResourceState; disk: ResourceState }
+
+export function sampleResources(previous: Previous, source: ProcSource = procSource, cgroup: WorkCgroup | null = activeWorkCgroup(), now: Date = new Date()): MachineResources {
+    const meminfo = source.read('/proc/meminfo')
+    const totalMb = Math.round((meminfoKb(meminfo, 'MemTotal') ?? 0) / 1024)
+    const availableMb = Math.round((meminfoKb(meminfo, 'MemAvailable') ?? 0) / 1024)
+    const workUsed = cgroup ? Number(source.read(join(cgroup.work, 'memory.current'))) : NaN
+    const usedMb = Number.isFinite(workUsed) ? Math.round(workUsed / MIB) : Math.max(0, totalMb - availableMb)
+    const limitMb = cgroup ? Math.round(cgroup.memoryMax / MIB) : totalMb
+    const memoryShare = limitMb > 0 ? usedMb / limitMb : 0
+    const memoryPressure = pressureAvg10(source.read('/proc/pressure/memory'))
+    const cpuPressure = pressureAvg10(source.read('/proc/pressure/cpu')) ?? 0
+    const disk = source.statfs(dataDir())
+
+    return {
+        sampledAt: now.toISOString(),
+        isolated: cgroup !== null,
+        memory: {
+            state: nextState(previous.memory, memoryShare, MEMORY_SHARE),
+            usedMb,
+            limitMb,
+            availableMb,
+            pressure: memoryPressure,
+            oomKills: cgroup ? oomKills(source.read(join(cgroup.work, 'memory.events'))) : 0,
+        },
+        cpu: { state: nextState(previous.cpu, cpuPressure, CPU_PRESSURE), pressure: cpuPressure },
+        disk: disk
+            ? { state: nextDiskState(previous.disk, disk.freeBytes), freeMb: Math.round(disk.freeBytes / MIB), totalMb: Math.round(disk.totalBytes / MIB) }
+            : { state: previous.disk, freeMb: null, totalMb: null },
+        top: topConsumers(source, cgroup),
+    }
+}
+
+let latest: MachineResources | null = null
+
+// The last sample, null until the first one or on a machine the engine cannot read (macOS in dev).
+export function machineResources(): MachineResources | null {
+    return latest
+}
+
+export function memoryIsFull(): boolean {
+    return latest?.memory.state === 'full'
+}
+
+// How many commands the kernel killed for memory in work/ so far: read fresh, a command compares it
+// before and after it ran.
+export function workOomKills(cgroup: WorkCgroup | null = activeWorkCgroup(), source: ProcSource = procSource): number | null {
+    return cgroup ? oomKills(source.read(join(cgroup.work, 'memory.events'))) : null
+}
+
+export function startResourceMonitor(source: ProcSource = procSource): () => void {
+    if (source.read('/proc/meminfo') === null) return () => {}
+    const sample = () => {
+        try {
+            const previous: Previous = latest ? { memory: latest.memory.state, cpu: latest.cpu.state, disk: latest.disk.state } : { memory: 'ok', cpu: 'ok', disk: 'ok' }
+            const next = sampleResources(previous, source)
+            for (const kind of ['memory', 'cpu', 'disk'] as const) {
+                if (latest && next[kind].state !== latest[kind].state) logger.warn({ kind, from: latest[kind].state, to: next[kind].state }, 'machine resource state changed')
+            }
+            latest = next
+        } catch (err) {
+            logger.warn({ err: String(err) }, 'resource sample failed')
+        }
+    }
+    sample()
+    const timer = setInterval(sample, SAMPLE_INTERVAL_MS)
+    timer.unref()
+    return () => clearInterval(timer)
+}
+
+// The subscription CLIs run their commands in a shell of their own: a command the kernel kills there
+// only prints "Killed". The engine says why once the turn ends.
+const CLI_SHELL_PROVIDERS = new Set(['claude', 'codex', 'opencode', 'grok'])
+
+export function memoryNoteForTurn(provider: string, oomKillsAtStart: number | null, cgroup: WorkCgroup | null = activeWorkCgroup(), source: ProcSource = procSource): string | null {
+    if (oomKillsAtStart === null || !CLI_SHELL_PROVIDERS.has(provider)) return null
+    const killed = (workOomKills(cgroup, source) ?? 0) - oomKillsAtStart
+    if (killed <= 0) return null
+    const limit = cgroup ? ` (limit ${(cgroup.memoryMax / 1024 ** 3).toFixed(1)} GB)` : ''
+    const what = killed === 1 ? 'a command' : `${killed} commands`
+    return `The memory of the machine filled up during this turn and the system stopped ${what}${limit}. A command that printed "Killed" was stopped for that reason: free some memory or split the work before running it again.`
+}

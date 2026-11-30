@@ -31,9 +31,11 @@ import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
 import { settleLastUpdateOnBoot } from '../../runtime/last-update.js'
 import { dropPreviousReleaseOnceSettled } from '../../runtime/previous-release.js'
 import { enableWorkCgroup } from '../../runtime/resources/cgroups.js'
+import { startResourceMonitor } from '../../runtime/resources/monitor.js'
 
 export async function runCommand(): Promise<void> {
     enableWorkCgroup()
+    startResourceMonitor()
     loadPairingIdentity()
     await prepareDataDir()
     const lastUpdate = settleLastUpdateOnBoot()

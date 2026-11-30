@@ -9,6 +9,7 @@ import { detectBotWall, type BotWall } from '../bot-wall.js'
 import { holdDisplay, type DisplayHold } from '../virtual-display.js'
 import { offersTakeover } from './hitl.js'
 import { browserProfileDir } from '../../config/paths.js'
+import { memoryIsFull } from '../../runtime/resources/monitor.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { withKeyedLock } from '../../lib/lock.js'
 import { NonPublicHostError, isHttpUrl, resolvesToPublicAddresses } from '../../lib/public-fetch.js'
@@ -125,8 +126,8 @@ export async function launchContext(profileDir: string, display: string | null, 
     const options: LaunchOptions = {
         channel: 'chromium',
         headless: !display,
-        ...(display ? { env: { ...process.env, DISPLAY: display } } : {}),
         ...extra,
+        env: { ...process.env, ...(display ? { DISPLAY: display } : {}), ...extra.env },
         args: [SOFTWARE_WEBGL_ARG, ...(extra.args ?? [])],
     }
     await mkdir(profileDir, { recursive: true })
@@ -252,6 +253,8 @@ async function readInOpenBrowser(ctx: RunContext, context: BrowserContext, visit
     }
 }
 
+export const MEMORY_FULL_BROWSER = 'No browser opened: the memory of the machine is full. Use web_fetch for this page, or wait for a running command or another browser to finish, then try again.'
+
 export function browserTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const breaker = ctx.hostBreaker ?? new HostBreaker()
@@ -286,12 +289,14 @@ export function browserTools(ctx: RunContext): ToolSet {
                             release()
                         }
                     }
+                    // A new browser on a machine whose memory is full would be the first thing the kernel kills.
+                    if (memoryIsFull()) return { text: MEMORY_FULL_BROWSER, failed: null }
                     return withKeyedLock(`browser:${id}`, async (): Promise<HostAttempt> => {
                         let context: BrowserContext | undefined
                         let screen: DisplayHold | undefined
                         try {
                             screen = await holdDisplay(id)
-                            context = await launchContext(browserProfileDir(id), screen.display, {}, { blockHeavyResources: !visit.screenshotPath })
+                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id } }, { blockHeavyResources: !visit.screenshotPath })
                             return await readPage(ctx, context.pages()[0] ?? (await context.newPage()), visit)
                         } catch (e) {
                             return navigationFailed(e)

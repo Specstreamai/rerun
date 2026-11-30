@@ -270,6 +270,12 @@ ever killing it.
 Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the engine logs
 `coworker processes share the engine cgroup` once and runs as before.
 
+Every 5 s the engine samples what the machine has left (memory, processor pressure, the free space
+of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`). A shell
+command the kernel kills for memory tells the coworker so, a turn on a subscription CLI during which
+the kernel killed a command ends on a note saying why, and no new browser opens while the memory is
+full.
+
 ### Securing a public deployment
 
 - **API key.** Always set `RERUN_API_KEY` (a paired server generates its own): without it the API is open.
