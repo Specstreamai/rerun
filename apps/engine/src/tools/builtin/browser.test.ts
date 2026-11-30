@@ -340,6 +340,22 @@ describe('browser_navigate', () => {
         })
     })
 
+    // A box has no GPU, and a Chromium window no longer falls back to software WebGL on its own: Figma
+    // answered "WebGL is unsupported" in the coworker's browser (RER-514).
+    describe('WebGL', () => {
+        const argsOfLastLaunch = () => pw.launches.at(-1)?.options.args
+
+        it('asks for software WebGL in a browser the coworker reads with', async () => {
+            await navigate(ctxWith(), { url: 'https://example.com/' })
+            expect(argsOfLastLaunch()).toContain('--enable-unsafe-swiftshader')
+        })
+
+        it('keeps it next to the options of the window a person shares', async () => {
+            await launchContext('some-profile', ':9', { viewport: null, args: ['--start-maximized'] })
+            expect(argsOfLastLaunch()).toEqual(['--enable-unsafe-swiftshader', '--start-maximized'])
+        })
+    })
+
     it('caps the text at 50k characters', async () => {
         pw.page.views = showing('z'.repeat(80_000))
         const out = await navigate(ctxWith(), { url: 'https://example.com/' })

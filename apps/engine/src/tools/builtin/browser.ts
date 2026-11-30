@@ -30,6 +30,9 @@ const PROFILE_LOCK_FILES = ['SingletonLock', 'SingletonCookie', 'SingletonSocket
 // agent's profile by tens of MB on boxes whose disk is already short.
 const PROFILE_CACHE_DIRS = ['Default/Cache', 'Default/Code Cache', 'Default/GPUCache', 'Default/DawnWebGPUCache', 'Default/DawnGraphiteCache', 'Default/Service Worker/CacheStorage', 'BrowserMetrics']
 const PROFILE_IN_USE = /ProcessSingleton|profile appears to be in use/i
+// A Chromium window no longer falls back to software WebGL by itself (headless still does), and patchright
+// adds this switch on macOS only: on a box without a GPU, Figma and every WebGL app refused to open (RER-514).
+const SOFTWARE_WEBGL_ARG = '--enable-unsafe-swiftshader'
 
 const CONSENT_SELECTORS = [
     '#L2AGLb',
@@ -101,6 +104,7 @@ export async function launchContext(profileDir: string, display: string | null, 
         headless: !display,
         ...(display ? { env: { ...process.env, DISPLAY: display } } : {}),
         ...extra,
+        args: [SOFTWARE_WEBGL_ARG, ...(extra.args ?? [])],
     }
     await mkdir(profileDir, { recursive: true })
     await clearPageZoom(profileDir)
