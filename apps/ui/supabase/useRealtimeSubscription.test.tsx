@@ -3,6 +3,8 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { DesktopWindowState } from '@rerun/contracts'
+
 import { useRealtimeSubscription } from './useRealtimeSubscription'
 
 let joined: ((status: string) => void) | null = null
@@ -15,6 +17,19 @@ const channel = {
     },
 }
 const opened = vi.hoisted(() => ({ count: 0 }))
+const shell = vi.hoisted(() => ({ current: null as null | { state: DesktopWindowState; onState: (state: DesktopWindowState) => void } }))
+vi.mock('@/lib/desktop-shell/client', () => ({
+    desktopShell: () =>
+        shell.current && {
+            window: {
+                getState: async () => shell.current?.state,
+                onState: (callback: (state: DesktopWindowState) => void) => {
+                    if (shell.current) shell.current.onState = callback
+                    return () => {}
+                },
+            },
+        },
+}))
 vi.mock('@/supabase/client', () => ({
     createClient: () => ({
         channel: () => {
@@ -121,5 +136,26 @@ describe('useRealtimeSubscription recovery', () => {
             await vi.advanceTimersByTimeAsync(1000)
         })
         expect(opened.count).toBe(2)
+    })
+})
+
+// Last: the window state the desktop shell reports stays in the attention module once read.
+describe('useRealtimeSubscription in the desktop app', () => {
+    const windowState = (visible: boolean): DesktopWindowState => ({ focused: visible, visible, fullscreen: false, maximized: false })
+
+    // RER-531: the desktop app's document stays visible in the tray, so `visibilitychange` never said
+    // its window was back and what its channels missed stayed missed.
+    it('asks to read again when its window comes back from the tray, its document visible all along', async () => {
+        shell.current = { state: windowState(false), onState: () => {} }
+        const onResync = vi.fn()
+        await subscribe(onResync)
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(0)
+        })
+        vi.advanceTimersByTime(500)
+        expect(onResync).not.toHaveBeenCalled()
+        act(() => shell.current?.onState(windowState(true)))
+        vi.advanceTimersByTime(500)
+        expect(onResync).toHaveBeenCalledTimes(1)
     })
 })

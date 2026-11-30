@@ -1,6 +1,7 @@
 'use client'
 
 import type { Database, Tables } from '@/app/api/database.types'
+import { onPageShownOrHidden } from '@/lib/desktop-shell/attention'
 import { createChannelRecovery } from '@/supabase/channel-recovery'
 import { createClient } from '@/supabase/client'
 import type { RealtimeChannel } from '@supabase/supabase-js'
@@ -150,18 +151,19 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
 
         current = connect()
 
-        const onVisible = () => {
-            if (document.visibilityState === 'visible') scheduleResync()
-        }
+        // The desktop app's document stays visible in the tray: the window's own state says when it is
+        // shown again, and a tab's visibility in a browser.
+        const stopWatchingPage = onPageShownOrHidden(shown => {
+            if (shown) scheduleResync()
+        })
         const onOnline = () => scheduleResync()
-        document.addEventListener('visibilitychange', onVisible)
         window.addEventListener('online', onOnline)
 
         return () => {
             disposed = true
             recovery.dispose()
             if (resyncTimer) clearTimeout(resyncTimer)
-            document.removeEventListener('visibilitychange', onVisible)
+            stopWatchingPage()
             window.removeEventListener('online', onOnline)
             if (current) supabase.removeChannel(current)
         }
