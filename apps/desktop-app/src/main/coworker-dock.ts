@@ -129,7 +129,9 @@ function createDockWindow(origin: string): BrowserWindow {
         webPreferences: { preload: PRELOAD_PATH, partition: partitionFor(origin), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false },
     })
     window.setAlwaysOnTop(true, 'floating')
-    window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })
+    // Without skipTransformProcessType, Electron hides the app's Dock icon and drops it from Cmd+Tab:
+    // a panel floats over full-screen apps without that.
+    window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
     window.setIgnoreMouseEvents(true, { forward: true })
     interactive = false
     place(window)

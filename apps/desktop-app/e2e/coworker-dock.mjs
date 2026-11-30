@@ -3,8 +3,9 @@
 // (`--engine`: the demo coworkers are created on the local engine, or they would show offline.)
 //
 // The demo workspace of the docs is seeded, then a coworker starts working, finishes a run, and the
-// dock is clicked. Whether it floats over another app in full screen, and lets the clicks around the
-// rail through, is checked by hand on a real desktop.
+// dock is clicked. On a Mac, Rerun must keep its Dock icon and its place in Cmd+Tab. Whether the dock
+// floats over another app in full screen, and lets the clicks around the rail through, is checked by
+// hand on a real desktop.
 
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -37,6 +38,8 @@ const dockWindow = (app) =>
         const display = screen.getDisplayMatching(window.getBounds())
         return { visible: window.isVisible(), onTop: window.isAlwaysOnTop(), allWorkspaces: window.isVisibleOnAllWorkspaces(), focusable: window.isFocusable(), bounds: window.getBounds(), workArea: display.workArea }
     })
+// A Mac only: an app without its Dock icon is out of Cmd+Tab too (RER-540).
+const inMacDock = (app) => app.evaluate(({ app: electron }) => process.platform !== 'darwin' || electron.dock.isVisible())
 const mainVisible = (app) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0].isVisible())
 
 // The buddies of the rail from top to bottom, by the name each one reads out.
@@ -111,6 +114,7 @@ export default async function coworkerDockScenario({ app, page, step, base, admi
     await dock.getByRole('button', { name: LEAD_SCOUT.name, exact: true }).waitFor({ timeout: 30_000 })
     const box = await waitUntil(() => dockWindow(app), (value) => value?.visible, 'the dock window shows')
     check(box.onTop && box.allWorkspaces && !box.focusable, `it floats on top, on every desktop, without taking the focus (${JSON.stringify(box)})`)
+    check(await inMacDock(app), 'Rerun keeps its Dock icon and its place in Cmd+Tab while the dock shows')
     check(box.bounds.x + box.bounds.width === box.workArea.x + box.workArea.width && box.bounds.height === box.workArea.height, 'it is glued to the right edge, as tall as the screen')
     const strip = await dock.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--shell-titlebar-h').trim())
     check(strip === '0px', 'the dock has no title strip')
@@ -296,6 +300,7 @@ export default async function coworkerDockScenario({ app, page, step, base, admi
     await page.evaluate(() => window.rerunShell.settings.set({ coworkerDock: true }))
     const back = await waitUntil(() => dockWindow(app), (value) => value?.visible, 'the dock comes back once turned on')
     check(back.bounds.x === back.workArea.x, 'on the edge it was left on')
+    check(await inMacDock(app), 'and Rerun is still in the Dock')
     const fresh = await waitUntil(() => app.windows().find((candidate) => isDock(candidate.url())), Boolean, 'the new dock window loads')
     await fresh.evaluate(() => window.rerunShell.coworkerDock.drop({ x: screen.availLeft + screen.availWidth - 10, y: screen.availTop + screen.availHeight / 2 }))
     await waitUntil(() => dockWindow(app), (value) => value && value.bounds.x + value.bounds.width === value.workArea.x + value.workArea.width, 'and goes back to the right edge')
