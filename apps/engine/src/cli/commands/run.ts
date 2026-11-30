@@ -29,12 +29,14 @@ import { logger } from '../../lib/logger.js'
 import { closeAllMcp } from '../../tools/mcp-pool.js'
 import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
 import { settleLastUpdateOnBoot } from '../../runtime/last-update.js'
+import { dropPreviousReleaseOnceSettled } from '../../runtime/previous-release.js'
 
 export async function runCommand(): Promise<void> {
     loadPairingIdentity()
     await prepareDataDir()
     const lastUpdate = settleLastUpdateOnBoot()
     if (lastUpdate?.status === 'error') logger.warn({ error: lastUpdate.error, commit: lastUpdate.commit }, 'last update did not land')
+    dropPreviousReleaseOnceSettled(lastUpdate)
     await ensureForeman()
     // Here and not in prepareDataDir: the CLI commands that also prepare the folder run beside a live
     // engine, and the skills it writes take locks that only hold inside one process.

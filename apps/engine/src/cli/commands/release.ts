@@ -131,7 +131,8 @@ export function rollbackRelease(root: string): string {
 
 const STALE_TMP_MS = 60 * 60_000
 
-// Keeps the release that serves and the one to roll back to; a half-downloaded folder older than an hour is a leftover.
+// Keeps the release that serves and, while it has one, the one to roll back to; a half-downloaded
+// folder older than an hour is a leftover.
 export function pruneReleases(root: string, now: number = Date.now()): string[] {
     const dir = releasesDir(root)
     if (!existsSync(dir)) return []
@@ -146,6 +147,16 @@ export function pruneReleases(root: string, now: number = Date.now()): string[] 
         removed.push(name)
     }
     return removed
+}
+
+// systemd rolls a release back after five failed starts within this window (`StartLimitIntervalSec`).
+export const ROLLBACK_WINDOW_SECONDS = 300
+
+// Once the release installed has served through the whole rollback window, nothing rolls back on its
+// own any more: `previous` would only keep ~500 MB of the customer's disk (RER-440).
+export function dropPreviousRelease(root: string): string[] {
+    rmSync(previousLink(root), { force: true })
+    return pruneReleases(root)
 }
 
 const RELEASE_LAYOUT_ENTRIES = new Set(['releases', 'current', 'previous', 'current.tmp', 'previous.tmp'])
@@ -245,7 +256,7 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 '[Unit]',
                 'Description=rerun-engine',
                 'After=network.target',
-                'StartLimitIntervalSec=300',
+                `StartLimitIntervalSec=${ROLLBACK_WINDOW_SECONDS}`,
                 'StartLimitBurst=5',
                 `OnFailure=${options.service}-rollback.service`,
                 '',

@@ -127,7 +127,8 @@ rerun doctor                    Check the data-dir without changing it (exits 1 
 rerun update [--no-restart]     Pull, rebuild, migrate and restart the service (git checkout)
 rerun update --artifact <url> --sha256 <hex> --commit <sha>
                                 Install a prebuilt release, migrate and restart the service
-rerun rollback                  Go back to the previous release and restart the service
+rerun rollback                  Go back to the previous release and restart the service (kept
+                                for 5 minutes after an update, then removed)
 rerun install-layout            Write the launcher and the systemd units for the release layout
 rerun install-browser           Install Chromium for the browser tool
 rerun install-desktop           Install the window manager and VNC server behind the screen

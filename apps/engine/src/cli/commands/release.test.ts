@@ -23,6 +23,7 @@ const {
     currentLink,
     defaultLayoutOptions,
     downloadArtifact,
+    dropPreviousRelease,
     extractArtifact,
     installLayout,
     layoutFiles,
@@ -216,6 +217,32 @@ describe('pruneReleases', () => {
 
     it('does nothing without a releases folder', () => {
         expect(pruneReleases(root())).toEqual([])
+    })
+})
+
+describe('dropPreviousRelease', () => {
+    it('removes previous and its folder, keeps current and a download in progress', () => {
+        const dir = root()
+        const first = release(dir, 'aaaaaaa')
+        const second = release(dir, 'bbbbbbb')
+        switchCurrent(dir, first)
+        switchCurrent(dir, second)
+        mkdirSync(resolve(dir, 'releases', '.tmp-ccccccc'))
+
+        expect(dropPreviousRelease(dir)).toEqual(['aaaaaaa'])
+        expect(link(previousLink(dir))).toBeNull()
+        expect(link(currentLink(dir))).toBe('releases/bbbbbbb')
+        expect(readdirSync(resolve(dir, 'releases')).sort()).toEqual(['.tmp-ccccccc', 'bbbbbbb'])
+        expect(() => rollbackRelease(dir)).toThrow('no previous release')
+    })
+
+    it('removes a previous link left dangling, and does nothing on a box without one', () => {
+        const dir = root()
+        switchCurrent(dir, release(dir, 'aaaaaaa'))
+        symlinkSync('releases/gone', previousLink(dir))
+        expect(dropPreviousRelease(dir)).toEqual([])
+        expect(() => readlinkSync(previousLink(dir))).toThrow()
+        expect(dropPreviousRelease(dir)).toEqual([])
     })
 })
 
