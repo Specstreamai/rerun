@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "A API do {brand} precisa de uma assinatura ativa. Comece sua assinatura para criar uma chave.",
     "apiNotIncluded": "A API e o servidor MCP do {brand} não estão incluídos no seu tier do AppSumo.",
     "keyNameRequired": "Dê um nome à chave para poder identificá-la depois.",
+    "keyNeedsAccess": "Dê à chave acesso a pelo menos um grupo de ferramentas.",
     "nameTooLongDot": "O nome deve ter menos de {max} caracteres.",
     "tooManyActiveKeys": "Este workspace já tem {max} chaves ativas. Revogue uma para criar outra.",
     "createKeyFailed": "Falha ao criar a chave",

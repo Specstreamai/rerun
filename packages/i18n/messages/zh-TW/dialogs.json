@@ -359,12 +359,49 @@
         "connectSection": "連結用戶端",
         "keysSection": "金鑰",
         "docsLink": "API 金鑰",
-        "newKeyName": "新金鑰名稱",
-        "newKeyPlaceholder": "Claude Code、MacBook",
-        "create": "建立金鑰",
+        "newKey": {
+            "open": "新增金鑰",
+            "title": "新增金鑰",
+            "description": "為它命名並設定權限。",
+            "name": "名稱",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "類型",
+            "create": "建立金鑰",
+            "grantsNothing": "請至少為一個群組授予讀取或寫入權限。"
+        },
+        "types": {
+            "read_only": {
+                "label": "唯讀",
+                "summary": "列出、讀取和搜尋。任何變更都會被拒絕。"
+            },
+            "full": {
+                "label": "完整存取",
+                "summary": "你能做的一切，包括刪除同事。"
+            },
+            "custom": {
+                "label": "自訂",
+                "summary": "由你逐組選擇。"
+            },
+            "import": {
+                "label": "匯入"
+            }
+        },
+        "groups": {
+            "coworkers": "同事",
+            "conversations": "對話",
+            "memory": "記憶與檔案",
+            "databases": "資料庫",
+            "automations": "自動化",
+            "vault": "Vault 與應用程式"
+        },
+        "levels": {
+            "none": "無",
+            "read": "讀取",
+            "write": "寫入"
+        },
         "revoked": "已撤銷 {name}",
         "adminOnly": "只有管理員可以管理 API 金鑰",
-        "empty": "尚無金鑰。金鑰可存取整個工作區，請像密碼一樣妥善保管。",
+        "empty": "尚無金鑰。請像密碼一樣妥善保管金鑰：它會以你的權限執行操作。",
         "lastUsed": "使用於 {time}",
         "neverUsed": "從未使用",
         "revokeThisKey": "撤銷此金鑰",

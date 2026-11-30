@@ -449,12 +449,49 @@
         "connectSection": "Connect a client",
         "keysSection": "Keys",
         "docsLink": "API keys",
-        "newKeyName": "New key name",
-        "newKeyPlaceholder": "Claude Code, MacBook",
-        "create": "Create key",
+        "newKey": {
+            "open": "New key",
+            "title": "New key",
+            "description": "Name it and set its access.",
+            "name": "Name",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Type",
+            "create": "Create key",
+            "grantsNothing": "Give the key Read or Write on at least one group."
+        },
+        "types": {
+            "read_only": {
+                "label": "Read only",
+                "summary": "Lists, reads and searches. Every change is refused."
+            },
+            "full": {
+                "label": "Full access",
+                "summary": "Everything you can do, deleting coworkers included."
+            },
+            "custom": {
+                "label": "Custom",
+                "summary": "You choose, group by group."
+            },
+            "import": {
+                "label": "Import"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkers",
+            "conversations": "Conversations",
+            "memory": "Memory and files",
+            "databases": "Databases",
+            "automations": "Automations",
+            "vault": "Vault and apps"
+        },
+        "levels": {
+            "none": "None",
+            "read": "Read",
+            "write": "Write"
+        },
         "revoked": "{name} revoked",
         "adminOnly": "Only an admin can manage API keys",
-        "empty": "No key yet. A key carries the whole workspace, so treat it like a password.",
+        "empty": "No key yet. Treat a key like a password: it acts with your access.",
         "lastUsed": "Used {time}",
         "neverUsed": "Never used",
         "revokeThisKey": "Revoke this key",

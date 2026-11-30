@@ -359,12 +359,49 @@
         "connectSection": "Conectar um cliente",
         "keysSection": "Chaves",
         "docsLink": "Chaves de API",
-        "newKeyName": "Nome da nova chave",
-        "newKeyPlaceholder": "Claude Code, MacBook",
-        "create": "Criar chave",
+        "newKey": {
+            "open": "Nova chave",
+            "title": "Nova chave",
+            "description": "Dê um nome e defina o acesso dela.",
+            "name": "Nome",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Tipo",
+            "create": "Criar chave",
+            "grantsNothing": "Dê à chave Leitura ou Escrita em pelo menos um grupo."
+        },
+        "types": {
+            "read_only": {
+                "label": "Somente leitura",
+                "summary": "Lista, lê e pesquisa. Qualquer alteração é recusada."
+            },
+            "full": {
+                "label": "Acesso total",
+                "summary": "Tudo o que você pode fazer, inclusive excluir coworkers."
+            },
+            "custom": {
+                "label": "Personalizada",
+                "summary": "Você escolhe, grupo por grupo."
+            },
+            "import": {
+                "label": "Importação"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkers",
+            "conversations": "Conversas",
+            "memory": "Memória e arquivos",
+            "databases": "Bancos de dados",
+            "automations": "Automações",
+            "vault": "Vault e apps"
+        },
+        "levels": {
+            "none": "Nenhum",
+            "read": "Leitura",
+            "write": "Escrita"
+        },
         "revoked": "{name} revogada",
         "adminOnly": "Só um admin pode gerenciar as chaves de API",
-        "empty": "Nenhuma chave ainda. Uma chave dá acesso ao workspace inteiro, então trate-a como uma senha.",
+        "empty": "Nenhuma chave ainda. Trate uma chave como uma senha: ela age com o seu acesso.",
         "lastUsed": "Usada {time}",
         "neverUsed": "Nunca usada",
         "revokeThisKey": "Revogar esta chave",

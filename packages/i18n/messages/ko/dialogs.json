@@ -359,12 +359,49 @@
         "connectSection": "클라이언트 연결",
         "keysSection": "키",
         "docsLink": "API 키",
-        "newKeyName": "새 키 이름",
-        "newKeyPlaceholder": "Claude Code, MacBook",
-        "create": "키 만들기",
+        "newKey": {
+            "open": "새 키",
+            "title": "새 키",
+            "description": "이름을 정하고 접근 권한을 설정하세요.",
+            "name": "이름",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "유형",
+            "create": "키 만들기",
+            "grantsNothing": "키에 하나 이상의 그룹에 대한 읽기 또는 쓰기 권한을 주세요."
+        },
+        "types": {
+            "read_only": {
+                "label": "읽기 전용",
+                "summary": "목록 보기, 읽기, 검색만 가능해요. 모든 변경은 거부돼요."
+            },
+            "full": {
+                "label": "전체 접근",
+                "summary": "내가 할 수 있는 모든 것, 동료 삭제까지 포함해요."
+            },
+            "custom": {
+                "label": "사용자 지정",
+                "summary": "그룹별로 직접 선택해요."
+            },
+            "import": {
+                "label": "가져오기"
+            }
+        },
+        "groups": {
+            "coworkers": "동료",
+            "conversations": "대화",
+            "memory": "메모리와 파일",
+            "databases": "데이터베이스",
+            "automations": "자동화",
+            "vault": "Vault와 앱"
+        },
+        "levels": {
+            "none": "없음",
+            "read": "읽기",
+            "write": "쓰기"
+        },
         "revoked": "{name} 키 해지됨",
         "adminOnly": "관리자만 API 키를 관리할 수 있어요",
-        "empty": "아직 키가 없어요. 키는 워크스페이스 전체에 접근할 수 있으니 비밀번호처럼 다루세요.",
+        "empty": "아직 키가 없어요. 키는 내 권한으로 작동하니 비밀번호처럼 다루세요.",
         "lastUsed": "{time} 사용",
         "neverUsed": "사용한 적 없음",
         "revokeThisKey": "이 키 해지",

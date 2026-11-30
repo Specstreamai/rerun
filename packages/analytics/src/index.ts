@@ -289,7 +289,7 @@ export interface AnalyticsEventMap {
     // rather than against the Resend dashboard.
     lifecycle_email_sent: { sequence: string; category: string }
 
-    api_key_created: Record<string, never>
+    api_key_created: { type: 'read_only' | 'full' | 'custom' }
     agent_import_prepared: { source: string }
 
     // L'exposition au test, premier pas de tout funnel découpé par bras.

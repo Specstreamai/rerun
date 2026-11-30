@@ -359,12 +359,49 @@
         "connectSection": "ربط عميل",
         "keysSection": "المفاتيح",
         "docsLink": "مفاتيح API",
-        "newKeyName": "اسم المفتاح الجديد",
-        "newKeyPlaceholder": "Claude Code، MacBook",
-        "create": "إنشاء مفتاح",
+        "newKey": {
+            "open": "مفتاح جديد",
+            "title": "مفتاح جديد",
+            "description": "سمّه واضبط صلاحياته.",
+            "name": "الاسم",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "النوع",
+            "create": "إنشاء مفتاح",
+            "grantsNothing": "امنح المفتاح القراءة أو الكتابة في مجموعة واحدة على الأقل."
+        },
+        "types": {
+            "read_only": {
+                "label": "قراءة فقط",
+                "summary": "يعرض ويقرأ ويبحث. يُرفض أي تغيير."
+            },
+            "full": {
+                "label": "وصول كامل",
+                "summary": "كل ما يمكنك فعله، بما في ذلك حذف الزملاء."
+            },
+            "custom": {
+                "label": "مخصص",
+                "summary": "تختار أنت، مجموعةً بمجموعة."
+            },
+            "import": {
+                "label": "استيراد"
+            }
+        },
+        "groups": {
+            "coworkers": "الزملاء",
+            "conversations": "المحادثات",
+            "memory": "الذاكرة والملفات",
+            "databases": "قواعد البيانات",
+            "automations": "الأتمتة",
+            "vault": "Vault والتطبيقات"
+        },
+        "levels": {
+            "none": "لا شيء",
+            "read": "قراءة",
+            "write": "كتابة"
+        },
         "revoked": "تم إبطال {name}",
         "adminOnly": "لا يمكن إدارة مفاتيح API إلا لمشرف",
-        "empty": "لا يوجد مفتاح بعد. يمنح المفتاح الوصول إلى مساحة العمل كاملة، فتعامل معه ككلمة مرور.",
+        "empty": "لا يوجد مفتاح بعد. تعامل مع المفتاح ككلمة مرور: فهو يعمل بصلاحياتك.",
         "lastUsed": "استُخدم {time}",
         "neverUsed": "لم يُستخدم قط",
         "revokeThisKey": "إبطال هذا المفتاح",

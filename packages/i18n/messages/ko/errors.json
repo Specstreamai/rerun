@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "{brand} API에는 활성 구독이 필요해요. 키를 만들려면 구독을 시작하세요.",
     "apiNotIncluded": "{brand} API와 MCP 서버는 AppSumo 등급에 포함되지 않아요.",
     "keyNameRequired": "나중에 구분할 수 있게 키 이름을 정하세요.",
+    "keyNeedsAccess": "키에 하나 이상의 도구 그룹에 대한 접근 권한을 주세요.",
     "nameTooLongDot": "이름은 {max}자 이내로 입력하세요.",
     "tooManyActiveKeys": "이 워크스페이스에는 이미 활성 키가 {max}개 있어요. 새로 만들려면 하나를 폐기하세요.",
     "createKeyFailed": "키를 만들지 못했어요",

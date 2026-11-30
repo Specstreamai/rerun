@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "تحتاج واجهة {brand} API إلى اشتراك نشط. ابدأ اشتراكك لإنشاء مفتاح.",
     "apiNotIncluded": "لا تشمل فئة AppSumo الخاصة بك واجهة {brand} API وخادم MCP.",
     "keyNameRequired": "أعطِ المفتاح اسمًا لتميّزه لاحقًا.",
+    "keyNeedsAccess": "امنح المفتاح الوصول إلى مجموعة أدوات واحدة على الأقل.",
     "nameTooLongDot": "اجعل الاسم أقل من {max} حرفًا.",
     "tooManyActiveKeys": "لدى مساحة العمل هذه {max} مفاتيح نشطة بالفعل. ألغِ أحدها لإنشاء مفتاح آخر.",
     "createKeyFailed": "تعذّر إنشاء المفتاح",

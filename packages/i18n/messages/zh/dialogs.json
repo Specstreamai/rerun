@@ -359,12 +359,49 @@
         "connectSection": "连接客户端",
         "keysSection": "密钥",
         "docsLink": "API 密钥",
-        "newKeyName": "新密钥名称",
-        "newKeyPlaceholder": "Claude Code、MacBook",
-        "create": "创建密钥",
+        "newKey": {
+            "open": "新建密钥",
+            "title": "新建密钥",
+            "description": "为它命名并设置权限。",
+            "name": "名称",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "类型",
+            "create": "创建密钥",
+            "grantsNothing": "请至少为一个分组授予读取或写入权限。"
+        },
+        "types": {
+            "read_only": {
+                "label": "只读",
+                "summary": "列出、读取和搜索。任何更改都会被拒绝。"
+            },
+            "full": {
+                "label": "完全访问",
+                "summary": "你能做的一切，包括删除同事。"
+            },
+            "custom": {
+                "label": "自定义",
+                "summary": "由你逐组选择。"
+            },
+            "import": {
+                "label": "导入"
+            }
+        },
+        "groups": {
+            "coworkers": "同事",
+            "conversations": "对话",
+            "memory": "记忆和文件",
+            "databases": "数据库",
+            "automations": "自动化",
+            "vault": "Vault 和应用"
+        },
+        "levels": {
+            "none": "无",
+            "read": "读取",
+            "write": "写入"
+        },
         "revoked": "已撤销 {name}",
         "adminOnly": "只有管理员可以管理 API 密钥",
-        "empty": "还没有密钥。密钥拥有整个工作区的权限，请像对待密码一样对待它。",
+        "empty": "还没有密钥。请像对待密码一样对待密钥：它以你的权限执行操作。",
         "lastUsed": "使用于 {time}",
         "neverUsed": "从未使用",
         "revokeThisKey": "撤销此密钥",

@@ -359,12 +359,49 @@
         "connectSection": "Conectar un cliente",
         "keysSection": "Claves",
         "docsLink": "Claves API",
-        "newKeyName": "Nombre de la nueva clave",
-        "newKeyPlaceholder": "Claude Code, MacBook",
-        "create": "Crear clave",
+        "newKey": {
+            "open": "Nueva clave",
+            "title": "Nueva clave",
+            "description": "Ponle un nombre y define su acceso.",
+            "name": "Nombre",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Tipo",
+            "create": "Crear clave",
+            "grantsNothing": "Dale a la clave Lectura o Escritura en al menos un grupo."
+        },
+        "types": {
+            "read_only": {
+                "label": "Solo lectura",
+                "summary": "Lista, lee y busca. Se rechaza cualquier cambio."
+            },
+            "full": {
+                "label": "Acceso total",
+                "summary": "Todo lo que tú puedes hacer, incluido eliminar coworkers."
+            },
+            "custom": {
+                "label": "Personalizada",
+                "summary": "Tú eliges, grupo por grupo."
+            },
+            "import": {
+                "label": "Importación"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkers",
+            "conversations": "Conversaciones",
+            "memory": "Memoria y archivos",
+            "databases": "Bases de datos",
+            "automations": "Automatizaciones",
+            "vault": "Vault y apps"
+        },
+        "levels": {
+            "none": "Ninguno",
+            "read": "Lectura",
+            "write": "Escritura"
+        },
         "revoked": "{name} revocada",
         "adminOnly": "Solo un admin puede gestionar las claves API",
-        "empty": "Aún no hay claves. Una clave da acceso a todo el workspace, así que trátala como una contraseña.",
+        "empty": "Aún no hay claves. Trata una clave como una contraseña: actúa con tu acceso.",
         "lastUsed": "Usada {time}",
         "neverUsed": "Nunca usada",
         "revokeThisKey": "Revocar esta clave",

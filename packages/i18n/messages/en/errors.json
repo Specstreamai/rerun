@@ -221,6 +221,7 @@
     "apiNeedsSubscription": "The {brand} API needs an active subscription. Start your subscription to create a key.",
     "apiNotIncluded": "The {brand} API and MCP server are not included in your AppSumo tier.",
     "keyNameRequired": "Give the key a name, so you can tell it apart later.",
+    "keyNeedsAccess": "Give the key access to at least one group of tools.",
     "nameTooLongDot": "Keep the name under {max} characters.",
     "tooManyActiveKeys": "This workspace already has {max} active keys. Revoke one to create another.",
     "createKeyFailed": "Failed to create the key",

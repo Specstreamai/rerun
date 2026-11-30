@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "Die {brand}-API braucht ein aktives Abo. Starte dein Abo, um einen Schlüssel zu erstellen.",
     "apiNotIncluded": "Die {brand}-API und der MCP-Server sind in deinem AppSumo-Tier nicht enthalten.",
     "keyNameRequired": "Gib dem Schlüssel einen Namen, damit du ihn später unterscheiden kannst.",
+    "keyNeedsAccess": "Gib dem Schlüssel Zugriff auf mindestens eine Gruppe von Tools.",
     "nameTooLongDot": "Der Name darf höchstens {max} Zeichen haben.",
     "tooManyActiveKeys": "Dieser Workspace hat bereits {max} aktive Schlüssel. Widerrufe einen, um einen neuen zu erstellen.",
     "createKeyFailed": "Schlüssel konnte nicht erstellt werden",

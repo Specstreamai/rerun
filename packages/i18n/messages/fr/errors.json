@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "L'API {brand} demande un abonnement actif. Démarrez votre abonnement pour créer une clé.",
     "apiNotIncluded": "L’API et le serveur MCP de {brand} ne sont pas inclus dans votre tier AppSumo.",
     "keyNameRequired": "Donnez un nom à la clé pour la reconnaître plus tard.",
+    "keyNeedsAccess": "Donnez à la clé accès à au moins un groupe d’outils.",
     "nameTooLongDot": "Le nom doit faire moins de {max} caractères.",
     "tooManyActiveKeys": "Ce workspace a déjà {max} clés actives. Révoquez-en une pour en créer une autre.",
     "createKeyFailed": "Impossible de créer la clé",

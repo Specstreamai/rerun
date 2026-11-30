@@ -359,12 +359,49 @@
         "connectSection": "Client verbinden",
         "keysSection": "Schlüssel",
         "docsLink": "API-Schlüssel",
-        "newKeyName": "Schlüsselname",
-        "newKeyPlaceholder": "Claude Code, MacBook",
-        "create": "Schlüssel erstellen",
+        "newKey": {
+            "open": "Neuer Schlüssel",
+            "title": "Neuer Schlüssel",
+            "description": "Gib ihm einen Namen und lege seinen Zugriff fest.",
+            "name": "Name",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Typ",
+            "create": "Schlüssel erstellen",
+            "grantsNothing": "Gib dem Schlüssel Lesen oder Schreiben für mindestens eine Gruppe."
+        },
+        "types": {
+            "read_only": {
+                "label": "Nur lesen",
+                "summary": "Listet, liest und sucht. Jede Änderung wird abgelehnt."
+            },
+            "full": {
+                "label": "Vollzugriff",
+                "summary": "Alles, was du tun kannst, auch Coworker löschen."
+            },
+            "custom": {
+                "label": "Benutzerdefiniert",
+                "summary": "Du wählst, Gruppe für Gruppe."
+            },
+            "import": {
+                "label": "Import"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworker",
+            "conversations": "Unterhaltungen",
+            "memory": "Gedächtnis und Dateien",
+            "databases": "Datenbanken",
+            "automations": "Automatisierungen",
+            "vault": "Vault und Apps"
+        },
+        "levels": {
+            "none": "Keiner",
+            "read": "Lesen",
+            "write": "Schreiben"
+        },
         "revoked": "{name} widerrufen",
         "adminOnly": "Nur Admins können API-Schlüssel verwalten",
-        "empty": "Noch kein Schlüssel. Ein Schlüssel öffnet den ganzen Workspace, behandle ihn wie ein Passwort.",
+        "empty": "Noch kein Schlüssel. Behandle einen Schlüssel wie ein Passwort: Er handelt mit deinem Zugriff.",
         "lastUsed": "Genutzt {time}",
         "neverUsed": "Nie genutzt",
         "revokeThisKey": "Diesen Schlüssel widerrufen",

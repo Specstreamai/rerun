@@ -53,7 +53,7 @@ A key reaches one workspace, with the access of the member who created it. Every
 - `set_default_model` is for admins only: "Only an admin can change the default model of the workspace."
 - The shared database belongs to the workspace, not to a Box: the `space_db_*` tools only check that the `spaceId` is one of the workspace.
 
-There is no read-only key, no per-coworker key and no per-tool permission. If you need a narrower blast radius, use a separate workspace.
+A key can be read only, or set group by group to None, Read or Write: see [Key types](/api/authentication#key-types). It cannot be limited to some coworkers or Boxes; for that, use a separate workspace.
 
 ## What the API refuses to do
 

@@ -359,12 +359,49 @@
         "connectSection": "Connecter un client",
         "keysSection": "Clés",
         "docsLink": "Clés API",
-        "newKeyName": "Nom de la nouvelle clé",
-        "newKeyPlaceholder": "Claude Code, MacBook",
-        "create": "Créer la clé",
+        "newKey": {
+            "open": "Nouvelle clé",
+            "title": "Nouvelle clé",
+            "description": "Nommez-la et réglez ses accès.",
+            "name": "Nom",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Type",
+            "create": "Créer la clé",
+            "grantsNothing": "Donnez à la clé Lecture ou Écriture sur au moins un groupe."
+        },
+        "types": {
+            "read_only": {
+                "label": "Lecture seule",
+                "summary": "Liste, lit et recherche. Toute modification est refusée."
+            },
+            "full": {
+                "label": "Accès complet",
+                "summary": "Tout ce que vous pouvez faire, y compris supprimer des coworkers."
+            },
+            "custom": {
+                "label": "Sur mesure",
+                "summary": "Vous choisissez, groupe par groupe."
+            },
+            "import": {
+                "label": "Import"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkers",
+            "conversations": "Conversations",
+            "memory": "Mémoire et fichiers",
+            "databases": "Bases de données",
+            "automations": "Automatisations",
+            "vault": "Vault et apps"
+        },
+        "levels": {
+            "none": "Aucun",
+            "read": "Lecture",
+            "write": "Écriture"
+        },
         "revoked": "{name} révoquée",
         "adminOnly": "Seul un admin peut gérer les clés API",
-        "empty": "Aucune clé pour l'instant. Une clé donne accès à tout le workspace : traitez-la comme un mot de passe.",
+        "empty": "Aucune clé pour l'instant. Traitez une clé comme un mot de passe : elle agit avec vos accès.",
         "lastUsed": "Utilisée {time}",
         "neverUsed": "Jamais utilisée",
         "revokeThisKey": "Révoquer cette clé",

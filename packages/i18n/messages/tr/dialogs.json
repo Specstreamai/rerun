@@ -359,12 +359,49 @@
         "connectSection": "İstemci bağla",
         "keysSection": "Anahtarlar",
         "docsLink": "API anahtarları",
-        "newKeyName": "Yeni anahtar adı",
-        "newKeyPlaceholder": "ör. Claude Code, MacBook",
-        "create": "Anahtar oluştur",
+        "newKey": {
+            "open": "Yeni anahtar",
+            "title": "Yeni anahtar",
+            "description": "Ona bir ad verin ve erişimini ayarlayın.",
+            "name": "Ad",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Tür",
+            "create": "Anahtar oluştur",
+            "grantsNothing": "Anahtara en az bir grupta Okuma veya Yazma verin."
+        },
+        "types": {
+            "read_only": {
+                "label": "Salt okunur",
+                "summary": "Listeler, okur ve arar. Her değişiklik reddedilir."
+            },
+            "full": {
+                "label": "Tam erişim",
+                "summary": "Yapabildiğiniz her şey, coworker silmek dahil."
+            },
+            "custom": {
+                "label": "Özel",
+                "summary": "Grup grup siz seçersiniz."
+            },
+            "import": {
+                "label": "İçe aktarma"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworker'lar",
+            "conversations": "Konuşmalar",
+            "memory": "Bellek ve dosyalar",
+            "databases": "Veritabanları",
+            "automations": "Otomasyonlar",
+            "vault": "Vault ve uygulamalar"
+        },
+        "levels": {
+            "none": "Yok",
+            "read": "Okuma",
+            "write": "Yazma"
+        },
         "revoked": "{name} iptal edildi",
         "adminOnly": "API anahtarlarını yalnızca bir yönetici yönetebilir",
-        "empty": "Henüz anahtar yok. Bir anahtar tüm çalışma alanına erişim verir, ona bir parola gibi davranın.",
+        "empty": "Henüz anahtar yok. Bir anahtara parola gibi davranın: sizin erişiminizle çalışır.",
         "lastUsed": "{time} kullanıldı",
         "neverUsed": "Hiç kullanılmadı",
         "revokeThisKey": "Bu anahtarı iptal et",

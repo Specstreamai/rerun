@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "{brand} API 需要有效订阅。开始订阅即可创建密钥。",
     "apiNotIncluded": "您的 AppSumo 等级不包含 {brand} API 和 MCP 服务器。",
     "keyNameRequired": "请为密钥命名，以便日后区分。",
+    "keyNeedsAccess": "请至少为密钥授予一个工具分组的访问权限。",
     "nameTooLongDot": "名称请少于 {max} 个字符。",
     "tooManyActiveKeys": "此工作区已有 {max} 个有效密钥。请撤销一个后再创建。",
     "createKeyFailed": "无法创建密钥",

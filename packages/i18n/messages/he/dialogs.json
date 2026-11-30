@@ -359,12 +359,49 @@
         "connectSection": "לחבר לקוח",
         "keysSection": "מפתחות",
         "docsLink": "מפתחות API",
-        "newKeyName": "שם המפתח החדש",
-        "newKeyPlaceholder": "Claude Code, ה-MacBook שלי",
-        "create": "ליצור מפתח",
+        "newKey": {
+            "open": "מפתח חדש",
+            "title": "מפתח חדש",
+            "description": "יש לתת לו שם ולהגדיר את הגישה שלו.",
+            "name": "שם",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "סוג",
+            "create": "ליצור מפתח",
+            "grantsNothing": "יש לתת למפתח קריאה או כתיבה בקבוצה אחת לפחות."
+        },
+        "types": {
+            "read_only": {
+                "label": "קריאה בלבד",
+                "summary": "מציג, קורא ומחפש. כל שינוי נדחה."
+            },
+            "full": {
+                "label": "גישה מלאה",
+                "summary": "כל מה שאפשר לעשות, כולל מחיקת עמיתים."
+            },
+            "custom": {
+                "label": "מותאם אישית",
+                "summary": "הבחירה שלך, קבוצה אחר קבוצה."
+            },
+            "import": {
+                "label": "ייבוא"
+            }
+        },
+        "groups": {
+            "coworkers": "עמיתים",
+            "conversations": "שיחות",
+            "memory": "זיכרון וקבצים",
+            "databases": "מסדי נתונים",
+            "automations": "אוטומציות",
+            "vault": "Vault ואפליקציות"
+        },
+        "levels": {
+            "none": "ללא",
+            "read": "קריאה",
+            "write": "כתיבה"
+        },
         "revoked": "{name} בוטל",
         "adminOnly": "רק מנהל יכול לנהל מפתחות API",
-        "empty": "עדיין אין מפתח. מפתח נותן גישה לכל סביבת העבודה, לכן יש להתייחס אליו כמו לסיסמה.",
+        "empty": "עדיין אין מפתח. יש להתייחס למפתח כמו לסיסמה: הוא פועל עם הגישה שלך.",
         "lastUsed": "שימוש אחרון {time}",
         "neverUsed": "לא היה בשימוש",
         "revokeThisKey": "לבטל את המפתח הזה",

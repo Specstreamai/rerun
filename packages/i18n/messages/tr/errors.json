@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "{brand} API etkin bir abonelik gerektirir. Anahtar oluşturmak için aboneliğinizi başlatın.",
     "apiNotIncluded": "{brand} API'si ve MCP sunucusu AppSumo paketine dahil değil.",
     "keyNameRequired": "Anahtara bir ad verin, böylece daha sonra ayırt edebilirsiniz.",
+    "keyNeedsAccess": "Anahtara en az bir araç grubuna erişim verin.",
     "nameTooLongDot": "Ad en fazla {max} karakter olmalı.",
     "tooManyActiveKeys": "Bu çalışma alanında zaten {max} etkin anahtar var. Yenisini oluşturmak için birini iptal edin.",
     "createKeyFailed": "Anahtar oluşturulamadı",

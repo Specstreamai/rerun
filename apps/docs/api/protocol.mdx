@@ -65,7 +65,7 @@ Returns the full tool list in one shot. There is no pagination cursor.
 { "jsonrpc": "2.0", "id": 2, "method": "tools/list" }
 ```
 
-The list is static: all 88 tools are advertised to every key, including the 12 template authoring tools. Calling a template tool without an expert sandbox account fails at call time with a readable message. See [Template tools](/api/tools/templates).
+The list does not change between calls. A Full access key gets all 88 tools, including the 12 template authoring tools. Calling a template tool without an expert sandbox account fails at call time with a readable message. See [Template tools](/api/tools/templates). A read only or custom key only gets the tools its type allows: see [Key types](/api/authentication#key-types).
 
 ## tools/call
 
@@ -109,6 +109,7 @@ Returned for a malformed request. HTTP status is still `200`.
 | `-32700` | The body is not valid JSON |
 | `-32601` | Unknown method |
 | `-32001` | On `tools/call`: the member who created the key has left the workspace. Create a new key |
+| `-32002` | On `tools/call`: the key's type does not allow this tool. The message says which group it needs. See [Key types](/api/authentication#key-types) |
 
 ```json
 { "jsonrpc": "2.0", "id": null, "error": { "code": -32700, "message": "Parse error" } }

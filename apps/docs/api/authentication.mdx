@@ -27,8 +27,11 @@ Only an admin of the workspace creates or revokes a key. For any other member th
   <Step title="Choose API keys & MCP">
     The **API keys** dialog lists your active keys and the connection snippets for every supported client. On Rerun Cloud, a workspace whose subscription is over sees a **PRO** badge on the entry, and clicking it opens the plan dialog instead.
   </Step>
-  <Step title="Name the key and create it">
-    Name it after what will hold it, for example `claude-code-laptop` or `ci`, then click **Create key**. Names are limited to 60 characters.
+  <Step title="Click New key">
+    The button sits on the right of the **Keys** title and opens the **New key** page.
+  </Step>
+  <Step title="Name the key and choose its type">
+    Name it after what will hold it, for example `claude-code-laptop` or `ci`. Names are limited to 60 characters. Then pick its type, **Read only** to start with, and click **Create key**. See [Key types](#key-types).
   </Step>
   <Step title="Copy it now">
     The full key is shown once and never again. Rerun stores only a SHA-256 hash of it, so nobody, including Rerun, can read it back. If you lose it, revoke it and create another.
@@ -43,12 +46,12 @@ Only an admin of the workspace creates or revokes a key. For any other member th
 | Length | 43 characters |
 | Who creates it | An admin, in **API keys & MCP** |
 | Acts as | The member who created it |
-| Tools | All 60 |
+| Tools | Those its type allows: read only, full access or custom. See [Key types](#key-types) |
 | Expiry | None. A key is valid until you revoke it |
 | Active keys per workspace | 20 |
 | Storage | SHA-256 hash. The first 12 characters are kept in clear so you can tell keys apart in the list |
 
-The key list shows each key by its name, plus when it was last used, so you can spot one that nothing calls anymore.
+The key list shows each key by its name and its type, plus when it was last used, so you can spot one that nothing calls anymore.
 
 ## Revoke a key
 
@@ -60,16 +63,45 @@ A key never expires, so rotate deliberately: create the replacement, update what
 
 A key belongs to one workspace and acts with the access of the member who created it: the Boxes that member reaches, at the level they reach them. Since only an admin creates a key, it normally reaches every Box. If its creator later loses the admin role, the key loses the Boxes they no longer reach. If its creator leaves the workspace, the key stops working: every tool call answers the JSON-RPC error `-32001`, "The member who created this key has left the workspace". A key made before Rerun recorded who created keys acts as the whole workspace.
 
-Within that reach, a key can:
+Within that reach, a **Full access** key can:
 
 - read and modify every coworker, including its system prompt and its skills, and add to its memory and its workspace files
 - read and write every coworker database and the shared database
 - create and delete scheduled tasks and webhook triggers, and read trigger URLs, which are themselves credentials
 - start runs and read their full transcript, including tool inputs and results
 
+The other types narrow that down, see [Key types](#key-types).
+
 Reading a coworker and talking to it needs **Can use** on its Box. Changing it (its prompt, skills, memory, files, automations, apps or database) needs **Can manage**, which an admin always has. A refused change answers "Only an admin or a manager of this Box can do this", and a coworker in a Box the key does not reach answers "Coworker not found".
 
-There is no read-only key and no per-coworker key. If you need a narrower blast radius, use a separate workspace.
+A key cannot be limited to some coworkers or Boxes. For that, use a separate workspace.
+
+## Key types
+
+The type is chosen when the key is created and cannot be changed afterwards: create another key and revoke the old one. A key made before key types existed is **Full access**.
+
+| Type | What it calls |
+| --- | --- |
+| **Read only** (the default) | Only the tools that list, read and search. Every change is refused |
+| **Full access** | Every tool, deleting coworkers included |
+| **Custom** | Each group of tools set to **None**, **Read** or **Write**. Write includes Read |
+
+A tool the key may not call is left out of `tools/list`. Called anyway, it answers the JSON-RPC error `-32002` with the reason, for example "This key is read only: "delete_agent" makes a change. Ask an admin for a key with Write on Coworkers." The tool does not run.
+
+The groups of a custom key, and which of their tools read:
+
+| Group | Read | Write adds |
+| --- | --- | --- |
+| Coworkers | `list_spaces`, `list_agents`, `get_team_status`, `get_agent`, `list_ai_connections`, `list_skills`, `get_skill`, `read_skill_file`, `plan_agent_share`, `list_agent_shares`, `list_templates`, `get_template`, `list_capture_sources`, `plan_template_capture`, `search_template_library` | Boxes, coworkers, skills, the default model, share links and templates: creating, changing, deleting, installing |
+| Conversations | `list_runs`, `get_run`, `list_conversations`, `read_conversation`, `search_conversations`, `list_pending_cards` | `send_message`, `cancel_run`, `answer_card` |
+| Memory and files | `list_memories`, `recall_memories`, `list_files`, `read_file`, `list_brain_pages`, `get_brain_page`, `search_brain`, `list_published_pages` | `write_memory`, `update_memory`, `upload_workspace_file`, `delete_memory`, `write_brain_page`, `delete_brain_page`, `publish_file`, `update_published_page`, `unpublish_page` |
+| Databases | `list_tables`, `db_query`, `list_space_tables`, `space_db_query` | `db_execute`, `space_db_execute` |
+| Automations | `list_schedules`, `list_triggers` | `upsert_schedule`, `run_schedule_now`, `delete_schedule`, `upsert_trigger`, `test_trigger`, `rotate_trigger_token`, `delete_trigger` |
+| Vault and apps | `search_connectors`, `list_connectors`, `list_agent_connectors`, `list_vault` | `attach_connector`, `detach_connector`, `add_vault_entry`, `attach_vault_entry`, `detach_vault_entry`, `share_vault_entry`, `rename_vault_entry`, `delete_vault_entry` |
+
+`db_query` and `space_db_query` only read: the engine refuses a statement that writes. A trigger URL starts a run for whoever holds it, so a key without **Write** on Automations gets `list_triggers` with `url: null`. A share link installs a copy of the coworker with the memories, database or files it carries, so a key without **Write** on Coworkers gets `list_agent_shares` with `url: null`.
+
+A read only key still reads what its creator reaches: conversations, memory, files and databases included. Give it to what needs to read, and keep it as secret as any other key.
 
 <Warning>
   A Rerun API key is a production secret. Keep it in an environment variable or a secret manager, never in a repository, a shared document or a chat message. If a key leaks, revoke it from the app right away.
@@ -82,6 +114,7 @@ There is no read-only key and no per-coworker key. If you need a narrower blast 
 | No `Authorization: Bearer` header, a token that does not start with `rk_`, an unknown key, a revoked key | `401 Unauthorized`, plain text body |
 | A workspace whose subscription is over (Rerun Cloud) | `401 Unauthorized`, plain text body |
 | The member who created the key has left the workspace | `200 OK` with a JSON-RPC error, code `-32001`, on every `tools/call` |
+| A tool the key's type does not allow | `200 OK` with a JSON-RPC error, code `-32002`, and the reason |
 | Valid key, failing tool call | `200 OK` with a JSON-RPC result carrying `isError: true`. See [Protocol](/api/protocol) |
 
 The `401` is intentionally undetailed. It does not tell you which of these conditions failed.

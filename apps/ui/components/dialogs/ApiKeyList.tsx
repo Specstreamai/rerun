@@ -1,11 +1,14 @@
 'use client'
 
-import type { ApiKeyView } from '@/app/api/_actions/api-keys.actions'
+import type { ApiKeyType, ApiKeyView } from '@/app/api/_actions/api-keys.actions'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { BanIcon } from '@/lib/icons'
 import { shortRelativeTime } from '@/lib/time'
+import { Badge, type BadgeTone } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
+
+const TYPE_TONE: Record<ApiKeyType, BadgeTone> = { read_only: 'green', full: 'orange', custom: 'brand', import: 'neutral' }
 
 // One block for the whole set: the rows share its border and are told apart by a divider rather
 // than each floating on its own. The empty case keeps the block so the section holds its shape.
@@ -32,7 +35,12 @@ function Row({ apiKey, busy, disabledReason, onRevoke }: { apiKey: ApiKeyView; b
     return (
         <div className="flex items-center gap-2.5 px-3 py-2.5">
             <div className="min-w-0 flex-1">
-                <span className="block truncate text-sm">{apiKey.name}</span>
+                <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate text-sm">{apiKey.name}</span>
+                    <Badge size="xs" tone={TYPE_TONE[apiKey.type]} className="shrink-0">
+                        {t(`types.${apiKey.type}.label`)}
+                    </Badge>
+                </div>
                 <span className="font-mono text-[11px] text-muted-foreground">{apiKey.keyPrefix}…</span>
             </div>
 

@@ -156,6 +156,7 @@
     "apiNeedsSubscription": "{brand} API 需要有效的訂閱。請開始訂閱以建立金鑰。",
     "apiNotIncluded": "您的 AppSumo 方案不包含 {brand} API 和 MCP 伺服器。",
     "keyNameRequired": "請為金鑰命名，方便日後辨識。",
+    "keyNeedsAccess": "請至少為金鑰授予一個工具群組的存取權限。",
     "nameTooLongDot": "名稱請勿超過 {max} 個字元。",
     "tooManyActiveKeys": "此工作區已有 {max} 個有效金鑰。請撤銷一個再建立新的。",
     "createKeyFailed": "無法建立金鑰",
