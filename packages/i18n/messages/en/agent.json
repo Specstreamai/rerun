@@ -105,7 +105,10 @@
         "agentPanelSkills.count": "Above the list of skills of a coworker.",
         "agentPanelSkills.ownGroup": "Heading of the skills only this coworker has. {name} is the coworker's name.",
         "agentPanelSkills.brainGroup": "Heading of the skills shared by every coworker, kept in the Brain (the workspace's shared knowledge, a product name).",
-        "agentPanelSkills.toBrain": "Short button: moves this skill into the Brain so every coworker can use it."
+        "agentPanelSkills.toBrain": "Short button: moves this skill into the Brain so every coworker can use it.",
+        "memberInstructions.label": "Field in the Chief of Staff's settings where a person writes their own standing instructions to it (an AI assistant).",
+        "memberInstructions.helper": "Under that field. \"it\" is the Chief of Staff. {max} is a number of characters.",
+        "memberInstructions.placeholder": "Example instructions, written by the person to the Chief of Staff, in the first person."
     },
     "agentCard": {
         "destinations": {
@@ -1285,5 +1288,11 @@
             "unresolvedRef": "{scope, select, named {\"{server}\": {field} uses {ref}, put the real value in its place} other {{field} uses {ref}, put the real value in its place}}",
             "multiline": "{scope, select, named {\"{server}\": {field} must fit on one line} other {{field} must fit on one line}}"
         }
+    },
+    "memberInstructions": {
+        "label": "Your instructions",
+        "helper": "How the Chief of Staff should address you and work with you. Only you see them, and it follows them in every one of your conversations. Up to {max, number} characters.",
+        "dialogTitle": "Your instructions to the Chief of Staff",
+        "placeholder": "Never call me by my first name. Keep answers short."
     }
 }

@@ -647,5 +647,7 @@
     "organizationSeatsAboveMax": "מעל {max} סביבות עבודה של לקוחות, כדאי לדבר עם הצוות שלנו.",
     "organizationSeatsBelowActive": "יש לך {count} סביבות עבודה פעילות. צריך להעביר חלק מהן לארכיון לפני שיורדים מתחת למספר הזה.",
     "organizationSeatsUnchanged": "זה כבר מספר סביבות העבודה שאתה משלם עליהן.",
-    "organizationStillSubscribed": "המנוי שלך עדיין פעיל."
+    "organizationStillSubscribed": "המנוי שלך עדיין פעיל.",
+    "memberInstructionsTooLong": "ההנחיות שלך ארוכות מדי: יש לשמור אותן מתחת ל-{max, number} תווים.",
+    "saveMemberInstructionsFailed": "לא ניתן היה לשמור את ההנחיות שלך."
 }

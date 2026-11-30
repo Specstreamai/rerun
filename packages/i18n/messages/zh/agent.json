@@ -1178,5 +1178,11 @@
             "unresolvedRef": "{scope, select, named {“{server}”：{field} 使用了 {ref}，请替换为实际值} other {{field} 使用了 {ref}，请替换为实际值}}",
             "multiline": "{scope, select, named {“{server}”：{field} 必须在一行内} other {{field} 必须在一行内}}"
         }
+    },
+    "memberInstructions": {
+        "label": "您的指示",
+        "helper": "Chief of Staff 应如何称呼您、如何与您合作。只有您能看到，它会在您的每一次对话中遵循。最多 {max, number} 个字符。",
+        "dialogTitle": "您给 Chief of Staff 的指示",
+        "placeholder": "不要用我的名字称呼我。回答要简短。"
     }
 }

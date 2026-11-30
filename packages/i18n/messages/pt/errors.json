@@ -647,5 +647,7 @@
     "organizationSeatsAboveMax": "Acima de {max} workspaces de clientes, fale com nossa equipe.",
     "organizationSeatsBelowActive": "Você tem {count} workspaces ativos. Arquive alguns antes de reduzir abaixo disso.",
     "organizationSeatsUnchanged": "Esse já é o número de workspaces que você paga.",
-    "organizationStillSubscribed": "Sua assinatura ainda está ativa."
+    "organizationStillSubscribed": "Sua assinatura ainda está ativa.",
+    "memberInstructionsTooLong": "Suas instruções estão longas demais: mantenha-as abaixo de {max, number} caracteres.",
+    "saveMemberInstructionsFailed": "Não foi possível salvar suas instruções."
 }

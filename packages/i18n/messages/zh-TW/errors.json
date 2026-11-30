@@ -647,5 +647,7 @@
     "organizationSeatsAboveMax": "超過 {max} 個客戶工作區，請與我們的團隊聯絡。",
     "organizationSeatsBelowActive": "您目前有 {count} 個運作中的工作區。請先封存部分工作區，才能調降至此數量以下。",
     "organizationSeatsUnchanged": "這已經是您付費的工作區數量。",
-    "organizationStillSubscribed": "您的訂閱仍在進行中。"
+    "organizationStillSubscribed": "您的訂閱仍在進行中。",
+    "memberInstructionsTooLong": "您的指示太長了：請控制在 {max, number} 個字元以內。",
+    "saveMemberInstructionsFailed": "無法儲存您的指示。"
 }

@@ -647,5 +647,7 @@
     "organizationSeatsAboveMax": "고객 워크스페이스가 {max}개를 넘으면 저희 팀에 문의해 주세요.",
     "organizationSeatsBelowActive": "활성 워크스페이스 {count}개를 운영 중이에요. 그보다 줄이려면 먼저 일부를 보관하세요.",
     "organizationSeatsUnchanged": "이미 결제 중인 워크스페이스 수예요.",
-    "organizationStillSubscribed": "구독이 아직 진행 중이에요."
+    "organizationStillSubscribed": "구독이 아직 진행 중이에요.",
+    "memberInstructionsTooLong": "지침이 너무 길어요. {max, number}자 이내로 줄여 주세요.",
+    "saveMemberInstructionsFailed": "지침을 저장하지 못했어요."
 }

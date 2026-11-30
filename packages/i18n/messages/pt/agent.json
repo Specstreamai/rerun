@@ -1178,5 +1178,11 @@
             "unresolvedRef": "{scope, select, named {\"{server}\": {field} usa {ref}, coloque o valor real no lugar} other {{field} usa {ref}, coloque o valor real no lugar}}",
             "multiline": "{scope, select, named {\"{server}\": {field} deve caber em uma linha} other {{field} deve caber em uma linha}}"
         }
+    },
+    "memberInstructions": {
+        "label": "Suas instruções",
+        "helper": "Como o Chief of Staff deve se dirigir a você e trabalhar com você. Só você as vê, e ele as segue em cada uma das suas conversas. Até {max, number} caracteres.",
+        "dialogTitle": "Suas instruções ao Chief of Staff",
+        "placeholder": "Nunca me chame pelo meu primeiro nome. Respostas curtas."
     }
 }

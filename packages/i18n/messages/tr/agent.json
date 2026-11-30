@@ -1178,5 +1178,11 @@
             "unresolvedRef": "{scope, select, named {Sunucu \"{server}\": {field} alanı {ref} kullanıyor, yerine gerçek değeri yazın} other {{field} alanı {ref} kullanıyor, yerine gerçek değeri yazın}}",
             "multiline": "{scope, select, named {Sunucu \"{server}\": {field} alanı tek satıra sığmalı} other {{field} alanı tek satıra sığmalı}}"
         }
+    },
+    "memberInstructions": {
+        "label": "Talimatlarınız",
+        "helper": "Chief of Staff'in size nasıl hitap edip sizinle nasıl çalışacağı. Bunları yalnızca siz görürsünüz ve tüm konuşmalarınızda bunlara uyar. En fazla {max, number} karakter.",
+        "dialogTitle": "Chief of Staff'e talimatlarınız",
+        "placeholder": "Bana asla adımla hitap etme. Kısa yanıtlar ver."
     }
 }

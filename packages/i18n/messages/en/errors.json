@@ -68,7 +68,8 @@
         "organizationSlugReserved": "The slug is the first part of the organization's address. Reserved for the product itself or for well-known brands.",
         "organizationWorkspaceCount": "How many client workspaces an agency pays for. {min} and {max} are numbers.",
         "organizationSeatsBelowActive": "{count} is how many of the agency's client workspaces are not archived. Archiving a workspace frees its place.",
-        "organizationBillingManual": "Said to an agency whose subscription is invoiced by hand by the company's team."
+        "organizationBillingManual": "Said to an agency whose subscription is invoiced by hand by the company's team.",
+        "memberInstructionsTooLong": "The person's own instructions to the Chief of Staff (an AI assistant). {max} is a number of characters."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -718,5 +719,7 @@
     "organizationSeatsAboveMax": "Above {max} client workspaces, talk to our team.",
     "organizationSeatsBelowActive": "You run {count} active workspaces. Archive some before going under that.",
     "organizationSeatsUnchanged": "That is already the number of workspaces you pay for.",
-    "organizationStillSubscribed": "Your subscription is still running."
+    "organizationStillSubscribed": "Your subscription is still running.",
+    "memberInstructionsTooLong": "Your instructions are too long: keep them under {max, number} characters.",
+    "saveMemberInstructionsFailed": "Could not save your instructions."
 }

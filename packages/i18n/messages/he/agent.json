@@ -1178,5 +1178,11 @@
             "unresolvedRef": "{scope, select, named {\"{server}\": {field} משתמש ב-{ref}, צריך לשים במקומו את הערך האמיתי} other {{field} משתמש ב-{ref}, צריך לשים במקומו את הערך האמיתי}}",
             "multiline": "{scope, select, named {\"{server}\": {field} חייב להיות בשורה אחת} other {{field} חייב להיות בשורה אחת}}"
         }
+    },
+    "memberInstructions": {
+        "label": "ההנחיות שלך",
+        "helper": "איך ה-Chief of Staff צריך לפנות אליך ולעבוד איתך. רק אתה רואה אותן, והוא פועל לפיהן בכל אחת מהשיחות שלך. עד {max, number} תווים.",
+        "dialogTitle": "ההנחיות שלך ל-Chief of Staff",
+        "placeholder": "אל תקרא לי אף פעם בשם הפרטי שלי. תשובות קצרות."
     }
 }

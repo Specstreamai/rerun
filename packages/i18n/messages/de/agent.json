@@ -1178,5 +1178,11 @@
             "unresolvedRef": "{scope, select, named {\"{server}\": {field} verwendet {ref}, setze den echten Wert ein} other {{field} verwendet {ref}, setze den echten Wert ein}}",
             "multiline": "{scope, select, named {\"{server}\": {field} muss in eine Zeile passen} other {{field} muss in eine Zeile passen}}"
         }
+    },
+    "memberInstructions": {
+        "label": "Deine Anweisungen",
+        "helper": "Wie der Chief of Staff dich ansprechen und mit dir arbeiten soll. Nur du siehst sie, und er befolgt sie in jedem deiner Gespräche. Bis zu {max, number} Zeichen.",
+        "dialogTitle": "Deine Anweisungen an den Chief of Staff",
+        "placeholder": "Sprich mich nie mit meinem Vornamen an. Kurze Antworten."
     }
 }

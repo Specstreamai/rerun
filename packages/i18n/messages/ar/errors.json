@@ -647,5 +647,7 @@
     "organizationSeatsAboveMax": "لأكثر من {max} من مساحات عمل العملاء، تحدث مع فريقنا.",
     "organizationSeatsBelowActive": "لديك {count, plural, zero {لا مساحات عمل نشطة} one {مساحة عمل نشطة واحدة} two {مساحتا عمل نشطتان} few {# مساحات عمل نشطة} many {# مساحة عمل نشطة} other {# مساحة عمل نشطة}}. أرشف بعضها قبل النزول عن هذا العدد.",
     "organizationSeatsUnchanged": "هذا هو بالفعل عدد مساحات العمل التي تدفع مقابلها.",
-    "organizationStillSubscribed": "اشتراكك لا يزال ساريًا."
+    "organizationStillSubscribed": "اشتراكك لا يزال ساريًا.",
+    "memberInstructionsTooLong": "تعليماتك طويلة جدًا: اجعلها أقل من {max, number} حرف.",
+    "saveMemberInstructionsFailed": "تعذّر حفظ تعليماتك."
 }

@@ -1178,5 +1178,11 @@
             "unresolvedRef": "{scope, select, named {\"{server}\": يستخدم {field} المرجع {ref}، ضع القيمة الفعلية مكانه} other {يستخدم {field} المرجع {ref}، ضع القيمة الفعلية مكانه}}",
             "multiline": "{scope, select, named {\"{server}\": يجب أن يكون {field} في سطر واحد} other {يجب أن يكون {field} في سطر واحد}}"
         }
+    },
+    "memberInstructions": {
+        "label": "تعليماتك",
+        "helper": "كيف يخاطبك Chief of Staff وكيف يعمل معك. لا يراها أحد غيرك، ويتبعها في كل محادثاتك. حتى {max, number} حرف.",
+        "dialogTitle": "تعليماتك إلى Chief of Staff",
+        "placeholder": "لا تنادني باسمي الأول أبدًا. اجعل الإجابات قصيرة."
     }
 }

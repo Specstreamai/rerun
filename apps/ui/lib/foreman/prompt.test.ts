@@ -75,7 +75,7 @@ describe('foremanEngineInstructions on the turn the welcome page leaves owed', (
     it('has the Chief of Staff speak first, about them, offering the starter pack of their line of work', () => {
         const instructions = foremanEngineInstructions(welcomed, { greeting: true })
         expect(instructions).toContain('[[foreman:start]]')
-        expect(instructions).toContain('as Nico')
+        expect(instructions).toContain('as Nico, unless their own instructions to you say otherwise')
         expect(instructions).toContain('template sales-development-rep')
         expect(instructions).toContain('Company: Acme - https://acme.com')
         expect(instructions).toContain('ask_user')

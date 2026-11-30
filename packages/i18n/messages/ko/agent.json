@@ -1178,5 +1178,11 @@
             "unresolvedRef": "{scope, select, named {\"{server}\": {field} 값이 {ref} 형식을 써요. 실제 값으로 바꾸세요} other {{field} 값이 {ref} 형식을 써요. 실제 값으로 바꾸세요}}",
             "multiline": "{scope, select, named {\"{server}\": {field} 값은 한 줄이어야 해요} other {{field} 값은 한 줄이어야 해요}}"
         }
+    },
+    "memberInstructions": {
+        "label": "내 지침",
+        "helper": "Chief of Staff가 나를 어떻게 부르고 어떻게 함께 일할지 정해요. 나만 볼 수 있고, 모든 대화에서 이 지침을 따라요. 최대 {max, number}자.",
+        "dialogTitle": "Chief of Staff에게 주는 내 지침",
+        "placeholder": "이름으로 부르지 마세요. 답은 짧게 해 주세요."
     }
 }

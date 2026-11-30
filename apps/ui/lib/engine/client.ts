@@ -31,6 +31,7 @@ import {
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
+    ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
     ENGINE_CAPABILITY_VAULT_RENAME,
@@ -90,6 +91,7 @@ import {
     type UsageRunsResponse,
     type ScheduleKind,
     type ScheduleScript,
+    memberInstructionsSchema,
 } from '@rerun/contracts'
 import { isNetworkFailure } from '@/lib/net/network-error'
 import { forgetMachineAt } from '@/lib/engine/engine-memory'
@@ -820,6 +822,10 @@ export async function supportsMemoryUpdate(conn: EngineConnection): Promise<bool
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MEMORY_UPDATE)
 }
 
+export async function supportsMemberInstructions(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS)
+}
+
 export async function supportsBrainSearch(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_BRAIN_SEARCH)
 }
@@ -856,6 +862,15 @@ export async function supportsForemanVault(conn: EngineConnection): Promise<bool
 // The Chief of Staff wakes on its own, and its settings and log answer under /checkins.
 export async function supportsForemanCheckins(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_FOREMAN_CHECKINS)
+}
+
+// What one member asked the Chief of Staff to keep in every one of their conversations.
+export async function readMemberInstructions(conn: EngineConnection, memberId: string): Promise<string | null> {
+    return request(conn, `/members/${encodeURIComponent(memberId)}/instructions`, { method: 'GET' }, d => memberInstructionsSchema.parse(d).instructions)
+}
+
+export async function saveMemberInstructions(conn: EngineConnection, memberId: string, instructions: string | null): Promise<string | null> {
+    return request(conn, `/members/${encodeURIComponent(memberId)}/instructions`, { method: 'PUT', body: JSON.stringify({ instructions }) }, d => memberInstructionsSchema.parse(d).instructions)
 }
 
 export async function getForemanCheckins(conn: EngineConnection): Promise<ForemanCheckins> {

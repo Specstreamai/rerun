@@ -647,5 +647,7 @@
     "organizationSeatsAboveMax": "{max} müşteri çalışma alanının üzerinde ekibimizle görüşün.",
     "organizationSeatsBelowActive": "{count} etkin çalışma alanı yönetiyorsunuz. Bunun altına inmeden önce bazılarını arşivleyin.",
     "organizationSeatsUnchanged": "Ödediğiniz çalışma alanı sayısı zaten bu.",
-    "organizationStillSubscribed": "Aboneliğiniz hâlâ devam ediyor."
+    "organizationStillSubscribed": "Aboneliğiniz hâlâ devam ediyor.",
+    "memberInstructionsTooLong": "Talimatlarınız çok uzun: karakter sayısını {max, number} altında tutun.",
+    "saveMemberInstructionsFailed": "Talimatlarınız kaydedilemedi."
 }
