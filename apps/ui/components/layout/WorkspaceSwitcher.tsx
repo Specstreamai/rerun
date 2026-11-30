@@ -49,7 +49,7 @@ import { useBrainStore } from '@/stores/brain.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
-import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, ChevronsUpDownIcon, CreditCardIcon, FlaskConical, GaugeIcon, GridIcon, IdCardIcon, KeyIcon, LayersIcon, Loader2Icon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PlusIcon, ServerIcon, SettingsIcon, ShieldCheckIcon, UserPlus, UserRoundIcon, UsersIcon } from '@/lib/icons'
+import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, ChevronsUpDownIcon, CreditCardIcon, ExternalLinkIcon, FlaskConical, GaugeIcon, GridIcon, IdCardIcon, KeyIcon, LayersIcon, Loader2Icon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PlusIcon, ServerIcon, SettingsIcon, ShieldCheckIcon, UserPlus, UserRoundIcon, UsersIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 import Link from 'next/link'
@@ -333,6 +333,17 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     <DropdownMenuItem disabled={!workspaceAdmin} onSelect={() => openBilling()} className="gap-2 text-muted-foreground">
                         <CreditCardIcon className="size-4" />
                         {t('billing')}
+                    </DropdownMenuItem>
+                </DisabledWithReason>
+            )}
+            {manager?.billingUrl && (
+                <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.billing')}>
+                    <DropdownMenuItem asChild disabled={!workspaceAdmin} className="w-full gap-2 text-muted-foreground">
+                        <a href={workspaceAdmin ? manager.billingUrl : undefined} target="_blank" rel="noopener noreferrer">
+                            <CreditCardIcon className="size-4" />
+                            {t('billing')}
+                            <ExternalLinkIcon className="ms-auto size-3.5" />
+                        </a>
                     </DropdownMenuItem>
                 </DisabledWithReason>
             )}

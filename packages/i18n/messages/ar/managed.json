@@ -1,5 +1,7 @@
 {
     "contact": "تواصل مع {manager}",
+    "contactShort": "تواصل",
+    "pay": "ادفع",
     "removeAsk": "اطلب من {manager} إزالة شخص",
     "templateUnavailable": "غير متاح في مساحة العمل هذه",
     "paused": {

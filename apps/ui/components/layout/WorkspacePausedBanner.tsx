@@ -10,11 +10,11 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { RestoreStage } from '@/lib/archive/restore-stage'
-import { AlertCircleIcon, ArchiveIcon, CircleCheckIcon, ClockIcon, LoaderIcon } from '@/lib/icons'
+import { AlertCircleIcon, ArchiveIcon, CircleCheckIcon, ClockIcon, ExternalLinkIcon, LoaderIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSandboxArchiveStore } from '@/stores/sandbox-archive.store'
-import { useSession } from '@/supabase/session/SessionProvider'
+import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
 import { formatDate } from '@rerun/i18n/format'
 import { ChromeBar } from '@rerun/ui/chrome'
 import { useLocale, useTranslations } from 'next-intl'
@@ -73,8 +73,33 @@ export function ManagedPausedContent({ manager }: { manager: WorkspaceManager })
             <p className="relative min-w-0 truncate pe-3 text-sm">
                 <span className="font-medium">{t('title')}</span> <span className="text-muted-foreground max-sm:hidden">{t('body', { manager: manager.name })}</span>
             </p>
-            <ContactManagerButton manager={manager} className="shrink-0 rounded-full px-3" />
+            {manager.billingUrl && <PayManagerButton billingUrl={manager.billingUrl} />}
+            <ContactManagerButton manager={manager} short={!!manager.billingUrl} variant={manager.billingUrl ? 'outline' : 'default'} className="shrink-0 rounded-full px-3" />
         </>
+    )
+}
+
+// Only an admin of the workspace pays: the others see why they cannot.
+function PayManagerButton({ billingUrl }: { billingUrl: string }) {
+    const t = useTranslations('managed')
+    const tAdmin = useTranslations('layout.workspaceMenu.adminOnly')
+    const admin = useIsWorkspaceAdmin()
+    if (!admin)
+        return (
+            <TooltipDisabledReason reason={tAdmin('billing')} className="shrink-0 rounded-full">
+                <Button disabled className="shrink-0 rounded-full px-3">
+                    {t('pay')}
+                    <ExternalLinkIcon className="size-3.5" />
+                </Button>
+            </TooltipDisabledReason>
+        )
+    return (
+        <Button asChild className="shrink-0 rounded-full px-3">
+            <a href={billingUrl} target="_blank" rel="noopener noreferrer">
+                {t('pay')}
+                <ExternalLinkIcon className="size-3.5" />
+            </a>
+        </Button>
     )
 }
 

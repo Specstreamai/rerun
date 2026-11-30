@@ -1,5 +1,7 @@
 {
     "contact": "Falar com {manager}",
+    "contactShort": "Contato",
+    "pay": "Pagar",
     "removeAsk": "Peça a {manager} para remover alguém",
     "templateUnavailable": "Não disponível neste workspace",
     "paused": {

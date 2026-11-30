@@ -1,6 +1,8 @@
 {
     "_context": {
         "contact": "Button, opens an email to the organization (an agency) that runs the workspace for its people. {manager} is its name.",
+        "contactShort": "The same button as \"contact\", on a phone where the bar is narrow: the verb alone, without the name.",
+        "pay": "Button on the banner of a paused workspace, opens the page where the client pays the organization (an agency) that runs the workspace.",
         "removeAsk": "Tooltip of a disabled \"Remove\" in the list of members. {manager} is the organization that runs the workspace.",
         "paused.reason": "Tooltip of a disabled button. {manager} is the organization that runs the workspace.",
         "paused.coworker": "{name} is a coworker (an AI agent), {manager} the organization that runs the workspace.",
@@ -10,6 +12,8 @@
         "credit.noneBody": "{manager} is the organization (an agency) that runs the workspace."
     },
     "contact": "Contact {manager}",
+    "contactShort": "Contact",
+    "pay": "Pay",
     "removeAsk": "Ask {manager} to remove someone",
     "templateUnavailable": "Not available in this workspace",
     "paused": {

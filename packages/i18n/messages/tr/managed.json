@@ -1,5 +1,7 @@
 {
     "contact": "{manager} ile iletişime geç",
+    "contactShort": "İletişim",
+    "pay": "Öde",
     "removeAsk": "Birini çıkarmak için {manager} ile iletişime geçin",
     "templateUnavailable": "Bu çalışma alanında kullanılamıyor",
     "paused": {

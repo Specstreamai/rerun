@@ -138,6 +138,29 @@ describe('a managed workspace put away by its organization', () => {
         expect(mailto()).toEqual([])
     })
 
+    it('offers its admins the payment page of the organization, beside Contact', async () => {
+        const text = await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
+        expect(text).toContain('Pay')
+        expect(text).toContain('Contact Nordlys')
+        const pay = document.body.querySelector<HTMLAnchorElement>('a[href="https://billing.nordlys.test"]')!
+        expect(pay.target).toBe('_blank')
+        expect(pay.rel).toContain('noopener')
+        expect(mailto()).toEqual(['mailto:help@nordlys.test'])
+    })
+
+    it('shows the others why they cannot pay', async () => {
+        mocks.role = 'member'
+        await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
+        const pay = [...document.body.querySelectorAll('button')].find(button => button.textContent === 'Pay')!
+        expect(pay.disabled).toBe(true)
+        expect(document.body.querySelector('a[href="https://billing.nordlys.test"]')).toBeNull()
+    })
+
+    it('has no Pay button without a payment page', async () => {
+        const text = await draw(createElement(WorkspacePausedBanner))
+        expect(text).not.toContain('Pay')
+    })
+
     it('has no upgrade pill, no billing command and a closed API panel', async () => {
         expect(await draw(createElement(UpgradePill))).toBe('')
         const gates = { isSandbox: false, managed: true, apiPausedReason: 'paused', workspaceAdmin: true, apiEntitled: false, apiLocked: false, needsMachineReason: 'paused', assistantReady: false, hasChangelog: false, darkTheme: false, supportAvailable: true }
@@ -154,14 +177,14 @@ describe('a managed workspace out of credit', () => {
         ['a chat with a plan already connected', { ownConnection: { label: 'Claude', provider: 'claude', onUse: () => {} } }],
         ['a paused workspace', { preTrial: true }],
     ])('is told to contact its organization in %s', async (_where, props) => {
-        const text = await draw(createElement(BudgetExhaustedNotice, { ...props, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test' } }))
+        const text = await draw(createElement(BudgetExhaustedNotice, { ...props, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test', billingUrl: null } }))
         expect(text).toContain('Contact Nordlys')
         expect(text).not.toMatch(/subscribe|top up|upgrade|free trial|next month|lifetime/i)
         expect(mailto()).toEqual(['mailto:help@nordlys.test'])
     })
 
     it('is not told it ran out when its organization never gave it credit, and is pointed to its own AI', async () => {
-        const text = await draw(createElement(BudgetExhaustedNotice, { noCredit: true, onConnectProvider: () => {}, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test' } }))
+        const text = await draw(createElement(BudgetExhaustedNotice, { noCredit: true, onConnectProvider: () => {}, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test', billingUrl: null } }))
         expect(text).toContain('Nordlys gave this workspace no credits')
         expect(text).not.toContain('Out of credits')
         expect(text).toContain('Connect Claude')
@@ -169,7 +192,7 @@ describe('a managed workspace out of credit', () => {
     })
 
     it('still offers its own AI', async () => {
-        const text = await draw(createElement(BudgetExhaustedNotice, { onConnectProvider: () => {}, manager: { name: 'Nordlys', supportEmail: null } }))
+        const text = await draw(createElement(BudgetExhaustedNotice, { onConnectProvider: () => {}, manager: { name: 'Nordlys', supportEmail: null, billingUrl: null } }))
         expect(text).toContain('Connect Claude')
         expect(text).toContain('Connect ChatGPT')
         expect(text).toContain('Use an API key')
@@ -178,7 +201,7 @@ describe('a managed workspace out of credit', () => {
     it('asks the organization for the credit a purchase is short of', async () => {
         const quote = { lines: [], totalMicros: 10_000_000, creditLeftMicros: 1_000_000 } as never
         const request = { purpose: 'Find leads', lines: [] } as never
-        const text = await draw(createElement(SpendCard, { request, quote, onSubmit: () => {}, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test' } }))
+        const text = await draw(createElement(SpendCard, { request, quote, onSubmit: () => {}, manager: { name: 'Nordlys', supportEmail: 'help@nordlys.test', billingUrl: null } }))
         expect(text).toContain('Contact Nordlys')
         expect(text).not.toContain('Add credits')
     })

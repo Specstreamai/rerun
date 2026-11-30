@@ -1,5 +1,7 @@
 {
     "contact": "联系 {manager}",
+    "contactShort": "联系",
+    "pay": "付款",
     "removeAsk": "请让 {manager} 移除成员",
     "templateUnavailable": "此工作区不可用",
     "paused": {

@@ -1,5 +1,7 @@
 {
     "contact": "{manager}에 문의",
+    "contactShort": "문의",
+    "pay": "결제하기",
     "removeAsk": "멤버 제거는 {manager}에 요청하세요",
     "templateUnavailable": "이 워크스페이스에서는 사용할 수 없어요",
     "paused": {
