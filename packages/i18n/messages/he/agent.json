@@ -846,6 +846,7 @@
     },
     "agentPanel": {
         "threads": "שרשורים",
+        "threadsRunning": "{count, plural, one {שרשורים, # פעיל} other {שרשורים, # פעילים}}",
         "coworkerCard": "כרטיס העמית"
     },
     "agentAccessRow": {

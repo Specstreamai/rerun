@@ -21,6 +21,7 @@ import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
 import { useSessionRename } from '@/components/agent/sheet/SessionRename'
 import { CloseRunningTabDialog } from '@/components/dialogs/CloseRunningTabDialog'
 import { Button } from '@/components/ui/button'
+import { CountPip } from '@/components/ui/count-pip'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import { ArrowRightIcon, MessageCircle, WrenchIcon } from '@/lib/icons'
@@ -56,6 +57,8 @@ type AgentPanelChatProps = {
     // Docked only: the list opens from a button of the header, its dot lit while a conversation needs the person.
     onOpenChats?: () => void
     chatsAttention?: number
+    // How many of the coworker's conversations are running now, counted on the conversations button.
+    chatsRunning?: number
     // `floating`: the panel over the board, its tabs under the pills that float above the thread.
     // `docked`: a column of its own, its tabs a header in the flow, with `headerStart` at their left and the conversations button at their right.
     presentation?: 'floating' | 'docked'
@@ -65,9 +68,10 @@ type AgentPanelChatProps = {
     onNewThreadConsumed?: () => void
 }
 
-export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, presentation = 'floating', headerStart, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
+export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, chatsRunning = 0, presentation = 'floating', headerStart, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
     const t = useTranslations('agent.agentPanelChat')
     const tView = useTranslations('workspaceView.chat')
+    const chatsLabel = chatsRunning > 0 ? tView('allConversationsRunning', { count: chatsRunning }) : tView('allConversations')
     const sessionTabs = useSessionTabs(agentId)
     const { tabs, activeIndex, createNew, selectTab, closeTab, openTab, updateTabByUid, updateTabTitle, setGeneralSessionId } = sessionTabs
     const { resume, dismiss: dismissResume, stay } = useOpenChatsSync({ agentId, storageKey: agentId, tabs: sessionTabs, onScreen: selected })
@@ -286,12 +290,13 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                     {headerStart}
                     <div className="min-w-0 flex-1">{openChatsTabs}</div>
                     <Popover open={chats !== null} onOpenChange={open => (open ? onOpenChats?.() : onCloseChats())}>
-                        <TooltipLabeled label={tView('allConversations')}>
+                        <TooltipLabeled label={chatsLabel}>
                             <PopoverTrigger asChild>
-                                <Button variant="ghost" size="icon-sm" aria-label={tView('allConversations')} className={cn(chats && 'bg-accent')}>
+                                <Button variant="ghost" size="icon-sm" aria-label={chatsLabel} className={cn(chats && 'bg-accent')}>
                                     <span className="relative flex">
                                         <MessageCircle className="size-4" />
                                         {chatsAttention > 0 && <span className="absolute -top-1 -end-1 size-2 rounded-full bg-red-500 ring-2 ring-background" />}
+                                        <CountPip count={chatsRunning} tone="working" className="absolute -end-3 -bottom-2.5 h-3.5 min-w-3.5 text-[9px] ring-background" />
                                     </span>
                                 </Button>
                             </PopoverTrigger>

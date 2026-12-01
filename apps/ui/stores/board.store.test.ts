@@ -7,10 +7,11 @@ const actions = vi.hoisted(() => ({
     installTemplateAction: vi.fn(),
     installSharedAgentAction: vi.fn(),
     duplicateAgentAction: vi.fn(),
+    deleteAgentAction: vi.fn(),
     startKickoffAction: vi.fn(),
 }))
 
-vi.mock('@/app/api/_actions/agent.actions', () => ({ deleteAgentAction: vi.fn(), duplicateAgentAction: actions.duplicateAgentAction, moveAgentAction: vi.fn(), renameAgentAction: vi.fn() }))
+vi.mock('@/app/api/_actions/agent.actions', () => ({ deleteAgentAction: actions.deleteAgentAction, duplicateAgentAction: actions.duplicateAgentAction, moveAgentAction: vi.fn(), renameAgentAction: vi.fn() }))
 vi.mock('@/app/api/_actions/chat.actions', () => ({ startKickoffAction: actions.startKickoffAction }))
 vi.mock('@/app/api/_actions/services.actions', () => ({ createAgentWithSetupAction: actions.createAgentWithSetupAction }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ fetchSessionActiveRun: vi.fn() }))
@@ -720,5 +721,31 @@ describe('markSessionsHandled', () => {
         expect(write).toContain('awaiting_ack')
         expect(write).not.toContain('"approval"')
         expect(statusOf('approval')).toBe('awaiting_approval')
+    })
+})
+
+describe('removeAgent', () => {
+    const session = (id: string, agentId: string) => ({ id, agentId, status: 'working' }) as never
+
+    it('drops the coworker and its conversations from the board before the deletion answers', () => {
+        actions.deleteAgentAction.mockReturnValue(new Promise(() => {}))
+        useBoardStore.setState({ agents: [agent('gone', 's1', 1, 1), agent('kept', 's1', 2, 1)], sessions: [session('a', 'gone'), session('b', 'kept')], selectedAgentId: 'gone' })
+
+        useBoardStore.getState().removeAgent('gone')
+
+        const state = useBoardStore.getState()
+        expect(actions.deleteAgentAction).toHaveBeenCalledWith('gone')
+        expect(state.agents.map(a => a.id)).toEqual(['kept'])
+        expect(state.sessions.map(s => s.id)).toEqual(['b'])
+        expect(state.selectedAgentId).toBeNull()
+    })
+
+    it('puts the coworker back when the deletion fails', async () => {
+        actions.deleteAgentAction.mockRejectedValue(new Error('refused'))
+        useBoardStore.setState({ agents: [agent('gone', 's1', 1, 1)], sessions: [session('a', 'gone')] })
+
+        useBoardStore.getState().removeAgent('gone')
+        await vi.waitFor(() => expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['gone']))
+        expect(useBoardStore.getState().sessions.map(s => s.id)).toEqual(['a'])
     })
 })

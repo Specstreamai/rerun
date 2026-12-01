@@ -19,6 +19,7 @@
         "agentLockedOverlay.saved": "Shown on a paused or archived coworker. Followed by a second sentence saying how to get it back.",
         "agentLockedOverlay.slot.activeCount": "Under the upgrade button: how many coworkers run out of the plan's maximum.",
         "agentPanel.threads": "Button opening the list of the coworker's conversation threads.",
+        "agentPanel.threadsRunning": "Same button while some of those threads are running: {count} is how many are running right now.",
         "agentPanelLogs.input": "Label above the JSON arguments a tool was called with.",
         "agentPanelLogs.tokensShort": "Abbreviation of tokens, in a dense row.",
         "agentPanelMcp.appBadge": "Badge on an MCP server that an installed app provides.",
@@ -956,6 +957,7 @@
     },
     "agentPanel": {
         "threads": "Threads",
+        "threadsRunning": "{count, plural, one {Threads, # running} other {Threads, # running}}",
         "coworkerCard": "Coworker card"
     },
     "agentAccessRow": {

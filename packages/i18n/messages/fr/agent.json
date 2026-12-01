@@ -846,6 +846,7 @@
     },
     "agentPanel": {
         "threads": "Fils",
+        "threadsRunning": "{count, plural, one {Fils, # en cours} other {Fils, # en cours}}",
         "coworkerCard": "Fiche du coworker"
     },
     "agentAccessRow": {

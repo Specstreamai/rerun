@@ -18,6 +18,7 @@ import { useOpenedAgents } from '@/hooks/useOpenedAgents'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { useAgentSheetView } from '@/hooks/useAgentSheetView'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
+import { CountPip } from '@/components/ui/count-pip'
 import { ChevronDownIcon, MessageCircle, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
@@ -65,7 +66,8 @@ export function AgentPanel() {
     const [shareOpen, setShareOpen] = useState(false)
 
     const attentionCount = useMemo(() => sessions.filter(s => s.agentId === selectedAgentId && ATTENTION_STATUSES.has(s.status)).length, [sessions, selectedAgentId])
-    const working = useMemo(() => sessions.some(s => s.agentId === selectedAgentId && s.status === 'working'), [sessions, selectedAgentId])
+    const runningCount = useMemo(() => sessions.filter(s => s.agentId === selectedAgentId && s.status === 'working').length, [sessions, selectedAgentId])
+    const working = runningCount > 0
 
     const isOpen = !!selectedAgentId
     const closePanel = useCallback(() => selectAgent(null), [selectAgent])
@@ -172,10 +174,11 @@ export function AgentPanel() {
                     <TopVeil tall={!locked} />
                     {!locked && (
                         <div className="absolute start-3 top-3 z-50">
-                            <FloatingPill label={t('agentPanel.threads')} onClick={() => toggleSurface({ kind: 'chats', filter: 'all' })} active={shownSurface?.kind === 'chats'} className="w-10 justify-center px-0">
+                            <FloatingPill label={runningCount > 0 ? t('agentPanel.threadsRunning', { count: runningCount }) : t('agentPanel.threads')} onClick={() => toggleSurface({ kind: 'chats', filter: 'all' })} active={shownSurface?.kind === 'chats'} className="w-10 justify-center px-0">
                                 <span className="relative flex">
                                     <MessageCircle className="size-4 text-muted-foreground" />
                                     {attentionCount > 0 && <span className="absolute -end-1 -top-1 size-2 rounded-full bg-red-500 ring-2 ring-background" />}
+                                    <CountPip count={runningCount} tone="working" className="absolute -end-3 -bottom-2.5 h-3.5 min-w-3.5 text-[9px] ring-background" />
                                 </span>
                             </FloatingPill>
                         </div>

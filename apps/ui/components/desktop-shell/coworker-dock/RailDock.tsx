@@ -6,10 +6,11 @@ import type { CoworkerDockCoworker, CoworkerDockEdge } from '@rerun/contracts'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
+import { CountPip } from '@/components/ui/count-pip'
 import { ChevronLeftIcon, ChevronRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { CountPip, DockAdd, DockBuddy, DockGrip, DockInbox, pendingTotal, type DockProps } from './DockParts'
+import { DockAdd, DockBuddy, DockGrip, DockInbox, pendingTotal, type DockProps } from './DockParts'
 
 const SURFACE = 'border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur'
 

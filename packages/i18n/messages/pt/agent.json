@@ -846,6 +846,7 @@
     },
     "agentPanel": {
         "threads": "Tópicos",
+        "threadsRunning": "{count, plural, one {Tópicos, # em andamento} other {Tópicos, # em andamento}}",
         "coworkerCard": "Cartão do coworker"
     },
     "agentAccessRow": {

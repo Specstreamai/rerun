@@ -744,8 +744,16 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         pendingLookSaves.set(id, { timer, previous })
     },
 
+    // The engine stops the coworker's runs before it lets it go, which takes a few seconds: the board
+    // drops it at once, and takes it back if the deletion fails.
     removeAgent: id => {
-        deleteAgentAction(id).catch(() => {})
+        const agent = get().agents.find(a => a.id === id)
+        const sessions = get().sessions.filter(s => s.agentId === id)
+        get()._onAgentDelete(id)
+        deleteAgentAction(id).catch(() => {
+            if (!agent || get().agents.some(a => a.id === id)) return
+            set(state => ({ agents: [...state.agents, agent], sessions: [...state.sessions, ...sessions] }))
+        })
     },
 
     setSessionStatus: (sessionId, status) => {

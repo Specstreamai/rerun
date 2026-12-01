@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 
 import { Orb } from '@/components/foreman/Orb'
+import { CountPip } from '@/components/ui/count-pip'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { foremanDockOrbState, isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { GripVerticalIcon, InboxIcon, PlusIcon } from '@/lib/icons'
@@ -37,15 +38,6 @@ function inward(edge: CoworkerDockEdge) {
 
 export function pendingTotal(coworkers: readonly CoworkerDockCoworker[]) {
     return coworkers.reduce((sum, coworker) => sum + coworker.pending, 0)
-}
-
-export function CountPip({ count, tone = 'brand', className }: { count: number; tone?: 'brand' | 'error'; className?: string }) {
-    if (count <= 0) return null
-    return (
-        <span className={cn('flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-semibold tabular-nums ring-2 ring-popover', tone === 'error' ? 'bg-destructive text-white' : 'bg-brand text-brand-ink', className)}>
-            {count > 9 ? '9+' : count}
-        </span>
-    )
 }
 
 const BUDDY_SIZE = 34

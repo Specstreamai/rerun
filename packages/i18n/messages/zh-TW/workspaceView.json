@@ -22,6 +22,7 @@
     },
     "chat": {
         "allConversations": "所有對話",
+        "allConversationsRunning": "{count, plural, other {所有對話，# 個進行中}}",
         "pick": "請從左側選擇一位同事。",
         "card": "同事卡片"
     },

@@ -11,7 +11,7 @@ type BoardState = {
     agents: { id: string; name: string; disabledAt: string | null }[]
     selectedAgentId: string | null
     selectAgent: (id: string | null) => void
-    sessions: never[]
+    sessions: { id: string; agentId: string; status: string }[]
     agentFocusRequest: null
     clearAgentFocus: () => void
     agentFileFocus: { agentId: string; path: string } | null
@@ -155,5 +155,22 @@ describe('AgentPanel, a screen opened from the card', () => {
         expect(container.querySelector('[data-card]')).toBeNull()
         expect(container.querySelector('button[aria-label="Coworker card"]')).toBeNull()
         expect(find('[data-chat="a1"]').parentElement?.className).toBe('hidden')
+    })
+})
+
+describe('AgentPanel, the conversations button', () => {
+    it('counts the conversations of the coworker running now, and shows nothing when none runs (RER-409)', async () => {
+        mocks.board.sessions = [
+            { id: 's1', agentId: 'a1', status: 'working' },
+            { id: 's2', agentId: 'a1', status: 'working' },
+            { id: 's3', agentId: 'a1', status: 'idle' },
+            { id: 's4', agentId: 'other', status: 'working' },
+        ]
+        await mount()
+        expect(button('Threads, 2 running').textContent).toBe('2')
+
+        mocks.board.sessions = [{ id: 's3', agentId: 'a1', status: 'idle' }]
+        await mount()
+        expect(button('Threads').textContent).toBe('')
     })
 })

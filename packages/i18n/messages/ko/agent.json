@@ -846,6 +846,7 @@
     },
     "agentPanel": {
         "threads": "스레드",
+        "threadsRunning": "{count, plural, other {스레드, #개 진행 중}}",
         "coworkerCard": "동료 카드"
     },
     "agentAccessRow": {

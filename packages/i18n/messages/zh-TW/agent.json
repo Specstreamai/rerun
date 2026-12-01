@@ -846,6 +846,7 @@
     },
     "agentPanel": {
         "threads": "討論串",
+        "threadsRunning": "{count, plural, other {討論串，# 個進行中}}",
         "coworkerCard": "同事卡片"
     },
     "agentAccessRow": {

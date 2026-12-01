@@ -22,6 +22,7 @@
     },
     "chat": {
         "allConversations": "모든 대화",
+        "allConversationsRunning": "{count, plural, other {모든 대화, #개 진행 중}}",
         "pick": "왼쪽에서 동료를 고르세요.",
         "card": "동료 카드"
     },
