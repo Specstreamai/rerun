@@ -629,13 +629,11 @@
         "codeResent": "Un nouveau code arrive.",
         "connect": {
             "title": "Connecter LinkedIn",
-            "reconnectTitle": "Reconnecter LinkedIn",
-            "back": "Retour à LinkedIn Pro"
+            "reconnectTitle": "Reconnecter LinkedIn"
         },
         "checkpoint": {
             "title": "Confirmez que c'est vous",
-            "hint": "LinkedIn demande une seconde étape",
-            "cancel": "Annuler la connexion"
+            "hint": "LinkedIn demande une seconde étape"
         }
     },
     "whatsappPro": {
@@ -643,13 +641,11 @@
         "connectDescription": "Liez le numéro WhatsApp avec lequel vos coworkers agissent.",
         "connect": {
             "title": "Lier WhatsApp",
-            "reconnectTitle": "Lier WhatsApp à nouveau",
-            "back": "Retour à WhatsApp Pro"
+            "reconnectTitle": "Lier WhatsApp à nouveau"
         },
         "link": {
             "title": "Lier le téléphone",
-            "hint": "WhatsApp ajoute {brand} comme appareil lié",
-            "cancel": "Annuler la liaison"
+            "hint": "WhatsApp ajoute {brand} comme appareil lié"
         }
     },
     "subscriptionOffer": {

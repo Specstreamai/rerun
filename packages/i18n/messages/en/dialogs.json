@@ -719,13 +719,11 @@
         "codeResent": "A new code is on its way.",
         "connect": {
             "title": "Connect LinkedIn",
-            "reconnectTitle": "Reconnect LinkedIn",
-            "back": "Back to LinkedIn Pro"
+            "reconnectTitle": "Reconnect LinkedIn"
         },
         "checkpoint": {
             "title": "Confirm it is you",
-            "hint": "LinkedIn asks for a second step",
-            "cancel": "Cancel the sign-in"
+            "hint": "LinkedIn asks for a second step"
         }
     },
     "whatsappPro": {
@@ -733,13 +731,11 @@
         "connectDescription": "Link the WhatsApp number your coworkers act with.",
         "connect": {
             "title": "Link WhatsApp",
-            "reconnectTitle": "Link WhatsApp again",
-            "back": "Back to WhatsApp Pro"
+            "reconnectTitle": "Link WhatsApp again"
         },
         "link": {
             "title": "Link the phone",
-            "hint": "WhatsApp adds {brand} as a linked device",
-            "cancel": "Cancel the link"
+            "hint": "WhatsApp adds {brand} as a linked device"
         }
     },
     "subscriptionOffer": {

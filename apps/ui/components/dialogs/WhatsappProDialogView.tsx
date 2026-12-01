@@ -3,7 +3,7 @@
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import type { CountryCode } from 'libphonenumber-js/min'
 import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
-import { AccountsScreen, AccountsSkeleton, AppIcon, AppPageHeader, IntroScreen, SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
+import { AccountsScreen, AccountsSkeleton, AppIcon, IntroScreen, SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
 import { WHATSAPP_PRESENTATION, WhatsappConnectScreen, WhatsappLinkScreen, type WhatsappConnectInput, type WhatsappLinkMethod } from '@/components/apps/WhatsappProViews'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -49,12 +49,22 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
     const t = useTranslations('dialogs.whatsappPro')
     const { open, onOpenChange, overview, screen, pending, error } = props
     const intro = screen.kind === 'accounts' && overview !== null && overview.connections.length === 0
+    // The intro and the success screen are shown whole, without the header; every other screen goes
+    // back from it.
+    const header =
+        screen.kind === 'connect'
+            ? { title: screen.reconnect ? t('connect.reconnectTitle') : t('connect.title'), description: connectHint(overview, screen.reconnect?.label), onBack: props.onBack, backLabel: 'WhatsApp Pro' }
+            : screen.kind === 'link'
+              ? { title: t('link.title'), description: t('link.hint'), onBack: props.onBack, backLabel: t('connect.title') }
+              : screen.kind === 'accounts' && !intro
+                ? { title: 'WhatsApp Pro', description: t('description') }
+                : null
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <PanelDialogContent className="sm:h-[min(42rem,88dvh)] sm:max-w-xl">
-                {screen.kind === 'accounts' && !intro ? (
-                    <DialogHeaderBar icon={<AppIcon slug="whatsapp" size="md" />} title="WhatsApp Pro" description={t('description')} />
+                {header ? (
+                    <DialogHeaderBar icon={<AppIcon slug="whatsapp" size="md" />} {...header} page={{ key: screen.kind, depth: SCREEN_DEPTH[screen.kind] }} />
                 ) : (
                     <DialogHeader className="sr-only">
                         <DialogTitle>WhatsApp Pro</DialogTitle>
@@ -77,32 +87,26 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
                             </>
                         )}
                         {screen.kind === 'connect' && (
-                            <>
-                                <AppPageHeader slug="whatsapp" title={screen.reconnect ? t('connect.reconnectTitle') : t('connect.title')} hint={connectHint(overview, screen.reconnect?.label)} backLabel={t('connect.back')} onBack={props.onBack} />
-                                <WhatsappConnectScreen
-                                    defaultCountry={props.defaultCountry}
-                                    defaultMethod={props.defaultMethod}
-                                    initialPhone={numberInLabel(screen.reconnect?.label)}
-                                    pending={pending === 'connect'}
-                                    error={error}
-                                    onSubmit={props.onSubmitNumber}
-                                />
-                            </>
+                            <WhatsappConnectScreen
+                                defaultCountry={props.defaultCountry}
+                                defaultMethod={props.defaultMethod}
+                                initialPhone={numberInLabel(screen.reconnect?.label)}
+                                pending={pending === 'connect'}
+                                error={error}
+                                onSubmit={props.onSubmitNumber}
+                            />
                         )}
                         {screen.kind === 'link' && (
-                            <>
-                                <AppPageHeader slug="whatsapp" title={t('link.title')} hint={t('link.hint')} backLabel={t('link.cancel')} onBack={props.onBack} />
-                                <WhatsappLinkScreen
-                                    method={screen.method}
-                                    phoneNumber={screen.phoneNumber}
-                                    link={screen.link}
-                                    expired={screen.expired}
-                                    pending={pending === 'connect'}
-                                    error={error}
-                                    onNewCode={props.onNewCode}
-                                    onSwitchMethod={props.onSwitchMethod}
-                                />
-                            </>
+                            <WhatsappLinkScreen
+                                method={screen.method}
+                                phoneNumber={screen.phoneNumber}
+                                link={screen.link}
+                                expired={screen.expired}
+                                pending={pending === 'connect'}
+                                error={error}
+                                onNewCode={props.onNewCode}
+                                onSwitchMethod={props.onSwitchMethod}
+                            />
                         )}
                         {screen.kind === 'success' && <SuccessScreen slug="whatsapp" label={screen.label} onDone={props.onDone} />}
                     </PanelSteps>

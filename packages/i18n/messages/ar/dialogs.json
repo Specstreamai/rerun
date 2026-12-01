@@ -629,13 +629,11 @@
         "codeResent": "رمز جديد في الطريق إليك.",
         "connect": {
             "title": "ربط LinkedIn",
-            "reconnectTitle": "إعادة ربط LinkedIn",
-            "back": "العودة إلى LinkedIn Pro"
+            "reconnectTitle": "إعادة ربط LinkedIn"
         },
         "checkpoint": {
             "title": "أكّد أنه أنت",
-            "hint": "يطلب LinkedIn خطوة ثانية",
-            "cancel": "إلغاء تسجيل الدخول"
+            "hint": "يطلب LinkedIn خطوة ثانية"
         }
     },
     "whatsappPro": {
@@ -643,13 +641,11 @@
         "connectDescription": "اربط رقم WhatsApp الذي يعمل به زملاؤك.",
         "connect": {
             "title": "ربط WhatsApp",
-            "reconnectTitle": "إعادة ربط WhatsApp",
-            "back": "العودة إلى WhatsApp Pro"
+            "reconnectTitle": "إعادة ربط WhatsApp"
         },
         "link": {
             "title": "ربط الهاتف",
-            "hint": "يضيف WhatsApp تطبيق {brand} كجهاز مرتبط",
-            "cancel": "إلغاء الربط"
+            "hint": "يضيف WhatsApp تطبيق {brand} كجهاز مرتبط"
         }
     },
     "subscriptionOffer": {

@@ -629,13 +629,11 @@
         "codeResent": "新的验证码正在发送中。",
         "connect": {
             "title": "连接 LinkedIn",
-            "reconnectTitle": "重新连接 LinkedIn",
-            "back": "返回 LinkedIn Pro"
+            "reconnectTitle": "重新连接 LinkedIn"
         },
         "checkpoint": {
             "title": "确认是您本人",
-            "hint": "LinkedIn 要求进行第二步验证",
-            "cancel": "取消登录"
+            "hint": "LinkedIn 要求进行第二步验证"
         }
     },
     "whatsappPro": {
@@ -643,13 +641,11 @@
         "connectDescription": "关联您的同事用来操作的 WhatsApp 号码。",
         "connect": {
             "title": "关联 WhatsApp",
-            "reconnectTitle": "重新关联 WhatsApp",
-            "back": "返回 WhatsApp Pro"
+            "reconnectTitle": "重新关联 WhatsApp"
         },
         "link": {
             "title": "关联手机",
-            "hint": "WhatsApp 会将 {brand} 添加为已关联设备",
-            "cancel": "取消关联"
+            "hint": "WhatsApp 会将 {brand} 添加为已关联设备"
         }
     },
     "subscriptionOffer": {

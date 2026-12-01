@@ -19,7 +19,7 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { appInfo } from '@/lib/apps/catalog'
 import type { AppSlug } from '@/lib/apps/types'
-import { ArrowRightIcon, CheckIcon, ChevronLeftIcon, LogOutIcon, PlusIcon, UsersIcon } from '@/lib/icons'
+import { ArrowRightIcon, CheckIcon, LogOutIcon, PlusIcon, UsersIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
 import { AppRerunLink } from './AppRerunLink'
@@ -518,21 +518,6 @@ export function AccountsSkeleton() {
 }
 
 // The top of a drilled-in page, as in AI providers: back, the app, what this page does.
-export function AppPageHeader({ slug, title, hint, backLabel, onBack }: { slug: AppSlug; title: string; hint: ReactNode; backLabel: string; onBack: () => void }) {
-    return (
-        <div className="flex items-center gap-3 border-b px-3 py-2.5">
-            <Button aria-label={backLabel} variant="ghost" size="icon-sm" className="shrink-0" onClick={onBack}>
-                <ChevronLeftIcon className="size-4" />
-            </Button>
-            <AppIcon slug={slug} />
-            <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-sm font-medium">{title}</span>
-                <span className="truncate text-[11px] text-muted-foreground">{hint}</span>
-            </div>
-        </div>
-    )
-}
-
 export function StepHero({ visual, title, children }: { visual: ReactNode; title: string; children: ReactNode }) {
     return (
         <div className="flex flex-col items-center text-center">
