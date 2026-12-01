@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest'
 
 import { AccessDeniedError, requireWorkspaceActor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/errors'
-import { ComposioApiError, composioUserId, composioVaultOwnUserId, deleteConnectedAccount, getConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
+import { ComposioApiError, composioUserId, composioVaultOwnUserId, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail, initiateConnectedAccount } from '@/lib/composio/client'
 import { decodeComposioContext } from '@/lib/composio/oauth'
 import { EngineRequestError } from '@/lib/engine/client'
 import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
@@ -23,7 +23,7 @@ vi.mock('./vault.service', async importOriginal => ({ ...(await importOriginal<t
 vi.mock('./workspace-engine.service', async importOriginal => ({ ...(await importOriginal<typeof import('./workspace-engine.service')>()), findWorkspaceEngine: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), patchVaultItem: vi.fn(), putVaultToken: vi.fn() }))
 vi.mock('@/lib/managed/registry', () => ({ getManagedProvider: vi.fn() }))
-vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), getConnectedAccount: vi.fn(), deleteConnectedAccount: vi.fn(), initiateConnectedAccount: vi.fn() }))
+vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), getConnectedAccount: vi.fn(), deleteConnectedAccount: vi.fn(), initiateConnectedAccount: vi.fn(), getAuthConfigScopes: vi.fn(), googleAccountEmail: vi.fn() }))
 
 const CONN = { baseUrl: 'https://engine.test', apiKey: null }
 const ACTOR = { kind: 'user', userId: 'user-1', workspaceId: 7, role: 'member', boxScope: 'all' } as const
@@ -41,7 +41,7 @@ const GMAIL = serviceManifestSchema.parse({
 const gmailItem = (composio: Record<string, unknown> = {}) => ({ id: 'item-1', slug: 'gmail', name: 'Gmail', status: 'needs_auth', agentIds: [], composio: { toolkit: 'gmail', serverName: 'gmail', ...composio } }) as never
 const typeformItem = { id: 'item-2', slug: 'typeform', name: 'Typeform', status: 'needs_auth', agentIds: [], managed: { provider: 'typeform', serverName: 'typeform-k3x9ab' } } as never
 
-const account = (over: Partial<{ id: string; userId: string; authConfigId: string; status: string }> = {}) => ({ id: 'ca_new', userId: OWN_USER, authConfigId: 'ac_gmail', status: 'ACTIVE', toolkit: 'gmail', ...over })
+const account = (over: Partial<{ id: string; userId: string; authConfigId: string; status: string; grantedScopes: string[] }> = {}) => ({ id: 'ca_new', userId: OWN_USER, authConfigId: 'ac_gmail', status: 'ACTIVE', toolkit: 'gmail', ...over })
 
 beforeEach(() => {
     vi.clearAllMocks()
@@ -54,6 +54,7 @@ beforeEach(() => {
     vi.mocked(loadManifest).mockResolvedValue(GMAIL)
     vi.mocked(getVaultItem).mockResolvedValue(gmailItem())
     vi.mocked(getConnectedAccount).mockResolvedValue(account())
+    vi.mocked(getAuthConfigScopes).mockResolvedValue([])
     vi.mocked(initiateConnectedAccount).mockResolvedValue({ connectedAccountId: 'ca_new', redirectUrl: 'https://connect.composio.dev/link/x' })
     vi.mocked(getManagedProvider).mockImplementation(id =>
         id === 'typeform' ? { id, label: 'Typeform', tools: [], oauth: { authorizationEndpoint: 'https://tf.test/authorize', tokenEndpoint: 'https://tf.test/token', scopes: [], clientIdEnv: 'TYPEFORM_ID', clientSecretEnv: 'TYPEFORM_SECRET' } } : undefined,
@@ -132,6 +133,47 @@ describe('connectVaultComposio', () => {
         await connectVaultComposio(CTX, 'item-1', 'ca_new')
         expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new' } })
         expect(deleteConnectedAccount).not.toHaveBeenCalled()
+    })
+
+    // RER-575: two Google accounts of one workspace both read « Google Tasks 2 »-like names, so nobody
+    // could tell which one a coworker wrote to.
+    it('names the entry after the Google account it signed in to', async () => {
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/gmail.modify', 'https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockResolvedValue('mgandhi@example.com')
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(googleAccountEmail).toHaveBeenCalledWith('ca_new')
+        expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new', accountLabel: 'mgandhi@example.com' }, label: 'mgandhi@example.com' })
+    })
+
+    it('still connects the entry when Google cannot say who the account is', async () => {
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockRejectedValue(new ComposioApiError(502, 'proxy down'))
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new' } })
+    })
+
+    it('drops the email of the account it replaced when the new one cannot be named', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem({ connectedAccountId: 'ca_old', accountLabel: 'a@example.com' }) as object), label: 'a@example.com' } as never)
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockRejectedValue(new ComposioApiError(502, 'proxy down'))
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new' }, label: null })
+    })
+
+    it('keeps a numbered name when the new account cannot be named', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem() as object), label: 'Gmail 2' } as never)
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockRejectedValue(new ComposioApiError(502, 'proxy down'))
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(vi.mocked(patchVaultItem).mock.calls[0][2]).not.toHaveProperty('label')
     })
 
     it('keeps the user a migrated entry was connected under', async () => {

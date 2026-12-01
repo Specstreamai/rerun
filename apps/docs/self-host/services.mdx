@@ -50,6 +50,8 @@ To turn it on:
   </Step>
   <Step title="Create an auth config per service">
     The auth config ids in the seed are empty: the ones Rerun Cloud uses belong to its own Composio project. In your Composio dashboard, create an auth config for each toolkit you want, for example `gmail`, and copy its id (`ac_...`).
+
+    For a Google toolkit, add `https://www.googleapis.com/auth/userinfo.email` to its scopes. Rerun then names each connection after the Google account it signed in to, so two accounts of one app read `you@company.com` and `you@gmail.com` instead of `Google Tasks` and `Google Tasks 2`.
   </Step>
   <Step title="Write the id on the service">
     In Supabase Studio, open the `services` table and the row of the service. In its `manifest`, find the auth method whose `kind` is `composio`, and set `composio.authConfigId` to the id you copied.

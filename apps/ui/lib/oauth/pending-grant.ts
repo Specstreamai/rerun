@@ -16,7 +16,7 @@ type PendingUpdate = Database['public']['Tables']['oauth_pending_grants']['Updat
 export type ParkedSignIn =
     | { kind: 'mcp'; serverName: string; mcpUrl?: string; token: McpTokenBundle }
     | { kind: 'managed'; key: string; provider: string; serverName: string; token: Pick<McpTokenBundle, 'accessToken' | 'refreshToken' | 'expiresAt' | 'scope'>; email?: string }
-    | { kind: 'composio'; key: string; connectedAccountId: string }
+    | { kind: 'composio'; key: string; connectedAccountId: string; accountLabel?: string }
 
 const PENDING_COLUMNS = ['jti', 'agent_id', 'workspace_id', 'user_id', 'payload', 'expires_at'] as const
 

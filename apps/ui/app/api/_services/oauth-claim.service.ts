@@ -28,7 +28,7 @@ export async function claimParkedSignIn(claim: string, claimant: Claimant): Prom
 // service reached through a plain MCP sign-in is flipped by its route, which knows the key.
 export async function finishParkedSignIn(agentId: string, actor: Actor, parked: ParkedSignIn): Promise<void> {
     if (parked.kind === 'composio') {
-        await markComposioAuthorized(agentId, parked.key, parked.connectedAccountId, undefined, actor)
+        await markComposioAuthorized(agentId, parked.key, parked.connectedAccountId, parked.accountLabel, actor)
         return
     }
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)

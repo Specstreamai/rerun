@@ -2,7 +2,7 @@ import { requireAgentWorkspaceId } from '@/app/api/_auth/access'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
-import { type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount } from '@/lib/composio/client'
+import { type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from '@/lib/composio/client'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
 import { type ComposioOAuthContext, encodeComposioContext } from '@/lib/composio/oauth'
@@ -25,7 +25,7 @@ vi.mock('@/lib/oauth/pending-grant', () => ({ holdsParkedSignIn: vi.fn(async () 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })) }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn() }))
-vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), getConnectedAccount: vi.fn(), getAuthConfigScopes: vi.fn(), deleteConnectedAccount: vi.fn(async () => {}) }))
+vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), getConnectedAccount: vi.fn(), getAuthConfigScopes: vi.fn(), deleteConnectedAccount: vi.fn(async () => {}), googleAccountEmail: vi.fn() }))
 
 const STATE = 'state-1'
 const COOKIE = `composio_oauth_${STATE}`
@@ -92,6 +92,30 @@ describe('GET /api/oauth/composio/callback', () => {
         expect(getConnectedAccount).toHaveBeenCalledWith('ca_1')
         expect(markComposioAuthorized).toHaveBeenCalledWith('agent-1', 'gmail', 'ca_1', undefined, { kind: 'workspace', workspaceId: 7 })
         expect(deletesStateCookie(res)).toBe(true)
+    })
+
+    // RER-575: a second Google account read « Google Tasks 2 », so the coworker guessed which one it wrote to.
+    it('names the account after the Google account it signed in to, on the entry and in the popup', async () => {
+        vi.mocked(getConnectedAccount).mockResolvedValue({ ...ACTIVE, grantedScopes: ['https://www.googleapis.com/auth/gmail.modify', 'https://www.googleapis.com/auth/userinfo.email'] })
+        vi.mocked(getAuthConfigScopes).mockResolvedValue(['https://www.googleapis.com/auth/gmail.modify', 'https://www.googleapis.com/auth/userinfo.email'])
+        vi.mocked(googleAccountEmail).mockResolvedValue('mgandhi@example.com')
+        withContext(CONTEXT)
+
+        const res = await callback({ state: STATE, status: 'success' })
+
+        expect(markComposioAuthorized).toHaveBeenCalledWith('agent-1', 'gmail', 'ca_1', 'mgandhi@example.com', { kind: 'workspace', workspaceId: 7 })
+        expect(await res.text()).toContain('"accountLabel":"mgandhi@example.com"')
+    })
+
+    it('carries the account email to the app that claims a parked sign-in', async () => {
+        vi.mocked(getConnectedAccount).mockResolvedValue({ ...ACTIVE, grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] })
+        vi.mocked(getAuthConfigScopes).mockResolvedValue(['https://www.googleapis.com/auth/userinfo.email'])
+        vi.mocked(googleAccountEmail).mockResolvedValue('mgandhi@example.com')
+        withContext({ ...CONTEXT, mobileGrant: mintCallbackGrant({ agentId: CONTEXT.agentId, workspaceId: 7, userId: 'user-1', jti: 'row-1' }) })
+
+        await callback({ state: STATE, status: 'success' })
+
+        expect(parkSignIn).toHaveBeenCalledWith(expect.objectContaining({ jti: 'row-1' }), { kind: 'composio', key: 'gmail', connectedAccountId: 'ca_1', accountLabel: 'mgandhi@example.com' })
     })
 
     it('resolves the workspace from the one the sign-in started in', async () => {

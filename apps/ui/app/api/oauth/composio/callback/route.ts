@@ -1,7 +1,7 @@
 import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
-import { assertConnectedAccount } from '@/lib/composio/connected-account'
+import { assertConnectedAccount, connectedAccountEmail } from '@/lib/composio/connected-account'
 import { composioUserForKey } from '@/lib/vault/composio'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, decodeComposioContext } from '@/lib/composio/oauth'
@@ -87,8 +87,8 @@ export async function GET(req: Request) {
                 await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId })
                 return finish({ ok: true, claim: grant.jti })
             }
-            await connectVaultComposio(await vaultSignInContext(ctx.vault.workspaceId), ctx.vault.itemId, ctx.connectedAccountId)
-            return finish({ ok: true })
+            const accountLabel = await connectVaultComposio(await vaultSignInContext(ctx.vault.workspaceId), ctx.vault.itemId, ctx.connectedAccountId)
+            return finish({ ok: true, accountLabel })
         }
         const workspaceId = grant?.workspaceId ?? (await requireAgentWorkspaceId(ctx.agentId, 'manage', ctx.workspaceId))
         // The session passed `manage` on the coworker's Box just above, or the grant was minted for someone who did.
@@ -97,14 +97,15 @@ export async function GET(req: Request) {
         const userId = await composioUserForKey(conn, workspaceId, engineAgentId, ctx.agentId, ctx.key)
         const method = (await loadManifest(ctx.key))?.authMethods.find(m => m.kind === 'composio' && m.composio)
         if (!method?.composio) return finish({ ok: false, ...refusal('noProviderConnectionToSetUp', { key: ctx.key, provider: 'Composio' }) })
-        await assertConnectedAccount(ctx.connectedAccountId, { userId, authConfigId: method.composio.authConfigId })
+        const account = await assertConnectedAccount(ctx.connectedAccountId, { userId, authConfigId: method.composio.authConfigId })
+        const accountLabel = await connectedAccountEmail(account)
 
         if (grant) {
-            await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId })
+            await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId, ...(accountLabel ? { accountLabel } : {}) })
             return finish({ ok: true, claim: grant.jti })
         }
-        await markComposioAuthorized(ctx.agentId, ctx.key, ctx.connectedAccountId, undefined, actor)
-        return finish({ ok: true })
+        await markComposioAuthorized(ctx.agentId, ctx.key, ctx.connectedAccountId, accountLabel, actor)
+        return finish({ ok: true, accountLabel })
     } catch (err) {
         // A callback the browser sent twice: the first one parked the account, which its claim comes for.
         if (ctx.vault && !(grant && (await holdsParkedSignIn(grant.jti)))) await discardVaultComposioAccount({ ...ctx.vault, connectedAccountId: ctx.connectedAccountId })

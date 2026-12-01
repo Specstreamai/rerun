@@ -3,8 +3,8 @@ import 'server-only'
 import type { VaultItemSummary } from '@rerun/contracts'
 
 import { requireWorkspaceActor } from '@/app/api/_auth/access'
-import { ComposioApiError, composioConfigured, deleteConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
-import { assertConnectedAccount } from '@/lib/composio/connected-account'
+import { ComposioApiError, type ComposioConnectedAccount, composioConfigured, deleteConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
+import { assertConnectedAccount, connectedAccountEmail, staleAccountLabel } from '@/lib/composio/connected-account'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
 import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { AppError } from '@/lib/i18n/action-error'
@@ -79,22 +79,26 @@ export async function vaultSignInContext(workspaceId: number): Promise<VaultCont
     return ctx
 }
 
-export async function assertVaultComposioAccount(ctx: VaultContext, itemId: string, connectedAccountId: string): Promise<VaultItemSummary> {
+export async function assertVaultComposioAccount(ctx: VaultContext, itemId: string, connectedAccountId: string): Promise<{ item: VaultItemSummary; account: ComposioConnectedAccount }> {
     const item = await readItem(ctx, itemId)
     const { authConfigId } = await vaultComposioApp(item)
-    await assertConnectedAccount(connectedAccountId, { userId: await composioVaultUserId(ctx.actor.workspaceId, item), authConfigId })
-    return item
+    const account = await assertConnectedAccount(connectedAccountId, { userId: await composioVaultUserId(ctx.actor.workspaceId, item), authConfigId })
+    return { item, account }
 }
 
 // The account it had goes once the new one is in: a tool call names the Composio user alone, and two
-// accounts of one user would leave Composio to pick.
-export async function connectVaultComposio(ctx: VaultContext, itemId: string, connectedAccountId: string): Promise<void> {
-    const item = await assertVaultComposioAccount(ctx, itemId, connectedAccountId)
-    if (!item.composio) return
+// accounts of one user would leave Composio to pick. Returns the email the entry is now named after.
+export async function connectVaultComposio(ctx: VaultContext, itemId: string, connectedAccountId: string): Promise<string | undefined> {
+    const { item, account } = await assertVaultComposioAccount(ctx, itemId, connectedAccountId)
+    if (!item.composio) return undefined
     const { toolkit, serverName, userId, connectedAccountId: previous } = item.composio
-    await patchVaultItem(ctx.conn, item.id, { status: 'active', composio: { toolkit, serverName, connectedAccountId, ...(userId ? { userId } : {}) } })
-    if (!previous || previous === connectedAccountId) return
-    await revokeVaultComposioAccount(ctx.actor.workspaceId, item).catch(err => console.warn(`[vault] former Composio account of entry ${item.id} left connected:`, err instanceof Error ? err.message : err))
+    const accountLabel = await connectedAccountEmail(account)
+    const label = accountLabel ?? (staleAccountLabel(item, accountLabel) ? null : undefined)
+    await patchVaultItem(ctx.conn, item.id, { status: 'active', composio: { toolkit, serverName, connectedAccountId, ...(userId ? { userId } : {}), ...(accountLabel ? { accountLabel } : {}) }, ...(label === undefined ? {} : { label }) })
+    if (previous && previous !== connectedAccountId) {
+        await revokeVaultComposioAccount(ctx.actor.workspaceId, item).catch(err => console.warn(`[vault] former Composio account of entry ${item.id} left connected:`, err instanceof Error ? err.message : err))
+    }
+    return accountLabel
 }
 
 // The account a sign-in made and could not record: left there, Composio could pick it over the one the

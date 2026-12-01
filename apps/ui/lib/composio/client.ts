@@ -14,7 +14,7 @@
 // names its entries, so the workspace the hub authenticated is what keeps two of them apart.
 
 import { createHash } from 'node:crypto'
-import { SERVICE_INSTANCE_ID_RE } from '@rerun/contracts'
+import { isRecord, SERVICE_INSTANCE_ID_RE } from '@rerun/contracts'
 
 const COMPOSIO_API_BASE = 'https://backend.composio.dev/api/v3.1'
 
@@ -188,4 +188,17 @@ export async function executeTool(toolSlug: string, userId: string, args: Record
         body: JSON.stringify({ user_id: userId, arguments: args }),
     })
     return { successful: Boolean(data.successful), data: data.data ?? null, error: data.error ?? null }
+}
+
+const GOOGLE_TOKENINFO_URL = 'https://www.googleapis.com/oauth2/v1/tokeninfo'
+
+// Composio never hands out an account's token, so Google is asked through its proxy, which signs the
+// request with it. Google only names the account when the connection was granted its email.
+export async function googleAccountEmail(connectedAccountId: string): Promise<string | undefined> {
+    const res = await composioFetch<{ data?: unknown }>('/tools/execute/proxy', {
+        method: 'POST',
+        body: JSON.stringify({ connected_account_id: connectedAccountId, endpoint: GOOGLE_TOKENINFO_URL, method: 'GET' }),
+    })
+    const email = isRecord(res.data) ? res.data.email : undefined
+    return typeof email === 'string' && email.includes('@') ? email : undefined
 }

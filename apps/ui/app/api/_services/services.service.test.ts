@@ -13,7 +13,7 @@ import { type SupabaseResolver, fakeSupabase, tableResolver } from '@/test/supab
 import { searchDocs } from '@/lib/foreman/search-docs'
 import { fetchPublic } from '@/lib/net/public-fetch'
 import { RERUN_BRAND } from '@rerun/contracts'
-import { dispatchHubTool, getServiceDetails, installService, installedFromRegistry, listInstalledServices, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
+import { dispatchHubTool, getServiceDetails, installService, installedFromRegistry, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: {}, engineAgentId: 'engine-agent' })) }))
@@ -601,5 +601,41 @@ describe('search_docs', () => {
     it('refuses a search without a query', async () => {
         await expect(dispatchHubTool('agent', 'search_docs', {}, 7)).rejects.toThrow('query')
         expect(searchDocs).not.toHaveBeenCalled()
+    })
+})
+
+describe('markComposioAuthorized', () => {
+    const gmailEntry = (over: Partial<RegistryEntry> = {}) => entry({ status: 'needs_auth', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_old', accountLabel: 'a@example.com' }, label: 'a@example.com', ...over })
+
+    it('names the account after the email its sign-in read', async () => {
+        useRegistry({ services: { gmail: gmailEntry() } })
+        await markComposioAuthorized('agent', 'gmail', 'ca_new', 'b@example.com')
+
+        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3]).toMatchObject({ status: 'active', label: 'b@example.com', composio: { connectedAccountId: 'ca_new', accountLabel: 'b@example.com' } })
+    })
+
+    it('drops the email of the account it replaced when the new one cannot be named', async () => {
+        useRegistry({ services: { gmail: gmailEntry() } })
+        await markComposioAuthorized('agent', 'gmail', 'ca_new')
+
+        const written = vi.mocked(upsertRegistryEntry).mock.calls[0][3]
+        expect(written).not.toHaveProperty('label')
+        expect(written.composio).not.toHaveProperty('accountLabel')
+        expect(patchVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('clears it on the Vault entry the coworker borrows, which a registry write cannot', async () => {
+        useRegistry({ services: { gmail: gmailEntry({ vaultItemId: 'item-1' }) } })
+        await markComposioAuthorized('agent', 'gmail', 'ca_new')
+
+        expect(patchVaultItem).toHaveBeenCalledWith({}, 'item-1', { label: null })
+    })
+
+    it('keeps a numbered name when the new account cannot be named', async () => {
+        useRegistry({ services: { 'gmail@k3x9ab': gmailEntry({ label: 'Gmail 2', composio: { toolkit: 'gmail', serverName: 'gmail-k3x9ab' } }) } })
+        await markComposioAuthorized('agent', 'gmail@k3x9ab', 'ca_new')
+
+        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3]).toMatchObject({ label: 'Gmail 2' })
+        expect(patchVaultItem).not.toHaveBeenCalled()
     })
 })

@@ -8,6 +8,7 @@ import { isAppSlug } from '@rerun/cloud/apps'
 import { arePaidAppsOffered, isOrganizationPlan } from '@/ee/lib/billing/plans'
 import { agentConnections, heldAccountsSignedOut } from '@/lib/apps/connections'
 import { deleteConnectedAccount } from '@/lib/composio/client'
+import { staleAccountLabel } from '@/lib/composio/connected-account'
 import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { deleteConnectorToken } from '@/lib/vault/tokens'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
@@ -661,7 +662,11 @@ export async function markComposioAuthorized(agentId: string, key: string, conne
     const entry = (await readRegistry(conn, engineAgentId)).services[key]
     if (!entry) return
     const composio = { toolkit: entry.composio?.toolkit ?? '', serverName: entry.composio?.serverName ?? '', connectedAccountId, ...(accountLabel ? { accountLabel } : {}), ...(entry.composio?.userId ? { userId: entry.composio.userId } : {}) }
-    await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'active', composio, ...(accountLabel ? { label: accountLabel } : {}) })
+    const stale = staleAccountLabel(entry, accountLabel)
+    const { label: _former, ...unlabelled } = entry
+    await upsertRegistryEntry(conn, engineAgentId, key, { ...(stale ? unlabelled : entry), status: 'active', composio, ...(accountLabel ? { label: accountLabel } : {}) })
+    // A lent entry is patched through vaultPatchOf, which never clears a label.
+    if (stale && entry.vaultItemId) await patchVaultItem(conn, entry.vaultItemId, { label: null })
 }
 
 // Send a connected service back to its sign-in step without tearing down what the install

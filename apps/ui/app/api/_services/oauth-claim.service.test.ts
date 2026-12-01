@@ -2,6 +2,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { putMcpToken } from '@/lib/engine/client'
 import type { ParkedSignIn } from '@/lib/oauth/pending-grant'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { markComposioAuthorized } from '@/app/api/_services/services.service'
 import { finishParkedSignIn } from './oauth-claim.service'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
@@ -26,6 +27,11 @@ describe('finishParkedSignIn', () => {
         vi.stubEnv('RERUN_ASANA_MCP_CLIENT_SECRET', 'asana-secret')
         vi.stubEnv('RERUN_GITHUB_MCP_CLIENT_ID', 'gh-id')
         vi.stubEnv('RERUN_GITHUB_MCP_CLIENT_SECRET', 'gh-secret')
+    })
+
+    it('names a Composio account after the email its sign-in reported', async () => {
+        await finishParkedSignIn('agent-1', ACTOR, { kind: 'composio', key: 'google-tasks@y7rn8r', connectedAccountId: 'ca_1', accountLabel: 'mgandhi@example.com' })
+        expect(markComposioAuthorized).toHaveBeenCalledWith('agent-1', 'google-tasks@y7rn8r', 'ca_1', 'mgandhi@example.com', ACTOR)
     })
 
     afterEach(() => {
