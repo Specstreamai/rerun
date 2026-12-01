@@ -251,7 +251,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
     // during this very session still holds the details fetched BEFORE the install, with no
     // sign-in target on it. So the mode and the target both come back from the server.
     const reconnect = async () => {
-        if (locked || resetting) return
+        if (locked || resetting || attaching) return
         setResetting(s.slug)
         setResetError(null)
         const res = await driver.reset(agentId, installedKeys[s.slug] ?? s.slug)
@@ -305,18 +305,35 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
     const [attaching, setAttaching] = useState<string | null>(null)
     const [attachError, setAttachError] = useState<string | null>(null)
     const attachFromVault = async (account: VaultAccount) => {
-        if (locked || attaching) return
+        if (locked || attaching || resetting) return
         setAttaching(account.id)
         setAttachError(null)
         const res = await attachVaultEntryAction(account.id, agentId)
         setAttaching(null)
         if (!res.ok) return setAttachError(errorText(res))
+        setResolved(prev => prev.map(c => (c.slug === s.slug ? { ...c, vaultAccounts: c.vaultAccounts?.filter(a => a.id !== account.id) } : c)))
         const next = { ...statuses, [s.slug]: 'connected' as CardStatus }
         setStatuses(next)
         advance(next)
     }
     const vaultAccounts = s.vaultAccounts ?? []
     const attachReason = s.canAttachVault ? undefined : tVault('reasons.manageBox')
+    const fromVault = vaultAccounts.length > 0 && (
+        <div className="space-y-1.5">
+            <p className="text-xs text-muted-foreground">{t('suggestion.fromVault')}</p>
+            <div className="flex flex-wrap gap-1.5">
+                {vaultAccounts.map(account => (
+                    <TooltipDisabledReason key={account.id} reason={attachReason} className="max-w-full">
+                        <Button size="sm" className="max-w-full" disabled={locked || attaching !== null || resetting !== null || !!attachReason} onClick={() => void attachFromVault(account)}>
+                            {attaching === account.id && <Loader2Icon className="animate-spin" />}
+                            <span className="truncate">{t('suggestion.useAccount', { label: account.label })}</span>
+                        </Button>
+                    </TooltipDisabledReason>
+                ))}
+            </div>
+            {attachError && <p className="text-xs text-destructive">{attachError}</p>}
+        </div>
+    )
 
     const skip = () => {
         if (locked) return
@@ -358,22 +375,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                         )}
                     </div>
 
-                    {folded && vaultAccounts.length > 0 && (
-                        <div className="space-y-1.5">
-                            <p className="text-xs text-muted-foreground">{t('suggestion.fromVault')}</p>
-                            <div className="flex flex-wrap gap-1.5">
-                                {vaultAccounts.map(account => (
-                                    <TooltipDisabledReason key={account.id} reason={attachReason} className="max-w-full">
-                                        <Button size="sm" className="max-w-full" disabled={locked || attaching !== null || !!attachReason} onClick={() => void attachFromVault(account)}>
-                                            {attaching === account.id && <Loader2Icon className="animate-spin" />}
-                                            <span className="truncate">{t('suggestion.useAccount', { label: account.label })}</span>
-                                        </Button>
-                                    </TooltipDisabledReason>
-                                ))}
-                            </div>
-                            {attachError && <p className="text-xs text-destructive">{attachError}</p>}
-                        </div>
-                    )}
+                    {folded && fromVault}
 
                     {folded && <ServiceAlternatives alternatives={alternatives} swapping={swapping} disabled={locked} error={swapError} onPick={swapTo} />}
 
@@ -400,15 +402,19 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                             }}
                         />
                     ) : status === 'connected' ? (
-                        <div className="flex flex-wrap items-center gap-2 text-sm">
-                            <IconBadge tone="green" icon={CheckIcon} glow={false} />
-                            <span className="min-w-0 flex-1 truncate font-medium">{t('suggestion.connected', { name: s.name })}</span>
-                            <Button size="sm" variant="ghost" className="-my-1 shrink-0 text-muted-foreground" disabled={locked || resetting === s.slug} onClick={reconnect}>
-                                {resetting === s.slug ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />}
-                                {t('suggestion.reconnect')}
-                            </Button>
-                            {resetError && <p className="basis-full text-xs text-destructive">{resetError}</p>}
-                        </div>
+                        <>
+                            <div className="flex flex-wrap items-center gap-2 text-sm">
+                                <IconBadge tone="green" icon={CheckIcon} glow={false} />
+                                <span className="min-w-0 flex-1 truncate font-medium">{t('suggestion.connected', { name: s.name })}</span>
+                                <Button size="sm" variant="ghost" className="-my-1 shrink-0 text-muted-foreground" disabled={locked || resetting === s.slug || attaching !== null} onClick={reconnect}>
+                                    {resetting === s.slug ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />}
+                                    {t('suggestion.reconnect')}
+                                </Button>
+                                {resetError && <p className="basis-full text-xs text-destructive">{resetError}</p>}
+                            </div>
+                            {/* Connected through one account, the coworker may still be lent the Vault's others. */}
+                            {fromVault}
+                        </>
                     ) : (
                         !folded && <p className="text-sm text-muted-foreground">{s.notFound ? t('suggestion.notFound') : t('suggestion.skipped')}</p>
                     )}
