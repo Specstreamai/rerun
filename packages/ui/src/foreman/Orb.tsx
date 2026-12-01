@@ -27,6 +27,17 @@ const NOD_RATE = 7
 // En réflexion la boule fait un tour complet sur elle-même, à l'entrée dans l'état puis de loin en loin.
 const SPIN_SECONDS = 0.7
 const SPIN_EVERY = 5
+// Au repos et à l'écoute, le regard et la rotation sont lents : 15 et 30 images par seconde suffisent à
+// l'œil, et chaque écriture redessine toute la boule de verre (RER-537). La boule de l'en-tête écoute
+// tant que le panneau est ouvert, c'est-à-dire tout le temps sur le board.
+const FRAME_MS: Partial<Record<OrbActivity, number>> = { idle: 1000 / 15, listening: 1000 / 30 }
+// Ces cadences tombent pile sur 2 ou 4 images d'un écran à 60 Hz, et le navigateur arrondit l'heure
+// qu'il donne à chaque image : sans cette marge, il manquait souvent un rien et la boule attendait
+// une image de plus (20 et 13 images par seconde au lieu de 30 et 15).
+const FRAME_SLACK_MS = 4
+// En deçà, les yeux et la tête sont revenus à leur place : un pas de plus ne se verrait pas.
+const SETTLED_LOOK = 0.05
+const SETTLED_ANGLE = 1 * DEGREES
 
 function easeInOut(progress: number) {
     return progress < 0.5 ? 2 * progress * progress : 1 - (-2 * progress + 2) ** 2 / 2
@@ -77,7 +88,7 @@ export function Orb({ state = 'idle', size, onClick, label, paused = false, gaze
 
     // Rien ne passe par un re-render : la boucle n'écrit qu'un `transform` sur les yeux et le visage.
     const step = (deltaMs: number) => {
-        const dt = Math.min(deltaMs / 1000, 0.05)
+        const dt = Math.min(deltaMs / 1000, 0.1)
         const tuning = tuningRef.current
         const clock = clockRef.current
         approachTuning(tuning, ORB_TUNING[state], dt)
@@ -125,25 +136,45 @@ export function Orb({ state = 'idle', size, onClick, label, paused = false, gaze
         faceRef.current?.setAttribute('transform', foremanFacePose(yaw, pitch))
         clock.atRest = false
     }
+    // Un tour entamé en réflexion, ou une tête qui revient de ce qu'elle regardait, finit à pleine
+    // cadence : à 15 images par seconde, il se ferait en quelques sauts.
+    const settled = () => {
+        const clock = clockRef.current
+        return (
+            clock.spin >= 1 &&
+            Math.abs(clock.lookX) < SETTLED_LOOK &&
+            Math.abs(clock.lookY) < SETTLED_LOOK &&
+            Math.abs(clock.yaw - rest.yaw) < SETTLED_ANGLE &&
+            Math.abs(clock.pitch - rest.pitch) < SETTLED_ANGLE
+        )
+    }
+    const frameMs = () => (gaze?.current || !settled() ? 0 : (FRAME_MS[state] ?? 0))
     const stepRef = useRef(step)
     const restRef = useRef(rest)
+    const frameMsRef = useRef(frameMs)
     useEffect(() => {
         stepRef.current = step
         restRef.current = rest
+        frameMsRef.current = frameMs
     })
 
     // Une boucle à soi plutôt que `useAnimationFrame` de motion : celle-ci reste inscrite tant que la
     // boule est montée, et une boule figée, cachée ou hors écran faisait encore produire au navigateur
     // une image par rafraîchissement d'écran. Celle-ci s'arrête vraiment. Même pas de temps que motion :
-    // 1/60 s à la première image, puis l'écart réel borné entre 1 et 40 ms.
+    // 1/60 s à la première image, puis l'écart réel borné entre 1 et 40 ms. Au repos ou à l'écoute, posée et
+    // sans rien à suivre, elle n'avance la boule qu'à la cadence de `FRAME_MS`, du temps cumulé depuis.
     useEffect(() => {
         if (still) return
         let frame = 0
         let last: number | null = null
+        let waited = 0
         const loop = (time: number) => {
-            const deltaMs = last === null ? 1000 / 60 : Math.max(Math.min(time - last, 40), 1)
+            waited += last === null ? 1000 / 60 : Math.max(Math.min(time - last, 40), 1)
             last = time
-            stepRef.current(deltaMs)
+            if (waited >= frameMsRef.current() - FRAME_SLACK_MS) {
+                stepRef.current(waited)
+                waited = 0
+            }
             frame = requestAnimationFrame(loop)
         }
         frame = requestAnimationFrame(loop)
