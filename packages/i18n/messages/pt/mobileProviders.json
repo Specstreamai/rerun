@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "URL base personalizada",
         "help": "Envie as solicitações ao seu próprio roteador compatível com OpenRouter",
+        "customLabel": "URL base",
+        "customHelp": "O endereço do seu servidor compatível com OpenAI",
         "save": "Salvar"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "Remover",
         "addLabel": "Adicionar um modelo",
         "addHelp": "Qualquer id de modelo do OpenRouter, ex.: x-ai/grok-4.",
+        "addHelpCustom": "Qualquer ID de modelo que o seu servidor disponibilize, por exemplo llama3.3:70b.",
         "add": "Adicionar"
     },
     "apiKey": {
         "name": "Nome",
         "keyLabel": "Chave de API",
+        "keyOptional": "Chave de API (opcional)",
+        "modelLabel": "Id do modelo",
         "keyPlaceholder": "Cole sua chave",
         "connect": "Conectar"
     },

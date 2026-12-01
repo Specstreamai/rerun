@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "عنوان URL أساسي مخصص",
         "help": "أرسل الطلبات إلى موجّه متوافق مع OpenRouter خاص بك",
+        "customLabel": "عنوان URL الأساسي",
+        "customHelp": "عنوان خادمك المتوافق مع OpenAI",
         "save": "حفظ"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "إزالة",
         "addLabel": "إضافة نموذج",
         "addHelp": "أي معرّف نموذج من OpenRouter، مثل x-ai/grok-4.",
+        "addHelpCustom": "أي معرّف نموذج يقدّمه خادمك، مثل llama3.3:70b.",
         "add": "إضافة"
     },
     "apiKey": {
         "name": "الاسم",
         "keyLabel": "مفتاح API",
+        "keyOptional": "مفتاح API (اختياري)",
+        "modelLabel": "معرّف النموذج",
         "keyPlaceholder": "الصق مفتاحك",
         "connect": "ربط"
     },

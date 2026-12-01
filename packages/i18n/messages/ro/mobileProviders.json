@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "URL de bază personalizat",
         "help": "Trimiteți cererile către propriul router compatibil cu OpenRouter",
+        "customLabel": "URL de bază",
+        "customHelp": "Adresa serverului dumneavoastră compatibil cu OpenAI",
         "save": "Salvați"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "Eliminați",
         "addLabel": "Adăugați un model",
         "addHelp": "Orice id de model OpenRouter, de ex. x-ai/grok-4.",
+        "addHelpCustom": "Orice id de model pe care îl servește serverul, de ex. llama3.3:70b.",
         "add": "Adăugați"
     },
     "apiKey": {
         "name": "Nume",
         "keyLabel": "Cheie API",
+        "keyOptional": "Cheie API (opțională)",
+        "modelLabel": "ID model",
         "keyPlaceholder": "Lipiți cheia",
         "connect": "Conectați"
     },

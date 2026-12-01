@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "Özel temel URL",
         "help": "İstekleri kendi OpenRouter uyumlu yönlendiricinize gönderin",
+        "customLabel": "Temel URL",
+        "customHelp": "OpenAI uyumlu sunucunuzun adresi",
         "save": "Kaydet"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "Kaldır",
         "addLabel": "Model ekle",
         "addHelp": "Herhangi bir OpenRouter model kimliği, ör. x-ai/grok-4.",
+        "addHelpCustom": "Sunucunuzun sunduğu herhangi bir model kimliği, örneğin llama3.3:70b.",
         "add": "Ekle"
     },
     "apiKey": {
         "name": "Ad",
         "keyLabel": "API anahtarı",
+        "keyOptional": "API anahtarı (isteğe bağlı)",
+        "modelLabel": "Model kimliği",
         "keyPlaceholder": "Anahtarınızı yapıştırın",
         "connect": "Bağla"
     },

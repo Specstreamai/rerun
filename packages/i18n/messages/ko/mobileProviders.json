@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "사용자 지정 기본 URL",
         "help": "OpenRouter 호환 라우터로 요청을 보내요",
+        "customLabel": "기본 URL",
+        "customHelp": "OpenAI 호환 서버의 주소",
         "save": "저장"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "제거",
         "addLabel": "모델 추가",
         "addHelp": "OpenRouter 모델 ID (예: x-ai/grok-4).",
+        "addHelpCustom": "서버가 제공하는 모든 모델 ID(예: llama3.3:70b).",
         "add": "추가"
     },
     "apiKey": {
         "name": "이름",
         "keyLabel": "API 키",
+        "keyOptional": "API 키(선택 사항)",
+        "modelLabel": "모델 ID",
         "keyPlaceholder": "키를 붙여 넣으세요",
         "connect": "연결"
     },

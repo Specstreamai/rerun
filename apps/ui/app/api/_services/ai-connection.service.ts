@@ -60,7 +60,7 @@ import { assertPublicUrl } from '@/lib/net/public-fetch'
 import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
 // routes. They live at the root of the engine's data dir, never under a Box: the workspace is the
@@ -376,8 +376,43 @@ export async function storeGrokSignIn(workspaceId: number, keys: Record<string, 
 // default models, the way the web dialog creates one.
 export async function addAiConnection(workspaceId: number, provider: AddableProvider, keys: Record<string, string>, options: { name?: string; baseUrl?: string; models?: string[] } & SignInOrigin = {}): Promise<string> {
     const name = options.name ?? suggestName(provider, await takenNames(workspaceId))
-    const created = await createAiConnection(workspaceId, { name, provider, models: options.models ?? DEFAULT_CONNECTION_MODELS[provider], extraModels: [], baseUrl: options.baseUrl, keys }, { signedIn: options.signedIn })
+    const endpoint = provider === 'custom' ? await probedCustomEndpoint(workspaceId, options.baseUrl ?? '', keys[CONNECTION_TOKEN_KEY.custom], options.models?.[0]) : null
+    const created = await createAiConnection(workspaceId, { name, provider, models: endpoint?.models ?? options.models ?? DEFAULT_CONNECTION_MODELS[provider], extraModels: [], baseUrl: endpoint?.baseUrl ?? options.baseUrl, keys }, { signedIn: options.signedIn })
     return created.id
+}
+
+// The web's AddCustomProviderPage, for the app: the machine asks the server which models it serves
+// before the connection exists, so an address that answers nothing is refused rather than added with no
+// model, and the connection lands with its first models on (the engine stars one when it is the first
+// provider). `model` is the one typed after a server that does not list its models.
+async function probedCustomEndpoint(workspaceId: number, baseUrl: string, apiKey: string | undefined, model: string | undefined): Promise<{ baseUrl: string; models: string[] }> {
+    const probed = await probeCustomEndpoint(workspaceId, { baseUrl, apiKey: apiKey || undefined, model })
+    const refusal = probeRefusal(probed, model)
+    if (refusal) throw refusal
+    return { baseUrl: probed.baseUrl, models: probed.models.slice(0, CUSTOM_MODELS_ON_AT_CONNECT).map(entry => entry.id) }
+}
+
+function probeRefusal(probed: CustomProbeResult, model: string | undefined): ConnectionInputError | null {
+    switch (probed.problem) {
+        case null:
+            return null
+        case 'unreachable':
+            return new ConnectionInputError(RERUN_CLOUD ? 'customUnreachableCloud' : 'customUnreachableLocal', { host: hostOf(probed.baseUrl) })
+        case 'unauthorized':
+            return new ConnectionInputError('customUnauthorized')
+        case 'not_listed':
+            return new ConnectionInputError('customNotListed')
+        case 'model_refused':
+            return probed.detail ? new ConnectionInputError('customModelRefused', { model: model ?? '', detail: probed.detail }) : new ConnectionInputError('customModelRefusedPlain', { model: model ?? '' })
+    }
+}
+
+function hostOf(baseUrl: string): string {
+    try {
+        return new URL(baseUrl).host
+    } catch {
+        return baseUrl
+    }
 }
 
 // A sign-in that lands either adds a connection or puts an existing one back on its feet: the keys

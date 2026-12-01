@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "自訂 Base URL",
         "help": "將請求傳送到您自己的 OpenRouter 相容路由器",
+        "customLabel": "Base URL",
+        "customHelp": "你的 OpenAI 相容伺服器位址",
         "save": "儲存"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "移除",
         "addLabel": "新增模型",
         "addHelp": "任何 OpenRouter 模型 ID，例如 x-ai/grok-4。",
+        "addHelpCustom": "你的伺服器提供的任何模型 ID，例如 llama3.3:70b。",
         "add": "新增"
     },
     "apiKey": {
         "name": "名稱",
         "keyLabel": "API 金鑰",
+        "keyOptional": "API 金鑰（選填）",
+        "modelLabel": "模型 ID",
         "keyPlaceholder": "貼上您的金鑰",
         "connect": "連線"
     },

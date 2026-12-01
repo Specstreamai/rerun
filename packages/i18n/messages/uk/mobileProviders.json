@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "Власний базовий URL",
         "help": "Надсилати запити на власний роутер, сумісний з OpenRouter",
+        "customLabel": "Базовий URL",
+        "customHelp": "Адреса вашого сервера, сумісного з OpenAI",
         "save": "Зберегти"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "Видалити",
         "addLabel": "Додати модель",
         "addHelp": "Будь-який id моделі OpenRouter, напр. x-ai/grok-4.",
+        "addHelpCustom": "Будь-який id моделі, яку надає ваш сервер, напр. llama3.3:70b.",
         "add": "Додати"
     },
     "apiKey": {
         "name": "Назва",
         "keyLabel": "API-ключ",
+        "keyOptional": "API-ключ (необовʼязково)",
+        "modelLabel": "ID моделі",
         "keyPlaceholder": "Вставте ключ",
         "connect": "Підключити"
     },

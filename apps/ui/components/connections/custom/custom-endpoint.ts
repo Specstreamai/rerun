@@ -3,10 +3,6 @@ import type { useTranslations } from 'next-intl'
 
 type ConnectionsT = ReturnType<typeof useTranslations<'connections'>>
 
-// A server like Together lists hundreds of models: switching them all on would flood every model
-// picker. The rest stay one click away in the connection's hidden list.
-export const MODELS_ON_AT_CONNECT = 10
-
 // A cloud machine cannot reach the owner's own computer, so the presets that listen there are only
 // offered where the engine runs beside it.
 export function presetsFor(cloud: boolean): readonly CustomPreset[] {

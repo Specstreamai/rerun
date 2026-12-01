@@ -23,4 +23,9 @@ describe('how a connection is put back on its feet', () => {
     it('shows Grok under its own mark', () => {
         expect(logoOf('grok')).toBe('grok')
     })
+
+    // Without its own entry a custom endpoint fell through to Google's mark.
+    it('shows a custom endpoint under the server mark', () => {
+        expect(logoOf('custom')).toBe('custom')
+    })
 })

@@ -226,6 +226,11 @@ export const CONNECTION_SATELLITE_KEYS: Record<z.infer<typeof providerSchema>, s
 // migration strips from each agent's `.env`, leaving MCP secrets and shell variables behind.
 export const CONNECTION_ENV_KEYS: string[] = [...Object.values(CONNECTION_TOKEN_KEY).filter(Boolean), ...Object.values(CONNECTION_SATELLITE_KEYS).flat()]
 
+// The models of a custom endpoint switched on when it is connected, the first ones it lists. A server
+// like Together lists hundreds: switching them all on would flood every model picker. The rest stay one
+// click away in the connection's hidden list.
+export const CUSTOM_MODELS_ON_AT_CONNECT = 10
+
 // What a freshly created connection offers before anyone curates it, and what the boot migration
 // seeds an imported credential with. The engine needs these ids without depending on the UI, so
 // they live here; `ENGINE_MODEL_CATALOG` in the UI carries the labels and power ratings for the

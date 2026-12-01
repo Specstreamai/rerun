@@ -88,6 +88,8 @@
     "baseUrl": {
         "label": "כתובת בסיס מותאמת אישית",
         "help": "לשלוח בקשות לנתב משלך שתואם ל-OpenRouter",
+        "customLabel": "כתובת URL בסיסית",
+        "customHelp": "הכתובת של השרת התואם ל-OpenAI שלך",
         "save": "לשמור"
     },
     "customModels": {
@@ -95,11 +97,14 @@
         "remove": "להסיר",
         "addLabel": "להוסיף מודל",
         "addHelp": "כל מזהה מודל של OpenRouter, לדוגמה x-ai/grok-4.",
+        "addHelpCustom": "כל מזהה מודל שהשרת שלך מגיש, למשל llama3.3:70b.",
         "add": "להוסיף"
     },
     "apiKey": {
         "name": "שם",
         "keyLabel": "מפתח API",
+        "keyOptional": "מפתח API (אופציונלי)",
+        "modelLabel": "מזהה מודל",
         "keyPlaceholder": "להדביק את המפתח שלך",
         "connect": "לחבר"
     },

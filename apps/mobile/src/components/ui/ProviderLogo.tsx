@@ -2,6 +2,7 @@ import type { Provider } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import Svg, { Path } from 'react-native-svg'
 
+import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
 
 // Same marks as apps/ui/lib/engine/provider-icons.tsx. Rerun is the app icon, Claude, Anthropic and Google
@@ -64,6 +65,8 @@ export function ProviderLogo({ provider, size = 16, color }: { provider: Provide
             </Svg>
         )
     }
+    // A custom endpoint has no brand of its own: the server glyph, as on the web.
+    if (provider === 'custom') return <Icon name="server" size={size} color={ink} />
     if (provider === 'codex' || provider === 'openai') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">

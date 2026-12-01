@@ -123,6 +123,7 @@ beforeEach(() => {
     engine.supportsOpencode.mockResolvedValue(true)
     engine.supportsCustomProvider.mockResolvedValue(false)
     engine.supportsGrok.mockResolvedValue(false)
+    engine.probeCustomEndpoint.mockImplementation(async (_conn: unknown, input: { baseUrl: string; model?: string }) => ({ baseUrl: input.baseUrl, models: [{ id: input.model ?? 'qwen3:4b', contextWindow: null }], problem: null, detail: null }))
     cloud = true
     vi.unstubAllEnvs()
     vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'test-secret')
@@ -237,6 +238,18 @@ describe('custom endpoints', () => {
         expect(await (await create({ baseUrl: 'https://llm.acme.com/v1', models: ['qwen3:4b'] })).json()).toEqual({ connectionId: 'cnx-new' })
         expect(engine.createConnection).toHaveBeenLastCalledWith(conn, expect.objectContaining({ name: 'Custom', provider: 'custom', baseUrl: 'https://llm.acme.com/v1', models: ['qwen3:4b'], keys: {} }))
         expect(providerKeyProblem).toHaveBeenCalledWith('custom', {}, 'https://llm.acme.com/v1')
+        expect(engine.probeCustomEndpoint).toHaveBeenCalledWith(conn, { baseUrl: 'https://llm.acme.com/v1', apiKey: undefined, model: 'qwen3:4b' })
+    })
+
+    // The app sends only the address: an endpoint that answers nothing is refused, never added with no model.
+    it('are refused when the machine cannot reach them, in words the app shows', async () => {
+        cloud = false
+        engine.supportsCustomProvider.mockResolvedValue(true)
+        engine.probeCustomEndpoint.mockResolvedValue({ baseUrl: 'https://llm.acme.com/v1', models: [], problem: 'unreachable', detail: 'ECONNREFUSED' })
+        const refused = await create({ baseUrl: 'https://llm.acme.com/v1' })
+        expect(refused.status).toBe(400)
+        expect(await refused.json()).toEqual({ error: 'Could not reach llm.acme.com. Check the server is running and reachable from the engine.', code: 'customUnreachableLocal', params: { host: 'llm.acme.com' } })
+        expect(engine.createConnection).not.toHaveBeenCalled()
     })
 
     it('need an address, and an engine that knows them', async () => {

@@ -5,14 +5,14 @@ import { probeCustomEndpointAction } from '@/app/api/_actions/workspace-connecti
 import { NoPlanNotice } from '@/components/connections/NoPlanNotice'
 import { ProviderHeader } from '@/components/connections/SourceBits'
 import { CustomPresetPicker } from '@/components/connections/custom/CustomPresetPicker'
-import { MODELS_ON_AT_CONNECT, isHttpUrl, presetsFor, probeProblemMessage } from '@/components/connections/custom/custom-endpoint'
+import { isHttpUrl, presetsFor, probeProblemMessage } from '@/components/connections/custom/custom-endpoint'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { suggestName, uniqueName } from '@/lib/engine/ai-sources'
 import type { BoxConnection, CreateBoxConnectionInput } from '@/lib/engine/types'
-import { CONNECTION_TOKEN_KEY, type CustomPreset } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, type CustomPreset } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useId, useState } from 'react'
 
@@ -78,7 +78,7 @@ export function AddCustomProviderPage({ onBack, probe = probeCustomEndpointActio
                 name: name.trim(),
                 provider: 'custom',
                 baseUrl: probed.result.baseUrl,
-                models: probed.result.models.slice(0, MODELS_ON_AT_CONNECT).map(entry => entry.id),
+                models: probed.result.models.slice(0, CUSTOM_MODELS_ON_AT_CONNECT).map(entry => entry.id),
                 extraModels: [],
                 keys: key ? { [CONNECTION_TOKEN_KEY.custom]: key } : {},
             })

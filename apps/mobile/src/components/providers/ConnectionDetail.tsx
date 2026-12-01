@@ -14,6 +14,7 @@ import { TextField } from '@/components/ui/TextField'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
+import { CUSTOM_BASE_URL_PLACEHOLDER } from './ApiKeyForm'
 import { ConnectionBadge, ErrorLine, LogoTile, PlanWindowRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
 import { signsIn } from './routes'
 
@@ -33,13 +34,14 @@ type ConnectionDetailProps = {
     readOnlyReason?: AccessReason | null
 }
 
-// The web's ConnectionDetail: what is wrong first, then the plan's usage, the models, OpenRouter's
-// router, and the delete at the very bottom. Every edit persists at once.
+// The web's ConnectionDetail: what is wrong first, then the plan's usage, the models, the address of
+// an OpenRouter router or a custom endpoint, and the delete at the very bottom. Every edit persists at once.
 export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onSignInAgain, replacement, onRemove, readOnlyReason }: ConnectionDetailProps) {
     const t = useTranslations('mobileProviders.detail')
     const readOnly = !!readOnlyReason
     const isRerun = connection.kind === 'included'
     const isOpenRouter = connection.provider === 'openrouter'
+    const isCustom = connection.provider === 'custom'
     return (
         <SheetFrame title={connection.name} onBack={onBack}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
@@ -67,8 +69,8 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
 
             <Models connection={connection} defaultModel={view.default.connectionId === connection.id ? view.default.model : null} readOnly={readOnly} onModels={onModels} />
 
-            {isOpenRouter && <BaseUrl baseUrl={connection.baseUrl} readOnly={readOnly} onCommit={onBaseUrl} />}
-            {isOpenRouter && connection.credentialOnFile && <CustomModels connection={connection} readOnly={readOnly} onChange={onExtraModels} />}
+            {(isOpenRouter || isCustom) && <BaseUrl baseUrl={connection.baseUrl} custom={isCustom} readOnly={readOnly} onCommit={onBaseUrl} />}
+            {((isOpenRouter && connection.credentialOnFile) || isCustom) && <CustomModels connection={connection} readOnly={readOnly} onChange={onExtraModels} />}
 
             {!isRerun && <Button label={t('removeButton', { name: connection.name })} symbol="trash" variant="destructive" disabled={readOnly} onPress={onRemove} />}
         </SheetFrame>
@@ -214,14 +216,15 @@ function Models({ connection, defaultModel, readOnly, onModels }: { connection: 
     )
 }
 
-function BaseUrl({ baseUrl, readOnly, onCommit }: { baseUrl: string; readOnly: boolean; onCommit: (baseUrl: string) => void }) {
+// `custom`: the address of an OpenAI-compatible server, the only one it has; OpenRouter's is optional.
+function BaseUrl({ baseUrl, custom, readOnly, onCommit }: { baseUrl: string; custom: boolean; readOnly: boolean; onCommit: (baseUrl: string) => void }) {
     const [value, setValue] = useState(baseUrl)
     const changed = value.trim() !== baseUrl
     const t = useTranslations('mobileProviders.baseUrl')
     return (
         <View style={{ gap: spacing.sm }}>
-            <TextField id="base-url" label={t('label')} help={t('help')} value={value} onChangeText={setValue} placeholder="https://router.example.com/api/v1" verbatim disabled={readOnly} />
-            {changed && (
+            <TextField id="base-url" label={custom ? t('customLabel') : t('label')} help={custom ? t('customHelp') : t('help')} value={value} onChangeText={setValue} placeholder={custom ? CUSTOM_BASE_URL_PLACEHOLDER : 'https://router.example.com/api/v1'} verbatim disabled={readOnly} />
+            {changed && (!custom || value.trim()) && (
                 <View style={{ alignSelf: 'flex-start' }}>
                     <Button label={t('save')} size="sm" onPress={() => onCommit(value.trim())} />
                 </View>
@@ -258,7 +261,7 @@ function CustomModels({ connection, readOnly, onChange }: { connection: AiConnec
                     ))}
                 </Card>
             )}
-            <TextField id="custom-model" label={t('addLabel')} help={t('addHelp')} value={draft} onChangeText={setDraft} placeholder="vendor/model" verbatim disabled={readOnly} />
+            <TextField id="custom-model" label={t('addLabel')} help={connection.provider === 'custom' ? t('addHelpCustom') : t('addHelp')} value={draft} onChangeText={setDraft} placeholder={connection.provider === 'custom' ? 'llama3.3:70b' : 'vendor/model'} verbatim disabled={readOnly} />
             {value !== '' && (
                 <View style={{ alignSelf: 'flex-start' }}>
                     <Button label={t('add')} size="sm" variant="outline" onPress={add} />
