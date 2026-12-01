@@ -2,7 +2,7 @@
     "_context": {
         "metaTitle": "Title of the page in search results and the browser tab.",
         "hero.lead": "First line of the H1. <chip> wraps the word drawn as a rotating avatar pill; <keep> keeps its content on one line. Keep the line about as long as in English.",
-        "hero.productHuntAlt": "Alt text of the Product Hunt badge. \"Rerun for Agencies\" is the name of the launch and \"Product Hunt\" the site: keep both as they are.",
+        "hero.productHuntAlt": "Alt text of the Product Hunt badge above the title. \"Rerun White Label\" is the name of the launch and \"Product Hunt\" the site: keep both as they are.",
         "partner": "Button that opens the sign-up of an agency's organization in the app.",
         "perks.title": "<fade> is greyed.",
         "jobs.title": "<chip> wraps the word drawn as a rotating avatar pill. <end> goes to a second line on a wide screen.",
@@ -37,7 +37,8 @@
         "first": "A plug-and-play AI app for your clients, with your URL, colors and logo.",
         "second": "Manage every client from one place, on the web and on mobile.",
         "sound": "Watch with sound",
-        "mute": "Mute"
+        "mute": "Mute",
+        "productHuntAlt": "Rerun White Label - Sell AI coworkers to your clients, under your own brand | Product Hunt"
     },
     "partner": "Become a partner",
     "perks": {
