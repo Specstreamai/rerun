@@ -94,7 +94,7 @@ export function DialogHeaderBar({
                         </DialogTitle>
                         <DialogDescription>
                             <Roll rollKey={page.key} direction={direction} delay={0.04}>
-                                {description}
+                                {description || '\u00a0'}
                             </Roll>
                         </DialogDescription>
                     </div>

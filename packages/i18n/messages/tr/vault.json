@@ -23,7 +23,6 @@
         "needsConfig": "Kurulmadı"
     },
     "detail": {
-        "back": "Vault'a dön",
         "signedOut": "Oturum kapalı: biri yeniden oturum açana kadar coworker'lar {name} uygulamasını kullanamaz.",
         "signInRequired": "Coworker'ların {name} uygulamasını kullanabilmesi için oturum açın.",
         "notSetUp": "{name} henüz kurulmadı.",

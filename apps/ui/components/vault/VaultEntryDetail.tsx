@@ -2,7 +2,7 @@
 
 import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, vaultAccountLabel } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -24,7 +24,7 @@ import { PanelScroller } from '@/components/ui/panel-list'
 import { Spinner } from '@/components/ui/spinner'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
-import { ChevronLeftIcon, PencilIcon, Trash2Icon } from '@/lib/icons'
+import { PencilIcon, Trash2Icon } from '@/lib/icons'
 import type { AuthMethodSummary } from '@/lib/services/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -34,15 +34,22 @@ import { VaultStatusBadge } from './VaultPanel'
 import { vaultSetupDriver } from './vault-setup-driver'
 import { neverSignedIn } from './vault-text'
 
-type Props = { entry: VaultEntryView; listing: VaultListing; icon: ReactNode; onBack: () => void; onChanged: () => Promise<void> }
+// `signIn` and `onTestChange` are held by the panel, whose header shows the status and Reconnect.
+type Props = {
+    entry: VaultEntryView
+    listing: VaultListing
+    signIn: SignInAttempt | null
+    onSignIn: (attempt: SignInAttempt | null) => void
+    onTestChange: (state: ConnectionTestState | null) => void
+    onBack: () => void
+    onChanged: () => Promise<void>
+}
 
 // One entry of the Vault: where its sign-in stands, who uses it, and the way out.
-export function VaultEntryDetail({ entry, listing, icon, onBack, onChanged }: Props) {
+export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChange, onBack, onChanged }: Props) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
     const [busy, setBusy] = useState(false)
-    const [signIn, setSignIn] = useState<SignInAttempt | null>(null)
-    const [test, setTest] = useState<ConnectionTestState | null>(null)
 
     const run = async (action: () => Promise<{ ok: true } | { ok: false; error: string; code?: string }>) => {
         setBusy(true)
@@ -57,24 +64,8 @@ export function VaultEntryDetail({ entry, listing, icon, onBack, onChanged }: Pr
 
     return (
         <div className="flex h-full flex-col">
-            <div className="flex items-center gap-3 border-b px-3 py-2.5">
-                <Button aria-label={t('detail.back')} variant="ghost" size="icon-sm" className="shrink-0" onClick={onBack}>
-                    <ChevronLeftIcon className="size-4" />
-                </Button>
-                {icon}
-                {entry.kind === 'service' ? (
-                    <AccountName entry={entry} listing={listing} test={test} onChanged={onChanged} />
-                ) : (
-                    <div className="flex min-w-0 flex-1 flex-col">
-                        <EntryNameWithStatus entry={entry} test={test} />
-                        {entry.label && <span className="truncate text-[11px] text-muted-foreground">{entry.label}</span>}
-                    </div>
-                )}
-                {signInKind && entry.status !== 'needs_auth' && !signIn && <ReconnectButton entry={entry} kind={signInKind} canAdd={listing.canAdd} onSignIn={setSignIn} />}
-            </div>
-
             <PanelScroller className="space-y-6 p-4">
-                <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={setSignIn} onChanged={onChanged} onTestChange={setTest} />
+                <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={onSignIn} onChanged={onChanged} onTestChange={onTestChange} />
 
                 <VaultCoworkersGroup
                     coworkers={listing.coworkers}
@@ -108,25 +99,25 @@ export function VaultEntryDetail({ entry, listing, icon, onBack, onChanged }: Pr
     )
 }
 
-// The status rides on the name's line, so the account under it keeps the width the pencil and Reconnect
-// leave; when a long Reconnect label leaves too little, the status wraps under the name instead of eating it.
-// While the form under it tests a key, the pill follows the test instead of the stored status.
-function EntryNameWithStatus({ entry, test }: { entry: VaultEntryView; test: ConnectionTestState | null }) {
+// The header of an entry: its status (or the key test under way) and Reconnect on the right, and for
+// an app account the account's name under the app's, with the pencil that renames it in place. An
+// emptied field gives it back the name its connection reported.
+export function VaultEntryActions({ entry, listing, test, signIn, onSignIn }: { entry: VaultEntryView; listing: VaultListing; test: ConnectionTestState | null; signIn: SignInAttempt | null; onSignIn: (attempt: SignInAttempt) => void }) {
+    const signInKind = signInKindOf(entry)
     return (
-        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
-            <span className="truncate text-sm font-medium">{entry.name}</span>
+        <>
             {test ? <ConnectionTestBadge state={test} /> : <VaultStatusBadge entry={entry} />}
-        </span>
+            {signInKind && entry.status !== 'needs_auth' && !signIn && <ReconnectButton entry={entry} kind={signInKind} canAdd={listing.canAdd} onSignIn={onSignIn} />}
+        </>
     )
 }
 
-// The app's name over the account's, and the pencil that renames the account in place. An emptied
-// field gives it back the name its connection reported.
-function AccountName({ entry, listing, test, onChanged }: { entry: VaultEntryView; listing: VaultListing; test: ConnectionTestState | null; onChanged: () => Promise<void> }) {
+export function VaultEntrySubtitle({ entry, listing, onChanged }: { entry: VaultEntryView; listing: VaultListing; onChanged: () => Promise<void> }) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
     const [editing, setEditing] = useState(false)
     const [saving, setSaving] = useState(false)
+    if (entry.kind !== 'service') return entry.label || entry.envKeys.join(', ') || null
     const label = vaultAccountLabel(entry)
     const reason = !listing.canRename ? t('reasons.updateBox') : !entry.canChange ? (entry.sharedWithAll ? t('reasons.adminOnly') : t('reasons.manageBox')) : undefined
 
@@ -143,24 +134,16 @@ function AccountName({ entry, listing, test, onChanged }: { entry: VaultEntryVie
         setEditing(false)
     }
 
+    if (editing) return <AccountNameField name={label ?? ''} placeholder={entry.label ?? t('detail.namePlaceholder')} busy={saving} onSubmit={name => void save(name)} onCancel={() => setEditing(false)} />
     return (
-        <>
-            <div className="flex min-w-0 flex-1 flex-col">
-                <EntryNameWithStatus entry={entry} test={test} />
-                {editing ? (
-                    <AccountNameField name={label ?? ''} placeholder={entry.label ?? t('detail.namePlaceholder')} busy={saving} onSubmit={name => void save(name)} onCancel={() => setEditing(false)} />
-                ) : (
-                    label && <span className="truncate text-[11px] text-muted-foreground">{label}</span>
-                )}
-            </div>
-            {!editing && (
-                <TooltipDisabledReason reason={reason} className="shrink-0">
-                    <Button aria-label={t('detail.rename')} title={reason ? undefined : t('detail.rename')} variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" disabled={!!reason} onClick={() => setEditing(true)}>
-                        <PencilIcon className="size-3.5" />
-                    </Button>
-                </TooltipDisabledReason>
-            )}
-        </>
+        <span className="flex min-w-0 items-center gap-1">
+            {label ? <span className="truncate">{label}</span> : <span className="truncate opacity-70">{t('detail.namePlaceholder')}</span>}
+            <TooltipDisabledReason reason={reason} className="shrink-0">
+                <Button aria-label={t('detail.rename')} title={reason ? undefined : t('detail.rename')} variant="ghost" size="icon-xs" className="size-5 shrink-0 text-muted-foreground" disabled={!!reason} onClick={() => setEditing(true)}>
+                    <PencilIcon className="size-3" />
+                </Button>
+            </TooltipDisabledReason>
+        </span>
     )
 }
 
@@ -168,16 +151,16 @@ function AccountNameField({ name, placeholder, busy, onSubmit, onCancel }: { nam
     const t = useTranslations('vault')
     const { inputProps } = useRenameField({ name, onSubmit, onCancel, busy, allowEmpty: true })
     return (
-        <div className="mt-0.5 flex h-6 items-center gap-1 rounded-md bg-background pe-1.5 ps-1.5 text-[11px] ring-1 ring-primary ring-inset">
+        <span className="flex h-5 items-center gap-1 rounded-md bg-background pe-1.5 ps-1.5 text-xs ring-1 ring-primary ring-inset">
             <input {...inputProps} data-vault-account-name aria-label={t('detail.accountName')} placeholder={placeholder} maxLength={VAULT_ACCOUNT_LABEL_MAX} readOnly={busy} className="min-w-0 flex-1 bg-transparent outline-none selection:bg-foreground/20 read-only:opacity-60" />
             {busy && <Spinner className="size-3 text-muted-foreground" />}
-        </div>
+        </span>
     )
 }
 
 type SignInKind = 'oauth' | 'brokered'
 // The sign-in under way, and the window its click opened when Rerun brokers it.
-type SignInAttempt = { popup: Window | null }
+export type SignInAttempt = { popup: Window | null }
 
 const isNotSetUp = (entry: VaultEntryView) => entry.status === 'needs_config' && !!entry.slug
 

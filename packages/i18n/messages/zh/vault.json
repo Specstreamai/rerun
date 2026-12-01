@@ -23,7 +23,6 @@
         "needsConfig": "未设置"
     },
     "detail": {
-        "back": "返回 Vault",
         "signedOut": "已退出登录：在有人重新登录之前，同事无法使用 {name}。",
         "signInRequired": "登录 {name}，同事才能使用它。",
         "notSetUp": "{name} 尚未设置。",

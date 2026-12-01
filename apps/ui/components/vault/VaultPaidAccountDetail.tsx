@@ -9,25 +9,42 @@ import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
 import { attachVaultPaidAccountAction, detachVaultPaidAccountAction } from '@/app/api/_actions/vault.actions'
 import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
 import type { VaultListing } from '@/app/api/_services/vault.service'
-import { AppIcon } from '@/components/apps/PaidAppViews'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
-import { ChevronLeftIcon, LogOutIcon } from '@/lib/icons'
+import { LogOutIcon } from '@/lib/icons'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 
 type Props = { account: VaultPaidAccount; listing: VaultListing; onBack: () => void; onChanged: () => Promise<void> }
+
+// The right of the header on a paid account: its status, and Reconnect when it is signed out.
+export function VaultPaidAccountActions({ account, listing }: { account: VaultPaidAccount; listing: VaultListing }) {
+    const t = useTranslations('vault')
+    const openApp = usePaidAppsStore(s => s.openApp)
+    const adminOnly = listing.isAdmin ? undefined : t('reasons.adminOnly')
+    return (
+        <>
+            <PaidAccountStatusBadge account={account} />
+            {account.status === 'needs_reconnect' && (
+                <TooltipDisabledReason reason={adminOnly} className="shrink-0">
+                    <Button size="xs" variant="outline" className="shrink-0" disabled={!!adminOnly} onClick={() => openApp(account.slug, account.connectionId)}>
+                        {t('detail.reconnect')}
+                    </Button>
+                </TooltipDisabledReason>
+            )}
+        </>
+    )
+}
 
 // An account of a paid app, seen from the Vault: who acts with it, a way to sign it in again and to
 // disconnect it. The sign-in itself, its slot and its bill stay in the app's own window.
 export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: Props) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
-    const openApp = usePaidAppsStore(s => s.openApp)
     const [busy, setBusy] = useState(false)
     const adminOnly = listing.isAdmin ? undefined : t('reasons.adminOnly')
 
@@ -41,27 +58,6 @@ export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: 
 
     return (
         <div className="flex h-full flex-col">
-            <div className="flex items-center gap-3 border-b px-3 py-2.5">
-                <Button aria-label={t('detail.back')} variant="ghost" size="icon-sm" className="shrink-0" onClick={onBack}>
-                    <ChevronLeftIcon className="size-4" />
-                </Button>
-                <AppIcon slug={account.slug} />
-                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <div className="flex min-w-0 flex-col">
-                        <span className="truncate text-sm font-medium">{account.name}</span>
-                        {account.label && <span className="truncate text-[11px] text-muted-foreground">{account.label}</span>}
-                    </div>
-                    <PaidAccountStatusBadge account={account} />
-                </div>
-                {account.status === 'needs_reconnect' && (
-                    <TooltipDisabledReason reason={adminOnly} className="shrink-0">
-                        <Button size="xs" variant="outline" className="shrink-0" disabled={!!adminOnly} onClick={() => openApp(account.slug, account.connectionId)}>
-                            {t('detail.reconnect')}
-                        </Button>
-                    </TooltipDisabledReason>
-                )}
-            </div>
-
             <PanelScroller className="space-y-6 p-4">
                 <p className="text-xs text-muted-foreground">{t('paid.managedInApp', { provider: appInfo(account.slug).providerLabel })}</p>
 

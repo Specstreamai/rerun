@@ -23,7 +23,6 @@
         "needsConfig": "À configurer"
     },
     "detail": {
-        "back": "Retour au Vault",
         "signedOut": "Déconnectée : ses coworkers ne peuvent plus utiliser {name} tant que personne ne se reconnecte.",
         "signInRequired": "Connectez-vous à {name} pour que ses coworkers puissent l'utiliser.",
         "notSetUp": "{name} n'est pas encore configurée.",

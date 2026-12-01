@@ -23,7 +23,6 @@
         "needsConfig": "Nicht eingerichtet"
     },
     "detail": {
-        "back": "Zurück zum Vault",
         "signedOut": "Abgemeldet: Ihre Coworker können {name} nicht nutzen, bis sich jemand wieder anmeldet.",
         "signInRequired": "Melden Sie sich bei {name} an, damit Ihre Coworker es nutzen können.",
         "notSetUp": "{name} ist noch nicht eingerichtet.",

@@ -15,14 +15,16 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
-import { KeyIcon, LockKeyholeIcon, SearchIcon, ServerIcon } from '@/lib/icons'
+import { KeyIcon, LockKeyholeIcon, PlusIcon, SearchIcon, ServerIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { Badge, ScrollFade } from '@rerun/ui/primitives'
-import { VaultAddApp, type VaultAddKind } from './VaultAddApp'
+import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
+import type { VaultSetupState } from './vault-setup-driver'
+import { VaultAddApp, VaultAppSetup, vaultAppTitle, type VaultAddKind } from './VaultAddApp'
 import { VaultEmpty } from './VaultEmpty'
-import { VaultEntryDetail } from './VaultEntryDetail'
+import { VaultEntryActions, VaultEntryDetail, VaultEntrySubtitle, type SignInAttempt } from './VaultEntryDetail'
 import { AppIcon } from '@/components/apps/PaidAppViews'
-import { PaidAccountStatusBadge, VaultPaidAccountDetail } from './VaultPaidAccountDetail'
+import { PaidAccountStatusBadge, VaultPaidAccountActions, VaultPaidAccountDetail } from './VaultPaidAccountDetail'
 import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
 import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
 import { VaultAppTile } from './VaultAppTile'
@@ -31,7 +33,12 @@ import { matchesVaultQuery, neverSignedIn, vaultGroupOf } from './vault-text'
 import type { AppSlug } from '@/lib/apps/types'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
-type VaultPage = { kind: 'list' } | { kind: 'detail'; id: string } | { kind: 'paid'; connectionId: string } | { kind: 'add'; app?: VaultCatalogApp; addKind?: VaultAddKind }
+// `setup` is the app being set up, with the entry its form's first submit created; `fromCatalog` when it
+// was picked on the Add page, which back returns to.
+type AppSetup = { app: VaultCatalogApp; state: VaultSetupState; fromCatalog: boolean }
+type VaultPage = { kind: 'list' } | { kind: 'detail'; id: string } | { kind: 'paid'; connectionId: string } | { kind: 'add'; addKind?: VaultAddKind; setup?: AppSetup }
+
+const setUp = (app: VaultCatalogApp, fromCatalog: boolean): VaultPage => ({ kind: 'add', addKind: 'app', setup: { app, state: { itemId: null, agentIds: [], onItem: () => {} }, fromCatalog } })
 
 // Past this many entries the list gets a search field: a handful is read at a glance.
 const SEARCH_FROM = 8
@@ -65,8 +72,27 @@ export function VaultPanel({ listing, paid = [], error, onChanged, loadPopularAp
     // Derived rather than synced: an entry deleted here, or gone on a reload, drops the panel back to the list.
     const selected = page.kind === 'detail' ? listing?.entries.find(entry => entry.id === page.id) : undefined
     const selectedPaid = page.kind === 'paid' || page.kind === 'detail' ? paid.find(account => account.connectionId === (page.kind === 'paid' ? page.connectionId : page.id)) : undefined
-    const stepKey = page.kind === 'add' ? 'add' : (selected?.id ?? selectedPaid?.connectionId ?? 'list')
+    const setup = page.kind === 'add' ? page.setup : undefined
+    const stepKey = page.kind === 'add' ? (setup ? `add:${setup.app.slug}` : 'add') : (selected?.id ?? selectedPaid?.connectionId ?? 'list')
+    const depth = stepKey === 'list' ? 0 : setup?.fromCatalog ? 2 : 1
     const back = () => setPage({ kind: 'list' })
+    // What the page under the header is doing, kept here because the header shows it: the key a form
+    // is testing, the sign-in under way. Each belongs to the page it was started on.
+    const [test, setTest] = useState<{ step: string; state: ConnectionTestState } | null>(null)
+    const [signIn, setSignIn] = useState<{ step: string; attempt: SignInAttempt } | null>(null)
+    const testHere = test?.step === stepKey ? test.state : null
+    const signInHere = signIn?.step === stepKey ? signIn.attempt : null
+    const reportTest = (state: ConnectionTestState | null) => setTest(state ? { step: stepKey, state } : null)
+    const reportSignIn = (attempt: SignInAttempt | null) => setSignIn(attempt ? { step: stepKey, attempt } : null)
+    // An entry the form already stored (kept through an outage) opens on the way back, so it is never added twice.
+    const leaveSetup = () => {
+        if (setup?.state.itemId) return void addedThenOpen(setup.state.itemId)
+        setPage(setup?.fromCatalog ? { kind: 'add', addKind: 'app' } : { kind: 'list' })
+    }
+    const addedThenOpen = async (id: string) => {
+        await onChanged()
+        setPage({ kind: 'detail', id })
+    }
 
     const slugs = useMemo(() => [...new Set((listing?.entries ?? []).flatMap(entry => (entry.slug ? [entry.slug] : [])))], [listing])
     const { resolved: catalog } = useCatalogServices(slugs)
@@ -79,50 +105,70 @@ export function VaultPanel({ listing, paid = [], error, onChanged, loadPopularAp
     const addReason = listing && !listing.canAdd ? t('reasons.manageAny') : undefined
     const empty = listing?.entries.length === 0 && paid.length === 0
 
+    const toBack = { backLabel: t('title') }
+    const header =
+        setup && listing
+            ? {
+                  icon: <Icon {...serviceIconProps(setup.app.icon, setup.app.category)} size="md" />,
+                  title: vaultAppTitle(setup.app, listing),
+                  description: setup.app.summary,
+                  actions: testHere && <ConnectionTestBadge state={testHere} />,
+                  onBack: leaveSetup,
+                  backLabel: setup.fromCatalog ? t('addPage.title') : t('title'),
+              }
+            : page.kind === 'add'
+              ? { icon: PlusIcon, title: t('addPage.title'), description: t('description'), onBack: back, ...toBack }
+              : selectedPaid && listing
+                ? { icon: <AppIcon slug={selectedPaid.slug} size="md" />, title: selectedPaid.name, description: selectedPaid.label, actions: <VaultPaidAccountActions account={selectedPaid} listing={listing} />, onBack: back, ...toBack }
+                : selected && listing
+                  ? {
+                        icon: iconOf(selected, 'md'),
+                        title: selected.name,
+                        description: <VaultEntrySubtitle key={selected.id} entry={selected} listing={listing} onChanged={onChanged} />,
+                        actions: <VaultEntryActions entry={selected} listing={listing} test={testHere} signIn={signInHere} onSignIn={reportSignIn} />,
+                        onBack: back,
+                        ...toBack,
+                    }
+                  : {
+                        icon: LockKeyholeIcon,
+                        title: t('title'),
+                        description: t('description'),
+                        actions: listing && !empty && (
+                            <TooltipDisabledReason reason={addReason}>
+                                <AddButton label={t('add')} disabled={!!addReason} onClick={() => setPage({ kind: 'add' })} />
+                            </TooltipDisabledReason>
+                        ),
+                    }
+
     return (
         <>
-            <DialogHeaderBar
-                icon={LockKeyholeIcon}
-                title={t('title')}
-                description={t('description')}
-                actions={
-                    stepKey === 'list' &&
-                    listing &&
-                    !empty && (
-                        <TooltipDisabledReason reason={addReason}>
-                            <AddButton label={t('add')} disabled={!!addReason} onClick={() => setPage({ kind: 'add' })} />
-                        </TooltipDisabledReason>
-                    )
-                }
-            />
+            <DialogHeaderBar {...header} page={{ key: stepKey, depth }} />
             <div className="flex min-h-0 flex-1 flex-col">
-                <PanelSteps stepKey={stepKey} depth={stepKey === 'list' ? 0 : 1}>
-                    {page.kind === 'add' && listing ? (
+                <PanelSteps stepKey={stepKey} depth={depth}>
+                    {setup && listing ? (
+                        <VaultAppSetup app={setup.app} setup={setup.state} onAdded={addedThenOpen} onTestChange={reportTest} />
+                    ) : page.kind === 'add' && listing ? (
                         <VaultAddApp
-                            listing={listing}
-                            initialApp={page.app}
-                            initialKind={page.addKind}
-                            onBack={back}
+                            kind={page.addKind ?? 'app'}
+                            onKind={addKind => setPage({ kind: 'add', addKind })}
+                            onPick={app => setPage(setUp(app, true))}
                             onChanged={onChanged}
                             onPaidApp={slug => {
                                 setAwaitingPaid({ slug, known: paid.map(account => account.connectionId) })
                                 back()
                                 openPaidApp(slug)
                             }}
-                            onAdded={async id => {
-                                await onChanged()
-                                setPage({ kind: 'detail', id })
-                            }}
+                            onAdded={addedThenOpen}
                         />
                     ) : selectedPaid && listing ? (
                         <VaultPaidAccountDetail account={selectedPaid} listing={listing} onBack={back} onChanged={onChanged} />
                     ) : selected && listing ? (
-                        <VaultEntryDetail entry={selected} listing={listing} icon={iconOf(selected)} onBack={back} onChanged={onChanged} />
+                        <VaultEntryDetail entry={selected} listing={listing} signIn={signInHere} onSignIn={reportSignIn} onTestChange={reportTest} onBack={back} onChanged={onChanged} />
                     ) : !listing ? (
                         error ? <p className="p-4 text-sm text-muted-foreground">{error}</p> : <VaultSkeleton />
                     ) : empty ? (
                         <PanelScroller className="flex flex-col p-4">
-                            <VaultEmpty addReason={addReason} apps={popularApps} onApps={setPopularApps} loadApps={loadPopularApps} onPick={app => setPage({ kind: 'add', app })} onAdd={addKind => setPage({ kind: 'add', addKind })} />
+                            <VaultEmpty addReason={addReason} apps={popularApps} onApps={setPopularApps} loadApps={loadPopularApps} onPick={app => setPage(setUp(app, false))} onAdd={addKind => setPage({ kind: 'add', addKind })} />
                         </PanelScroller>
                     ) : (
                         <ScrollFade className="min-h-0 flex-1 p-4">

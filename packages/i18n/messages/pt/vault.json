@@ -23,7 +23,6 @@
         "needsConfig": "Não configurado"
     },
     "detail": {
-        "back": "Voltar ao Vault",
         "signedOut": "Desconectado: os coworkers dele não podem usar {name} até alguém entrar de novo.",
         "signInRequired": "Entre no {name} para que os coworkers dele possam usá-lo.",
         "notSetUp": "{name} ainda não está configurado.",

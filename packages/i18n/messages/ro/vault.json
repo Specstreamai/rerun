@@ -23,7 +23,6 @@
         "needsConfig": "Neconfigurat"
     },
     "detail": {
-        "back": "Înapoi la Vault",
         "signedOut": "Deconectat: coworkerii săi nu pot folosi {name} până când cineva nu se conectează din nou.",
         "signInRequired": "Conectați-vă la {name} pentru ca coworkerii să aibă acces.",
         "notSetUp": "{name} nu este încă configurat.",
