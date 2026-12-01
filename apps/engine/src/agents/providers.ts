@@ -280,7 +280,7 @@ function oneShotSessionId(agent: LoadedAgent, options?: { sessionId?: string }):
     return options?.sessionId ?? `${agent.id}:one-shot`
 }
 
-// The subscription pays for the CLI's own web search, where Rerun's web_search would bill Brave to
+// The subscription pays for the CLI's own web search, where Rerun's web_search would bill its search provider to
 // Rerun. Its WebFetch stays closed: it hands back a summary of the page, web_fetch the page itself.
 export const CLAUDE_RUN_TOOLS = ['WebSearch'] as const
 

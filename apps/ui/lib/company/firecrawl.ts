@@ -91,7 +91,7 @@ export async function scrapePage(url: string): Promise<PageScrape | null> {
     }
 }
 
-async function requestFirecrawlPastRateLimit(path: string, body: Record<string, unknown>, apiKey: string, timeoutMs: number): Promise<Response> {
+export async function requestFirecrawlPastRateLimit(path: string, body: Record<string, unknown>, apiKey: string, timeoutMs: number): Promise<Response> {
     const res = await requestFirecrawl(path, body, apiKey, timeoutMs)
     if (res.status !== 429) return res
     await new Promise(resolve => setTimeout(resolve, RATE_LIMIT_RETRY_MS))
