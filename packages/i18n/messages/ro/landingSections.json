@@ -432,7 +432,7 @@
             },
             "safe": {
                 "question": "Datele mele sunt în siguranță?",
-                "answer": "Spațiul de lucru are propria mașină privată, izolată de orice alt client, iar datele rămân în ea. Nu antrenăm modele pe conținutul dumneavoastră, iar furnizorii de modele pe care îi apelăm au și ei interdicție contractuală."
+                "answer": "Spațiul de lucru are propria mașină privată, izolată de orice alt client, iar datele rămân în ea. Nu antrenăm modele pe conținutul dumneavoastră, iar contul nostru la furnizorii de modele îi lasă să treacă doar pe cei care nu se antrenează nici ei pe el."
             },
             "setup": {
                 "question": "Ce trebuie să configurez de fapt?",

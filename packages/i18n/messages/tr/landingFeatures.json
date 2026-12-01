@@ -229,9 +229,9 @@
         "runs-24-7": {
             "crumb": "7/24 çalışır",
             "title": "Avrupa'daki sunucularda 7/24 çalışır.",
-            "lede": "Çalışma alanınız Almanya'da barındırılan kendi makinesini alır. Hiç uyumaz, bu yüzden saat 7'deki çalıştırma dizüstü bilgisayarınız açık olsa da olmasa da gerçekleşir.",
+            "lede": "Çalışma alanınız Avrupa'da barındırılan kendi makinesini alır. Hiç uyumaz, bu yüzden saat 7'deki çalıştırma dizüstü bilgisayarınız açık olsa da olmasa da gerçekleşir.",
             "metaTitle": "Avrupa'daki sunucularda 7/24 çalışan yapay zeka ajanları",
-            "metaDescription": "Her Rerun çalışma alanının Almanya'da kendi makinesi var. Coworker'larınız gece, hafta sonu ve tatilde, dizüstü kapalıyken programa göre çalışır.",
+            "metaDescription": "Her Rerun çalışma alanının Avrupa'da kendi makinesi var. Coworker'larınız gece, hafta sonu ve tatilde, dizüstü kapalıyken programa göre çalışır.",
             "stageCaption": "Aynı çalışma alanı saat 7'de ve gece 3'te: çalıştırma her iki durumda da gerçekleşir.",
             "points": {
                 "first": {
@@ -239,7 +239,7 @@
                     "body": "Ortak bir kuyruk değil: Coworker'larınızın dosyalarını, oturumlarını ve ekranlarını tuttuğu, çalışma alanınıza ait bir makine."
                 },
                 "second": {
-                    "title": "Almanya'da barındırılır",
+                    "title": "Avrupa'da barındırılır",
                     "body": "Makineler Avrupa'dadır; Coworker'larınız verileriniz üzerinde çalışırken veriler de orada kalır."
                 },
                 "third": {
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Sunucular nerede?",
-                    "answer": "Almanya'da. Çalışma alanınızın orada kendi makinesi vardır; Coworker'larınız orada çalışır ve çalıştırmalar arasında ihtiyaç duyduklarını orada tutar."
+                    "answer": "Avrupa Birliği'nde: Almanya, Finlandiya ve Fransa'da. Çalışma alanınızın orada kendi makinesi vardır; Coworker'larınız orada çalışır ve çalıştırmalar arasında ihtiyaç duyduklarını orada tutar."
                 },
                 "third": {
                     "question": "Bir Coworker saatini beklemek yerine bir olaya tepki verebilir mi?",

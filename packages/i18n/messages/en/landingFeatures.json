@@ -236,9 +236,9 @@
         "runs-24-7": {
             "crumb": "Runs 24/7",
             "title": "Runs 24/7, on servers in Europe.",
-            "lede": "Your workspace gets its own machine, hosted in Germany. It never sleeps, so the 7am run happens whether your laptop is open or not.",
+            "lede": "Your workspace gets its own machine, hosted in Europe. It never sleeps, so the 7am run happens whether your laptop is open or not.",
             "metaTitle": "AI Agents That Run 24/7 on Servers in Europe",
-            "metaDescription": "Each Rerun workspace gets its own machine, hosted in Germany. Your Coworkers run on schedule through the night, the weekend and your holidays, laptop shut.",
+            "metaDescription": "Each Rerun workspace gets its own machine, hosted in Europe. Your Coworkers run on schedule through the night, the weekend and your holidays, laptop shut.",
             "stageCaption": "The same workspace at 7am and at 3am: the run happens either way.",
             "points": {
                 "first": {
@@ -246,7 +246,7 @@
                     "body": "Not a shared queue: a machine for your workspace, where your Coworkers keep their files, their sessions and their screens."
                 },
                 "second": {
-                    "title": "Hosted in Germany",
+                    "title": "Hosted in Europe",
                     "body": "The machines sit in Europe, which is where your data stays while your Coworkers work on it."
                 },
                 "third": {
@@ -261,7 +261,7 @@
                 },
                 "second": {
                     "question": "Where are the servers?",
-                    "answer": "In Germany. Your workspace has its own machine there, and that is where your Coworkers work and keep what they need between runs."
+                    "answer": "In the European Union: Germany, Finland and France. Your workspace has its own machine there, and that is where your Coworkers work and keep what they need between runs."
                 },
                 "third": {
                     "question": "Can a Coworker react to something instead of waiting for its hour?",

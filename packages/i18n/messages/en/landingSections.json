@@ -432,7 +432,7 @@
             },
             "safe": {
                 "question": "Is my data safe?",
-                "answer": "Your workspace has its own private machine, walled off from every other customer, and your data stays in it. We do not train models on your content, and the model providers we call are contractually barred from it too."
+                "answer": "Your workspace has its own private machine, walled off from every other customer, and your data stays in it. We do not train models on your content, and our account with the model providers we reach only lets through those that do not train on it either."
             },
             "setup": {
                 "question": "What do I actually have to set up?",

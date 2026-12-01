@@ -68,7 +68,7 @@ export const LIFETIME_MACHINE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams,
 // happens to their workspaces when it stops paying). Stripe records the acceptance on the session; the
 // date is the version, bumped when /white-label-terms changes materially, and copied onto the
 // organization so the version each one accepted is read without Stripe.
-export const WHITE_LABEL_TERMS_VERSION = '2026-11-30'
+export const WHITE_LABEL_TERMS_VERSION = '2026-12-01'
 
 export function whiteLabelSubscriptionConsent(partnerTermsUrl: string): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
     return {

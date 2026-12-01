@@ -432,7 +432,7 @@
             },
             "safe": {
                 "question": "Verilerim güvende mi?",
-                "answer": "Çalışma alanınızın, diğer tüm müşterilerden ayrılmış kendi özel makinesi vardır ve verileriniz orada kalır. İçeriğiniz üzerinde model eğitmiyoruz, çağırdığımız model sağlayıcılarına da bu sözleşmeyle yasaktır."
+                "answer": "Çalışma alanınızın, diğer tüm müşterilerden ayrılmış kendi özel makinesi vardır ve verileriniz orada kalır. İçeriğiniz üzerinde model eğitmiyoruz; model sağlayıcılarındaki hesabımız da yalnızca onun üzerinde eğitim yapmayan sağlayıcılara izin verir."
             },
             "setup": {
                 "question": "Gerçekte neyi kurmam gerekiyor?",

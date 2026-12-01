@@ -229,9 +229,9 @@
         "runs-24-7": {
             "crumb": "Actif 24 h/24",
             "title": "Actif 24 h/24, 7 j/7, sur des serveurs en Europe.",
-            "lede": "Votre workspace a sa propre machine, hébergée en Allemagne. Elle ne dort jamais : l’exécution de 7 h a lieu, que votre ordinateur soit ouvert ou non.",
+            "lede": "Votre workspace a sa propre machine, hébergée en Europe. Elle ne dort jamais : l’exécution de 7 h a lieu, que votre ordinateur soit ouvert ou non.",
             "metaTitle": "Des agents IA actifs 24 h/24 sur des serveurs en Europe",
-            "metaDescription": "Chaque workspace Rerun a sa machine en Allemagne. Vos Coworkers tournent à l’heure prévue la nuit, le week-end, en vacances, ordinateur fermé.",
+            "metaDescription": "Chaque workspace Rerun a sa machine en Europe. Vos Coworkers tournent à l’heure prévue la nuit, le week-end, en vacances, ordinateur fermé.",
             "stageCaption": "Le même workspace à 7 h et à 3 h : l’exécution a lieu dans les deux cas.",
             "points": {
                 "first": {
@@ -239,7 +239,7 @@
                     "body": "Pas une file d’attente partagée : une machine pour votre workspace, où vos Coworkers gardent leurs fichiers, leurs sessions et leurs écrans."
                 },
                 "second": {
-                    "title": "Hébergé en Allemagne",
+                    "title": "Hébergé en Europe",
                     "body": "Les machines sont en Europe, et c’est là que restent vos données pendant que vos Coworkers travaillent dessus."
                 },
                 "third": {
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Où sont les serveurs ?",
-                    "answer": "En Allemagne. Votre workspace y a sa propre machine, et c’est là que vos Coworkers travaillent et gardent ce dont ils ont besoin entre deux exécutions."
+                    "answer": "Dans l’Union européenne : en Allemagne, en Finlande et en France. Votre workspace y a sa propre machine, et c’est là que vos Coworkers travaillent et gardent ce dont ils ont besoin entre deux exécutions."
                 },
                 "third": {
                     "question": "Un Coworker peut-il réagir à un événement au lieu d’attendre son heure ?",

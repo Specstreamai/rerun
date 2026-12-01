@@ -432,7 +432,7 @@
             },
             "safe": {
                 "question": "Sind meine Daten sicher?",
-                "answer": "Dein Workspace hat seine eigene private Maschine, abgeschottet von allen anderen Kunden, und deine Daten bleiben darin. Wir trainieren keine Modelle mit deinen Inhalten, und den Modellanbietern, die wir nutzen, ist das vertraglich ebenfalls untersagt."
+                "answer": "Dein Workspace hat seine eigene private Maschine, abgeschottet von allen anderen Kunden, und deine Daten bleiben darin. Wir trainieren keine Modelle mit deinen Inhalten, und unser Konto bei den Modellanbietern lässt nur die durch, die damit ebenfalls nicht trainieren."
             },
             "setup": {
                 "question": "Was muss ich eigentlich einrichten?",

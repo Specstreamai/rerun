@@ -229,9 +229,9 @@
         "runs-24-7": {
             "crumb": "Activo 24/7",
             "title": "Activo 24/7, en servidores en Europa.",
-            "lede": "Tu workspace tiene su propia máquina, alojada en Alemania. Nunca duerme, así que la ejecución de las 7:00 ocurre tengas el portátil abierto o no.",
+            "lede": "Tu workspace tiene su propia máquina, alojada en Europa. Nunca duerme, así que la ejecución de las 7:00 ocurre tengas el portátil abierto o no.",
             "metaTitle": "Agentes de IA que funcionan 24/7 en servidores en Europa",
-            "metaDescription": "Cada workspace de Rerun tiene su máquina en Alemania. Tus Coworkers siguen su horario de noche, en fin de semana y en vacaciones, portátil cerrado.",
+            "metaDescription": "Cada workspace de Rerun tiene su máquina en Europa. Tus Coworkers siguen su horario de noche, en fin de semana y en vacaciones, portátil cerrado.",
             "stageCaption": "El mismo workspace a las 7:00 y a las 3:00: la ejecución ocurre igual.",
             "points": {
                 "first": {
@@ -239,7 +239,7 @@
                     "body": "No una cola compartida: una máquina para tu workspace, donde tus Coworkers guardan sus archivos, sus sesiones y sus pantallas."
                 },
                 "second": {
-                    "title": "Alojado en Alemania",
+                    "title": "Alojado en Europa",
                     "body": "Las máquinas están en Europa, que es donde se quedan tus datos mientras tus Coworkers trabajan con ellos."
                 },
                 "third": {
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "¿Dónde están los servidores?",
-                    "answer": "En Alemania. Tu workspace tiene allí su propia máquina, y es donde tus Coworkers trabajan y guardan lo que necesitan entre ejecuciones."
+                    "answer": "En la Unión Europea: Alemania, Finlandia y Francia. Tu workspace tiene allí su propia máquina, y es donde tus Coworkers trabajan y guardan lo que necesitan entre ejecuciones."
                 },
                 "third": {
                     "question": "¿Puede un Coworker reaccionar a algo en vez de esperar a su hora?",

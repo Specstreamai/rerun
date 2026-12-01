@@ -229,9 +229,9 @@
         "runs-24-7": {
             "crumb": "Läuft rund um die Uhr",
             "title": "Läuft rund um die Uhr, auf Servern in Europa.",
-            "lede": "Dein Workspace bekommt seine eigene Maschine, gehostet in Deutschland. Sie schläft nie, also läuft die Ausführung um 7 Uhr, ob dein Laptop offen ist oder nicht.",
+            "lede": "Dein Workspace bekommt seine eigene Maschine, gehostet in Europa. Sie schläft nie, also läuft die Ausführung um 7 Uhr, ob dein Laptop offen ist oder nicht.",
             "metaTitle": "KI-Agenten, die rund um die Uhr auf Servern in Europa laufen",
-            "metaDescription": "Jeder Rerun-Workspace läuft auf einer eigenen Maschine in Deutschland. Deine Coworker arbeiten nach Plan nachts, am Wochenende und im Urlaub, Laptop zu.",
+            "metaDescription": "Jeder Rerun-Workspace läuft auf einer eigenen Maschine in Europa. Deine Coworker arbeiten nach Plan nachts, am Wochenende und im Urlaub, Laptop zu.",
             "stageCaption": "Derselbe Workspace um 7 Uhr und um 3 Uhr: Die Ausführung läuft so oder so.",
             "points": {
                 "first": {
@@ -239,7 +239,7 @@
                     "body": "Keine geteilte Warteschlange: eine Maschine für deinen Workspace, auf der deine Coworker ihre Dateien, Sitzungen und Bildschirme behalten."
                 },
                 "second": {
-                    "title": "Gehostet in Deutschland",
+                    "title": "Gehostet in Europa",
                     "body": "Die Maschinen stehen in Europa, und dort bleiben deine Daten, während deine Coworker daran arbeiten."
                 },
                 "third": {
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Wo stehen die Server?",
-                    "answer": "In Deutschland. Dein Workspace hat dort seine eigene Maschine, und dort arbeiten deine Coworker und behalten zwischen den Ausführungen, was sie brauchen."
+                    "answer": "In der Europäischen Union: in Deutschland, Finnland und Frankreich. Dein Workspace hat dort seine eigene Maschine, und dort arbeiten deine Coworker und behalten zwischen den Ausführungen, was sie brauchen."
                 },
                 "third": {
                     "question": "Kann ein Coworker auf etwas reagieren, statt auf seine Uhrzeit zu warten?",

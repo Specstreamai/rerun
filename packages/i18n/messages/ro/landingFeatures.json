@@ -229,9 +229,9 @@
         "runs-24-7": {
             "crumb": "Rulează 24/7",
             "title": "Rulează 24/7, pe servere din Europa.",
-            "lede": "Spațiul dumneavoastră de lucru primește propria mașină, găzduită în Germania. Nu doarme niciodată, așa că rularea de la ora 7 are loc fie că laptopul este deschis, fie că nu.",
+            "lede": "Spațiul dumneavoastră de lucru primește propria mașină, găzduită în Europa. Nu doarme niciodată, așa că rularea de la ora 7 are loc fie că laptopul este deschis, fie că nu.",
             "metaTitle": "Agenți AI care rulează 24/7 pe servere din Europa",
-            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină, în Germania. Coworkerii rulează după program noaptea, în weekend și în concediu, cu laptopul închis.",
+            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină, în Europa. Coworkerii rulează după program noaptea, în weekend și în concediu, cu laptopul închis.",
             "stageCaption": "Același spațiu de lucru la ora 7 și la ora 3 noaptea: rularea are loc oricum.",
             "points": {
                 "first": {
@@ -239,7 +239,7 @@
                     "body": "Nu o coadă comună: o mașină pentru spațiul dumneavoastră de lucru, unde coworkerii își păstrează fișierele, sesiunile și ecranele."
                 },
                 "second": {
-                    "title": "Găzduit în Germania",
+                    "title": "Găzduit în Europa",
                     "body": "Mașinile se află în Europa, deci acolo rămân datele dumneavoastră cât timp coworkerii lucrează cu ele."
                 },
                 "third": {
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Unde sunt serverele?",
-                    "answer": "În Germania. Spațiul dumneavoastră de lucru are acolo propria mașină: acolo lucrează coworkerii și acolo păstrează ce le trebuie între rulări."
+                    "answer": "În Uniunea Europeană: în Germania, Finlanda și Franța. Spațiul dumneavoastră de lucru are acolo propria mașină: acolo lucrează coworkerii și acolo păstrează ce le trebuie între rulări."
                 },
                 "third": {
                     "question": "Poate un coworker să reacționeze la ceva în loc să-și aștepte ora?",

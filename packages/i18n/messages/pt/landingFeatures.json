@@ -229,9 +229,9 @@
         "runs-24-7": {
             "crumb": "Roda 24/7",
             "title": "Roda 24/7, em servidores na Europa.",
-            "lede": "Seu workspace ganha uma máquina própria, hospedada na Alemanha. Ela nunca dorme, então a execução das 7h acontece com seu notebook aberto ou não.",
+            "lede": "Seu workspace ganha uma máquina própria, hospedada na Europa. Ela nunca dorme, então a execução das 7h acontece com seu notebook aberto ou não.",
             "metaTitle": "Agentes de IA que rodam 24/7 em servidores na Europa",
-            "metaDescription": "Cada workspace do Rerun tem sua máquina, hospedada na Alemanha. Seus Coworkers seguem a agenda à noite, no fim de semana e nas férias, notebook fechado.",
+            "metaDescription": "Cada workspace do Rerun tem sua máquina, hospedada na Europa. Seus Coworkers seguem a agenda à noite, no fim de semana e nas férias, notebook fechado.",
             "stageCaption": "O mesmo workspace às 7h e às 3h: a execução acontece de qualquer jeito.",
             "points": {
                 "first": {
@@ -239,7 +239,7 @@
                     "body": "Não é uma fila compartilhada: é uma máquina para o seu workspace, onde seus Coworkers guardam arquivos, sessões e telas."
                 },
                 "second": {
-                    "title": "Hospedado na Alemanha",
+                    "title": "Hospedado na Europa",
                     "body": "As máquinas ficam na Europa, e é lá que seus dados ficam enquanto seus Coworkers trabalham com eles."
                 },
                 "third": {
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Onde ficam os servidores?",
-                    "answer": "Na Alemanha. Seu workspace tem uma máquina própria lá, e é ali que seus Coworkers trabalham e guardam o que precisam entre uma execução e outra."
+                    "answer": "Na União Europeia: Alemanha, Finlândia e França. Seu workspace tem uma máquina própria lá, e é ali que seus Coworkers trabalham e guardam o que precisam entre uma execução e outra."
                 },
                 "third": {
                     "question": "Um Coworker pode reagir a algo em vez de esperar o horário?",
