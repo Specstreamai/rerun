@@ -11,8 +11,8 @@ import {
 } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { request, type McpTokenBundle } from './client'
-import type { EngineConnection } from './types'
+import { EngineRequestError, request, type McpTokenBundle } from './client'
+import { engineMcpServerStatusListSchema, type EngineConnection, type EngineMcpServerStatus } from './types'
 
 // The workspace's Vault on its box. No call here ever carries a stored value back: the engine
 // answers with names (variables, servers holding a token), a value only travels inbound.
@@ -71,4 +71,16 @@ export async function getVaultItemUsage(conn: EngineConnection, id: string): Pro
 
 export async function deleteVaultItem(conn: EngineConnection, id: string): Promise<VaultDeleteResult> {
     return request(conn, itemPath(id), { method: 'DELETE' }, d => vaultDeleteResultSchema.parse(d))
+}
+
+// Dials the item's remote servers with its own variables, held by a coworker or not. Null from an
+// engine that predates the route, or for an item gone since: there is nothing to test.
+export async function getVaultItemMcpStatuses(conn: EngineConnection, id: string, names: string[]): Promise<EngineMcpServerStatus[] | null> {
+    const query = new URLSearchParams(names.map(name => ['name', name])).toString()
+    try {
+        return await request(conn, `${itemPath(id)}/mcp-servers/status?${query}`, { method: 'GET', signal: AbortSignal.timeout(20_000) }, d => engineMcpServerStatusListSchema.parse(d).servers)
+    } catch (e) {
+        if (e instanceof EngineRequestError && e.status === 404) return null
+        throw e
+    }
 }

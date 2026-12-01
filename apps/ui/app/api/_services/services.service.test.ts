@@ -207,19 +207,51 @@ describe('installService with a key the app refuses', () => {
     it('installs a key the app accepts', async () => {
         vi.mocked(getMcpServerStatuses).mockResolvedValue([{ name: 'buffer', status: 'connected', transport: 'http', toolCount: 12 }])
 
-        await expect(installService('agent', 'buffer', KEY)).resolves.toMatchObject({ status: 'installed', key: 'buffer' })
+        await expect(installService('agent', 'buffer', KEY)).resolves.toMatchObject({ status: 'installed', key: 'buffer', test: { outcome: 'passed', toolCount: 12 } })
+        expect(decompileService).not.toHaveBeenCalled()
+    })
+
+    // RER-549: only a 401 refused a key; a 403, a header fetch cannot send or any other failure said "connected".
+    it.each([
+        ['a key missing a permission', 'Streamable HTTP error: Error POSTing to endpoint: forbidden (HTTP 403)', 'serviceKeyForbidden'],
+        ['any other failure', 'Streamable HTTP error: Error POSTing to endpoint: bad request (HTTP 400)', 'serviceConnectionFailed'],
+        ['a key fetch cannot put in a header', "Cannot convert argument to a ByteString because the character at index 7 has a value of 8226", 'serviceKeyMasked'],
+    ])('refuses %s and takes the install back', async (_, error, code) => {
+        vi.mocked(getMcpServerStatuses).mockResolvedValue([{ name: 'buffer', status: 'error', transport: 'http', toolCount: 0, error }])
+
+        await expect(installService('agent', 'buffer', KEY)).rejects.toMatchObject({ code, params: { name: 'Buffer' } })
+        expect(upsertRegistryEntry).toHaveBeenLastCalledWith({}, 'engine-agent', 'buffer', expect.objectContaining({ status: 'needs_config', mcpServers: [], envKeys: [] }))
+    })
+
+    it('refuses a masked key before it is stored or dialed', async () => {
+        await expect(installService('agent', 'buffer', { BUFFER_KEY: '••••••••abcd' })).rejects.toMatchObject({ code: 'serviceKeyMasked', params: { name: 'Buffer' } })
+        expect(compileService).not.toHaveBeenCalled()
+        expect(getMcpServerStatuses).not.toHaveBeenCalled()
+    })
+
+    it.each([
+        ['does not answer in time', 'no answer within 15s'],
+        ['answers 503', 'Streamable HTTP error: Error POSTing to endpoint: Service Unavailable (HTTP 503)'],
+        ['rate-limits the test', 'Streamable HTTP error: Error POSTing to endpoint: Too Many Requests (HTTP 429)'],
+        ['sits behind a Cloudflare that cannot reach it', 'Streamable HTTP error: Error POSTing to endpoint: error code: 522 (HTTP 522)'],
+        ['cannot be reached at its own address', 'fetch failed (ENOTFOUND)'],
+    ])('keeps the key when the app %s: an outage says nothing about the key', async (_, error) => {
+        vi.mocked(getMcpServerStatuses).mockResolvedValue([{ name: 'buffer', status: 'error', transport: 'http', toolCount: 0, error }])
+
+        await expect(installService('agent', 'buffer', KEY)).resolves.toMatchObject({ status: 'installed', test: { outcome: 'outage' } })
         expect(decompileService).not.toHaveBeenCalled()
     })
 
     type Statuses = () => ReturnType<typeof getMcpServerStatuses>
     it.each<[string, Statuses]>([
-        ['a server in error', async () => [{ name: 'buffer', status: 'error', transport: 'http', toolCount: 0, error: 'no answer within 15s' }]],
         ['an engine without the status route', async () => null],
         ['an engine that does not answer', async () => Promise.reject(new Error('fetch failed'))],
-    ])('keeps the install on %s: only a refusal of the key blocks it', async (_, statuses) => {
+    ])('keeps the install untested on %s', async (_, statuses) => {
         vi.mocked(getMcpServerStatuses).mockImplementation(statuses)
 
-        await expect(installService('agent', 'buffer', KEY)).resolves.toMatchObject({ status: 'installed' })
+        const result = await installService('agent', 'buffer', KEY)
+        expect(result).toMatchObject({ status: 'installed' })
+        expect(result).not.toHaveProperty('test')
         expect(decompileService).not.toHaveBeenCalled()
     })
 

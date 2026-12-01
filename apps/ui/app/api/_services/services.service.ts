@@ -16,7 +16,8 @@ import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
 import { assertCanChangeItem, canChangeItem, lendVaultEntry, rethrowConflict, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import { getMcpServerStatuses, supportsVault } from '@/lib/engine/client'
-import { AppError } from '@/lib/i18n/action-error'
+import type { ConnectionTest } from '@/lib/services/connection-test'
+import { refuseMaskedKey, testConnection } from './connection-test.service'
 import type { EngineConnection } from '@/lib/engine/types'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { compileService, decompileService } from '@/lib/services/compiler'
@@ -485,6 +486,7 @@ export async function installService(
         else await markServiceNeedsConfig(agentId, key, chosenMethodId, actor, instance ? { instanceId: instance.instanceId, label: instance.label } : undefined)
         return { status: 'needs_config', key, slug: manifest.slug, name: manifest.name, authMethods: toAuthMethodSummaries(manifest), authMethodId: chosenMethodId, message: `${manifest.name} needs configuration. A form has been shown to the user — ask them to fill it in.` }
     }
+    if (method.kind === 'key') refuseMaskedKey(manifest.name, method.inputs.filter(input => input.secret).map(input => values[input.key]))
     const engine = async () => vault?.conn ?? (await resolveAgentTarget(agentId, 'manage', actor)).conn
     const checked = await checkFileCredentials(manifest, method, await checkShopifyCredentials(manifest.slug, method.id, values), engine)
 
@@ -493,7 +495,7 @@ export async function installService(
         : null
     const { toolNames, oauth, managed, composio, app } = intoVault ?? (await compileService(agentId, manifest, checked, method.id, actor, instance ?? undefined))
     const keyTyped = method.kind === 'key' && method.inputs.some(input => input.secret && checked[input.key]?.trim())
-    if (keyTyped) await refuseRejectedKey({ agentId, key, manifest, method, instance, freshAccount: Boolean(opts?.newInstance && usesInstances(manifest)), actor, vaultItem: intoVault?.item ?? null })
+    const test = keyTyped ? await testKeyedConnection({ agentId, key, manifest, method, instance, freshAccount: Boolean(opts?.newInstance && usesInstances(manifest)), actor, vaultItem: intoVault?.item ?? null }) : null
     if (oauth) {
         return { status: 'needs_auth', key, slug: manifest.slug, name: manifest.name, oauth, message: `${manifest.name} needs the user to sign in. A Connect button has been shown to them.` }
     }
@@ -510,7 +512,10 @@ export async function installService(
             return { status: 'needs_auth', key, slug: manifest.slug, name: manifest.name, app, message: `${manifest.name} needs the user to pick the account you act with. A picker has been shown to them.` }
         }
     }
-    return { status: 'installed', key, slug: manifest.slug, name: manifest.name, toolNames, message: `${manifest.name} installed. Its tools become available on your next turn.` }
+    if (test?.outcome === 'outage') {
+        return { status: 'installed', key, slug: manifest.slug, name: manifest.name, toolNames, test, message: `${manifest.name} installed with the key the user typed, but ${manifest.name} did not answer the connection test (down or slow). The key is kept: tell the user to try again in a minute if its tools fail.` }
+    }
+    return { status: 'installed', key, slug: manifest.slug, name: manifest.name, toolNames, ...(test ? { test } : {}), message: `${manifest.name} installed. Its tools become available on your next turn.` }
 }
 
 type KeyInstall = {
@@ -526,26 +531,35 @@ type KeyInstall = {
 }
 
 // An app refuses a wrong key only when it is called: dialed once here, so the person who typed it
-// hears it at once instead of the coworker at its first run. Only a refusal undoes the install: a
-// server down or slow says nothing about the key. A server the engine would have to start is left
-// alone, starting it proves nothing about the key and can take the whole probe deadline.
-async function refuseRejectedKey({ agentId, key, manifest, method, instance, freshAccount, actor, vaultItem }: KeyInstall): Promise<void> {
-    const remoteServers = method.mcpServers.filter(server => server.url).map(server => (instance ? instanceServerName(server.name, instance.instanceId) : server.name))
-    if (remoteServers.length === 0) return
+// hears it at once instead of the coworker at its first run. Anything but a pass or an outage undoes
+// the install. A server the engine would have to start is left alone, starting it proves nothing
+// about the key and can take the whole probe deadline.
+async function testKeyedConnection({ agentId, key, manifest, method, instance, freshAccount, actor, vaultItem }: KeyInstall): Promise<ConnectionTest | null> {
+    const servers = method.mcpServers.filter(server => server.url).map(server => ({ name: instance ? instanceServerName(server.name, instance.instanceId) : server.name, url: server.url }))
+    if (servers.length === 0) return null
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
-    const statuses = await getMcpServerStatuses(conn, engineAgentId, remoteServers).catch(() => null)
-    if (!statuses?.some(server => server.status === 'needs_auth')) return
-
-    if (vaultItem && freshAccount) {
-        await deleteVaultItem(conn, vaultItem.id)
-    } else if (vaultItem) {
-        await updateVaultItemEnv(conn, vaultItem.id, { remove: vaultItem.envKeys })
-        await patchVaultItem(conn, vaultItem.id, { status: 'needs_config', mcpServers: [], skills: [] })
-    } else {
-        await uninstallService(agentId, key, actor)
-        if (!freshAccount) await markServiceNeedsConfig(agentId, key, method.id, actor, instance ? { instanceId: instance.instanceId, label: instance.label } : undefined)
-    }
-    throw new AppError('serviceKeyRejected', { name: manifest.name })
+    return testConnection({
+        name: manifest.name,
+        custom: false,
+        servers,
+        probe: () =>
+            getMcpServerStatuses(
+                conn,
+                engineAgentId,
+                servers.map(server => server.name),
+            ),
+        undo: async () => {
+            if (vaultItem && freshAccount) {
+                await deleteVaultItem(conn, vaultItem.id)
+            } else if (vaultItem) {
+                await updateVaultItemEnv(conn, vaultItem.id, { remove: vaultItem.envKeys })
+                await patchVaultItem(conn, vaultItem.id, { status: 'needs_config', mcpServers: [], skills: [] })
+            } else {
+                await uninstallService(agentId, key, actor)
+                if (!freshAccount) await markServiceNeedsConfig(agentId, key, method.id, actor, instance ? { instanceId: instance.instanceId, label: instance.label } : undefined)
+            }
+        },
+    })
 }
 
 // `lend`: an account of the Vault the coworker borrows as it is. `joining`: `itemId` is an entry of the

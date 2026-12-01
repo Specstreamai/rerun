@@ -85,6 +85,7 @@ export function vaultConnectUrl(req: Request, member: { workspaceId: number; use
 }
 
 export function toInstallResultView(result: InstallResult, req: Request, ctx: WorkspaceContext, agentId: string): InstallResultView {
+    if (result.status === 'installed') return { status: 'installed', key: result.key, slug: result.slug, name: result.name, toolNames: result.toolNames, message: result.message }
     if (result.status !== 'needs_auth') return result
     return { status: 'needs_auth', key: result.key, slug: result.slug, name: result.name, message: result.message, pendingAuth: pendingAuthOf(result) ?? 'oauth', connectUrl: connectUrl(req, ctx, agentId, result.key) }
 }

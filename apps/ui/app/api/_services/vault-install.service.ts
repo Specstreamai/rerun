@@ -7,8 +7,9 @@ import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/acces
 import { appInfo } from '@/lib/apps/catalog'
 import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
-import { attachVaultItem, createVaultItem, getVaultItem, listVaultItems, updateVaultItemEnv } from '@/lib/engine/vault-client'
-import { appTarget, getMethod, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts } from '@/lib/services/manifest'
+import { attachVaultItem, createVaultItem, deleteVaultItem, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
+import { appTarget, getMethod, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
+import type { ConnectionTest } from '@/lib/services/connection-test'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { slugify } from '@/lib/slugify'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -21,9 +22,11 @@ import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
 import { loadManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
+import { refuseMaskedKey, testConnection } from './connection-test.service'
+import type { EngineConnection } from '@/lib/engine/types'
 
 export type VaultAddResult =
-    | { status: 'installed'; item: VaultItemSummary }
+    | { status: 'installed'; item: VaultItemSummary; test?: ConnectionTest }
     | { status: 'needs_config'; item: VaultItemSummary; authMethods: AuthMethodSummary[]; authMethodId: string }
     | { status: 'needs_auth'; item: VaultItemSummary; oauth?: OAuthTarget; managed?: ManagedTarget; composio?: ComposioTarget }
 
@@ -35,12 +38,37 @@ export type AddVaultServiceInput = {
     agentIds?: string[]
 }
 
-function resultOf(item: VaultItemSummary, manifestMethods: AuthMethodSummary[]): VaultAddResult {
+function resultOf(item: VaultItemSummary, manifestMethods: AuthMethodSummary[], test: ConnectionTest | null = null): VaultAddResult {
     if (item.status === 'needs_config') return { status: 'needs_config', item, authMethods: manifestMethods, authMethodId: item.authMethodId ?? '' }
     if (item.status === 'needs_auth' && item.oauth) return { status: 'needs_auth', item, oauth: item.oauth }
     if (item.status === 'needs_auth' && item.managed) return { status: 'needs_auth', item, managed: { provider: item.managed.provider, serverName: item.managed.serverName } }
     if (item.status === 'needs_auth' && item.composio) return { status: 'needs_auth', item, composio: { toolkit: item.composio.toolkit, serverName: item.composio.serverName } }
-    return { status: 'installed', item }
+    return { status: 'installed', item, ...(test ? { test } : {}) }
+}
+
+const typedKey = (method: AuthMethod, values: Record<string, string>) => method.kind === 'key' && method.inputs.some(input => input.secret && values[input.key]?.trim())
+
+// The key just stored in an entry, dialed with the entry's own variables before any coworker draws
+// on it. `undo` takes back what the call stored when the app refuses it.
+async function testVaultEntry(conn: EngineConnection, name: string, item: VaultItemSummary, custom: boolean, undo: () => Promise<void>): Promise<ConnectionTest | null> {
+    const servers = item.mcpServers.filter(server => server.url).map(server => ({ name: server.name, url: server.url }))
+    return testConnection({
+        name,
+        custom,
+        servers,
+        probe: () =>
+            getVaultItemMcpStatuses(
+                conn,
+                item.id,
+                servers.map(server => server.name),
+            ),
+        undo,
+    })
+}
+
+async function emptyVaultEntry(conn: EngineConnection, item: VaultItemSummary): Promise<void> {
+    await updateVaultItemEnv(conn, item.id, { remove: item.envKeys })
+    await patchVaultItem(conn, item.id, { status: 'needs_config', mcpServers: [], skills: [] })
 }
 
 // A catalog app added from the Vault itself: compiled once, signed in once, then attached to the
@@ -62,6 +90,8 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
     const values = input.values ?? {}
 
     let item: VaultItemSummary
+    let test: ConnectionTest | null = null
+    if (method.kind === 'key') refuseMaskedKey(manifest.name, method.inputs.filter(input => input.secret).map(input => values[input.key]))
     if (missingRequiredInputs(method, values).length > 0) {
         item = await createVaultItem(ctx.conn, {
             kind: 'service',
@@ -74,10 +104,15 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
         })
     } else {
         const checked = await checkFileCredentials(manifest, method, await checkShopifyCredentials(manifest.slug, method.id, values), async () => ctx.conn)
-        item = (await rethrowConflict(ctx, () => compileIntoVault({ conn: ctx.conn, manifest, values: checked, authMethodId: method.id, instance: instance ?? undefined, createdBy }))).item
+        const compiled = (await rethrowConflict(ctx, () => compileIntoVault({ conn: ctx.conn, manifest, values: checked, authMethodId: method.id, instance: instance ?? undefined, createdBy }))).item
+        item = compiled
+        if (typedKey(method, checked))
+            test = await testVaultEntry(ctx.conn, manifest.name, compiled, false, async () => {
+                await deleteVaultItem(ctx.conn, compiled.id)
+            })
     }
     for (const coworker of coworkers) item = await rethrowConflict(ctx, () => attachVaultItem(ctx.conn, item.id, coworker.engineAgentId))
-    return resultOf(item, toAuthMethodSummaries(manifest))
+    return resultOf(item, toAuthMethodSummaries(manifest), test)
 }
 
 // The install form of an entry submitted again: new values, another sign-in method. It changes the
@@ -92,10 +127,12 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
     const method = getMethod(manifest, authMethodId ?? current.authMethodId)
     if (!VAULT_METHOD_KINDS.has(method.kind)) throw new AccessDeniedError('vaultMethodUnsupported')
     if (missingRequiredInputs(method, values).length > 0) return { status: 'needs_config', item: current, authMethods: toAuthMethodSummaries(manifest), authMethodId: method.id }
+    if (method.kind === 'key') refuseMaskedKey(manifest.name, method.inputs.filter(input => input.secret).map(input => values[input.key]))
     const checked = await checkFileCredentials(manifest, method, await checkShopifyCredentials(manifest.slug, method.id, values), async () => ctx.conn)
     const instance = current.instanceId ? { key: `${current.slug}@${current.instanceId}`, instanceId: current.instanceId, label: current.label } : undefined
     const { item } = await rethrowConflict(ctx, () => compileIntoVault({ conn: ctx.conn, manifest, values: checked, authMethodId: method.id, instance, itemId }))
-    return resultOf(item, toAuthMethodSummaries(manifest))
+    const test = typedKey(method, checked) ? await testVaultEntry(ctx.conn, manifest.name, item, false, () => emptyVaultEntry(ctx.conn, item)) : null
+    return resultOf(item, toAuthMethodSummaries(manifest), test)
 }
 
 // `paidApp`: a paid app (LinkedIn Pro, WhatsApp Pro), connected in its own window rather than in the Vault's form.
@@ -233,6 +270,12 @@ function entryVariable(server: string, key: string): string {
 // its own is offered a browser sign-in. One that turns a call without a token away starts signed out,
 // so the Vault asks for that sign-in instead of calling it connected.
 export async function addVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promise<VaultItemSummary> {
+    return (await addTestedVaultMcp(input, actor)).item
+}
+
+// A remote server is dialed once created, unless it waits on a browser sign-in: an address nobody
+// answers at or a header it refuses takes the entry back, so nothing broken looks connected.
+export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promise<{ item: VaultItemSummary; test: ConnectionTest | null }> {
     const ctx = await vaultContext(actor)
     await assertCanAdd(ctx.actor)
     if (input.sharedWithAll) requireAdmin(ctx.actor)
@@ -255,10 +298,12 @@ export async function addVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promi
     const headers = toVariables(input.headers)
     const serverEnv = toVariables(input.env)
     const server = { name: serverName, ...(url ? { url, ...(input.transport ? { transport: input.transport } : {}) } : { command, args: input.args ?? [] }), headers, ...(Object.keys(serverEnv).length > 0 ? { env: serverEnv } : {}) }
+    // Only a header has to fit what fetch can send; a variable of a command may hold any character.
+    if (url) refuseMaskedKey(input.name, (input.headers ?? []).map(pair => pair.value))
     const signInUrl = url && Object.keys(headers).length === 0 ? url : null
     const signInFirst = signInUrl ? await asksForSignIn(signInUrl) : false
     const createdBy = signerIdOf(ctx.actor)
-    return rethrowConflict(ctx, () =>
+    const item = await rethrowConflict(ctx, () =>
         createVaultItem(ctx.conn, {
             kind: 'mcp',
             name: input.name,
@@ -271,4 +316,9 @@ export async function addVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promi
             createdBy,
         }),
     )
+    if (!url || signInFirst) return { item, test: null }
+    const test = await testVaultEntry(ctx.conn, input.name, item, true, async () => {
+        await deleteVaultItem(ctx.conn, item.id)
+    })
+    return { item, test }
 }

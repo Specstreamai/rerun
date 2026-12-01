@@ -1,5 +1,6 @@
 import type { PublishedAccessMode } from '@rerun/contracts'
 
+import type { ConnectionTest } from './connection-test'
 import type { InputDef, InstallOutcome } from './manifest'
 
 // Result shapes shared between the server service layer and the client renderers.
@@ -119,7 +120,7 @@ export type InstalledService = {
 export type ResetConnectionResult = { mode: 'auth'; oauth?: OAuthTarget; managed?: ManagedTarget; composio?: ComposioTarget; app?: AppTarget } | { mode: 'config'; authMethodId?: string }
 
 export type InstallResult =
-    | { status: 'installed'; key: string; slug: string; name: string; toolNames: string[]; message: string }
+    | { status: 'installed'; key: string; slug: string; name: string; toolNames: string[]; message: string; test?: ConnectionTest }
     | { status: 'needs_config'; key: string; slug: string; name: string; authMethods: AuthMethodSummary[]; authMethodId?: string; message: string }
     | { status: 'needs_auth'; key: string; slug: string; name: string; oauth?: OAuthTarget; managed?: ManagedTarget; composio?: ComposioTarget; app?: AppTarget; message: string }
 

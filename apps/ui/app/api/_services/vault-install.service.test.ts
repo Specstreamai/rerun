@@ -2,11 +2,11 @@ import { paidAppFlags } from '@rerun/cloud/apps.server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { EngineRequestError } from '@/lib/engine/client'
-import { createVaultItem, getVaultItem, listVaultItems, updateVaultItemEnv } from '@/lib/engine/vault-client'
+import { createVaultItem, deleteVaultItem, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { fetchPublic } from '@/lib/net/public-fetch'
-import { addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, saveSecretsToVault, vaultCatalog, vaultServerName } from './vault-install.service'
+import { addTestedVaultMcp, addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, saveSecretsToVault, vaultCatalog, vaultServerName } from './vault-install.service'
 import { loadManifest, toAuthMethodSummaries } from './services.service'
 import { assertManagesCoworker, shareVaultEntry } from './vault.service'
 
@@ -14,7 +14,7 @@ vi.mock('server-only', () => ({}))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectAll: vi.fn(), selectMany: vi.fn() }))
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlags: vi.fn() }))
-vi.mock('@/lib/engine/vault-client', () => ({ createVaultItem: vi.fn(async (_c: unknown, input: Record<string, unknown>) => ({ id: 'new', ...input })), attachVaultItem: vi.fn(), getVaultItem: vi.fn(), listVaultItems: vi.fn(), updateVaultItemEnv: vi.fn() }))
+vi.mock('@/lib/engine/vault-client', () => ({ createVaultItem: vi.fn(async (_c: unknown, input: Record<string, unknown>) => ({ id: 'new', ...input })), attachVaultItem: vi.fn(), getVaultItem: vi.fn(), listVaultItems: vi.fn(), updateVaultItemEnv: vi.fn(), patchVaultItem: vi.fn(), deleteVaultItem: vi.fn(), getVaultItemMcpStatuses: vi.fn(async () => null) }))
 vi.mock('./services.service', () => ({ loadManifest: vi.fn(), toAuthMethodSummaries: vi.fn() }))
 vi.mock('@/lib/net/public-fetch', () => ({ fetchPublic: vi.fn() }))
 vi.mock('./vault.service', async () => ({
@@ -30,7 +30,10 @@ vi.mock('./vault.service', async () => ({
     shareVaultEntry: vi.fn(async (id: string) => ({ id, sharedWithAll: true })),
 }))
 
-beforeEach(() => vi.clearAllMocks())
+beforeEach(() => {
+    vi.clearAllMocks()
+    vi.mocked(getVaultItemMcpStatuses).mockReset().mockResolvedValue(null)
+})
 
 const MCP_HEADERS = { 'x-rerun-key': '${RERUN_API_KEY}', 'x-rerun-agent': '${agent.id}' }
 
@@ -197,6 +200,56 @@ describe('addVaultService', () => {
     })
 })
 
+// RER-549: the Vault stored a key without ever dialing it, so a masked or refused one showed as connected.
+describe('a key added from the Vault is tested before it reads as connected', () => {
+    const BUFFER = serviceManifestSchema.parse({
+        slug: 'buffer',
+        name: 'Buffer',
+        inputs: [{ key: 'BUFFER_KEY', label: 'Buffer personal API key', type: 'password', secret: true, required: true }],
+        mcpServers: [{ name: 'buffer', transport: 'http', url: 'https://mcp.buffer.test/mcp', headers: { Authorization: 'Bearer ${input.BUFFER_KEY}' } }],
+    })
+    const status = (fields: Record<string, unknown>) => [{ name: 'buffer', transport: 'http', toolCount: 0, ...fields }] as never
+
+    beforeEach(() => {
+        vi.mocked(loadManifest).mockResolvedValue(BUFFER)
+        vi.mocked(toAuthMethodSummaries).mockReturnValue([])
+        vi.mocked(listVaultItems).mockResolvedValue([])
+    })
+
+    it('refuses a masked key before anything is stored', async () => {
+        await expect(addVaultService({ slug: 'buffer', values: { BUFFER_KEY: '••••••••abcd' } })).rejects.toMatchObject({ code: 'serviceKeyMasked', params: { name: 'Buffer' } })
+        expect(createVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('answers the tools a key that passes reaches', async () => {
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce(status({ status: 'connected', toolCount: 14 }))
+        await expect(addVaultService({ slug: 'buffer', values: { BUFFER_KEY: 'good' } })).resolves.toMatchObject({ status: 'installed', test: { outcome: 'passed', host: 'mcp.buffer.test', toolCount: 14 } })
+        expect(getVaultItemMcpStatuses).toHaveBeenCalledWith({}, 'new', ['buffer'])
+    })
+
+    it('deletes the entry it just added when the app refuses the key', async () => {
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce(status({ status: 'needs_auth', error: 'Unauthorized (HTTP 401)' }))
+        await expect(addVaultService({ slug: 'buffer', values: { BUFFER_KEY: 'wrong' }, agentIds: ['alice'] })).rejects.toMatchObject({ code: 'serviceKeyRejected' })
+        expect(deleteVaultItem).toHaveBeenCalledWith({}, 'new')
+    })
+
+    it('keeps the key through an outage of the app', async () => {
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce(status({ status: 'error', error: 'no answer within 15s' }))
+        await expect(addVaultService({ slug: 'buffer', values: { BUFFER_KEY: 'good' } })).resolves.toMatchObject({ status: 'installed', test: { outcome: 'outage' } })
+        expect(deleteVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('empties an entry configured again with a key the app refuses, instead of leaving a second one', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'buffer-1', kind: 'service', slug: 'buffer', authMethodId: 'default', envKeys: [] } as never)
+        vi.mocked(createVaultItem).mockClear()
+        vi.mocked(patchVaultItem).mockResolvedValueOnce({ id: 'buffer-1', kind: 'service', slug: 'buffer', envKeys: ['RERUN_SVC_BUFFER_BUFFER_KEY'], mcpServers: [{ name: 'buffer', url: 'https://mcp.buffer.test/mcp' }], agentIds: [], sharedWithAll: false } as never)
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce(status({ status: 'error', error: 'Streamable HTTP error: forbidden (HTTP 403)' }))
+        await expect(reconfigureVaultService('buffer-1', { BUFFER_KEY: 'no-scope' }, undefined)).rejects.toMatchObject({ code: 'serviceKeyForbidden' })
+        expect(patchVaultItem).toHaveBeenLastCalledWith({}, 'buffer-1', { status: 'needs_config', mcpServers: [], skills: [] })
+        expect(createVaultItem).not.toHaveBeenCalled()
+    })
+})
+
 describe('addVaultService, for an app that signs in through Composio', () => {
     const gmail = serviceManifestSchema.parse(GMAIL.manifest)
 
@@ -297,6 +350,30 @@ describe('addVaultMcp', () => {
         await expect(addVaultMcp({ name: 'x' })).rejects.toMatchObject({ code: 'vaultMcpTarget' })
         await expect(addVaultMcp({ name: 'x', url: 'https://a.test', command: 'npx' })).rejects.toMatchObject({ code: 'vaultMcpTarget' })
         expect(createVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('takes back a server nobody answers at, naming its address', async () => {
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'acme-crm', status: 'error', transport: 'http', toolCount: 0, error: 'fetch failed (ENOTFOUND)' }])
+        await expect(addVaultMcp({ name: 'Acme CRM', url: 'https://mcp.acme-crm.test/sse', headers: [{ name: 'Authorization', value: 'Bearer abc' }] })).rejects.toMatchObject({ code: 'serviceUnreachable', params: { name: 'Acme CRM', host: 'mcp.acme-crm.test' } })
+        expect(deleteVaultItem).toHaveBeenCalledWith({}, 'new')
+    })
+
+    it('answers the tools of a server that passes the test', async () => {
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'acme-crm', status: 'connected', transport: 'http', toolCount: 9 }])
+        await expect(addTestedVaultMcp({ name: 'Acme CRM', url: 'https://mcp.acme-crm.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer abc' }] })).resolves.toMatchObject({ test: { outcome: 'passed', host: 'mcp.acme-crm.test', toolCount: 9 } })
+    })
+
+    it('refuses a masked header before the entry exists, and never dials a server waiting on its sign-in', async () => {
+        await expect(addVaultMcp({ name: 'Acme CRM', url: 'https://mcp.acme-crm.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer ••••abcd' }] })).rejects.toMatchObject({ code: 'serviceKeyMasked' })
+        expect(createVaultItem).not.toHaveBeenCalled()
+        vi.mocked(fetchPublic).mockResolvedValueOnce(new Response(null, { status: 401 }))
+        await addVaultMcp({ name: 'Canva', url: 'https://api.canva.com/connect/v1/mcp' })
+        expect(getVaultItemMcpStatuses).not.toHaveBeenCalled()
+    })
+
+    it('takes any character in a variable of a command, which never travels in a header', async () => {
+        await addVaultMcp({ name: 'Local DB', command: 'npx', args: ['db-mcp'], env: [{ name: 'DB_PASSWORD', value: 'mot€passe-数据库' }] })
+        expect(createVaultItem).toHaveBeenCalledWith({}, expect.objectContaining({ kind: 'mcp', env: { VAULT_LOCAL_DB_DB_PASSWORD: 'mot€passe-数据库' } }))
     })
 
     it('names a server after the entry, within what a server name may hold', () => {
