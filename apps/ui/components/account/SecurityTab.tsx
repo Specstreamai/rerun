@@ -16,10 +16,12 @@ import {
 import type { ActionResult } from '@/app/api/_actions/space.actions'
 import { SecurityPanel } from '@/components/account/SecurityPanel'
 import { AuthenticatorAppStep, BackupCodesStep, PasskeyNameStep } from '@/components/account/SecuritySteps'
+import { useAccountSubPage } from '@/components/account/account-sub-page'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useErrorText } from '@/hooks/useErrorText'
 import { desktopShell } from '@/lib/desktop-shell/client'
+import { KeyIcon, ShieldCheckIcon, Smartphone } from '@/lib/icons'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { isWhiteLabel } from '@rerun/contracts'
@@ -239,10 +241,20 @@ export function SecurityTab() {
         URL.revokeObjectURL(link.href)
     }
 
+    useAccountSubPage(
+        step.kind === 'app'
+            ? { key: 'app', icon: Smartphone, title: t('setup.app.title'), onBack: () => void leaveAppSetup() }
+            : step.kind === 'codes'
+              ? { key: 'codes', icon: ShieldCheckIcon, title: t('setup.codes.title'), onBack: () => void backToList() }
+              : step.kind === 'name'
+                ? { key: `name-${step.passkeyId}`, icon: KeyIcon, title: step.renaming ? t('setup.passkey.renameTitle') : t('setup.passkey.title'), onBack: () => void leavePasskeyName() }
+                : null
+    )
+
     if (step.kind === 'app') {
         return (
             <PanelSteps stepKey="app" depth={1}>
-                <AuthenticatorAppStep qrCode={step.qrCode} secret={step.secret} onConfirm={confirmApp} onCopyKey={() => void copy(step.secret, t('setup.app.keyCopied'))} onBack={() => void leaveAppSetup()} />
+                <AuthenticatorAppStep qrCode={step.qrCode} secret={step.secret} onConfirm={confirmApp} onCopyKey={() => void copy(step.secret, t('setup.app.keyCopied'))} />
             </PanelSteps>
         )
     }
@@ -258,7 +270,7 @@ export function SecurityTab() {
     if (step.kind === 'name') {
         return (
             <PanelSteps stepKey={`name-${step.passkeyId}`} depth={1}>
-                <PasskeyNameStep initialName={step.name} renaming={step.renaming} onSave={savePasskeyName} onBack={() => void leavePasskeyName()} />
+                <PasskeyNameStep initialName={step.name} renaming={step.renaming} onSave={savePasskeyName} />
             </PanelSteps>
         )
     }

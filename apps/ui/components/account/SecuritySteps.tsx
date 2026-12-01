@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
-import { PanelEditorBody, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
+import { PanelEditorBody, PanelEditorShell } from '@/components/ui/panel-editor'
 import { PASSKEY_NAME_MAX } from '@/lib/auth/two-step/record'
 import { CopyIcon, DownloadIcon, KeyIcon } from '@/lib/icons'
 import { REGEXP_ONLY_DIGITS } from 'input-otp'
@@ -13,11 +13,11 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 
 const CODE_LENGTH = 6
 
-// The drill-in every step of the Security tab opens on, with its way back to the list.
-function Step({ title, onBack, children }: { title: string; onBack: () => void; children: ReactNode }) {
+// The body every step of the Security tab opens on. Its title and its way back are in the dialog's
+// header (useAccountSubPage).
+function Step({ children }: { children: ReactNode }) {
     return (
         <PanelEditorShell>
-            <PanelEditorHeader title={title} onBack={onBack} />
             <PanelEditorBody>
                 <div className="mx-auto w-full max-w-sm py-4">{children}</div>
             </PanelEditorBody>
@@ -30,7 +30,7 @@ function groupedKey(secret: string): string {
     return secret.replace(/(.{4})/g, '$1 ').trim()
 }
 
-export function AuthenticatorAppStep({ qrCode, secret, onConfirm, onCopyKey, onBack }: { qrCode: string; secret: string; onConfirm: (code: string) => Promise<boolean>; onCopyKey: () => void; onBack: () => void }) {
+export function AuthenticatorAppStep({ qrCode, secret, onConfirm, onCopyKey }: { qrCode: string; secret: string; onConfirm: (code: string) => Promise<boolean>; onCopyKey: () => void }) {
     const t = useTranslations('account.security.setup.app')
     const [code, setCode] = useState('')
     const [wrong, setWrong] = useState(false)
@@ -45,7 +45,7 @@ export function AuthenticatorAppStep({ qrCode, secret, onConfirm, onCopyKey, onB
     }
 
     return (
-        <Step title={t('title')} onBack={onBack}>
+        <Step>
             <div className="space-y-5">
                 <div className="flex flex-col items-center gap-3">
                     {/* Supabase hands the QR code over as an SVG document, drawn black on white. */}
@@ -96,7 +96,7 @@ export function AuthenticatorAppStep({ qrCode, secret, onConfirm, onCopyKey, onB
 export function BackupCodesStep({ codes, onCopy, onDownload, onDone }: { codes: string[]; onCopy: () => void; onDownload: () => void; onDone: () => void }) {
     const t = useTranslations('account.security.setup.codes')
     return (
-        <Step title={t('title')} onBack={onDone}>
+        <Step>
             <div className="space-y-4">
                 <p className="text-sm text-muted-foreground">{t('intro')}</p>
                 <div className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-lg border border-border bg-muted/40 p-4 font-mono text-sm">
@@ -120,7 +120,7 @@ export function BackupCodesStep({ codes, onCopy, onDownload, onDone }: { codes: 
     )
 }
 
-export function PasskeyNameStep({ initialName, renaming, onSave, onBack }: { initialName: string; renaming: boolean; onSave: (name: string) => Promise<void>; onBack: () => void }) {
+export function PasskeyNameStep({ initialName, renaming, onSave }: { initialName: string; renaming: boolean; onSave: (name: string) => Promise<void> }) {
     const t = useTranslations('account.security.setup.passkey')
     const [name, setName] = useState(initialName)
     const [busy, setBusy] = useState(false)
@@ -137,7 +137,7 @@ export function PasskeyNameStep({ initialName, renaming, onSave, onBack }: { ini
     }
 
     return (
-        <Step title={renaming ? t('renameTitle') : t('title')} onBack={onBack}>
+        <Step>
             <form onSubmit={save} className="space-y-4">
                 {!renaming && (
                     <div className="flex flex-col items-center gap-2 py-2 text-center">
