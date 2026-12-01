@@ -3,7 +3,6 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { probeCustomEndpointAction } from '@/app/api/_actions/workspace-connection.actions'
 import { NoPlanNotice } from '@/components/connections/NoPlanNotice'
-import { ProviderHeader } from '@/components/connections/SourceBits'
 import { CustomPresetPicker } from '@/components/connections/custom/CustomPresetPicker'
 import { isHttpUrl, presetsFor, probeProblemMessage } from '@/components/connections/custom/custom-endpoint'
 import { Button } from '@/components/ui/button'
@@ -21,7 +20,6 @@ type CreateConnectionResult = { success: true; connection: BoxConnection } | { s
 type Probe = typeof probeCustomEndpointAction
 
 type AddCustomProviderPageProps = {
-    onBack: () => void
     // The machine's probe; the lab hands in a scripted one.
     probe?: Probe
     onCreate: (params: CreateBoxConnectionInput) => Promise<CreateConnectionResult>
@@ -32,7 +30,7 @@ type AddCustomProviderPageProps = {
 
 // Name, address, key: the machine asks the server which models it serves before the connection
 // exists, so a typo in the address is caught here rather than on the first run.
-export function AddCustomProviderPage({ onBack, probe = probeCustomEndpointAction, onCreate, onOpen, takenNames, willBecomeBoxDefault }: AddCustomProviderPageProps) {
+export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCreate, onOpen, takenNames, willBecomeBoxDefault }: AddCustomProviderPageProps) {
     const t = useTranslations('connections')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
@@ -94,7 +92,6 @@ export function AddCustomProviderPage({ onBack, probe = probeCustomEndpointActio
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <ProviderHeader provider="custom" onBack={onBack} />
             <PanelScroller className="space-y-4 p-4">
                 <CustomPresetPicker id={`${id}-server`} presets={presets} selected={preset?.id ?? null} onPick={pick} />
                 <Input id={`${id}-name`} label={t('name.label')} value={name} onChange={e => setName(e.target.value)} helperText={t('name.helper')} className="h-8" />

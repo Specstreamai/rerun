@@ -115,3 +115,8 @@ export function ProviderIcon({ provider, className = 'size-3.5' }: { provider?: 
     const Icon = PROVIDER_ICONS[provider] ?? ServerIcon
     return <Icon className={className} />
 }
+
+// The same logo as a glyph, for a tile that draws its own box (`Icon`).
+export function providerGlyph(provider: string): (p: IconProps) => JSX.Element {
+    return PROVIDER_ICONS[provider] ?? ServerIcon
+}

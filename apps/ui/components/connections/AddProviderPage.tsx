@@ -4,7 +4,6 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { NoPlanNotice } from '@/components/connections/NoPlanNotice'
 import { nameStep } from '@/components/connections/plan-connect/NameStep'
 import { PlanConnect } from '@/components/connections/plan-connect/PlanConnect'
-import { ProviderHeader } from '@/components/connections/SourceBits'
 import { CredentialGuide } from '@/components/services/CredentialGuide'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -19,7 +18,6 @@ type CreateConnectionResult = { success: true; connection: BoxConnection } | { s
 
 type AddProviderPageProps = {
     provider: AddableProvider
-    onBack: () => void
     onCreate: (params: CreateBoxConnectionInput) => Promise<CreateConnectionResult>
     onOpen: (connectionId: string) => void
     onRename: (connectionId: string, name: string) => Promise<{ success: boolean; error?: string }>
@@ -33,7 +31,7 @@ type AddProviderPageProps = {
 // Name the connection, hand it a credential. The name is what the model picker shows, so it is the
 // difference between "Claude" twice and "Claude Clement" / "Claude Theo". A plan is named last, once
 // signed in: the connection is created under the suggested name and renamed on Done.
-export function AddProviderPage({ provider, onBack, onCreate, onOpen, onRename, onSignedIn, takenNames, willBecomeBoxDefault }: AddProviderPageProps) {
+export function AddProviderPage({ provider, onCreate, onOpen, onRename, onSignedIn, takenNames, willBecomeBoxDefault }: AddProviderPageProps) {
     const t = useTranslations('connections')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
@@ -91,7 +89,6 @@ export function AddProviderPage({ provider, onBack, onCreate, onOpen, onRename, 
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <ProviderHeader provider={provider} onBack={onBack} />
             <PanelScroller className="space-y-4 p-4">
                 {/* The two plans create the connection from inside their own flow, the moment the token lands,
                     and Done in the last step opens it. */}

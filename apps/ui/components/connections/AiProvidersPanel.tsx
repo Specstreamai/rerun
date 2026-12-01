@@ -9,8 +9,11 @@ import { ConnectionDetail } from '@/components/connections/ConnectionDetail'
 import { DefaultModelPicker } from '@/components/connections/DefaultModelPicker'
 import { NoPlanNotice, useClaudePlanOffered, useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
 import { ProviderPicker } from '@/components/connections/ProviderPicker'
-import { CreditMeter, PlanLimitMeter, SourceAvatar, SourceStatus } from '@/components/connections/SourceBits'
+import { CreditMeter, PlanLimitMeter, SourceAvatar, SourceStatus, SourceSubtitle } from '@/components/connections/SourceBits'
+import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
+import { EditableName } from '@/components/ui/editable-name'
+import { Icon } from '@/components/ui/icon'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
@@ -40,9 +43,9 @@ import {
     type RerunCredit,
     type SourceKind,
 } from '@/lib/engine/ai-sources'
-import { ProviderIcon } from '@/lib/engine/provider-icons'
+import { ProviderIcon, providerGlyph } from '@/lib/engine/provider-icons'
 import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/types'
-import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from '@/lib/icons'
+import { ChevronDownIcon, ChevronRightIcon, PlusIcon, Settings2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { RERUN_CONNECTION_ID } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
@@ -62,7 +65,8 @@ type ConnectionsPage = { kind: 'list' } | { kind: 'add'; provider: AddableProvid
 export type InitialConnection = { connectionId: string; reconnect: boolean }
 
 // The workspace's AI providers: the default model on top, then every source its agents run on,
-// grouped by how it is paid for. Opening a source or adding one drills down into the panel.
+// grouped by how it is paid for. Opening a source or adding one drills down into the panel, and the
+// dialog's header follows: it goes back, and shows the page's icon, title and description.
 export function AiProvidersPanel({
     initialConnection,
     onInitialConnectionConsumed,
@@ -77,6 +81,7 @@ export function AiProvidersPanel({
     onInitialAddProviderConsumed?: () => void
 }) {
     const t = useTranslations('connections')
+    const tDialog = useTranslations('dialogs.aiProviders')
     const locale = useLocale()
     const errorText = useErrorText()
     const { connections, boxDefault, backups, opencodeOffered, customOffered, grokOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups } = useWorkspaceConnections({ revalidate: true })
@@ -118,6 +123,31 @@ export function AiProvidersPanel({
     const signedInFromPage = useCallback((connectionId: string) => signedIn(connectionId, 'grok', 'add_provider'), [signedIn])
     const signedInAgain = useCallback(async (connectionId: string) => ({ success: (await signedIn(connectionId, 'grok', 'reconnect')) !== null }), [signedIn])
 
+    const renameFromHeader = (connectionId: string, name: string) =>
+        void rename(connectionId, name).then(result => {
+            if (!result.success) toast.error(errorText(result, t('errors.saveFailed')))
+        })
+
+    const depth = stepKey === 'list' ? 0 : 1
+    const subPage = { onBack: back, backLabel: tDialog('title') }
+    const header =
+        page.kind === 'add'
+            ? { ...subPage, icon: <Icon size="md" icon={providerGlyph(page.provider)} />, title: providerPitch(page.provider, t).title, description: providerPitch(page.provider, t).hint }
+            : selected
+              ? {
+                    ...subPage,
+                    icon: <Icon size="md" icon={providerGlyph(selected.provider)} />,
+                    title:
+                        selected.id === RERUN_CONNECTION_ID || readOnlyReason ? (
+                            selected.name
+                        ) : (
+                            <EditableName name={selected.name} onRename={name => renameFromHeader(selected.id, name)} className="text-base leading-snug" inputClassName="h-[1.375rem] rounded-md px-1.5 py-0 text-base md:text-base" />
+                        ),
+                    description: <SourceSubtitle source={selected} credit={credit} />,
+                    actions: <SourceStatus source={selected} credit={credit} />,
+                }
+              : { icon: Settings2Icon, title: tDialog('title'), description: tDialog('description') }
+
     const pickDefault = (pick: BoxDefault) =>
         void setDefault(pick).then(result => {
             if (!result.success) toast.error(errorText(result, t('errors.defaultFailed')))
@@ -134,11 +164,13 @@ export function AiProvidersPanel({
     const taken = new Set(connections.map(c => c.provider))
 
     return (
-        <PanelSteps stepKey={stepKey} depth={stepKey === 'list' ? 0 : 1}>
+        <>
+        <DialogHeaderBar {...header} page={{ key: stepKey, depth }} />
+        <PanelSteps stepKey={stepKey} depth={depth}>
             {page.kind === 'add' && page.provider === 'custom' ? (
-                <AddCustomProviderPage onBack={back} onCreate={createFromPage} onOpen={open} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
+                <AddCustomProviderPage onCreate={createFromPage} onOpen={open} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
             ) : page.kind === 'add' ? (
-                <AddProviderPage key={page.provider} provider={page.provider} onBack={back} onCreate={createFromPage} onOpen={open} onRename={rename} onSignedIn={signedInFromPage} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
+                <AddProviderPage key={page.provider} provider={page.provider} onCreate={createFromPage} onOpen={open} onRename={rename} onSignedIn={signedInFromPage} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
             ) : selected ? (
                 <ConnectionDetail
                     connection={selected}
@@ -207,6 +239,7 @@ export function AiProvidersPanel({
                 </PanelScroller>
             )}
         </PanelSteps>
+        </>
     )
 }
 

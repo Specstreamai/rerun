@@ -1,19 +1,15 @@
 'use client'
 
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import { Settings2Icon } from '@/lib/icons'
 import { AiProvidersPanel, type InitialConnection } from '@/components/connections/AiProvidersPanel'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog } from '@/components/ui/dialog'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import type { Provider } from '@rerun/contracts'
-import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
 // Provider credentials belong to the workspace, not to a Box: one machine runs every agent on the
 // board, and it reads them from a single folder of its data dir.
 export function AiProvidersDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-    const t = useTranslations('dialogs.aiProviders')
     const focus = useWorkspaceSettingsStore(s => s.focus)
     const clearFocus = useWorkspaceSettingsStore(s => s.clearFocus)
     // The signal is cleared as soon as it is read, but the panel it asks for only mounts on the
@@ -33,8 +29,6 @@ export function AiProvidersDialog({ open, onOpenChange }: { open: boolean; onOpe
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <PanelDialogContent className="sm:h-[min(48rem,90dvh)] sm:max-w-2xl">
-                <DialogHeaderBar icon={Settings2Icon} title={t('title')} description={t('description')} />
-
                 <div className="flex min-h-0 flex-1 flex-col">
                     <AiProvidersPanel
                         initialConnection={initialConnection}

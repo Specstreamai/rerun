@@ -1,12 +1,9 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
-import { EditableName } from '@/components/ui/editable-name'
 import { Progress } from '@/components/ui/progress'
-import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isRerunNotIncluded, isRerunPaused, planLimitTone, type AddableProvider, type RerunCredit } from '@/lib/engine/ai-sources'
+import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isRerunNotIncluded, isRerunPaused, planLimitTone, type RerunCredit } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection } from '@/lib/engine/types'
-import { ChevronLeftIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { RERUN_CONNECTION_ID, addableProviderSchema } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
@@ -68,16 +65,7 @@ export function PlanLimitMeter({ percent, label, className }: { percent: number;
     return <Progress value={percent} size="md" tone={planLimitTone(percent)} label={label} className={className} />
 }
 
-function BackButton({ onBack }: { onBack: () => void }) {
-    const t = useTranslations('connections')
-    return (
-        <Button aria-label={t('backToProviders')} variant="ghost" size="icon-sm" className="shrink-0" onClick={onBack}>
-            <ChevronLeftIcon className="size-4" />
-        </Button>
-    )
-}
-
-function SourceSubtitle({ source, credit }: { source: BoxConnection; credit: RerunCredit }) {
+export function SourceSubtitle({ source, credit }: { source: BoxConnection; credit: RerunCredit }) {
     const t = useTranslations('connections.subtitle')
     const tManaged = useTranslations('managed.credit')
     const { name: brandName } = useBrand()
@@ -87,33 +75,4 @@ function SourceSubtitle({ source, credit }: { source: BoxConnection; credit: Rer
     if (!provider.success) return source.provider
     const pitch = providerPitch(provider.data, tConnections)
     return sourceKind(source.provider) === 'plan' || source.provider === 'custom' ? pitch.title : t('apiKey', { provider: pitch.title })
-}
-
-export function DetailHeader({ source, credit, onBack, onRename }: { source: BoxConnection; credit: RerunCredit; onBack: () => void; onRename?: (name: string) => void }) {
-    return (
-        <div className="flex items-center gap-3 border-b px-3 py-2.5">
-            <BackButton onBack={onBack} />
-            <SourceAvatar provider={source.provider} size="sm" />
-            <div className="flex min-w-0 flex-1 flex-col">
-                {source.id === RERUN_CONNECTION_ID || !onRename ? <span className="truncate text-sm font-medium">{source.name}</span> : <EditableName name={source.name} onRename={onRename} />}
-                <span className="truncate text-[11px] text-muted-foreground"><SourceSubtitle source={source} credit={credit} /></span>
-            </div>
-            <SourceStatus source={source} credit={credit} />
-        </div>
-    )
-}
-
-export function ProviderHeader({ provider, onBack }: { provider: AddableProvider; onBack: () => void }) {
-    const t = useTranslations('connections')
-    const pitch = providerPitch(provider, t)
-    return (
-        <div className="flex items-center gap-3 border-b px-3 py-2.5">
-            <BackButton onBack={onBack} />
-            <SourceAvatar provider={provider} size="sm" />
-            <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-sm font-medium">{pitch.title}</span>
-                <span className="truncate text-[11px] text-muted-foreground">{pitch.hint}</span>
-            </div>
-        </div>
-    )
 }

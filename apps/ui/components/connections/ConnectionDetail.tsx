@@ -11,7 +11,6 @@ import { ModelBuckets } from '@/components/connections/ModelBuckets'
 import { OpencodeModels } from '@/components/connections/OpencodeModels'
 import { PlanConnect } from '@/components/connections/plan-connect/PlanConnect'
 import { PlanLimitsBlock } from '@/components/connections/PlanLimitsBlock'
-import { DetailHeader } from '@/components/connections/SourceBits'
 import { Button } from '@/components/ui/button'
 import { CreditsUsageBar } from '@rerun/cloud/billing.client'
 import { ContactManagerButton } from '@/components/brand/ContactManagerButton'
@@ -99,7 +98,6 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <DetailHeader source={connection} credit={credit} onBack={onBack} onRename={readOnlyReason ? undefined : name => void patch({ name })} />
             <PanelScroller className="p-4">
                 {/* `display: contents` drops the fieldset's own box, so the spacing has to live on it rather than on the scroller. */}
                 <fieldset disabled={!!readOnlyReason} className="contents space-y-5">

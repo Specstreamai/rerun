@@ -10,7 +10,23 @@ import { cn } from '@/lib/utils'
  * A name that turns into a field on click: Enter or leaving the field saves it, Escape gives up.
  * `allowEmpty` hands an emptied field back as '', for a name that falls back to a default.
  */
-export function EditableName({ name, onRename, label, maxLength, allowEmpty = false, className }: { name: string; onRename: (name: string) => void; label?: string; maxLength?: number; allowEmpty?: boolean; className?: string }) {
+export function EditableName({
+    name,
+    onRename,
+    label,
+    maxLength,
+    allowEmpty = false,
+    className,
+    inputClassName,
+}: {
+    name: string
+    onRename: (name: string) => void
+    label?: string
+    maxLength?: number
+    allowEmpty?: boolean
+    className?: string
+    inputClassName?: string
+}) {
     const [draft, setDraft] = useState<string | null>(null)
 
     if (draft !== null) {
@@ -35,7 +51,7 @@ export function EditableName({ name, onRename, label, maxLength, allowEmpty = fa
                         setDraft(null)
                     }
                 }}
-                className="h-7 text-sm"
+                className={cn('h-7 text-sm', inputClassName)}
             />
         )
     }
