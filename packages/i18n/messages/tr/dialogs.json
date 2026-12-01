@@ -64,7 +64,6 @@
         },
         "boxes": {
             "title": "{person} için Boxes",
-            "back": "Üyelere dön",
             "adminsSeeAll": "Yöneticiler her Box'a erişebilir",
             "sharedField": "Çalışma alanıyla paylaşılan Boxes",
             "sharedAll": "Herkese açık her Box'ı kullanır",
@@ -207,7 +206,6 @@
         },
         "add": {
             "title": "Kişi ekle",
-            "back": "Erişime dön",
             "peopleField": "Kişiler",
             "placeholder": "Ekip arkadaşlarını seçin",
             "search": "Ada veya e-postaya göre ara",

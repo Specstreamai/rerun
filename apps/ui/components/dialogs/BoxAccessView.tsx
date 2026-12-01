@@ -1,7 +1,7 @@
 'use client'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import { BoxIcon } from '@/lib/icons'
+import { BoxIcon, UserPlus } from '@/lib/icons'
 import type { AccessLevel, SpaceVisibility } from '@/app/api/_auth/access'
 import type { SpaceAccessCoworker, SpaceAccessView } from '@/app/api/_actions/space-access.actions'
 import { BoxAccessAddPeople } from '@/components/dialogs/BoxAccessAddPeople'
@@ -47,15 +47,20 @@ export function BoxAccessView({ boxName, loading, access, busy, profileOf, onVis
         else onVisibilityChange(next)
     }
 
+    const header =
+        page === 'add'
+            ? { icon: UserPlus, title: t('add.title'), description: boxName, onBack: () => setPage('list'), backLabel: t('title', { box: boxName }) }
+            : { icon: BoxIcon, title: t('title', { box: boxName }), description: t('description'), actions: access && <CoworkerAvatars coworkers={access.coworkers} /> }
+
     return (
         <>
-            <DialogHeaderBar icon={BoxIcon} title={t('title', { box: boxName })} description={t('description')} actions={access && <CoworkerAvatars coworkers={access.coworkers} />} />
+            <DialogHeaderBar {...header} page={{ key: page, depth: page === 'list' ? 0 : 1 }} />
 
             <PanelSteps stepKey={page} depth={page === 'list' ? 0 : 1}>
                 {loading || !access ? (
                     <BoxAccessSkeleton />
                 ) : page === 'add' ? (
-                    <BoxAccessAddPeople boxName={boxName} members={access.members} listedUserIds={listedUserIds} profileOf={profileOf} onBack={() => setPage('list')} onAdd={onAdd} />
+                    <BoxAccessAddPeople members={access.members} listedUserIds={listedUserIds} profileOf={profileOf} onBack={() => setPage('list')} onAdd={onAdd} />
                 ) : (
                     <PanelScroller className="space-y-6 p-4">
                         <Field label={t('visibilityField')} htmlFor="box-visibility">

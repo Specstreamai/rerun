@@ -4,9 +4,8 @@ import type { WorkspaceMember } from '@/app/api/_actions/members.actions'
 import type { MemberAccessView, MemberBoxAccess } from '@/app/api/_actions/space-access.actions'
 import type { BoxAccess } from '@/app/api/_auth/access'
 import type { BoxScope } from '@/app/api/_auth/box-scope'
-import { AccessDrillHeader } from '@/components/dialogs/AccessDrillHeader'
 import { OPTION_LIST_CLASS, OptionWithDescription, useAccessOptions } from '@/components/dialogs/AccessLevelOption'
-import { asIs, personLabel, useBoxAccessCopy } from '@/components/dialogs/access-person'
+import { personLabel, useBoxAccessCopy } from '@/components/dialogs/access-person'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -20,7 +19,6 @@ import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { AuthorProfile } from '@/lib/chat/message-author'
 import { ShieldCheckIcon } from '@/lib/icons'
-import { CardAvatar } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -33,14 +31,13 @@ export type MemberBoxesViewProps = {
     access: MemberAccessView | null
     viewerIsAdmin: boolean
     busy: boolean
-    onBack: () => void
     onScopeChange: (scope: BoxScope) => void
     onLevelChange: (box: MemberBoxAccess, level: BoxAccess) => void
     onRestrict: (box: MemberBoxAccess) => void
 }
 
 // Every Box seen from one person: the same rows as the Box access dialog, from the other side.
-export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, onBack, onScopeChange, onLevelChange, onRestrict }: MemberBoxesViewProps) {
+export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, onScopeChange, onLevelChange, onRestrict }: MemberBoxesViewProps) {
     const t = useTranslations('dialogs.members.boxes')
     const copy = useBoxAccessCopy()
     const { title } = personLabel(profile, member.email, copy.teammate)
@@ -51,13 +48,6 @@ export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, 
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <AccessDrillHeader
-                leading={<CardAvatar src={profile?.photo} fileUrl={asIs} name={title} className="size-8" />}
-                title={t('title', { person: title })}
-                hint={member.email ?? undefined}
-                backLabel={t('back')}
-                onBack={onBack}
-            />
             {!access ? (
                 <MemberBoxesSkeleton />
             ) : targetIsAdmin ? (

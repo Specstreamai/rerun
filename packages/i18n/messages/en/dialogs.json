@@ -154,7 +154,6 @@
         },
         "boxes": {
             "title": "Boxes of {person}",
-            "back": "Back to members",
             "adminsSeeAll": "Admins have access to every Box",
             "sharedField": "Boxes shared with the workspace",
             "sharedAll": "Uses every Box open to everyone",
@@ -297,7 +296,6 @@
         },
         "add": {
             "title": "Add people",
-            "back": "Back to access",
             "peopleField": "People",
             "placeholder": "Pick teammates",
             "search": "Search by name or email",

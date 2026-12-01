@@ -64,7 +64,6 @@
         },
         "boxes": {
             "title": "{person} 的 Boxes",
-            "back": "返回成員",
             "adminsSeeAll": "管理員可存取所有 Box",
             "sharedField": "與工作區共用的 Boxes",
             "sharedAll": "可使用所有對全體開放的 Box",
@@ -207,7 +206,6 @@
         },
         "add": {
             "title": "新增人員",
-            "back": "返回存取權",
             "peopleField": "人員",
             "placeholder": "選擇團隊成員",
             "search": "依名稱或電子郵件搜尋",

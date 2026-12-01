@@ -64,7 +64,6 @@
         },
         "boxes": {
             "title": "{person}의 Boxes",
-            "back": "멤버로 돌아가기",
             "adminsSeeAll": "관리자는 모든 Box에 접근할 수 있어요",
             "sharedField": "워크스페이스와 공유된 Boxes",
             "sharedAll": "모두에게 열린 모든 Box 사용",
@@ -207,7 +206,6 @@
         },
         "add": {
             "title": "사람 추가",
-            "back": "접근 권한으로 돌아가기",
             "peopleField": "사람",
             "placeholder": "팀원 선택",
             "search": "이름 또는 이메일로 검색",

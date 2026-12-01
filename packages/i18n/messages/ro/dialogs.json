@@ -64,7 +64,6 @@
         },
         "boxes": {
             "title": "Boxes pentru {person}",
-            "back": "Înapoi la membri",
             "adminsSeeAll": "Administratorii au acces la fiecare Box",
             "sharedField": "Boxes partajate cu spațiul de lucru",
             "sharedAll": "Folosește fiecare Box deschis tuturor",
@@ -207,7 +206,6 @@
         },
         "add": {
             "title": "Adăugați persoane",
-            "back": "Înapoi la acces",
             "peopleField": "Persoane",
             "placeholder": "Alegeți colegi",
             "search": "Căutați după nume sau e-mail",

@@ -64,7 +64,6 @@
         },
         "boxes": {
             "title": "Boxes de {person}",
-            "back": "Volver a miembros",
             "adminsSeeAll": "Los admins tienen acceso a todas las Box",
             "sharedField": "Boxes compartidas con el workspace",
             "sharedAll": "Usa cada Box abierta a todos",
@@ -207,7 +206,6 @@
         },
         "add": {
             "title": "Añadir personas",
-            "back": "Volver al acceso",
             "peopleField": "Personas",
             "placeholder": "Elige compañeros",
             "search": "Buscar por nombre o correo",

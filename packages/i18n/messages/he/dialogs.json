@@ -64,7 +64,6 @@
         },
         "boxes": {
             "title": "ה-Boxes של {person}",
-            "back": "חזרה לחברים",
             "adminsSeeAll": "למנהלים יש גישה לכל Box",
             "sharedField": "Boxes שמשותפים עם סביבת העבודה",
             "sharedAll": "משתמש בכל Box שפתוח לכולם",
@@ -207,7 +206,6 @@
         },
         "add": {
             "title": "להוסיף אנשים",
-            "back": "חזרה לגישה",
             "peopleField": "אנשים",
             "placeholder": "לבחור חברי צוות",
             "search": "לחפש לפי שם או אימייל",

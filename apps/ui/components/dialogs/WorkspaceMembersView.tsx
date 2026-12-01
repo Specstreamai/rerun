@@ -10,6 +10,7 @@ import type { BoxScope } from '@/app/api/_auth/box-scope'
 import { OPTION_LIST_CLASS, OptionWithDescription } from '@/components/dialogs/AccessLevelOption'
 import { CopyLine } from '@/components/dialogs/CopyLine'
 import { MemberBoxesView } from '@/components/dialogs/MemberBoxesView'
+import { asIs, personLabel, useBoxAccessCopy } from '@/components/dialogs/access-person'
 import { WorkspaceInviteRowView, WorkspaceMemberRow } from '@/components/dialogs/WorkspaceMemberRow'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
@@ -22,6 +23,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { AuthorProfile } from '@/lib/chat/message-author'
 import { Loader2Icon, UsersIcon } from '@/lib/icons'
 import type { WorkspaceRole } from '@/supabase/session/SessionProvider'
+import { CardAvatar } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -57,11 +59,23 @@ export type WorkspaceMembersViewProps = {
 export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
     const t = useTranslations('dialogs.members')
     const managed = isWhiteLabel(useBrand())
+    const copy = useBoxAccessCopy()
     const { opened, currentRole, busy, profileOf, onCloseMember, onScopeChange, onBoxLevelChange, onRestrictBox } = props
+    const openedProfile = opened ? profileOf(opened.member.userId) : null
+    const openedName = opened ? personLabel(openedProfile, opened.member.email, copy.teammate).title : ''
+    const header = opened
+        ? {
+              icon: <CardAvatar src={openedProfile?.photo} fileUrl={asIs} name={openedName} className="size-10" />,
+              title: t('boxes.title', { person: openedName }),
+              description: opened.member.email ?? undefined,
+              onBack: onCloseMember,
+              backLabel: t('title'),
+          }
+        : { icon: UsersIcon, title: t('title'), description: managed ? t('descriptionManaged') : t('description') }
 
     return (
         <>
-            <DialogHeaderBar icon={UsersIcon} title={t('title')} description={managed ? t('descriptionManaged') : t('description')} />
+            <DialogHeaderBar {...header} page={{ key: opened ? opened.member.userId : 'list', depth: opened ? 1 : 0 }} />
 
             <PanelSteps stepKey={opened ? opened.member.userId : 'list'} depth={opened ? 1 : 0}>
                 {opened ? (
@@ -71,7 +85,6 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
                         access={opened.access}
                         viewerIsAdmin={currentRole === 'admin'}
                         busy={busy}
-                        onBack={onCloseMember}
                         onScopeChange={scope => onScopeChange(opened.member, scope)}
                         onLevelChange={(box, level) => onBoxLevelChange(opened.member, box, level)}
                         onRestrict={box => onRestrictBox(opened.member, box)}

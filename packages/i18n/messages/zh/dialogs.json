@@ -64,7 +64,6 @@
         },
         "boxes": {
             "title": "{person} 的 Boxes",
-            "back": "返回成员",
             "adminsSeeAll": "管理员可以访问所有 Box",
             "sharedField": "与工作区共享的 Boxes",
             "sharedAll": "可使用所有对所有人开放的 Box",
@@ -207,7 +206,6 @@
         },
         "add": {
             "title": "添加人员",
-            "back": "返回访问权限",
             "peopleField": "人员",
             "placeholder": "选择队友",
             "search": "按姓名或邮箱搜索",
