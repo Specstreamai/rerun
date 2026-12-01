@@ -48,7 +48,8 @@ import { toolPayloadChars } from '../tools/payload.js'
 import { sentToolNames } from '../tools/mcp-search.js'
 import { mcpWireMiddleware } from '../tools/mcp-wire.js'
 import { prepareMcpServer } from '../tools/mcp.js'
-import { withPooledRelays } from '../tools/mcp-relay.js'
+import { serveRelaysOverHttp, withPooledRelays } from '../tools/mcp-relay.js'
+import { MCP_TOOL_CALL_OPTIONS } from '../tools/mcp-pool.js'
 import { HostBreaker } from '../tools/host-breaker.js'
 import { refreshBrand } from '../brand/brand.js'
 import { starterOf } from './run-starter.js'
@@ -310,6 +311,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const unstoredSwitches = [...(handover?.unstored ?? []), ...(handover ? [handover.change] : [])]
     let closeTools = async (): Promise<void> => {}
     let closeModel = async (): Promise<void> => {}
+    let closeRelays = async (): Promise<void> => {}
     let appendP: Promise<unknown> = Promise.resolve()
     let contextUsage: (() => ContextOccupancy | undefined) | undefined
     let quickReplies: (() => QuickRepliesCapture | undefined) | undefined
@@ -328,6 +330,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     // last. Every teardown path below funnels through this.
     const close = async (): Promise<void> => {
         await closeModel().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close model failed'))
+        await closeRelays().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close mcp relays failed'))
         await closeTools().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close tools failed'))
         if (provider === 'codex') {
             await syncCodexAuth(connection).catch(() => {})
@@ -603,9 +606,14 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         })
         // A check-in hands a CLI none of the servers it would start on its own: only the bridged tools.
         const preparedP = CLI_PROVIDERS.has(provider) && !readOnly ? Promise.all(agentMcpServers(agent).map(s => prepareMcpServer(agent.id, s, agent.env, agent.hubAgentId))) : Promise.resolve([])
-        // Claude reaches its servers through the engine's connections; Codex starts its own without
-        // holding up the model, so it keeps dialing them as declared.
-        const mcpServersP = provider === 'claude' ? preparedP.then(servers => withPooledRelays(agent, servers)) : preparedP
+        // Both CLIs reach their servers through the engine's connections, whose relay cuts and saves a
+        // long result (RER-587: Codex dialing them itself never saved one). Claude takes the relay in
+        // process, Codex over loopback HTTP, which closes with the run even when it ends before the
+        // servers are reached.
+        const relayedP = provider === 'claude' || provider === 'codex' ? preparedP.then(servers => withPooledRelays(agent, servers)) : preparedP
+        const httpRelaysP = provider === 'codex' ? relayedP.then(servers => serveRelaysOverHttp(servers, MCP_TOOL_CALL_OPTIONS)) : undefined
+        if (httpRelaysP) closeRelays = () => httpRelaysP.then(relays => relays.close(), () => {})
+        const mcpServersP = httpRelaysP ? httpRelaysP.then(relays => relays.servers) : relayedP
         cliAuthP = ensureCliAuth(provider, connection)
 
         void setAgentStatus(agent.id, 'busy').catch(err => logger.warn({ err: String(err), agent: agent.id }, 'setAgentStatus busy failed'))

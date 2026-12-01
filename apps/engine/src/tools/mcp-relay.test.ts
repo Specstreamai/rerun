@@ -19,7 +19,8 @@ vi.mock('./mcp-pool.js', async importOriginal => ({
 const { describe, expect, it } = await import('vitest')
 const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
 const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js')
-const { relayMcpServer, withPooledRelays } = await import('./mcp-relay.js')
+const { StreamableHTTPClientTransport } = await import('@modelcontextprotocol/sdk/client/streamableHttp.js')
+const { relayMcpServer, serveRelaysOverHttp, withPooledRelays } = await import('./mcp-relay.js')
 const { workspaceDir } = await import('../config/paths.js')
 const { TOOL_RESULT_CHAR_LIMIT } = await import('./builtin/tool-result-file.js')
 const { readFile } = await import('node:fs/promises')
@@ -189,5 +190,88 @@ describe('withPooledRelays', () => {
             { agentId: 'relay-agent', name: 'discord', cwd: workspaceDir('relay-agent') },
             { agentId: 'relay-agent', name: 'down', cwd: workspaceDir('relay-agent') },
         ])
+    })
+})
+
+// Codex takes no in-process server: it reaches the relay over loopback HTTP, where a long result has
+// to come out cut and saved exactly as the Claude relay leaves it (RER-587).
+describe('serveRelaysOverHttp', () => {
+    const MEGABYTE = 'x'.repeat(1_000_000)
+    const IMAGE = { type: 'image', data: 'aGk=', mimeType: 'image/png' }
+    const cloudflare: Relay = {
+        agentId: 'relay-agent',
+        name: 'cloudflare',
+        tools: [{ name: 'execute', inputSchema: { type: 'object' }, outputSchema: { type: 'object' as const } }],
+        call: async (_name, args) => {
+            if (args.fail) throw new Error('zone not found')
+            return { content: [{ type: 'text', text: MEGABYTE }, IMAGE], structuredContent: { zones: [MEGABYTE] } }
+        },
+    }
+    const declared = { name: 'cloudflare', transport: 'http' as const, url: 'https://mcp.cloudflare.com/mcp', args: [], env: {}, headers: {} }
+    const down = { name: 'down', url: 'https://down.example/mcp', args: [], env: {}, headers: {} }
+
+    async function httpClientOf(endpoint: { url: string; bearerToken: string }) {
+        const transport = new StreamableHTTPClientTransport(new URL(endpoint.url), { requestInit: { headers: { Authorization: `Bearer ${endpoint.bearerToken}` } } })
+        const client = new Client({ name: 'codex', version: '1.0.0' })
+        await client.connect(transport)
+        return client
+    }
+
+    it('serves each relayed server on 127.0.0.1 under its name, and leaves the others as declared', async () => {
+        const relays = await serveRelaysOverHttp([{ ...declared, relay: cloudflare }, down], { timeout: 1234 })
+        try {
+            expect(relays.servers[0]!.relayHttp?.url).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/cloudflare$/)
+            expect(relays.servers[1]).toEqual(down)
+            const client = await httpClientOf(relays.servers[0]!.relayHttp!)
+            expect((await client.listTools()).tools).toEqual([{ name: 'execute', inputSchema: { type: 'object' } }])
+            await client.close()
+        } finally {
+            await relays.close()
+        }
+    })
+
+    it('cuts a 1 MB result, saves it whole in the workspace, keeps the image, and reads a failed call as a tool error', async () => {
+        const relays = await serveRelaysOverHttp([{ ...declared, relay: cloudflare }], { timeout: 1234 })
+        try {
+            const client = await httpClientOf(relays.servers[0]!.relayHttp!)
+            const result = (await client.callTool({ name: 'execute', arguments: {} })) as { content: Array<{ type: string; text?: string }>; structuredContent?: unknown }
+            expect(result.structuredContent).toBeUndefined()
+            expect(result.content[1]).toEqual(IMAGE)
+            const text = result.content[0]!.text!
+            expect(text.length).toBeLessThan(TOOL_RESULT_CHAR_LIMIT + 1_000)
+            expect(text).toContain('mcp__cloudflare__execute')
+            const saved = /saved at (\S+\.txt)/.exec(text)![1]!
+            expect(await readFile(join(workspaceDir('relay-agent'), saved), 'utf8')).toBe(MEGABYTE)
+            expect(await client.callTool({ name: 'execute', arguments: { fail: true } })).toEqual({ isError: true, content: [{ type: 'text', text: 'zone not found' }] })
+            await client.close()
+        } finally {
+            await relays.close()
+        }
+    })
+
+    it('answers 401 without the token of the run, and nothing once the run is over', async () => {
+        const relays = await serveRelaysOverHttp([{ ...declared, relay: cloudflare }], { timeout: 1234 })
+        const { url } = relays.servers[0]!.relayHttp!
+        const post = (authorization?: string) =>
+            fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...(authorization ? { Authorization: authorization } : {}) }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) })
+        expect((await post()).status).toBe(401)
+        expect((await post('Bearer wrong')).status).toBe(401)
+        await relays.close()
+        await expect(post(`Bearer ${relays.servers[0]!.relayHttp!.bearerToken}`)).rejects.toThrow()
+    })
+
+    it('closes at the end of the run even while Codex still holds a stream open', async () => {
+        const relays = await serveRelaysOverHttp([{ ...declared, relay: cloudflare }], { timeout: 1234 })
+        const { url, bearerToken } = relays.servers[0]!.relayHttp!
+        const stream = await fetch(url, { headers: { Accept: 'text/event-stream', Authorization: `Bearer ${bearerToken}` } })
+        expect(stream.headers.get('content-type')).toBe('text/event-stream')
+        await relays.close()
+        await stream.body?.cancel().catch(() => {})
+    }, 2_000)
+
+    it('opens nothing when no server is relayed', async () => {
+        const relays = await serveRelaysOverHttp([down], { timeout: 1234 })
+        expect(relays.servers).toEqual([down])
+        await relays.close()
     })
 })

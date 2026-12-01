@@ -222,8 +222,11 @@ export function claudeMcpConfig(tools?: ToolSet, mcpServers: RunMcpServer[] = []
     return { mcpServers: servers, allowedTools }
 }
 
-// Codex has no SSE transport, so an SSE server is dropped rather than mangled into an http entry.
-function codexNativeMcpEntry(server: McpServer): CodexMcpServerConfig | null {
+// A server the engine relays is reached on the relay, which cuts and saves a long result the way the
+// Claude relay does. Codex has no SSE transport, so an SSE server it would dial itself is dropped
+// rather than mangled into an http entry.
+function codexMcpEntry(server: RunMcpServer): CodexMcpServerConfig | null {
+    if (server.relayHttp) return { transport: 'http', url: server.relayHttp.url, httpHeaders: { Authorization: `Bearer ${server.relayHttp.bearerToken}` } }
     const kind = resolveTransport(server)
     if (kind === 'stdio') return server.command ? { transport: 'stdio', command: server.command, args: server.args, env: server.env } : null
     if (kind === 'http' && server.url) return { transport: 'http', url: server.url, httpHeaders: server.headers }
@@ -244,12 +247,12 @@ function codexBridgedTools(tools: ToolSet): LocalTool[] {
     )
 }
 
-export function codexMcpConfig(tools?: ToolSet, mcpServers: McpServer[] = []): Record<string, CodexMcpServerConfig> {
+export function codexMcpConfig(tools?: ToolSet, mcpServers: RunMcpServer[] = []): Record<string, CodexMcpServerConfig> {
     const servers: Record<string, CodexMcpServerConfig> = {}
     const bridged = tools ? codexBridgedTools(tools) : []
     if (bridged.length) servers[BRIDGE_SERVER_NAME] = createSdkMcpServer({ name: BRIDGE_SERVER_NAME, tools: bridged })
     for (const server of mcpServers) {
-        const entry = codexNativeMcpEntry(server)
+        const entry = codexMcpEntry(server)
         if (!entry || server.name === BRIDGE_SERVER_NAME) continue
         servers[server.name] = entry
     }
@@ -375,7 +378,7 @@ function codexExecProvider(agent: LoadedAgent) {
 
 // The chat/run transport. Only the app-server emits real text deltas — exec returns the whole turn
 // as a single chunk, which would leave the chat blank for the length of an agentic loop.
-function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: McpServer[] = [], options: CliModelOptions = {}) {
+function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpServer[] = [], options: CliModelOptions = {}) {
     return createCodexAppServer({
         defaultSettings: {
             ...codexShared(agent),

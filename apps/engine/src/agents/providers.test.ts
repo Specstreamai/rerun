@@ -199,6 +199,17 @@ describe('codexMcpConfig', () => {
         expect(codexMcpConfig(undefined, [http]).api).toEqual({ transport: 'http', url: 'https://mcp.example.com', httpHeaders: { Authorization: 'Bearer t' } })
     })
 
+    // RER-587: Codex dialed the server itself, so a 75,000-character result was never cut nor saved.
+    it('points a server the engine relays at the relay, under its own name', () => {
+        const relayed = { ...server({ name: 'api', transport: 'http', url: 'https://mcp.example.com', headers: { Authorization: 'Bearer t' } }), relayHttp: { url: 'http://127.0.0.1:4100/api', bearerToken: 'k' } }
+        expect(codexMcpConfig(undefined, [relayed]).api).toEqual({ transport: 'http', url: 'http://127.0.0.1:4100/api', httpHeaders: { Authorization: 'Bearer k' } })
+    })
+
+    it('relays an sse server, which Codex could not dial', () => {
+        const relayed = { ...server({ name: 'stream', transport: 'sse', url: 'https://mcp.example.com/sse' }), relayHttp: { url: 'http://127.0.0.1:4100/stream', bearerToken: 'k' } }
+        expect(codexMcpConfig(undefined, [relayed]).stream).toEqual({ transport: 'http', url: 'http://127.0.0.1:4100/stream', httpHeaders: { Authorization: 'Bearer k' } })
+    })
+
     it('drops an sse server: Codex has no sse transport', () => {
         const sse = server({ name: 'stream', transport: 'sse', url: 'https://mcp.example.com/sse' })
         expect(codexMcpConfig(undefined, [sse])).toEqual({})

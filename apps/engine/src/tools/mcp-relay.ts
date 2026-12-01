@@ -1,4 +1,8 @@
+import { randomBytes } from 'node:crypto'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { McpServer as SdkMcpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { McpSdkServerConfigWithInstance } from 'ai-sdk-provider-claude-code'
@@ -6,10 +10,12 @@ import type { LoadedAgent, McpServer } from '../agents/types.js'
 import { acquireMcp, agentMcpSpawn, type PooledMcp } from './mcp-pool.js'
 import { mcpToolNameFor, modelReadyMcpTool, type McpCallResult, type McpTool } from './mcp.js'
 import { capToolResult, TOOL_RESULT_CHAR_LIMIT } from './builtin/tool-result-file.js'
+import { logger } from '../lib/logger.js'
 
 // A server the engine already holds a connection to, as the run hands it to a provider: the CLI is
 // given the relay in its place, the stored entry stays for the providers that dial it themselves.
-export type RunMcpServer = McpServer & { relay?: PooledMcp }
+// Codex takes no in-process server, so it reaches the relay over loopback HTTP (`relayHttp`).
+export type RunMcpServer = McpServer & { relay?: PooledMcp; relayHttp?: { url: string; bearerToken: string } }
 
 // An in-process server under the original name, so the CLI still sees `mcp__<server>__<tool>` and
 // nothing downstream (allowed tools, hooks, the chat) can tell. Every call is passed on to the pooled
@@ -17,6 +23,10 @@ export type RunMcpServer = McpServer & { relay?: PooledMcp }
 // hands the model a tool whose schema has a root `anyOf`, so the mail server's send_email,
 // reply_to_email and continue_email_thread answered "No such tool available".
 export function relayMcpServer(relay: PooledMcp, callOptions: RequestOptions): McpSdkServerConfigWithInstance {
+    return { type: 'sdk', name: relay.name, instance: relayServer(relay, callOptions) }
+}
+
+function relayServer(relay: PooledMcp, callOptions: RequestOptions): SdkMcpServer {
     const server = new SdkMcpServer({ name: relay.name, version: '1.0.0' }, { capabilities: { tools: {} } })
     const tools = relay.tools.map(tool => withoutOutputSchema(modelReadyMcpTool(relay.name, tool)))
     server.server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }))
@@ -28,7 +38,7 @@ export function relayMcpServer(relay: PooledMcp, callOptions: RequestOptions): M
             return { isError: true, content: [{ type: 'text' as const, text: error instanceof Error ? error.message : String(error) }] }
         }
     })
-    return { type: 'sdk', name: relay.name, instance: server }
+    return server
 }
 
 // A cut result goes out without its structured part, which would carry the whole of it again, so
@@ -50,6 +60,45 @@ async function capRelayedResult(agentId: string, toolName: string, result: McpCa
     if (text.length <= TOOL_RESULT_CHAR_LIMIT) return result
     const { structuredContent: _structuredContent, ...rest } = result
     return { ...rest, content: [{ type: 'text', text: await capToolResult(agentId, toolName, text) }, ...content.filter(part => part.type !== 'text')] } as McpCallResult
+}
+
+export type HttpRelays = { servers: RunMcpServer[]; close: () => Promise<void> }
+
+// The relays of one run on 127.0.0.1, one path per server, behind a token only this run knows. Each
+// request gets a fresh stateless server: Codex keeps no session with it, the pool keeps the connection.
+export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: RequestOptions): Promise<HttpRelays> {
+    const relays = new Map<string, PooledMcp>(servers.flatMap(server => (server.relay ? [[`/${encodeURIComponent(server.name)}`, server.relay] as const] : [])))
+    if (relays.size === 0) return { servers, close: async () => {} }
+    const bearerToken = randomBytes(32).toString('hex')
+    const httpServer = createServer((req, res) => {
+        const relay = relays.get(req.url?.split('?')[0] ?? '')
+        if (req.headers.authorization !== `Bearer ${bearerToken}`) return void res.writeHead(401).end()
+        if (!relay) return void res.writeHead(404).end()
+        const server = relayServer(relay, callOptions)
+        const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })
+        res.on('close', () => void Promise.all([transport.close(), server.close()]).catch(() => {}))
+        server
+            .connect(transport)
+            .then(() => transport.handleRequest(req, res))
+            .catch(error => {
+                logger.warn({ err: String(error), server: relay.name }, 'mcp relay: request failed')
+                if (!res.headersSent) res.writeHead(500).end()
+            })
+    })
+    await new Promise<void>((resolve, reject) => {
+        httpServer.once('error', reject)
+        httpServer.listen(0, '127.0.0.1', () => resolve())
+    })
+    const { port } = httpServer.address() as AddressInfo
+    return {
+        servers: servers.map(server => (server.relay ? { ...server, relayHttp: { url: `http://127.0.0.1:${port}/${encodeURIComponent(server.name)}`, bearerToken } } : server)),
+        // `close` alone waits on every connection still open: a stream Codex holds, a call in flight.
+        close: () =>
+            new Promise(resolve => {
+                httpServer.close(() => resolve())
+                httpServer.closeAllConnections()
+            }),
+    }
 }
 
 // Each server the pool can hold carries its relay; one it cannot reach stays as declared, and the CLI
