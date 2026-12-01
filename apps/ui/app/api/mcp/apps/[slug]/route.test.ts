@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
-import { runAction } from '@/lib/apps/linkup/client'
+import { LinkupError, runAction } from '@/lib/apps/linkup/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { POST } from './route'
@@ -272,5 +272,38 @@ describe('POST /api/mcp/apps/[slug] for a coworker that holds several accounts',
         expect(await refused(sendMessage({ account: 'Bea' }))).toContain('needs to be reconnected')
         await answer(sendMessage({ account: 'Jane' }))
         expect(runAction).toHaveBeenCalledWith('linkup-account-1', 'messages', expect.any(String), expect.anything())
+    })
+})
+
+describe('POST /api/mcp/apps/[slug] when Linkup says the account stopped working', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+    })
+
+    const sendMessage = () => rpc('tools/call', { name: 'send_message', arguments: { profile_url: 'https://www.linkedin.com/in/bob', message_text: 'Hi' } })
+    const signedOut = (supabase: ReturnType<typeof workspaceWithBoundAccount>) => supabase.writes('app_connections').filter(write => (write.payload as { status?: string }).status === 'needs_reconnect')
+
+    it('keeps the account through a connection Linkup is reopening, and says to try again', async () => {
+        const supabase = workspaceWithBoundAccount()
+        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        vi.mocked(runAction).mockRejectedValue(new LinkupError('ACCOUNT_INACTIVE', 'WhatsApp is not connected', 403, 'NOT_CONNECTED'))
+
+        const result = await answer(sendMessage())
+
+        expect(result.isError).toBe(true)
+        expect(JSON.parse(result.content[0].text).error).toContain('Try again in a few minutes')
+        expect(signedOut(supabase)).toEqual([])
+    })
+
+    it('signs the account out on any other ACCOUNT_INACTIVE', async () => {
+        const supabase = workspaceWithBoundAccount()
+        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        vi.mocked(runAction).mockRejectedValue(new LinkupError('ACCOUNT_INACTIVE', 'LinkedIn account is no longer connected', 403, 'LINKEDIN_SESSION_EXPIRED'))
+
+        const result = await answer(sendMessage())
+
+        expect(JSON.parse(result.content[0].text).error).toContain('was signed out')
+        expect(signedOut(supabase)).toEqual([expect.objectContaining({ payload: expect.objectContaining({ pause_reason: 'account_inactive' }) })])
     })
 })

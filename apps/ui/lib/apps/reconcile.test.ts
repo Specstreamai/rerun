@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { accountsToDelete, type ConnectionRef } from './reconcile'
+import { accountsToDelete, resumeCandidates, type ConnectionRef, type LinkupAccountRef } from './reconcile'
 
 const NOW = new Date('2026-10-14T12:00:00Z')
 const HOURS_AGO = (hours: number) => new Date(NOW.getTime() - hours * 3_600_000).toISOString()
@@ -7,8 +7,8 @@ const HOURS_AGO = (hours: number) => new Date(NOW.getTime() - hours * 3_600_000)
 const NS = 'prod'
 const PLATFORMS = ['linkedin', 'whatsapp']
 
-function account(id: string, createdHoursAgo = 48) {
-    return { account_id: id, platform: 'linkedin', account_name: `${NS}:row-${id}`, created_at: HOURS_AGO(createdHoursAgo) }
+function account(id: string, createdHoursAgo = 48): LinkupAccountRef {
+    return { account_id: id, platform: 'linkedin', account_name: `${NS}:row-${id}`, status: 'connected', is_active: true, created_at: HOURS_AGO(createdHoursAgo) }
 }
 
 function connection(accountId: string, status: string, updatedHoursAgo = 1, pauseReason: string | null = null): ConnectionRef {
@@ -44,7 +44,51 @@ describe('accountsToDelete', () => {
     })
 
     it('leaves the other platforms and the other environments alone', () => {
-        expect(accountsToDelete([{ account_id: 'w', platform: 'email', account_name: `${NS}:x`, created_at: HOURS_AGO(100) }], [], NOW, NS, PLATFORMS)).toEqual([])
+        expect(accountsToDelete([{ ...account('w', 100), platform: 'email', account_name: `${NS}:x` }], [], NOW, NS, PLATFORMS)).toEqual([])
         expect(accountsToDelete([{ ...account('staging'), account_name: 'staging:row-1' }, { ...account('manual'), account_name: 'jane@acme.com' }], [], NOW, NS, PLATFORMS)).toEqual([])
+    })
+})
+
+// The night of 01/12/2026: Linkup answered ACCOUNT_INACTIVE for a while, six WhatsApp numbers were marked
+// signed out, and the daily run deleted the four marked before it. Two were seen back an hour later.
+describe('an account signed out by ACCOUNT_INACTIVE', () => {
+    const whatsapp = (id: string, { status = 'connected', isActive = true }: { status?: string; isActive?: boolean } = {}): LinkupAccountRef => ({
+        ...account(id),
+        platform: 'whatsapp',
+        status,
+        is_active: isActive,
+    })
+    const signedOut = (id: string, { reason = 'account_inactive', hoursAgo = 2 }: { reason?: string; hoursAgo?: number } = {}) => connection(id, 'needs_reconnect', hoursAgo, reason)
+
+    it('is a candidate to resume when Linkup lists it as connected and active', () => {
+        const accounts = [whatsapp('back-1'), whatsapp('back-2')]
+        const connections = [signedOut('back-1'), signedOut('back-2')]
+        expect(resumeCandidates(accounts, connections, NS, PLATFORMS).map(candidate => candidate.id)).toEqual(['row-back-1', 'row-back-2'])
+    })
+
+    it('is no candidate when Linkup lists it as gone', () => {
+        const accounts = [whatsapp('off', { status: 'disconnected', isActive: false }), whatsapp('inactive', { isActive: false }), whatsapp('checkpoint', { status: 'checkpoint_required' })]
+        expect(resumeCandidates(accounts, [signedOut('off'), signedOut('inactive'), signedOut('checkpoint')], NS, PLATFORMS)).toEqual([])
+    })
+
+    it('is kept a day, whatever Linkup lists, then deleted', () => {
+        const accounts = [whatsapp('listed'), whatsapp('gone', { status: 'disconnected', isActive: false })]
+        expect(accountsToDelete(accounts, [signedOut('listed', { hoursAgo: 23 }), signedOut('gone', { hoursAgo: 23 })], NOW, NS, PLATFORMS)).toEqual([])
+        expect(accountsToDelete(accounts, [signedOut('listed', { hoursAgo: 25 }), signedOut('gone', { hoursAgo: 25 })], NOW, NS, PLATFORMS).map(verdict => verdict.reason)).toEqual(['not_connected', 'not_connected'])
+    })
+
+    // Linkup keeps listing a number whose linked device is gone as connected: such an account is neither
+    // kept nor tried again.
+    it('does not cover a closed linked device, a disconnection webhook or a paused workspace', () => {
+        const accounts = [whatsapp('closed'), whatsapp('hook'), whatsapp('frozen')]
+        const connections = [signedOut('closed', { reason: 'connection_closed' }), signedOut('hook', { reason: 'disconnected' }), signedOut('frozen', { reason: 'workspace_paused' })]
+        expect(accountsToDelete(accounts, connections, NOW, NS, PLATFORMS).map(verdict => verdict.accountId)).toEqual(['closed', 'hook', 'frozen'])
+        expect(resumeCandidates(accounts, connections, NS, PLATFORMS)).toEqual([])
+    })
+
+    it('leaves the other environments and platforms alone', () => {
+        const connections = [signedOut('staging'), signedOut('email')]
+        const accounts = [{ ...whatsapp('staging'), account_name: 'staging:row-staging' }, { ...whatsapp('email'), platform: 'email' }]
+        expect(resumeCandidates(accounts, connections, NS, PLATFORMS)).toEqual([])
     })
 })

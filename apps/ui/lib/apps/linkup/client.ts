@@ -25,13 +25,16 @@ export class LinkupError extends Error {
         readonly code: LinkupErrorCode,
         message: string,
         readonly status: number,
+        // Linkup's detail of the code. Under ACCOUNT_INACTIVE, `NOT_CONNECTED` is a WhatsApp connection Linkup is
+        // reopening on its own.
+        readonly subCode: string | null = null,
     ) {
         super(message)
         this.name = 'LinkupError'
     }
 }
 
-type Envelope<T> = { success: true; data: T } | { success: false; error: { code: LinkupErrorCode; message: string } }
+type Envelope<T> = { success: true; data: T } | { success: false; error: { code: LinkupErrorCode; message: string; sub_code?: string } }
 
 function apiKey(): string {
     const key = process.env.LINKUP_API_KEY
@@ -67,7 +70,7 @@ async function call<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: u
     }
     const envelope = parseEnvelope<T>(await res.text().catch(() => ''))
     if (!envelope) throw new LinkupError('INTERNAL_ERROR', `Linkup answered ${res.status} without a body`, res.status)
-    if (!envelope.success) throw new LinkupError(envelope.error?.code ?? 'INTERNAL_ERROR', envelope.error?.message ?? 'Linkup refused the request', res.status)
+    if (!envelope.success) throw new LinkupError(envelope.error?.code ?? 'INTERNAL_ERROR', envelope.error?.message ?? 'Linkup refused the request', res.status, envelope.error?.sub_code ?? null)
     return envelope.data
 }
 
@@ -116,7 +119,7 @@ export async function resendCheckpointCode(accountId: string): Promise<LinkupLog
     return loginResult(await call<LoginData>('POST', '/v2/checkpoint', { account_id: accountId, resend: true }))
 }
 
-export type LinkupAccount = { account_id: string; platform: string; account_name: string | null; status: 'connected' | 'checkpoint_required' | 'disconnected'; created_at: string }
+export type LinkupAccount = { account_id: string; platform: string; account_name: string | null; status: 'connected' | 'checkpoint_required' | 'disconnected'; is_active: boolean; created_at: string }
 
 const LIST_PAGE_SIZE = 500
 
@@ -206,7 +209,7 @@ export async function downloadAttachment(accountId: string, ref: AttachmentRef, 
     if (!res.ok || !res.body) {
         const envelope = parseEnvelope<unknown>(await res.text().catch(() => ''))
         const error = envelope && !envelope.success ? envelope.error : null
-        throw new LinkupError(error?.code ?? 'INTERNAL_ERROR', error?.message ?? `Linkup answered ${res.status} without the file`, res.status)
+        throw new LinkupError(error?.code ?? 'INTERNAL_ERROR', error?.message ?? `Linkup answered ${res.status} without the file`, res.status, error?.sub_code ?? null)
     }
     const length = Number(res.headers.get('content-length'))
     return { body: res.body, contentType, filename: filenameOf(res.headers.get('content-disposition')), size: Number.isFinite(length) && length > 0 ? length : null }

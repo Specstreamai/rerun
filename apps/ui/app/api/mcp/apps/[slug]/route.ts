@@ -131,6 +131,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             await pauseForRateLimit(supabase, connection, slug)
             return toolError(id, `${app.providerLabel} asked this account to slow down. It rests for 24 hours: stop every ${app.providerLabel} action for today and tell the user.`)
         }
+        // Linkup's own word for a passing cut: retry later and do not re-link the number.
+        if (err.code === 'ACCOUNT_INACTIVE' && err.subCode === 'NOT_CONNECTED') {
+            return toolError(id, `${app.providerLabel} is reopening the connection of this account. Nothing was sent. Try again in a few minutes.`)
+        }
         const sessionClosed = app.sessionClosed?.(err) === true
         if (sessionClosed || err.code === 'ACCOUNT_INACTIVE' || err.code === 'INVALID_ACCOUNT') {
             await markNeedsReconnect(supabase, connection, slug, sessionClosed ? 'connection_closed' : err.code.toLowerCase())
