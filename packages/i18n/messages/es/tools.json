@@ -275,11 +275,6 @@
                 "trends": "Leyendo Google Trends"
             }
         },
-        "ai-search": {
-            "perplexity": {
-                "answer": "Preguntando a Perplexity"
-            }
-        },
         "web": {
             "backlinks": {
                 "summary": "Leyendo backlinks",

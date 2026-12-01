@@ -275,11 +275,6 @@
                 "trends": "Liest Google Trends"
             }
         },
-        "ai-search": {
-            "perplexity": {
-                "answer": "Fragt Perplexity"
-            }
-        },
         "web": {
             "backlinks": {
                 "summary": "Liest Backlinks",

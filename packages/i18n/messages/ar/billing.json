@@ -759,11 +759,6 @@
                     "trends": "مخططات المؤشرات"
                 }
             },
-            "ai-search": {
-                "perplexity": {
-                    "answer": "إجابات Perplexity"
-                }
-            },
             "web": {
                 "backlinks": {
                     "summary": "تقارير الروابط الخلفية",

@@ -63,6 +63,14 @@ describe('POST /api/paid-data', () => {
         expect(callTregCapability).not.toHaveBeenCalled()
     })
 
+    it('refuses Perplexity, which Treg no longer routes, to an engine that still lists it, without calling Treg', async () => {
+        const res = await POST(paidRequest({ body: { capability: 'ai-search.perplexity.answer', params: { prompt: 'best CRM for a small business' } } }))
+        expect(res.status).toBe(400)
+        expect(await res.json()).toEqual({ error: 'Unknown paid data capability: ai-search.perplexity.answer' })
+        expect(callTregCapability).not.toHaveBeenCalled()
+        expect(recordPaidDataUsage).not.toHaveBeenCalled()
+    })
+
     it('answers 402 and calls nothing once the workspace credit is spent', async () => {
         vi.mocked(hasRemainingBudget).mockReturnValue(false)
 

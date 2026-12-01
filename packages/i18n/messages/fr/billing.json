@@ -759,11 +759,6 @@
                     "trends": "Courbes de tendance"
                 }
             },
-            "ai-search": {
-                "perplexity": {
-                    "answer": "Réponses Perplexity"
-                }
-            },
             "web": {
                 "backlinks": {
                     "summary": "Rapports de backlinks",

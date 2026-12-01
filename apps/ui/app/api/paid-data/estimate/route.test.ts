@@ -45,6 +45,14 @@ describe('POST /api/paid-data/estimate', () => {
         expect(ensureCurrentPeriod).not.toHaveBeenCalled()
     })
 
+    it('names a capability the hub no longer sells, for an engine still on the older catalog', async () => {
+        const response = await POST(estimateRequest({ body: { calls: [{ capability: 'ai-search.perplexity.answer', count: 1 }, { capability: 'people.email.find', count: 3 }] } }))
+
+        expect(response.status).toBe(400)
+        expect(await response.json()).toEqual({ error: 'Unknown paid data capability: ai-search.perplexity.answer' })
+        expect(ensureCurrentPeriod).not.toHaveBeenCalled()
+    })
+
     it('refuses to price a spend while the credit is paused, so no card goes out', async () => {
         vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ ...SPENT_LAST_MONTH, paused: true })
 

@@ -872,11 +872,6 @@
                     "trends": "Trend charts"
                 }
             },
-            "ai-search": {
-                "perplexity": {
-                    "answer": "Perplexity answers"
-                }
-            },
             "web": {
                 "backlinks": {
                     "summary": "Backlink reports",

@@ -759,11 +759,6 @@
                     "trends": "Trenddiagramme"
                 }
             },
-            "ai-search": {
-                "perplexity": {
-                    "answer": "Perplexity-Antworten"
-                }
-            },
             "web": {
                 "backlinks": {
                     "summary": "Backlink-Berichte",

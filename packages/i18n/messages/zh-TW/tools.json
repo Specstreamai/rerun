@@ -275,11 +275,6 @@
                 "trends": "正在讀取 Google 搜尋趨勢"
             }
         },
-        "ai-search": {
-            "perplexity": {
-                "answer": "正在詢問 Perplexity"
-            }
-        },
         "web": {
             "backlinks": {
                 "summary": "正在讀取反向連結",

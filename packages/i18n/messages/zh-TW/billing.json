@@ -759,11 +759,6 @@
                     "trends": "趨勢圖表"
                 }
             },
-            "ai-search": {
-                "perplexity": {
-                    "answer": "Perplexity 回答"
-                }
-            },
             "web": {
                 "backlinks": {
                     "summary": "反向連結報告",

@@ -1,4 +1,4 @@
-import { estimatePaidDataProviderCost, paidDataEstimateSchema } from '@rerun/contracts'
+import { estimatePaidDataProviderCost, isPaidDataCapability, paidDataEstimateSchema } from '@rerun/contracts'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, RERUN_CREDIT_PAUSED_ERROR, remainingMicros } from '@/ee/services/rerunBudget.service'
 import { paidDataPriceMultiplier } from '@/lib/paid-data/pricing'
 
@@ -20,7 +20,10 @@ export async function POST(req: Request): Promise<Response> {
     }
 
     const parsed = paidDataEstimateSchema.safeParse(body)
-    if (!parsed.success) return Response.json({ error: 'Invalid payload' }, { status: 400 })
+    if (!parsed.success) {
+        const unknown = unknownCapabilityOf(body)
+        return Response.json({ error: unknown ? `Unknown paid data capability: ${unknown}` : 'Invalid payload' }, { status: 400 })
+    }
 
     const resolved = await getWorkspaceBudgetByEngineKey(token)
     if (!resolved) return Response.json({ error: 'Unauthorized' }, { status: 401 })
@@ -29,4 +32,12 @@ export async function POST(req: Request): Promise<Response> {
     const budget = await ensureCurrentPeriod(resolved)
     const estimate = estimatePaidDataProviderCost(parsed.data, paidDataPriceMultiplier())
     return Response.json({ ...estimate, remainingMicros: remainingMicros(budget) })
+}
+
+// An engine still on an older catalog may plan a capability the hub no longer sells: name it, so the
+// coworker drops that one line instead of the whole spend.
+function unknownCapabilityOf(body: unknown): string | undefined {
+    const calls = (body as { calls?: unknown } | null)?.calls
+    if (!Array.isArray(calls)) return undefined
+    return calls.map(call => (call as { capability?: unknown } | null)?.capability).find((capability): capability is string => typeof capability === 'string' && !isPaidDataCapability(capability))
 }

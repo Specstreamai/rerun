@@ -245,15 +245,6 @@ export const PAID_DATA_CATALOG = {
         unitCostMicros: 3_000,
         label: 'Google News searches',
     },
-    'ai-search.perplexity.answer': {
-        group: 'search',
-        summary: "(prompt, country) Perplexity's answer to a question and the sources it cites: whether a brand shows up in AI answers.",
-        params: z.strictObject({ prompt: text, country }),
-        missField: 'answer',
-        unit: 'call',
-        unitCostMicros: 10_000,
-        label: 'Perplexity answers',
-    },
     'google.keywords.volume': {
         group: 'seo',
         summary: '(keywords: up to 100, country, language) monthly Google search volume and CPC of each keyword, in one country. One call prices the whole list: batch every keyword of a country in one call, and for several countries start with the biggest markets.',

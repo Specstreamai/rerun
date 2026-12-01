@@ -14,7 +14,7 @@ describe('a paid_data call in the chat', () => {
 
     it('reads as what the coworker is doing', () => {
         expect(toolActivityOf('paid_data', { capability: 'tiktok.user.profile', params: { username: 'khaby.lame' } }, t)).toBe('Reading TikTok')
-        expect(toolActivityOf('paid_data', { capability: 'ai-search.perplexity.answer', params: {} }, t)).toBe('Asking Perplexity')
+        expect(toolActivityOf('paid_data', { capability: 'google.serp.news', params: {} }, t)).toBe('Reading Google News')
         expect(toolActivityOf('paid_data', { capability: 'people.email.find', params: {} }, t)).toBe('Finding emails')
     })
 

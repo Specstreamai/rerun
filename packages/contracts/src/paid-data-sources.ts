@@ -64,7 +64,6 @@ const CAPABILITY_ORIGINS: Partial<Record<PaidDataCapability, Brand>> = {
     'google.serp.maps': { name: 'Google Maps', domain: 'maps.google.com' },
     'google.serp.local': { name: 'Google Maps', domain: 'maps.google.com' },
     'google.serp.news': { name: 'Google News', domain: 'news.google.com' },
-    'ai-search.perplexity.answer': { name: 'Perplexity', domain: 'perplexity.ai' },
 }
 
 // Resellers whose whole catalog is read from one platform, whatever group the call belongs to.

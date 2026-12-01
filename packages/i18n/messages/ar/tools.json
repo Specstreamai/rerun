@@ -275,11 +275,6 @@
                 "trends": "يقرأ مؤشرات Google"
             }
         },
-        "ai-search": {
-            "perplexity": {
-                "answer": "يسأل Perplexity"
-            }
-        },
         "web": {
             "backlinks": {
                 "summary": "يقرأ الروابط الخلفية",

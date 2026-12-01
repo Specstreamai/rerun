@@ -282,11 +282,6 @@
                 "trends": "Reading Google Trends"
             }
         },
-        "ai-search": {
-            "perplexity": {
-                "answer": "Asking Perplexity"
-            }
-        },
         "web": {
             "backlinks": {
                 "summary": "Reading backlinks",

@@ -759,11 +759,6 @@
                     "trends": "트렌드 차트"
                 }
             },
-            "ai-search": {
-                "perplexity": {
-                    "answer": "Perplexity 답변"
-                }
-            },
             "web": {
                 "backlinks": {
                     "summary": "백링크 보고서",

@@ -275,11 +275,6 @@
                 "trends": "Google Trends okunuyor"
             }
         },
-        "ai-search": {
-            "perplexity": {
-                "answer": "Perplexity'ye soruluyor"
-            }
-        },
         "web": {
             "backlinks": {
                 "summary": "Backlink'ler okunuyor",

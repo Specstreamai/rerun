@@ -275,11 +275,6 @@
                 "trends": "Google Trends 읽는 중"
             }
         },
-        "ai-search": {
-            "perplexity": {
-                "answer": "Perplexity에 묻는 중"
-            }
-        },
         "web": {
             "backlinks": {
                 "summary": "백링크 읽는 중",
