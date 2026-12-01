@@ -142,12 +142,16 @@ export async function allocateServiceInstance(agentId: string, manifest: Service
 
 // --- Public service functions ---
 
+const CONNECTED_SETUP: ReturnType<typeof predictInstall> = { outcome: 'active', reason: 'Installed and signed in, its tools are ready.' }
+
 type CatalogRow = { slug: string; name: string; category: string; summary: string; icon: string | null; manifest: unknown; verified?: boolean }
 
 function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus>, similarity?: number): ServiceSearchResult {
     const manifest = serviceManifestSchema.parse(s.manifest)
-    const prediction = predictInstall(manifest)
     const status = installed.get(s.slug) ?? null
+    // A prediction of what an install would ask for, read next to a working connection, made a
+    // coworker doubt it (RER-575).
+    const prediction = status === 'active' ? CONNECTED_SETUP : predictInstall(manifest)
     return {
         slug: s.slug,
         name: s.name,

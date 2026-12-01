@@ -63,7 +63,7 @@ const MANIFESTS: Record<string, unknown> = {
     'public-mcp': { slug: 'public-mcp', name: 'Public MCP', mcpServers: [{ ...bufferServer, name: 'public-mcp', headers: {} }] },
     'optional-key': { slug: 'optional-key', name: 'Optional Key', inputs: [{ ...bufferKeyInput, key: 'OPTIONAL_KEY', required: false }], mcpServers: [{ ...bufferServer, name: 'optional-key', headers: { Authorization: 'Bearer ${input.OPTIONAL_KEY}' } }] },
     'stdio-tool': { slug: 'stdio-tool', name: 'Stdio Tool', inputs: [{ ...bufferKeyInput, key: 'TOOL_KEY' }], mcpServers: [{ name: 'stdio-tool', command: 'npx', args: ['stdio-tool'], env: { TOOL_KEY: '${input.TOOL_KEY}' } }] },
-    gmail: { slug: 'gmail', name: 'Gmail', authMethods: [composioMethod] },
+    gmail: { slug: 'gmail', name: 'Gmail', authMethods: [{ ...composioMethod, mcpServers: [{ name: 'gmail', transport: 'http', url: 'https://rerun.test/api/mcp/composio/gmail' }] }] },
     'linkedin-pro': { slug: 'linkedin-pro', name: 'LinkedIn Pro', authMethods: [composioMethod] },
     'whatsapp-pro': { slug: 'whatsapp-pro', name: 'WhatsApp Pro', authMethods: [appMethod] },
     shopify: {
@@ -446,6 +446,22 @@ describe('searchServices', () => {
         const { results } = await searchServices('agent')
 
         expect(results.find(r => r.slug === 'gmail')).toMatchObject({ installStatus: 'active', installed: true, multiInstance: true })
+    })
+
+    // RER-575: a coworker read « waiting for the account owner to sign in » next to its working Gmail
+    // and told the user the connection was unverified.
+    it('says an app already connected is ready, never that it waits for a sign-in', async () => {
+        useRegistry({ services: { gmail: entry() } })
+        const { results } = await searchServices('agent')
+
+        expect(results.find(r => r.slug === 'gmail')).toMatchObject({ installStatus: 'active', setup: 'active', setupReason: 'Installed and signed in, its tools are ready.' })
+    })
+
+    it('still tells what installing an app it does not hold would ask for', async () => {
+        useRegistry({ services: {} })
+        const { results } = await searchServices('agent')
+
+        expect(results.find(r => r.slug === 'gmail')).toMatchObject({ installStatus: null, setup: 'needs_auth' })
     })
 
     it.each(['base', 'lifetime'])('lists the paid apps for a workspace on the %s plan', async plan => {
