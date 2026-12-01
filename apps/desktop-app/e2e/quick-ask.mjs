@@ -6,6 +6,8 @@
 // runs the same toggle, and the shortcut's registration is checked on its own. The second half
 // changes the shortcut, from the page and from the recorder of the Desktop tab.
 
+import { inMacDock } from './mac-dock.mjs'
+
 function check(condition, message) {
     if (!condition) throw new Error(`Check failed: ${message}`)
     console.log(`[e2e] ok: ${message}`)
@@ -45,9 +47,10 @@ export default async function quickAskScenario({ app, page, step, base }) {
     await waitUntil(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().endsWith('/quick-ask'))?.isVisible() ?? false), Boolean, 'the Quick ask window shows')
     const box = await app.evaluate(({ BrowserWindow }) => {
         const window = BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().endsWith('/quick-ask'))
-        return { visible: window.isVisible(), onTop: window.isAlwaysOnTop(), bounds: window.getBounds() }
+        return { visible: window.isVisible(), onTop: window.isAlwaysOnTop(), allWorkspaces: process.platform === 'win32' || window.isVisibleOnAllWorkspaces(), bounds: window.getBounds() }
     })
-    check(box.visible && box.onTop && box.bounds.width === 640, `a small window floats on top (${JSON.stringify(box)})`)
+    check(box.visible && box.onTop && box.allWorkspaces && box.bounds.width === 640, `a small window floats on top, on every desktop (${JSON.stringify(box)})`)
+    check(await inMacDock(app), 'Rerun keeps its Dock icon and its place in Cmd+Tab once Quick ask shows')
     const strip = await quick.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--shell-titlebar-h').trim())
     check(strip === '0px', 'the Quick ask window has no title strip')
     await step('quick ask window', { target: quick })
@@ -69,6 +72,7 @@ export default async function quickAskScenario({ app, page, step, base }) {
     await quick.keyboard.press('Escape')
     await waitUntil(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().endsWith('/quick-ask'))?.isVisible() ?? false), (visible) => !visible, 'Escape puts it away')
     check((await page.getByText('never sent').count()) === 0, 'nothing is sent on Escape')
+    check(await inMacDock(app), 'and after Quick ask goes away')
 
     // The shortcut changes: the new keys are registered, the old ones let go, the menu follows.
     const moved = await setShortcut(page, 'Control+Alt+K')

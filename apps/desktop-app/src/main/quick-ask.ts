@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, screen, shell, type WebContents } from 'electron'
+import { BrowserWindow, globalShortcut, screen, shell, type WebContents } from 'electron'
 import { QUICK_ASK_PATH, QUICK_ASK_SHORTCUT_KINDS, type QuickAskShortcutKind } from '@rerun/contracts'
 import { IPC_EVENTS } from '../shared/ipc-channels'
 import { currentServer, getMainWindow, loadAppPath, openExternal, PRELOAD_PATH, showMainWindow } from './main-window'
@@ -36,11 +36,13 @@ function createQuickWindow(origin: string): BrowserWindow {
         transparent: true,
         hasShadow: true,
         backgroundColor: '#00000000',
-        ...(process.platform === 'darwin' ? { vibrancy: 'popover' as const, visualEffectState: 'active' as const } : {}),
+        // A panel floats over full-screen apps and takes the keys without bringing the app forward.
+        ...(process.platform === 'darwin' ? { type: 'panel', vibrancy: 'popover' as const, visualEffectState: 'active' as const } : {}),
         webPreferences: { preload: PRELOAD_PATH, partition: partitionFor(origin), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: true },
     })
     window.setAlwaysOnTop(true, 'floating')
-    window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })
+    // Without skipTransformProcessType, Electron hides the app's Dock icon and drops it from Cmd+Tab.
+    window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
     // Clicked away from, it goes, the way a launcher does.
     window.on('blur', () => {
         if (!held && Date.now() - shownAt > BLUR_GRACE_MS) window.hide()
@@ -79,8 +81,6 @@ function showQuickAsk(origin: string): BrowserWindow {
     place(window)
     const reveal = () => {
         shownAt = Date.now()
-        // The shortcut is pressed in another app: the app comes forward so the field gets the keys.
-        if (process.platform === 'darwin') app.focus({ steal: true })
         window.show()
         window.focus()
         window.webContents.focus()

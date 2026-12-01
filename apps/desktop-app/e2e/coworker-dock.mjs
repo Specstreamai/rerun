@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { COWORKERS, seedDemoWorkspace } from '../../../scripts/docs-media/demo-workspace.mjs'
+import { inMacDock } from './mac-dock.mjs'
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -38,8 +39,6 @@ const dockWindow = (app) =>
         const display = screen.getDisplayMatching(window.getBounds())
         return { visible: window.isVisible(), onTop: window.isAlwaysOnTop(), allWorkspaces: window.isVisibleOnAllWorkspaces(), focusable: window.isFocusable(), bounds: window.getBounds(), workArea: display.workArea }
     })
-// A Mac only: an app without its Dock icon is out of Cmd+Tab too (RER-540).
-const inMacDock = (app) => app.evaluate(({ app: electron }) => process.platform !== 'darwin' || electron.dock.isVisible())
 const mainVisible = (app) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0].isVisible())
 
 // The buddies of the rail from top to bottom, by the name each one reads out.
