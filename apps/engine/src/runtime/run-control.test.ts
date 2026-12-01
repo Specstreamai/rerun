@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { abortRun, activeRunCount, agentHasLiveRun, claimSession, registerRunAbort, releaseSession, sessionClaim, sessionClaimCount, setRunCancel, unregisterRunAbort } from './run-control.js'
+import { abortAgentRuns, abortRun, activeRunCount, agentHasLiveRun, claimSession, markAgentLeaving, registerRunAbort, releaseSession, sessionClaim, sessionClaimCount, setRunCancel, unregisterRunAbort } from './run-control.js'
 
 describe('abortRun', () => {
     it('returns null for a run it never registered', () => {
@@ -172,5 +172,57 @@ describe('the run of a script routine', () => {
         expect(abortRun('script-run')).not.toBeNull()
         expect(controller.signal.aborted).toBe(true)
         expect(activeRunCount()).toBe(before)
+    })
+})
+
+describe('abortAgentRuns', () => {
+    it('stops the runs of a coworker and the runs its calls started, and waits for them to close', async () => {
+        const own = registerRunAbort('chain-own', 'agent-x')
+        const called = registerRunAbort('chain-called', 'agent-y', { chain: ['agent-x'] })
+        const other = registerRunAbort('chain-other', 'agent-y', { chain: ['agent-z'] })
+        let closed = false
+        setRunCancel('chain-called', async () => {
+            await new Promise(resolve => setTimeout(resolve, 10))
+            closed = true
+        })
+
+        await abortAgentRuns('agent-x')
+
+        expect([own.signal.aborted, called.signal.aborted, other.signal.aborted]).toEqual([true, true, false])
+        expect(closed).toBe(true)
+        expect(agentHasLiveRun('agent-x')).toBe(false)
+        unregisterRunAbort('chain-other')
+    })
+
+    it('stops at once a run that registers while its coworker, or one of its chain, is being deleted', () => {
+        const release = markAgentLeaving('agent-gone')
+        const own = registerRunAbort('leaving-own', 'agent-gone')
+        const called = registerRunAbort('leaving-called', 'agent-y', { chain: ['agent-gone', 'agent-z'] })
+        const unrelated = registerRunAbort('leaving-unrelated', 'agent-y', { chain: ['agent-z'] })
+        release()
+        const after = registerRunAbort('leaving-after', 'agent-gone')
+
+        expect([own.signal.aborted, called.signal.aborted, unrelated.signal.aborted, after.signal.aborted]).toEqual([true, true, false, false])
+        for (const runId of ['leaving-own', 'leaving-called', 'leaving-unrelated', 'leaving-after']) unregisterRunAbort(runId)
+    })
+
+    it('waits for a run that registers while the others close', async () => {
+        const release = markAgentLeaving('agent-w')
+        registerRunAbort('drain-first', 'agent-w')
+        const late: { controller?: AbortController } = {}
+        let lateClosed = false
+        setRunCancel('drain-first', async () => {
+            late.controller = registerRunAbort('drain-late', 'agent-v', { chain: ['agent-w'] })
+            setRunCancel('drain-late', async () => {
+                lateClosed = true
+            })
+        })
+
+        await abortAgentRuns('agent-w')
+        release()
+
+        expect(late.controller?.signal.aborted).toBe(true)
+        expect(lateClosed).toBe(true)
+        expect(agentHasLiveRun('agent-v')).toBe(false)
     })
 })

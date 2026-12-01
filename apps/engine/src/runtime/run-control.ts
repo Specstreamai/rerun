@@ -1,8 +1,25 @@
 import type { ModelMessage } from 'ai'
 
-type RunHandle = { controller: AbortController; agentId: string; script: boolean; cancel?: () => Promise<void>; progress?: () => ModelMessage[] }
+// `chain`: the coworkers whose calls started the run (see `CalledBy`), so deleting one stops it too.
+type RunHandle = { controller: AbortController; agentId: string; script: boolean; chain: string[]; cancel?: () => Promise<void>; progress?: () => ModelMessage[] }
 
 const controllers = new Map<string, RunHandle>()
+
+// Coworkers being deleted. A call dispatched just before the deletion registers its run only after a
+// round trip to the hub, past the moment the deletion stopped what was live: that run is stopped as it
+// registers, whether it runs on the coworker or on a chain of calls it set off.
+const leaving = new Set<string>()
+
+export function markAgentLeaving(agentId: string): () => void {
+    leaving.add(agentId)
+    return () => leaving.delete(agentId)
+}
+
+export function agentLeaving(agentId: string): boolean {
+    return leaving.has(agentId)
+}
+
+const stopsWith = (handle: RunHandle, agentId: string) => handle.agentId === agentId || handle.chain.includes(agentId)
 
 // One live run per conversation. Two runs on the same session read the same history before
 // either has written its user message, so they answer past each other and interleave their
@@ -15,9 +32,11 @@ const claimedSessions = new Map<string, string>()
 
 // `script`: the run of a script routine. It is live like any other, so an update of the engine waits
 // for it and a cancel finds it, but it runs no model and drives no screen: its coworker stays free.
-export function registerRunAbort(runId: string, agentId: string, { script = false }: { script?: boolean } = {}): AbortController {
+export function registerRunAbort(runId: string, agentId: string, { script = false, chain = [] }: { script?: boolean; chain?: string[] } = {}): AbortController {
     const controller = new AbortController()
-    controllers.set(runId, { controller, agentId, script })
+    const handle: RunHandle = { controller, agentId, script, chain }
+    controllers.set(runId, handle)
+    if ([...leaving].some(id => stopsWith(handle, id))) controller.abort()
     return controller
 }
 
@@ -90,4 +109,15 @@ export function abortRun(runId: string): Promise<void> | null {
     // process down. Without it a provider that ignores the abort keeps the conversation "working".
     const stored = handle.cancel?.() ?? Promise.resolve()
     return stored.catch(() => {}).then(() => releaseSession(runId))
+}
+
+// Every run of the coworker and every run its calls started on other coworkers, a dispatched call
+// included: a coworker that goes away takes the work it set off with it. Goes round again until none is
+// left, so a run that registers while the others close is stopped and waited for too.
+export async function abortAgentRuns(agentId: string): Promise<void> {
+    for (;;) {
+        const runIds = [...controllers].filter(([, handle]) => stopsWith(handle, agentId)).map(([runId]) => runId)
+        if (runIds.length === 0) return
+        await Promise.all(runIds.map(runId => abortRun(runId)))
+    }
 }

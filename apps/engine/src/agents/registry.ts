@@ -2,10 +2,19 @@ import { agentExists, loadAgentFromDisk } from './loader.js'
 import type { LoadedAgent } from './types.js'
 import { notFound } from '../lib/errors.js'
 import { releaseAgentMcp } from '../tools/mcp-pool.js'
+import { agentLeaving, markAgentLeaving } from '../runtime/run-control.js'
 
 const cache = new Map<string, LoadedAgent>()
 
+// A coworker being deleted is already gone for whoever asks for it: while its runs stop, a call from
+// another coworker must not start a new one on it.
+export function markAgentDeleting(id: string): () => void {
+    cache.delete(id)
+    return markAgentLeaving(id)
+}
+
 export async function getAgent(id: string): Promise<LoadedAgent> {
+    if (agentLeaving(id)) throw notFound('agent')
     const cached = cache.get(id)
     if (cached) return cached
     if (!agentExists(id)) throw notFound('agent')

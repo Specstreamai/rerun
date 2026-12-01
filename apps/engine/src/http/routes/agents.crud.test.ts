@@ -14,6 +14,8 @@ const { materializeFileSecrets } = await import('../../tools/mcp-file-secrets.js
 const { listAgentIndex } = await import('../../db/repos/agents.js')
 const { loadToken } = await import('../../tools/mcp-auth.js')
 const { readAgentEnv } = await import('../../agents/env.js')
+const { agentHasLiveRun, registerRunAbort, setRunCancel, unregisterRunAbort } = await import('../../runtime/run-control.js')
+const { getAgent } = await import('../../agents/registry.js')
 
 const app = createServer()
 
@@ -79,6 +81,64 @@ describe('agent index', () => {
         expect(existsSync(agentDir(id))).toBe(false)
         expect((await listAgentIndex()).map(a => a.id)).not.toContain(id)
         expect((await send('GET', `/agents/${id}`)).status).toBe(404)
+    })
+
+    it('stops the runs of the coworker and of the calls it started before deleting it (RER-409)', async () => {
+        const looper = await createAgent('Looper')
+        const callee = await createAgent('Callee')
+        const bystander = await createAgent('Bystander')
+        const own = registerRunAbort('run-own', looper)
+        const dispatched = registerRunAbort('run-dispatched', callee, { chain: [looper] })
+        const further = registerRunAbort('run-further', bystander, { chain: [looper, callee] })
+        const unrelated = registerRunAbort('run-unrelated', bystander)
+        let cancelled = 0
+        setRunCancel('run-own', async () => {
+            // The run's last row lands in its database before the route closes it.
+            expect(existsSync(agentDir(looper))).toBe(true)
+            cancelled++
+        })
+
+        const res = await send('DELETE', `/agents/${looper}`)
+
+        expect(res.status).toBe(200)
+        expect(cancelled).toBe(1)
+        expect([own, dispatched, further].map(c => c.signal.aborted)).toEqual([true, true, true])
+        expect(unrelated.signal.aborted).toBe(false)
+        expect(agentHasLiveRun(looper)).toBe(false)
+        expect(agentHasLiveRun(bystander)).toBe(true)
+        expect(existsSync(agentDir(looper))).toBe(false)
+        unregisterRunAbort('run-unrelated')
+    })
+
+    it('also stops a call that registers its run while the deletion waits (RER-409)', async () => {
+        const looper = await createAgent('Late caller')
+        const callee = await createAgent('Late callee')
+        registerRunAbort('run-caller', looper)
+        const late: { controller?: AbortController; closed?: boolean } = {}
+        setRunCancel('run-caller', async () => {
+            late.controller = registerRunAbort('run-late', callee, { chain: [looper] })
+            setRunCancel('run-late', async () => {
+                late.closed = true
+            })
+        })
+
+        const res = await send('DELETE', `/agents/${looper}`)
+
+        expect(res.status).toBe(200)
+        expect(late.controller?.signal.aborted).toBe(true)
+        expect(late.closed).toBe(true)
+        expect(agentHasLiveRun(callee)).toBe(false)
+    })
+
+    it('answers a call to a coworker being deleted as not found', async () => {
+        const id = await createAgent('Leaving')
+        let reached: unknown = null
+        registerRunAbort('run-leaving', id)
+        setRunCancel('run-leaving', async () => {
+            reached = await getAgent(id).catch(err => err)
+        })
+        await send('DELETE', `/agents/${id}`)
+        expect(String(reached)).toContain('agent not found')
     })
 
     it('serves the tool catalog of an agent', async () => {

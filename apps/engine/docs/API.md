@@ -698,7 +698,10 @@ A new `name` is rewritten wherever the other agents mention the old one; a new `
 
 ### `DELETE /agents/:id`
 
-Closes its screen and takeover, unloads it, detaches it from every Vault item, removes the index row and deletes `agents/<id>/` recursively.
+First stops the agent's live runs and every run its `call_agent` calls started on other agents, dispatched
+ones included, and waits up to 15 s for them to close; meanwhile the agent answers 404 and a call to it is
+refused. Then closes its screen and takeover, unloads it, detaches it from every Vault item, removes the
+index row and deletes `agents/<id>/` recursively.
 
 ```json
 { "deleted": "abc..." }

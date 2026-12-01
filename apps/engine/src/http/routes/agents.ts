@@ -10,7 +10,7 @@ import { pruneCredentialFiles } from '../../tools/mcp-file-secrets.js'
 import { createAgent } from '../../agents/factory.js'
 import { agentConfigSchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE } from '../../agents/types.js'
 import { readAgentEnv, writeAgentEnv } from '../../agents/env.js'
-import { reloadAgent, unloadAgent } from '../../agents/registry.js'
+import { markAgentDeleting, reloadAgent, unloadAgent } from '../../agents/registry.js'
 import { agentExists, loadAgentFromDisk, loadAgentView, readAgentConfig } from '../../agents/loader.js'
 import { withAgentLock } from '../../agents/lock.js'
 import { buildArchive, planArchive } from '../../agents/archive.js'
@@ -27,6 +27,7 @@ import { stopDesktop } from '../../desktop/session.js'
 import { finishTakeover } from '../../desktop/takeover.js'
 import { agentDir, agentMcpCredentialsDir, configPath, installPath, soulPath } from '../../config/paths.js'
 import { agentToolCatalog } from '../../tools/catalog.js'
+import { abortAgentRuns } from '../../runtime/run-control.js'
 import { refreshBrand } from '../../brand/brand.js'
 import type { RunModel } from '../../agents/availability.js'
 import { copyVaultAttachments, forgetVaultAgent } from '../../vault/store.js'
@@ -237,19 +238,38 @@ agentRoutes.patch('/:id/keys', async c => {
     return c.json({ keys })
 })
 
+// Long enough for a run to write its last row before its database closes, short enough for the hub
+// that waits on the answer.
+const DELETE_RUNS_STOP_TIMEOUT_MS = 15_000
+
+async function stopAgentRuns(id: string): Promise<void> {
+    let timer: NodeJS.Timeout | undefined
+    const timeout = new Promise<void>(resolve => {
+        timer = setTimeout(resolve, DELETE_RUNS_STOP_TIMEOUT_MS)
+    })
+    await Promise.race([abortAgentRuns(id), timeout]).finally(() => clearTimeout(timer))
+}
+
 agentRoutes.delete('/:id', async c => {
     const id = c.req.param('id')
     if (!agentExists(id)) return c.json({ error: 'agent not found' }, 404)
-    await finishTakeover(id)
-    await stopDesktop(id)
-    unloadAgent(id)
-    closeSystemDb(id)
-    closeAgentDb(id)
-    // Before the folder goes: an agent id can come back (an import names its copy), and the coworker
-    // that gets it must never inherit the accounts of this one.
-    await forgetVaultAgent(id)
-    await deleteAgentIndex(id)
-    await rm(agentDir(id), { recursive: true, force: true })
-    await rm(agentMcpCredentialsDir(id), { recursive: true, force: true })
+    const deleted = markAgentDeleting(id)
+    try {
+        // Before its databases close: a run left alive would reopen them and bring the folder back.
+        await stopAgentRuns(id)
+        await finishTakeover(id)
+        await stopDesktop(id)
+        unloadAgent(id)
+        closeSystemDb(id)
+        closeAgentDb(id)
+        // Before the folder goes: an agent id can come back (an import names its copy), and the coworker
+        // that gets it must never inherit the accounts of this one.
+        await forgetVaultAgent(id)
+        await deleteAgentIndex(id)
+        await rm(agentDir(id), { recursive: true, force: true })
+        await rm(agentMcpCredentialsDir(id), { recursive: true, force: true })
+    } finally {
+        deleted()
+    }
     return c.json({ deleted: id })
 })

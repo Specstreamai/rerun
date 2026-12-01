@@ -295,7 +295,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const startedAt = Date.now()
     const run = runId ? { id: runId } : await startRun(baseAgent.id, sessionId)
     if (!handover) await setRunStarter(baseAgent.id, run.id, starterOf(trigger)).catch(err => logger.warn({ err: String(err) }, 'run starter not recorded'))
-    const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id)
+    const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : undefined })
     // Its own signal rather than the run's: a turn handed over to a backup goes on in the same run.
     const attempt = new AbortController()
     const attemptSignal = AbortSignal.any([controller.signal, attempt.signal])
