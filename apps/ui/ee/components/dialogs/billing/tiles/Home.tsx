@@ -56,6 +56,7 @@ export function Tile({ icon, title, children, actions }: { icon: Glyph; title: s
 // `pending` is the smaller size it goes to at its renewal, `action` a second button beside the first.
 export function MachineTile({
     held,
+    giftedStorageGib,
     machine,
     pending,
     lockedReason,
@@ -63,6 +64,7 @@ export function MachineTile({
     action,
 }: {
     held: SubscriptionState['heldMachine']
+    giftedStorageGib: number
     machine: MachineReading | null
     pending: { size: MachineSize; date: string } | null
     lockedReason?: string
@@ -74,7 +76,7 @@ export function MachineTile({
     const locale = useLocale()
     const { machineSize, storagePacks } = held
     const spec = MACHINE_SPECS[machineSize]
-    const diskGib = machineDiskGib(machineSize, storagePacks)
+    const diskGib = machineDiskGib(machineSize, storagePacks, giftedStorageGib)
     const used = machine?.usedDiskGib ?? null
 
     return (
@@ -119,6 +121,7 @@ function PlanMachineTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
     return (
         <MachineTile
             held={state.heldMachine}
+            giftedStorageGib={state.giftedStorageGib}
             machine={state.machine}
             pending={pending ? { size: pending, date: state.periodEnd ? billingDate(state.periodEnd, locale) : '' } : null}
             lockedReason={trial ? t('trialReason') : state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined}

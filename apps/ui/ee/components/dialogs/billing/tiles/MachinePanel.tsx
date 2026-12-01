@@ -18,14 +18,14 @@ import type { PanelProps } from './views'
 
 // The sizes and the storage a smaller machine could not take: what the machine holds today would
 // fill its disk. Unknown while the machine never reported its disk.
-export function tooFullFor(machine: MachineReading | null, size: MachineSize, packs: number): boolean {
+export function tooFullFor(machine: MachineReading | null, size: MachineSize, packs: number, giftedStorageGib: number): boolean {
     if (!machine) return false
-    const diskGib = machineDiskGib(size, packs)
+    const diskGib = machineDiskGib(size, packs, giftedStorageGib)
     return diskGib < machine.diskGib && !fitsOnDisk(machine.usedDiskGib, diskGib)
 }
 
-export function minPacksFor(machine: MachineReading | null, size: MachineSize, maxPacks: number): number {
-    for (let packs = 0; packs < maxPacks; packs++) if (!tooFullFor(machine, size, packs)) return packs
+export function minPacksFor(machine: MachineReading | null, size: MachineSize, maxPacks: number, giftedStorageGib: number): number {
+    for (let packs = 0; packs < maxPacks; packs++) if (!tooFullFor(machine, size, packs, giftedStorageGib)) return packs
     return maxPacks
 }
 
@@ -38,6 +38,7 @@ export function MachinePanel({ state, go, onDone }: PanelProps) {
     const locale = useLocale()
     const errorText = useErrorText()
     const held = state.heldMachine
+    const gifted = state.giftedStorageGib
     const [size, setSize] = useState<MachineSize>(state.machineSize)
     const [packs, setPacks] = useState(state.quantities.storage_pack)
     const [accepted, setAccepted] = useState(false)
@@ -49,14 +50,14 @@ export function MachinePanel({ state, go, onDone }: PanelProps) {
     const renewal = state.periodEnd ? billingDate(state.periodEnd, locale) : t('yourRenewal')
     const machine = state.machine
     const usedGb = Math.ceil(machine?.usedDiskGib ?? 0)
-    const unavailable = Object.fromEntries(MACHINE_SIZES.filter(each => tooFullFor(machine, each, packs)).map(each => [each, t('tooFull', { used: usedGb, size: machineDiskGib(each, packs) })]))
-    const minPacks = minPacksFor(machine, size, MAX_STORAGE_PACKS)
+    const unavailable = Object.fromEntries(MACHINE_SIZES.filter(each => tooFullFor(machine, each, packs, gifted)).map(each => [each, t('tooFull', { used: usedGb, size: machineDiskGib(each, packs, gifted) })]))
+    const minPacks = minPacksFor(machine, size, MAX_STORAGE_PACKS, gifted)
 
     const selection = { quantities: { ...state.quantities, storage_pack: packs }, interval: state.interval, machineSize: size }
     const changed = size !== state.machineSize || packs !== state.quantities.storage_pack
     const quote = usePlanQuote(selection, changed && !lockedReason)
-    const heldDisk = machineDiskGib(held.machineSize, held.storagePacks)
-    const targetDisk = machineDiskGib(size, packs)
+    const heldDisk = machineDiskGib(held.machineSize, held.storagePacks, gifted)
+    const targetDisk = machineDiskGib(size, packs, gifted)
     const sizeChange = compareMachineSizes(size, held.machineSize)
     const grows = sizeChange > 0 || targetDisk > heldDisk
     const shrinks = sizeChange < 0 || targetDisk < heldDisk
@@ -137,10 +138,10 @@ export function MachinePanel({ state, go, onDone }: PanelProps) {
                     </Button>
                 </div>
             )}
-            {pending && <Note>{t('notes.pending', { size: tSize(state.machineSize), disk: machineDiskGib(state.machineSize, state.quantities.storage_pack), date: renewal })}</Note>}
+            {pending && <Note>{t('notes.pending', { size: tSize(state.machineSize), disk: machineDiskGib(state.machineSize, state.quantities.storage_pack, gifted), date: renewal })}</Note>}
             {resizing && <Note>{t('notes.resizing')}</Note>}
             <MachineSizeCards current={held.machineSize} selected={size} interval={state.interval} onSelect={setSize} unavailable={unavailable} disabledReason={lockedReason} />
-            <StorageRow packs={packs} onChange={setPacks} interval={state.interval} minPacks={minPacks} lessReason={t('tooFull', { used: usedGb, size: machineDiskGib(size, Math.max(0, packs - 1)) })} disabledReason={lockedReason} />
+            <StorageRow packs={packs} onChange={setPacks} interval={state.interval} minPacks={minPacks} lessReason={t('tooFull', { used: usedGb, size: machineDiskGib(size, Math.max(0, packs - 1), gifted) })} disabledReason={lockedReason} />
             {footer ?? (machine?.usedDiskGib != null && <Note>{t('notes.diskUsed', { used: usedGb, total: machine.diskGib })}</Note>)}
         </Panel>
     )

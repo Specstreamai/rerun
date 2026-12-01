@@ -137,6 +137,8 @@ export type LifetimeBillingState = {
     // until the renewal when it gave some back.
     machineSize: MachineSize
     heldMachine: { machineSize: MachineSize; storagePacks: number }
+    // Storage the team gave the workspace for free, in GB, on top of its size and its packs.
+    giftedStorageGib: number
     machine: MachineReading | null
     // The renewal of the add-ons subscription, null without one.
     periodEnd: string | null
@@ -159,7 +161,7 @@ export async function getLifetimeBillingState(): Promise<LifetimeBillingState> {
     const { data: workspace } = await selectMaybeSingle(
         createServiceRoleClient(),
         'workspaces',
-        ['stripe_customer_id', 'stripe_addons_subscription_id', 'addons_current_period_end', 'machine_size', 'storage_packs'] as const,
+        ['stripe_customer_id', 'stripe_addons_subscription_id', 'addons_current_period_end', 'machine_size', 'storage_packs', 'gifted_storage_gib'] as const,
         { id: workspaceId },
     )
     const [customer, subscription, machine] = await Promise.all([
@@ -174,6 +176,7 @@ export async function getLifetimeBillingState(): Promise<LifetimeBillingState> {
         quantities: live ? quantitiesFromItems(live.items.data).quantities : ZERO_QUANTITIES,
         machineSize: live ? machineOfItems(live.items.data).size : INCLUDED_MACHINE_SIZE,
         heldMachine: { machineSize: parseMachineSize(workspace?.machine_size), storagePacks: workspace?.storage_packs ?? 0 },
+        giftedStorageGib: workspace?.gifted_storage_gib ?? 0,
         machine,
         periodEnd: live ? (workspace?.addons_current_period_end ?? null) : null,
         nextInvoice: live && !live.cancel_at_period_end ? await readNextInvoice(live) : null,

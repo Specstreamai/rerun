@@ -33,6 +33,7 @@ export function LifetimeMachinePanel({ state, onDone }: { state: LifetimeBilling
     const locale = useLocale()
     const errorText = useErrorText()
     const held = state.heldMachine
+    const gifted = state.giftedStorageGib
     const paid = lifetimePaidMachine(state)
     const [size, setSize] = useState<MachineSize>(paid.machineSize)
     const [packs, setPacks] = useState(paid.storagePacks)
@@ -44,12 +45,12 @@ export function LifetimeMachinePanel({ state, onDone }: { state: LifetimeBilling
     const lockedReason = state.trialing ? t('lifetimeTrialReason') : undefined
     const machine = state.machine
     const usedGb = Math.ceil(machine?.usedDiskGib ?? 0)
-    const unavailable = Object.fromEntries(MACHINE_SIZES.filter(each => tooFullFor(machine, each, packs)).map(each => [each, t('tooFull', { used: usedGb, size: machineDiskGib(each, packs) })]))
+    const unavailable = Object.fromEntries(MACHINE_SIZES.filter(each => tooFullFor(machine, each, packs, gifted)).map(each => [each, t('tooFull', { used: usedGb, size: machineDiskGib(each, packs, gifted) })]))
     const changed = size !== paid.machineSize || packs !== paid.storagePacks
-    const heldDisk = machineDiskGib(held.machineSize, held.storagePacks)
-    const paidDisk = machineDiskGib(paid.machineSize, paid.storagePacks)
+    const heldDisk = machineDiskGib(held.machineSize, held.storagePacks, gifted)
+    const paidDisk = machineDiskGib(paid.machineSize, paid.storagePacks, gifted)
     const pending = compareMachineSizes(paid.machineSize, held.machineSize) < 0 || paidDisk < heldDisk
-    const targetDisk = machineDiskGib(size, packs)
+    const targetDisk = machineDiskGib(size, packs, gifted)
     const sizeChange = compareMachineSizes(size, held.machineSize)
     const grows = sizeChange > 0 || targetDisk > heldDisk
     const shrinks = sizeChange < 0 || targetDisk < heldDisk
@@ -125,8 +126,8 @@ export function LifetimeMachinePanel({ state, onDone }: { state: LifetimeBilling
                 packs={packs}
                 onChange={setPacks}
                 interval="monthly"
-                minPacks={minPacksFor(machine, size, MAX_STORAGE_PACKS)}
-                lessReason={t('tooFull', { used: usedGb, size: machineDiskGib(size, Math.max(0, packs - 1)) })}
+                minPacks={minPacksFor(machine, size, MAX_STORAGE_PACKS, gifted)}
+                lessReason={t('tooFull', { used: usedGb, size: machineDiskGib(size, Math.max(0, packs - 1), gifted) })}
                 disabledReason={lockedReason}
             />
             {footer ?? (machine?.usedDiskGib != null && <Note>{t('notes.diskUsed', { used: usedGb, total: machine.diskGib })}</Note>)}

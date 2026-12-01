@@ -545,6 +545,8 @@ export type SubscriptionState = {
     // What the workspace runs on this period: a smaller size or fewer packs bought back land at the
     // renewal, until then it keeps these.
     heldMachine: { machineSize: MachineSize; storagePacks: number }
+    // Storage the team gave the workspace for free, in GB, on top of its size and its packs.
+    giftedStorageGib: number
     // A switch to monthly waiting for the end of the paid year, with the plan it lands on.
     pendingSwitch: { selection: FullPlanSelection; at: string } | null
     // Flat amount taken off the list price on every invoice of the current interval, for a workspace
@@ -599,7 +601,7 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
     const { data: workspace } = await selectSingle(
         supabase,
         'workspaces',
-        ['stripe_subscription_id', 'subscription_status', 'current_period_end', 'rerun_budget_micros', 'machine_size', 'storage_packs'] as const,
+        ['stripe_subscription_id', 'subscription_status', 'current_period_end', 'rerun_budget_micros', 'machine_size', 'storage_packs', 'gifted_storage_gib'] as const,
         { id: workspaceId },
     )
     if (!workspace?.stripe_subscription_id) return null
@@ -636,6 +638,7 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
         machineSize,
         machine,
         heldMachine: { machineSize: largerMachineSize(parseMachineSize(workspace.machine_size), machineSize), storagePacks: Math.max(workspace.storage_packs, quantities.storage_pack) },
+        giftedStorageGib: workspace.gifted_storage_gib,
         pendingSwitch,
         monthlyDiscountCents: permanentDiscountCents(subscription) + legacyBaseDiscountCents(subscription.items.data),
         pendingDowngrade,
@@ -818,9 +821,9 @@ function assertValidQuantities(target: AddonQuantities): void {
 // Only a change that pays for less disk than `items` do is judged: adding a slot to a workspace whose
 // disk is full, or keeping its size, is never refused for it.
 export async function assertMachineFits(workspaceId: number, target: { machineSize: MachineSize; storagePacks: number }, items: Stripe.SubscriptionItem[]): Promise<void> {
-    const diskGib = machineDiskGib(target.machineSize, target.storagePacks)
-    if (diskGib >= machineDiskGib(machineOfItems(items).size, quantitiesFromItems(items).quantities.storage_pack)) return
-    const machine = await readMachine(workspaceId)
+    if (machineDiskGib(target.machineSize, target.storagePacks) >= machineDiskGib(machineOfItems(items).size, quantitiesFromItems(items).quantities.storage_pack)) return
+    const [machine, { data: workspace }] = await Promise.all([readMachine(workspaceId), selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['gifted_storage_gib'] as const, { id: workspaceId })])
+    const diskGib = machineDiskGib(target.machineSize, target.storagePacks, workspace?.gifted_storage_gib ?? 0)
     if (!machine || diskGib >= machine.diskGib || fitsOnDisk(machine.usedDiskGib, diskGib)) return
     throw new AppError('machineDataTooBig', { used: Math.ceil(machine.usedDiskGib ?? 0), size: diskGib })
 }

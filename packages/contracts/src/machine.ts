@@ -32,6 +32,9 @@ export const STORAGE_PACK_GIB = 50
 
 export const MAX_STORAGE_PACKS = 10
 
+// Storage the team can give a workspace for free, in GB: the check of `workspaces.gifted_storage_gib`.
+export const MAX_GIFTED_STORAGE_GIB = 500
+
 export function isMachineSize(value: unknown): value is MachineSize {
     return typeof value === 'string' && (MACHINE_SIZES as readonly string[]).includes(value)
 }
@@ -50,9 +53,10 @@ export function largerMachineSize(a: MachineSize, b: MachineSize): MachineSize {
     return compareMachineSizes(a, b) >= 0 ? a : b
 }
 
-// The disk a machine of `size` holding `storagePacks` packs has.
-export function machineDiskGib(size: MachineSize, storagePacks: number): number {
-    return MACHINE_SPECS[size].diskGib + storagePacks * STORAGE_PACK_GIB
+// The disk a machine of `size` holding `storagePacks` packs has, with the storage the team gave the
+// workspace for free (`workspaces.gifted_storage_gib`) on top.
+export function machineDiskGib(size: MachineSize, storagePacks: number, giftedStorageGib = 0): number {
+    return MACHINE_SPECS[size].diskGib + storagePacks * STORAGE_PACK_GIB + giftedStorageGib
 }
 
 // What the machine of a workspace really has, read off the machine rather than the bill: a size

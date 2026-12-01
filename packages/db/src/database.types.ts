@@ -4454,6 +4454,7 @@ export type Database = {
           current_period_end: string | null
           custom_integrations: boolean
           first_paid_at: string | null
+          gifted_storage_gib: number
           icon_url: string | null
           id: number
           is_sandbox: boolean
@@ -4498,6 +4499,7 @@ export type Database = {
           current_period_end?: string | null
           custom_integrations?: boolean
           first_paid_at?: string | null
+          gifted_storage_gib?: number
           icon_url?: string | null
           id?: number
           is_sandbox?: boolean
@@ -4542,6 +4544,7 @@ export type Database = {
           current_period_end?: string | null
           custom_integrations?: boolean
           first_paid_at?: string | null
+          gifted_storage_gib?: number
           icon_url?: string | null
           id?: number
           is_sandbox?: boolean

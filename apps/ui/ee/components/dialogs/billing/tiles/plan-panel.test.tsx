@@ -19,6 +19,7 @@ const ACTIVE: SubscriptionState = {
     machineSize: 'small',
     machine: null,
     heldMachine: { machineSize: 'small', storagePacks: 0 },
+    giftedStorageGib: 0,
     pendingSwitch: null,
     monthlyDiscountCents: 0,
     pendingDowngrade: {},

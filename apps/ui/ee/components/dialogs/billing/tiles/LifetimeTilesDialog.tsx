@@ -155,6 +155,7 @@ function LifetimeHome({ state, data, machineOffered, go, onConnectAi }: { state:
                 {machineOffered && (
                     <MachineTile
                         held={held}
+                        giftedStorageGib={state.giftedStorageGib}
                         machine={state.machine}
                         pending={shrinks && state.periodEnd ? { size: paid.machineSize, date: billingDate(state.periodEnd, locale) } : null}
                         lockedReason={state.trialing ? tMachine('lifetimeTrialReason') : undefined}

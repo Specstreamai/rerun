@@ -194,6 +194,7 @@ describe('getLifetimeBillingState', () => {
             business: { name: null, country: null, taxId: null },
             machineSize: 'small',
             heldMachine: { machineSize: 'small', storagePacks: 0 },
+            giftedStorageGib: 0,
             machine: null,
         })
         expect(stripe.customers.retrieve).not.toHaveBeenCalled()

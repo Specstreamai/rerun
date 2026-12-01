@@ -915,7 +915,7 @@ describe('extendTrial', () => {
 })
 
 describe('getSubscriptionState', () => {
-    const row = { stripe_subscription_id: 'sub_1', subscription_status: 'active', current_period_end: '2030-01-01T00:00:00+00:00', max_agents: 5, max_seats: 3, rerun_budget_micros: 5 * MICROS_PER_USD, machine_size: 'small', storage_packs: 0 }
+    const row = { stripe_subscription_id: 'sub_1', subscription_status: 'active', current_period_end: '2030-01-01T00:00:00+00:00', max_agents: 5, max_seats: 3, rerun_budget_micros: 5 * MICROS_PER_USD, machine_size: 'small', storage_packs: 0, gifted_storage_gib: 0 }
 
     it('is null for a workspace without a subscription or without the base plan', async () => {
         useDb({ row: { ...row, stripe_subscription_id: null } })
@@ -949,6 +949,7 @@ describe('getSubscriptionState', () => {
             machineSize: 'small',
             machine: null,
             heldMachine: { machineSize: 'small', storagePacks: 0 },
+            giftedStorageGib: 0,
             pendingSwitch: null,
             monthlyDiscountCents: 300 + 500,
             pendingDowngrade: { rerun_budget_micros: 5 * MICROS_PER_USD },
@@ -1920,6 +1921,14 @@ describe('the machine size and the storage packs', () => {
             m.readMachine.mockResolvedValueOnce({ size: 'large', diskGib: 150, usedDiskGib: null })
             await changePlan(select('small'))
             expect(stripe.subscriptions.update).toHaveBeenCalledTimes(2)
+        })
+
+        it('counts the storage the team gave the workspace in the smaller disk', async () => {
+            useDb({ row: { ...editable, gifted_storage_gib: 10 } })
+            m.readMachine.mockResolvedValue({ size: 'large', diskGib: 160, usedDiskGib: 50 })
+            await expect(changePlan(select('medium'))).resolves.toBeTruthy()
+            m.readMachine.mockResolvedValue({ size: 'large', diskGib: 160, usedDiskGib: 55 })
+            await expect(changePlan(select('medium'))).rejects.toThrow('Your machine holds 55 GB, too much for a 70 GB disk. Free some space first.')
         })
 
         it('reads nothing off the machine for a larger size', async () => {
