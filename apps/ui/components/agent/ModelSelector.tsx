@@ -88,7 +88,7 @@ function ReasoningEffortMenu({ modelName, effort, onPick }: { modelName: string;
 
 // The filled star of the model the coworker runs by default. The tooltip sits on a span: CommandItem
 // swallows the pointer events of an svg.
-function CoworkerDefaultStar() {
+export function CoworkerDefaultStar() {
     const t = useTranslations('agent.modelSelector')
     return (
         <TooltipLabeled label={t('coworkerDefault')}>
@@ -145,7 +145,6 @@ type ModelSelectorProps = {
 export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, onConnectionChange, onRefusedModelChange, pickerKey, onPicked, conversationId }: ModelSelectorProps) {
     const t = useTranslations('agent.modelSelector')
     const tShared = useTranslations('agent.modelsShared')
-    const tManaged = useTranslations('managed.credit')
     const { name: brandName } = useBrand()
     const creditDetail = useRerunCreditDetail()
     const windowsSummary = usePlanWindowsSummary()
@@ -170,10 +169,6 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
     // As the engine reads it: the conversation's level, else the coworker's on the model it was set for.
     const effort = selection.model && selection.effort !== undefined ? selection.effort : model === pinnedModel ? pinnedEffort : null
     const hasAvailable = availableGroups.length > 0
-    const connectedProviders = useMemo(() => new Set(availableGroups.map(group => group.provider)), [availableGroups])
-    const claudePlanOffered = useClaudePlanOffered()
-    const { grokOffered } = useWorkspaceConnections()
-    const missingSubscriptions = SUBSCRIPTION_PROVIDERS.filter(provider => !connectedProviders.has(provider) && (claudePlanOffered || provider !== 'claude') && (grokOffered || provider !== 'grok'))
     const hasOwnConnection = availableGroups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
     // Only when nothing at all was chosen: an override on this conversation is still a choice, and
     // the trigger has to say which model that turn will bill.
@@ -302,13 +297,47 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
         [close, addAiProvider]
     )
 
-    const connectSubscription = useCallback(
-        (provider: SubscriptionProvider) => {
-            track('connection_cta_clicked', { source: 'model_picker' })
-            addProvider(provider)
-        },
-        [addProvider]
-    )
+    // The default is a model and its level: the coworker's model on another level offers the star
+    // again, to save that level.
+    const renderStar = (group: ConnectionGroup, row: { id: string; label: string }, levelOfRow: ReasoningEffort | null) => {
+        if (pinnedConnectionId === group.connectionId && pinnedModel === row.id && levelOfRow === pinnedEffort) {
+            return <CoworkerDefaultStar />
+        }
+        if (!canSetDefault) {
+            return (
+                <TooltipDisabledReason reason={tShared('boxManageReason')}>
+                    <span
+                        className="inline-flex"
+                        onClick={e => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                        }}
+                    >
+                        <button type="button" tabIndex={-1} disabled aria-label={t('makeDefault', { model: row.label })} className="shrink-0 text-muted-foreground opacity-40">
+                            <StarIcon className="size-3.5" />
+                        </button>
+                    </span>
+                </TooltipDisabledReason>
+            )
+        }
+        return (
+            <TooltipLabeled label={t('setCoworkerDefault')}>
+                <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label={t('makeDefault', { model: row.label })}
+                    className="shrink-0 text-muted-foreground opacity-40 transition-opacity group-hover/model:opacity-70 hover:text-foreground hover:opacity-100"
+                    onClick={e => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        void makeDefault(group, row.id, levelOfRow)
+                    }}
+                >
+                    <StarIcon className="size-3.5" />
+                </button>
+            </TooltipLabeled>
+        )
+    }
 
     const usage = active ? pillUsage(active, rerunCredit) : null
     const usageOfCredit = active?.connectionId === RERUN_CONNECTION_ID
@@ -357,137 +386,140 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
                 trigger
             )}
             <PopoverContent align="start" className="w-80 gap-0 p-0">
-                <Command>
-                    <CommandList className="max-h-[min(32rem,70vh)]">
-                        <CommandEmpty>{t('empty')}</CommandEmpty>
-                        {supportsBoxDefault && boxDefaultPick && (
-                            <CommandGroup>
-                                <TooltipDisabledReason reason={canSetDefault || followsBoxDefault ? undefined : tShared('boxManageReason')} side="right" className="flex w-full">
-                                    <CommandItem className="flex-1" value="workspace default model" data-checked={showingBoxDefault} disabled={!canSetDefault && !followsBoxDefault} onSelect={useBoxDefault}>
-                                        <span className="flex min-w-0 flex-1 flex-col">
-                                            <span className="truncate">{t('workspaceDefault')}</span>
-                                            <span className="truncate text-[11px] text-muted-foreground">{modelLabel(boxDefaultPick.model, brandName)}</span>
-                                        </span>
-                                        {/* The star says what the agent runs by default, not what this conversation picked, so
-                                            it stays filled while an override is in force. */}
-                                        <ModelRowControls star={followsBoxDefault && <CoworkerDefaultStar />} />
-                                    </CommandItem>
-                                </TooltipDisabledReason>
-                            </CommandGroup>
-                        )}
-                        {availableGroups.map(group => (
-                            <CommandGroup
-                                key={group.connectionId}
-                                heading={
-                                    <span className="flex min-w-0 items-center gap-1.5">
-                                        <ProviderIcon provider={group.provider} className="size-3.5 shrink-0" />
-                                        <span className="truncate">{group.label}</span>
-                                        {group.connectionId === RERUN_CONNECTION_ID ? <RerunCreditHint credit={rerunCredit} /> : <PlanLimitHint windows={group.planWindows} provider={group.provider} />}
-                                    </span>
-                                }
-                            >
-                                {group.models.map(m => {
-                                    const levelOfRow = rowEffort(group, m.id)
-                                    // The default is a model and its level: the coworker's model on another level
-                                    // offers the star again, to save that level.
-                                    const isDefault = pinnedConnectionId === group.connectionId && pinnedModel === m.id && levelOfRow === pinnedEffort
-                                    const disabledReason = group.connectionId !== RERUN_CONNECTION_ID ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable
-                                    if (disabledReason) {
-                                        return (
-                                            <TooltipDisabledReason key={m.id} reason={disabledReason} side="right" className="flex w-full">
-                                                <CommandItem className="flex-1" value={`${group.label} ${m.label} ${m.id}`} disabled>
-                                                    <ModelTierRow label={m.label} description={m.description} trailing={<ModelRowControls power={m.power} />} />
-                                                </CommandItem>
-                                            </TooltipDisabledReason>
-                                        )
-                                    }
-                                    const defaultStar = isDefault ? (
-                                        <CoworkerDefaultStar />
-                                    ) : !canSetDefault ? (
-                                        <TooltipDisabledReason reason={tShared('boxManageReason')}>
-                                            <span
-                                                className="inline-flex"
-                                                onClick={e => {
-                                                    e.preventDefault()
-                                                    e.stopPropagation()
-                                                }}
-                                            >
-                                                <button type="button" tabIndex={-1} disabled aria-label={t('makeDefault', { model: m.label })} className="shrink-0 text-muted-foreground opacity-40">
-                                                    <StarIcon className="size-3.5" />
-                                                </button>
-                                            </span>
-                                        </TooltipDisabledReason>
-                                    ) : (
-                                        <TooltipLabeled label={t('setCoworkerDefault')}>
-                                            <button
-                                                type="button"
-                                                tabIndex={-1}
-                                                aria-label={t('makeDefault', { model: m.label })}
-                                                className="shrink-0 text-muted-foreground opacity-40 transition-opacity group-hover/model:opacity-70 hover:text-foreground hover:opacity-100"
-                                                onClick={e => {
-                                                    e.preventDefault()
-                                                    e.stopPropagation()
-                                                    void makeDefault(group, m.id, levelOfRow)
-                                                }}
-                                            >
-                                                <StarIcon className="size-3.5" />
-                                            </button>
-                                        </TooltipLabeled>
-                                    )
-                                    const effortMenu = acceptsReasoningEffort(group.provider, m.id) ? <ReasoningEffortMenu modelName={m.label} effort={levelOfRow} onPick={level => selectModel(group, m.id, level)} /> : null
-                                    const effortLabel = levelOfRow && <span className="shrink-0 text-[11px] text-muted-foreground">{t(EFFORT_KEY[levelOfRow])}</span>
-                                    const controls = <ModelRowControls star={defaultStar} effortMenu={effortMenu} power={m.power} />
-                                    if (m.description) {
-                                        return (
-                                            <CommandItem
-                                                key={m.id}
-                                                className="group/model"
-                                                value={`${group.label} ${m.label} ${m.id}`}
-                                                data-checked={active?.connectionId === group.connectionId && model === m.id}
-                                                onSelect={() => selectModel(group, m.id, levelOfRow)}
-                                            >
-                                                <ModelTierRow
-                                                    label={m.label}
-                                                    description={m.description}
-                                                    trailing={
-                                                        <>
-                                                            {effortLabel}
-                                                            {controls}
-                                                        </>
-                                                    }
-                                                />
-                                            </CommandItem>
-                                        )
-                                    }
-                                    return (
-                                        <CommandItem
-                                            key={m.id}
-                                            className="group/model"
-                                            value={`${group.label} ${m.label} ${m.id}`}
-                                            data-checked={active?.connectionId === group.connectionId && model === m.id}
-                                            onSelect={() => selectModel(group, m.id, levelOfRow)}
-                                        >
-                                            <span className="min-w-0 flex-1 truncate">{m.label}</span>
-                                            {effortLabel}
-                                            {controls}
-                                        </CommandItem>
-                                    )
-                                })}
-                            </CommandGroup>
-                        ))}
-                        {missingSubscriptions.length > 0 &&
-                            (hasOwnConnection ? (
-                                <SubscriptionNudge providers={missingSubscriptions} onConnect={connectSubscription} />
-                            ) : (
-                                <SubscriptionPitch providers={missingSubscriptions} onConnect={connectSubscription} />
-                            ))}
-                        <CommandSeparator />
-                        <CommandGroup>
-                            <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} onConnect={addProvider} onManage={manage} />
-                        </CommandGroup>
-                    </CommandList>
-                </Command>
+                <ModelPickerList
+                    groups={availableGroups}
+                    defaultRow={
+                        supportsBoxDefault && boxDefaultPick
+                            ? { model: boxDefaultPick.model, checked: showingBoxDefault, starred: followsBoxDefault, disabledReason: canSetDefault || followsBoxDefault ? undefined : tShared('boxManageReason') }
+                            : null
+                    }
+                    onPickDefault={useBoxDefault}
+                    isChecked={(group, rowModel) => active?.connectionId === group.connectionId && model === rowModel}
+                    rowEffort={rowEffort}
+                    onPick={selectModel}
+                    renderStar={renderStar}
+                    onAddProvider={addProvider}
+                    onManage={manage}
+                />
             </PopoverContent>
         </Popover>
+    )
+}
+
+type ModelPickerDefaultRow = { model: string; checked: boolean; starred: boolean; disabledReason?: string }
+
+type ModelPickerListProps = {
+    groups: ConnectionGroup[]
+    // The "Workspace default" row, with the model it stands for. Null where it has no meaning.
+    defaultRow: ModelPickerDefaultRow | null
+    onPickDefault: () => void
+    isChecked: (group: ConnectionGroup, model: string) => boolean
+    // The reasoning level a row shows and keeps when it is picked.
+    rowEffort: (group: ConnectionGroup, model: string) => ReasoningEffort | null
+    onPick: (group: ConnectionGroup, model: string, effort: ReasoningEffort | null) => void
+    renderStar?: (group: ConnectionGroup, model: { id: string; label: string }, effort: ReasoningEffort | null) => ReactNode
+    onAddProvider: (provider: AddableProvider) => void
+    onManage: () => void
+}
+
+// The list of the model picker, controlled: the chat's picker for a coworker that exists, and the New
+// coworker dialog for one that does not yet.
+export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, rowEffort, onPick, renderStar, onAddProvider, onManage }: ModelPickerListProps) {
+    const t = useTranslations('agent.modelSelector')
+    const tShared = useTranslations('agent.modelsShared')
+    const tManaged = useTranslations('managed.credit')
+    const { name: brandName } = useBrand()
+    const rerunCredit = useRerunCredit()
+    const claudePlanOffered = useClaudePlanOffered()
+    const { grokOffered } = useWorkspaceConnections()
+    const connectedProviders = useMemo(() => new Set(groups.map(group => group.provider)), [groups])
+    const missingSubscriptions = SUBSCRIPTION_PROVIDERS.filter(provider => !connectedProviders.has(provider) && (claudePlanOffered || provider !== 'claude') && (grokOffered || provider !== 'grok'))
+    const hasOwnConnection = groups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
+
+    const connectSubscription = (provider: SubscriptionProvider) => {
+        track('connection_cta_clicked', { source: 'model_picker' })
+        onAddProvider(provider)
+    }
+
+    return (
+        <Command>
+            <CommandList className="max-h-[min(32rem,70vh)]">
+                <CommandEmpty>{t('empty')}</CommandEmpty>
+                {defaultRow && (
+                    <CommandGroup>
+                        <TooltipDisabledReason reason={defaultRow.disabledReason} side="right" className="flex w-full">
+                            <CommandItem className="flex-1" value="workspace default model" data-checked={defaultRow.checked} disabled={Boolean(defaultRow.disabledReason)} onSelect={onPickDefault}>
+                                <span className="flex min-w-0 flex-1 flex-col">
+                                    <span className="truncate">{t('workspaceDefault')}</span>
+                                    <span className="truncate text-[11px] text-muted-foreground">{modelLabel(defaultRow.model, brandName)}</span>
+                                </span>
+                                {/* The star says what the agent runs by default, not what this conversation picked, so
+                                    it stays filled while an override is in force. */}
+                                <ModelRowControls star={defaultRow.starred && <CoworkerDefaultStar />} />
+                            </CommandItem>
+                        </TooltipDisabledReason>
+                    </CommandGroup>
+                )}
+                {groups.map(group => (
+                    <CommandGroup
+                        key={group.connectionId}
+                        heading={
+                            <span className="flex min-w-0 items-center gap-1.5">
+                                <ProviderIcon provider={group.provider} className="size-3.5 shrink-0" />
+                                <span className="truncate">{group.label}</span>
+                                {group.connectionId === RERUN_CONNECTION_ID ? <RerunCreditHint credit={rerunCredit} /> : <PlanLimitHint windows={group.planWindows} provider={group.provider} />}
+                            </span>
+                        }
+                    >
+                        {group.models.map(m => {
+                            const levelOfRow = rowEffort(group, m.id)
+                            const disabledReason = group.connectionId !== RERUN_CONNECTION_ID ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable
+                            if (disabledReason) {
+                                return (
+                                    <TooltipDisabledReason key={m.id} reason={disabledReason} side="right" className="flex w-full">
+                                        <CommandItem className="flex-1" value={`${group.label} ${m.label} ${m.id}`} disabled>
+                                            <ModelTierRow label={m.label} description={m.description} trailing={<ModelRowControls power={m.power} />} />
+                                        </CommandItem>
+                                    </TooltipDisabledReason>
+                                )
+                            }
+                            const effortMenu = acceptsReasoningEffort(group.provider, m.id) ? <ReasoningEffortMenu modelName={m.label} effort={levelOfRow} onPick={level => onPick(group, m.id, level)} /> : null
+                            const effortLabel = levelOfRow && <span className="shrink-0 text-[11px] text-muted-foreground">{t(EFFORT_KEY[levelOfRow])}</span>
+                            const controls = <ModelRowControls star={renderStar?.(group, m, levelOfRow)} effortMenu={effortMenu} power={m.power} />
+                            const itemProps = { className: 'group/model', value: `${group.label} ${m.label} ${m.id}`, 'data-checked': isChecked(group, m.id), onSelect: () => onPick(group, m.id, levelOfRow) }
+                            if (m.description) {
+                                return (
+                                    <CommandItem key={m.id} {...itemProps}>
+                                        <ModelTierRow
+                                            label={m.label}
+                                            description={m.description}
+                                            trailing={
+                                                <>
+                                                    {effortLabel}
+                                                    {controls}
+                                                </>
+                                            }
+                                        />
+                                    </CommandItem>
+                                )
+                            }
+                            return (
+                                <CommandItem key={m.id} {...itemProps}>
+                                    <span className="min-w-0 flex-1 truncate">{m.label}</span>
+                                    {effortLabel}
+                                    {controls}
+                                </CommandItem>
+                            )
+                        })}
+                    </CommandGroup>
+                ))}
+                {missingSubscriptions.length > 0 &&
+                    (hasOwnConnection ? <SubscriptionNudge providers={missingSubscriptions} onConnect={connectSubscription} /> : <SubscriptionPitch providers={missingSubscriptions} onConnect={connectSubscription} />)}
+                <CommandSeparator />
+                <CommandGroup>
+                    <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} onConnect={onAddProvider} onManage={onManage} />
+                </CommandGroup>
+            </CommandList>
+        </Command>
     )
 }
