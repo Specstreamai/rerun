@@ -1,7 +1,7 @@
 import type { CoworkerLook, TemplateAgent, TemplateConnector } from '@rerun/contracts'
 
 import { CABLE_DRAW_MS } from './components/TileLinks'
-import { BLOCK_HEIGHT, GRID_SIZE, TILE_H, TILE_W, hashUnit, isoPosition, tileTopLift } from './iso'
+import { BLOCK_HEIGHT, GRID_SIZE, TILE_H, TILE_W, hashUnit, isoPosition, tileHeadLift, tileTopLift } from './iso'
 import { type AgentStatus, agentTileStyle, connectorTileStyle, wearLook } from './presets'
 import type { Tile, TileLink } from './types'
 
@@ -232,7 +232,7 @@ export function frameTemplateBoard(tiles: Tile[], frame: BoardFrame, maxZoom: nu
         const tileLeft = isoLeft - ((span - 1) * TILE_W) / 2
         left = Math.min(left, tileLeft - CENTER_ISO.left)
         right = Math.max(right, tileLeft + span * TILE_W - CENTER_ISO.left)
-        top = Math.min(top, isoTop - tileTopLift(tile.style, span) - CENTER_ISO.top)
+        top = Math.min(top, isoTop - tileHeadLift(tile.style, span) - CENTER_ISO.top)
         bottom = Math.max(bottom, isoTop + span * TILE_H - CENTER_ISO.top)
     }
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { CONTAINER_SIDES, DEFAULT_SPAN, DIAMOND, GRID_SIZE, ISO_ZOOM, MIN_CONTAINER_SPAN, TILE_H, TILE_W, clampAnchorToRange, containerCellRange, containerContainsTile, isPlaced, isoPosition, placementRefusal, resizedContainerRect, screenToGrid, tileCoversCell, tileTopLift, tileZ, tilesOverlap } from './iso'
+import { CONTAINER_SIDES, DEFAULT_SPAN, DIAMOND, GRID_SIZE, ISO_ZOOM, MIN_CONTAINER_SPAN, TILE_H, TILE_W, clampAnchorToRange, containerCellRange, containerContainsTile, isPlaced, isoPosition, placementRefusal, resizedContainerRect, screenToGrid, tileCoversCell, tileHeadLift, tileTopLift, tileZ, tilesOverlap } from './iso'
 import type { Container, ContainerCellRect, ContainerHandle, ContainerSide, FrameInset, IsoCamera, IsoFocusRequest, IsoGridProps, Tile, TileLink, TileToast } from './types'
 import { TileBlock } from './components/TileBlock'
 import { TileResultsCard } from './components/TileResultsCard'
@@ -114,7 +114,7 @@ function contentWorldBox(tiles: Tile[], containers: Container[], worldOffset: { 
         const b = tileBox(t.position.col, t.position.row, spanOf(t), worldOffset)
         left = Math.min(left, b.left)
         right = Math.max(right, b.left + b.width)
-        top = Math.min(top, b.top - tileTopLift(t.style, spanOf(t)))
+        top = Math.min(top, b.top - tileHeadLift(t.style, spanOf(t)))
         bottom = Math.max(bottom, b.top + b.height)
     }
     for (const c of containers) {
@@ -1439,7 +1439,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                     c'est elle qui tient sa sortie — la démonter au départ du curseur la couperait
                     net. */}
                 <TileStatusBubble tile={hoveredTile ?? null} worldOffset={worldOffset} reducedMotion={reducedMotion} />
-                <TileResultsCard tile={hoveredTile ?? null} worldOffset={worldOffset} reducedMotion={reducedMotion} />
+                <TileResultsCard tile={hoveredTile ?? null} selected={!!hoveredTile && hoveredTile.id === selectedTileId} worldOffset={worldOffset} reducedMotion={reducedMotion} />
 
                 {/* Toasts « vivants » : montrent ce que fait chaque tile (réflexion → action). */}
                 {toasts.map(toast => {

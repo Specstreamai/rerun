@@ -3,9 +3,9 @@
 import { memo } from 'react'
 import { HandIcon, LockIcon, TriangleAlertIcon } from '../../icons'
 import { Badge } from '../../primitives/badge'
-import { BLOCK_HEIGHT, DEFAULT_SPAN, DIAMOND, ISO_DIM_MS, ISO_DIM_OPACITY, ISO_HALO_COLOR, TILE_H, TILE_W, buddyFootprintShare, hashUnit, isoPosition, tileTopLift, tileZ } from '../iso'
+import { BLOCK_HEIGHT, DEFAULT_SPAN, DIAMOND, ISO_DIM_MS, ISO_DIM_OPACITY, ISO_HALO_COLOR, TILE_H, TILE_W, hashUnit, isoPosition, tileTopLift, tileZ } from '../iso'
 import { TileHalo } from './TileHalo'
-import { BUDDY_BADGE_GAP, TileBuddy } from './TileBuddy'
+import { TileBuddy, buddyBadgeTop } from './TileBuddy'
 import { TileCountdownBadge } from './TileCountdownBadge'
 import { buddyColor, buddyLook, buddyMood } from './buddy/buddy-look'
 import type { Tile } from '../types'
@@ -129,7 +129,7 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
     const PinnedIcon = pinnedStatus?.icon === 'hand' ? HandIcon : pinnedStatus?.icon === 'warning' ? TriangleAlertIcon : null
     // Pendant du TileStatusBubble que l'IsoGrid pose au-dessus de la tile survolée.
     const statusBubbleShowing = !ghost && !!hovered && !!s.status
-    const badgeTop = buddy ? (AH / 2) * (1 - buddyFootprintShare(s)) - rise - BUDDY_BADGE_GAP : -18
+    const badgeTop = buddy ? buddyBadgeTop(s, span, selected && !ghost) : -18
     // A coworker waiting on you can have finished other work too: the hand moves into the results
     // pill instead of hiding it.
     const waitingWithResults = s.badge === 'hand' && !!s.results?.count
@@ -185,7 +185,7 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                 est porté par l'enveloppe, le clignotement restant sur l'élément intérieur — les deux
                 jouent sur l'opacité et se disputeraient le même élément. */}
             {s.badge === 'hand' && !waitingWithResults && (
-                <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center" style={{ top: badgeTop, opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms` }}>
+                <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center" style={{ top: badgeTop, opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms, top 200ms ease-out` }}>
                     {/* 2.5 itérations : finit pile sur la keyframe 50% (opacité 1 = base), donc le
                         gel est invisible et aucun fill-mode n'est nécessaire. */}
                     <span className="flex" style={{ animation: anim('agent-waiting-dot 1.5s ease-in-out 2.5') }}>
@@ -196,13 +196,13 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
 
             {/* Badge « lock » : tile éteinte, aucune animation (rien n'est en cours). */}
             {s.badge === 'lock' && (
-                <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center" style={{ top: badgeTop, opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms` }}>
+                <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center" style={{ top: badgeTop, opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms, top 200ms ease-out` }}>
                     <LockIcon className="size-3 text-neutral-400" />
                 </div>
             )}
 
             {(s.countdown || s.results) && (!s.badge || waitingWithResults) && !ghost && (
-                <div className="absolute inset-x-0 flex justify-center" style={{ top: badgeTop, transform: 'translateY(-50%)', opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms` }}>
+                <div className="absolute inset-x-0 flex justify-center" style={{ top: badgeTop, transform: 'translateY(-50%)', opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms, top 200ms ease-out` }}>
                     <TileCountdownBadge countdown={waitingWithResults ? undefined : s.countdown} results={s.results} waiting={waitingWithResults} />
                 </div>
             )}

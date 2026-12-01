@@ -3,12 +3,12 @@
 import { loadStickerIcon, type StickerIconGlyph } from '@rerun/cloud/sticker-icons'
 import type { CoworkerSticker } from '@rerun/contracts'
 import { useEffect, useState } from 'react'
+import { BUDDY_STICKER_SHARE } from '../../iso'
 import { topPlane } from './BuddyMaterial'
 import type { BoxGeometry } from './RoundedBox'
 
-// Its side as a share of the face's half-width, seen on the board: at √2 it would fill the face corner
-// to corner. The top's plane maps the face to a square of side halfW, so it is drawn √2 smaller there.
-const PRINTED_SHARE = 0.86
+// The top's plane maps the face to a square of side halfW, so the sticker is drawn √2 smaller there
+// than BUDDY_STICKER_SHARE says.
 const ICON_SHARE = 0.84
 const EMOJI_SHARE = 0.86
 // Printed into the face: an icon is a white line, an emoji or a picture keeps its colours a little
@@ -43,7 +43,7 @@ function useStickerIcon(name: string | null): StickerIconGlyph | null {
 // along the front-left edge, the one above the eyes.
 export function BuddySticker({ uid, sticker, geometry }: { uid: string; sticker: CoworkerSticker; geometry: BoxGeometry }) {
     const Icon = useStickerIcon(sticker.kind === 'icon' ? sticker.icon : null)
-    const side = (geometry.halfW * PRINTED_SHARE) / Math.SQRT2
+    const side = (geometry.halfW * BUDDY_STICKER_SHARE) / Math.SQRT2
     const centre = geometry.halfW / 2
     const softened = `url(#${uid}-sticker-ink)`
 

@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { HandIcon, TriangleAlertIcon } from '../../icons'
 import { useBuddyBlinks } from '../hooks/useBuddyBlinks'
-import { buddyFootprintShare, hashUnit } from '../iso'
+import { BLOCK_HEIGHT, BUDDY_LABEL_HEIGHT, DEFAULT_SPAN, TILE_H, buddyFootprintShare, buddyNameOverhang, hashUnit, tileHeadLift, tileTopLift } from '../iso'
 import type { TileStyle } from '../types'
 import { useKitTranslations } from '../../locale'
 import { tileStatusLabel } from '../status-label'
@@ -15,8 +15,9 @@ import { BUDDY_STATE_COLOR, buddyColor, buddyLook, buddyMood, type BuddyMood } f
 // it does to the floor: it lights a pool of its colour around it and presses a contact shadow
 // right under its base.
 
-// How far above the block's back corner the hand and lock badges float.
-export const BUDDY_BADGE_GAP = 10
+// How far above a buddy's head (the back corner of its block, or its name over it) the hand and lock
+// badges float.
+const BUDDY_BADGE_GAP = 10
 
 // Which moods move the block. The motion itself lives in styles.css, keyed on `data-buddy-motion`.
 const MOTION: Partial<Record<BuddyMood, 'bob' | 'shudder'>> = { working: 'bob', error: 'shudder' }
@@ -29,7 +30,6 @@ const POOL_MOTION: Partial<Record<BuddyMood, string>> = {
 
 // A buddy carries one label. With a pinned status it rolls between the name and the status instead
 // of stacking a second pill under the first.
-const LABEL_ROW_HEIGHT = 14
 const LABEL_ROW = 'flex h-[14px] items-center justify-center px-1.5'
 const LABEL_PILL = 'iso-buddy-label overflow-hidden rounded-[5px] text-[7.5px] font-medium tracking-tight whitespace-nowrap'
 const LABEL_NAME_HOLD_MS = 3200
@@ -42,7 +42,28 @@ const POOL_STRENGTH: Record<BuddyMood, number> = { idle: 0.32, working: 0.55, er
 const ACTIVE_POOL_STRENGTH = 0.6
 // How much taller a selected buddy stands, as a share of its depth. The motion lives in styles.css,
 // keyed on `data-buddy-stretched`.
-const SELECTED_STRETCH = 0.6
+export const BUDDY_SELECTED_STRETCH = 0.6
+
+type BuddyNamePlacement = { width: number; height: number; floorOffset: number; footprintShare: number; stretched?: boolean }
+
+// The bottom edge of a buddy's name pill, in its tile's box: on the back of its head, just clear of
+// the sticker printed on its top.
+export function buddyNameBottom({ width, height, floorOffset, footprintShare, stretched }: BuddyNamePlacement) {
+    const unit = (width * footprintShare) / (BUDDY_GEOMETRY.halfW * 2)
+    const floorY = floorOffset + height / 2
+    const depth = BUDDY_GEOMETRY.depth * (stretched ? 1 + BUDDY_SELECTED_STRETCH : 1)
+    const topBackCorner = floorY - (depth + BUDDY_GEOMETRY.halfH) * unit
+    return topBackCorner - buddyNameOverhang(BUDDY_GEOMETRY.halfH * unit) + BUDDY_LABEL_HEIGHT
+}
+
+// The top edge of the hand and the lock over a buddy, in its tile's box, and the centre line of its
+// results pill: over the back of its head and its name. A selected buddy stands taller and takes them
+// up with it.
+export function buddyBadgeTop(style: Pick<TileStyle, 'depth' | 'buddy' | 'label' | 'status'>, span = DEFAULT_SPAN, selected = false) {
+    const blockHeight = style.depth ?? BLOCK_HEIGHT
+    const stretch = selected ? tileTopLift(style, span) * BUDDY_SELECTED_STRETCH : 0
+    return ((span * TILE_H) / 2) * (1 - buddyFootprintShare(style)) - (tileHeadLift(style, span) - blockHeight) - stretch - BUDDY_BADGE_GAP
+}
 
 type TileBuddyProps = {
     id: string
@@ -82,7 +103,7 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
     const artLeft = floor.x - (anchor.x - BUDDY_VIEW.x) * unit
     const artTop = floor.y - (anchor.y - BUDDY_VIEW.y) * unit
     const shadowWidth = blockWidth * unit * 1.02
-    const labelTop = floor.y - BUDDY_GEOMETRY.depth * unit * (stretched ? 1 + SELECTED_STRETCH : 1)
+    const nameBottom = buddyNameBottom({ width, height, floorOffset, footprintShare: buddyFootprintShare(style), stretched })
 
     const motion = reducedMotion ? undefined : MOTION[mood]
     const poolMotion = reducedMotion ? undefined : POOL_MOTION[mood]
@@ -135,7 +156,7 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
                 data-buddy-motion={motion}
                 data-buddy-stretched={stretched ? '' : undefined}
                 style={{
-                    ['--buddy-stretch' as string]: SELECTED_STRETCH,
+                    ['--buddy-stretch' as string]: BUDDY_SELECTED_STRETCH,
                     left: artLeft,
                     top: artTop,
                     width: artSize,
@@ -152,7 +173,7 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
             </div>
 
             {(style.label != null || statusRow) && (
-                <div className="absolute flex justify-center pointer-events-none select-none" style={{ left: 0, width, top: labelTop, transform: 'translateY(-50%)', transition: 'top 200ms ease-out' }}>
+                <div className="absolute flex justify-center pointer-events-none select-none" style={{ left: 0, width, top: nameBottom, transform: 'translateY(-100%)', transition: 'top 200ms ease-out' }}>
                     <BuddyLabel id={id} name={style.label ?? null} status={statusRow} maxWidth={width * 1.15} reducedMotion={reducedMotion} paused={paused} />
                 </div>
             )}
@@ -217,7 +238,7 @@ function BuddyLabel({ id, name, status, maxWidth, reducedMotion, paused }: Buddy
 
     if (!rolls) {
         return (
-            <span className={LABEL_PILL} style={{ maxWidth, height: LABEL_ROW_HEIGHT }}>
+            <span className={LABEL_PILL} style={{ maxWidth, height: BUDDY_LABEL_HEIGHT }}>
                 {nameRow ?? status}
             </span>
         )
@@ -241,7 +262,7 @@ function BuddyLabel({ id, name, status, maxWidth, reducedMotion, paused }: Buddy
         <span
             className={`${LABEL_PILL} relative`}
             style={{
-                height: LABEL_ROW_HEIGHT,
+                height: BUDDY_LABEL_HEIGHT,
                 width: widths ? (showsStatus ? widths.status : widths.name) : undefined,
                 transition: turn === 0 ? undefined : `width ${LABEL_SLIDE}`,
             }}

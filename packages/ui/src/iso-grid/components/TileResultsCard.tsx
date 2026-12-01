@@ -4,10 +4,10 @@ import { memo } from 'react'
 
 import { useUiLocale } from '../../locale'
 import { shortRelativeTime } from '../../time'
-import { BLOCK_HEIGHT, DEFAULT_SPAN, TILE_H, TILE_W, buddyFootprintShare, isoPosition, tileTopLift } from '../iso'
+import { BLOCK_HEIGHT, DEFAULT_SPAN, TILE_W, isoPosition, tileHeadLift } from '../iso'
 import type { Tile, TileResults } from '../types'
 import { RESULTS_GREEN } from './TileCountdownBadge'
-import { BUDDY_BADGE_GAP } from './TileBuddy'
+import { buddyBadgeTop } from './TileBuddy'
 import { STATUS_BUBBLE_TOP } from './TileStatusBubble'
 import { FlagCheckeredIcon } from '../../icons'
 
@@ -17,25 +17,26 @@ const CARD_GAP = 8
 
 type Props = {
     tile: Tile | null
+    selected?: boolean
     worldOffset: { left: number; top: number }
     reducedMotion?: boolean
 }
 
 // What the hovered coworker finished: one line per result, newest first, three at most then the
 // rest as a count. The pill under it does not move, so nothing here repeats the delay.
-export const TileResultsCard = memo(function TileResultsCard({ tile, worldOffset, reducedMotion }: Props) {
+export const TileResultsCard = memo(function TileResultsCard({ tile, selected = false, worldOffset, reducedMotion }: Props) {
     const results = tile?.style.results
     if (!tile || !results || results.count === 0 || tile.style.badge === 'lock') return null
 
     const span = tile.span ?? DEFAULT_SPAN
     const pos = isoPosition(tile.position.col, tile.position.row)
-    // The same point TileBlock floats its pill at.
-    const headTop = tile.style.buddy
-        ? ((span * TILE_H) / 2) * (1 - buddyFootprintShare(tile.style)) - tileTopLift(tile.style, span) - BUDDY_BADGE_GAP
-        : -(tile.style.depth ?? BLOCK_HEIGHT) - 18
+    // The same point TileBlock floats its pill at, from the back corner of the footprint rather than
+    // the top of the tile's box.
+    const blockHeight = tile.style.depth ?? BLOCK_HEIGHT
+    const headTop = (tile.style.buddy ? buddyBadgeTop(tile.style, span, selected) : -18) - blockHeight
     // A tile with a status shows its bubble on hover too, higher than the pill: the card rests on the
     // top of the bubble's box, whose line box already leaves room above the bubble itself.
-    const cardBottom = tile.style.status ? Math.min(headTop - CARD_GAP, STATUS_BUBBLE_TOP - tileTopLift(tile.style, span)) : headTop - CARD_GAP
+    const cardBottom = tile.style.status ? Math.min(headTop - CARD_GAP, STATUS_BUBBLE_TOP - tileHeadLift(tile.style, span)) : headTop - CARD_GAP
     return (
         <div
             className="pointer-events-none absolute"

@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useState } from 'react'
 import { Badge } from '../../primitives/badge'
-import { DEFAULT_SPAN, TILE_W, isoPosition, tileTopLift } from '../iso'
+import { DEFAULT_SPAN, TILE_W, isoPosition, tileHeadLift } from '../iso'
 import type { Tile } from '../types'
 import { useKitTranslations } from '../../locale'
 import { tileStatusLabel } from '../status-label'
@@ -53,7 +53,7 @@ export const TileStatusBubble = memo(function TileStatusBubble({ tile, worldOffs
             className="absolute pointer-events-none"
             style={{
                 left: pos.left + worldOffset.left - TILE_W / 2,
-                top: pos.top + worldOffset.top - tileTopLift(rendered.style, span),
+                top: pos.top + worldOffset.top - tileHeadLift(rendered.style, span),
                 width: AW,
                 zIndex: 99999,
             }}

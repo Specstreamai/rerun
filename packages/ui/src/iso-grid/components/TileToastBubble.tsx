@@ -1,7 +1,7 @@
 'use client'
 
 import { memo, useEffect, useRef, useState } from 'react'
-import { DEFAULT_SPAN, TILE_W, isoPosition, tileTopLift } from '../iso'
+import { DEFAULT_SPAN, TILE_W, isoPosition, tileHeadLift } from '../iso'
 import type { Tile, TileToast } from '../types'
 
 // Durées du cycle de vie (ms)
@@ -51,7 +51,7 @@ export const TileToastBubble = memo(function TileToastBubble({ toast, tile, worl
             className="absolute pointer-events-none"
             style={{
                 left: pos.left + worldOffset.left - TILE_W / 2,
-                top: pos.top + worldOffset.top - tileTopLift(tile.style, span),
+                top: pos.top + worldOffset.top - tileHeadLift(tile.style, span),
                 width: AW,
                 zIndex: 100000,
             }}

@@ -5,7 +5,7 @@ export { buildTemplateBoard, frameTemplateBoard, templateLinkId, tileWorldCenter
 export type { BoardFrame } from './template-board-geometry'
 export { TemplateCardBoard } from './TemplateCardBoard'
 export { TileBlock } from './components/TileBlock'
-export { TileBuddy } from './components/TileBuddy'
+export { BUDDY_SELECTED_STRETCH, TileBuddy, buddyBadgeTop, buddyNameBottom } from './components/TileBuddy'
 export { AgentBuddy } from './components/buddy/AgentBuddy'
 export { FrontBuddy } from './components/buddy/FrontBuddy'
 export { BUDDY_EYES, BUDDY_MOUTHS, buddyColor, buddyMoodOfStatus, hashedBuddyLook } from './components/buddy/buddy-look'
