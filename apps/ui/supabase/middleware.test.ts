@@ -172,6 +172,13 @@ describe('updateSession', () => {
             expect(response.headers.get('location')).toBe(`https://app.rerun.build/auth/two-step?next=${encodeURIComponent(handoff)}`)
         })
 
+        it('keeps the consent of an MCP client and its query, which have no `next` of their own', async () => {
+            mocks.getUser.mockImplementation(twoStepUser)
+            const consent = '/auth/mcp?client_id=abc&redirect_uri=https%3A%2F%2Fclaude.ai%2Fcb&state=xyz'
+            const response = await updateSession(new NextRequest(`https://app.rerun.build${consent}`, { headers: DOCUMENT }))
+            expect(response.headers.get('location')).toBe(`https://app.rerun.build/auth/two-step?next=${encodeURIComponent(consent)}`)
+        })
+
         it('holds a method that a cut-short setup left without the flag, and writes the flag into its token', async () => {
             mocks.getUser.mockImplementation(async () => ({ data: { user: { id: 'user-1', is_anonymous: false, app_metadata: {}, factors: [{ id: 'app', status: 'verified', factor_type: 'totp' }] } } }))
             const response = await updateSession(new NextRequest('https://app.rerun.build/', { headers: DOCUMENT }))
@@ -198,6 +205,14 @@ describe('updateSession', () => {
         mocks.getUser.mockImplementation(signedInUserRefreshing([]))
 
         const response = await updateSession(new NextRequest('https://app.rerun.build/auth/callback?code=abc'))
+
+        expect(response.headers.get('location')).toBeNull()
+    })
+
+    it('lets a signed-in user reach the consent an MCP client sends them to', async () => {
+        mocks.getUser.mockImplementation(signedInUserRefreshing([]))
+
+        const response = await updateSession(new NextRequest('https://app.rerun.build/auth/mcp?client_id=abc&state=xyz', { headers: DOCUMENT }))
 
         expect(response.headers.get('location')).toBeNull()
     })

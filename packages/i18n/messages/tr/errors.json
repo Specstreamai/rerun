@@ -159,6 +159,7 @@
     "nameTooLongDot": "Ad en fazla {max} karakter olmalı.",
     "tooManyActiveKeys": "Bu çalışma alanında zaten {max} etkin anahtar var. Yenisini oluşturmak için birini iptal edin.",
     "createKeyFailed": "Anahtar oluşturulamadı",
+    "mcpAuthorizationInvalid": "Bu giriş isteği artık geçerli değil. Bağlantıyı uygulamadan yeniden başlatın.",
     "unknownSource": "Bilinmeyen kaynak",
     "importNeedsSubscription": "Coworker içe aktarmak etkin bir abonelik gerektirir.",
     "prepareImportFailed": "İçe aktarma hazırlanamadı",

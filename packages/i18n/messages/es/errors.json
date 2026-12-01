@@ -159,6 +159,7 @@
     "nameTooLongDot": "El nombre debe tener menos de {max} caracteres.",
     "tooManyActiveKeys": "Este workspace ya tiene {max} claves activas. Revoca una para crear otra.",
     "createKeyFailed": "No se pudo crear la clave",
+    "mcpAuthorizationInvalid": "Esta solicitud de inicio de sesión ya no es válida. Vuelve a iniciar la conexión desde la app.",
     "unknownSource": "Fuente desconocida",
     "importNeedsSubscription": "Importar un coworker necesita una suscripción activa.",
     "prepareImportFailed": "No se pudo preparar la importación",

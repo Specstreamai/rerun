@@ -235,6 +235,7 @@
     "nameTooLongDot": "Keep the name under {max} characters.",
     "tooManyActiveKeys": "This workspace already has {max} active keys. Revoke one to create another.",
     "createKeyFailed": "Failed to create the key",
+    "mcpAuthorizationInvalid": "This sign-in request is no longer valid. Start the connection again from the app.",
     "unknownSource": "Unknown source",
     "importNeedsSubscription": "Importing a coworker needs an active subscription.",
     "prepareImportFailed": "Failed to prepare the import",

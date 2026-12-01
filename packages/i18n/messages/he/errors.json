@@ -159,6 +159,7 @@
     "nameTooLongDot": "השם צריך להיות קצר מ-{max} תווים.",
     "tooManyActiveKeys": "בסביבת העבודה הזו כבר יש {max} מפתחות פעילים. יש לבטל אחד כדי ליצור מפתח נוסף.",
     "createKeyFailed": "יצירת המפתח נכשלה",
+    "mcpAuthorizationInvalid": "בקשת ההתחברות הזו כבר לא בתוקף. יש להתחיל את החיבור מחדש מהאפליקציה.",
     "unknownSource": "מקור לא מוכר",
     "importNeedsSubscription": "ייבוא עמית דורש מינוי פעיל.",
     "prepareImportFailed": "הכנת הייבוא נכשלה",

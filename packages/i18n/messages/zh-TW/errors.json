@@ -159,6 +159,7 @@
     "nameTooLongDot": "名稱請勿超過 {max} 個字元。",
     "tooManyActiveKeys": "此工作區已有 {max} 個有效金鑰。請撤銷一個再建立新的。",
     "createKeyFailed": "無法建立金鑰",
+    "mcpAuthorizationInvalid": "此登入要求已失效。請從應用程式重新發起連結。",
     "unknownSource": "未知的來源",
     "importNeedsSubscription": "匯入同事需要有效的訂閱。",
     "prepareImportFailed": "無法準備匯入",

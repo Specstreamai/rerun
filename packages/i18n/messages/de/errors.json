@@ -159,6 +159,7 @@
     "nameTooLongDot": "Der Name darf höchstens {max} Zeichen haben.",
     "tooManyActiveKeys": "Dieser Workspace hat bereits {max} aktive Schlüssel. Widerrufe einen, um einen neuen zu erstellen.",
     "createKeyFailed": "Schlüssel konnte nicht erstellt werden",
+    "mcpAuthorizationInvalid": "Diese Anmeldeanfrage ist nicht mehr gültig. Starte die Verbindung erneut in der App.",
     "unknownSource": "Unbekannte Quelle",
     "importNeedsSubscription": "Zum Importieren eines Coworkers brauchst du ein aktives Abo.",
     "prepareImportFailed": "Der Import konnte nicht vorbereitet werden",

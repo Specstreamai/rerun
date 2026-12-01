@@ -159,6 +159,7 @@
     "nameTooLongDot": "이름은 {max}자 이내로 입력하세요.",
     "tooManyActiveKeys": "이 워크스페이스에는 이미 활성 키가 {max}개 있어요. 새로 만들려면 하나를 폐기하세요.",
     "createKeyFailed": "키를 만들지 못했어요",
+    "mcpAuthorizationInvalid": "이 로그인 요청은 더 이상 유효하지 않아요. 앱에서 연결을 다시 시작하세요.",
     "unknownSource": "알 수 없는 출처",
     "importNeedsSubscription": "동료를 가져오려면 활성 구독이 필요해요.",
     "prepareImportFailed": "가져오기를 준비하지 못했어요",

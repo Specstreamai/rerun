@@ -159,6 +159,7 @@
     "nameTooLongDot": "名称请少于 {max} 个字符。",
     "tooManyActiveKeys": "此工作区已有 {max} 个有效密钥。请撤销一个后再创建。",
     "createKeyFailed": "无法创建密钥",
+    "mcpAuthorizationInvalid": "此登录请求已失效。请从应用中重新发起连接。",
     "unknownSource": "未知来源",
     "importNeedsSubscription": "导入同事需要有效订阅。",
     "prepareImportFailed": "无法准备导入",

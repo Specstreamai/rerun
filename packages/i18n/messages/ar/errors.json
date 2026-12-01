@@ -159,6 +159,7 @@
     "nameTooLongDot": "اجعل الاسم أقل من {max} حرفًا.",
     "tooManyActiveKeys": "لدى مساحة العمل هذه {max} مفاتيح نشطة بالفعل. ألغِ أحدها لإنشاء مفتاح آخر.",
     "createKeyFailed": "تعذّر إنشاء المفتاح",
+    "mcpAuthorizationInvalid": "لم يعد طلب تسجيل الدخول هذا صالحًا. ابدأ الربط من جديد من التطبيق.",
     "unknownSource": "مصدر غير معروف",
     "importNeedsSubscription": "يحتاج استيراد زميل إلى اشتراك نشط.",
     "prepareImportFailed": "تعذّر تجهيز الاستيراد",

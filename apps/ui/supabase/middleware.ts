@@ -10,6 +10,7 @@ import { asksSecondStep, awaitsSecondStep, hasTwoStep, sessionLevel, tokenHasTwo
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { requestHost, requestProtocol } from '@/lib/request-host'
 import { MOVED_PARAM } from '@/lib/brand/host-paths'
+import { MCP_AUTHORIZE_PATH } from '@/lib/mcp/connect'
 import { routes } from '@/lib/routes'
 import { DESKTOP_AUTH_PATH, SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_HINT_VALUE, parseSessionHintCookie } from '@rerun/contracts'
 import { createServerClient } from '@supabase/ssr'
@@ -25,6 +26,9 @@ import { NextResponse, type NextRequest } from 'next/server'
 // The start and the callbacks of an app's sign-in check for themselves who they are for: the browser an
 // organization's address sends here has no session on this one.
 const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/managed', '/api/mcp/oauth', '/api/mcp/account/oauth']
+// Pages under the sign-in that a signed-in browser opens on purpose, to hand an app a sign-in: the
+// desktop app's, and the consent an MCP client (Claude, ChatGPT) asks for.
+const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH]
 const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/creator/join', '/unsubscribe', REFERRAL_PATH]
 
 export function isPublicPath(pathname: string): boolean {
@@ -66,11 +70,11 @@ async function flagCutShortSetup(supabase: SupabaseClient<Database>, userId: str
     }
 }
 
-// The second step, with where they were going: from the sign-in, where it was headed. The desktop
-// app's hand-off is a destination of its own, with its challenge in the query.
+// The second step, with where they were going: from the sign-in, where it was headed. A hand-off
+// is a destination of its own, with its challenge in the query.
 function secondStepUrl(request: NextRequest): string {
     const { pathname, search, searchParams } = request.nextUrl
-    const fromSignIn = pathname.startsWith(routes.auth) && pathname !== DESKTOP_AUTH_PATH
+    const fromSignIn = pathname.startsWith(routes.auth) && !HANDOFF_PATHS.includes(pathname)
     const back = fromSignIn ? internalPath(searchParams.get('next'), routes.home) : `${pathname}${search}`
     return back === routes.home ? TWO_STEP_PATH : `${TWO_STEP_PATH}?next=${encodeURIComponent(back)}`
 }
@@ -288,9 +292,9 @@ export async function updateSession(request: NextRequest, site: HostSite = { kin
     } else if (identity) {
         // A signed-in visit to the sign-in goes where it was headed. The callback is let through:
         // connecting Google from the account settings comes back to it signed in, and the code it
-        // carries is only exchanged there. So is the desktop app's hand-off, which a signed-in
-        // browser opens to sign the app in.
-        if (pathname.startsWith(routes.auth) && pathname !== routes.authCallback && pathname !== DESKTOP_AUTH_PATH) {
+        // carries is only exchanged there. So are the hand-offs, which a signed-in browser opens to
+        // sign an app in.
+        if (pathname.startsWith(routes.auth) && pathname !== routes.authCallback && !HANDOFF_PATHS.includes(pathname)) {
             return redirectKeepingSession(request, internalPath(request.nextUrl.searchParams.get('next'), routes.home), supabaseResponse)
         }
     } else if (isPageLoad(request) && request.method === 'GET' && !isPublicPath(pathname)) {
