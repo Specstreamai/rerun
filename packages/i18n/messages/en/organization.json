@@ -48,7 +48,10 @@
         "nav.offer": "Menu item that leads to the page where someone signs up to resell the product under their own brand (white label). Keep \"White label\" in English if it is the usual term.",
         "create.addPlace.add": "{amount} is how much more the monthly subscription costs, formatted with its currency.",
         "workspaces.ownAi": "Line under a client workspace in the agency's list: the agency gave it no AI credits, so it runs on the client's own Claude or ChatGPT. Not an alert.",
-        "runway.ownAi": "Shown instead of how long a workspace's credit lasts, for a workspace that runs on its own AI and was given no credit."
+        "runway.ownAi": "Shown instead of how long a workspace's credit lasts, for a workspace that runs on its own AI and was given no credit.",
+        "domains.email.shared": "Shown next to the address the emails leave from, when it is the address every organization shares (not their own domain).",
+        "domains.email.own": "Shown next to the address the emails leave from, when it is on the organization’s own domain.",
+        "domains.record.priority": "The priority number of an MX DNS record, shown under its type, as DNS providers ask for it."
     },
     "nav": {
         "label": "Organization",
@@ -382,6 +385,7 @@
         },
         "record": {
             "type": "Type",
+            "priority": "Priority {priority}",
             "name": "Name",
             "value": "Value",
             "copyName": "Copy the name",
@@ -420,6 +424,30 @@
             "records": "Add these records where you bought the domain",
             "seen": "We see it point here",
             "https": "It opens over HTTPS"
+        },
+        "email": {
+            "title": "Emails",
+            "add": "Use your domain",
+            "shared": "Shared address",
+            "own": "Your domain",
+            "unavailable": "Sending domains are not available here.",
+            "moving": "Sending from {domain}",
+            "steps": {
+                "verified": "Your emails leave from {address}"
+            },
+            "removeDescription": "Your emails go back to the shared address.",
+            "problems": {
+                "records": "The records are not there yet, or not right. Check them and try again.",
+                "removed": "This domain is no longer set up for sending. Remove it and add it again."
+            },
+            "dialog": {
+                "title": "Send emails from your domain",
+                "description": "Your clients receive sign-in codes, invitations and alerts from this domain.",
+                "domain": "Domain",
+                "invalid": "Enter a domain, like mail.acme.com",
+                "apex": "Use a subdomain, like mail.{hostname}",
+                "submit": "Add domain"
+            }
         }
     },
     "failed": {
@@ -462,9 +490,11 @@
         "title": "{name} is almost open.",
         "done": "Done",
         "start": "Start",
+        "optional": "Optional",
         "steps": {
             "brand": "Set your brand",
             "domain": "Connect your domain",
+            "emailDomain": "Send emails from your domain",
             "workspace": "Create your first workspace",
             "team": "Invite your team"
         }

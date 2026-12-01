@@ -84,13 +84,16 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     addOrganizationDomainAction: { args: () => ['app.acme.com'], min: 'owner', workspace: false },
     checkOrganizationDomainAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
     removeOrganizationDomainAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
+    setOrganizationEmailDomainAction: { args: () => ['mail.acme.com'], min: 'owner', workspace: false },
+    checkOrganizationEmailDomainAction: { args: () => [], min: 'owner', workspace: false },
+    removeOrganizationEmailDomainAction: { args: () => [], min: 'owner', workspace: false },
 }
 // Open to whoever holds the link, and to the person it was sent to.
 const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationInvitationAction']
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'addOrganizationDomainAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')

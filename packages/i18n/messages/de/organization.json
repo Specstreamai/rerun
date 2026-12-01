@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "Typ",
+            "priority": "Priorität {priority}",
             "name": "Name",
             "value": "Wert",
             "copyName": "Namen kopieren",
@@ -369,6 +370,30 @@
             "records": "Füge diese Einträge dort hinzu, wo du die Domain gekauft hast",
             "seen": "Wir sehen, dass sie hierher zeigt",
             "https": "Sie öffnet sich über HTTPS"
+        },
+        "email": {
+            "title": "E-Mails",
+            "add": "Deine Domain nutzen",
+            "shared": "Gemeinsame Adresse",
+            "own": "Deine Domain",
+            "unavailable": "Absenderdomains sind hier nicht verfügbar.",
+            "moving": "Versand von {domain}",
+            "steps": {
+                "verified": "Deine E-Mails werden von {address} gesendet"
+            },
+            "removeDescription": "Deine E-Mails werden wieder von der gemeinsamen Adresse gesendet.",
+            "problems": {
+                "records": "Die Einträge sind noch nicht da oder nicht richtig. Prüfe sie und versuch es noch einmal.",
+                "removed": "Diese Domain ist nicht mehr für den Versand eingerichtet. Entferne sie und füge sie erneut hinzu."
+            },
+            "dialog": {
+                "title": "E-Mails von deiner Domain senden",
+                "description": "Deine Kunden erhalten Anmeldecodes, Einladungen und Hinweise von dieser Domain.",
+                "domain": "Domain",
+                "invalid": "Gib eine Domain ein, etwa mail.acme.com",
+                "apex": "Nimm eine Subdomain, etwa mail.{hostname}",
+                "submit": "Domain hinzufügen"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} ist fast startklar.",
         "done": "Erledigt",
         "start": "Starten",
+        "optional": "Optional",
         "steps": {
             "brand": "Richte deine Marke ein",
             "domain": "Verbinde deine Domain",
+            "emailDomain": "E-Mails von deiner Domain senden",
             "workspace": "Lege deinen ersten Workspace an",
             "team": "Lade dein Team ein"
         }

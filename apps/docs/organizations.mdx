@@ -166,6 +166,24 @@ If an active domain stops pointing to Rerun, it is still answered for 24 hours. 
   A person who also works somewhere else, in a workspace of their own or of another organization, always signs in at the address Rerun gave you. Opening your own domain sends them there.
 </Note>
 
+### Emails
+
+The emails your clients receive (sign-in codes, invitations, alerts) carry your name as the sender, and their replies go to your support email. Under **Emails**, the page shows the address they leave from. Until you add a domain of your own, it is an address Rerun shares between organizations, on `rerun.work`.
+
+<Steps>
+  <Step title="Add the domain">
+    Click **Use your domain**, then enter a subdomain of a domain you own, like `mail.acme.com`. A bare domain like `acme.com` is refused. An organization has one sending domain.
+  </Step>
+  <Step title="Publish the records">
+    The console shows the DNS records that let the domain send: a TXT record that signs your emails, and an MX and a TXT record for the bounces. Add them where your domain is managed. An MX record also has a priority: use the one shown next to its type.
+  </Step>
+  <Step title="Check">
+    Click **Check now**. Once the records are read, your emails leave from `hey@` your domain. The console checks the domain again every hour.
+  </Step>
+</Steps>
+
+If the records of a sending domain stop being right, your emails go back to the shared address until you fix them. **Remove** is in the **...** menu of the domain, and sends your emails from the shared address again.
+
 ## What your clients see
 
 Your clients sign in at your address with a code sent to their email, and only once you or an admin of their workspace invited them.

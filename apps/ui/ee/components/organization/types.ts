@@ -56,11 +56,16 @@ export type ConsoleMachine = { state: MachineState; disk: { usedMb: number; tota
 
 export type BrandFields = { name: string; color: string; supportEmail: string; docsUrl: string; termsUrl: string; privacyUrl: string; billingUrl: string }
 
-export type DnsRecord = { type: 'CNAME' | 'TXT'; name: string; value: string }
+export type DnsRecord = { type: 'CNAME' | 'TXT' | 'MX'; name: string; value: string; priority?: number | null }
 
 export type DomainStatus = 'pending' | 'active' | 'error'
 
 export type ConsoleDomain = { id: string; hostname: string; status: DomainStatus; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
+
+export type ConsoleEmailDomain = { domain: string; address: string; status: 'pending' | 'verified' | 'error'; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
+
+// `address` is what the emails leave from today, `available` whether a domain of their own may be added here.
+export type ConsoleEmailSending = { domain: ConsoleEmailDomain | null; address: string; available: boolean }
 
 // One word for where a workspace stands: what its organization did to it, then its machine, then its
 // credit. `provisioning` until someone uses it, which is what takes it a machine. One never given credit

@@ -10,6 +10,7 @@ import { requireActiveOrganization, requireOrganizationContext } from '@/ee/serv
 import { confirmOrganizationCreditCheckout, createOrganizationCreditCheckout } from '@/ee/services/organization-credit-purchase.service'
 import { allocateOrganizationCredit, loadOrganizationCredit, MAX_CREDITS_PER_MOVEMENT, takeBackOrganizationCredit, type OrganizationCredit } from '@/ee/services/organization-credit.service'
 import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains, removeOrganizationDomain, type OrganizationDomains } from '@/ee/services/organization-domains.service'
+import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, readOrganizationWorkspaceInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { loadOrganizationOverview, type OrganizationOverview } from '@/ee/services/organization-overview.service'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
@@ -370,6 +371,34 @@ export async function removeOrganizationDomainAction(domainId: string): Promise<
     try {
         const ctx = await requireActiveOrganization('owner')
         await removeOrganizationDomain(ctx, uuidSchema.parse(domainId))
+        return { ok: true }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function setOrganizationEmailDomainAction(domain: string): Promise<Result> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        await setOrganizationEmailDomain(ctx, hostnameSchema.parse(domain))
+        return { ok: true }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function checkOrganizationEmailDomainAction(): Promise<Result> {
+    try {
+        await checkOrganizationEmailDomain(await requireActiveOrganization('owner'))
+        return { ok: true }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function removeOrganizationEmailDomainAction(): Promise<Result> {
+    try {
+        await removeOrganizationEmailDomain(await requireActiveOrganization('owner'))
         return { ok: true }
     } catch (err) {
         return refused(err)

@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "유형",
+            "priority": "우선순위 {priority}",
             "name": "이름",
             "value": "값",
             "copyName": "이름 복사",
@@ -369,6 +370,30 @@
             "records": "도메인을 구입한 곳에서 이 레코드를 추가하세요",
             "seen": "여기를 가리키는 것을 확인",
             "https": "HTTPS로 열림"
+        },
+        "email": {
+            "title": "이메일",
+            "add": "내 도메인 사용",
+            "shared": "공유 주소",
+            "own": "내 도메인",
+            "unavailable": "여기서는 발신 도메인을 사용할 수 없어요.",
+            "moving": "{domain}에서 발송",
+            "steps": {
+                "verified": "이메일이 {address}에서 발송돼요"
+            },
+            "removeDescription": "이메일이 다시 공유 주소에서 발송돼요.",
+            "problems": {
+                "records": "레코드가 아직 없거나 올바르지 않아요. 확인한 뒤 다시 시도하세요.",
+                "removed": "이 도메인은 더 이상 발송용으로 설정되어 있지 않아요. 삭제한 뒤 다시 추가하세요."
+            },
+            "dialog": {
+                "title": "내 도메인에서 이메일 보내기",
+                "description": "고객은 로그인 코드, 초대, 알림을 이 도메인에서 받게 돼요.",
+                "domain": "도메인",
+                "invalid": "mail.acme.com 같은 도메인을 입력하세요",
+                "apex": "mail.{hostname} 같은 하위 도메인을 사용하세요",
+                "submit": "도메인 추가"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} 오픈이 거의 끝났어요.",
         "done": "완료",
         "start": "시작",
+        "optional": "선택 사항",
         "steps": {
             "brand": "브랜드 설정",
             "domain": "도메인 연결",
+            "emailDomain": "내 도메인에서 이메일 보내기",
             "workspace": "첫 워크스페이스 만들기",
             "team": "팀 초대"
         }

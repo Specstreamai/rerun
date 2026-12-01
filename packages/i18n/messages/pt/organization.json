@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "Tipo",
+            "priority": "Prioridade {priority}",
             "name": "Nome",
             "value": "Valor",
             "copyName": "Copiar o nome",
@@ -369,6 +370,30 @@
             "records": "Adicione estes registros onde você comprou o domínio",
             "seen": "Vemos que ele aponta para cá",
             "https": "Ele abre em HTTPS"
+        },
+        "email": {
+            "title": "E-mails",
+            "add": "Usar seu domínio",
+            "shared": "Endereço compartilhado",
+            "own": "Seu domínio",
+            "unavailable": "Os domínios de envio não estão disponíveis aqui.",
+            "moving": "Enviando de {domain}",
+            "steps": {
+                "verified": "Seus e-mails saem de {address}"
+            },
+            "removeDescription": "Seus e-mails voltam a sair do endereço compartilhado.",
+            "problems": {
+                "records": "Os registros ainda não estão lá, ou não estão certos. Confira e tente de novo.",
+                "removed": "Este domínio não está mais configurado para envio. Remova e adicione de novo."
+            },
+            "dialog": {
+                "title": "Envie os e-mails do seu domínio",
+                "description": "Seus clientes recebem deste domínio os códigos de acesso, os convites e os alertas.",
+                "domain": "Domínio",
+                "invalid": "Digite um domínio, como mail.acme.com",
+                "apex": "Use um subdomínio, como mail.{hostname}",
+                "submit": "Adicionar domínio"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} está quase no ar.",
         "done": "Feito",
         "start": "Começar",
+        "optional": "Opcional",
         "steps": {
             "brand": "Defina sua marca",
             "domain": "Conecte seu domínio",
+            "emailDomain": "Envie os e-mails do seu domínio",
             "workspace": "Crie seu primeiro workspace",
             "team": "Convide sua equipe"
         }

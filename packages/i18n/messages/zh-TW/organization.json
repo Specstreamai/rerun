@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "類型",
+            "priority": "優先順序 {priority}",
             "name": "名稱",
             "value": "值",
             "copyName": "複製名稱",
@@ -369,6 +370,30 @@
             "records": "在您購買網域的地方新增這些記錄",
             "seen": "我們偵測到網域指向這裡",
             "https": "可透過 HTTPS 開啟"
+        },
+        "email": {
+            "title": "電子郵件",
+            "add": "使用您的網域",
+            "shared": "共用地址",
+            "own": "您的網域",
+            "unavailable": "此處無法使用寄件網域。",
+            "moving": "從 {domain} 寄送",
+            "steps": {
+                "verified": "您的郵件從 {address} 寄出"
+            },
+            "removeDescription": "您的郵件將改回從共用地址寄出。",
+            "problems": {
+                "records": "記錄尚未生效或不正確。請檢查後再試一次。",
+                "removed": "這個網域已不再設定為寄件網域。請移除後重新新增。"
+            },
+            "dialog": {
+                "title": "從您的網域寄送郵件",
+                "description": "您的客戶會從這個網域收到登入驗證碼、邀請和提醒。",
+                "domain": "網域",
+                "invalid": "請輸入網域，例如 mail.acme.com",
+                "apex": "請使用子網域，例如 mail.{hostname}",
+                "submit": "新增網域"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} 即將上線。",
         "done": "完成",
         "start": "開始",
+        "optional": "選填",
         "steps": {
             "brand": "設定您的品牌",
             "domain": "連結您的網域",
+            "emailDomain": "從您的網域寄送郵件",
             "workspace": "建立您的第一個工作區",
             "team": "邀請您的團隊"
         }

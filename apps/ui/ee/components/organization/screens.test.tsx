@@ -185,7 +185,7 @@ describe('WorkspacesScreen', () => {
     })
 
     it('walks an agency with no client through what is left to do', async () => {
-        await inConsole(<WorkspacesScreen setup={{ brand: true, domain: null, team: false }} />, { shown: overview([]) })
+        await inConsole(<WorkspacesScreen setup={{ brand: true, domain: null, emailDomain: null, team: false }} />, { shown: overview([]) })
         expect(container.textContent).toContain('Nordlys is almost open.')
         expect([...container.querySelectorAll('ol a')].map(link => link.getAttribute('href'))).toEqual(['/organization/brand', '/organization/workspaces/new', '/organization/team'])
     })

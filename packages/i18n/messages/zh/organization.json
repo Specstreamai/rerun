@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "类型",
+            "priority": "优先级 {priority}",
             "name": "名称",
             "value": "值",
             "copyName": "复制名称",
@@ -369,6 +370,30 @@
             "records": "在您购买域名的地方添加这些记录",
             "seen": "我们检测到它指向这里",
             "https": "可通过 HTTPS 打开"
+        },
+        "email": {
+            "title": "邮件",
+            "add": "使用您的域名",
+            "shared": "共享地址",
+            "own": "您的域名",
+            "unavailable": "此处不支持发件域名。",
+            "moving": "从 {domain} 发送",
+            "steps": {
+                "verified": "您的邮件从 {address} 发出"
+            },
+            "removeDescription": "您的邮件将重新从共享地址发出。",
+            "problems": {
+                "records": "记录尚未生效或不正确。请检查后重试。",
+                "removed": "此域名已不再设置为发件域名。请移除后重新添加。"
+            },
+            "dialog": {
+                "title": "从您的域名发送邮件",
+                "description": "您的客户将从此域名收到登录验证码、邀请和提醒。",
+                "domain": "域名",
+                "invalid": "请输入域名，例如 mail.acme.com",
+                "apex": "请使用子域名，例如 mail.{hostname}",
+                "submit": "添加域名"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} 即将开放。",
         "done": "已完成",
         "start": "开始",
+        "optional": "可选",
         "steps": {
             "brand": "设置您的品牌",
             "domain": "连接您的域名",
+            "emailDomain": "从您的域名发送邮件",
             "workspace": "创建您的首个工作区",
             "team": "邀请您的团队"
         }

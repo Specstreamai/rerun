@@ -46,14 +46,17 @@ export async function openConsoleViewer(): Promise<ConsoleViewer> {
 }
 
 // What an agency still has to do before its first client arrives.
-export type ConsoleSetup = { brand: boolean; domain: boolean | null; team: boolean }
+// Null for a step this install does not offer. `emailDomain` is optional: it never holds the others back.
+export type ConsoleSetup = { brand: boolean; domain: boolean | null; emailDomain: boolean | null; team: boolean }
 
 export async function openConsoleSetup(): Promise<ConsoleSetup> {
     const ctx = await openConsole()
-    const [{ domains }, { members, invitations }] = await Promise.all([listOrganizationDomains(ctx), listOrganizationTeam(ctx)])
+    const [{ domains, email }, { members, invitations }] = await Promise.all([listOrganizationDomains(ctx), listOrganizationTeam(ctx)])
+    const root = organizationRootDomain()
     return {
         brand: !!ctx.organization.icon_url,
-        domain: organizationRootDomain() ? domains.some(domain => domain.status === 'active') : null,
+        domain: root ? domains.some(domain => domain.status === 'active') : null,
+        emailDomain: root && email.available ? email.domain?.status === 'verified' : null,
         team: members.length + invitations.length > 1,
     }
 }

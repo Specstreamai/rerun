@@ -8,6 +8,7 @@ import { nextDomainState, toDomainProblem, toDomainStatus, type DomainProblem, t
 import { isReservedHostname, normalizeHostname } from '@/ee/lib/organizations/hostname'
 import { forgetOrganizationBrands, organizationOfHost } from '@/ee/services/organization-brand.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
+import { readOrganizationEmailSending, type OrganizationEmailSending } from '@/ee/services/organization-email-domain.service'
 import { canonicalHostname, classifyHost, edgeHostname, organizationDefaultHostname } from '@/lib/brand/host'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { AppError } from '@/lib/i18n/action-error'
@@ -31,7 +32,7 @@ const PENDING_CHECKED_FOR_MS = 7 * 24 * 60 * 60 * 1000
 
 export type DomainRecord = { type: 'CNAME' | 'TXT'; name: string; value: string }
 export type OrganizationDomain = { id: string; hostname: string; status: DomainStatus; problem: DomainProblem | null; records: DomainRecord[]; lastCheckedAt: string | null }
-export type OrganizationDomains = { defaultHostname: string | null; domains: OrganizationDomain[] }
+export type OrganizationDomains = { defaultHostname: string | null; domains: OrganizationDomain[]; email: OrganizationEmailSending }
 
 function requireEdge(): string {
     const edge = edgeHostname()
@@ -56,10 +57,13 @@ function viewOf(row: DomainRow): OrganizationDomain {
     }
 }
 
-export async function listOrganizationDomains({ supabase, organization }: OrganizationContext): Promise<OrganizationDomains> {
-    const { data, error } = await selectAll(supabase, 'organization_domains', DOMAIN_COLUMNS, { organization_id: organization.id }, { column: 'created_at', ascending: true })
+export async function listOrganizationDomains(ctx: OrganizationContext): Promise<OrganizationDomains> {
+    const [{ data, error }, email] = await Promise.all([
+        selectAll(ctx.supabase, 'organization_domains', DOMAIN_COLUMNS, { organization_id: ctx.organization.id }, { column: 'created_at', ascending: true }),
+        readOrganizationEmailSending(ctx),
+    ])
     if (error) throw new Error(error.message)
-    return { defaultHostname: organizationDefaultHostname(organization.slug), domains: data.map(viewOf) }
+    return { defaultHostname: organizationDefaultHostname(ctx.organization.slug), domains: data.map(viewOf), email }
 }
 
 export async function addOrganizationDomain({ supabase, organization }: OrganizationContext, rawHostname: string): Promise<void> {

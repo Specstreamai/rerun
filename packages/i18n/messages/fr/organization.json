@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "Type",
+            "priority": "Priorité {priority}",
             "name": "Nom",
             "value": "Valeur",
             "copyName": "Copier le nom",
@@ -369,6 +370,30 @@
             "records": "Ajoutez ces enregistrements là où vous avez acheté le domaine",
             "seen": "Nous le voyons pointer ici",
             "https": "Il s’ouvre en HTTPS"
+        },
+        "email": {
+            "title": "Emails",
+            "add": "Utiliser votre domaine",
+            "shared": "Adresse partagée",
+            "own": "Votre domaine",
+            "unavailable": "Les domaines d'envoi ne sont pas disponibles ici.",
+            "moving": "Envoi depuis {domain}",
+            "steps": {
+                "verified": "Vos emails partent de {address}"
+            },
+            "removeDescription": "Vos emails repartent de l'adresse partagée.",
+            "problems": {
+                "records": "Les enregistrements ne sont pas encore là, ou pas justes. Vérifiez-les et réessayez.",
+                "removed": "Ce domaine n'est plus configuré pour l'envoi. Retirez-le et ajoutez-le à nouveau."
+            },
+            "dialog": {
+                "title": "Envoyer les emails depuis votre domaine",
+                "description": "Vos clients reçoivent depuis ce domaine les codes de connexion, les invitations et les alertes.",
+                "domain": "Domaine",
+                "invalid": "Saisissez un domaine, comme mail.acme.com",
+                "apex": "Utilisez un sous-domaine, comme mail.{hostname}",
+                "submit": "Ajouter le domaine"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} est presque ouvert.",
         "done": "Terminé",
         "start": "Commencer",
+        "optional": "Facultatif",
         "steps": {
             "brand": "Définir votre marque",
             "domain": "Connecter votre domaine",
+            "emailDomain": "Envoyer les emails depuis votre domaine",
             "workspace": "Créer votre premier workspace",
             "team": "Inviter votre équipe"
         }

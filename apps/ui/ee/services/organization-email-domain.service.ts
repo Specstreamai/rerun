@@ -9,7 +9,7 @@ import type { OrganizationContext } from '@/ee/services/organization-context.ser
 import { canonicalHostname } from '@/lib/brand/host'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { getResendDomainsClient } from '@/lib/email/client'
-import { addressOnDomain } from '@/lib/email/sender'
+import { addressOnDomain, organizationSenderAddress } from '@/lib/email/sender'
 import { AppError } from '@/lib/i18n/action-error'
 import { publishHostname } from '@/lib/published/host'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -70,6 +70,14 @@ export async function readOrganizationEmailDomain({ supabase, organization }: Or
     const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', EMAIL_DOMAIN_COLUMNS, { organization_id: organization.id })
     if (error) throw new Error(error.message)
     return data && viewOf(data)
+}
+
+// `address` is what the emails leave from today, `available` whether a domain of their own may be added here.
+export type OrganizationEmailSending = { domain: OrganizationEmailDomain | null; address: string; available: boolean }
+
+export async function readOrganizationEmailSending(ctx: OrganizationContext): Promise<OrganizationEmailSending> {
+    const domain = await readOrganizationEmailDomain(ctx)
+    return { domain, address: organizationSenderAddress(domain?.status === 'verified' ? domain.domain : null), available: getResendDomainsClient() !== null }
 }
 
 // One domain per organization: changing it is removing the one it has first.

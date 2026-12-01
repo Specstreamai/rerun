@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "Tipo",
+            "priority": "Prioridad {priority}",
             "name": "Nombre",
             "value": "Valor",
             "copyName": "Copiar el nombre",
@@ -369,6 +370,30 @@
             "records": "Añade estos registros donde compraste el dominio",
             "seen": "Vemos que apunta aquí",
             "https": "Se abre por HTTPS"
+        },
+        "email": {
+            "title": "Correos",
+            "add": "Usar tu dominio",
+            "shared": "Dirección compartida",
+            "own": "Tu dominio",
+            "unavailable": "Los dominios de envío no están disponibles aquí.",
+            "moving": "Enviando desde {domain}",
+            "steps": {
+                "verified": "Tus correos salen de {address}"
+            },
+            "removeDescription": "Tus correos vuelven a salir de la dirección compartida.",
+            "problems": {
+                "records": "Los registros aún no están o no son correctos. Revísalos y vuelve a intentarlo.",
+                "removed": "Este dominio ya no está configurado para enviar. Quítalo y vuelve a añadirlo."
+            },
+            "dialog": {
+                "title": "Envía los correos desde tu dominio",
+                "description": "Tus clientes reciben desde este dominio los códigos de inicio de sesión, las invitaciones y las alertas.",
+                "domain": "Dominio",
+                "invalid": "Introduce un dominio, como mail.acme.com",
+                "apex": "Usa un subdominio, como mail.{hostname}",
+                "submit": "Añadir dominio"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} ya casi está en marcha.",
         "done": "Hecho",
         "start": "Empezar",
+        "optional": "Opcional",
         "steps": {
             "brand": "Definir tu marca",
             "domain": "Conectar tu dominio",
+            "emailDomain": "Envía los correos desde tu dominio",
             "workspace": "Crear tu primer workspace",
             "team": "Invitar a tu equipo"
         }

@@ -27,6 +27,11 @@ function organizationAddress(from: string, emailDomain: string | null): string {
     return domain ? addressOnDomain(domain, from) : addressOf(from)
 }
 
+// What an organization's clients read in the From of its emails, besides its name.
+export function organizationSenderAddress(emailDomain: string | null): string {
+    return organizationAddress(TRANSACTIONAL_FROM, emailDomain)
+}
+
 export function addressOnDomain(domain: string, from: string = TRANSACTIONAL_FROM): string {
     const address = addressOf(from)
     return `${address.slice(0, address.lastIndexOf('@'))}@${domain}`

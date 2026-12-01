@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "Tür",
+            "priority": "Öncelik {priority}",
             "name": "Ad",
             "value": "Değer",
             "copyName": "Adı kopyala",
@@ -369,6 +370,30 @@
             "records": "Bu kayıtları alan adını satın aldığınız yere ekleyin",
             "seen": "Buraya işaret ettiğini görüyoruz",
             "https": "HTTPS üzerinden açılıyor"
+        },
+        "email": {
+            "title": "E-postalar",
+            "add": "Alan adınızı kullanın",
+            "shared": "Ortak adres",
+            "own": "Alan adınız",
+            "unavailable": "Gönderim alan adları burada kullanılamıyor.",
+            "moving": "{domain} üzerinden gönderim",
+            "steps": {
+                "verified": "E-postalarınız {address} adresinden gönderilir"
+            },
+            "removeDescription": "E-postalarınız yeniden ortak adresten gönderilir.",
+            "problems": {
+                "records": "Kayıtlar henüz yok ya da doğru değil. Kontrol edip tekrar deneyin.",
+                "removed": "Bu alan adı artık gönderim için ayarlı değil. Kaldırıp yeniden ekleyin."
+            },
+            "dialog": {
+                "title": "E-postaları alan adınızdan gönderin",
+                "description": "Müşterileriniz giriş kodlarını, davetleri ve uyarıları bu alan adından alır.",
+                "domain": "Alan adı",
+                "invalid": "mail.acme.com gibi bir alan adı girin",
+                "apex": "Bir alt alan adı kullanın, örneğin mail.{hostname}",
+                "submit": "Alan adı ekle"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} neredeyse açılıyor.",
         "done": "Bitti",
         "start": "Başla",
+        "optional": "İsteğe bağlı",
         "steps": {
             "brand": "Markanızı ayarlayın",
             "domain": "Alan adınızı bağlayın",
+            "emailDomain": "E-postaları alan adınızdan gönderin",
             "workspace": "İlk çalışma alanınızı oluşturun",
             "team": "Ekibinizi davet edin"
         }

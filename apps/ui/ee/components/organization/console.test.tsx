@@ -12,7 +12,7 @@ import { DomainsView } from './DomainsView'
 import { NewWorkspaceView } from './NewWorkspaceView'
 import { INVITED_WORKSPACE } from '@/ee/lib/organizations/invitation-preview'
 import { TeamView } from './TeamView'
-import { consoleStatusOf, type BrandFields, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type ConsoleWorkspaceStatus, type ConsoleRefusal, type CreditTransfer, type OrganizationRole } from './types'
+import { consoleStatusOf, type BrandFields, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type ConsoleWorkspaceStatus, type ConsoleRefusal, type ConsoleEmailDomain, type ConsoleEmailSending, type CreditTransfer, type OrganizationRole } from './types'
 import { WorkspaceDetailView, type ClientRole } from './WorkspaceDetailView'
 import { WorkspacesView } from './WorkspacesView'
 
@@ -810,8 +810,11 @@ describe('BrandView', () => {
 })
 
 describe('DomainsView', () => {
+    const SHARED: ConsoleEmailSending = { domain: null, address: 'hey@rerun.work', available: true }
+    const sending = (email: ConsoleEmailSending = SHARED, handlers: { onSetEmail?: (domain: string) => Promise<{ ok: true }>; onCheckEmail?: () => void; onRemoveEmail?: () => void } = {}) => ({ email, onSetEmail: vi.fn(ok), onCheckEmail: noop, onRemoveEmail: noop, ...handlers })
     const view = (onAdd = vi.fn(ok), block: 'ownerOnly' | null = null) => (
         <DomainsView
+            {...sending()}
             brand={BRAND}
             defaultHostname="nordlys.rerun.work"
             domains={[
@@ -836,7 +839,7 @@ describe('DomainsView', () => {
     it('shows what to publish again, and a check, for a domain still served whose DNS left', async () => {
         const failing = { id: 'd3', hostname: 'gone.nordlys.agency', status: 'active' as const, error: 'This domain points somewhere else.', records: [{ type: 'CNAME' as const, name: 'gone', value: 'edge.rerun.work' }], lastCheckedAt: null }
         const onCheck = vi.fn()
-        await render(<DomainsView brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[failing]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={onCheck} onRemove={noop} />)
+        await render(<DomainsView {...sending()} brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[failing]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={onCheck} onRemove={noop} />)
         expect(container.textContent).toContain('gone.nordlys.agency stopped pointing here')
         expect(container.textContent).toContain('This domain points somewhere else.')
         expect(container.textContent).toContain('edge.rerun.work')
@@ -882,7 +885,7 @@ describe('DomainsView', () => {
 
     it('leads with the domain being served, the included address under it', async () => {
         const onRemove = vi.fn()
-        await render(<DomainsView brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[{ id: 'd2', hostname: 'live.nordlys.agency', status: 'active', error: null, records: [], lastCheckedAt: null }]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={noop} onRemove={onRemove} />)
+        await render(<DomainsView {...sending()} brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[{ id: 'd2', hostname: 'live.nordlys.agency', status: 'active', error: null, records: [], lastCheckedAt: null }]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={noop} onRemove={onRemove} />)
         expect(container.querySelector('h1')!.textContent).toBe('live.nordlys.agency')
         expect(container.textContent).toContain('Also answers')
         await menu('More about live.nordlys.agency')
@@ -890,5 +893,69 @@ describe('DomainsView', () => {
         expect(onRemove).not.toHaveBeenCalled()
         await click(lastButton('Remove'))
         expect(onRemove).toHaveBeenCalledTimes(1)
+    })
+
+    describe('emails', () => {
+        const pending: ConsoleEmailDomain = {
+            domain: 'mail.nordlys.agency',
+            address: 'hey@mail.nordlys.agency',
+            status: 'pending',
+            error: null,
+            records: [
+                { type: 'TXT', name: 'resend._domainkey.mail', value: 'p=MIGf', priority: null },
+                { type: 'MX', name: 'send.mail', value: 'feedback-smtp.eu-west-1.amazonses.com', priority: 10 },
+            ],
+            lastCheckedAt: null,
+        }
+        const emails = (email: ConsoleEmailSending, handlers = {}, block: 'ownerOnly' | null = null) => (
+            <DomainsView {...sending(email, handlers)} brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[]} checkingId={null} block={block} onAdd={vi.fn(ok)} onCheck={noop} onRemove={noop} />
+        )
+
+        it('shows the shared address they leave from, and adds a domain of their own', async () => {
+            const onSetEmail = vi.fn(ok)
+            await render(emails(SHARED, { onSetEmail }))
+            expect(container.textContent).toContain('hey@rerun.work')
+            expect(container.textContent).toContain('Shared address')
+            await click(button('Use your domain'))
+            await type('#organization-hostname', 'nordlys.agency')
+            await submit()
+            expect(onSetEmail).not.toHaveBeenCalled()
+            expect(document.body.textContent).toContain('Use a subdomain, like mail.nordlys.agency')
+            await type('#organization-hostname', 'Mail.Nordlys.agency')
+            await submit()
+            expect(onSetEmail).toHaveBeenCalledWith('mail.nordlys.agency')
+        })
+
+        it('shows the records to publish, the priority of the MX, and a check, until Resend verified it', async () => {
+            const onCheckEmail = vi.fn()
+            await render(emails({ ...SHARED, domain: { ...pending, error: 'The records are not there yet.' } }, { onCheckEmail }))
+            expect(container.textContent).toContain('Sending from mail.nordlys.agency')
+            expect(container.textContent).toContain('The records are not there yet.')
+            expect(container.textContent).toContain('Priority 10')
+            expect(container.textContent).toContain('Your emails leave from hey@mail.nordlys.agency')
+            expect(buttons().some(candidate => candidate.textContent === 'Use your domain')).toBe(false)
+            await click(button('Check now'))
+            expect(onCheckEmail).toHaveBeenCalledOnce()
+        })
+
+        it('sends from the verified domain, and gives it up after a confirmation', async () => {
+            const onRemoveEmail = vi.fn()
+            await render(emails({ domain: { ...pending, status: 'verified', records: [] }, address: 'hey@mail.nordlys.agency', available: true }, { onRemoveEmail }))
+            expect(container.textContent).toContain('hey@mail.nordlys.agency')
+            expect(container.textContent).toContain('Your domain')
+            expect(container.textContent).not.toContain('Sending from')
+            await menu('More about mail.nordlys.agency')
+            await click(item('Remove'))
+            expect(document.body.textContent).toContain('Your emails go back to the shared address.')
+            await click(lastButton('Remove'))
+            expect(onRemoveEmail).toHaveBeenCalledOnce()
+        })
+
+        it('says why a domain cannot be added, to an admin and where it is not offered', async () => {
+            await render(emails(SHARED, {}, 'ownerOnly'))
+            expect(await reasonOf(button('Use your domain'))).toBe('Only an owner can do this')
+            await render(emails({ ...SHARED, available: false }))
+            expect(await reasonOf(button('Use your domain'))).toBe('Sending domains are not available here.')
+        })
     })
 })

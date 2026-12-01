@@ -331,6 +331,7 @@
         },
         "record": {
             "type": "Tip",
+            "priority": "Prioritate {priority}",
             "name": "Nume",
             "value": "Valoare",
             "copyName": "Copiați numele",
@@ -369,6 +370,30 @@
             "records": "Adăugați aceste înregistrări acolo unde ați cumpărat domeniul",
             "seen": "Vedem că indică aici",
             "https": "Se deschide prin HTTPS"
+        },
+        "email": {
+            "title": "E-mailuri",
+            "add": "Folosiți domeniul dvs.",
+            "shared": "Adresă comună",
+            "own": "Domeniul dvs.",
+            "unavailable": "Domeniile de trimitere nu sunt disponibile aici.",
+            "moving": "Trimitere de la {domain}",
+            "steps": {
+                "verified": "E-mailurile dvs. pleacă de la {address}"
+            },
+            "removeDescription": "E-mailurile dvs. vor pleca din nou de la adresa comună.",
+            "problems": {
+                "records": "Înregistrările nu sunt încă acolo sau nu sunt corecte. Verificați-le și încercați din nou.",
+                "removed": "Acest domeniu nu mai este configurat pentru trimitere. Eliminați-l și adăugați-l din nou."
+            },
+            "dialog": {
+                "title": "Trimiteți e-mailurile de pe domeniul dvs.",
+                "description": "Clienții dvs. primesc de pe acest domeniu codurile de conectare, invitațiile și alertele.",
+                "domain": "Domeniu",
+                "invalid": "Introduceți un domeniu, de exemplu mail.acme.com",
+                "apex": "Folosiți un subdomeniu, de exemplu mail.{hostname}",
+                "submit": "Adăugați domeniul"
+            }
         }
     },
     "failed": {
@@ -411,9 +436,11 @@
         "title": "{name} este aproape deschis.",
         "done": "Gata",
         "start": "Începeți",
+        "optional": "Opțional",
         "steps": {
             "brand": "Setați brandul",
             "domain": "Conectați domeniul",
+            "emailDomain": "Trimiteți e-mailurile de pe domeniul dvs.",
             "workspace": "Creați primul spațiu de lucru",
             "team": "Invitați-vă echipa"
         }
