@@ -1,0 +1,613 @@
+{
+    "nav": {
+        "label": "Organizație",
+        "workspaces": "Spații de lucru",
+        "credit": "Credit",
+        "team": "Echipă",
+        "brand": "Brand",
+        "domains": "Domenii",
+        "back": "Înapoi la aplicație",
+        "reserve": "{amount} <hint>în rezervă</hint>",
+        "account": "Contul dumneavoastră",
+        "switch": "{name}, schimbați spațiul de lucru",
+        "alerts": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
+        "billing": "Facturare",
+        "offer": "White label"
+    },
+    "suspended": {
+        "title": "Această organizație este suspendată",
+        "description": "Spațiile ei de lucru sunt oprite și nu se mai poate modifica nimic."
+    },
+    "blocked": {
+        "suspended": "Această organizație este suspendată",
+        "ownerOnly": "Doar un proprietar poate face acest lucru"
+    },
+    "roles": {
+        "owner": "Proprietar",
+        "admin": "Administrator",
+        "member": "Membru"
+    },
+    "status": {
+        "active": "Activ",
+        "archived": "Arhivat",
+        "archiving": "Se arhivează",
+        "restoring": "Se restaurează",
+        "provisioning": "Se configurează",
+        "outOfCredit": "Fără credit",
+        "suspended": "Suspendat",
+        "waitingAdmin": "Își așteaptă administratorul"
+    },
+    "workspaces": {
+        "title": "Spații de lucru",
+        "count": "{count} din {max}",
+        "new": "Spațiu de lucru nou",
+        "limitReached": "{max, plural, one {Organizația este limitată la # spațiu de lucru} few {Organizația este limitată la # spații de lucru} other {Organizația este limitată la # de spații de lucru}}",
+        "search": "Găsiți un spațiu de lucru",
+        "noMatch": "Niciun spațiu de lucru nu corespunde cu „{query}”",
+        "showMore": "Afișați mai multe",
+        "board": "{count, plural, one {Panoul pentru {name}, # coworker} few {Panoul pentru {name}, # coworkeri} other {Panoul pentru {name}, # de coworkeri}}",
+        "credit": "{count, plural, one {{amount} credit, {runway}} few {{amount} credite, {runway}} other {{amount} de credite, {runway}}}",
+        "unnamed": "Spațiu de lucru fără nume",
+        "ownAi": "AI propriu · fără credit acordat"
+    },
+    "create": {
+        "title": "Spațiu de lucru nou",
+        "question": "Pentru cine este?",
+        "close": "Închideți",
+        "logo": "Încărcați un logo",
+        "name": "Client",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "Cel mult {max} caractere",
+        "email": "Administratorul clientului",
+        "emailPlaceholder": "nume@companie.ro",
+        "emailInvalid": "Introduceți o adresă de e-mail validă",
+        "logoTooLarge": "Această imagine depășește 8 MB",
+        "credit": "Credit inițial",
+        "noCredit": "Fără",
+        "submit": "Creați și invitați",
+        "mailTo": "Către {email}",
+        "mailTitle": "E-mailul de invitație",
+        "done": {
+            "title": "{name} este gata.",
+            "description": "{email} a primit invitația. Acest link face același lucru:",
+            "sent": "{email} a primit invitația.",
+            "copyLink": "Copiați linkul de invitație",
+            "creditFailed": "Creditul nu a putut fi adăugat. Adăugați-l din spațiul de lucru.",
+            "open": "Vedeți spațiul de lucru"
+        },
+        "addPlace": {
+            "title": "Folosiți {count, plural, one {# spațiu de lucru, cât aveți} few {toate cele # spații de lucru} other {toate cele # de spații de lucru}}",
+            "description": "Adăugați unul acum: se facturează astăzi, proporțional, și fiecare spațiu de lucru primește prețul noului total.",
+            "add": "Adăugați un spațiu de lucru pentru încă {amount} pe lună"
+        },
+        "noCreditHint": "Fără: coworkerii lor rulează pe propriul Claude sau ChatGPT."
+    },
+    "detail": {
+        "open": "Deschideți",
+        "more": "Mai multe",
+        "notReady": "Acest spațiu de lucru nu este încă gata",
+        "archived": "Restaurați mai întâi acest spațiu de lucru",
+        "people": "Persoane",
+        "usage": "Utilizare",
+        "status": "Stare",
+        "machine": "Mașină",
+        "admin": "Administrator",
+        "noAdmin": "Niciunul deocamdată",
+        "paused": "Coworkerii sunt în pauză",
+        "noCredit": "Niciun credit deocamdată",
+        "unspent": "Necheltuit deocamdată",
+        "daysLeft": "{days, plural, =0 {Mai puțin de o zi rămasă} one {Mai este aproximativ # zi} few {Mai sunt aproximativ # zile} other {Mai sunt aproximativ # de zile}}",
+        "ownAi": "Fără credit acordat: coworkerii lor rulează pe propriul AI."
+    },
+    "people": {
+        "you": "Dumneavoastră",
+        "unknown": "Utilizator necunoscut",
+        "invite": "Invitați",
+        "role": "Rolul pentru {name}",
+        "remove": "Eliminați {name}",
+        "pending": "Invitat",
+        "revoke": "Anulați invitația pentru {email}",
+        "lastAdmin": "Un spațiu de lucru păstrează cel puțin un administrator",
+        "lastOwner": "O organizație păstrează cel puțin un proprietar",
+        "self": "Un alt proprietar vă poate schimba rolul",
+        "empty": "Nu s-a alăturat nimeni deocamdată",
+        "removeConfirm": {
+            "title": "Eliminați {name}?",
+            "workspace": "Persoana pierde accesul la acest spațiu de lucru.",
+            "team": "Persoana pierde accesul la această consolă și la toate spațiile de lucru.",
+            "confirm": "Eliminați"
+        },
+        "revokeConfirm": {
+            "title": "Anulați invitația?",
+            "description": "Linkul trimis către {email} nu va mai funcționa.",
+            "confirm": "Anulați invitația",
+            "keep": "Păstrați"
+        },
+        "resent": "Invitație trimisă către {email}",
+        "linkCopied": "Link copiat"
+    },
+    "invite": {
+        "workspaceTitle": "Invitați în {name}",
+        "description": "Persoana primește o invitație prin e-mail.",
+        "email": "E-mail",
+        "emailPlaceholder": "nume@companie.ro",
+        "role": "Rol",
+        "submit": "Trimiteți invitația",
+        "linkHint": "Trimiteți acest link către {email}.",
+        "copyLink": "Copiați linkul de invitație",
+        "done": "Gata",
+        "roles": {
+            "workspaceAdmin": "Administrează spațiul de lucru și membrii lui",
+            "workspaceMember": "Lucrează cu coworkerii"
+        },
+        "teamPlaceholder": "coleg@companie.ro"
+    },
+    "usage": {
+        "empty": "Nimic cheltuit deocamdată"
+    },
+    "machine": {
+        "states": {
+            "running": "Pornită",
+            "stopped": "Oprită",
+            "error": "Eroare",
+            "archiving": "Se arhivează",
+            "archived": "Arhivată",
+            "restoring": "Se restaurează",
+            "none": "Nepornită"
+        },
+        "notStarted": "Pornește odată cu primul coworker",
+        "restart": "Reporniți",
+        "restartConfirm": {
+            "title": "Reporniți mașina?",
+            "description": "Coworkerii se opresc din ce fac timp de aproximativ un minut.",
+            "confirm": "Reporniți"
+        },
+        "restarting": "Mașina repornește",
+        "summary": "{state}, disc {percent}%"
+    },
+    "danger": {
+        "archive": "Arhivați",
+        "archiveConfirm": {
+            "title": "Arhivați {name}?",
+            "description": "Membrii pierd accesul, iar coworkerii se opresc până când îl restaurați.",
+            "confirm": "Arhivați"
+        },
+        "restore": "Restaurați",
+        "delete": "Ștergeți",
+        "deleteConfirm": {
+            "title": "Ștergeți acest spațiu de lucru?",
+            "description": "Coworkerii, fișierele și conversațiile lui sunt șterse definitiv. Creditul acordat și necheltuit revine în rezerva dumneavoastră.",
+            "type": "Tastați <strong></strong> pentru confirmare.",
+            "confirm": "Ștergeți"
+        },
+        "busy": "Așteptați să se termine",
+        "deleted": "{name} a fost șters"
+    },
+    "credit": {
+        "title": "Credit",
+        "reserve": "În rezervă",
+        "add": "Adăugați credit",
+        "takeBack": "Recuperați",
+        "reserveEmpty": "Rezerva este goală",
+        "workspaceEmpty": "Acest spațiu de lucru nu mai are credit",
+        "nothingToTakeBack": "Niciun spațiu de lucru nu mai are credit",
+        "noWorkspace": "Creați mai întâi un spațiu de lucru",
+        "history": "Istoric",
+        "loadMore": "Afișați mai multe",
+        "kinds": {
+            "purchase": "Credit cumpărat",
+            "adjustment": "Ajustare",
+            "allocation": "Adăugat în {workspace}",
+            "take_back": "Recuperat din {workspace}"
+        },
+        "deletedWorkspace": "un spațiu de lucru șters",
+        "reversed": "Nu a reușit",
+        "reversal": "Înapoi în rezervă",
+        "empty": {
+            "title": "Nicio mișcare deocamdată",
+            "description": "Creditul pe care îl cumpărați, îl acordați și îl recuperați apare aici."
+        },
+        "dialog": {
+            "allocateTitle": "Adăugați credit",
+            "allocateDescription": "Din rezerva dumneavoastră către un spațiu de lucru.",
+            "takeBackTitle": "Recuperați credit",
+            "takeBackDescription": "Dintr-un spațiu de lucru în rezerva dumneavoastră.",
+            "workspace": "Spațiu de lucru",
+            "workspacePlaceholder": "Alegeți un spațiu de lucru",
+            "workspaceSearch": "Căutați spații de lucru",
+            "amount": "Credite",
+            "reserve": "Rezervă",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "Rezerva are {count, plural, one {# credit} few {# credite} other {# de credite}}",
+            "tooMuchWorkspace": "{count, plural, one {A mai rămas # credit de recuperat} few {Au mai rămas # credite de recuperat} other {Au mai rămas # de credite de recuperat}}",
+            "allocate": "Adăugați {count, plural, =0 {credit} one {# credit} few {# credite} other {# de credite}}",
+            "takeBack": "Recuperați {count, plural, =0 {credit} one {# credit} few {# credite} other {# de credite}}"
+        },
+        "tookLess": "{count, plural, =0 {Nu mai era credit de recuperat} one {Mai era doar # credit de recuperat} few {Mai erau doar # credite de recuperat} other {Mai erau doar # de credite de recuperat}}",
+        "withClients": "La clienți",
+        "inReserve": "{amount} în rezervă",
+        "leftInReserve": "{amount} rămase în rezervă",
+        "becomes": "→ {amount}",
+        "amountLabel": "Credit de adăugat",
+        "more": "Mai multe",
+        "columns": {
+            "workspace": "Spațiu de lucru",
+            "lasts": "Durată",
+            "has": "Sold",
+            "give": "De acordat",
+            "then": "După"
+        },
+        "hasAndLasts": "{amount}, {runway}",
+        "give": "Credit pentru {name}",
+        "giveAll": "{count, plural, one {Acordați # credit} few {Acordați # credite} other {Acordați # de credite}}",
+        "clear": "Goliți",
+        "tooMuch": "Mai mult decât rezerva",
+        "notGiven": "{count, plural, one {# spațiu de lucru nu și-a primit creditul} few {# spații de lucru nu și-au primit creditul} other {# de spații de lucru nu și-au primit creditul}}",
+        "buy": {
+            "action": "Cumpărați credit",
+            "title": "Cumpărați credit",
+            "description": "Intră în rezerva dumneavoastră, apoi îl distribuiți.",
+            "credits": "{count, plural, one {# credit} few {# credite} other {# de credite}}",
+            "other": "Altă sumă",
+            "from": "De la {price}",
+            "amountLabel": "Sumă în dolari",
+            "goesToReserve": "Intră în rezervă",
+            "dueToday": "De plată astăzi, fără taxe",
+            "footnote": "Plată unică. Creditul nu expiră niciodată.",
+            "cancel": "Anulați",
+            "pay": "Plătiți {price} pe Stripe",
+            "atLeast": "Cel puțin {price}",
+            "atMost": "Cel mult {price}",
+            "emptyTitle": "Rezerva este goală",
+            "emptyBody": "Cumpărați credit, apoi acordați-l spațiilor de lucru.",
+            "first": "Cumpărați mai întâi credit",
+            "forWorkspace": "Rezerva este goală. Cumpărați credit ca să acordați o parte pentru {workspace}.",
+            "addedTitle": "Credit adăugat în rezervă",
+            "addedBody": "{count, plural, one {# credit este gata de acordat.} few {# credite sunt gata de acordat.} other {# de credite sunt gata de acordat.}}"
+        }
+    },
+    "team": {
+        "title": "Echipă",
+        "hint": "Clienții nu îi văd niciodată",
+        "invited": "Invitați",
+        "members": "Membri"
+    },
+    "brand": {
+        "title": "Brand",
+        "name": "Nume",
+        "nameInvalid": "Între 1 și 40 de caractere, fără {list}",
+        "icon": "Pictogramă",
+        "iconHint": "Pătrată, de cel puțin 512 px, cu propriul fundal.",
+        "iconUpload": "Încărcați o pictogramă",
+        "iconReplace": "Înlocuiți",
+        "iconProblems": {
+            "type": "Folosiți o imagine PNG, JPEG sau WebP",
+            "notSquare": "Această imagine are {width} × {height} px: trebuie să fie pătrată",
+            "tooSmall": "Această imagine are {width} px lățime: sunt necesari cel puțin 512 px",
+            "tooLarge": "Această imagine depășește 8 MB",
+            "unreadable": "Această imagine nu a putut fi citită"
+        },
+        "color": "Culoare",
+        "colorPicker": "Alegeți o culoare",
+        "colorClear": "Fără culoare",
+        "colorHint": "Ajustată ca să rămână lizibilă. Fără ea, aplicația este alb-negru.",
+        "colorInvalid": "Folosiți o culoare hex, de exemplu #1668E3",
+        "guarded": "Această culoare înseamnă deja {status, select, error {o eroare} waiting {un coworker care așteaptă un răspuns} other {un coworker la lucru}}, așa că doar bula de chat o folosește.",
+        "support": "E-mail de asistență",
+        "supportPlaceholder": "suport@companie.ro",
+        "supportHint": "Unde vă scriu clienții pentru ajutor.",
+        "emailInvalid": "Introduceți o adresă de e-mail validă",
+        "docs": "Centru de ajutor",
+        "terms": "Termeni",
+        "privacy": "Politica de confidențialitate",
+        "paymentPage": "Pagina de plată",
+        "paymentPageHint": "Portalul de clienți Stripe sau orice pagină unde plătesc clienții dumneavoastră.",
+        "urlInvalid": "Folosiți o adresă completă, care începe cu https://",
+        "unsaved": "Modificări nesalvate",
+        "discard": "Renunțați",
+        "leave": {
+            "title": "Ieșiți fără să salvați?",
+            "description": "Modificările aduse brandului se pierd.",
+            "confirm": "Ieșiți",
+            "stay": "Rămâneți"
+        },
+        "identity": "Identitate",
+        "contact": "Contact",
+        "legal": "Juridic",
+        "billing": "Facturare",
+        "compare": {
+            "light": "Luminos",
+            "dark": "Întunecat",
+            "handle": "Mutați separarea dintre tema luminoasă și cea întunecată",
+            "handleValue": "{light}% luminos, {dark}% întunecat"
+        }
+    },
+    "domains": {
+        "title": "Domenii",
+        "copyAddress": "Copiați adresa",
+        "add": "Adăugați un domeniu",
+        "status": {
+            "active": "Activ"
+        },
+        "record": {
+            "type": "Tip",
+            "name": "Nume",
+            "value": "Valoare",
+            "copyName": "Copiați numele",
+            "copyValue": "Copiați valoarea"
+        },
+        "checkedAt": "Ultima verificare: {time}",
+        "check": "Verificați acum",
+        "remove": "Eliminați",
+        "removeConfirm": {
+            "title": "Eliminați {hostname}?",
+            "description": "Clienții nu se mai pot conecta acolo. Adresa implicită funcționează în continuare.",
+            "confirm": "Eliminați"
+        },
+        "dialog": {
+            "title": "Adăugați un domeniu",
+            "description": "Un subdomeniu al unui domeniu pe care îl dețineți.",
+            "hostname": "Domeniu",
+            "invalid": "Introduceți un domeniu, de exemplu app.acme.com",
+            "apex": "Folosiți un subdomeniu, de exemplu app.{hostname}",
+            "submit": "Adăugați domeniul"
+        },
+        "problems": {
+            "noRecord": "Nicio înregistrare nu indică încă aici.",
+            "elsewhere": "Acest domeniu indică în altă parte.",
+            "noToken": "Lipsește înregistrarea TXT.",
+            "taken": "Altcineva a dovedit primul că deține acest domeniu.",
+            "lookupFailed": "DNS-ul acestui domeniu nu a răspuns. Vom încerca din nou."
+        },
+        "signInAt": "Clienții se conectează la",
+        "moving": "Se mută pe {hostname}",
+        "lost": "{hostname} nu mai indică aici",
+        "included": "Inclus",
+        "alsoAnswers": "Răspunde și la",
+        "more": "Mai multe despre {hostname}",
+        "steps": {
+            "records": "Adăugați aceste înregistrări acolo unde ați cumpărat domeniul",
+            "seen": "Vedem că indică aici",
+            "https": "Se deschide prin HTTPS"
+        }
+    },
+    "failed": {
+        "title": "Această pagină nu a putut fi încărcată",
+        "retry": "Încercați din nou"
+    },
+    "missing": {
+        "title": "Spațiul de lucru nu a fost găsit",
+        "description": "A fost șters sau aparține altcuiva.",
+        "back": "Toate spațiile de lucru"
+    },
+    "join": {
+        "metaTitle": "Invitație în echipă",
+        "title": "Sunteți invitat în echipa {organization}",
+        "signIn": "Conectați-vă sau creați-vă contul cu {email} ca să vă alăturați.",
+        "expired": "Această invitație a expirat. Cereți unui proprietar al echipei să trimită una nouă.",
+        "failed": "Nu v-ați putut alătura echipei"
+    },
+    "runway": {
+        "empty": "Epuizat",
+        "unused": "Nefolosit",
+        "days": "{days, plural, one {# zi} few {# zile} other {# de zile}}",
+        "long": "99+ zile",
+        "ownAi": "AI propriu"
+    },
+    "alerts": {
+        "outOfCredit": "Fără credit, coworkerii sunt în pauză",
+        "machine": "Mașina necesită o verificare",
+        "disk": "Disc plin {percent}%",
+        "invite": "Îl așteptăm pe {email}",
+        "inviteExpired": "Invitația pentru {email} a expirat",
+        "lowCredit": "{days, plural, =0 {Credit pentru mai puțin de o zi} one {Credit pentru încă # zi} few {Credit pentru încă # zile} other {Credit pentru încă # de zile}}",
+        "actions": {
+            "addCredit": "Adăugați credit",
+            "seeMachine": "Vedeți mașina",
+            "resend": "Retrimiteți invitația"
+        }
+    },
+    "firstVisit": {
+        "title": "{name} este aproape deschis.",
+        "done": "Gata",
+        "start": "Începeți",
+        "steps": {
+            "brand": "Setați brandul",
+            "domain": "Conectați domeniul",
+            "workspace": "Creați primul spațiu de lucru",
+            "team": "Invitați-vă echipa"
+        }
+    },
+    "setup": {
+        "title": "Punere în funcțiune",
+        "progress": "{done} din {total}",
+        "done": "Gata",
+        "created": "Spațiu de lucru creat",
+        "credit": "Credite adăugate: {amount}",
+        "creditMissing": "Credit adăugat",
+        "adminJoins": "{email} se alătură",
+        "adminExpired": "Invitația pentru {email} a expirat",
+        "adminJoined": "Administratorul s-a alăturat",
+        "adminMissing": "Administratorul se alătură",
+        "coworker": "Primul coworker angajat",
+        "copyLink": "Copiați linkul",
+        "resend": "Retrimiteți",
+        "invite": "Invitați"
+    },
+    "preview": {
+        "titles": {
+            "app": "Previzualizarea aplicației",
+            "auth": "Previzualizarea paginii de conectare"
+        },
+        "admin": "Administrator",
+        "search": "Căutare",
+        "inbox": "Inbox",
+        "chief": "Chief of Staff",
+        "credits": "Credite",
+        "creditsLeft": "Rămas: {amount}",
+        "tier": "Echilibrat",
+        "composer": "Trimiteți un mesaj...",
+        "attach": "Atașați un fișier",
+        "ask": "Găsiți 100 de agenții web din Cluj, puneți-le în `leads` și spuneți-mi ce iese în evidență. Același format ca https://example.com/report",
+        "tool": "Caută pe web",
+        "toolSummary": "40 de pagini citite",
+        "answer": "Am găsit **100 de agenții web în Cluj**, toate cu un e-mail de contact public.\n\n- 38 au sub 10 angajați\n- 7 angajează chiar acum",
+        "question": "Cui să scriu mai întâi?",
+        "optionSmall": "Celor 38 de echipe mici",
+        "optionHiring": "Celor 7 care angajează",
+        "lines": {
+            "chief": "Verificarea de dimineață este gata.",
+            "nova": "Ciorna este gata: 900 de cuvinte, trei secțiuni.",
+            "ledger": "Facturile din octombrie",
+            "pulse": "Aprobați prospecții din Cluj",
+            "echo": "Sincronizați CRM-ul",
+            "vega": "Patru leaduri noi săptămâna aceasta."
+        },
+        "signIn": "Conectați-vă la {name}"
+    },
+    "start": {
+        "title": "White label",
+        "close": "Închideți",
+        "question": "Deschideți organizația",
+        "lead": "Revindeți coworkeri AI clienților dumneavoastră, sub propriul brand.",
+        "name": "Numele organizației",
+        "namePlaceholder": "Nordlys Studio",
+        "nameInvalid": "Folosiți între 1 și {max} caractere, fără '{' '}' < > # sau |.",
+        "slug": "Adresă",
+        "slugHelper": "Vă puteți conecta propriul domeniu mai târziu.",
+        "slugStates": {
+            "available": "Disponibilă",
+            "taken": "Deja ocupată",
+            "reserved": "Această adresă este rezervată",
+            "invalid": "Între 3 și 40 de litere mici, cifre și cratime simple"
+        },
+        "workspaces": "Spații de lucru pentru clienți",
+        "workspacesValue": "{count, plural, one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}}",
+        "fewer": "Cu un spațiu de lucru mai puțin",
+        "more": "Cu un spațiu de lucru în plus",
+        "moreThanMax": "Aveți nevoie de mai mult de {max}? <call>Vorbiți cu echipa noastră</call>.",
+        "terms": "Accept <terms>Termenii și condițiile</terms> și <partner>Termenii pentru parteneri White Label</partner> în numele companiei mele.",
+        "submit": "Continuați spre plată",
+        "missing": {
+            "name": "Dați un nume organizației",
+            "slug": "Alegeți o adresă disponibilă",
+            "terms": "Acceptați termenii"
+        },
+        "canceled": {
+            "title": "Plată anulată",
+            "description": "Nu s-a încasat nimic. Alegerile dumneavoastră sunt încă aici."
+        },
+        "signedInAs": "Conectat ca {email}",
+        "summary": {
+            "title": "Abonamentul dumneavoastră",
+            "perWorkspace": "Per spațiu de lucru",
+            "perMonth": "/ lună",
+            "save": "<percent></percent> reducere",
+            "saved": "Economisiți <amount></amount> pe lună",
+            "line": "{count, plural, one {<n></n> spațiu de lucru} few {<n></n> spații de lucru} other {<n></n> de spații de lucru}} × <price></price>",
+            "total": "Total pe lună",
+            "terms": "Facturat lunar în dolari americani, fără taxe. Prima lună se încasează astăzi, puteți anula oricând.",
+            "included": {
+                "brand": "Logoul, culoarea și domeniul dumneavoastră",
+                "clients": "Un spațiu de lucru și o mașină privată pentru fiecare client",
+                "team": "Echipa dumneavoastră în fiecare spațiu de lucru al clienților, invizibilă pentru ei",
+                "credit": "Creditele pentru modele se cumpără separat, de la 20 $"
+            }
+        },
+        "owned": {
+            "title": "Administrați deja {name}",
+            "description": "Dezvoltați-o din consola ei: mai multe spații de lucru, credit pentru clienți, brandul și echipa dumneavoastră.",
+            "open": "Deschideți consola"
+        }
+    },
+    "startDone": {
+        "title": "Deschidem organizația",
+        "pending": "Plata a fost efectuată. Organizația se deschide în câteva secunde.",
+        "slow": {
+            "title": "Durează mai mult decât de obicei",
+            "description": "Plata este în siguranță, iar organizația se va deschide singură. Vă trimitem un e-mail când este gata, sau <contact>scrieți-ne</contact>."
+        },
+        "failed": {
+            "title": "Nu putem verifica organizația acum",
+            "description": "Plata este în siguranță. Reîncărcați pagina peste câteva momente sau <contact>scrieți-ne</contact>."
+        },
+        "canceled": {
+            "title": "Plată anulată",
+            "description": "Nu s-a încasat nimic.",
+            "back": "Înapoi la formular"
+        }
+    },
+    "billing": {
+        "title": "Facturare",
+        "plan": "White label",
+        "payment": "Plată",
+        "status": {
+            "active": "Activ",
+            "past_due": "Plată restantă",
+            "canceling": "Anulat",
+            "ended": "Încheiat"
+        },
+        "seats": "{count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}",
+        "running": "{count, plural, =0 {Niciunul activ deocamdată} one {# activ} few {# active} other {# de active}}, fără cele arhivate",
+        "change": "Modificați",
+        "monthly": "{amount} pe lună",
+        "perWorkspace": "{amount} per spațiu de lucru, fără taxe",
+        "renews": "Se reînnoiește pe {date}",
+        "pastDue": "Ultima plată a eșuat",
+        "endsOn": "Se încheie pe {date}",
+        "deletedOn": "Șters pe {date}",
+        "cancelHint": "Pentru anulare, deschideți Card și facturi. Clienții păstrează accesul până la sfârșitul lunii plătite.",
+        "cancelingHint": "Spațiile de lucru ale clienților se opresc în acea zi, apoi sunt șterse după 90 de zile.",
+        "endedHint": "Spațiile de lucru ale clienților sunt oprite și arhivate până în acea zi.",
+        "pastDueHint": "Reîncercăm în următoarele zile. Actualizați cardul ca spațiile de lucru ale clienților să funcționeze în continuare.",
+        "settleFirst": "Achitați mai întâi plata eșuată",
+        "endedFirst": "Abonați-vă mai întâi din nou",
+        "card": "{cardBrand} care se termină în {last4}",
+        "noCard": "Niciun card salvat",
+        "portalHint": "Cardul, facturile, datele de facturare și anularea.",
+        "portal": "Card și facturi",
+        "keepLead": "Abonamentul se încheie pe {date}.",
+        "keep": "Păstrez abonamentul",
+        "renewLead": "Recuperați-vă spațiile de lucru înainte de {date}: {count, plural, one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}} pentru {amount} pe lună.",
+        "renew": "Abonați-vă din nou",
+        "manual": {
+            "title": "Facturat de echipa noastră",
+            "description": "Organizația este facturată de echipa noastră. Scrieți la <email></email> ca să schimbați abonamentul."
+        }
+    },
+    "seats": {
+        "title": "Spații de lucru pentru clienți",
+        "description": "Toți plătesc prețul la care ajunge totalul.",
+        "count": "Spații de lucru plătite",
+        "fewer": "Cu un spațiu de lucru mai puțin",
+        "more": "Cu un spațiu de lucru în plus",
+        "floor": "Aveți {count, plural, one {# spațiu de lucru activ} few {# spații de lucru active} other {# de spații de lucru active}}: arhivați câteva ca să coborâți.",
+        "perWorkspace": "Per spațiu de lucru",
+        "monthly": "Pe lună, fără taxe",
+        "up": "Astăzi se încasează {amount} pentru restul lunii, apoi noul preț în fiecare lună.",
+        "down": "Numărul de spații de lucru scade astăzi. Noul preț începe pe {date}: {amount} pe lună. Nu se rambursează nimic pentru luna aceasta.",
+        "quoting": "Se calculează prețul…",
+        "quoteFailed": "Prețul nu a putut fi calculat. Încercați din nou.",
+        "unchanged": "Alegeți alt număr",
+        "max": "Mai mult de {max}? <call>Vorbiți cu echipa noastră</call>.",
+        "pay": "Plătiți {amount}",
+        "confirm": "Confirmați"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "Ultima plată a eșuat",
+            "description": "Actualizați cardul sau plătiți factura ca spațiile de lucru ale clienților să funcționeze în continuare.",
+            "action": "Rezolvați plata"
+        },
+        "canceling": {
+            "title": "Abonamentul se încheie pe {date}",
+            "description": "Spațiile de lucru ale clienților se opresc în acea zi.",
+            "action": "Păstrați-l"
+        },
+        "ended": {
+            "title": "Abonamentul s-a încheiat",
+            "description": "Spațiile de lucru ale clienților sunt arhivate și vor fi șterse pe {date}.",
+            "action": "Abonați-vă din nou"
+        }
+    }
+}

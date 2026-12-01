@@ -1,0 +1,512 @@
+{
+    "default-seo": {
+        "title": "Automatizează-mi SEO-ul",
+        "description": "Corecturile utile, în ordine, cu planurile de conținut.",
+        "name": "Asistent SEO",
+        "kickoff": "Auditează SEO-ul site-ului meu. Enumeră cele zece corecturi cu cel mai mare impact, ordonate după efort, apoi redactează planurile de conținut pentru paginile care au nevoie de unul."
+    },
+    "default-inbox": {
+        "title": "Sortează-mi e-mailurile",
+        "description": "Ce vă așteaptă azi, cu răspunsurile redactate.",
+        "name": "Sortare e-mailuri",
+        "kickoff": "Ajută-mă să fac ordine în căsuța de e-mail. Întreabă-mă pe ce cont să lucrezi, apoi sortează ce primesc, spune-mi ce are cu adevărat nevoie de mine azi și redactează răspunsurile pe care le pot trimite așa cum sunt."
+    },
+    "default-research": {
+        "title": "Documentează-te pentru mine",
+        "description": "O sinteză pe care puteți acționa, cu sursele.",
+        "name": "Asistent de cercetare",
+        "kickoff": "Vreau să cercetezi diverse subiecte pentru mine. Întreabă-mă mai întâi ce să investighezi, apoi documentează-te și revino cu o sinteză pe baza căreia pot acționa, cu sursele."
+    },
+    "default-content": {
+        "title": "Scrie-mi conținutul",
+        "description": "Următorul material redactat, plus încă trei de scris.",
+        "name": "Redactor de conținut",
+        "kickoff": "Ajută-mă să scriu conținut. Întreabă-mă ce public, cine citește și ce ton am, apoi redactează următorul material și propune încă trei pe care le-aș putea scrie după el."
+    },
+    "default-meeting-notes": {
+        "title": "Fă sarcini din ședințe",
+        "description": "Notițe și cine ce are de făcut, până când.",
+        "name": "Notițe de ședință",
+        "kickoff": "Transformă ședințele mele în notițe și sarcini. Întreabă-mă unde ajung înregistrările sau transcrierile, apoi rezumă-le pe fiecare și enumeră cine ce are de făcut și până când."
+    },
+    "default-daily-brief": {
+        "title": "Pregătește-mi ziua",
+        "description": "Ziua dumneavoastră: ședințe, e-mailuri și termene.",
+        "name": "Rezumatul zilei",
+        "kickoff": "În fiecare dimineață, spune-mi cum arată ziua mea: ședințele, e-mailurile care au nevoie de mine și ce termene am."
+    },
+    "default-follow-ups": {
+        "title": "Urmărește ce aștept",
+        "description": "Cine vă datorează un răspuns și reamintirea de trimis.",
+        "name": "Urmărire răspunsuri",
+        "kickoff": "Ține evidența lucrurilor pe care le aștept. În fiecare dimineață, spune-mi cine îmi datorează un răspuns și redactează câte o reamintire pentru fiecare."
+    },
+    "default-weekly-report": {
+        "title": "Fă-mi raportul săptămânal",
+        "description": "Cifrele adunate și redactate, în fiecare vineri.",
+        "name": "Generator de rapoarte",
+        "kickoff": "În fiecare vineri, adună cifrele săptămânii din foaia mea de calcul și scrie raportul pe care îl trimit echipei."
+    },
+    "agencies-client-report": {
+        "title": "Raportează clienților mei",
+        "description": "Un rezumat săptămânal al cifrelor, scris pentru client.",
+        "name": "Raportare clienți",
+        "kickoff": "Ajută-mă să pregătesc un raport săptămânal pentru clienți. Întreabă-mă cu ce client să încep și unde se află cifrele lui, apoi extrage datele, scrie rezumatul pe înțelesul tuturor și spune-mi ce s-a schimbat față de săptămâna trecută."
+    },
+    "agencies-proposal": {
+        "title": "Redactează-mi ofertele",
+        "description": "Domeniu, prețuri și calendar, pe tonul obișnuit.",
+        "name": "Redactor de oferte",
+        "kickoff": "Vreau să redactezi oferte pentru clienți noi. Întreabă-mă despre domeniul proiectului, intervalul de buget și livrabile, apoi scrie oferta cu prețuri și un calendar, pe tonul pe care îl folosim deja cu clienții."
+    },
+    "agencies-meeting-notes": {
+        "title": "Fă sarcini din apeluri",
+        "description": "Notițe și responsabili după fiecare apel cu un client.",
+        "name": "Notițe de ședință",
+        "kickoff": "După fiecare apel cu un client vreau notițe și sarcini. Întreabă-mă unde ajung înregistrările sau transcrierile, apoi rezumă-le pe fiecare, enumeră cine ce are de făcut și până când și semnalează orice schimbă domeniul proiectului."
+    },
+    "agencies-seo": {
+        "title": "Automatizează-mi SEO-ul",
+        "description": "Corecturile utile, în ordine, cu planurile de conținut.",
+        "name": "Asistent SEO",
+        "kickoff": "Auditează SEO-ul site-ului meu. Enumeră cele zece corecturi cu cel mai mare impact, ordonate după efort, apoi redactează planurile de conținut pentru paginile care au nevoie de unul."
+    },
+    "agencies-lead-responder": {
+        "title": "Răspunde noilor solicitări",
+        "description": "Fiecare solicitare primește răspuns și ajunge la echipă.",
+        "name": "Răspuns la solicitări",
+        "kickoff": "Răspunde la fiecare solicitare nouă din formularul nostru de contact. Întreabă-mă unde ajung, apoi răspunde în câteva minute, pune întrebările de calificare și publică solicitarea în Slack."
+    },
+    "agencies-case-studies": {
+        "title": "Scrie-mi studiile de caz",
+        "description": "O schiță din proiect, gata de publicat.",
+        "name": "Redactor studii de caz",
+        "kickoff": "Când se încheie un proiect, redactează studiul de caz. Întreabă-mă unde sunt notițele proiectului, apoi scrie povestea, rezultatele și un citat reprezentativ și spune-mi ce lipsește ca să-l putem publica."
+    },
+    "agencies-inbox": {
+        "title": "Sortează e-mailul comun",
+        "description": "Ce necesită atenția echipei azi, în fiecare dimineață.",
+        "name": "Sortare e-mailuri",
+        "kickoff": "În fiecare dimineață, sortează căsuța noastră comună de e-mail și spune-ne în Slack ce are nevoie de noi azi, cu răspunsurile redactate pentru cele pe care le pot trimite așa cum sunt."
+    },
+    "agencies-invoices": {
+        "title": "Urmărește-mi facturile",
+        "description": "Cine întârzie și reamintirea de trimis.",
+        "name": "Urmărire facturi",
+        "kickoff": "Ajută-mă să urmăresc facturile neplătite. Întreabă-mă unde îmi țin facturile, apoi spune-mi în fiecare luni cine întârzie și redactează reamintirea pentru fiecare."
+    },
+    "ecommerce-product-copy": {
+        "title": "Scrie-mi paginile de produs",
+        "description": "Titluri și descrieri în stilul catalogului.",
+        "name": "Texte de produs",
+        "kickoff": "Vreau să scrii descrieri de produse pentru magazinul meu. Întreabă-mă cu ce produse să încep, apoi scrie titluri, descrieri și liste de avantaje în stilul restului catalogului."
+    },
+    "ecommerce-abandoned-cart": {
+        "title": "Recuperează coșurile uitate",
+        "description": "Secvența de recuperare și când pleacă fiecare e-mail.",
+        "name": "Recuperare coșuri",
+        "kickoff": "Ajută-mă să recuperez coșurile abandonate. Întreabă-mă cum arată fluxul meu actual, apoi scrie secvența de e-mailuri, spune-mi când ar trebui trimis fiecare și propune ce să testez mai întâi."
+    },
+    "ecommerce-reviews": {
+        "title": "Rezumă-mi recenziile",
+        "description": "De ce se plâng mereu cumpărătorii, săptămânal.",
+        "name": "Rezumat recenzii",
+        "kickoff": "Citește recenziile recente ale clienților și mesajele de asistență, grupează-le după problema din spatele lor și dă-mi un rezumat săptămânal cu ce le displace cumpărătorilor și ce le place."
+    },
+    "ecommerce-sales-report": {
+        "title": "Raportează-mi vânzările",
+        "description": "Venituri, comenzi și orice mișcare neobișnuită.",
+        "name": "Raport de vânzări",
+        "kickoff": "Fă-mi un raport zilnic de vânzări. Întreabă-mă unde sunt datele de vânzări, apoi trimite-mi în fiecare dimineață veniturile, comenzile și cele mai vândute produse, semnalând orice mișcare neobișnuită."
+    },
+    "ecommerce-support": {
+        "title": "Răspunde clienților mei",
+        "description": "Comenzi lămurite, cazurile speciale semnalate.",
+        "name": "Asistent pentru clienți",
+        "kickoff": "Ajută-mă să răspund la e-mailurile clienților. Întreabă-mă unde ajung și care sunt politicile mele, apoi redactează răspunsul la fiecare întrebare despre comenzi și semnalează-le pe cele care au nevoie de mine."
+    },
+    "ecommerce-ads": {
+        "title": "Urmărește-mi reclamele",
+        "description": "Ce a adus fiecare campanie și ce trebuie oprit.",
+        "name": "Monitor reclame",
+        "kickoff": "Urmărește campaniile mele publicitare. În fiecare luni, spune-mi cât a cheltuit și cât a adus fiecare și pe care ar trebui să le opresc sau să le întăresc."
+    },
+    "ecommerce-newsletter": {
+        "title": "Scrie-mi newsletterul",
+        "description": "E-mailul săptămânii, din noutățile magazinului.",
+        "name": "Redactor newsletter",
+        "kickoff": "Scrie-mi newsletterul săptămânal. Întreabă-mă ce e nou în magazin și ce ton folosesc de obicei, apoi redactează e-mailul și propune două subiecte."
+    },
+    "ecommerce-stock": {
+        "title": "Avertizează-mă de stoc mic",
+        "description": "Stoc redus și produse care se vând greu, săptămânal.",
+        "name": "Monitor stoc",
+        "kickoff": "Urmărește-mi stocul. În fiecare săptămână, spune-mi ce produse sunt pe cale să se epuizeze în ritmul actual și care nu se mai vând."
+    },
+    "saas-changelog": {
+        "title": "Scrie-mi notele de versiune",
+        "description": "Note de versiune pe care un client chiar le poate citi.",
+        "name": "Redactor note de versiune",
+        "kickoff": "Vreau note de versiune scrise pe baza a ceea ce lansăm. Întreabă-mă unde sunt depozitul de cod și versiunile noastre, apoi transformă munca integrată în note de versiune pe care le poate citi un client, grupate după ce schimbă pentru el."
+    },
+    "saas-issue-triage": {
+        "title": "Sortează-mi problemele",
+        "description": "Etichetate, fără duplicate și ordonate după urgență.",
+        "name": "Sortare probleme",
+        "kickoff": "Ajută-mă să sortez problemele raportate. Întreabă-mă unde ajung, apoi etichetează-le pe fiecare, apreciază cât de urgente sunt, găsește duplicatele și spune-mi în fiecare dimineață ce merită atenție azi."
+    },
+    "saas-onboarding-emails": {
+        "title": "Integrează utilizatorii noi",
+        "description": "Secvența de după înregistrare, scrisă și programată.",
+        "name": "E-mailuri de bun venit",
+        "kickoff": "Concepe secvența de e-mailuri de bun venit pentru utilizatorii noi. Întreabă-mă ce face produsul și cum arată primul succes, apoi scrie fiecare e-mail și spune-mi când ar trebui trimis."
+    },
+    "saas-seo": {
+        "title": "Automatizează-mi SEO-ul",
+        "description": "Corecturile utile, în ordine, cu planurile de conținut.",
+        "name": "Asistent SEO",
+        "kickoff": "Auditează SEO-ul site-ului meu. Enumeră cele zece corecturi cu cel mai mare impact, ordonate după efort, apoi redactează planurile de conținut pentru paginile care au nevoie de unul."
+    },
+    "saas-churn": {
+        "title": "Găsește clienții care pleacă",
+        "description": "Cine nu mai e activ și ce să-i trimiteți.",
+        "name": "Monitor abandon",
+        "kickoff": "Ajută-mă să găsesc conturile pe cale să renunțe. Întreabă-mă unde sunt datele de utilizare și de facturare, apoi spune-mi în fiecare săptămână cine nu mai e activ și redactează mesajul pe care ar trebui să i-l trimit."
+    },
+    "saas-support": {
+        "title": "Răspunde la tichetele mele",
+        "description": "Un răspuns pe baza documentației, erorile raportate.",
+        "name": "Asistent de suport",
+        "kickoff": "Ajută-mă cu suportul. Întreabă-mă unde ajung tichetele, apoi redactează pentru fiecare un răspuns pe baza documentației noastre și deschide un tichet pentru erorile reale."
+    },
+    "saas-errors": {
+        "title": "Sortează-mi erorile",
+        "description": "Erorile noi grupate, cu cauza probabilă.",
+        "name": "Sortare erori",
+        "kickoff": "În fiecare dimineață, citește erorile noi din Sentry, grupează-le după cauză și spune-mi în Slack care merită reparate azi."
+    },
+    "saas-metrics": {
+        "title": "Trimite-mi indicatorii",
+        "description": "Înregistrări, activare și venituri, cu ce s-a schimbat.",
+        "name": "Rezumat indicatori",
+        "kickoff": "În fiecare luni, trimite-mi cifrele importante: înregistrări, activare, venituri și abandon, cu ce s-a schimbat față de săptămâna trecută și de ce."
+    },
+    "sales-prospect-research": {
+        "title": "Cercetează-mi prospecții",
+        "description": "O sinteză despre companie înaintea fiecărui apel.",
+        "name": "Cercetare prospecți",
+        "kickoff": "Înaintea fiecărui apel vreau o sinteză despre prospect. Întreabă-mă pe cine să cercetezi mai întâi, apoi spune-mi despre companie, oameni, ce au anunțat recent și unghiul cu care ar trebui să încep."
+    },
+    "sales-follow-ups": {
+        "title": "Urmărește-mi revenirile",
+        "description": "Cine nu mai răspunde și mesajul de trimis.",
+        "name": "Asistent de urmărire",
+        "kickoff": "Ajută-mă să nu pierd nicio revenire. Întreabă-mă unde îmi țin pipeline-ul de vânzări, apoi spune-mi în fiecare dimineață cine nu mai răspunde și redactează mesajul de revenire pentru fiecare."
+    },
+    "sales-outreach": {
+        "title": "Scrie-mi e-mailuri la rece",
+        "description": "Un prim e-mail și două reveniri, pentru fiecare prospect.",
+        "name": "Redactor prospectare",
+        "kickoff": "Vreau să scrii mesaje de prospectare la rece pentru mine. Întreabă-mă cui vindem și ce vindem, apoi scrie un prim e-mail și două reveniri, personalizate pentru fiecare prospect, nu după un șablon."
+    },
+    "sales-crm-hygiene": {
+        "title": "Ține-mi CRM-ul în ordine",
+        "description": "Câmpuri lipsă, etape vechi și duplicate, săptămânal.",
+        "name": "Asistent CRM",
+        "kickoff": "Ține-mi CRM-ul la zi. Întreabă-mă ce CRM folosesc, apoi găsește înregistrările cu câmpuri lipsă, etape neactualizate sau duplicate și dă-mi săptămânal o listă cu ce trebuie corectat."
+    },
+    "sales-reply-sorter": {
+        "title": "Sortează-mi răspunsurile",
+        "description": "Prospecții interesați semnalați, răspunsurile redactate.",
+        "name": "Sortare răspunsuri",
+        "kickoff": "Sortează fiecare răspuns la campaniile mele la rece, redactează-mi răspunsul pentru cei interesați și anunță-mă în Slack când un prospect vrea să discutăm."
+    },
+    "sales-lead-responder": {
+        "title": "Răspunde noilor solicitări",
+        "description": "Fiecare formular, răspuns în câteva minute.",
+        "name": "Răspuns la solicitări",
+        "kickoff": "Răspunde la fiecare formular de contact nou în cel mult cinci minute. Întreabă-mă unde ajung, apoi răspunde, califică solicitarea și public-o în Slack."
+    },
+    "sales-call-notes": {
+        "title": "Notează-mi apelurile",
+        "description": "Notițe și pașii următori, salvate în CRM.",
+        "name": "Notițe de apel",
+        "kickoff": "După fiecare apel de vânzări, scrie notițele și pașii următori și salvează-le în fișa tranzacției. Întreabă-mă mai întâi unde ajung înregistrările."
+    },
+    "sales-pipeline": {
+        "title": "Verifică-mi tranzacțiile",
+        "description": "Tranzacțiile în pericol și ce e de făcut, în fiecare luni.",
+        "name": "Analiză tranzacții",
+        "kickoff": "În fiecare luni, analizează-mi pipeline-ul de vânzări și spune-mi ce tranzacții sunt în pericol, care sunt blocate și ce ar trebui să fac pentru fiecare săptămâna aceasta."
+    },
+    "recruiting-screening": {
+        "title": "Triază-mi candidații",
+        "description": "Fiecare candidatură citită, rezumată și clasată.",
+        "name": "Selecție candidați",
+        "kickoff": "Ajută-mă să triez candidații. Întreabă-mă care e postul și ce contează cel mai mult pentru el, apoi analizează fiecare candidatură în raport cu acestea, rezumă candidatul în cinci rânduri și clasează-i pentru mine."
+    },
+    "recruiting-sourcing": {
+        "title": "Găsește-mi candidați",
+        "description": "Profiluri potrivite și primul mesaj pentru fiecare.",
+        "name": "Asistent de recrutare",
+        "kickoff": "Vreau să găsești candidați pentru un post liber. Întreabă-mă despre post, nivelul de experiență și piață, apoi găsește profiluri potrivite și redactează primul mesaj pentru fiecare."
+    },
+    "recruiting-job-posts": {
+        "title": "Scrie-mi anunțurile de job",
+        "description": "Postul descris așa cum vorbiți de fapt.",
+        "name": "Redactor anunțuri",
+        "kickoff": "Scrie anunțul pentru un post pe care îl deschid. Întreabă-mă ce presupune de fapt jobul și ce oferim, apoi scrie anunțul așa cum vorbim noi, nu cum scriu site-urile de joburi."
+    },
+    "recruiting-scheduling": {
+        "title": "Programează-mi interviurile",
+        "description": "Intervale propuse, invitații trimise, reamintiri gestionate.",
+        "name": "Programare interviuri",
+        "kickoff": "Ocupă-te de programarea interviurilor. Întreabă-mă unde sunt calendarul și candidații mei, apoi propune intervale, trimite invitațiile și amintește-mi cu o zi înainte de fiecare interviu."
+    },
+    "recruiting-updates": {
+        "title": "Ține candidații la curent",
+        "description": "Nimeni nu mai așteaptă un răspuns.",
+        "name": "Informare candidați",
+        "kickoff": "Ține candidații informați. Întreabă-mă unde îmi țin procesul de recrutare, apoi spune-mi în fiecare săptămână cine așteaptă un răspuns și redactează mesajul pentru fiecare."
+    },
+    "recruiting-interview-prep": {
+        "title": "Pregătește-mi interviurile",
+        "description": "Profilul și întrebările, înaintea fiecărui interviu.",
+        "name": "Pregătire interviuri",
+        "kickoff": "Înaintea fiecărui interviu din calendarul meu, trimite-mi o sinteză despre candidat și întrebările pe care ar trebui să le pun pentru acest post."
+    },
+    "recruiting-references": {
+        "title": "Verifică-mi referințele",
+        "description": "Referințe contactate, răspunsuri rezumate.",
+        "name": "Verificare referințe",
+        "kickoff": "Ocupă-te de verificarea referințelor. Cere-mi candidatul și persoanele de referință, apoi scrie-le fiecăreia, urmărește răspunsurile și rezumă ce au spus."
+    },
+    "recruiting-offers": {
+        "title": "Scrie-mi ofertele de muncă",
+        "description": "Scrisoarea de ofertă, gata de semnat.",
+        "name": "Redactor oferte",
+        "kickoff": "Redactează scrisori de ofertă. Cere-mi postul, pachetul salarial și data de început, apoi scrie scrisoarea pe baza șablonului nostru și pregătește-o pentru semnare."
+    },
+    "real-estate-leads": {
+        "title": "Urmărește-mi solicitările",
+        "description": "Fiecare solicitare primește răspuns și e calificată în aceeași zi.",
+        "name": "Urmărire solicitări",
+        "kickoff": "Ajută-mă să urmăresc solicitările noi. Întreabă-mă unde ajung, apoi răspunde rapid la fiecare, pune întrebările de calificare și spune-mi pe cine merită să sun azi."
+    },
+    "real-estate-listings": {
+        "title": "Scrie-mi anunțurile",
+        "description": "Descrieri și puncte forte, fără clișee.",
+        "name": "Redactor anunțuri",
+        "kickoff": "Vreau să scrii anunțuri imobiliare. Cere-mi detaliile proprietății, apoi scrie descrierea, punctele forte și o versiune scurtă pentru rețelele sociale, fără clișeele obișnuite."
+    },
+    "real-estate-market-watch": {
+        "title": "Urmărește-mi piața",
+        "description": "Anunțuri noi, schimbări de preț și vânzări, săptămânal.",
+        "name": "Monitor piață",
+        "kickoff": "Urmărește piața pe care lucrez. Întreabă-mă în ce zone și pe ce intervale de preț activez, apoi trimite-mi săptămânal o notă despre anunțurile noi, schimbările de preț și ce s-a vândut."
+    },
+    "real-estate-documents": {
+        "title": "Pregătește-mi actele",
+        "description": "Documente completate din tranzacție și ce nu e semnat.",
+        "name": "Asistent acte",
+        "kickoff": "Ajută-mă cu actele fiecărei tranzacții. Întreabă-mă ce documente folosesc, apoi pregătește-le pe baza detaliilor tranzacției, verifică să nu lipsească nimic și urmărește ce nu e încă semnat."
+    },
+    "real-estate-viewings": {
+        "title": "Programează-mi vizionările",
+        "description": "Intervale propuse, confirmate și reamintite.",
+        "name": "Programare vizionări",
+        "kickoff": "Ocupă-te de vizionări. Întreabă-mă unde îmi țin calendarul, apoi propune intervale fiecărui cumpărător, confirmă-le și amintește-le tuturor cu o zi înainte."
+    },
+    "real-estate-seller-updates": {
+        "title": "Raportează vânzătorilor mei",
+        "description": "O informare săptămânală despre vizionări și impresii.",
+        "name": "Informare vânzători",
+        "kickoff": "În fiecare vineri, scrie-i fiecărui vânzător o informare despre proprietatea lui: vizionări, impresii și ce propun în continuare. Întreabă-mă mai întâi unde îi țin evidența."
+    },
+    "real-estate-social": {
+        "title": "Publică-mi anunțurile",
+        "description": "Fiecare proprietate nouă transformată în postări.",
+        "name": "Postări anunțuri",
+        "kickoff": "Când adaug un anunț nou, transformă-l în postări pentru conturile mele de social media, cu un text pentru fiecare platformă."
+    },
+    "real-estate-nurture": {
+        "title": "Ține legătura cu clienții",
+        "description": "Pe cine să sunați luna aceasta și de ce.",
+        "name": "Relația cu clienții",
+        "kickoff": "Ajută-mă să țin legătura cu foștii clienți. În fiecare lună, spune-mi pe cine ar trebui să contactez și de ce și redactează mesajul."
+    },
+    "legal-contract-review": {
+        "title": "Analizează-mi contractele",
+        "description": "Clauze riscante, lipsuri și ce e de negociat.",
+        "name": "Analiză contracte",
+        "kickoff": "Analizează contracte pentru mine. Întreabă-mă ce să verifici mai întâi și care sunt pozițiile noastre obișnuite, apoi semnalează clauzele riscante, ce lipsește și ce ar trebui să negociez."
+    },
+    "legal-drafting": {
+        "title": "Redactează-mi documentele",
+        "description": "O schiță din șabloanele dumneavoastră, plus deciziile rămase.",
+        "name": "Redactare documente",
+        "kickoff": "Vreau să redactezi documente juridice pe baza șabloanelor noastre. Întreabă-mă ce document și pentru ce dosar, apoi pregătește schița și enumeră fiecare punct care încă necesită decizia mea."
+    },
+    "legal-summaries": {
+        "title": "Rezumă-mi dosarele",
+        "description": "Fapte, date și obligații, cu trimiteri.",
+        "name": "Rezumat dosare",
+        "kickoff": "Rezumă pentru mine documente lungi și dosare. Întreabă-mă unde sunt, apoi dă-mi faptele, datele, obligațiile și întrebările deschise, cu trimiteri la sursă."
+    },
+    "legal-deadlines": {
+        "title": "Urmărește-mi termenele",
+        "description": "O listă datată și o avertizare înainte de scadență.",
+        "name": "Urmărire termene",
+        "kickoff": "Urmărește pentru mine termenele și reînnoirile. Întreabă-mă unde sunt contractele și dosarele, apoi ține o listă datată și avertizează-mă din timp înainte de orice scadență."
+    },
+    "legal-intake": {
+        "title": "Preia clienții noi",
+        "description": "Solicitările noi calificate înainte de primul apel.",
+        "name": "Preluare clienți",
+        "kickoff": "Ocupă-te de solicitările clienților noi. Întreabă-mă ce trebuie să știu înainte să preiau un caz, apoi adună aceste informații din fiecare solicitare și spune-mi pe cine merită să sun."
+    },
+    "legal-signatures": {
+        "title": "Urmărește-mi semnăturile",
+        "description": "Ce nu e încă semnat și reamintirea.",
+        "name": "Urmărire semnături",
+        "kickoff": "Urmărește documentele trimise spre semnare. În fiecare dimineață, spune-mi ce documente nu sunt încă semnate și trimite reamintirea pentru cele întârziate."
+    },
+    "legal-research": {
+        "title": "Fă o cercetare juridică",
+        "description": "Ce spun sursele, cu citări.",
+        "name": "Cercetare juridică",
+        "kickoff": "Vreau să cercetezi întrebări juridice pentru mine. Întreabă-mă care este întrebarea și jurisdicția, apoi revino cu ce spun sursele, cu citări pe care le pot verifica."
+    },
+    "legal-time-entries": {
+        "title": "Pregătește-mi pontajul",
+        "description": "Munca săptămânii transformată în ore facturabile.",
+        "name": "Pontaj",
+        "kickoff": "În fiecare vineri, parcurge-mi calendarul și e-mailurile și redactează pontajul săptămânii, dosar cu dosar, ca să-l verific."
+    },
+    "creators-content-calendar": {
+        "title": "Planifică-mi conținutul",
+        "description": "O lună de postări, fiecare cu un cârlig și un unghi.",
+        "name": "Calendar de conținut",
+        "kickoff": "Ajută-mă să-mi planific conținutul. Întreabă-mă ce public și pentru cine, apoi construiește un calendar pentru luna următoare, cu un cârlig și un unghi pentru fiecare postare."
+    },
+    "creators-repurpose": {
+        "title": "Refolosește ce public",
+        "description": "Un material rescris pentru fiecare platformă pe care sunteți.",
+        "name": "Asistent de reutilizare",
+        "kickoff": "Vreau să obțin mai mult din fiecare material pe care îl public. Cere-mi unul recent, apoi transformă-l în postări pentru fiecare platformă pe care sunt, rescrise pentru platforma respectivă, nu copiate."
+    },
+    "creators-newsletter": {
+        "title": "Scrie-mi newsletterul",
+        "description": "O schiță pe vocea dumneavoastră și ce se poate tăia.",
+        "name": "Redactor newsletter",
+        "kickoff": "Ajută-mă să-mi scriu newsletterul. Întreabă-mă ce ar trebui să cuprindă ediția și ce ton am de obicei, apoi redactează-l și spune-mi ce aș putea tăia."
+    },
+    "creators-seo": {
+        "title": "Automatizează-mi SEO-ul",
+        "description": "Corecturile utile, în ordine, cu planurile de conținut.",
+        "name": "Asistent SEO",
+        "kickoff": "Auditează SEO-ul site-ului meu. Enumeră cele zece corecturi cu cel mai mare impact, ordonate după efort, apoi redactează planurile de conținut pentru paginile care au nevoie de unul."
+    },
+    "creators-comments": {
+        "title": "Răspunde la comentarii",
+        "description": "Răspunsuri redactate, cele care merită timpul dvs. semnalate.",
+        "name": "Răspunsuri la comentarii",
+        "kickoff": "Ajutați-mă să țin pasul cu comentariile. În fiecare zi, citiți comentariile noi de la videoclipurile mele, redactați răspunsurile și spuneți-mi care merită un răspuns de la mine."
+    },
+    "creators-scheduler": {
+        "title": "Programați-mi postările",
+        "description": "Săptămâna programată pe fiecare platformă.",
+        "name": "Programator de postări",
+        "kickoff": "În fiecare luni, luați postările pe care le am pregătite și programați-le pe platformele mele pentru toată săptămâna, la orele care funcționează cel mai bine."
+    },
+    "creators-ideas": {
+        "title": "Găsiți-mi idei noi",
+        "description": "Ce întreabă publicul dvs., în fiecare săptămână.",
+        "name": "Căutător de idei",
+        "kickoff": "În fiecare săptămână, uitați-vă la ce întreabă și ce discută oamenii din nișa mea și dați-mi cinci idei care merită o postare, cu unghiul de abordare pentru fiecare."
+    },
+    "creators-analytics": {
+        "title": "Analizați-mi cifrele",
+        "description": "Ce a funcționat săptămâna aceasta și ce merită repetat.",
+        "name": "Raport de audiență",
+        "kickoff": "În fiecare luni, spuneți-mi cum a mers conținutul de săptămâna trecută: ce a crescut, ce a eșuat și din ce ar trebui să fac mai mult."
+    },
+    "productivity-inbox": {
+        "title": "Sortați-mi e-mailurile",
+        "description": "Ce are nevoie de dvs. azi, cu răspunsurile redactate.",
+        "name": "Sortare e-mailuri",
+        "kickoff": "Ajutați-mă să mă descurc cu e-mailurile. Întrebați-mă la ce cont să lucrați, apoi sortați ce sosește, spuneți-mi ce are cu adevărat nevoie de mine azi și redactați răspunsurile pe care le pot trimite așa cum sunt."
+    },
+    "productivity-meeting-notes": {
+        "title": "Sarcini din ședințe",
+        "description": "Note și cine ce are de făcut, până când.",
+        "name": "Note de ședință",
+        "kickoff": "Transformați ședințele mele în note și sarcini. Întrebați-mă unde ajung înregistrările sau transcrierile, apoi rezumați fiecare ședință și enumerați cine ce are de făcut și până când."
+    },
+    "productivity-weekly-review": {
+        "title": "Pregătiți-mi bilanțul",
+        "description": "Ce a avansat și ce s-a blocat, în fiecare vineri.",
+        "name": "Bilanț săptămânal",
+        "kickoff": "Pregătiți-mi bilanțul săptămânal. Întrebați-mă unde îmi urmăresc munca, apoi spuneți-mi în fiecare vineri ce a avansat, ce s-a blocat și ce am spus că voi face și nu am făcut."
+    },
+    "productivity-research": {
+        "title": "Documentați-vă pentru mine",
+        "description": "Un rezumat pe care puteți acționa, cu sursele.",
+        "name": "Asistent de cercetare",
+        "kickoff": "Vreau să cercetați subiecte pentru mine. Întrebați-mă ce să analizați mai întâi, apoi documentați-vă și reveniți cu un rezumat pe care să pot acționa, cu sursele."
+    },
+    "productivity-daily-brief": {
+        "title": "Rezumatul fiecărei dimineți",
+        "description": "Ziua dvs.: ședințe, e-mailuri și termene.",
+        "name": "Rezumat zilnic",
+        "kickoff": "În fiecare dimineață, spuneți-mi cum arată ziua mea: ședințele, e-mailurile care au nevoie de mine și ce are termen."
+    },
+    "productivity-follow-ups": {
+        "title": "Urmăriți ce aștept",
+        "description": "Cine vă datorează un răspuns și mesajul de reamintire.",
+        "name": "Urmărire răspunsuri",
+        "kickoff": "Țineți evidența a ceea ce aștept. În fiecare dimineață, spuneți-mi cine îmi datorează un răspuns și redactați mesajul de reamintire pentru fiecare."
+    },
+    "productivity-weekly-report": {
+        "title": "Faceți raportul săptămânal",
+        "description": "Cifrele extrase și redactate, în fiecare vineri.",
+        "name": "Generator de rapoarte",
+        "kickoff": "În fiecare vineri, extrageți cifrele săptămânii din foaia mea de calcul și scrieți raportul pe care îl trimit echipei."
+    },
+    "productivity-docs": {
+        "title": "Actualizați-mi documentația",
+        "description": "Pagini învechite găsite, actualizări redactate.",
+        "name": "Paznicul documentației",
+        "kickoff": "Țineți la zi documentația noastră internă. În fiecare săptămână, găsiți paginile învechite și redactați actualizarea pentru fiecare."
+    },
+    "support-help-center": {
+        "title": "Centrul de ajutor la zi",
+        "description": "Întrebările care tot revin, transformate în articole.",
+        "name": "Redactor centru de ajutor",
+        "kickoff": "Ajutați-mă să țin la zi centrul de ajutor. Întrebați-mă unde sosesc întrebările de suport, apoi spuneți-mi în fiecare săptămână care tot revin și redactați articolul care răspunde la fiecare."
+    },
+    "support-escalations": {
+        "title": "Semnalați clienții supărați",
+        "description": "Cine e supărat azi, de ce și ce să-i spuneți.",
+        "name": "Monitorizare escaladări",
+        "kickoff": "Urmăriți căsuța mea de suport pentru clienți nemulțumiți. În fiecare dimineață, spuneți-mi cine e supărat și de ce și redactați ce ar trebui să răspund fiecăruia."
+    },
+    "finance-cash-brief": {
+        "title": "Lichiditățile, săptămânal",
+        "description": "Ce a intrat, ce a ieșit, ce e de plătit.",
+        "name": "Situația banilor",
+        "kickoff": "În fiecare luni, spuneți-mi cum stau cu lichiditățile: ce a intrat săptămâna trecută, ce a ieșit și ce plăți sunt scadente în următoarele două."
+    },
+    "finance-expenses": {
+        "title": "Sortați-mi bonurile",
+        "description": "Fiecare bon arhivat, plus ce lipsește.",
+        "name": "Sortator de bonuri",
+        "kickoff": "Ajutați-mă să-mi țin bonurile în ordine. Întrebați-mă unde sosesc, apoi înregistrați fiecare bon în foaia mea de calcul cu suma, data și categoria și spuneți-mi la sfârșitul lunii care lipsesc."
+    },
+    "finance-failed-payments": {
+        "title": "Recuperați plățile eșuate",
+        "description": "Fiecare plată eșuată, cu e-mailul care o recuperează.",
+        "name": "Recuperare plăți",
+        "kickoff": "Ajutați-mă să recuperez plățile eșuate. În fiecare dimineață, enumerați plățile care au eșuat ieri și redactați e-mailul pe care ar trebui să-l trimit fiecărui client."
+    }
+}

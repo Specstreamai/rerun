@@ -1,0 +1,16 @@
+{
+    "save": "Salvați",
+    "saving": "Se salvează",
+    "cancel": "Anulați",
+    "somethingWentWrong": "A apărut o problemă. Încercați din nou.",
+    "backToDashboard": "Înapoi la tabloul de bord",
+    "notFound": {
+        "title": "Pagina nu a fost găsită",
+        "body": "Această pagină nu există sau a fost mutată. Vă ajutăm să reveniți pe drumul cel bun."
+    },
+    "crash": {
+        "title": "A apărut o problemă",
+        "body": "Această pagină a întâmpinat o eroare neașteptată. Coworkerii dumneavoastră și munca lor sunt în siguranță. Reîncărcați pentru a continua de unde ați rămas.",
+        "reload": "Reîncărcați"
+    }
+}

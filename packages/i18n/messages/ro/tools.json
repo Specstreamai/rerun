@@ -1,0 +1,385 @@
+{
+    "labels": {
+        "shell_exec": "Terminal",
+        "fs_read": "Citire fișier",
+        "fs_write": "Scriere fișier",
+        "fs_edit": "Editare fișier",
+        "fs_list": "Listare fișiere",
+        "fs_search": "Căutare fișiere",
+        "shared_read": "Citire fișier partajat",
+        "shared_write": "Scriere fișier partajat",
+        "shared_edit": "Editare fișier partajat",
+        "shared_list": "Listare fișiere partajate",
+        "shared_search": "Căutare fișiere partajate",
+        "browser_navigate": "Navigare web",
+        "computer": "A folosit computerul",
+        "computer_open_app": "A deschis o aplicație",
+        "web_fetch": "Preluare pagină",
+        "web_search": "Căutare web",
+        "WebSearch": "Căutare web",
+        "leads_people_search": "Găsire persoane",
+        "leads_email_find": "Găsire e-mail",
+        "leads_email_verify": "Verificare e-mail",
+        "leads_phone_find": "Găsire telefon",
+        "google_serp": "Rezultate Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Date cu plată",
+        "paid_data_catalog": "Catalog de date cu plată",
+        "paid_data_read": "Citire date cu plată",
+        "tool_result_read": "Citire rezultat complet",
+        "download": "Descărcare",
+        "memory_write": "Salvare în memorie",
+        "memory_recall": "Consultare memorie",
+        "brain_search": "Căutare în Brain",
+        "brain_read": "Citire din Brain",
+        "brain_propose": "Propunere pentru Brain",
+        "brain_write": "Scriere în Brain",
+        "brain_delete": "Eliminare din Brain",
+        "brain_proposals": "Verificare modificări Brain",
+        "brain_decide": "Decizie modificare Brain",
+        "vision_analyze": "Analiză imagine",
+        "delegate_tasks": "Delegare sarcini",
+        "call_agent": "Apel coworker",
+        "team_status": "Starea echipei",
+        "team_list_schedules": "Listarea programărilor unui coworker",
+        "team_list_triggers": "Listarea declanșatoarelor unui coworker",
+        "team_list_runs": "Listarea rulărilor unui coworker",
+        "team_get_run": "Citirea rulării unui coworker",
+        "ai_status": "Verificare furnizori AI",
+        "schedule_list": "Listare programări",
+        "schedule_create": "Creare programare",
+        "schedule_update": "Actualizare programare",
+        "schedule_delete": "Ștergere programare",
+        "trigger_list": "Listare declanșatoare",
+        "trigger_create": "Creare declanșator",
+        "trigger_get": "Citire declanșator",
+        "trigger_update": "Actualizare declanșator",
+        "trigger_rotate_token": "Reînnoire secret declanșator",
+        "trigger_delete": "Ștergere declanșator",
+        "skill_list": "Listare skill-uri",
+        "skill_read": "Citire skill",
+        "skill_read_file": "Citire fișier skill",
+        "skill_write_file": "Scriere fișier skill",
+        "skill_delete_file": "Ștergere fișier skill",
+        "skill_create": "Creare skill",
+        "skill_import": "Import skill",
+        "skill_edit": "Editare skill",
+        "skill_update": "Actualizare skill",
+        "skill_delete": "Ștergere skill",
+        "skill_propose": "Propunere de skill",
+        "soul_update": "Actualizare personalitate",
+        "verbosity_set": "Ajustare lungime răspuns",
+        "tool_install": "Instalare instrument",
+        "mcp_register": "Conectare integrare",
+        "mcp_login": "Conectare la integrare",
+        "mcp_login_complete": "Finalizare conectare",
+        "mcp_status": "Starea integrării",
+        "mcp_search": "Găsire instrumente",
+        "card_table": "Afișare tabel",
+        "card_file": "Afișare fișier",
+        "image_generation": "Generare imagine",
+        "table_view_save": "Salvare vizualizare tabel",
+        "table_view_delete": "Ștergere vizualizare tabel",
+        "rerun_hub_service_search": "Căutare aplicații",
+        "rerun_hub_service_details": "Detalii aplicație",
+        "rerun_hub_service_install": "Instalare aplicație",
+        "rerun_hub_service_list_installed": "Listare aplicații",
+        "rerun_hub_service_uninstall": "Eliminare aplicație",
+        "rerun_hub_publish_file": "Publicare fișier",
+        "rerun_hub_unpublish_file": "Retragere fișier publicat",
+        "rerun_hub_list_published": "Listare fișiere publicate",
+        "task_complete": "Sarcină finalizată",
+        "list_spaces": "Listare Boxes",
+        "list_agents": "Listare coworkeri",
+        "get_agent": "Citire coworker",
+        "create_agent": "Creare coworker",
+        "update_agent": "Actualizare coworker",
+        "delete_agent": "Ștergere coworker",
+        "list_ai_connections": "Listare furnizori AI",
+        "set_default_model": "Setare model implicit",
+        "list_skills": "Listare skill-uri",
+        "get_skill": "Citire skill",
+        "upsert_skill": "Scriere skill",
+        "delete_skill": "Ștergere skill",
+        "list_schedules": "Listare sarcini programate",
+        "upsert_schedule": "Programare sarcină",
+        "run_schedule_now": "Rulare sarcină acum",
+        "delete_schedule": "Ștergere sarcină programată",
+        "list_runs": "Listare rulări",
+        "get_run": "Citire rulare",
+        "search_connectors": "Căutare aplicații",
+        "list_agent_connectors": "Listare aplicații",
+        "attach_connector": "Adăugare aplicație",
+        "detach_connector": "Eliminare aplicație",
+        "list_vault": "Citire Vault",
+        "attach_vault_entry": "Împrumut din Vault",
+        "detach_vault_entry": "Recuperare din Vault",
+        "share_vault_entry": "Partajare intrare Vault",
+        "rename_vault_entry": "Redenumire intrare Vault",
+        "delete_vault_entry": "Ștergere intrare Vault",
+        "add_vault_entry": "Adăugare în Vault",
+        "open_vault": "Deschidere Vault",
+        "send_message": "Mesaj către coworker",
+        "list_pending_cards": "Citire inbox",
+        "answer_card": "Răspuns la card",
+        "create_boxes": "Creare Boxes",
+        "build_team": "Formare echipă",
+        "write_agent": "Redactează SOUL și instalarea",
+        "rename_box": "Redenumire Box",
+        "delete_box": "Ștergere Box",
+        "focus_agent": "Deschidere coworker",
+        "show_agents": "Afișare coworkeri",
+        "open_connector_setup": "Configurare aplicație",
+        "open_settings": "Deschidere setări",
+        "recenter_board": "Recentrare panou",
+        "open_brain_page": "Deschidere Brain",
+        "read_attachment": "Citire atașament",
+        "search_docs": "Căutare în documentație",
+        "rerun_hub_search_docs": "Căutare în documentație",
+        "analyze_website": "Citire site web",
+        "save_company_website": "Salvare site-ul firmei",
+        "save_profile": "Salvare profil",
+        "save_needs": "Salvare nevoi",
+        "list_templates": "Răsfoire șabloane",
+        "propose_plan": "Redactare plan",
+        "install_template": "Instalare șablon",
+        "install_shared_agent": "Instalare coworker partajat",
+        "open_template_card": "Deschidere șablon",
+        "start_agent_setup": "Predare configurare",
+        "open_checkout": "Începere probă",
+        "open_template_purchase": "Cumpărare șablon",
+        "ask_choice": "A întrebat utilizatorul",
+        "ask_either": "A întrebat utilizatorul",
+        "ask_input": "A întrebat utilizatorul",
+        "show_templates": "A afișat șabloane",
+        "show_plan": "A afișat planul",
+        "show_starter_pack": "A afișat pachetul de start",
+        "contact_team": "A propus contactarea echipei",
+        "ask_user": "A întrebat utilizatorul",
+        "request_approval": "A cerut aprobare",
+        "suggest_service": "A sugerat o aplicație",
+        "request_secret": "A cerut o credențială",
+        "request_mcp_sign_in": "V-a cerut să vă conectați la un server MCP",
+        "request_takeover": "V-a cerut să preluați browserul",
+        "request_spend": "A cerut să cheltuiască credite",
+        "notify_user": "V-a notificat",
+        "install_complete": "A finalizat configurarea",
+        "remote_computers": "A consultat computerele conectate",
+        "remote_exec": "{program, select, none {A rulat o comandă} other {A rulat {program}}} pe #{computer}",
+        "request_computer_access": "A cerut să folosească #{computer}",
+        "remote_job": "A verificat o sarcină pe #{computer}",
+        "remote_file_list": "A listat fișierele de pe #{computer}",
+        "remote_file_read": "A citit un fișier de pe #{computer}",
+        "remote_file_write": "A scris un fișier pe #{computer}",
+        "remote_transfer": "A copiat un fișier cu #{computer}",
+        "request_feature": "A redactat o cerere pentru echipa {brand}"
+    },
+    "activities": {
+        "shell_exec": "Rulează o comandă",
+        "fs_read": "Citește un fișier",
+        "fs_write": "Scrie un fișier",
+        "fs_edit": "Editează un fișier",
+        "fs_list": "Listează fișierele",
+        "fs_search": "Caută în fișiere",
+        "shared_read": "Citește un fișier partajat",
+        "shared_write": "Scrie un fișier partajat",
+        "shared_edit": "Editează un fișier partajat",
+        "shared_list": "Listează fișierele partajate",
+        "shared_search": "Caută în fișierele partajate",
+        "browser_navigate": "Navighează pe web",
+        "computer": "Folosește computerul",
+        "computer_open_app": "Deschide o aplicație",
+        "web_fetch": "Citește o pagină",
+        "web_search": "Caută pe web",
+        "WebSearch": "Caută pe web",
+        "leads_people_search": "Caută persoane",
+        "leads_email_find": "Caută un e-mail",
+        "leads_email_verify": "Verifică un e-mail",
+        "leads_phone_find": "Caută un număr de telefon",
+        "google_serp": "Caută pe Google",
+        "google_maps_search": "Caută pe Google Maps",
+        "download": "Descarcă",
+        "memory_write": "Salvează în memorie",
+        "memory_recall": "Consultă memoria",
+        "brain_search": "Caută în Brain",
+        "brain_read": "Citește din Brain",
+        "brain_propose": "Propune o modificare în Brain",
+        "brain_write": "Scrie în Brain",
+        "vision_analyze": "Analizează o imagine",
+        "image_generation": "Generează o imagine",
+        "delegate_tasks": "Delegă sarcini",
+        "call_agent": "Apelează un coworker",
+        "team_status": "Verifică echipa",
+        "team_list_runs": "Citește rulările unui coworker",
+        "team_get_run": "Citește rularea unui coworker",
+        "ai_status": "Verifică furnizorii AI",
+        "skill_read": "Citește un skill",
+        "skill_read_file": "Citește un skill",
+        "skill_create": "Creează un skill",
+        "skill_edit": "Editează un skill",
+        "skill_update": "Actualizează un skill",
+        "mcp_search": "Caută instrumente",
+        "rerun_hub_service_search": "Caută aplicații",
+        "rerun_hub_service_install": "Instalează o aplicație",
+        "list_agents": "Se uită la echipă",
+        "create_agent": "Creează un coworker",
+        "update_agent": "Actualizează un coworker",
+        "send_message": "Trimite un mesaj unui coworker",
+        "list_pending_cards": "Citește inboxul dumneavoastră",
+        "answer_card": "Răspunde la un card",
+        "build_team": "Formează echipa",
+        "search_docs": "Caută în documentație",
+        "rerun_hub_search_docs": "Caută în documentație",
+        "analyze_website": "Citește site-ul web",
+        "save_company_website": "Citește site-ul firmei",
+        "list_templates": "Răsfoiește șabloanele",
+        "propose_plan": "Redactează planul",
+        "install_template": "Instalează un șablon",
+        "remote_computers": "Consultă computerele conectate",
+        "remote_exec": "{program, select, none {Rulează o comandă} other {Rulează {program}}} pe #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Caută persoane",
+            "email": {
+                "find": "Caută adrese de e-mail",
+                "verify": "Verifică adrese de e-mail"
+            },
+            "phone": {
+                "find": "Caută numere de telefon"
+            },
+            "enrich": "Îmbogățește date persoane",
+            "identity": {
+                "resolve": "Caută profiluri LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Caută firme",
+            "enrich": "Îmbogățește date firme",
+            "similar": "Caută firme similare",
+            "jobs": {
+                "search": "Citește anunțuri de angajare"
+            },
+            "news": "Citește știri despre firme"
+        },
+        "google": {
+            "serp": {
+                "organic": "Citește rezultatele Google",
+                "maps": "Caută pe Google Maps",
+                "local": "Citește clasamentele locale",
+                "news": "Citește Google News"
+            },
+            "keywords": {
+                "volume": "Verifică volumele de căutare",
+                "ideas": "Caută idei de cuvinte cheie",
+                "trends": "Citește Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Citește backlinkurile",
+                "list": "Listează backlinkurile"
+            },
+            "anchors": {
+                "list": "Citește textele ancoră"
+            },
+            "url": {
+                "metrics": "Verifică autoritatea domeniului"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Citește LinkedIn",
+                "posts": "Citește postări LinkedIn"
+            },
+            "company": {
+                "profile": "Citește LinkedIn"
+            },
+            "post": {
+                "detail": "Citește postări LinkedIn",
+                "comments": "Citește comentarii LinkedIn",
+                "reactions": "Citește reacții LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Citește TikTok",
+                "videos": "Citește videoclipuri TikTok"
+            },
+            "search": {
+                "users": "Caută pe TikTok",
+                "videos": "Caută pe TikTok"
+            },
+            "video": {
+                "detail": "Citește videoclipuri TikTok",
+                "comments": "Citește comentarii TikTok"
+            },
+            "comment": {
+                "replies": "Citește comentarii TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Citește Instagram",
+                "posts": "Citește postări Instagram",
+                "reels": "Citește reels Instagram"
+            },
+            "search": {
+                "users": "Caută pe Instagram",
+                "reels": "Caută pe Instagram"
+            },
+            "hashtag": {
+                "posts": "Citește hashtaguri Instagram"
+            },
+            "post": {
+                "detail": "Citește postări Instagram",
+                "comments": "Citește comentarii Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Citește X",
+                "posts": "Citește postări X"
+            },
+            "search": {
+                "posts": "Caută pe X"
+            },
+            "post": {
+                "comments": "Citește răspunsuri X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Citește YouTube",
+                "videos": "Citește videoclipuri YouTube"
+            },
+            "search": {
+                "videos": "Caută pe YouTube"
+            },
+            "video": {
+                "detail": "Citește videoclipuri YouTube",
+                "comments": "Citește comentarii YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Citește Facebook",
+                "posts": "Citește postări Facebook"
+            },
+            "post": {
+                "comments": "Citește comentarii Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Citește Reddit"
+            },
+            "post": {
+                "detail": "Citește Reddit"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Instrument inexistent"
+    }
+}

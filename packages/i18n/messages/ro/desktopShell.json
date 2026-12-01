@@ -1,0 +1,111 @@
+{
+    "update": {
+        "ready": "Rerun {version} este gata",
+        "description": "Reporniți aplicația pentru a folosi noua versiune.",
+        "restart": "Reporniți"
+    },
+    "downloads": {
+        "done": "{filename} a fost descărcat",
+        "failed": "{filename} nu a putut fi descărcat",
+        "show": "Afișați în dosar"
+    },
+    "handoff": {
+        "title": "Conectați-vă la {app}",
+        "body": "Continuați în {app} ca {account}?",
+        "continue": "Continuați",
+        "switchAccount": "Folosiți alt cont",
+        "doneTitle": "Înapoi la {app}",
+        "doneBody": "{app} finalizează conectarea automat. Puteți închide această filă.",
+        "codeHint": "Dacă {app} nu s-a deschis, lipiți acest cod în aplicație:",
+        "copyCode": "Copiați codul",
+        "failed": "Conectarea aplicației a eșuat. Reîncercați.",
+        "invalidTitle": "Acest link a expirat",
+        "invalidBody": "Reluați conectarea din aplicația desktop."
+    },
+    "signIn": {
+        "waitingTitle": "Continuați în browser",
+        "waitingBody": "Conectați-vă în fereastra de browser care s-a deschis, apoi reveniți aici.",
+        "reopen": "Deschideți din nou browserul",
+        "pasteCode": "Lipiți un cod în schimb",
+        "codeLabel": "Codul din browser",
+        "submit": "Conectați-vă",
+        "back": "Înapoi",
+        "errors": {
+            "expired": "Acest cod a expirat. Începeți din nou.",
+            "invalid": "Acest cod nu este valid. Începeți din nou.",
+            "state-mismatch": "Această conectare a fost pornită din altă fereastră. Începeți din nou.",
+            "network": "Rerun nu poate fi accesat. Verificați conexiunea.",
+            "cancelled": "Conectarea a fost anulată."
+        }
+    },
+    "settings": {
+        "openAtLogin": "Deschideți la pornire",
+        "openAtLoginMac": "Rerun pornește odată cu Mac-ul, în bara de meniu.",
+        "openAtLoginOther": "Rerun pornește odată cu computerul, în zona de notificări.",
+        "closeToTray": "Continuați rularea după închidere",
+        "closeToTrayHint": "La închiderea ferestrei, Rerun rămâne în zona de notificări, așa că notificările sosesc în continuare.",
+        "updates": "Actualizări",
+        "version": "Rerun {version}",
+        "checking": "Se caută actualizări…",
+        "downloading": "Se descarcă actualizarea… {percent}%",
+        "updateFailed": "Actualizările nu au putut fi verificate.",
+        "check": "Căutați actualizări",
+        "restart": "Reporniți pentru a actualiza la {version}",
+        "quickAsk": "Întrebare rapidă",
+        "quickAskHint": "{shortcut} deschide un câmp pentru Chief of Staff din orice aplicație.",
+        "quickAskOn": "Deschide un câmp pentru Chief of Staff din orice aplicație.",
+        "quickAskOff": "Dezactivat. Înregistrați o comandă rapidă pentru a-l activa.",
+        "shortcut": {
+            "record": "Înregistrați comanda rapidă",
+            "typing": "Apăsați o combinație",
+            "tryAnother": "Încercați alta",
+            "recordingHint": "Esc anulează, ⌫ dezactivează",
+            "change": "Comanda rapidă {keys}, faceți clic pentru a o schimba",
+            "needsModifier": "Adăugați o tastă modificatoare, de exemplu {key}",
+            "reserved": "{keys} este folosită de {owner, select, spotlight {Spotlight} finder {căutarea din Finder} inputSources {sursele de intrare} appSwitcher {comutatorul de aplicații} screenshot {capturile de ecran} windowMenu {meniul ferestrei} system {sistem} other {toate aplicațiile}}",
+            "taken": "{keys} este folosită de altă aplicație"
+        },
+        "quickAskVoice": "Întrebare rapidă vocală",
+        "quickAskVoiceOn": "Vorbiți cu Chief of Staff din orice aplicație.",
+        "coworkerDock": "Bara de coworkeri",
+        "coworkerDockHint": "Coworkerii dumneavoastră pe marginea ecranului, deasupra oricărei aplicații."
+    },
+    "openInApp": {
+        "title": "Deschideți această pagină în {app}?",
+        "open": "Deschideți"
+    },
+    "quickAsk": {
+        "placeholder": "Întrebați Chief of Staff…",
+        "hint": "Enter trimite, Esc închide",
+        "send": "Trimiteți",
+        "holdToTalk": "Țineți <key>Space</key> ca să vorbiți",
+        "releaseToSend": "Eliberați ca să trimiteți, Esc anulează",
+        "sent": "Trimis către Chief of Staff",
+        "nothingHeard": "Nu s-a auzit nimic. Țineți apăsat Space și vorbiți.",
+        "transcriptionFailed": "Înregistrarea nu a putut fi transformată în text. Încercați din nou sau tastați.",
+        "micDeniedTitle": "Rerun nu vă poate auzi",
+        "micDeniedBody": "Permiteți accesul Rerun la microfon din setările sistemului.",
+        "openSettings": "Deschideți setările",
+        "typeInstead": "Tastați în schimb",
+        "toggleHint": "Enter trimite, Esc anulează",
+        "cancel": "Anulați"
+    },
+    "server": {
+        "otherServer": "Folosiți alt server Rerun"
+    },
+    "coworkerDock": {
+        "newCoworker": "Coworker nou",
+        "move": "Mutați",
+        "show": "Afișați coworkerii",
+        "resize": "Redimensionați",
+        "allNotifications": "Toate notificările",
+        "allCoworkers": "Toți coworkerii",
+        "nothingWaiting": "Nimic nu vă așteaptă.",
+        "openInRerun": "Deschideți în Rerun",
+        "replyTo": "Răspundeți: {name}",
+        "send": "Trimiteți",
+        "markRead": "Marcați ca citit",
+        "dismiss": "Închideți",
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {întreabă} awaiting_approval {așteaptă acordul dumneavoastră} done {a terminat} error {s-a blocat} other {are nevoie de dumneavoastră}}</verb>"
+    }
+}

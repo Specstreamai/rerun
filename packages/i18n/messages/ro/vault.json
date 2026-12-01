@@ -1,0 +1,95 @@
+{
+    "title": "Vault",
+    "description": "Conectați-vă o singură dată la o aplicație, apoi alegeți coworkerii care o folosesc.",
+    "search": "Căutați în Vault",
+    "noMatch": "Nicio potrivire",
+    "groups": {
+        "apps": "Aplicații"
+    },
+    "add": "Adăugați",
+    "emptyTitle": "Conectați-vă o dată, partajați cu coworkerii",
+    "otherApp": "Altă aplicație",
+    "row": {
+        "everyone": "Toți coworkerii",
+        "everyoneShort": "Toți",
+        "unused": "Niciun coworker încă",
+        "usedBy": "{names}",
+        "usedByMore": "{names} și încă {count, plural, one {#} few {#} other {#}}"
+    },
+    "status": {
+        "connected": "Conectat",
+        "needsAuth": "Deconectat",
+        "signInRequired": "Conectare necesară",
+        "needsConfig": "Neconfigurat"
+    },
+    "detail": {
+        "back": "Înapoi la Vault",
+        "signedOut": "Deconectat: coworkerii săi nu pot folosi {name} până când cineva nu se conectează din nou.",
+        "signInRequired": "Conectați-vă la {name} pentru ca coworkerii să aibă acces.",
+        "notSetUp": "{name} nu este încă configurat.",
+        "reconnect": "Reconectați",
+        "everyone": "Toți coworkerii",
+        "everyoneHint": "Și coworkerii adăugați ulterior îl primesc.",
+        "coworkers": "Coworkeri",
+        "noCoworkers": "Niciun coworker în acest spațiu de lucru încă.",
+        "hiddenCoworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} în Boxes pe care nu le vedeți",
+        "variables": "Variabile",
+        "rename": "Redenumiți contul",
+        "accountName": "Numele contului",
+        "namePlaceholder": "Denumiți acest cont"
+    },
+    "delete": {
+        "button": "Ștergeți",
+        "title": "Ștergeți {name}?",
+        "loses": "Acești coworkeri îl pierd: {names}.",
+        "nobody": "Niciun coworker nu îl folosește.",
+        "confirm": "Ștergeți",
+        "deleted": "{name} a fost șters"
+    },
+    "reasons": {
+        "adminOnly": "Doar un administrator poate face asta",
+        "manageBox": "Nu gestionați Box-ul acestui coworker",
+        "manageAny": "Gestionați un Box pentru a adăuga în Vault",
+        "paidAppEveryone": "O aplicație cu plată se atașează coworker cu coworker",
+        "updateBox": "Mașina spațiului de lucru va putea redenumi conturile după următoarea actualizare"
+    },
+    "addPage": {
+        "title": "Adăugați în Vault",
+        "search": "Căutați aplicații",
+        "mcp": "Server MCP",
+        "secret": "Secret"
+    },
+    "errors": {
+        "changeFailed": "Modificarea nu a putut fi salvată"
+    },
+    "addSecret": {
+        "name": "Nume",
+        "namePlaceholder": "Cheie Stripe live",
+        "variable": "Variabilă",
+        "variableHint": "Coworkerii o citesc sub acest nume.",
+        "variableInvalid": "Litere, cifre și liniuțe de subliniere, fără a începe cu o cifră",
+        "value": "Valoare",
+        "valueHint": "Nu mai este afișată niciodată.",
+        "add": "Adăugați secretul"
+    },
+    "addMcp": {
+        "name": "Nume",
+        "namePlaceholder": "Documentația firmei",
+        "target": "Adresă sau comandă",
+        "targetHint": "O adresă https sau comanda pe care o pornește mașina.",
+        "header": "Antet",
+        "headerValue": "Valoare",
+        "variable": "Variabilă",
+        "add": "Adăugați serverul",
+        "addServers": "{count, plural, one {Adăugați # server} few {Adăugați # servere} other {Adăugați # de servere}}",
+        "incomplete": "Dați fiecărui server un nume și o adresă sau o comandă",
+        "partlyAdded": "{count, plural, one {# server adăugat, următorul a eșuat: {reason}} few {# servere adăugate, următorul a eșuat: {reason}} other {# de servere adăugate, următorul a eșuat: {reason}}}"
+    },
+    "paid": {
+        "managedInApp": "Locul și facturarea sa se gestionează în fereastra {provider} din meniul Aplicații.",
+        "paused": "În pauză",
+        "connecting": "Se conectează",
+        "disconnectDescription": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne în planul dumneavoastră, pregătit pentru alt cont.",
+        "disconnected": "{name} a fost deconectat"
+    }
+}

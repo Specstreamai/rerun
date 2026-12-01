@@ -1,0 +1,159 @@
+{
+    "actions": {
+        "notNow": "Nu acum",
+        "explain": "Explicați",
+        "skip": "Săriți",
+        "connect": "Conectați",
+        "connectNew": "Cont nou",
+        "connecting": "Se conectează…",
+        "continue": "Continuați",
+        "loading": "Se încarcă…",
+        "openOnWeb": "Deschideți pe web",
+        "back": "Înapoi",
+        "confirm": "Confirmați",
+        "send": "Trimiteți",
+        "next": "Următorul",
+        "save": "Salvați",
+        "saving": "Se salvează…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Întrebare în așteptare} one {Întrebare în așteptare} few {# întrebări în așteptare} other {# de întrebări în așteptare}}",
+        "approval": "{count, plural, =0 {Aprobare necesară} one {Aprobare necesară} few {# aprobări necesare} other {# de aprobări necesare}}",
+        "secret": "{count, plural, =0 {Credențial necesar} one {Credențial necesar} few {# credențiale necesare} other {# de credențiale necesare}}",
+        "mcpNamed": "Conectați-vă la {name}",
+        "mcp": "Conectare necesară",
+        "service": "{count, plural, =0 {Aplicație de conectat} one {Aplicație de conectat} few {# aplicații de conectat} other {# de aplicații de conectat}}",
+        "takeover": "E rândul dumneavoastră pe ecran",
+        "jumpTo": "{label}, accesați",
+        "spend": "Cheltuială de aprobat",
+        "computer": "Aprobați o comandă pe #{computer}",
+        "feature": "Cerere de trimis echipei Rerun"
+    },
+    "alert": {
+        "label": "Notificare",
+        "failed": "Nu s-a putut marca drept citit. Încercați din nou.",
+        "marking": "Se marchează…",
+        "markAsRead": "Marcați drept citit"
+    },
+    "approval": {
+        "label": "Aprobare necesară",
+        "approved": "Aprobat",
+        "approve": "Aprobați"
+    },
+    "decline": {
+        "placeholder": "De ce nu? (opțional)",
+        "reason": "Motiv"
+    },
+    "fallback": {
+        "replyBelow": "Răspundeți mai jos sau",
+        "typeOnWeb": "Introduceți-l din Rerun pe web, niciodată în acest chat.",
+        "needsYou": "{name} vă așteaptă"
+    },
+    "steps": {
+        "previous": "Pasul anterior",
+        "next": "Pasul următor",
+        "goTo": "Mergeți la pasul {step} din {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Conectare necesară",
+        "connected": "Conectat",
+        "signInNeeded": "Conectare necesară",
+        "unreachable": "Inaccesibil",
+        "customServer": "Server MCP personalizat",
+        "customServerAt": "Server MCP personalizat · {host}",
+        "signInTo": "Conectați-vă la {name}",
+        "loadFailed": "Acest server nu a putut fi încărcat. Conectați-l pe web sau săriți-l."
+    },
+    "question": {
+        "dismiss": "Închideți întrebările",
+        "selectAll": "Selectați toate variantele potrivite",
+        "typeAnswer": "Scrieți răspunsul…",
+        "somethingElse": "Altceva",
+        "yourAnswer": "Răspunsul dumneavoastră",
+        "record": "Răspundeți vocal",
+        "useRecording": "Folosiți această înregistrare",
+        "discardRecording": "Renunțați la înregistrare",
+        "retryRecording": "Reîncercați transcrierea",
+        "uploadFailed": "Fișierele nu au putut fi atașate. Încercați din nou."
+    },
+    "secret": {
+        "labelOne": "Credențial necesar",
+        "labelMany": "Credențiale necesare",
+        "dismiss": "Închideți cererea de credențiale",
+        "storedAs": "Salvat ca {key}",
+        "alreadySaved": "Deja salvat. Tastați pentru a-l înlocui",
+        "paste": "Lipiți valoarea",
+        "whereToFind": "Unde îl găsiți",
+        "storedNote": "Salvat în Box ca variabilă a coworkerului. Nu este trimis niciodată modelului.",
+        "saveFailed": "Credențialele nu au putut fi salvate"
+    },
+    "service": {
+        "label": "Aplicație de conectat",
+        "loadFailed": "Aplicațiile nu au putut fi încărcate. Conectați-le pe web sau săriți-le.",
+        "loading": "Se încarcă aplicațiile…",
+        "webOnly": "Această aplicație își alege contul pe web. Conectați-o acolo sau săriți-o.",
+        "connectFailed": "Aplicația nu a putut fi conectată",
+        "connected": "{name} conectat",
+        "notFound": "Negăsit în catalog, sărit.",
+        "skipped": "Sărit."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Ați sărit întrebările",
+            "service": "Ați închis configurarea aplicației",
+            "secret": "Ați refuzat să partajați cheile",
+            "mcp": "Ați sărit conectarea",
+            "takeover": "Ați lăsat browserul coworkerului",
+            "feature": "Cerere netrimisă"
+        },
+        "answer": "Răspuns",
+        "answers": "Răspunsuri",
+        "answeredCount": "{answered} din {total} cu răspuns",
+        "skipped": "Sărit",
+        "approval": "Aprobare",
+        "approvals": "Aprobări",
+        "approvalCount": "{approved} aprobate, {declined} nu acum",
+        "approved": "Aprobat",
+        "notNow": "Nu acum",
+        "quotedNote": "„{note}”",
+        "connected": "Conectat",
+        "notReconnected": "Nereconectat",
+        "notFound": "Negăsit",
+        "apps": "Aplicații",
+        "appsConnected": "{connected} din {total} conectate",
+        "instead": "{name} (în loc de {replaced})",
+        "keys": "Chei",
+        "keysStored": "{stored} din {total} salvate",
+        "stored": "Salvat",
+        "storedOnBox": "Salvat în Box. Coworkerul vede doar numele.",
+        "mcpServer": "Server MCP",
+        "handedBackOn": "Ați predat browserul înapoi pe {url}",
+        "handedBack": "Ați predat browserul înapoi",
+        "spend": "Date plătite",
+        "approvedOnce": "Aprobat o dată",
+        "alwaysAllowed": "Permis mereu",
+        "featureSent": "Trimis echipei Rerun: {title}"
+    },
+    "spend": {
+        "estimatedTotal": "Total estimat",
+        "creditsUnit": "{count, plural, one {credit} few {credite} other {de credite}}",
+        "creditsShort": "Mai aveți doar {amount} {count, plural, one {credit} few {credite} other {de credite}}: adăugați credite pe web sau alegeți „Nu acum”.",
+        "alwaysAllow": "Permiteți mereu",
+        "approveOnce": "Aprobați o dată",
+        "addCredits": "Adăugați credite",
+        "alwaysAllowFailed": "Nu s-a putut activa „Spend without asking”. Această aprobare rămâne valabilă, până la estimarea ei."
+    },
+    "computer": {
+        "runOn": "Rulare pe #{computer}",
+        "filesOn": "Fișiere de pe #{computer}",
+        "deny": "Refuzați",
+        "allow": "Permiteți",
+        "alwaysProgram": "Permiteți mereu {program}",
+        "alwaysFolder": "Permiteți mereu acest dosar",
+        "interpreterWarning": "A permite mereu {program} înseamnă a permite orice cod rulează acesta",
+        "alwaysFailed": "Regula nu a putut fi păstrată pe calculator: permis doar de această dată.",
+        "inFolder": "În {folder}",
+        "folderNote": "„Mereu” permite toate fișierele din {folder}"
+    }
+}

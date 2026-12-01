@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Desktopul coworkerului {name}",
+        "titleFallback": "Desktop",
+        "description": "Ecranul pe care lucrează acest coworker. Ce faceți aici, el va găsi după aceea.",
+        "takeoverDescription": "Sunteți în browserul coworkerului. Apăsați Gata când poate continua.",
+        "takeoverHoldsBrowser": "Browserul coworkerului este deja deschis pentru această cerere.",
+        "clipboardDenied": "Browserul nu a permis {brand} să citească clipboardul.",
+        "disconnectedDescription": "Conexiunea cu mașina s-a închis. Nu s-a pierdut nimic de pe ea.",
+        "reconnect": "Reconectați",
+        "tryAgain": "Încercați din nou"
+    },
+    "screen": {
+        "connecting": "Se conectează la ecran...",
+        "unavailable": "Ecranul nu este disponibil",
+        "wentAway": "Ecranul s-a deconectat",
+        "resize": "Redimensionați ecranul"
+    },
+    "notch": {
+        "browser": "Browser",
+        "closeBrowser": "Închideți browserul",
+        "files": "Fișiere",
+        "terminal": "Terminal",
+        "paste": "Lipiți",
+        "done": "Gata",
+        "close": "Închideți"
+    },
+    "screenCard": {
+        "openBrowser": "Deschideți browserul",
+        "takeControl": "Preluați controlul"
+    },
+    "typing": {
+        "placeholder": "Tastați pe ecran",
+        "send": "Tastați",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Ștergere",
+            "return": "Enter"
+        }
+    }
+}

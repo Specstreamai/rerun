@@ -1,0 +1,510 @@
+{
+    "metadata": {
+        "layout": {
+            "title": "Experți",
+            "description": "Descoperiți dezvoltatori și studiouri de încredere care proiectează, lansează și administrează agenții dumneavoastră AI pe Rerun."
+        },
+        "directory": {
+            "title": "Angajați cei mai buni experți AI",
+            "description": "Lucrați cu dezvoltatori, freelanceri și studiouri verificate care creează agenți AI ce chiar livrează. Căutați experți Rerun după competență și locație."
+        },
+        "program": {
+            "title": "Deveniți expert Rerun",
+            "description": "Intrați în programul de experți Rerun: listare în director, agenți pentru clienți într-un sandbox gratuit, 95% din vânzările de șabloane și 20% recurent."
+        }
+    },
+    "jsonLd": {
+        "home": "Acasă",
+        "experts": "Experți"
+    },
+    "directory": {
+        "eyebrow": "{count, plural, one {# expert verificat} few {# experți verificați} other {# de experți verificați}}",
+        "title": "Găsiți expertul AI potrivit",
+        "description": "Dezvoltatori și studiouri verificate care vă configurează cele mai complexe sisteme, cu coworkeri conectați la fiecare instrument și proces al afacerii dumneavoastră.",
+        "joinAside": "Alăturați-vă experților deja listați pe Rerun",
+        "becomeExpert": "Deveniți expert",
+        "featured": {
+            "label": "Recomandați",
+            "title": "Experții pe care merită să-i sunați primii.",
+            "carousel": "experți recomandați"
+        },
+        "grid": {
+            "allLabel": "Toți experții",
+            "resultsLabel": "Rezultate",
+            "title": "{count, plural, one {# dezvoltator verificat.} few {# dezvoltatori și studiouri verificate.} other {# de dezvoltatori și studiouri verificate.}}",
+            "clear": "Ștergeți filtrele",
+            "empty": "Niciun expert nu corespunde acestor filtre."
+        }
+    },
+    "filters": {
+        "facets": {
+            "type": {
+                "label": "Tip",
+                "search": "Căutați tipuri"
+            },
+            "availability": {
+                "label": "Disponibilitate",
+                "search": "Căutați disponibilități"
+            },
+            "budget": {
+                "label": "Buget",
+                "search": "Căutați bugete"
+            },
+            "skill": {
+                "label": "Competență",
+                "search": "Căutați competențe"
+            },
+            "language": {
+                "label": "Limbă",
+                "search": "Căutați limbi"
+            }
+        },
+        "types": {
+            "studio": "Studio",
+            "freelancer": "Freelancer",
+            "expert": "Expert"
+        },
+        "availabilities": {
+            "available": "Disponibil",
+            "soon": "Disponibil în curând",
+            "unavailable": "Indisponibil"
+        },
+        "segment": "{label}: {value}",
+        "any": "oricare",
+        "clear": "Ștergeți",
+        "noResults": "Niciun rezultat",
+        "skills": {
+            "agent-design": "Design de agenți",
+            "workflow-automation": "Automatizare fluxuri",
+            "rag-knowledge-bases": "RAG și baze de cunoștințe",
+            "integrations-apis": "Integrări și API-uri",
+            "mcp-servers": "Servere MCP",
+            "prompt-engineering": "Prompt engineering",
+            "data-pipelines": "Pipeline-uri de date",
+            "chatbots-support": "Chatboți și asistență",
+            "voice-agents": "Agenți vocali",
+            "lead-gen-outreach": "Lead-uri și prospectare",
+            "crm-automation": "Automatizare CRM",
+            "web-scraping": "Web scraping",
+            "e-commerce-automation": "Automatizare e-commerce",
+            "analytics-reporting": "Analiză și raportare",
+            "fine-tuning": "Fine-tuning",
+            "no-code-automation": "Automatizare no-code"
+        }
+    },
+    "card": {
+        "hire": "Angajați"
+    },
+    "hire": {
+        "title": "Lucrați cu {name}",
+        "description": "Descrieți-i proiectul. Vă răspunde direct prin e-mail.",
+        "fields": {
+            "name": "Numele dumneavoastră",
+            "namePlaceholder": "Ada Lovelace",
+            "email": "E-mail",
+            "emailPlaceholder": "nume@companie.ro",
+            "website": "Site-ul companiei",
+            "message": "Mesaj",
+            "messagePlaceholder": "Ce construiți și cu ce aveți nevoie de ajutor?"
+        },
+        "submit": "Trimiteți cererea",
+        "sending": "Se trimite...",
+        "sent": {
+            "title": "Cerere trimisă",
+            "description": "{name} vă va răspunde prin e-mail, de obicei în 24 de ore.",
+            "close": "Închideți"
+        },
+        "validation": {
+            "nameRequired": "Numele este obligatoriu",
+            "emailRequired": "E-mailul este obligatoriu",
+            "emailInvalid": "E-mail invalid",
+            "urlProtocol": "Trebuie să înceapă cu http:// sau https://",
+            "messageTooShort": "Spuneți-i expertului ceva mai mult despre proiect",
+            "messageTooLong": "Mesajul este prea lung"
+        },
+        "errors": {
+            "unavailable": "Acest expert nu mai este disponibil.",
+            "invalid": "Verificați formularul și încercați din nou.",
+            "failed": "Ceva nu a funcționat. Încercați din nou."
+        }
+    },
+    "program": {
+        "hero": {
+            "eyebrow": "Program de experți",
+            "title": "Intrați în programul de experți <mark></mark>Rerun",
+            "promises": {
+                "listed": "Apăreți în directorul de experți și primiți clienți potriviți",
+                "workspace": "Primiți un spațiu de lucru gratuit pentru a construi tot ce doriți",
+                "templates": "Creați sau importați coworkeri, vindeți-i ca șabloane și păstrați 95% din fiecare vânzare",
+                "revenue": "Câștigați 20% recurent din fiecare plan al clienților aduși"
+            },
+            "findExpert": "Găsiți un expert",
+            "joined": "Alăturați-vă experților deja listați pe Rerun"
+        },
+        "showcase": {
+            "label": "Directorul",
+            "title": "Fiți printre cei mai buni.",
+            "lede": "Persoanele deja listate pe Rerun și profilul pe care clienții îl văd înainte să vă contacteze.",
+            "carousel": "experți Rerun",
+            "browseAll": "Vedeți toți experții"
+        },
+        "cta": {
+            "label": "Program de experți",
+            "title": "Deveniți expert Rerun",
+            "subtitle": "Aplicați o singură dată. Analizăm manual fiecare cerere și vă răspundem prin e-mail cu pasul următor."
+        },
+        "valueProps": {
+            "badge": "De ce Rerun",
+            "title": "De ce freelancerii și studiourile construiesc pe Rerun.",
+            "subtitle": "Livrați coworkerul, clientul îl ține în funcțiune. Fără infrastructură de închiriat, fără documente de predare necitite.",
+            "cells": {
+                "ship": {
+                    "title": "Livrați în zile, nu în luni",
+                    "desc": "Porniți de la coworkeri gata de lucru și peste {connectorCount} de aplicații, fiecare la un clic distanță. Nimic de configurat înainte de prima demonstrație."
+                },
+                "harness": {
+                    "title": "Construiți cadrul, nu doar promptul",
+                    "desc": "Alegeți exact ce poate face coworkerul: fișiere, shell, web, memorie, propria bază de date, skill-uri. Fiecare capabilitate este un comutator."
+                },
+                "board": {
+                    "title": "Livrați un panou viu, nu un istoric de chat",
+                    "desc": "Rulări, cost, rată de succes și ce necesită un om, în timp real pe panou. Clientul vede munca în desfășurare fără să vă ceară noutăți."
+                },
+                "handoff": {
+                    "title": "Predați fără să țineți de mână",
+                    "desc": "Înainte de orice acțiune sensibilă, coworkerul se oprește și îl întreabă pe client. Acesta aprobă din aplicație sau din Slack, așa că nu rămâneți la nesfârșit în buclă."
+                },
+                "running": {
+                    "title": "Continuă să lucreze după ce plecați",
+                    "desc": "Coworkerii rulează 24/7 pe mașina clientului, după program sau la un declanșator. Fără supraveghere, fără apeluri de urgență la 2 noaptea."
+                },
+                "improving": {
+                    "title": "Coworkerul vândut devine tot mai bun",
+                    "desc": "Notează ce învață despre client, așa că munca livrată devine mai precisă de la sine, în loc să se învechească."
+                }
+            }
+        },
+        "benefits": {
+            "badge": "Ce primiți",
+            "title": "Creșteți mai repede ca expert Rerun.",
+            "subtitle": "O singură cerere, patru moduri de a fi plătit pentru munca pe care o faceți deja.",
+            "items": {
+                "listed": {
+                    "title": "Apăreți în directorul de experți",
+                    "desc": "Un profil public pe care clienții îl găsesc, îl filtrează după competență și buget și vă contactează cu un clic. Fiecare cerere ajunge direct în inboxul dumneavoastră."
+                },
+                "sandbox": {
+                    "title": "Construiți gratuit în sandbox",
+                    "desc": "Conturile de expert primesc un sandbox fără limită de coworkeri și fără factură. Faceți prototipuri, demonstrații, apoi predați coworkerul finalizat clientului."
+                },
+                "templates": {
+                    "title": "Păstrați 95% din vânzările de șabloane",
+                    "desc": "Transformați un coworker într-un șablon, publicați-l în marketplace și primiți bani de fiecare dată când cineva îl instalează. Dumneavoastră stabiliți prețul, păstrați 95% din fiecare vânzare, iar noi ne ocupăm de plăți."
+                },
+                "revenue": {
+                    "title": "Câștigați 20% din fiecare client adus",
+                    "desc": "Când un client pe care l-ați adus se abonează, câștigați 20% din planul său Rerun, în fiecare lună, cât timp rămâne."
+                }
+            }
+        },
+        "perks": {
+            "badge": "Avantajul de expert",
+            "title": "Ce primește fiecare expert Rerun.",
+            "subtitle": "Un singur nivel, fără puncte de adunat. Iată ce se schimbă din ziua în care cererea vă este acceptată.",
+            "regular": {
+                "title": "Cont obișnuit",
+                "subtitle": "Orice utilizator Rerun"
+            },
+            "expert": {
+                "title": "Expert Rerun",
+                "subtitle": "Acceptat în program"
+            },
+            "rows": {
+                "directory": {
+                    "label": "Listare în director",
+                    "regular": "Nelistat, clienții nu vă pot găsi",
+                    "expert": "Un profil public, indexat și filtrabil de clienți"
+                },
+                "matching": {
+                    "label": "Potrivire cu clienți",
+                    "regular": "Vă căutați singur clienții",
+                    "expert": "Cereri trimise către dumneavoastră după competență și buget"
+                },
+                "sandbox": {
+                    "label": "Sandbox",
+                    "regular": "Limite de coworkeri și o factură per spațiu de lucru",
+                    "expert": "Nelimitat și gratuit, pentru a crea și prezenta coworkeri pentru clienți"
+                },
+                "marketplace": {
+                    "label": "Marketplace de șabloane",
+                    "regular": "Răsfoiți și instalați șabloane",
+                    "expert": "Publicați-vă coworkerii și păstrați 95% din fiecare vânzare"
+                },
+                "revenue": {
+                    "label": "Partajarea veniturilor",
+                    "regular": "Niciuna",
+                    "expert": "20% recurent din planurile clienților aduși"
+                },
+                "community": {
+                    "label": "Comunitate",
+                    "regular": "Documentația și inboxul comun de asistență",
+                    "expert": "Un canal privat și o linie directă cu echipa"
+                },
+                "earlyAccess": {
+                    "label": "Acces anticipat",
+                    "regular": "Funcționalitățile la lansarea publică",
+                    "expert": "Funcționalități și modele noi înainte de lansarea publică"
+                },
+                "coMarketing": {
+                    "label": "Co-marketing",
+                    "regular": "Niciunul",
+                    "expert": "Profiluri recomandate, studii de caz și sprijin la lansare"
+                }
+            }
+        },
+        "apply": {
+            "button": "Aplicați ca expert",
+            "sent": {
+                "title": "Cerere primită",
+                "description": "Analizăm manual fiecare cerere. Dacă se potrivește, primiți un e-mail cu un link pentru a vă revendica contul de creator și sandboxul.",
+                "close": "Închideți"
+            },
+            "title": "Aplicați la programul de experți",
+            "description": "Spuneți-ne cine sunteți. Vă răspundem prin e-mail cu pasul următor.",
+            "fields": {
+                "name": "Nume sau studio",
+                "namePlaceholder": "Ada Lovelace",
+                "email": "E-mail",
+                "emailPlaceholder": "nume@studio.ro",
+                "type": "Lucrați ca",
+                "location": "Locație",
+                "locationPlaceholder": "Cluj-Napoca, România",
+                "website": "Site web sau portofoliu",
+                "linkedin": "LinkedIn",
+                "x": "X"
+            },
+            "types": {
+                "freelancer": "Freelancer",
+                "studio": "Studio"
+            },
+            "submit": "Trimiteți cererea",
+            "sending": "Se trimite...",
+            "validation": {
+                "nameRequired": "Numele este obligatoriu",
+                "emailRequired": "E-mailul este obligatoriu",
+                "emailInvalid": "E-mail invalid",
+                "locationTooLong": "Locația este prea lungă",
+                "urlProtocol": "Trebuie să înceapă cu http:// sau https://"
+            },
+            "errors": {
+                "alreadyApplied": "Acest e-mail este deja înregistrat. Vă vom contacta.",
+                "invalid": "Verificați formularul și încercați din nou.",
+                "failed": "Ceva nu a funcționat. Încercați din nou."
+            }
+        }
+    },
+    "visuals": {
+        "harness": {
+            "capabilities": {
+                "filesystem": {
+                    "label": "Citește și scrie fișiere",
+                    "blurb": "Lucrează cu fișierele spațiului său"
+                },
+                "shell": {
+                    "label": "Rulează comenzi",
+                    "blurb": "Execută comenzi în Box"
+                },
+                "web": {
+                    "label": "Navighează pe web",
+                    "blurb": "Caută și citește pagini web"
+                },
+                "memory": {
+                    "label": "Ține minte lucruri",
+                    "blurb": "Salvează și își amintește informații"
+                },
+                "db": {
+                    "label": "Accesează date",
+                    "blurb": "Interoghează baza sa de date"
+                },
+                "skills": {
+                    "label": "Folosește skill-uri",
+                    "blurb": "Rulează skill-urile instalate"
+                },
+                "self": {
+                    "label": "Se îmbunătățește singur",
+                    "blurb": "Își ajustează configurarea"
+                },
+                "schedule": {
+                    "label": "Programează sarcini",
+                    "blurb": "Planifică munca pe mai târziu"
+                },
+                "callAgent": {
+                    "label": "Lucrează cu alți coworkeri",
+                    "blurb": "Deleagă colegilor"
+                },
+                "askUser": {
+                    "label": "Vă pune întrebări",
+                    "blurb": "Întreabă, cu variante de răspuns"
+                },
+                "requestApproval": {
+                    "label": "Cere aprobare",
+                    "blurb": "Așteaptă acordul dumneavoastră"
+                }
+            }
+        },
+        "hitl": {
+            "agent": "Margo · Recuperare facturi",
+            "question": "Două facturi de la acme.com au o întârziere de 20 de zile. Cum să le urmăresc?",
+            "options": {
+                "remind": "Trimit un memento ferm la billing@acme.com",
+                "call": "Sun mai întâi persoana lor de la plăți",
+                "escalate": "Escaladez către responsabilul de cont"
+            },
+            "approval": {
+                "action": "Margo vrea să trimită o rambursare de 230 $ către acme.com",
+                "detail": "Factura #1042 · sumă contestată"
+            },
+            "permission": {
+                "label": "Trimitere e-mail",
+                "message": "Trimit mementoul de plată la billing@acme.com",
+                "preview": "Subiect: Factura #1042: plată restantă\n\nBună ziua, factura #1042 (230 $) era scadentă pe 20 aug."
+            },
+            "resume": {
+                "question": "Sun persoana de la plăți · memento programat",
+                "approval": "Rambursare trimisă · client anunțat",
+                "permission": "E-mail trimis la billing@acme.com"
+            }
+        },
+        "monitor": {
+            "runs": {
+                "title": "Rulări azi",
+                "subtitle": "Live"
+            },
+            "status": {
+                "title": "Starea coworkerilor",
+                "subtitle": "{count} lucrează acum"
+            },
+            "tokens": {
+                "title": "Tokenuri folosite",
+                "subtitle": "Ultimele 7 zile"
+            },
+            "success": {
+                "title": "Rată de succes",
+                "subtitle": "Ultimele 24 h"
+            },
+            "logs": {
+                "title": "Jurnale de rulare",
+                "subtitle": "Jules · Vânzări inbound"
+            },
+            "revenue": {
+                "title": "Venituri încasate",
+                "subtitle": "Luna aceasta"
+            },
+            "agents": {
+                "a1": "Jules · Vânzări inbound",
+                "a2": "Margo · Recuperare facturi",
+                "a3": "Sam · Sortare inbox",
+                "a4": "Nora · Asistență",
+                "a5": "Leo · Raportare"
+            }
+        },
+        "triggers": {
+            "listening": "în ascultare",
+            "status": {
+                "triggered": "declanșat",
+                "running": "rulează",
+                "done": "gata"
+            },
+            "events": {
+                "morning": {
+                    "source": "În fiecare dimineață la 7:00",
+                    "action": "Sam v-a sortat inboxul"
+                },
+                "lead": {
+                    "source": "E-mail nou de la un lead",
+                    "action": "Jules pregătește un răspuns"
+                },
+                "payment": {
+                    "source": "O plată tocmai a eșuat",
+                    "action": "Margo se ocupă de ea"
+                },
+                "signup": {
+                    "source": "Înregistrare nouă",
+                    "action": "Onboarding pornit"
+                },
+                "meeting": {
+                    "source": "O întâlnire tocmai s-a încheiat",
+                    "action": "Sam scrie rezumatul"
+                }
+            }
+        },
+        "memory": {
+            "files": "{count, plural, one {fișier} few {fișiere} other {de fișiere}}",
+            "updated": "actualizat chiar acum",
+            "kinds": {
+                "skill": "skill",
+                "context": "context",
+                "preference": "preferință"
+            },
+            "cards": {
+                "invoiceChasing": {
+                    "name": "Recuperare facturi",
+                    "description": "Urmărește facturile restante fără să strice relația cu clientul.",
+                    "lines": {
+                        "1": "## Procedură",
+                        "2": "1. Preia zilnic facturile neplătite din Stripe",
+                        "3": "2. Trimite un prim memento în ziua 7 după scadență",
+                        "4": "3. Escaladează către responsabilul de cont după 2 încercări",
+                        "5": "4. Notează fiecare contact în firul din CRM",
+                        "6": "## Excepții",
+                        "7": "- Facturile sub 50 $ nu se urmăresc niciodată",
+                        "8": "- Înainte de escaladare, se citește references/tone.md"
+                    }
+                },
+                "acme": {
+                    "name": "Acme Corp",
+                    "description": "Ce știe coworkerul despre acest cont.",
+                    "lines": {
+                        "1": "## Facturare",
+                        "2": "- Plătește în jurul zilei 30, uneori mai târziu",
+                        "3": "- Fiecare factură trebuie să aibă un număr de comandă",
+                        "4": "- Facturile merg la ap@acme.co, nu la Dana",
+                        "5": "## Persoane",
+                        "6": "- Dana Reyes conduce operațiunile, răspunde într-o zi",
+                        "7": "- Escaladările trec prin COO-ul lor"
+                    }
+                },
+                "emailTone": {
+                    "name": "Tonul e-mailurilor",
+                    "description": "Cum vrea utilizatorul să le scrie lead-urilor.",
+                    "lines": {
+                        "1": "## Stil",
+                        "2": "- Engleză, formal, fără emoji",
+                        "3": "- Semnează ca fondator, nu ca asistent",
+                        "4": "- Sub 120 de cuvinte",
+                        "5": "## Ritm",
+                        "6": "- Două reveniri, apoi stop",
+                        "7": "- Trimite imediat ce ciorna e gata"
+                    }
+                }
+            },
+            "rounds": {
+                "confirmed": {
+                    "label": "Confirmat",
+                    "text": "Acme a plătit din nou în ziua 44",
+                    "after": "- Plătește la 45 de zile, confirmat pe 3 facturi"
+                },
+                "preference": {
+                    "label": "Preferință",
+                    "text": "Niciun e-mail către un client înainte de ora 9",
+                    "after": "- Niciodată înainte de ora 9, ora lor locală"
+                },
+                "learned": {
+                    "label": "Învățat",
+                    "text": "Escaladările Acme trec prin COO-ul lor",
+                    "after": "3. Escaladează către COO-ul lor după 2 încercări"
+                }
+            }
+        }
+    }
+}

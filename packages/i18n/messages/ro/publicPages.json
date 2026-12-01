@@ -1,0 +1,55 @@
+{
+    "linkOff": {
+        "title": "Acest link nu mai funcționează",
+        "subtitle": "Persoana care l-a partajat l-a dezactivat."
+    },
+    "unsubscribe": {
+        "title": "Preferințe de e-mail",
+        "subtitle": "Alegeți ce e-mailuri vă trimite {brand}. Nu este nevoie să vă conectați.",
+        "subtitleRuns": "Alegeți dacă coworkerii vă pot trimite e-mailuri. Nu este nevoie să vă conectați.",
+        "invalid": "Acest link de dezabonare este invalid sau a expirat.",
+        "logIn": "Conectați-vă ca să vă gestionați preferințele"
+    },
+    "publishedView": {
+        "protectedTitle": "Pagină protejată",
+        "protectedDescription": "Partajată de {workspace}. Conectați-vă sau confirmați e-mailul ca să o deschideți.",
+        "publishedBy": "Publicată de {agent} la {workspace}",
+        "publishedByUnknown": "Publicată de un coworker la {workspace}",
+        "untitled": "Pagină publicată"
+    },
+    "publishedAuth": {
+        "metaTitle": "Deschideți o pagină",
+        "noAccess": "Nu aveți acces",
+        "signedInAs": "Conectat ca {email}. Această pagină este pentru membrii {workspace}.",
+        "signedInAsOther": "Conectat cu alt cont. Această pagină este pentru membrii {workspace}."
+    },
+    "gate": {
+        "open": "Deschideți",
+        "errors": {
+            "limited": "Prea multe încercări. Așteptați câteva minute.",
+            "password": "Parolă greșită",
+            "code": "Cod greșit sau expirat",
+            "email": "Introduceți un e-mail valid"
+        },
+        "password": {
+            "subtitle": "{workspace} a protejat această pagină cu o parolă",
+            "placeholder": "Parolă"
+        },
+        "code": {
+            "title": "Verificați-vă inboxul",
+            "subtitle": "Dacă {email} poate deschide această pagină, un cod este pe drum",
+            "otherEmail": "Folosiți alt e-mail"
+        },
+        "email": {
+            "subtitle": "Confirmați e-mailul ca să o deschideți",
+            "submit": "Trimiteți codul"
+        },
+        "members": {
+            "subtitle": "Pentru membrii {workspace}",
+            "continue": "Continuați cu {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Negăsit"
+    }
+}

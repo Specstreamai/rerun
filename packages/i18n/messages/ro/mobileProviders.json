@@ -1,0 +1,187 @@
+{
+    "sheet": {
+        "back": "Înapoi",
+        "close": "Închideți"
+    },
+    "badge": {
+        "creditsUsedUp": "Credite epuizate",
+        "signInAgain": "Reconectați-vă",
+        "keyRejected": "Cheie respinsă",
+        "keyMissing": "Cheie lipsă",
+        "ready": "Pregătit"
+    },
+    "usage": {
+        "agentsFallBack": "{agents} vor reveni la modelul implicit al spațiului de lucru.",
+        "automationsFallBack": "{count, plural, one {O automatizare va reveni} few {# automatizări vor reveni} other {# de automatizări vor reveni}} la modelul implicit al spațiului de lucru.",
+        "agentsAndAutomationsFallBack": "{agents} și {count, plural, one {o automatizare} few {# automatizări} other {# de automatizări}} vor reveni la modelul implicit al spațiului de lucru.",
+        "holdsDefault": "Conține modelul implicit al spațiului de lucru, care va fi eliminat: fiecare coworker care nu și-a ales niciunul revine la Rerun.",
+        "nothingRuns": "Datele de acces sunt eliminate. Nimic nu rulează pe ele."
+    },
+    "list": {
+        "title": "Furnizori de AI",
+        "notAnswering": "Mașina acestui spațiu de lucru nu răspunde. Încercați din nou peste câteva momente.",
+        "defaultModel": "Model implicit",
+        "included": "Inclus",
+        "subscriptions": "Abonamentele dumneavoastră",
+        "subscriptionsPitch": "Folosiți deja Claude Code sau Codex? Coworkerii pot rula pe abonamentul dumneavoastră.",
+        "addSubscription": "Adăugați un abonament",
+        "apiKeys": "Cheile dumneavoastră API",
+        "apiKeysPitch": "Plătiți direct furnizorul, per token.",
+        "addApiKey": "Adăugați o cheie API",
+        "via": "Prin {name}",
+        "creditsUsedUpPickModel": "Creditele Rerun sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Alegeți alt model ca să continue.",
+        "creditsUsedUpAddSource": "Creditele Rerun sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Adăugați un abonament sau o cheie API ca să continue.",
+        "defaultBroken": "Coworkerii fără model propriu sunt opriți. Remediați {name} sau alegeți alt model.",
+        "signInAgain": "Reconectați-vă",
+        "addKey": "Adăugați cheia"
+    },
+    "add": {
+        "addSubscription": "Adăugați un abonament",
+        "addApiKey": "Adăugați o cheie API",
+        "addProvider": "Adăugați un furnizor",
+        "subscriptions": "Abonamente",
+        "apiKeys": "Chei API"
+    },
+    "defaultModel": {
+        "title": "Model implicit",
+        "changeFailed": "Modelul implicit nu a putut fi schimbat"
+    },
+    "detail": {
+        "name": "Nume",
+        "removeButton": "Eliminați {name}",
+        "saveFailed": "Salvarea a eșuat",
+        "renameTitle": "Redenumiți",
+        "renameMessage": "Apare în selectorul de modele al fiecărui coworker.",
+        "keySaveFailed": "Datele de acces nu au putut fi salvate",
+        "removeTitle": "Eliminați {name}?",
+        "removeConfirm": "Eliminați",
+        "deleteFailed": "Conexiunea nu a putut fi ștearsă"
+    },
+    "credit": {
+        "title": "Creditele din această lună",
+        "percent": "{percent}%",
+        "usedUp": "Coworkerii care rulează pe Rerun sunt în pauză până la reînnoirea creditelor ({backOn}). Alegeți alt model implicit ca să continue.",
+        "included": "Inclus în abonamentul Rerun. Fără cheie, nimic de configurat."
+    },
+    "reconnect": {
+        "signInRejected": "Această conectare a fost respinsă. Coworkerii care o folosesc sunt opriți până vă reconectați.",
+        "signInExpired": "Această conectare a expirat. Coworkerii care o folosesc sunt opriți până vă reconectați.",
+        "signInAgain": "Reconectați-vă",
+        "keyRejected": "Această cheie a fost respinsă. Coworkerii care o folosesc sunt opriți până lipiți una nouă.",
+        "keyMissing": "Nicio cheie salvată. Coworkerii care o folosesc sunt opriți până lipiți una.",
+        "keyLabel": "Cheie API",
+        "keyPlaceholder": "Lipiți cheia",
+        "save": "Salvați"
+    },
+    "planUsage": {
+        "title": "Utilizarea abonamentului",
+        "empty": "Utilizarea apare aici după următoarea rulare pe acest abonament.",
+        "percent": "{percent}%"
+    },
+    "models": {
+        "title": "Coworkerii pot folosi",
+        "enabledCount": "{enabled} din {total}",
+        "lockDefault": "Model implicit",
+        "lockCustom": "Model personalizat. Eliminați-l mai jos.",
+        "lockLast": "Coworkerii au nevoie de cel puțin un model din această sursă."
+    },
+    "baseUrl": {
+        "label": "URL de bază personalizat",
+        "help": "Trimiteți cererile către propriul router compatibil cu OpenRouter",
+        "save": "Salvați"
+    },
+    "customModels": {
+        "title": "Modele personalizate",
+        "remove": "Eliminați",
+        "addLabel": "Adăugați un model",
+        "addHelp": "Orice id de model OpenRouter, de ex. x-ai/grok-4.",
+        "add": "Adăugați"
+    },
+    "apiKey": {
+        "name": "Nume",
+        "keyLabel": "Cheie API",
+        "keyPlaceholder": "Lipiți cheia",
+        "connect": "Conectați"
+    },
+    "modelSheet": {
+        "close": "Închideți",
+        "title": "Alegeți modelul",
+        "notAnswering": "Mașina acestui spațiu de lucru nu răspunde. Încercați din nou peste câteva momente.",
+        "workspaceDefault": "Implicit pentru spațiul de lucru",
+        "addProvider": "Adăugați un furnizor",
+        "reasoning": "Raționament",
+        "reasoningOf": "Raționamentul pentru {model}",
+        "effortDefault": "Implicit",
+        "effortLow": "Redus",
+        "effortMedium": "Mediu",
+        "effortHigh": "Ridicat",
+        "withEffort": "{description} · {effort}"
+    },
+    "ending": {
+        "coworkersStart": "Coworkerii pornesc din nou",
+        "nameIt": "Dați-i un nume",
+        "connectionName": "Numele conexiunii",
+        "nameHelp": "Apare în selectorul de modele al fiecărui coworker.",
+        "saving": "Se salvează…",
+        "done": "Gata"
+    },
+    "claude": {
+        "claudeTokenIsApiKey": "Aceasta este o cheie API Anthropic. Adăugați-o ca o conexiune Anthropic (API).",
+        "claudeTokenIsCode": "Acesta este codul de la Claude. Apăsați mai întâi pe Obțineți tokenul, apoi lipiți codul aici.",
+        "approve": "Aprobați Rerun în Claude",
+        "open": "Deschideți Claude",
+        "openAgain": "Deschideți din nou Claude",
+        "pasteStep": "Lipiți codul",
+        "codeLabel": "Codul de la Claude",
+        "checking": "Se verifică codul…",
+        "paste": "Lipiți",
+        "connect": "Conectați"
+    },
+    "chatgpt": {
+        "allowStep": "Permiteți conectarea prin cod în ChatGPT",
+        "openSettings": "Deschideți setările ChatGPT",
+        "alreadyOn": "Este deja activată",
+        "adminSwitches": "Administratorul ChatGPT o activează pentru întregul spațiu de lucru.",
+        "onPlusOrPro": "Am Plus sau Pro",
+        "onBusiness": "Folosiți ChatGPT Business sau Enterprise?",
+        "enterStep": "Introduceți codul pe OpenAI",
+        "copied": "Copiat",
+        "copyAdminMessage": "Copiați un mesaj pentru administrator",
+        "adminMessage": "Bună ziua! Puteți activa „Device code authorization for Codex” în setările spațiului de lucru ChatGPT? Am nevoie de această opțiune ca să conectez abonamentul ChatGPT la Rerun.",
+        "copyCode": "Copiați codul",
+        "openOpenAI": "Deschideți OpenAI",
+        "enterHint": "Introduceți-l pe pagina OpenAI și aprobați. Acest ecran îl preia singur.",
+        "gettingCode": "Se obține codul…",
+        "getNewCode": "Obțineți un cod nou",
+        "getCode": "Obțineți codul",
+        "stuck": {
+            "expiredAdmin": "Codul a expirat. Probabil administratorul nu a permis încă conectarea prin cod.",
+            "errorAdmin": "Eroare pe pagina OpenAI? Probabil administratorul nu a permis încă conectarea prin cod.",
+            "expiredSetting": "Codul a expirat. Conectarea prin cod este probabil încă dezactivată: activați-o în <link>Settings → Security</link>, apoi obțineți un cod nou.",
+            "errorSetting": "Eroare pe pagina OpenAI? Conectarea prin cod este probabil încă dezactivată: activați-o în <link>Settings → Security</link>, apoi introduceți din nou codul."
+        }
+    },
+    "connect": {
+        "renameFailed": "Conexiunea nu a putut fi redenumită",
+        "startFailed": "Conexiunea nu a putut porni",
+        "notSignedIn": "Nu sunteți conectat",
+        "createFailed": "Conexiunea nu a putut fi creată"
+    },
+    "oauth": {
+        "unfinished": "Conectarea nu s-a finalizat. Încercați din nou.",
+        "authorizationFailed": "Autorizarea a eșuat",
+        "startFailed": "Conectarea nu a putut porni"
+    },
+    "grok": {
+        "codeStep": "Obțineți un cod de la xAI",
+        "approveStep": "Aprobați-l pe xAI",
+        "getCode": "Obțineți codul",
+        "gettingCode": "Se obține codul…",
+        "getNewCode": "Obțineți un cod nou",
+        "copyCode": "Copiați codul",
+        "openXai": "Deschideți xAI",
+        "enterHint": "Lipiți codul pe pagina xAI și aprobați. Acest ecran îl preia singur.",
+        "plans": "Funcționează cu un abonament Grok care include Grok Build, cum ar fi SuperGrok.",
+        "expired": "Codul a expirat. Obțineți unul nou."
+    }
+}

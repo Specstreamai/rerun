@@ -1,0 +1,219 @@
+{
+    "menu": {
+        "label": "Aplicații"
+    },
+    "linkedToRerun": "{provider} conectat la {brand}",
+    "slotPrice": {
+        "monthly": "{price}/lună",
+        "yearly": "{price}/an"
+    },
+    "blocked": {
+        "notSubscribed": "Abonați-vă mai întâi la {brand}",
+        "paused": "Spațiul de lucru este suspendat",
+        "trialSlot": "Perioada de probă include un loc {provider}. Pentru mai multe, schimbați planul.",
+        "lifetimeTrialSlot": "Perioada de probă include un loc {provider}. Adăugați altele după ce se încheie.",
+        "adminOnly": "Doar un administrator gestionează aplicațiile plătite"
+    },
+    "slots": {
+        "footer": "<b>{used} din {total, plural, one {# loc folosit} few {# locuri folosite} other {# de locuri folosite}}</b>, {description}",
+        "subscriberTrial": "primul gratuit până la {date}, apoi {price}",
+        "workspaceTrial": "$0 în perioada de probă, apoi facturat cu planul dvs.",
+        "paid": "{price} fiecare, facturat cu planul dvs.",
+        "lifetime": "{price} fiecare, facturat lunar",
+        "lifetimeTrial": "gratuit în perioada de probă, apoi {price} fiecare",
+        "lifetimeEnding": "se încheie pe {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "Gratuit timp de {days} zile",
+            "detail": "Apoi {price} pe cont, facturat cu planul dvs."
+        },
+        "workspaceTrial": {
+            "headline": "$0 în perioada de probă",
+            "detail": "Apoi {price} pe cont, facturat cu planul dvs."
+        },
+        "lifetimeTrial": {
+            "detail": "Apoi {price} pe cont, facturat lunar"
+        },
+        "freeSlot": {
+            "headline": "Un loc vă așteaptă",
+            "detail": "Este deja inclus în planul dvs.",
+            "detailLifetime": "Deja inclus în locurile dvs. lunare",
+            "detailLifetimeEnding": "Locurile dvs. se încheie pe {date}"
+        },
+        "buySlot": {
+            "headline": "{price} pe cont",
+            "detail": "Adăugat la planul dvs., facturat azi pentru restul perioadei"
+        },
+        "lifetimeSlot": {
+            "detail": "Facturat lunar, separat de planul pe viață"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Conectați-vă din nou ca {label}",
+        "subscriberTrial": "Gratuit timp de {days} zile, apoi {price}",
+        "workspaceTrial": "$0 în perioada de probă, apoi {price} cu planul dvs.",
+        "default": "Contul cu care acționează coworkerii dvs."
+    },
+    "addSlot": {
+        "title": "Adăugați un loc {provider}?",
+        "description": "{price} se adaugă la planul dvs. Plătiți azi pentru ce a rămas din perioada curentă.",
+        "descriptionLifetime": "{price} se adaugă la locurile dvs. lunare. Plătiți azi pentru ce a rămas din lună.",
+        "confirm": "Adăugați locul",
+        "button": "Adăugați un loc",
+        "startTrial": "Începeți perioada de probă"
+    },
+    "intro": {
+        "connect": "Conectați {provider}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Coworkerii dvs. prospectează din contul dvs. LinkedIn. Scriu, trimit invitații și revin cu mesaje în locul dvs.",
+            "whatsapp": "Coworkerii dvs. răspund de pe numărul dvs. de WhatsApp. Citesc conversația, răspund și revin cu mesaje în locul dvs."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Mesaje și invitații",
+                "text": "Scrie prospecților și revine cu mesaje, în limitele zilnice ale LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Caută și citește profiluri",
+                "text": "Găsește persoanele potrivite și le citește profilul înainte de a scrie."
+            },
+            "linkedinReplies": {
+                "title": "Pornește la fiecare răspuns",
+                "text": "Un răspuns sau o invitație acceptată pornește imediat coworkerul."
+            },
+            "whatsappReplies": {
+                "title": "Răspunsuri și reveniri",
+                "text": "Răspunde persoanelor care vă scriu, cu text, fișiere și mesaje vocale."
+            },
+            "whatsappMessages": {
+                "title": "Pornește la fiecare mesaj",
+                "text": "Un mesaj nou pornește imediat coworkerul."
+            },
+            "whatsappCareful": {
+                "title": "Grijă cu numărul dvs.",
+                "text": "Rămâne în limitele zilnice ale WhatsApp și nu scrie niciodată unor necunoscuți."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Spațiul de lucru este suspendat, așa că și conturile {provider} sunt deconectate. Reactivați spațiul de lucru, apoi reconectați-le.",
+        "freeSlot": "Loc liber",
+        "freeSlotHint": {
+            "subscriberTrial": "Conectați un cont, gratuit timp de {days} zile",
+            "workspaceTrial": "Conectați un cont, $0 în perioada de probă",
+            "default": "Conectați un cont {provider} pentru a-l ocupa"
+        },
+        "addAnother": "Adăugați încă un cont",
+        "addAnotherHint": "Adaugă un loc de {price} la planul dvs.",
+        "addAnotherHintLifetime": "Adaugă un loc de {price}",
+        "status": {
+            "connected": "Gata",
+            "needsReconnect": "Reconectare necesară",
+            "paused": "Suspendat",
+            "connecting": "Se conectează",
+            "disconnected": "Deconectat"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Deconectat cât timp spațiul de lucru a fost suspendat",
+            "signedOut": "{provider} a deconectat acest cont",
+            "rateLimited": "În pauză o zi, {provider} a cerut încetinirea activității",
+            "unpaid": "Locul său nu este plătit",
+            "unused": "Niciun coworker nu îl folosește încă. Alegeți-l în Serviciile unui coworker.",
+            "usedBy": "Folosit de {names}"
+        },
+        "defaultName": "Cont {provider}",
+        "reconnect": "Reconectați",
+        "resume": "Reluați",
+        "disconnectLabel": "Deconectați {name}",
+        "disconnectTitle": "Deconectați {name}?",
+        "disconnectDescription": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne în planul dvs. până îl eliminați din Facturare.",
+        "disconnectDescriptionLifetime": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne al dvs. până îl returnați de aici.",
+        "disconnect": "Deconectați",
+        "disconnectTooltip": "Deconectați acest cont",
+        "giveBack": "Returnați",
+        "giveBackTitle": "Returnați acest loc {provider}?",
+        "giveBackDescription": "Nu mai este facturat de la următoarea reînnoire și rămâne utilizabil până atunci."
+    },
+    "success": {
+        "connectedIcon": "{provider} conectat",
+        "title": "{app} este activ",
+        "body": "<b>{label}</b> este conectat. Alegeți-l în Serviciile unui coworker pentru a-l pune la treabă.",
+        "yourAccount": "Contul dvs.",
+        "done": "Gata"
+    },
+    "linkedin": {
+        "method": {
+            "password": "E-mail și parolă",
+            "cookie": "Cookie de sesiune"
+        },
+        "cookieLabel": "Cookie de sesiune (li_at)",
+        "cookieHelp": "Pentru un cont pe care îl deschideți cu Google sau Apple. Copiați din browser cookie-ul li_at al linkedin.com.",
+        "emailLabel": "E-mail LinkedIn",
+        "emailPlaceholder": "ana@companie.ro",
+        "passwordLabel": "Parolă LinkedIn",
+        "passwordPlaceholder": "Parola dvs. LinkedIn",
+        "signInFrom": "Conectare din",
+        "signInFromHelp": "LinkedIn are încredere într-o conectare din țara din care lucrați de obicei.",
+        "searchCountry": "Căutați o țară",
+        "noCountry": "Nicio țară găsită",
+        "neverStored": "{brand} nu vă stochează niciodată parola sau cookie-ul.",
+        "connect": "Conectați",
+        "approval": {
+            "figureLabel": "Telefon cu cererea de conectare și butonul de aprobare aprins",
+            "title": "Aprobați pe telefon",
+            "body": "LinkedIn a trimis o cerere de conectare pe telefonul dvs. Deschideți aplicația LinkedIn și atingeți <b>Da</b>.",
+            "approved": "Am aprobat",
+            "polling": "Se așteaptă aprobarea dvs.",
+            "slow": "Tot nimic? Verificați aplicația LinkedIn, apoi atingeți mai jos."
+        },
+        "code": {
+            "title": "Introduceți codul",
+            "description": "Codul de {length} cifre {where}.",
+            "where": {
+                "authenticator": "din aplicația de autentificare",
+                "sentTo": "trimis de LinkedIn la {sentTo}",
+                "sms": "trimis de LinkedIn prin SMS",
+                "email": "trimis de LinkedIn prin e-mail"
+            },
+            "resend": "Trimiteți un cod nou",
+            "verify": "Verificați"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Număr WhatsApp",
+            "invalidPhone": "Acesta nu pare un număr de telefon complet.",
+            "linkBy": "Asociere prin",
+            "linkByQr": "Scanați cu telefonul un cod afișat aici.",
+            "linkByCode": "Pentru cazul în care această pagină este deschisă pe acel telefon: introduceți în schimb un cod în WhatsApp.",
+            "method": {
+                "qr": "Scanați un cod QR",
+                "code": "Introduceți un cod"
+            },
+            "linkedDevice": "{brand} se adaugă ca dispozitiv asociat, la fel ca WhatsApp Web. Telefonul dvs. funcționează în continuare ca de obicei.",
+            "submit": "Obțineți codul"
+        },
+        "link": {
+            "steps": {
+                "open": "Deschideți WhatsApp pe telefon",
+                "settings": "Setări, apoi Dispozitive asociate, apoi Asociați un dispozitiv",
+                "pointQr": "Îndreptați telefonul spre acest cod",
+                "typeCode": "Atingeți Asociați cu numărul de telefon, apoi introduceți acest cod"
+            },
+            "expiredTitle": "Acest cod a expirat",
+            "scanTitle": "Scanați cu WhatsApp",
+            "typeTitle": "Introduceți acest cod în WhatsApp",
+            "expiredBody": "Codurile sunt valabile trei minute. Cereți unul nou, apoi asociați imediat telefonul.",
+            "onPhone": "Pe telefonul cu numărul <b>{phone}</b>",
+            "waiting": "Se așteaptă telefonul",
+            "switchToCode": "Introduceți mai bine un cod",
+            "switchToQr": "Scanați mai bine un cod QR",
+            "newCode": "Cod nou",
+            "codeLabel": "Cod {code}",
+            "qrAlt": "Cod QR pentru asocierea WhatsApp"
+        }
+    }
+}

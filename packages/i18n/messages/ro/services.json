@@ -1,0 +1,209 @@
+{
+    "appAccount": {
+        "addAccount": "Adăugați un cont",
+        "connectTitle": "Conectați un cont {provider}",
+        "connectHint": "Se conectează o singură dată pentru spațiul de lucru, apoi orice coworker îl poate folosi.",
+        "connect": "Conectați {provider}",
+        "actsAs": "Acționează ca",
+        "accountName": "Cont {provider}",
+        "selected": "Acest coworker acționează prin acest cont",
+        "lastAccount": "Dezinstalați {app} ca să eliminați ultimul cont al acestui coworker",
+        "appAccount": "Cont {app}",
+        "needsAttention": "Necesită atenție în {app}",
+        "wakeWhen": "Treziți acest coworker când",
+        "wakeWhenAccount": "Treziți acest coworker din {account} când",
+        "done": "Gata",
+        "timing": {
+            "rightAway": "Imediat",
+            "everyFewHours": "Verificat la câteva ore"
+        },
+        "unavailable": "{app} nu este încă disponibil în acest spațiu de lucru.",
+        "wakeEvents": {
+            "message_received": "Sosește un mesaj",
+            "accepted_invitation": "O invitație este acceptată",
+            "invitation_received": "Se primește o invitație"
+        }
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Conectare",
+            "key": "Cheie API",
+            "stdio": "Local",
+            "app": "Cont al spațiului de lucru",
+            "other": "Conectați"
+        },
+        "description": {
+            "oauth": "Conectați-vă printr-o fereastră securizată.",
+            "key": "Lipiți o cheie API de la serviciu.",
+            "stdio": "Rulează local pe engine-ul dumneavoastră.",
+            "app": "Alegeți un cont conectat la spațiul de lucru.",
+            "other": "Nu sunt necesare date de acces."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Autorizarea a eșuat",
+        "startFailed": "Conexiunea nu a putut porni",
+        "startOAuthFailed": "OAuth nu a putut porni",
+        "connectedAs": "Conectat ca {account}",
+        "connected": "Conectat",
+        "retry": "Reîncercați",
+        "secureTitle": "Conexiune securizată",
+        "secureBody": "Această conexiune este gestionată de unul dintre partenerii noștri de încredere.",
+        "waiting": "Se așteaptă autorizarea…",
+        "connect": "Conectați"
+    },
+    "credentialGuide": {
+        "title": "Cum obțineți {label}"
+    },
+    "customMcp": {
+        "custom": "Personalizat",
+        "connect": "Conectați",
+        "edit": "Editați {name}",
+        "remove": "Eliminați {name}",
+        "removeTitle": "Eliminați {name}?",
+        "removeDescription": "Coworkerul pierde toate instrumentele oferite de acest server, iar conectarea este ștearsă.",
+        "removeConfirm": "Eliminați",
+        "status": {
+            "connected": "Conectat · {count, plural, one {# instrument} few {# instrumente} other {# de instrumente}}",
+            "needsAuth": "Conectare necesară",
+            "unreachable": "Inaccesibil",
+            "noAnswer": "Serverul nu a răspuns."
+        }
+    },
+    "requestApp": {
+        "required": "Descrieți aplicația de care aveți nevoie",
+        "sent": "Cerere trimisă. Vă mulțumim, o vom analiza.",
+        "title": "Cereți o aplicație",
+        "description": "Spuneți-ne de ce aplicație aveți nevoie și cum ați folosi-o. Ne ocupăm noi de rest.",
+        "placeholder": "Descrieți aplicația de care aveți nevoie…",
+        "cancel": "Anulați",
+        "send": "Trimiteți cererea"
+    },
+    "alternatives": {
+        "label": "Funcționează și cu"
+    },
+    "configForm": {
+        "configured": "{name} configurat",
+        "connectTitle": "Conectați {name}",
+        "signInOAuth": "Conectați-vă la {name} ca agentul dumneavoastră să îl poată folosi.",
+        "signInManaged": "Conectați-vă cu {name} ca agentul dumneavoastră să îl poată folosi. {brand} se ocupă de conexiune.",
+        "setUp": "Configurați {name}",
+        "authentication": "Autentificare",
+        "backToMethods": "Înapoi la metode",
+        "connecting": "Se conectează…",
+        "connect": "Conectați",
+        "installing": "Se instalează…",
+        "chooseAccount": "Alegeți un cont",
+        "install": "Instalați",
+        "noTarget": "Acest serviciu necesită conectare, dar nu a returnat nicio țintă de conexiune.",
+        "missingFields": "Unele câmpuri obligatorii lipsesc încă."
+    },
+    "fields": {
+        "selectPlaceholder": "Selectați…",
+        "chooseFile": "sau alegeți fișierul",
+        "dropFile": "Plasați fișierul aici pentru a completa acest câmp",
+        "fileTooLarge": "Acest fișier este prea mare pentru a fi o dată de acces."
+    },
+    "installed": {
+        "title": "{name} instalat",
+        "nextTurn": "Disponibil la următorul pas: {tools}"
+    },
+    "list": {
+        "addAccount": "Adăugați un cont",
+        "needsSignIn": "Necesită conectare",
+        "needsSetup": "Necesită configurare",
+        "add": "Adăugați"
+    },
+    "suggestion": {
+        "loading": "Se încarcă aplicațiile sugerate…",
+        "loadFailed": "{name} nu a putut fi încărcat.",
+        "notFoundSkipped": "Nu a fost găsit în catalog, omis.",
+        "notNow": "Nu acum",
+        "connect": "Conectați",
+        "cancel": "Anulați",
+        "connected": "{name} conectat",
+        "reconnect": "Reconectați",
+        "notFound": "Nu a fost găsit în catalog.",
+        "skipped": "Omis.",
+        "skip": "Omiteți",
+        "finish": "Finalizați",
+        "nextApp": "Aplicația următoare",
+        "fromVault": "Deja în Vault",
+        "useAccount": "Folosiți {label}",
+        "connectNew": "Cont nou"
+    },
+    "signInPopup": {
+        "connecting": "Se conectează la {name}…",
+        "connected": "Conectat. Puteți închide această fereastră.",
+        "connectedAs": "Conectat ca {account}. Puteți închide această fereastră."
+    },
+    "categories": {
+        "payments": "Plăți",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Marketing",
+        "seo": "SEO",
+        "analytics": "Analiză",
+        "dev": "Dezvoltare",
+        "productivity": "Productivitate",
+        "other": "Altele"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Se testează",
+            "success": "Reușit",
+            "danger": "Eșuat",
+            "warning": "Niciun răspuns"
+        },
+        "step": {
+            "key": "Cheie",
+            "server": "Server",
+            "tools": "Instrumente"
+        },
+        "running": {
+            "key": "Se verifică cheia…",
+            "server": "Se contactează serverul…",
+            "tools": "Se listează instrumentele…"
+        },
+        "value": {
+            "key": "Cheie completă"
+        },
+        "problem": {
+            "masked": {
+                "title": "Această cheie pare mascată.",
+                "detail": "Copiați cheia completă din {name}."
+            },
+            "rejected": {
+                "title": "{name} a refuzat această cheie.",
+                "detail": "Verificați că ați copiat cheia corectă."
+            },
+            "forbidden": {
+                "title": "Permisiune lipsă.",
+                "detail": "Această cheie nu poate citi contul dumneavoastră {name}."
+            },
+            "unreachable": {
+                "title": "Server inaccesibil.",
+                "detail": "Nimic nu răspunde la {host}."
+            },
+            "outage": {
+                "title": "{name} nu răspunde.",
+                "detail": "Cheia a fost păstrată. Încercați din nou peste un minut."
+            },
+            "failed": {
+                "title": "{name} nu a trecut testul.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Testul conexiunii a reușit.",
+        "connected": "{name} este conectat",
+        "tools": "{count, plural, one {# instrument} few {# instrumente} other {# de instrumente}}",
+        "badge": {
+            "testing": "Se testează",
+            "connected": "Conectat",
+            "notTested": "Netestat",
+            "notConnected": "Neconectat"
+        },
+        "close": "Închideți",
+        "tryAgain": "Încercați din nou"
+    }
+}

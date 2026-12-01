@@ -1,0 +1,154 @@
+{
+    "title": "Consum",
+    "description": "Tokenii, modelele și costurile fiecărui coworker, pe măsură ce rulează.",
+    "live": "Live",
+    "truncated": "Sunt afișate doar cele mai recente rulări din această perioadă. Alegeți o perioadă mai scurtă pentru a le vedea pe toate.",
+    "lessThan": "<{amount}",
+    "noPrice": "Fără preț",
+    "noPriceHint": "Acest model este facturat de furnizorul său (abonament, propria cheie API sau un endpoint personalizat). {brand} îi numără tokenii, dar nu îi poate stabili prețul.",
+    "runsCount": "{count, plural, one {# rulare} few {# rulări} other {# de rulări}}",
+    "coworker": {
+        "gone": "Coworker șters"
+    },
+    "model": {
+        "unknown": "Model necunoscut",
+        "subscription": "{model} (abonament)"
+    },
+    "starter": {
+        "member": "Membru",
+        "formerMember": "Fost membru",
+        "one": {
+            "coworker": "Alt coworker",
+            "schedule": "Programare",
+            "webhook": "Webhook",
+            "checkin": "Check-in",
+            "job": "Sarcină pe computer",
+            "api": "API",
+            "unknown": "Neînregistrat"
+        },
+        "many": {
+            "coworker": "Alți coworkeri",
+            "schedule": "Programări",
+            "webhook": "Webhookuri",
+            "checkin": "Check-inuri",
+            "job": "Sarcini pe computer",
+            "api": "API",
+            "unknown": "Neînregistrate"
+        },
+        "sub": {
+            "coworker": "Lucru delegat",
+            "schedule": "Fără o persoană în spate",
+            "webhook": "Pornită din exterior",
+            "checkin": "Chief of Staff, din proprie inițiativă",
+            "job": "O sarcină încheiată pe un computer",
+            "api": "Client API sau MCP",
+            "unknown": "Rulări dinainte de urmărire"
+        }
+    },
+    "pricing": {
+        "priced": "Cu preț",
+        "unpriced": "Fără preț"
+    },
+    "period": {
+        "today": "Astăzi",
+        "7d": "Ultimele 7 zile",
+        "30d": "Ultimele 30 de zile",
+        "90d": "Ultimele 90 de zile",
+        "mtd": "Luna curentă",
+        "range": "{from} - {to}",
+        "cancel": "Anulați",
+        "apply": "Aplicați"
+    },
+    "filters": {
+        "coworkers": "Coworkeri",
+        "starters": "Pornită de",
+        "models": "Modele",
+        "pricing": "Cost",
+        "export": "Exportați CSV",
+        "remove": "Eliminați filtrul",
+        "clearAll": "Ștergeți tot",
+        "shown": "{shownText} din {totalText} {total, plural, one {rulare} few {rulări} other {de rulări}}"
+    },
+    "kpi": {
+        "runs": "Rulări",
+        "same": "La fel ca înainte",
+        "vsPrevious": "{percent}%<muted>față de perioada anterioară</muted>",
+        "tokens": "Intrare · ieșire",
+        "inOut": "{input} · {output}",
+        "tokensDetail": "Tokeni citiți și scriși",
+        "notPriced": "Fără preț",
+        "notPricedDetail": "Abonament sau model personalizat",
+        "notRecorded": "Neînregistrate",
+        "notRecordedDetail": "Inițiator necunoscut"
+    },
+    "chart": {
+        "spend": "Costuri",
+        "tokens": "Tokeni",
+        "total": {
+            "cost": "Cost total",
+            "tokens": "Total tokeni"
+        },
+        "average": {
+            "hour": "Medie pe oră",
+            "day": "Medie pe zi",
+            "week": "Medie pe săptămână"
+        },
+        "busiest": "{label} · cel mai activ",
+        "soFar": "{label} · până acum",
+        "before": "Înainte <value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "Altele",
+        "by": {
+            "coworker": "După coworker",
+            "starter": "După inițiator",
+            "model": "După model"
+        },
+        "granularity": {
+            "hour": "Pe oră",
+            "day": "Zilnic",
+            "week": "Săptămânal"
+        }
+    },
+    "rankings": {
+        "coworker": "După coworker",
+        "starter": "Pornită de",
+        "model": "După model"
+    },
+    "coverage": {
+        "unpriced": "{count, plural, one {# rulare a folosit un model căruia {brand} nu îi poate stabili prețul (abonament, propria cheie sau un endpoint personalizat): tokenii săi sunt numărați, costul nu este inclus.} few {# rulări au folosit un model căruia {brand} nu îi poate stabili prețul (abonament, propria cheie sau un endpoint personalizat): tokenii lor sunt numărați, costul nu este inclus.} other {# de rulări au folosit un model căruia {brand} nu îi poate stabili prețul (abonament, propria cheie sau un endpoint personalizat): tokenii lor sunt numărați, costul nu este inclus.}}",
+        "unattributed": "{count, plural, one {# rulare nu are un inițiator înregistrat și nu este niciodată atribuită unei persoane.} few {# rulări nu au un inițiator înregistrat și nu sunt niciodată atribuite unei persoane.} other {# de rulări nu au un inițiator înregistrat și nu sunt niciodată atribuite unei persoane.}}"
+    },
+    "runs": {
+        "title": "Rulări",
+        "search": "Căutați rulări",
+        "when": "Când",
+        "coworker": "Coworker",
+        "startedBy": "Pornită de",
+        "model": "Model",
+        "input": "Intrare",
+        "output": "Ieșire",
+        "cost": "Cost",
+        "running": "În curs",
+        "inOut": "{input} intrare · {output} ieșire",
+        "none": "Nicio rulare nu corespunde acestor filtre.",
+        "more": "Afișați încă {count}"
+    },
+    "empty": {
+        "short": "Nicio rulare în această perioadă."
+    },
+    "error": {
+        "noEngine": {
+            "title": "Nicio mașină încă",
+            "description": "Consumul apare după ce mașina spațiului de lucru rulează primul coworker."
+        },
+        "unreachable": {
+            "title": "Consumul nu este disponibil momentan",
+            "description": "Mașina spațiului de lucru nu a răspuns. Datele se actualizează singure imediat ce revine."
+        },
+        "outdated": {
+            "title": "Consumul necesită o mașină mai nouă",
+            "description": "Mașina spațiului de lucru rulează o versiune mai veche. Consumul apare după actualizare."
+        }
+    }
+}

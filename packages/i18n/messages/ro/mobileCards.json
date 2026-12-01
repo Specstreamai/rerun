@@ -1,0 +1,102 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Deschideți Chat pentru {name}} actions {Deschideți De rezolvat pentru {name}} services {Deschideți Aplicații pentru {name}} mcp {Deschideți MCP pentru {name}} skills {Deschideți Skill-uri pentru {name}} data {Deschideți Bază de date pentru {name}} memories {Deschideți Cunoștințe pentru {name}} files {Deschideți Fișiere pentru {name}} scheduled {Deschideți Rutine pentru {name}} triggers {Deschideți Declanșatoare pentru {name}} other {{name}}}"
+    },
+    "connect": {
+        "added": "{name} a fost adăugat",
+        "connectedNote": "Conectat, coworkerul îl poate folosi",
+        "signInNote": "Conectați-vă o dată ca coworkerul să îl poată folosi",
+        "connected": "Conectat",
+        "signingIn": "Se conectează…",
+        "signIn": "Conectați-vă",
+        "connectNew": "Cont nou",
+        "signInNeeded": "Conectare necesară",
+        "unreachable": "Inaccesibil",
+        "couldNotConnect": "Nu s-a putut conecta {name}",
+        "notAdded": "Neadăugat",
+        "customServer": "Server MCP personalizat",
+        "customServerAt": "Server MCP personalizat · {host}",
+        "connecting": "Se conectează…",
+        "connect": "Conectați",
+        "installed": "{name} a fost instalat",
+        "availableNextTurn": "Disponibil de la următorul mesaj: {tools}"
+    },
+    "event": {
+        "notification": "V-a trimis o notificare",
+        "setUp": "{name} este configurat",
+        "setupComplete": "Configurare finalizată",
+        "schedules": "{count, plural, one {# programare activă} few {# programări active} other {# de programări active}}",
+        "triggers": "{count, plural, one {# declanșator activ} few {# declanșatoare active} other {# de declanșatoare active}}",
+        "newBrainPage": "Pagină nouă în Brain: {title}",
+        "brainChange": "Modificare în Brain: {title}",
+        "proposedNote": "Propusă spre revizuire. Nimic nu se schimbă până nu o acceptă cineva.",
+        "undone": "Anulat: {title}",
+        "undoneNote": "Versiunea anterioară a revenit.",
+        "undo": "Anulați",
+        "undoFailed": "Modificarea nu a putut fi anulată",
+        "tryAgainShortly": "Reîncercați în curând."
+    },
+    "brain": {
+        "saved": "Brain actualizat: {title}",
+        "created": "Pagină nouă în Brain: {title}",
+        "deleted": "Eliminat din Brain: {title}",
+        "accepted": "Modificare acceptată: {title}",
+        "acceptedBy": "Acceptată, propusă de {name}: {title}",
+        "dismissed": "Modificare respinsă: {title}",
+        "dismissedBy": "Respinsă, propusă de {name}: {title}",
+        "notes": {
+            "saved": "Salvat. Fiecare coworker o citește de la următoarea rulare.",
+            "deleted": "Niciun coworker nu o mai citește. Istoricul ei este păstrat.",
+            "accepted": "Salvat. Fiecare coworker o citește de la următoarea rulare.",
+            "dismissed": "Pagina nu s-a schimbat."
+        }
+    },
+    "file": {
+        "open": "Deschideți {name}",
+        "title": "{count, plural, =0 {Fișier} one {Fișier} few {# fișiere} other {# de fișiere}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Se memorează",
+        "remembered": "Memorat",
+        "failed": "Nu s-a putut memora",
+        "retry": "Reîncercați",
+        "dismiss": "Ignorați",
+        "notRemembered": "Nememorat",
+        "remember": "Memorați",
+        "no": "Nu",
+        "hideDetails": "Ascundeți detaliile",
+        "showDetails": "Afișați detaliile"
+    },
+    "sources": {
+        "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}"
+    },
+    "table": {
+        "partial": "{shown} din {total}"
+    },
+    "published": {
+        "asksPublic": "{coworker} vrea ca oricine are linkul să o poată deschide",
+        "keepPrivate": "Păstrați privat",
+        "makePublic": "Faceți public",
+        "madePublicByYou": "Făcut public de dumneavoastră",
+        "madePublic": "Făcut public",
+        "keptFor": "Păstrat pentru membrii din {workspace}",
+        "unpublished": "Nepublicat",
+        "copy": "Copiați linkul",
+        "copied": "Copiat",
+        "open": "Deschideți",
+        "updateFailed": "Linkul nu a putut fi actualizat",
+        "fallbackCoworker": "Coworkerul dumneavoastră",
+        "fallbackWorkspace": "Spațiu de lucru",
+        "access": {
+            "public": "Oricine are linkul",
+            "workspace": "Membrii din {workspace}",
+            "password": "Oricine are parola",
+            "invited": "Doar persoanele invitate"
+        }
+    }
+}

@@ -1,0 +1,889 @@
+{
+    "hub": {
+        "crumb": "Cazuri de utilizare",
+        "title": "Sarcinile pe care Coworkerii le fac în fiecare zi.",
+        "lede": "Alegeți munca pe care ați da-o unui angajat nou. Fiecare pagină arată o rulare a sarcinii, aplicațiile prin care trece și ce vă întreabă înainte să acționeze.",
+        "metaTitle": "Cazuri de utilizare pentru Coworkeri AI: munca de zi cu zi",
+        "metaDescription": "Leaduri, vânzări, reclame, conținut, social media, răspunsuri pentru clienți, inbox, întâlniri, comenzi, facturi, recrutare: fiecare sarcină, pas cu pas.",
+        "allTitle": "Toate cazurile",
+        "allLead": "Ce aduce munca, apoi ce ține afacerea în funcțiune.",
+        "faq": {
+            "1": {
+                "question": "Poate un Coworker să facă mai multe dintre aceste sarcini?",
+                "answer": "Da, dar o sarcină per Coworker funcționează cel mai bine: fiecare își păstrează propria memorie, propriile skill-uri și rutine. Coworkerii își predau munca unul altuia, așa că cel care găsește leadurile i le poate da celui care le scrie."
+            },
+            "2": {
+                "question": "Ce fac dacă sarcina mea nu e pe această listă?",
+                "answer": "Descrieți-o în cuvinte simple pentru Chief of Staff. Vă propune un Coworker pentru ea și îl construiește cu aplicațiile, skill-urile și rutinele de care are nevoie sarcina."
+            },
+            "3": {
+                "question": "Rulează când computerul meu e oprit?",
+                "answer": "Da. Fiecare spațiu de lucru are propria mașină în cloud, așa că rutinele și declanșatoarele rulează noaptea și în weekend, cu laptopul închis."
+            },
+            "4": {
+                "question": "Va acționa fără să mă întrebe?",
+                "answer": "Nu pentru nimic important. Un Coworker întreabă înainte să trimită, să plătească, să șteargă sau să cheltuiască credite, iar dumneavoastră răspundeți de pe web, din aplicația desktop sau de pe telefon."
+            }
+        }
+    },
+    "page": {
+        "crumbRoot": "Cazuri de utilizare",
+        "howItRunsTitle": "Cum rulează",
+        "howItRunsLead": "O rulare a sarcinii, așa cum apare în chat.",
+        "appsTitle": "Aplicațiile în care lucrează",
+        "appsLead": "Adăugate o singură dată, cu propriile conturi. Se conectează și lucrează în ele singur.",
+        "templatesLead": "Coworkeri gata făcuți din bibliotecă, care fac deja această sarcină.",
+        "templatesLink": "Răsfoiți biblioteca",
+        "featuresTitle": "Funcțiile din spate",
+        "industriesTitle": "Unde este frecvent",
+        "industriesLink": "Toate cazurile",
+        "thread": {
+            "scheduledRun": "Rulare programată",
+            "webhookReceived": "Webhook primit",
+            "approvalTitle": "Aprobare",
+            "approved": "Aprobat"
+        }
+    },
+    "items": {
+        "find-leads": {
+            "crumb": "Găsirea leadurilor",
+            "title": "Coworkerul găsește leaduri cât dormiți.",
+            "lede": "Citește anunțuri de angajare, LinkedIn și CRM-ul în fiecare săptămână, păstrează companiile care seamănă cu cei mai buni clienți ai dumneavoastră și vă predă lista cu motivul fiecăreia.",
+            "metaTitle": "Un Coworker AI care găsește leaduri B2B",
+            "metaDescription": "Un Coworker Rerun citește anunțuri de angajare, LinkedIn și CRM-ul, păstrează companiile potrivite și întreabă înainte să cheltuiască credite sau să scrie.",
+            "coworker": {
+                "name": "Agent de vânzări",
+                "job": "Găsește companii potrivite, în fiecare luni"
+            },
+            "thread": {
+                "trigger": "În fiecare luni la 8:00",
+                "work": "Am citit 120 de anunțuri de angajare pe LinkedIn, am scos cele 14 companii deja în HubSpot și le-am păstrat pe cele 26 care seamănă cu cei mai buni clienți ai dumneavoastră.",
+                "deliverable": {
+                    "title": "Leaduri pentru luni",
+                    "rows": {
+                        "1": "Forma · Head of Sales · angajează 2 account executives",
+                        "2": "Northstar · Director de vânzări · echipă nouă la Paris",
+                        "3": "Arc Labs · VP Sales · angajează 3 SDR",
+                        "4": "Kerio Supply · COO · a atras 4 mil. € în ianuarie"
+                    }
+                },
+                "approval": {
+                    "ask": "Găsirea e-mailurilor de serviciu ale celor 26 de decidenți costă aproximativ 80 de credite. Continui?",
+                    "approve": "Cheltuiți 80 de credite",
+                    "done": "Am găsit 23 de e-mailuri de serviciu, niciunul ghicit. Cele 26 de leaduri sunt în HubSpot, atribuite dumneavoastră."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare luni la 8:00",
+                    "body": "O rutină îl trezește pe propria mașină, cu laptopul închis sau nu. Păstrează fiecare nume într-un tabel, așa că săptămâna viitoare aduce doar nume noi."
+                },
+                "2": {
+                    "title": "LinkedIn, CRM-ul, un tabel",
+                    "body": "Citește anunțuri de angajare și profiluri, scoate companiile cu care vorbiți deja în HubSpot sau Pipedrive și completează tabelul."
+                },
+                "3": {
+                    "title": "O listă ordonată, cu motivele",
+                    "body": "Fiecare companie vine cu persoana căreia să-i scrieți și semnalul din spate: o angajare, un birou nou, o rundă de finanțare."
+                },
+                "4": {
+                    "title": "Dumneavoastră aprobați cheltuiala",
+                    "body": "E-mailurile de serviciu și numerele de telefon sunt date plătite. Arată mai întâi creditele estimate și nu cheltuiește nimic până nu spuneți da."
+                }
+            },
+            "templatesTitle": "Șabloane care vă găsesc următorii clienți",
+            "faq": {
+                "1": {
+                    "question": "Unde găsește leadurile?",
+                    "answer": "În anunțuri de angajare, pagini de companii, rezultate Google și pe LinkedIn, apoi le verifică în propriul CRM. Descrieți o dată cei mai buni clienți sau îl lăsați să citească contractele câștigate, iar el păstrează acel profil în memorie."
+                },
+                "2": {
+                    "question": "Găsirea e-mailurilor și a numerelor de telefon costă în plus?",
+                    "answer": "Da. E-mailurile de serviciu, numerele de telefon și datele despre companii sunt date plătite, facturate în credite Rerun ({creditsPerUsd} de credite pentru 1 $). Înainte să cheltuiască, Coworkerul arată totalul estimat și așteaptă acordul dumneavoastră, cu excepția cazului în care activați Cheltuire fără întrebare."
+                },
+                "3": {
+                    "question": "Am nevoie de LinkedIn Pro?",
+                    "answer": "Nu, găsește leaduri și fără el. LinkedIn Pro, un supliment plătit de {linkedinPrice}/lună per cont, îi permite să caute și să citească LinkedIn din contul dumneavoastră fără să cheltuiască credite, să trimită invitații și mesaje într-un ritm zilnic sigur și să se trezească atunci când cineva răspunde."
+                },
+                "4": {
+                    "question": "Le va scrie singur leadurilor?",
+                    "answer": "Nu fără dumneavoastră. Redactează primul mesaj pentru fiecare lead și întreabă înainte să trimită un e-mail sau o invitație pe LinkedIn. Un alt Coworker poate prelua lista de acolo și se poate ocupa de follow-up-uri."
+                },
+                "5": {
+                    "question": "Îi sare pe cei pe care îi cunoaștem deja?",
+                    "answer": "Da. Verifică HubSpot, Pipedrive sau tabelul înainte să adauge pe cineva și păstrează fiecare companie găsită în baza lui de date, așa că un nume nu revine niciodată de două ori."
+                }
+            }
+        },
+        "track-sales": {
+            "crumb": "Urmărirea vânzărilor",
+            "title": "Coworkerul vă urmărește vânzările în fiecare dimineață.",
+            "lede": "Adună veniturile din Stripe, citește fiecare contract deschis din CRM, actualizează tabelul de venituri și vă anunță doar când se mișcă ceva.",
+            "metaTitle": "Un Coworker AI care urmărește veniturile și pipeline-ul",
+            "metaDescription": "Un Coworker Rerun citește zilnic Stripe și CRM-ul, actualizează tabelul de venituri și vă spune ce contracte au alunecat, înainte să posteze pentru echipă.",
+            "coworker": {
+                "name": "Analist de venituri",
+                "job": "Citește veniturile și pipeline-ul în fiecare zi lucrătoare"
+            },
+            "thread": {
+                "trigger": "În fiecare zi lucrătoare la 8:00",
+                "work": "Am adunat 30 de zile din Stripe: $482k, cu 11% peste luna trecută. Am citit 54 de contracte deschise în HubSpot și am actualizat 3 file din tabelul de venituri.",
+                "deliverable": {
+                    "title": "Ce s-a schimbat de vineri",
+                    "rows": {
+                        "1": "Halden Group · $84,000 · înapoi la Propunere",
+                        "2": "Vessel · $61,500 · de la Închidere la Negociere",
+                        "3": "Petra · $38,000 · de la Propunere la Închidere",
+                        "4": "Churn · 2 conturi anulate, $1,240 MRR"
+                    }
+                },
+                "approval": {
+                    "ask": "Două dintre cele mai mari cinci contracte au alunecat. Le postez în #sales cu un pas următor pentru fiecare responsabil?",
+                    "approve": "Postați în #sales",
+                    "done": "Postat. Voi semnala din nou Halden joi dacă data de închidere nu s-a mișcat."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare zi lucrătoare la 8:00",
+                    "body": "O rutină rulează înainte să deschideți laptopul. Păstrează cifrele fiecărei zile în baza lui de date, ca să poată spune ce s-a schimbat."
+                },
+                "2": {
+                    "title": "Stripe, CRM-ul, tabelul",
+                    "body": "Citește plățile și abonamentele din Stripe, contractele din HubSpot sau Pipedrive și scrie totalurile în Sheets sau Airtable."
+                },
+                "3": {
+                    "title": "Doar ce s-a mișcat",
+                    "body": "Veniturile față de luna trecută, contractele care au alunecat sau au sărit o etapă, conturile pierdute. O zi liniștită rămâne un mesaj scurt."
+                },
+                "4": {
+                    "title": "Dumneavoastră decideți cine află",
+                    "body": "Întreabă înainte să posteze în canalul echipei, să scrie unui agent sau să modifice un contract, iar dumneavoastră alegeți ce pleacă."
+                }
+            },
+            "templatesTitle": "Șabloane care urmăresc veniturile",
+            "faq": {
+                "1": {
+                    "question": "Ce instrumente poate citi?",
+                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable și restul celor peste {connectors} de aplicații. Funcționează și un instrument fără aplicație, dar cu server MCP, iar pe unul fără niciunul îl poate deschide în browserul propriului computer."
+                },
+                "2": {
+                    "question": "Va modifica ceva în CRM-ul meu?",
+                    "answer": "Doar când îi cereți. Implicit doar citește. Când vreți să mute o etapă sau să corecteze o dată de închidere, listează modificările pe un card de aprobare și nu scrie nimic până nu aprobați."
+                },
+                "3": {
+                    "question": "Ce fac dacă o cifră pare greșită?",
+                    "answer": "Fiecare cifră spune de unde vine: plățile Stripe sau contractele numărate. Corectați-o o dată, de exemplu ca să excludă rambursările, iar el păstrează regula în memorie pentru rulările următoare."
+                },
+                "4": {
+                    "question": "Rulează noaptea și în weekend?",
+                    "answer": "Da. Rulează pe propria mașină în Europa, așa că o rutină pornește la timp cu laptopul închis. Stabiliți programul în cuvinte simple, de exemplu în fiecare luni la 7 dimineața."
+                },
+                "5": {
+                    "question": "Cât costă o rulare zilnică?",
+                    "answer": "Rulează pe AI-ul ales de dumneavoastră. Pe abonamentul Claude sau ChatGPT ori pe propria cheie API, o rulare nu costă nimic din partea Rerun. Pe modelele Rerun consumă din credite: Pro include {monthlyCredits} pe lună."
+                }
+            }
+        },
+        "run-ads": {
+            "crumb": "Gestionarea reclamelor",
+            "title": "Coworkerul vă verifică reclamele în fiecare dimineață.",
+            "lede": "Citește cheltuielile și rezultatele de ieri din Meta Ads, le pune lângă vânzările reale și propune ce să opriți și unde să mutați bugetul.",
+            "metaTitle": "Un Coworker AI care vă gestionează bugetul de reclame",
+            "metaDescription": "Un Coworker Rerun citește zilnic cheltuielile pe reclame, le compară cu vânzările reale și propune ce să opriți sau să extindeți. Nimic fără aprobarea dvs.",
+            "coworker": {
+                "name": "Manager de reclame",
+                "job": "Citește zilnic cheltuielile, semnalează ce pierde bani"
+            },
+            "thread": {
+                "trigger": "În fiecare zi la 7:00",
+                "work": "Am citit 38 de seturi de reclame în Meta Ads și 142 de comenzi Shopify. Ieri cheltuielile au fost de $1,920 pentru un randament de 2,4x. Patru seturi de reclame au pierdut bani trei zile la rând.",
+                "deliverable": {
+                    "title": "Reclame de rezolvat azi",
+                    "rows": {
+                        "1": "Pauză · Promoție de primăvară, larg · $312 cheltuiți, 0 vânzări",
+                        "2": "Pauză · Retargeting 30 de zile · randament 0,6x",
+                        "3": "Extindere · Video UGC, lookalike · randament 4,1x",
+                        "4": "Test · 3 hookuri noi redactate pentru câștigător"
+                    }
+                },
+                "approval": {
+                    "ask": "Opresc cele 4 seturi de reclame care pierd și mut $150 pe zi pe videoclipul UGC?",
+                    "approve": "Opriți 4, mutați $150",
+                    "done": "Gata în Meta Ads. Mâine la 7:00 citesc noua distribuție și vă spun cum a mers."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare zi la 7:00",
+                    "body": "O rutină citește ziua de ieri înainte de prima cafea, inclusiv în weekend, și păstrează fiecare zi într-un tabel ca să observe scăderile lente."
+                },
+                "2": {
+                    "title": "Meta Ads, magazinul, un tabel",
+                    "body": "Citește campaniile prin aplicația Meta Ads și comenzile din Shopify sau Stripe. Alte platforme de reclame le deschide în propriul browser."
+                },
+                "3": {
+                    "title": "Pauză, extindere sau test",
+                    "body": "Fiecare set de reclame primește un verdict cu cifrele din spate, iar câștigătorii primesc hookuri și briefuri noi pentru următoarele materiale creative."
+                },
+                "4": {
+                    "title": "Aprobați fiecare modificare",
+                    "body": "Oprirea unei reclame sau mutarea bugetului este decizia dumneavoastră. Listează fiecare modificare cu suma ei și așteaptă acordul dumneavoastră."
+                }
+            },
+            "templatesTitle": "Șabloane care vă gestionează achiziția plătită",
+            "faq": {
+                "1": {
+                    "question": "Pe ce platforme de reclame lucrează?",
+                    "answer": "Meta Ads prin aplicația sa, pentru campaniile Facebook și Instagram. Pentru reclamele Google, LinkedIn sau TikTok folosește browserul propriului computer: vă conectați o dată când vă cere, iar el lucrează în managerul de reclame ca o persoană."
+                },
+                "2": {
+                    "question": "Îmi poate schimba bugetele fără să întrebe?",
+                    "answer": "Nu. Citește și propune. Oprirea unui set de reclame, schimbarea unui buget sau lansarea unei reclame vă ajung pe un card de aprobare, cu sumele, și nimic nu se mișcă până nu dați clic pe Aprobați."
+                },
+                "3": {
+                    "question": "Cum știe dacă o reclamă aduce cu adevărat bani?",
+                    "answer": "Citește comenzile din Shopify sau Stripe alături de cifrele platformei, așa că vedeți ce ați cheltuit față de ce a intrat, nu doar ce numără managerul de reclame."
+                },
+                "4": {
+                    "question": "Poate scrie următoarele reclame?",
+                    "answer": "Da. Redactează hookuri, texte și briefuri pentru următoarele materiale creative pornind de la ce funcționează deja, în tonul păstrat în Brain. Fiecare ciornă așteaptă acordul dumneavoastră înainte să plece undeva."
+                },
+                "5": {
+                    "question": "Poate analiza reclamele concurenților?",
+                    "answer": "Conectați o aplicație de cercetare precum Brandsearch sau TrendTrack și va citi reclamele pe care concurenții le rulează pe Meta și TikTok, apoi vă aduce unghiurile care merită testate."
+                }
+            }
+        },
+        "watch-competitors": {
+            "crumb": "Urmărirea concurenților",
+            "title": "Coworkerul vă urmărește concurenții în fiecare zi.",
+            "lede": "Reverifică paginile lor de prețuri, lansările, postările și pozițiile în căutări și vă spune chiar în ziua în care se schimbă ceva important pentru afacerea dumneavoastră.",
+            "metaTitle": "Un Coworker AI care vă urmărește concurenții",
+            "metaDescription": "Un Coworker Rerun reverifică zilnic prețurile, lansările, postările și pozițiile concurenților și vă scrie doar când s-a schimbat ceva important.",
+            "coworker": {
+                "name": "Analist de piață",
+                "job": "Urmărește 3 concurenți, scrie doar la schimbări"
+            },
+            "thread": {
+                "trigger": "În fiecare zi la 8:00",
+                "work": "Am reverificat 3 pagini de prețuri, am citit 18 postări noi pe LinkedIn și X și am comparat 212 diferențe de cuvinte cheie. O singură schimbare merită timpul dumneavoastră.",
+                "deliverable": {
+                    "title": "Concurenții săptămâna aceasta",
+                    "rows": {
+                        "1": "Northstar · planul de bază de la $79 la $59, nivel gratuit adăugat",
+                        "2": "Cobalt · a lansat un director de integrări",
+                        "3": "Tenley · nimic nou, prețuri neschimbate",
+                        "4": "Diferență · 14 cuvinte cheie unde ei apar, iar dumneavoastră nu"
+                    }
+                },
+                "approval": {
+                    "ask": "Northstar are acum un preț cu $20 sub al dumneavoastră. Redactez un răspuns pentru pagina de prețuri și o notă pentru vânzări?",
+                    "approve": "Redactați ambele",
+                    "done": "Ambele ciorne sunt în Notion, de citit. Continui să verific Northstar în fiecare zi."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare zi la 8:00",
+                    "body": "O rutină reverifică fiecare concurent și compară ce vede cu ce a păstrat data trecută, așa că ajung la dumneavoastră doar schimbările."
+                },
+                "2": {
+                    "title": "Site-ul, rețelele, căutările",
+                    "body": "Le citește paginile de pe web, postările de pe LinkedIn și X și pozițiile prin date SEO sau o aplicație precum Semrush."
+                },
+                "3": {
+                    "title": "Doar schimbări reale",
+                    "body": "Modificări de preț, lansări, pagini noi și cuvintele cheie pe care le câștigă, fiecare cu linkul și data la care a văzut-o."
+                },
+                "4": {
+                    "title": "Dumneavoastră alegeți răspunsul",
+                    "body": "Propune răspunsul, o pagină de actualizat sau o notă pentru vânzări și întreabă înainte să posteze sau să schimbe ceva."
+                }
+            },
+            "templatesTitle": "Șabloane care vă supraveghează piața",
+            "faq": {
+                "1": {
+                    "question": "Ce poate urmări?",
+                    "answer": "Paginile lor publice (prețuri, produs, changelog, cariere), postările pe LinkedIn, X, Instagram sau YouTube, recenziile și poziția pe Google. Îi numiți o dată, iar el păstrează lista în memorie."
+                },
+                "2": {
+                    "question": "Cum știe ce s-a schimbat?",
+                    "answer": "Salvează ce a văzut la fiecare verificare în baza lui de date și compară următoarea verificare cu ea. Fiecare rulare programată pornește de la zero, așa că acel tabel este memoria lui."
+                },
+                "3": {
+                    "question": "Folosește date plătite?",
+                    "answer": "Pozițiile, volumele de căutare, backlinkurile și profilurile sociale publice sunt date plătite, facturate în credite Rerun, iar el arată costul estimat înainte să cheltuiască. Citirea site-ului lor nu necesită date plătite."
+                },
+                "4": {
+                    "question": "Îmi spune imediat când se mișcă un preț?",
+                    "answer": "Da. Verificați paginile de prețuri în fiecare oră și restul o dată pe săptămână, fiecare cu propria rutină. Vă trimite o notificare sau un mesaj pe Slack doar când o rulare găsește o schimbare."
+                },
+                "5": {
+                    "question": "Dar site-urile care blochează roboții?",
+                    "answer": "Are propriul computer, cu browser, așa că deschide o pagină ca o persoană. Când o pagină cere conectare sau un captcha, vă predă browserul pentru acel pas."
+                }
+            }
+        },
+        "create-content": {
+            "crumb": "Crearea de conținut",
+            "title": "Coworkerul vă scrie următorul articol marți.",
+            "lede": "Vă citește Search Console, găsește interogarea pe care sunteți cel mai aproape să o câștigați, studiază paginile care se poziționează și redactează articolul în tonul dumneavoastră.",
+            "metaTitle": "Un Coworker AI care scrie conținut SEO",
+            "metaDescription": "Un Coworker Rerun găsește interogarea cea mai aproape de câștig, studiază paginile de top și redactează în tonul dumneavoastră. Publică după aprobare.",
+            "coworker": {
+                "name": "Marketer de conținut",
+                "job": "Scrie un articol pe săptămână din datele de căutare"
+            },
+            "thread": {
+                "trigger": "În fiecare marți la 10:00",
+                "work": "Am citit 1.204 interogări în Search Console și primele 3 rezultate pentru cea mai apropiată. Am rescris articolul existent în loc să încep unul care s-ar poziționa în urma lui.",
+                "deliverable": {
+                    "title": "Articolul săptămânii",
+                    "rows": {
+                        "1": "Cuvânt cheie · orchestrare de agenți · poziția 11",
+                        "2": "Volum · 2.400 de căutări pe lună",
+                        "3": "Ciornă · 1.850 de cuvinte despre 3 întrebări la care răspunde prima pagină",
+                        "4": "Linkuri · 4 linkuri interne, 2 surse citate"
+                    }
+                },
+                "approval": {
+                    "ask": "Varianta rescrisă e salvată ca ciornă în WordPress. O public acum la același URL?",
+                    "approve": "Publicați varianta rescrisă",
+                    "done": "Publicat. Marțea viitoare îi verific poziția înainte să aleg următorul cuvânt cheie."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare marți la 10:00",
+                    "body": "O rutină alege subiectul săptămânii din datele de căutare, nu la întâmplare. Sau cereți în chat un articol pe propria temă."
+                },
+                "2": {
+                    "title": "Date de căutare, documente, CMS-ul",
+                    "body": "Citește Google Search Console, deschide paginile care se poziționează, folosește notițele din Notion sau Drive și redactează în WordPress."
+                },
+                "3": {
+                    "title": "O ciornă cu vocea dumneavoastră",
+                    "body": "Oferta și tonul dumneavoastră stau în Brain, așa că ciorna sună ca dumneavoastră, cu surse și linkuri interne."
+                },
+                "4": {
+                    "title": "Dumneavoastră publicați",
+                    "body": "Ciorna așteaptă în CMS. Publică un articol nou sau actualizează unul existent doar după ce aprobați."
+                }
+            },
+            "templatesTitle": "Șabloane care vă scriu și vă planifică conținutul",
+            "faq": {
+                "1": {
+                    "question": "De unde ia subiectele?",
+                    "answer": "Din interogările din Google Search Console, din datele despre cuvinte cheie și din ce publică concurenții, sau din subiectul pe care i-l dați. Implicit alege interogarea pe care sunteți cel mai aproape să o câștigați."
+                },
+                "2": {
+                    "question": "Va suna ca noi?",
+                    "answer": "Scrie pornind de la Brain: oferta, piața și tonul dumneavoastră, scrise o dată și folosite de fiecare Coworker. Corectați o ciornă și păstrează corectura în memorie sau propune să o transforme într-un skill."
+                },
+                "3": {
+                    "question": "În ce CMS poate publica?",
+                    "answer": "WordPress, Webflow, Contentful, Sanity, Strapi și Notion, prin aplicațiile lor. Pentru un site fără aplicație, lucrează în editorul dumneavoastră din browserul propriului computer."
+                },
+                "4": {
+                    "question": "Datele despre cuvinte cheie costă credite?",
+                    "answer": "Propriile date din Search Console nu costă nimic odată conectate. Volumele de căutare, ideile de cuvinte cheie și backlinkurile sunt date plătite, facturate în credite Rerun, iar el întreabă înainte să cheltuiască."
+                },
+                "5": {
+                    "question": "Poate transforma articolul în postări?",
+                    "answer": "Da. Predă articolul Coworkerului de social media, care îl transformă într-o postare LinkedIn și un carusel Instagram, fiecare așteptând acordul dumneavoastră."
+                }
+            }
+        },
+        "post-on-social": {
+            "crumb": "Postări pe social media",
+            "title": "Coworkerul postează pe social media în fiecare dimineață.",
+            "lede": "Transformă articolele, lansările și noutățile într-o postare pentru fiecare rețea, publică după ce aprobați și răspunde la comentariile care apar.",
+            "metaTitle": "Un Coworker AI care postează pe social media",
+            "metaDescription": "Un Coworker Rerun scrie din articole câte o postare per rețea, publică pe LinkedIn, Instagram și Facebook după aprobare și răspunde la comentarii.",
+            "coworker": {
+                "name": "Community manager",
+                "job": "Postează zilnic, răspunde la comentarii"
+            },
+            "thread": {
+                "trigger": "În fiecare zi lucrătoare la 9:00",
+                "work": "Am citit articolul săptămânii și 41 de comentarii noi. Am redactat o postare LinkedIn, un carusel de 5 slide-uri pentru Instagram și răspunsuri la 12 comentarii.",
+                "deliverable": {
+                    "title": "Postările de azi",
+                    "rows": {
+                        "1": "LinkedIn · 9:30 · începe cu cele 20 de tichete pe care le repetă toată lumea",
+                        "2": "Instagram · 12:00 · 5 slide-uri, câte o idee pe fiecare",
+                        "3": "Facebook · 17:00 · versiunea scurtă, cu linkul",
+                        "4": "Comentarii · 12 răspunsuri redactate, 2 pentru dumneavoastră"
+                    }
+                },
+                "approval": {
+                    "ask": "Public cele 3 postări la acele ore și trimit cele 12 răspunsuri?",
+                    "approve": "Publicați și răspundeți",
+                    "done": "Totul e pregătit. Mâine dimineață citesc reacțiile și vă spun ce postare a funcționat."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare zi lucrătoare la 9:00",
+                    "body": "O rutină pregătește postările zilei. Pornește și când un alt Coworker îi predă un articol nou de distribuit."
+                },
+                "2": {
+                    "title": "LinkedIn, Instagram, Facebook",
+                    "body": "Publică și răspunde la comentarii prin aplicația fiecărei rețele, iar pentru celelalte programează prin Buffer."
+                },
+                "3": {
+                    "title": "O postare per rețea",
+                    "body": "O idee adaptată fiecărui public: o postare, un carusel, o versiune scurtă, în tonul păstrat în Brain."
+                },
+                "4": {
+                    "title": "Dați startul",
+                    "body": "Nimic nu pleacă înainte să aprobați, cu textul, elementul vizual și ora. Și răspunsurile la comentarii vă așteaptă."
+                }
+            },
+            "templatesTitle": "Șabloane care vă gestionează social media",
+            "faq": {
+                "1": {
+                    "question": "Pe ce rețele poate posta?",
+                    "answer": "LinkedIn, Instagram, pagini Facebook și YouTube prin aplicațiile lor, iar celelalte printr-un instrument de programare precum Buffer. Citește și X și știrile ca să găsească subiecte care merită postate."
+                },
+                "2": {
+                    "question": "Postează fără mine?",
+                    "answer": "Nu, decât dacă îi cereți. Fiecare postare așteaptă pe un card de aprobare cu textul, elementul vizual și ora. Puteți spune ce răspunsuri poate trimite singur, iar el păstrează regula în memorie."
+                },
+                "3": {
+                    "question": "Poate răspunde la comentarii și mesaje?",
+                    "answer": "Da: comentarii pe LinkedIn, Facebook și Instagram, plus mesaje directe pe Instagram. Redactează în tonul dumneavoastră și vă lasă cazurile delicate."
+                },
+                "4": {
+                    "question": "De unde vin ideile?",
+                    "answer": "Din articolele, lansările și poveștile clienților, din Brain și din ce a stârnit reacții la public înainte. Coworkerul de conținut îi poate preda fiecare articol nou imediat ce e publicat."
+                },
+                "5": {
+                    "question": "Am nevoie de LinkedIn Pro ca să postez?",
+                    "answer": "Nu. Postările și comentariile trec prin aplicația LinkedIn, fără cost suplimentar. LinkedIn Pro, un supliment plătit de {linkedinPrice}/lună per cont, este pentru prospectare: căutare de profiluri, trimitere de invitații și mesaje."
+                }
+            }
+        },
+        "reply-to-customers": {
+            "crumb": "Răspunsuri pentru clienți",
+            "title": "Coworkerul răspunde clienților în câteva minute.",
+            "lede": "Sosește un mesaj pe WhatsApp sau un e-mail: citește comanda, verifică politicile și răspunde în tonul dumneavoastră. Cazurile dificile ajung la dumneavoastră.",
+            "metaTitle": "Un Coworker AI care răspunde clienților",
+            "metaDescription": "Un Coworker Rerun răspunde clienților pe WhatsApp și e-mail din comenzi și documentație, în tonul dvs., și întreabă înainte să ramburseze sau să promită.",
+            "coworker": {
+                "name": "Asistență clienți",
+                "job": "Răspunde pe WhatsApp și e-mail din documentație"
+            },
+            "thread": {
+                "trigger": "Sosește un mesaj pe WhatsApp",
+                "work": "Am citit mesajul Clarei, am găsit comanda #1042 în Shopify și politica de retur în Notion. Este ziua 12 din 30, deci returul este permis.",
+                "deliverable": {
+                    "title": "Răspuns redactat",
+                    "rows": {
+                        "1": "Clara Mendes · comanda #1042 · vrea să returneze o geacă",
+                        "2": "Politică · 30 de zile, nepurtat, etichetă de retur gratuită",
+                        "3": "Răspuns · retur acceptat, etichetă atașată",
+                        "4": "Rambursare · $129 după scanarea coletului"
+                    }
+                },
+                "approval": {
+                    "ask": "Îi trimit Clarei răspunsul cu eticheta de retur și notez returul pe comandă în Shopify?",
+                    "approve": "Trimiteți răspunsul",
+                    "done": "Trimis pe WhatsApp. O anunț pe Clara când pleacă rambursarea."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Un mesaj îl trezește",
+                    "body": "Cu WhatsApp Pro, un mesaj nou pornește imediat o rulare. Pentru e-mail, o rutină parcurge inboxul de suport cât de des stabiliți."
+                },
+                "2": {
+                    "title": "Inboxul, comenzile, documentația",
+                    "body": "Citește conversația, găsește comanda în Shopify sau clientul în Stripe și verifică documentația de ajutor din Notion."
+                },
+                "3": {
+                    "title": "Răspuns în tonul dumneavoastră",
+                    "body": "Construit din politicile dumneavoastră și din răspunsurile trimise înainte, cu ce a verificat afișat sub ciornă."
+                },
+                "4": {
+                    "title": "Aprobați ce pleacă",
+                    "body": "Întreabă înainte să trimită, să ramburseze sau să promită ceva. O dispută sau o întrebare juridică rămâne la dumneavoastră."
+                }
+            },
+            "templatesTitle": "Șabloane care au grijă de clienți",
+            "faq": {
+                "1": {
+                    "question": "Poate răspunde pe WhatsApp?",
+                    "answer": "Da, cu WhatsApp Pro, un supliment plătit de {whatsappPrice}/lună per număr. Se conectează la numărul dumneavoastră ca dispozitiv asociat, așa cum face WhatsApp Web, răspunde cu text, fișiere și mesaje vocale și nu scrie niciodată unor necunoscuți."
+                },
+                "2": {
+                    "question": "Funcționează cu instrumentele mele de suport?",
+                    "answer": "Răspunde din Gmail sau Outlook și din WhatsApp și citește conversațiile din Intercom sau Freshdesk prin aplicațiile lor. Comenzile vin din Shopify, clienții și plățile din Stripe."
+                },
+                "3": {
+                    "question": "Va inventa lucruri?",
+                    "answer": "Răspunde din documentația de ajutor, din politicile dumneavoastră și din ce ați răspuns înainte și arată ce a verificat. Când răspunsul nu e acolo, vă întreabă în loc să ghicească."
+                },
+                "4": {
+                    "question": "Poate rambursa un client?",
+                    "answer": "Poate pregăti o rambursare în Stripe sau Shopify, dar banii care pleacă din cont sunt decizia dumneavoastră: întreabă mai întâi, cu suma și comanda, și nu face nimic până nu aprobați."
+                },
+                "5": {
+                    "question": "Răspunde și noaptea?",
+                    "answer": "Da. Rulează pe propria mașină, așa că un mesaj WhatsApp la 2 noaptea primește o rulare la 2 noaptea. Un răspuns care are nevoie de acordul dumneavoastră așteaptă în inbox și pe telefon."
+                }
+            }
+        },
+        "triage-inbox": {
+            "crumb": "Sortarea inboxului",
+            "title": "Coworkerul vă golește inboxul înainte să vă treziți.",
+            "lede": "Citește e-mailurile din timpul nopții, etichetează fiecare conversație, redactează răspunsurile pe care le poate da și vă lasă cele care cer judecata dumneavoastră.",
+            "metaTitle": "Un Coworker AI care vă sortează inboxul de e-mail",
+            "metaDescription": "Un Coworker Rerun citește Gmail sau Outlook dimineața, etichetează conversațiile, arhivează facturile și redactează răspunsuri. Nu trimite nimic neaprobat.",
+            "coworker": {
+                "name": "Asistent executiv",
+                "job": "Vă sortează inboxul în fiecare dimineață"
+            },
+            "thread": {
+                "trigger": "În fiecare zi lucrătoare la 7:00",
+                "work": "Am citit 86 de e-mailuri noi. Am etichetat 61 de newslettere și chitanțe, am arhivat 9 facturi în Drive și am redactat 14 răspunsuri pe baza a ce ați spus înainte.",
+                "deliverable": {
+                    "title": "Inboxul de azi-dimineață",
+                    "rows": {
+                        "1": "Răspunsuri · 14 redactate, gata de trimis",
+                        "2": "Facturi · 9 arhivate în Drive, Facturi 2026",
+                        "3": "Întâlnire · Lena Haas propune joi la 3:00, sunteți liber",
+                        "4": "Vă așteaptă · întrebare despre contract de la Halden Group"
+                    }
+                },
+                "approval": {
+                    "ask": "Trimit cele 14 răspunsuri pregătite și accept întâlnirea cu Lena de joi la 3:00?",
+                    "approve": "Trimiteți 14, acceptați 1",
+                    "done": "Trimise și programată. Întrebarea Halden despre contract vă așteaptă sus."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare zi lucrătoare la 7:00",
+                    "body": "O rutină citește ce a sosit peste noapte. Adăugați o a doua rulare după prânz dacă inboxul dumneavoastră o cere."
+                },
+                "2": {
+                    "title": "Gmail, Calendar, Drive",
+                    "body": "Lucrează în Gmail sau Outlook, verifică calendarul înainte să propună o oră și pune atașamentele în Drive."
+                },
+                "3": {
+                    "title": "Etichetat, redactat, arhivat",
+                    "body": "Fiecare conversație primește o etichetă, răspunsurile sunt redactate pornind de la cele anterioare, iar chitanțele ajung unde le țineți."
+                },
+                "4": {
+                    "title": "Trimiteți sau săriți",
+                    "body": "Ciornele rămân ciorne până le aprobați. Ce cere decizia dumneavoastră vine ca o listă scurtă, cu urgențele primele."
+                }
+            },
+            "templatesTitle": "Șabloane care vă gestionează e-mailul",
+            "faq": {
+                "1": {
+                    "question": "Funcționează cu Gmail și Outlook?",
+                    "answer": "Cu amândouă, prin aplicațiile lor, și cu orice altă căsuță prin IMAP și SMTP. Poate gestiona mai multe conturi, fiecare cu eticheta sa, și spune mereu din care acționează."
+                },
+                "2": {
+                    "question": "Va trimite e-mailuri singur?",
+                    "answer": "Nu. Redactează. Trimiterea, acceptarea unei întâlniri sau ștergerea unei conversații vă parvin într-un singur card de aprobare, cu fiecare e-mail listat, iar dumneavoastră le aprobați unul câte unul sau pe toate deodată."
+                },
+                "3": {
+                    "question": "Cum învață regulile mele?",
+                    "answer": "Spuneți-i o singură dată, de exemplu „chitanțele merg în Drive, newsletterele se arhivează”, și păstrează regula în memorie. O procedură pe care o repetați poate deveni un skill pe care îl urmează în fiecare dimineață."
+                },
+                "4": {
+                    "question": "Cine îmi citește e-mailurile?",
+                    "answer": "Coworkerul dumneavoastră, pe mașina proprie a spațiului de lucru, unde rămân datele de acces ale căsuței. Textul ajunge la AI-ul pe care îl alegeți: abonamentul Claude sau ChatGPT, propria cheie sau modelele Rerun."
+                },
+                "5": {
+                    "question": "Pot să mă ocup de el de pe telefon?",
+                    "answer": "Da. Cardul de aprobare ajunge în inboxul aplicațiilor pentru iPhone și Android, unde îl aprobați sau îl săriți dintr-o atingere."
+                }
+            }
+        },
+        "prepare-meetings": {
+            "crumb": "Pregătirea întâlnirilor",
+            "title": "Coworkerul vă pregătește fiecare întâlnire.",
+            "lede": "În fiecare dimineață citește calendarul, află cu cine vă întâlniți, compania lor și ultimele e-mailuri, apoi vă scrie un rezumat scurt pentru fiecare apel.",
+            "metaTitle": "Un coworker AI care vă pregătește întâlnirile",
+            "metaDescription": "Un coworker Rerun vă citește calendarul dimineața și scrie un rezumat despre fiecare persoană: cine este, ce v-ați spus ultima dată, unde a ajuns afacerea.",
+            "coworker": {
+                "name": "Asistent de vânzări",
+                "job": "Scrie un rezumat pentru fiecare apel al zilei"
+            },
+            "thread": {
+                "trigger": "În fiecare zi lucrătoare la 7:30",
+                "work": "Am găsit 4 întâlniri externe azi. Am citit 23 de e-mailuri anterioare, cele 2 oportunități deschise din HubSpot și profilurile LinkedIn a 6 participanți.",
+                "deliverable": {
+                    "title": "Rezumat · Halden Group, 2:00",
+                    "rows": {
+                        "1": "Anna Berg · Head of Ops · venită în martie",
+                        "2": "Oportunitate · 84.000 $ · revenită la Ofertă vineri",
+                        "3": "Ultimul e-mail · a cerut un SLA personalizat",
+                        "4": "De întrebat · cine mai aprobă bugetul?"
+                    }
+                },
+                "approval": {
+                    "ask": "Îi trimit Annei agenda și ciorna de SLA înainte de apel?",
+                    "approve": "Trimiteți agenda",
+                    "done": "Trimis. După apel, spuneți-mi cum a mers și actualizez oportunitatea în HubSpot."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare zi lucrătoare la 7:30",
+                    "body": "O rutină citește calendarul zilei. Pentru un apel programat acum o oră, cereți-i pur și simplu rezumatul în chat."
+                },
+                "2": {
+                    "title": "Calendar, e-mail, CRM, LinkedIn",
+                    "body": "Citește calendarul, e-mailurile anterioare cu fiecare participant, oportunitatea din CRM și profilul lor public."
+                },
+                "3": {
+                    "title": "Un rezumat scurt pentru fiecare apel",
+                    "body": "Cine sunt, ce v-ați spus ultima dată, unde a ajuns afacerea și cele două întrebări care merită puse."
+                },
+                "4": {
+                    "title": "Aprobați ce pleacă",
+                    "body": "O agendă, un follow-up sau o actualizare în CRM după apel: le redactează și vă întreabă înainte să trimită sau să salveze."
+                }
+            },
+            "templatesTitle": "Șabloane care vă pregătesc apelurile",
+            "faq": {
+                "1": {
+                    "question": "De unde află informații despre oameni?",
+                    "answer": "Din e-mail, calendar și CRM, apoi din surse publice: site-ul companiei, știri și LinkedIn. Profilurile LinkedIn vin din date plătite sau din propriul cont, cu LinkedIn Pro."
+                },
+                "2": {
+                    "question": "Poate citi notițele mele de la întâlniri?",
+                    "answer": "Da. Conectați Granola, Fathom sau Fireflies și citește notițele ultimului apel, apoi redactează follow-up-ul și actualizarea din CRM după următorul."
+                },
+                "3": {
+                    "question": "Cu ce calendare funcționează?",
+                    "answer": "Google Calendar și Outlook prin aplicațiile lor, plus Calendly sau Cal.com, ca să vadă ce s-a rezervat și ce a scris persoana la rezervare."
+                },
+                "4": {
+                    "question": "Pot citi rezumatul pe telefon?",
+                    "answer": "Da. Rezumatul ajunge în conversația coworkerului, pe care o deschideți în aplicația pentru iPhone sau Android în drum spre întâlnire. Îl poate publica și în Slack."
+                },
+                "5": {
+                    "question": "Un rezumat costă credite?",
+                    "answer": "Citirea propriilor aplicații nu folosește date plătite. Căutarea unei persoane sau a unei companii în date plătite se facturează în credite Rerun, iar costul estimat apare înainte de cheltuială."
+                }
+            }
+        },
+        "track-orders": {
+            "crumb": "Urmărirea comenzilor",
+            "title": "Coworkerul vede comenzile întârziate înaintea clienților.",
+            "lede": "În fiecare dimineață verifică comenzile deschise și urmărirea lor, găsește coletele blocate și anunță clienții înainte să întrebe.",
+            "metaTitle": "Un coworker AI care vă urmărește comenzile Shopify",
+            "metaDescription": "Un coworker Rerun verifică zilnic fiecare comandă Shopify deschisă, găsește coletele întârziate și adresele greșite și redactează mesajele spre aprobare.",
+            "coworker": {
+                "name": "Manager de comenzi",
+                "job": "Verifică dimineața fiecare comandă deschisă"
+            },
+            "thread": {
+                "trigger": "În fiecare zi la 8:00",
+                "work": "Am verificat 312 comenzi deschise în Shopify și urmărirea lor. 9 sunt întârziate, 3 au adresa greșită și 2 comenzi cu plata ramburs nu sunt confirmate.",
+                "deliverable": {
+                    "title": "Comenzi care cer acțiune",
+                    "rows": {
+                        "1": "#4821 · Lyon · 6 zile în tranzit, colet blocat",
+                        "2": "#4830 · Berlin · adresa nu are număr de stradă",
+                        "3": "#4836 · Madrid · ramburs, neconfirmată",
+                        "4": "Încă 8 întârziate · mesaj redactat pentru fiecare"
+                    }
+                },
+                "approval": {
+                    "ask": "Le trimit celor 9 clienți cu întârzieri o scurtă actualizare cu noua dată de livrare?",
+                    "approve": "Trimiteți cele 9 actualizări",
+                    "done": "Trimis. Mâine le verific din nou pe cele 9 și vă spun care încă nu s-au mișcat."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "În fiecare zi la 8:00",
+                    "body": "O rutină verifică fiecare comandă deschisă. Îndreptați spre ea un webhook Shopify și va verifica și fiecare comandă nouă, pe măsură ce sosește."
+                },
+                "2": {
+                    "title": "Shopify, e-mail, WhatsApp",
+                    "body": "Citește comenzile și clienții din Shopify, deschide paginile de urmărire în propriul browser și scrie din Gmail sau WhatsApp."
+                },
+                "3": {
+                    "title": "Comenzile care vă cer atenția",
+                    "body": "Întârziate, blocate, cu adresă greșită, neconfirmate: fiecare comandă cu pasul următor și mesajul pentru client gata."
+                },
+                "4": {
+                    "title": "Aprobați mesajele",
+                    "body": "Trimite actualizări, anulează sau rambursează doar după ce spuneți da, cu fiecare comandă listată în card."
+                }
+            },
+            "templatesTitle": "Șabloane care țin comenzile în mișcare",
+            "faq": {
+                "1": {
+                    "question": "Cu ce magazine funcționează?",
+                    "answer": "Cu Shopify prin aplicația sa, dar și cu Wix sau Square. Pentru alt back office, se conectează o dată în browserul propriului calculator și lucrează acolo ca un om."
+                },
+                "2": {
+                    "question": "Cum vede unde se află un colet?",
+                    "answer": "Din numerele de urmărire ale comenzilor: deschide pagina de urmărire a curierului în propriul browser și notează ultima scanare în baza sa de date, ca rularea de mâine să știe ce s-a mișcat."
+                },
+                "3": {
+                    "question": "Poate scrie clienților pe WhatsApp?",
+                    "answer": "Da, cu WhatsApp Pro, o extensie plătită de {whatsappPrice}/lună pe număr. Scrie de pe numărul dumneavoastră, cu text, fișiere și mesaje vocale, iar răspunsul unui client îl trezește. E-mailul funcționează și fără."
+                },
+                "4": {
+                    "question": "Poate verifica comenzile pe măsură ce sosesc?",
+                    "answer": "Da. Adăugați coworkerului un declanșator webhook și lipiți URL-ul acestuia în setările de webhook din Shopify: fiecare comandă nouă sau actualizare de expediere pornește o rulare cu comanda atașată."
+                },
+                "5": {
+                    "question": "Va anula sau rambursa comenzi?",
+                    "answer": "Doar după aprobarea dumneavoastră. Pregătește anularea sau rambursarea cu suma și motivul, iar în Shopify nu se schimbă nimic până nu apăsați Aprobați."
+                }
+            }
+        },
+        "chase-invoices": {
+            "crumb": "Urmărirea facturilor",
+            "title": "Coworkerul cere plata facturilor din prima zi de întârziere.",
+            "lede": "Când o factură depășește scadența, scrie o reamintire politicoasă, revine în ritmul stabilit de dumneavoastră și potrivește fiecare plată primită.",
+            "metaTitle": "Un coworker AI care urmărește facturile restante",
+            "metaDescription": "Un coworker Rerun revine la fiecare factură restantă, în tonul și ritmul dumneavoastră, și potrivește plățile primite. Fiecare reamintire așteaptă acordul.",
+            "coworker": {
+                "name": "Recuperator facturi",
+                "job": "Revine la facturile restante, potrivește plățile"
+            },
+            "thread": {
+                "trigger": "Factură restantă în Stripe",
+                "work": "Factura #1057 către Northwind, de 2.400 $, are 7 zile întârziere. Nicio plată în Stripe și niciun răspuns la prima reamintire în Gmail.",
+                "deliverable": {
+                    "title": "Restante săptămâna aceasta",
+                    "rows": {
+                        "1": "Northwind · #1057 · 2.400 $ · 7 zile întârziere",
+                        "2": "Acme · #1042 · 1.150 $ · card expirat",
+                        "3": "Halden Group · #1061 · plătit cu 120 $ mai puțin, comision bancar",
+                        "4": "Petra · #1066 · plătit azi, chitanță trimisă"
+                    }
+                },
+                "approval": {
+                    "ask": "Îi trimit lui Northwind o a doua reamintire cu linkul de plată, cu echipa lor de contabilitate în copie?",
+                    "approve": "Trimiteți reamintirea",
+                    "done": "Trimis. Dacă nu vine nimic până marți, o pregătesc pe a treia."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Din ziua în care o factură întârzie",
+                    "body": "Un webhook Stripe îl trezește când o factură devine restantă. Pentru QuickBooks sau un tabel, o rutină verifică în fiecare dimineață."
+                },
+                "2": {
+                    "title": "Stripe, contabilitate, e-mail",
+                    "body": "Citește facturile din Stripe sau QuickBooks, plățile din aplicația băncii și conversația cu fiecare client din Gmail."
+                },
+                "3": {
+                    "title": "O reamintire per factură",
+                    "body": "Politicos la început, mai ferm apoi, cu suma, scadența și linkul de plată. Plățile primite sunt potrivite."
+                },
+                "4": {
+                    "title": "Aprobați fiecare reamintire",
+                    "body": "Nimic nu ajunge la un client fără acordul dumneavoastră. O dispută sau o plată parțială vă parvine cu toate faptele."
+                }
+            },
+            "templatesTitle": "Șabloane care vă aduc banii",
+            "faq": {
+                "1": {
+                    "question": "Cu ce instrumente de facturare funcționează?",
+                    "answer": "Stripe, QuickBooks și PayPal prin aplicațiile lor, sau un tabel ori Airtable, dacă acolo vă țineți facturile. Plățile sunt potrivite cu Stripe, Mercury, GoCardless sau un export bancar."
+                },
+                "2": {
+                    "question": "Cum știe că o factură e restantă?",
+                    "answer": "Lipiți URL-ul de webhook al coworkerului în Stripe și o factură restantă pornește imediat o rulare, cu factura atașată. Fără webhook, o rutină vă verifică facturile în fiecare dimineață."
+                },
+                "3": {
+                    "question": "Îmi va deranja clienții?",
+                    "answer": "Urmează ritmul stabilit de dumneavoastră, de exemplu la 3, 10 și 20 de zile după scadență, în tonul dumneavoastră. Fiecare reamintire așteaptă aprobarea, iar un client care plătește sau răspunde iese din secvență."
+                },
+                "4": {
+                    "question": "Poate potrivi plățile cu facturile?",
+                    "answer": "Da. Citește plățile primite, le potrivește cu facturile deschise după sumă și referință și le semnalează pe cele care nu se potrivesc, de exemplu un transfer cu 120 $ mai mic. Marchează o factură ca plătită după aprobarea dumneavoastră."
+                },
+                "5": {
+                    "question": "Unde ține evidența tuturor acestora?",
+                    "answer": "În propria bază de date, pe mașina spațiului de lucru: fiecare factură, fiecare reamintire trimisă, fiecare plată potrivită. Exportați orice tabel în CSV sau JSON oricând aveți nevoie."
+                }
+            }
+        },
+        "screen-candidates": {
+            "crumb": "Selecția candidaților",
+            "title": "Coworkerul selectează candidații cât lucrați.",
+            "lede": "Citește fiecare aplicație după criteriile postului, o notează și vă dă o listă scurtă, cu motivul din spatele fiecărui nume.",
+            "metaTitle": "Un coworker AI care selectează candidații la angajare",
+            "metaDescription": "Un coworker Rerun citește fiecare aplicație după criteriile dumneavoastră, notează fiecare CV cu dovezi și vă dă o listă scurtă. Dumneavoastră decideți.",
+            "coworker": {
+                "name": "Recrutor",
+                "job": "Citește aplicațiile, face lista scurtă"
+            },
+            "thread": {
+                "trigger": "Lista scurtă pentru postul de Account Executive",
+                "work": "Am citit 64 de aplicații și CV-urile lor din Gmail și Drive și am notat fiecare după cele 5 cerințe obligatorii. 9 le îndeplinesc pe toate cinci, 3 ies în evidență.",
+                "deliverable": {
+                    "title": "Listă scurtă · Account Executive",
+                    "rows": {
+                        "1": "Maya Okafor · 5/5 · 4 ani de vânzări SaaS către IMM-uri",
+                        "2": "Tom Riedel · 5/5 · a depășit ținta 6 trimestre la rând",
+                        "3": "Inès Garnier · 5/5 · vinde în franceză și germană",
+                        "4": "Alți 61 · notați, cu motivul pentru fiecare"
+                    }
+                },
+                "approval": {
+                    "ask": "Îi invit pe primii 3 la un prim apel săptămâna aceasta, în intervalele libere din calendar?",
+                    "approve": "Invitați-i pe cei 3",
+                    "done": "Invitații trimise. Fiecare apel intră în calendar imediat ce aleg un interval."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Când deschideți un post",
+                    "body": "Cereți în chat sau setați o rutină în fiecare vineri pentru aplicațiile săptămânii. Webhookul unui formular o poate porni la fiecare aplicație."
+                },
+                "2": {
+                    "title": "Inbox, fișiere, calendar",
+                    "body": "Citește aplicațiile din Gmail sau din formular, CV-urile din Drive și calendarul, ca să propună intervale pentru interviuri."
+                },
+                "3": {
+                    "title": "O listă scurtă, cu motive",
+                    "body": "Fiecare candidat e notat după criteriile stabilite, cu dovezile din CV, ca să puteți verifica clasamentul."
+                },
+                "4": {
+                    "title": "Decideți cine merge mai departe",
+                    "body": "Redactează invitațiile și refuzurile și nu trimite nimic până nu aprobați. Decizia finală rămâne a dumneavoastră."
+                }
+            },
+            "templatesTitle": "Șabloane care vă ajută să angajați",
+            "faq": {
+                "1": {
+                    "question": "De unde citește aplicațiile?",
+                    "answer": "Din Gmail sau Outlook, dintr-un formular ca Typeform, Tally sau Jotform, ori din fișierele puse în dosarul său sau în Drive. Îndreptați webhookul unui formular spre coworker și fiecare aplicație nouă pornește o rulare."
+                },
+                "2": {
+                    "question": "Decide el cine este angajat?",
+                    "answer": "Nu. Notează fiecare aplicație după criteriile scrise de dumneavoastră și arată dovezile. Invitațiile, refuzurile și decizia finală așteaptă toate aprobarea dumneavoastră."
+                },
+                "3": {
+                    "question": "Cum păstrez o selecție corectă?",
+                    "answer": "Scrieți criteriile postului ca skill: ce este obligatoriu, ce este un plus, ce trebuie ignorat. Aplică aceleași reguli fiecărei aplicații și notează motivul fiecărui punctaj."
+                },
+                "4": {
+                    "question": "Poate și să găsească candidați?",
+                    "answer": "Da. Cu LinkedIn Pro, o extensie plătită de {linkedinPrice}/lună pe cont, caută profiluri și scrie oamenilor din contul dumneavoastră, într-un ritm zilnic sigur. E-mailurile de serviciu vin din date plătite, în credite Rerun, după acordul dumneavoastră."
+                },
+                "5": {
+                    "question": "Unde sunt păstrate datele candidaților?",
+                    "answer": "În baza de date și în dosarul propriu ale coworkerului, pe mașina spațiului de lucru, în Europa. Ștergeți rândurile sau tot tabelul când postul se închide."
+                }
+            }
+        }
+    }
+}

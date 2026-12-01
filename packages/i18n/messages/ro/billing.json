@@ -1,0 +1,1305 @@
+{
+    "credits": "{count, plural, one {# credit} few {# credite} other {# de credite}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/lună",
+            "yearly": "{price}/an"
+        },
+        "yourRenewal": "reînnoirea dvs.",
+        "status": {
+            "ends": "Se încheie pe {date}"
+        },
+        "success": {
+            "done": "Gata",
+            "backOnTitle": "Pro este din nou activ",
+            "backOnBody": "Planul dvs. se reînnoiește pe {date}."
+        },
+        "acceptTerms": "Acceptați mai întâi termenii",
+        "pleaseWait": "Așteptați",
+        "nextInvoice": "Următoarea factură",
+        "overview": {
+            "title": "Facturare",
+            "invoices": "Facturi",
+            "viewAll": "Vedeți tot",
+            "creditUsage": "Consum de credite",
+            "creditsLeft": "{credits} rămase"
+        },
+        "referrals": {
+            "title": "Recomandați unui prieten",
+            "pitch": "Când un prieten se abonează cu linkul dvs., primiți amândoi o lună gratuită.",
+            "linkLabel": "Linkul dvs. de recomandare",
+            "copy": "Copiați",
+            "copied": "Copiat",
+            "capped": "Ați obținut toate cele {cap} luni. Linkul tot le oferă prietenilor o lună.",
+            "freeMonths": "Luni gratuite",
+            "monthsOf": "{earned} din {cap}",
+            "progressLabel": "{earned} din {cap} luni gratuite obținute",
+            "firstPayment": "Aplicate la prima plată",
+            "friends": "Prieteni",
+            "empty": "Prietenii care se înscriu cu linkul dvs. apar aici.",
+            "more": "+{count}",
+            "loadFailed": "Nu am putut încărca recomandările.",
+            "status": {
+                "subscribed": "+1 lună",
+                "trial": "Probă",
+                "signed_up": "Înscris",
+                "canceled": "Anulat"
+            }
+        },
+        "change": {
+            "changeScheduledTitle": "Modificare programată",
+            "changeToSlots": "Treceți la {count, plural, one {<n></n> loc {provider}} few {<n></n> locuri {provider}} other {<n></n> de locuri {provider}}}",
+            "changeAppSlots": "Modificați locurile aplicațiilor",
+            "dueTodayTaxIncluded": "De plată azi, cu taxe incluse",
+            "from": "Din {date}",
+            "until": "Până la {date}",
+            "keepMyPlan": "Păstrez planul",
+            "confirmAndPay": "Confirmați și plătiți",
+            "scheduleFor": "Programați pentru {date}",
+            "nothingToday": "Azi nu se plătește nimic."
+        },
+        "cancelPending": {
+            "endOfPeriod": "sfârșitul perioadei",
+            "resumeFailed": "Nu am putut relua planul"
+        },
+        "card": {
+            "notSaved": "Cardul nu a putut fi salvat"
+        },
+        "pastDue": {
+            "declinedOn": "Plata dvs. de {amount} din {date} a fost refuzată.",
+            "lastDeclined": "Ultima plată a fost refuzată.",
+            "paused": "Spațiul de lucru este suspendat și revine imediat ce plata trece.",
+            "keepRunning": "Plătiți acum ca spațiul de lucru să continue.",
+            "cta": "Actualizați cardul și plătiți"
+        },
+        "invoices": {
+            "loadFailed": "Nu am putut încărca facturile",
+            "title": "Facturi",
+            "empty": "Nicio factură încă.",
+            "status": {
+                "draft": "Ciornă",
+                "open": "Neachitată",
+                "uncollectible": "Irecuperabilă",
+                "void": "Anulată"
+            }
+        },
+        "credit": {
+            "addedTitle": "Credite adăugate",
+            "addedBody": "{count, plural, one {# credit este} few {# credite sunt} other {# de credite sunt}} în spațiul de lucru. Nu expiră niciodată, iar coworkerii dvs. continuă de unde au rămas.",
+            "title": "Cumpărați credite {brand}",
+            "eachPack": "Fiecare pachet adaugă {count, plural, one {# credit} few {# credite} other {# de credite}} pentru {price}, plătit o singură dată. Nu expiră niciodată.",
+            "packs": "{count, plural, one {# pachet} few {# pachete} other {# de pachete}}",
+            "packCredits": "{count, plural, one {# credit} few {# credite} other {# de credite}}, fără expirare",
+            "lessAria": "Un pachet mai puțin",
+            "moreAria": "Un pachet în plus",
+            "dueBeforeTax": "De plată azi, fără taxe",
+            "buy": "Cumpărați credite",
+            "payOnStripe": "Plătiți pe Stripe",
+            "chargedOnce": "Plată unică pe acest card.",
+            "checkoutFootnote": "Plătiți pe o pagină Stripe securizată, apoi reveniți aici."
+        }
+    },
+    "lifetime": {
+        "badge": "Pe viață",
+        "title": "Rerun Lifetime",
+        "subtitle": "Coworkeri nelimitați · plătit o dată, al dvs. pentru totdeauna",
+        "appsDescription": "Superputeri în plus pentru coworkerii dvs., facturate lunar, separat de oferta pe viață.",
+        "overview": {
+            "deal": "Ofertă pe viață",
+            "paidOnce": "Plătit o dată",
+            "apps": "Aplicații",
+            "aiProviders": "Furnizori AI",
+            "machine": "Mașină"
+        },
+        "slots": {
+            "oneOnCheckout": "Un loc la prima plată, adăugați altele imediat după",
+            "oneDuringTrial": "Un loc per aplicație în perioada de probă",
+            "slotLine": "{count, plural, one {# loc {provider}} few {# locuri {provider}} other {# de locuri {provider}}}",
+            "freeThen": "Gratuit timp de {days} zile, apoi {price}",
+            "monthlyBill": "Aplicații, lunar",
+            "billedToday": "Facturat azi pentru restul lunii, apoi lunar împreună cu celelalte locuri.",
+            "freeDuringTrial": "Gratuit până la sfârșitul perioadei de probă, apoi facturat lunar.",
+            "continueToPayment": "Continuați spre plată",
+            "confirm": "Confirmați",
+            "addedTitle": "Locuri adăugate",
+            "addedBody": "Conectați un cont în aplicație pentru a le pune la treabă.",
+            "scheduledBody": "Locurile returnate rămân utilizabile până la {date}, apoi dispar de pe factură."
+        }
+    },
+    "apps": {
+        "title": "Aplicații",
+        "description": "Superputeri în plus pentru coworkerii dvs., pe aceeași factură cu planul.",
+        "unit": {
+            "monthly": "/lună",
+            "yearly": "/an"
+        },
+        "lessReason": {
+            "freeUntil": "Gratuit până la {date}",
+            "loading": "Se încarcă conturile",
+            "disconnectFirst": "Deconectați mai întâi un cont din {app}"
+        },
+        "free": "Gratuit",
+        "slots": {
+            "none": "Niciun loc încă",
+            "used": "{total, plural, one {<used></used> din <n></n> loc folosit} few {<used></used> din <n></n> locuri folosite} other {<used></used> din <n></n> de locuri folosite}}",
+            "count": "{total, plural, one {<n></n> loc} few {<n></n> locuri} other {<n></n> de locuri}}",
+            "lineMonthly": "<slots></slots>, {price}/lună fiecare",
+            "lineYearly": "<slots></slots>, {price}/an fiecare"
+        },
+        "trial": {
+            "free": "<b>1 loc gratuit până la {date}</b>, apoi {price}",
+            "withPaid": "{count, plural, one {<trial></trial>, plus <n></n> loc plătit} few {<trial></trial>, plus <n></n> locuri plătite} other {<trial></trial>, plus <n></n> de locuri plătite}}",
+            "withPaidInUse": "{count, plural, one {<trial></trial>, plus <n></n> loc plătit (<inUse></inUse> în uz)} few {<trial></trial>, plus <n></n> locuri plătite (<inUse></inUse> în uz)} other {<trial></trial>, plus <n></n> de locuri plătite (<inUse></inUse> în uz)}}"
+        },
+        "lessAria": "Un loc {provider} mai puțin",
+        "moreAria": "Un loc {provider} în plus",
+        "leaving": "{count, plural, one {# loc eliminat la {date}} few {# locuri eliminate la {date}} other {# de locuri eliminate la {date}}}"
+    },
+    "business": {
+        "noAddress": "Adăugați mai întâi un card",
+        "title": "Date firmă",
+        "add": "Adăugați",
+        "saved": "Datele firmei au fost salvate",
+        "removeFailed": "Nu am putut elimina numărul",
+        "removed": "Număr eliminat",
+        "noTaxId": "Stripe nu acceptă cod fiscal pentru {country}.",
+        "nameLabel": "Numele firmei",
+        "typeLabel": "Tip",
+        "euVat": "TVA UE",
+        "field": {
+            "vat": "Cod de TVA",
+            "taxId": "Cod fiscal"
+        },
+        "confirm": {
+            "title": "Eliminați acest număr?",
+            "description": "Nu va mai apărea pe facturile următoare.",
+            "confirm": "Eliminați"
+        },
+        "removeNumber": "Eliminați numărul",
+        "save": "Salvați",
+        "footnote": "Apare pe facturile următoare.",
+        "status": {
+            "verified": "Verificat",
+            "pending": "În verificare",
+            "unverified": "Neverificat"
+        }
+    },
+    "dialog": {
+        "title": "Facturare",
+        "adminOnly": {
+            "title": "Facturarea este gestionată de un administrator",
+            "description": "Cereți unui administrator al spațiului de lucru să schimbe planul sau să adauge credite.",
+            "gotIt": "Am înțeles"
+        },
+        "error": {
+            "title": "Planul dvs. nu a putut fi încărcat",
+            "description": "Stripe nu a răspuns. Abonamentul dvs. nu a fost modificat, încercați din nou peste câteva momente.",
+            "retry": "Reîncercați"
+        }
+    },
+    "postPayment": {
+        "title": "Totul este pregătit",
+        "ready": {
+            "place": "Planul dvs. este activ. Plasați „{title}” pe panou.",
+            "setUp": "Planul dvs. este activ. Configurăm „{title}”?",
+            "first": "Planul dvs. este activ. Gata să dați viață primului coworker?"
+        },
+        "finalizing": "Finalizăm abonamentul, durează doar o clipă.",
+        "button": {
+            "placeOne": "Plasați coworkerul",
+            "placeMany": "{count, plural, one {Plasați coworkerul} few {Plasați cei # coworkeri} other {Plasați cei # de coworkeri}}",
+            "placingOne": "Se plasează coworkerul",
+            "placingMany": "{count, plural, one {Se plasează coworkerul} few {Se plasează cei # coworkeri} other {Se plasează cei # de coworkeri}}",
+            "startOne": "Porniți coworkerul",
+            "startMany": "{count, plural, one {Porniți coworkerul} few {Porniți cei # coworkeri} other {Porniți cei # de coworkeri}}",
+            "startingOne": "Se pornește coworkerul",
+            "startingMany": "{count, plural, one {Se pornește coworkerul} few {Se pornesc cei # coworkeri} other {Se pornesc cei # de coworkeri}}",
+            "finalizing": "Se finalizează abonamentul"
+        }
+    },
+    "templatePurchase": {
+        "title": "Vă mulțumim pentru achiziție",
+        "waiting": "Finalizăm achiziția, durează doar o clipă.",
+        "timeout": "Plata a fost efectuată. Apariția ei durează mai mult decât de obicei, reîncărcați pagina peste câteva momente.",
+        "fallbackTitle": "șablonul dvs.",
+        "readyOne": "„{title}” este al dvs. Plasăm coworkerul său?",
+        "readyMany": "„{title}” este al dvs. Plasăm {count, plural, one {coworkerul său} few {cei # coworkeri ai săi} other {cei # de coworkeri ai săi}}?",
+        "needsPlan": "„{title}” este al dvs. Pentru a-l instala este nevoie de un plan {brand} activ.",
+        "finalizing": "Se finalizează achiziția",
+        "close": "Închideți",
+        "placeOne": "Plasați coworkerul",
+        "placeMany": "{count, plural, one {Plasați # coworker} few {Plasați # coworkeri} other {Plasați # de coworkeri}}",
+        "subscribe": "Abonați-vă"
+    },
+    "checkout": {
+        "trialEndFallback": "sfârșitul perioadei de probă",
+        "badge": {
+            "freeTrial": "Probă gratuită",
+            "freeTrialEndsToday": "Probă gratuită · se încheie azi",
+            "freeTrialDaysLeft": "Probă gratuită · {count, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}",
+            "trialDays": "Probă gratuită de {days, plural, one {# zi} few {# zile} other {# de zile}}",
+            "complimentary": "Acces oferit",
+            "paused": "Suspendat",
+            "pausedUntil": "Suspendat · păstrat până la {date}",
+            "yourCoworker": "Coworkerul dvs.",
+            "parkedMany": "{title} · {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}"
+        },
+        "timeline": {
+            "today": "Azi",
+            "anytime": "Oricând",
+            "cancelTitle": "Anulați dintr-un clic",
+            "noNotice": "Fără perioadă de preaviz",
+            "reminderDayBefore": "Memento cu o zi înainte",
+            "proStarts": "Începe Pro",
+            "unlimitedCoworkers": "Coworkeri nelimitați",
+            "nextInvoice": "Următoarea factură",
+            "billedExclVat": "<billed></billed>, fără TVA",
+            "trialEndsProStarts": "Se încheie proba, începe Pro",
+            "chargedToday": "<billed></billed> plătit azi, coworkeri nelimitați",
+            "trialRunning": "Probă în curs",
+            "zeroToday": "$0 azi",
+            "trialEnds": "Se încheie proba",
+            "nothingCharged": "Nu se plătește nimic",
+            "reminder": "Memento prin e-mail",
+            "reminderDetail": "Cu o zi înainte, ca să decideți liniștit",
+            "firstCharge": "{charge}, anulați înainte și nu plătiți nimic",
+            "trialStarts": "Începe proba",
+            "trialStartsDetail": "$0 azi, {agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}} de utilizare AI",
+            "proStartsDetail": "{charge} plătit, coworkeri nelimitați și {credits, plural, one {# credit} few {# credite} other {# de credite}} pe lună",
+            "restoreStarts": "Începe restaurarea",
+            "restoreDetail": "Coworkerii revin într-un minut",
+            "installs": "Se instalează",
+            "placedCount": "{count, plural, one {# coworker plasat} few {# coworkeri plasați} other {# de coworkeri plasați}}",
+            "placedOnBoard": "Plasat pe panoul dvs."
+        },
+        "variants": {
+            "startTrial": {
+                "title": "Începeți proba gratuită",
+                "subtitle": "Card necesar, $0 azi. Se plătesc {price} pe {date}, dacă nu anulați înainte.",
+                "cta": "Începeți proba gratuită",
+                "footnote": "$0 azi. Anulați înainte de {date} și nu plătiți nimic."
+            },
+            "trialCardless": {
+                "title": "Treceți la Pro",
+                "subtitle": "Tot ce ați creat în perioada de probă rămâne și continuă să funcționeze.",
+                "cta": "Încheiați proba și abonați-vă"
+            },
+            "trialCard": {
+                "title": "Proba dvs. gratuită",
+                "subtitle": "Nimic de plată azi. Pro începe automat pe {date}.",
+                "subtitleWithReminder": "Nimic de plată azi. Pro începe automat pe {date}, iar cu o zi înainte vă trimitem un e-mail.",
+                "subtitleCancelled": "Ați anulat perioada de probă. Coworkerii dvs. funcționează până pe {date} și nu se plătește nimic.",
+                "cta": "Treceți acum la Pro"
+            },
+            "trialCardPayNow": {
+                "title": "Treceți la Pro",
+                "subtitle": "Perioada de probă include {agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}. Începeți Pro acum pentru coworkeri nelimitați sau lăsați proba să treacă la Pro pe {date}.",
+                "cta": "Încheiați proba și începeți Pro",
+                "footnote": "Astfel perioada de probă gratuită se încheie azi. Ca să nu plătiți nimic azi, păstrați proba: Pro începe automat pe {date}."
+            },
+            "creditLocked": {
+                "title": "Creditele {brand} vin cu Pro",
+                "titleCoworker": "Continuați cu Pro",
+                "subtitle": "Ați consumat creditele de probă ({trialCredits, number}). Pro include {credits, plural, one {# credit} few {# credite} other {# de credite}} în fiecare lună și puteți adăuga oricând mai multe.",
+                "subtitleCoworker": "{coworker} continuă de unde a rămas.",
+                "cta": "Încheiați proba și abonați-vă",
+                "ctaCoworker": "Plătiți și reluați",
+                "payCta": "Plătiți {amount} și reluați",
+                "footnote": "Dacă închideți, nu se plătește nimic. Perioada de probă rămâne neschimbată."
+            },
+            "noPlan": {
+                "title": "Abonați-vă la Pro",
+                "subtitle": "Coworkeri nelimitați, un singur preț. Anulați oricând.",
+                "cta": "Abonați-vă"
+            },
+            "complimentary": {
+                "title": "Abonați-vă la Pro",
+                "subtitle": "Spațiul de lucru are acces oferit. Abonați-vă pentru a adăuga credite pe lângă acesta.",
+                "cta": "Abonați-vă"
+            },
+            "paused": {
+                "title": "Reporniți Pro",
+                "subtitle": "Coworkerii, memoria și fișierele dvs. sunt arhivate. Revin exact cum le-ați lăsat.",
+                "cta": "Reporniți Pro"
+            },
+            "template": {
+                "title": "Treceți la Pro pentru a-l instala",
+                "subtitle": "Este gata. Ajunge pe panoul dvs. imediat ce vă abonați.",
+                "cta": "Abonați-vă"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} Perioada de probă rămâne neschimbată.",
+            "nothingCharged": "{message} Nu s-a plătit nimic, iar perioada de probă rămâne neschimbată."
+        },
+        "usageBack": {
+            "trial": "Probă",
+            "back": "Înapoi"
+        },
+        "success": {
+            "plan": "Plan",
+            "planValue": "Pro · Coworkeri nelimitați",
+            "nextInvoice": "Următoarea factură",
+            "backToBoard": "Înapoi la panou",
+            "lastDayFallback": "ultima zi a perioadei de probă",
+            "placeCoworkers": "{count, plural, one {Plasați # coworker} few {Plasați # coworkeri} other {Plasați # de coworkeri}}",
+            "placeOnBoard": "Plasați-l pe panou",
+            "startCoworker": "Porniți coworkerul",
+            "paid": {
+                "title": "Aveți acum Pro",
+                "body": "Chitanța vă este trimisă prin e-mail."
+            },
+            "cardSaved": {
+                "title": "Card salvat",
+                "body": "Perioada de probă continuă. Pro începe pe {date}, cu {charge} debitați de pe acest card."
+            },
+            "trialStarted": {
+                "title": "Perioada de probă a început",
+                "body": "Nimic de plată azi. {charge} pe {date}, dacă nu anulați înainte.",
+                "cta": "Creați-vă coworkerii"
+            },
+            "restoring": {
+                "title": "Bine ați revenit",
+                "body": "Spațiul de lucru este în curs de restaurare. Coworkerii dvs. revin în aproximativ un minut."
+            },
+            "creditUnlocked": {
+                "body": "{coworker} este gata să reia sarcina. Chitanța vă este trimisă prin e-mail.",
+                "bodyNoCoworker": "Coworkerul dvs. este gata să reia sarcina. Chitanța vă este trimisă prin e-mail.",
+                "credits": "Credite",
+                "creditsValue": "{credits, plural, one {# credit} few {# credite} other {# de credite}} pe lună",
+                "coworkers": "Coworkeri",
+                "coworkersValue": "Nelimitați",
+                "resume": "Reluați sarcina"
+            }
+        },
+        "pay": {
+            "tryAgain": "Încercați din nou",
+            "trialRefused": "Cardul a avut deja o probă gratuită",
+            "trialRefusedDescription": "Vă puteți abona în continuare, cu facturare de azi.",
+            "genericError": "A apărut o eroare",
+            "acceptTerms": "Acceptați mai întâi termenii",
+            "updateFailed": "Planul dvs. nu a putut fi actualizat",
+            "stillUpdating": "Planul dvs. încă se actualizează",
+            "pleaseWait": "Așteptați",
+            "freeFor": "{brand} Pro, gratuit timp de {days} zile",
+            "subscribe": "Abonați-vă la {brand} Pro",
+            "dueToday": "de plată azi",
+            "perYear": "pe an",
+            "perMonth": "pe lună",
+            "thenPerMonth": "Apoi <amount></amount> pe lună, fără TVA.",
+            "authorize": "Prin abonare, autorizați Rerun să vă debiteze până când anulați."
+        },
+        "card": {
+            "exclVat": "Fără TVA, calculat după adresa dvs.",
+            "payLaterFootnote": "Dacă plătiți acum, perioada de probă gratuită se încheie azi și autorizați Rerun să vă debiteze până când anulați. Preferați să terminați proba? <later></later>",
+            "saving": "Se salvează…",
+            "payOn": "Plătiți pe {date}",
+            "payOnLastDay": "Plătiți în ultima zi"
+        },
+        "cardOnFile": {
+            "back": "Perioada de probă",
+            "title": "Începeți Pro azi",
+            "header": "Încheiați proba, începeți {brand} Pro",
+            "tax": "Taxe",
+            "taxFromAddress": "Taxe, după adresa dvs.",
+            "dueToday": "De plată azi",
+            "change": "Schimbați"
+        },
+        "cancelTrial": "Anulați proba",
+        "referral": {
+            "trial": "Probă",
+            "trialValue": "{days, plural, one {# zi gratuită} few {# zile gratuite} other {# de zile gratuite}}",
+            "invitedBy": "Invitat de {name}",
+            "invitedByFriend": "Invitat de un prieten",
+            "secondMonthFree": "A 2-a lună gratuită"
+        },
+        "trial": {
+            "title": "Proba dvs. gratuită",
+            "included": "Inclus",
+            "includedValue": "{agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}}",
+            "slots": "{count, plural, one {Loc {provider} × #} few {Locuri {provider} × #} other {Locuri {provider} × #}}",
+            "slotPriceMonthly": "$0 acum, {amount}/lună de la {date}",
+            "slotPriceYearly": "$0 acum, {amount}/an de la {date}",
+            "ends": "Se încheie proba",
+            "reminder": "Memento prin e-mail",
+            "firstCharge": "Prima plată",
+            "firstChargeValue": "<charge></charge> pe {date}",
+            "cancelBefore": "Anulați înainte de {date} și nu plătiți nimic. Coworkerii dvs. funcționează până atunci.",
+            "continue": "Continuați proba"
+        },
+        "trialCancelled": {
+            "resumeFailed": "Nu am putut relua perioada de probă",
+            "title": "Proba se încheie",
+            "unit": "nimic de plată",
+            "body": "Ați anulat perioada de probă. Coworkerii dvs. funcționează până atunci și nu se plătește nimic.",
+            "resume": "Reluați proba"
+        },
+        "paneError": "Formularul de plată nu s-a putut deschide"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "Lunar",
+            "yearly": "Anual",
+            "perYear": "<amount></amount>/an",
+            "perMonth": "<amount></amount>/lună"
+        },
+        "features": {
+            "runs": "<b>Rulări nelimitate</b>, 24/7",
+            "models": "<b>Modele inteligente</b> incluse",
+            "autopilot": "<b>Pilot automat</b> pentru afacerea dvs.",
+            "trial": {
+                "agents": "<b>{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}</b> în perioada de probă, nelimitați cu Pro",
+                "teammates": "Invitați <b>echipa</b> din prima zi",
+                "credit": "<b>{credits, plural, one {# credit} few {# credite} other {# de credite}} de utilizare AI</b>, apoi {monthly, number} pe lună"
+            },
+            "pro": {
+                "agents": "<b>Coworkeri nelimitați</b> la treabă",
+                "teammates": "Invitați <b>toți colegii</b>",
+                "credit": "<b>{credits, plural, one {# credit} few {# credite} other {# de credite}} de utilizare AI</b> pe lună"
+            },
+            "lifetime": {
+                "ownAi": "Funcționează cu <b>propriul AI</b>",
+                "credit": "<b>Credite {brand}</b> când aveți nevoie"
+            }
+        },
+        "plan": {
+            "title": "Planul Pro",
+            "freeTrialLine": "Probă gratuită, apoi coworkeri nelimitați",
+            "freeTrialShort": "Probă gratuită",
+            "unlimited": "Coworkeri nelimitați",
+            "billedYearly": "facturat <amount></amount> anual",
+            "billedMonthly": "facturat lunar",
+            "forDays": "timp de {days} zile",
+            "perMonth": "pe lună"
+        },
+        "showTestimonial": "Afișați {company}",
+        "quoted": "„{quote}”",
+        "cardOnFile": "Card salvat",
+        "promo": {
+            "add": "Adăugați cod promoțional",
+            "label": "Cod promoțional",
+            "apply": "Aplicați",
+            "remove": "Eliminați codul promoțional"
+        },
+        "backToPlan": "Plan",
+        "terms": "Accept <terms>Termenii</terms> și îi cer lui Rerun să înceapă imediat. Dacă sunt consumator, dreptul meu de retragere încetează odată ce serviciul a început.",
+        "lifetime": {
+            "title": "Ofertă pe viață",
+            "line": "Coworkeri nelimitați · plătit o dată",
+            "paidOnce": "Plătit o dată",
+            "forGood": "al dvs. pentru totdeauna"
+        },
+        "included": "Ce este inclus ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "sau plătiți cu cardul",
+        "percentOff": "{percent}% reducere",
+        "amountOff": "{amount} reducere"
+    },
+    "perks": {
+        "feature": "Funcție",
+        "trial": "Probă",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "Utilizare AI",
+                "trial": "{credits, plural, one {# credit} few {# credite} other {# de credite}}, o singură dată",
+                "pro": "{credits, plural, one {# credit} few {# credite} other {# de credite}} în fiecare lună"
+            },
+            "coworkers": {
+                "title": "Coworkeri",
+                "trial": "{count, plural, one {# activ} few {# activi} other {# de activi}}",
+                "pro": "Nelimitați"
+            },
+            "team": {
+                "title": "Colegi",
+                "trial": "Doar dvs.",
+                "pro": "Invitați toată echipa"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, one {# credit/lună} few {# credite/lună} other {# de credite/lună}}",
+            "coworkers": "Coworkeri nelimitați",
+            "team": "Invitați echipa"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "Nu am putut deschide anularea",
+            "remindFailed": "Nu am putut seta mementoul",
+            "claimFailed": "Nu am putut aplica oferta",
+            "cancelFailed": "Nu am putut anula abonamentul",
+            "resumeFailed": "Nu am putut relua abonamentul",
+            "trialResumed": "Proba este din nou activă",
+            "subscriptionResumed": "Abonamentul este din nou activ"
+        },
+        "header": {
+            "goodbyeTitle": "Încă nu sunteți sigur? Decideți pe {date}",
+            "goodbyeTrialDescription": "Continuați perioada de probă. Vă trimitem un e-mail cu o zi înainte de prima plată.",
+            "goodbyePaidDescription": "Lăsați coworkerii să lucreze în continuare. Vă trimitem un e-mail cu o săptămână înainte de plată, ca să puteți anula atunci.",
+            "sunkTrialTitle": "Coworkerii dvs. sunt deja configurați",
+            "sunkTrialDescription": "Partea grea e făcută. Dacă plecați acum, se opresc și ei.",
+            "sunkPaidTitle": "Ați plătit deja pentru asta",
+            "sunkPaidDescription": "Rămâne al dvs. până pe {date} oricum. Creditele pe care nu le folosiți se pierd odată cu el.",
+            "reasonTitle": "De ce plecați?",
+            "reasonDescription": "Cu propriile cuvinte. Așa aflăm ce să reparăm mai întâi.",
+            "offerDescription": "Planul și coworkerii dvs. rămân exact cum sunt.",
+            "farewellTitle": "Coworkerii dvs. se opresc pe {date}",
+            "farewellDescription": "Programările se opresc, iar spațiul de lucru e suspendat.",
+            "claimedTitle": "Vă mulțumim că rămâneți",
+            "claimedDescription": "Coworkerii dvs. nu s-au oprit niciodată din lucru.",
+            "remindedTitle": "Vă reamintim pe {date}",
+            "remindedDescription": "Nimic nu se schimbă până atunci. Coworkerii dvs. lucrează în continuare.",
+            "cancelledTitle": "Anulare confirmată",
+            "cancelledDescription": "Nu veți mai fi facturat. Coworkerii dvs. lucrează până pe {date}."
+        },
+        "offerTitle": {
+            "too_expensive": "Preferăm să reducem prețul decât să vă pierdem",
+            "unused": "Mai acordați-i o lună",
+            "too_complex": "Luați-vă încă o lună pentru configurare",
+            "low_quality": "Ne pare rău că v-a dezamăgit",
+            "missing_features": "Lansăm noutăți în fiecare săptămână",
+            "switched_service": "Înainte să schimbați",
+            "other": "Înainte să plecați"
+        },
+        "comeback": {
+            "coming_back": "Mă voi întoarce!",
+            "maybe": "Poate mă voi întoarce.",
+            "not_coming_back": "Probabil nu."
+        },
+        "reason": {
+            "field": "Ce v-a făcut să decideți să plecați?",
+            "placeholder": "O propoziție este suficientă",
+            "comebackField": "Veți mai folosi {brand}?",
+            "missingComment": "Spuneți-ne în câteva cuvinte de ce plecați",
+            "missingComeback": "Spuneți-ne dacă vă veți întoarce",
+            "required": "Spuneți-ne în câteva cuvinte de ce plecați.",
+            "tooLong": "Folosiți cel mult {max, number} de caractere.",
+            "notAReason": "Nu pare a fi un motiv. Ce v-a făcut să decideți să plecați?"
+        },
+        "milestones": {
+            "youStay": "Rămâneți",
+            "email": "E-mail",
+            "reminder": "Memento",
+            "firstCharge": "Prima plată",
+            "renewal": "Reînnoire"
+        },
+        "daysLeft": {
+            "trial": "Perioada de probă mai are <days>{count, plural, one {# zi} few {# zile} other {# de zile}}</days>",
+            "paid": "Mai aveți <days>{count, plural, one {# zi} few {# zile} other {# de zile}}</days> din plan",
+            "runsSoFar": "{count, plural, one {<figure>#</figure> rulare până acum} few {<figure>#</figure> rulări până acum} other {<figure>#</figure> de rulări până acum}}",
+            "runsThisWeek": "{count, plural, one {<figure>#</figure> rulare săptămâna aceasta} few {<figure>#</figure> rulări săptămâna aceasta} other {<figure>#</figure> de rulări săptămâna aceasta}}"
+        },
+        "offerCard": {
+            "billedOn": "pe {date}"
+        },
+        "offer": {
+            "trialHalf": {
+                "headline": "50% reducere la prima lună",
+                "terms": "Apoi {full}/lună de la {fullFrom}. Vă trimitem un e-mail înainte de {endsOn} și puteți anula gratuit până atunci.",
+                "claim": "Obțineți 50% reducere",
+                "claimed": "Prima factură este de {price} pe {endsOn}, apoi {full}/lună."
+            },
+            "nextMonth": {
+                "headline": "Luna viitoare pentru $1",
+                "terms": "Apoi {full}/lună de la {fullFrom}.",
+                "termsWithAddons": "Suplimentele rămân la {addons}/lună. Apoi {full}/lună de la {fullFrom}.",
+                "claim": "Luna viitoare pentru $1",
+                "claimed": "Următoarea factură este de {price}. Facturarea revine la {full}/lună pe {fullFrom}."
+            }
+        },
+        "sunk": {
+            "paidCaption": "din luna aceasta, deja plătit",
+            "creditsLeft": "Credite rămase",
+            "runsThisMonth": "Rulări luna aceasta",
+            "agents": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+            "agentsCaption": "configurați, conectați și la lucru",
+            "creditsCaption": "credite {brand} rămase",
+            "runsSoFar": "Rulări până acum",
+            "schedules": "Programări"
+        },
+        "remindMe": "Reamintiți-mi pe {date}",
+        "keepRunning": "Păstrez coworkerii activi",
+        "keepCoworkers": "Păstrez coworkerii",
+        "saved": {
+            "title": "Păstrat până pe {date}",
+            "description": "Memoria, fișierele și skill-urile sunt păstrate. Abonați-vă din nou până atunci și totul revine."
+        },
+        "done": {
+            "emailTitle": "E-mail pe {date}",
+            "emailTrialDescription": "Cu o zi înainte de prima plată. Puteți anula din acel e-mail, dacă doriți.",
+            "emailPaidDescription": "Cu o săptămână înainte ca planul să se reînnoiască pe {date}.",
+            "activeTitle": "Activ până pe {date}",
+            "activeTrialDescription": "Perioada de probă continuă până la final. Nu se plătește nimic.",
+            "activePaidDescription": "Totul funcționează până atunci.",
+            "changedMindTitle": "V-ați răzgândit?",
+            "changedMindDescription": "Reluați înainte de {endsOn} și nimic nu se oprește. După aceea, spațiul de lucru este păstrat până pe {keptUntil}."
+        },
+        "buttons": {
+            "resumeTrial": "Reluați proba",
+            "resumeSubscription": "Reluați abonamentul",
+            "done": "Gata",
+            "goBack": "Înapoi",
+            "continueToCancel": "Continuați anularea",
+            "continue": "Continuați",
+            "noThanks": "Nu, mulțumesc",
+            "cancelTrial": "Anulați proba",
+            "cancelSubscription": "Anulați abonamentul"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "Credite {brand}",
+            "subtitle": "Consumate de coworkerii dvs. pe modele {brand} și date plătite",
+            "addCredits": "Adăugați credite",
+            "startProNow": "Începeți Pro acum",
+            "usedTrial": "Folosite · credite de probă",
+            "used": "Folosite",
+            "usedResets": "Folosite · se resetează pe {date}",
+            "usedOf": "{used} din {whole} de credite",
+            "seeUsage": "Vedeți consumul"
+        },
+        "outOfCredits": {
+            "trialTitle": "Ați epuizat creditele de probă",
+            "title": "Ați epuizat creditele",
+            "trialDescription": "Coworkerii dvs. nu pot folosi modelele {brand} sau datele plătite. Pro include {count, plural, one {# credit} few {# credite} other {# de credite}} în fiecare lună.",
+            "description": "Coworkerii dvs. nu pot folosi modelele {brand} sau datele plătite.",
+            "descriptionUntil": "Coworkerii dvs. nu pot folosi modelele {brand} sau datele plătite până pe {date}."
+        },
+        "switch": {
+            "label": "Permiteți cheltuielile",
+            "on": "Coworkerii pot folosi modelele {brand} și datele plătite.",
+            "off": "În pauză. Coworkerii nu pot folosi modelele {brand} sau datele plătite."
+        },
+        "kind": {
+            "ai": "Modele AI",
+            "data": "Date plătite"
+        },
+        "tier": {
+            "fast": "Model rapid",
+            "balanced": "Model echilibrat",
+            "smart": "Model inteligent"
+        },
+        "bar": {
+            "aiSpent": "Modele AI · credite: {figure}",
+            "dataSpent": "Date plătite · credite: {figure}",
+            "leftThisMonth": "Rămase luna aceasta · credite: {figure}",
+            "left": "Rămase · credite: {figure}",
+            "topup": "Reîncărcare, nu expiră · credite: {figure}"
+        },
+        "legendLeft": "Rămase",
+        "calls": "{count, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
+        "otherCoworker": "Altele",
+        "pace": {
+            "onTopup": "Creditele lunii acesteia s-au consumat. Coworkerii folosesc acum reîncărcarea, mai rămân {figure}.",
+            "runsOutBeforeTrialEnds": "În acest ritm, creditele se termină în jurul datei de {date}, cu {days, plural, one {# zi} few {# zile} other {# de zile}} înainte de sfârșitul perioadei de probă.",
+            "runsOutBeforeReset": "În acest ritm, creditele se termină în jurul datei de {date}, cu {days, plural, one {# zi} few {# zile} other {# de zile}} înainte de resetare."
+        },
+        "pane": {
+            "title": "Consum de credite",
+            "loadFailed": "Consumul de credite nu a putut fi încărcat. Încercați din nou peste câteva momente.",
+            "creditsUsed": "{figure} <muted>credite folosite</muted>",
+            "periodLeft": "{start} până la {end} · {left} rămase",
+            "perDay": "Pe zi",
+            "pace": "Ritm",
+            "nothingSpentTrial": "Nimic consumat încă în această perioadă de probă.",
+            "nothingSpentPeriod": "Nimic consumat încă în această perioadă.",
+            "bySource": "După sursă",
+            "byCoworker": "După coworker",
+            "latestCharges": "Ultimele consumuri"
+        },
+        "chart": {
+            "spentSoFar": "<value>{figure}</value> consumate până acum",
+            "ai": "AI <value>{figure}</value>",
+            "data": "Date <value>{figure}</value>",
+            "perDay": "Credite pe zi",
+            "paceCaption": "Consumat până acum și unde duce acest ritm",
+            "monthly": "Lunar {figure}",
+            "trialCredits": "Credite de probă {figure}",
+            "topup": "+ reîncărcare {figure}",
+            "credits": "Credite {figure}",
+            "today": "Azi",
+            "trialEnds": "Proba se încheie pe {date}",
+            "resets": "Resetare pe {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "Profiluri",
+                "email": {
+                    "find": "E-mailuri de serviciu",
+                    "verify": "Verificări de e-mail"
+                },
+                "phone": {
+                    "find": "Numere de telefon"
+                },
+                "enrich": "Profiluri de persoane",
+                "identity": {
+                    "resolve": "Căutări LinkedIn"
+                }
+            },
+            "companies": {
+                "search": "Companii",
+                "enrich": "Profiluri de companii",
+                "similar": "Căutări de companii similare",
+                "jobs": {
+                    "search": "Căutări de anunțuri de angajare"
+                },
+                "news": "Căutări de știri despre companii"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Poziții Google",
+                    "maps": "Căutări Google Maps",
+                    "local": "Poziții locale",
+                    "news": "Căutări Google News"
+                },
+                "keywords": {
+                    "volume": "Verificări de volum pentru cuvinte cheie",
+                    "ideas": "Liste de idei de cuvinte cheie",
+                    "trends": "Grafice de tendințe"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "Rapoarte de backlinkuri",
+                    "list": "Liste de backlinkuri"
+                },
+                "anchors": {
+                    "list": "Liste de texte ancoră"
+                },
+                "url": {
+                    "metrics": "Verificări de autoritate"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "Profiluri LinkedIn",
+                    "posts": "Liste de postări LinkedIn"
+                },
+                "company": {
+                    "profile": "Pagini de companie LinkedIn"
+                },
+                "post": {
+                    "detail": "Postări LinkedIn",
+                    "comments": "Liste de comentarii LinkedIn",
+                    "reactions": "Liste de reacții LinkedIn"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "Profiluri TikTok",
+                    "videos": "Liste de videoclipuri TikTok"
+                },
+                "search": {
+                    "users": "Căutări de conturi TikTok",
+                    "videos": "Căutări de videoclipuri TikTok"
+                },
+                "video": {
+                    "detail": "Videoclipuri TikTok",
+                    "comments": "Liste de comentarii TikTok"
+                },
+                "comment": {
+                    "replies": "Liste de răspunsuri TikTok"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Profiluri Instagram",
+                    "posts": "Liste de postări Instagram",
+                    "reels": "Liste de reels Instagram"
+                },
+                "search": {
+                    "users": "Căutări de conturi Instagram",
+                    "reels": "Căutări de reels Instagram"
+                },
+                "hashtag": {
+                    "posts": "Căutări de hashtaguri Instagram"
+                },
+                "post": {
+                    "detail": "Postări Instagram",
+                    "comments": "Liste de comentarii Instagram"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "Profiluri X",
+                    "posts": "Liste de postări X"
+                },
+                "search": {
+                    "posts": "Căutări X"
+                },
+                "post": {
+                    "comments": "Liste de răspunsuri X"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "Canale YouTube",
+                    "videos": "Liste de videoclipuri YouTube"
+                },
+                "search": {
+                    "videos": "Căutări YouTube"
+                },
+                "video": {
+                    "detail": "Videoclipuri YouTube",
+                    "comments": "Liste de comentarii YouTube"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Pagini Facebook",
+                    "posts": "Liste de postări Facebook"
+                },
+                "post": {
+                    "comments": "Liste de comentarii Facebook"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Fluxuri de subreddit"
+                },
+                "post": {
+                    "detail": "Postări Reddit"
+                }
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "Actualizați plata",
+            "freeTrial": "Probă gratuită",
+            "upgrade": "Treceți la Pro",
+            "daysLeft": "{count} z rămase",
+            "underADayLeft": "'<'1 z rămasă"
+        },
+        "meter": {
+            "trialCredits": "Credite de probă",
+            "credits": "Credite",
+            "noTrialCreditsLeft": "Nu mai aveți credite de probă",
+            "outOfCredits": "Credite epuizate",
+            "left": "{figure} rămase",
+            "ariaUsed": "Credite {brand} folosite"
+        }
+    },
+    "creditsBar": {
+        "used": "Credite folosite",
+        "resetsOn": "Se resetează pe {date}"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "{agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}} în perioada de probă.",
+        "chargeLine": "Card necesar, $0 azi. Se plătesc {price} pe {date}, dacă nu anulați înainte.",
+        "cardlessLine": "Fără card, $0 azi. Adăugați unul înainte de {date} pentru a continua la {price}/lună.",
+        "startTrial": "Începeți proba gratuită de {days, plural, one {# zi} few {# zile} other {# de zile}}",
+        "subscribe": "Abonați-vă la {price}/lună",
+        "billedToday": "Facturat azi. Anulați oricând.",
+        "trialUsed": "Ați folosit deja perioada de probă gratuită. Facturat azi, anulați oricând."
+    },
+    "startPlan": {
+        "trialFailed": "Nu am putut începe perioada de probă",
+        "trialStarted": "Perioada de probă a început"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "Facturare",
+            "home": {
+                "title": "Facturare",
+                "renews": "{brand} Pro · se reînnoiește pe {date}",
+                "ends": "{brand} Pro · se încheie pe {date}",
+                "declined": "{brand} Pro · plată refuzată",
+                "trial": "Probă gratuită · {count, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}"
+            },
+            "plan": {
+                "title": "Gestionați planul",
+                "description": "Cum sunteți facturat și ce include Pro.",
+                "trialTitle": "Începeți {brand} Pro",
+                "trialDescription": "Încheiați proba azi și păstrați tot ce ați configurat."
+            },
+            "credits": {
+                "title": "Credite {brand}",
+                "description": "Acoperă modelele {brand} și datele plătite.",
+                "trialDescription": "Creditele de probă se păstrează după ce începe Pro."
+            },
+            "usage": {
+                "title": "Consum de credite",
+                "description": "Ce au consumat coworkerii dvs. și pe ce."
+            },
+            "machine": {
+                "title": "Mașină",
+                "description": "O singură mașină pentru spațiul de lucru, comună tuturor coworkerilor."
+            },
+            "apps": {
+                "title": "Aplicații plătite",
+                "description": "Un loc pentru fiecare cont folosit de coworkerii dvs."
+            },
+            "payment": {
+                "title": "Plată",
+                "description": "Cardul debitat și ce apare pe facturi."
+            },
+            "card": {
+                "replaceTitle": "Înlocuiți cardul",
+                "addTitle": "Adăugați un card",
+                "payTitle": "Actualizați cardul și plătiți",
+                "description": "Securizat de Stripe. {brand} nu vă vede niciodată cardul."
+            },
+            "business": {
+                "title": "Date firmă",
+                "description": "Apar de acum pe fiecare factură."
+            },
+            "invoices": {
+                "title": "Facturi",
+                "description": "Fiecare plată, gata de descărcat."
+            },
+            "referral": {
+                "title": "Recomandați unui prieten",
+                "description": "Un prieten plătește Pro, primiți amândoi o lună gratuită."
+            },
+            "cancel": {
+                "title": "Anulați {brand} Pro",
+                "trialTitle": "Anulați proba",
+                "description": "Iată ce urmează."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "Expiră pe {date}",
+            "none": "Niciun card salvat"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "Mai aveți doar {count, plural, one {# credit} few {# credite} other {# de credite}}.",
+                "lowBody": "Coworkerii care folosesc modelele {brand} se opresc la zero.",
+                "addCredits": "Adăugați credite",
+                "endsTitle": "Planul dvs. se încheie pe {date}.",
+                "trialEndsTitle": "Proba se încheie pe {date}.",
+                "endsBody": "Apoi spațiul de lucru intră în pauză și e păstrat {days} zile.",
+                "resumePro": "Reluați Pro",
+                "resumeTrial": "Reluați proba",
+                "trialResumedTitle": "Probă reluată",
+                "trialResumedBody": "Pro începe automat pe {date}.",
+                "trialTitle": "{amount} pe {date}, nimic înainte.",
+                "trialBody": "Vă trimitem un e-mail cu o zi înainte."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "Gestionați planul",
+                "startPro": "Începeți Pro acum",
+                "badge": {
+                    "monthly": "Lunar",
+                    "yearly": "Anual",
+                    "trial": "Probă",
+                    "declined": "Plată refuzată",
+                    "ends": "Se încheie pe {date}",
+                    "monthlyFrom": "Lunar de la {date}"
+                },
+                "monthlyRenews": "{amount} pe lună · se reînnoiește pe {date}",
+                "monthlyEnds": "{amount} pe lună · se încheie pe {date}",
+                "yearlyRenews": "{amount} pe an · se reînnoiește pe {date}",
+                "yearlyEnds": "{amount} pe an · se încheie pe {date}",
+                "trialLine": "Gratuit până pe {date}, apoi {amount} pe lună"
+            },
+            "credits": {
+                "title": "Credite {brand}",
+                "add": "Adăugați credite",
+                "seeUsage": "Vedeți consumul",
+                "details": "Detalii",
+                "leftLabel": "Credite rămase",
+                "month": "{month} din {total} luna aceasta",
+                "monthAndPacks": "{month} din {total} luna aceasta · {packs} din pachete",
+                "trialLine": "Credite de probă, păstrate după ce începe Pro",
+                "locked": {
+                    "pastDue": "Plătiți mai întâi factura refuzată.",
+                    "canceling": "Reluați Pro pentru a adăuga credite."
+                }
+            },
+            "machine": {
+                "title": "Mașină",
+                "change": "Schimbați dimensiunea",
+                "startPro": "Începeți Pro acum",
+                "trialReason": "Dimensiunile de mașină vin cu Pro. Începeți Pro acum pentru a alege una.",
+                "locked": {
+                    "pastDue": "Plătiți mai întâi factura refuzată.",
+                    "canceling": "Reluați Pro pentru a schimba mașina."
+                },
+                "from": "{size} de la {date}",
+                "diskLabel": "Disc folosit",
+                "specs": "Disc {disk} GB · memorie {memory} GB · {vcpus} vCPU",
+                "specsUsed": "Disc {used} din {disk} GB · memorie {memory} GB · {vcpus} vCPU"
+            },
+            "apps": {
+                "title": "Aplicații plătite",
+                "manage": "Gestionați locurile",
+                "off": "Dezactivat",
+                "slots": "{count} · {amount}"
+            },
+            "payment": {
+                "title": "Plată",
+                "update": "Actualizați",
+                "add": "Adăugați card",
+                "noCard": "Niciun card încă"
+            },
+            "history": "Istoric",
+            "allInvoices": "Toate facturile",
+            "noInvoice": "Nicio factură încă.",
+            "noInvoiceTrial": "Nicio factură încă. Prima vine când începe Pro.",
+            "refer": "Recomandați unui prieten",
+            "referEarned": "Recomandați unui prieten · {count, plural, one {# lună obținută} few {# luni obținute} other {# de luni obținute}}",
+            "cancelPlan": "Anulați planul",
+            "cancelTrial": "Anulați proba"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "Facturat în fiecare lună",
+            "billedYearly": "Facturat <amount></amount> pe an",
+            "perMonth": "<amount></amount><unit> / lună</unit>",
+            "included": {
+                "coworkers": "Coworkeri și utilizatori nelimitați",
+                "machine": "Propria mașină privată",
+                "credits": "{credits} de credite {brand} în fiecare lună",
+                "apps": "Toate aplicațiile din bibliotecă, cu AI-ul dvs. sau al nostru",
+                "api": "API-ul {brand}, rulări nelimitate"
+            },
+            "yearlySaves": "Facturarea anuală economisește {amount} pe an la plan. Locurile pentru aplicații își păstrează prețul.",
+            "proMonthly": "{brand} Pro, lunar",
+            "proYearly": "{brand} Pro, anual",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "Partea nefolosită a acestei perioade",
+            "dueToday": "De plată azi, cu taxe incluse",
+            "startPro": "Încheiați proba și începeți Pro",
+            "switchYearly": "Treceți la anual",
+            "keepTrial": "Sau păstrați proba: Pro începe automat pe {date}.",
+            "yearStartsToday": "Anul dvs. începe azi. Partea nefolosită a acestei perioade se scade.",
+            "acceptTerms": "Acceptați mai întâi termenii",
+            "until": "Până la {date}",
+            "from": "De la {date}",
+            "yearlyAt": "Anual · {amount}",
+            "monthlyAt": "{amount} pe lună",
+            "switchOn": "Treceți pe {date}",
+            "nothingToday": "Nimic de plată azi. Anul plătit continuă până la final.",
+            "pendingSwitch": "Facturarea devine lunară pe {date}.",
+            "keepYearly": "Păstrați facturarea anuală",
+            "yourRenewal": "reînnoirea dvs.",
+            "locked": {
+                "pastDue": "Plătiți factura refuzată înainte de a schimba facturarea.",
+                "canceling": "Reluați Pro înainte de a schimba facturarea."
+            },
+            "success": {
+                "proTitle": "Bun venit în Pro",
+                "proBody": "Perioada de probă s-a încheiat și Pro începe azi. Coworkerii opriți repornesc.",
+                "yearlyTitle": "Aveți facturare anuală",
+                "yearlyBody": "Anul dvs. începe azi și se reînnoiește pe {date}.",
+                "monthlyTitle": "Lunar de la {date}",
+                "monthlyBody": "Planul anual continuă până la final, apoi facturarea devine lunară.",
+                "keptYearlyTitle": "Rămâneți cu facturarea anuală",
+                "keptYearlyBody": "Planul dvs. se reînnoiește anual, pe {date}."
+            }
+        },
+        "credits": {
+            "leftLabel": "Credite rămase",
+            "ownAi": "Coworkerii cu AI propriu nu consumă credite.",
+            "thisMonth": "Luna aceasta",
+            "thisMonthResets": "Luna aceasta, resetare pe {date}",
+            "monthOf": "{left} din {total}",
+            "fromPacks": "Din pachete, fără expirare",
+            "packs": "Pachete de credite",
+            "packLine": "{count, plural, one {# credit} few {# credite} other {# de credite}} pentru {price}, plătit o dată",
+            "lessAria": "Un pachet mai puțin",
+            "moreAria": "Un pachet în plus",
+            "addsCredits": "+<n></n> {count, plural, one {credit} few {credite} other {de credite}}",
+            "seeUsage": "Vedeți consumul",
+            "pay": "Plătiți <amount></amount>",
+            "payOnStripe": "Plătiți pe Stripe",
+            "chargedOnce": "Plată unică. Creditele ajung imediat.",
+            "checkoutFootnote": "Plătiți pe o pagină Stripe securizată, apoi reveniți aici.",
+            "acceptTerms": "Acceptați mai întâi termenii",
+            "trialLeft": "Credite de probă rămase, din {trial}. Pro adaugă încă {monthly} în fiecare lună.",
+            "packsAfterTrial": "Pachetele de credite apar odată cu Pro.",
+            "startPro": "Începeți Pro acum",
+            "locked": {
+                "pastDue": "Plătiți mai întâi factura refuzată.",
+                "canceling": "Reluați Pro pentru a adăuga credite."
+            },
+            "success": {
+                "title": "{count, plural, one {# credit adăugat} few {# credite adăugate} other {# de credite adăugate}}",
+                "body": "Acum aveți {count, plural, one {# credit} few {# credite} other {# de credite}}.",
+                "chargedTo": "Debitat de pe {card}"
+            }
+        },
+        "usage": {
+            "lastDays": "{count, plural, one {Ultima zi} few {Ultimele # zile} other {Ultimele # de zile}} · credite: {credits}",
+            "byCoworker": "După coworker",
+            "empty": "Nimic consumat încă în această perioadă."
+        },
+        "apps": {
+            "inUse": "{used} din {count, plural, one {# loc} few {# locuri} other {# de locuri}} în uz",
+            "noSlotMonthly": "Niciun loc · {price} pe lună",
+            "noSlotYearly": "Niciun loc · {price} pe an",
+            "freeUntil": "Un loc gratuit până pe {date}",
+            "lessAria": "Un loc {app} mai puțin",
+            "moreAria": "Un loc {app} în plus",
+            "loading": "Se verifică conturile în uz…",
+            "disconnectFirst": "Deconectați mai întâi un cont {app}.",
+            "trialOneSlot": "Proba include un loc. Începeți Pro pentru mai multe.",
+            "trialKeepsSlot": "Locul de probă rămâne până începe Pro.",
+            "connectHint": "Conectați conturile din aplicația propriu-zisă: fiecare ocupă un loc.",
+            "cantRemoveUsed": "Un loc cu un cont în el nu poate fi eliminat: deconectați mai întâi contul.",
+            "addedLine": "{app}, +{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
+            "removedLine": "{app}, -{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
+            "newTotal": "Total nou",
+            "dueToday": "De plată azi, pentru restul perioadei",
+            "dueTodayTrial": "De plată azi, în perioada de probă",
+            "removedNote": "Un loc eliminat rămâne în plan până la {date}.",
+            "addAndPay": "Adăugați {count, plural, one {# loc} few {# locuri} other {# de locuri}} · plătiți <amount></amount>",
+            "save": "Salvați",
+            "acceptTerms": "Acceptați mai întâi termenii",
+            "yourRenewal": "reînnoirea dvs.",
+            "locked": {
+                "pastDue": "Plătiți factura refuzată înainte de a schimba locurile.",
+                "canceling": "Reluați Pro înainte de a schimba locurile."
+            },
+            "success": {
+                "title": "Locuri actualizate",
+                "addedBody": "Conectați noul cont din aplicație pentru a pune locul la treabă.",
+                "removedBody": "Locul iese din plan la {date}."
+            }
+        },
+        "payment": {
+            "card": "Card",
+            "replace": "Înlocuiți",
+            "add": "Adăugați",
+            "everyCharge": "Toate plățile merg pe acest card.",
+            "onInvoices": "Pe facturi",
+            "edit": "Editați",
+            "company": "Firmă",
+            "country": "Țară",
+            "taxId": "Cod de TVA sau cod fiscal",
+            "saveCard": "Salvați cardul",
+            "saveAndPay": "Salvați cardul și plătiți {amount}",
+            "cardFootnote": "Următoarele facturi se plătesc cu acest card.",
+            "invoiceOf": "Factura din {date}",
+            "success": {
+                "cardTitle": "Card salvat",
+                "cardBody": "Următoarele plăți se fac cu acest card.",
+                "paidTitle": "Plată primită",
+                "paidBody": "Spațiul de lucru a revenit la normal.",
+                "detailsTitle": "Date salvate",
+                "numberRemovedTitle": "Număr eliminat",
+                "detailsBody": "Vor apărea pe facturile următoare."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "Mașină {size}",
+            "storage": "{count, plural, one {Pachet de stocare} few {Pachete de stocare × #} other {Pachete de stocare × #}}",
+            "appSlots": "{count, plural, one {{app}} few {{app} × #} other {{app} × #}}",
+            "creditPacks": "{count, plural, one {Pachet de credite} few {Pachete de credite × #} other {Pachete de credite × #}}",
+            "prorated": "{items} (proporțional)",
+            "other": "Factură",
+            "paid": "Plătită",
+            "unpaid": "Neplătită",
+            "download": "Descărcați factura"
+        },
+        "invoices": {
+            "empty": "Nicio factură încă.",
+            "emptyTrial": "Nicio factură încă. Prima vine când începe Pro."
+        },
+        "referral": {
+            "monthsEarned": "Luni gratuite obținute",
+            "takenOff": "Se scad din următoarea factură Pro."
+        },
+        "cancel": {
+            "periodEnd": "sfârșitul perioadei",
+            "trial": {
+                "nothingCharged": "Nu se plătește nimic.",
+                "keepRunning": "Coworkerii dvs. funcționează până la sfârșitul perioadei de probă, peste {count, plural, one {# zi} few {# zile} other {# de zile}}.",
+                "saved": "Apoi spațiul de lucru intră în pauză și e păstrat {days} zile."
+            },
+            "paid": {
+                "keepRunning": "Coworkerii dvs. funcționează până pe {date}.",
+                "pauses": "Apoi programările se opresc și spațiul de lucru intră în pauză.",
+                "saved": "Coworkerii, memoria, skill-urile și fișierele sunt păstrate {days} zile.",
+                "restart": "Reporniți Pro oricând pentru a continua de unde ați rămas."
+            },
+            "keep": "Păstrez planul",
+            "cancelPlan": "Anulați planul",
+            "cancelTrial": "Anulați proba"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "Adăugați un card, {amount} azi",
+        "addCard": "Adăugați un card"
+    },
+    "machine": {
+        "sizes": {
+            "small": "Mică",
+            "medium": "Medie",
+            "large": "Mare"
+        },
+        "current": "Actuală",
+        "included": "Inclusă",
+        "extraMonthly": "+{amount} / lună",
+        "extraYearly": "+{amount} / lună, facturat anual",
+        "specs": {
+            "disk": "{gb} GB de stocare",
+            "memory": "{gb} GB de memorie",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {Fără copii de rezervă} one {# zi de copii de rezervă} few {# zile de copii de rezervă} other {# de zile de copii de rezervă}}"
+        },
+        "storage": {
+            "title": "Stocare suplimentară",
+            "line": "+{gb} GB pentru {amount} pe lună fiecare",
+            "less": "Un pachet de stocare mai puțin",
+            "more": "Încă un pachet de stocare",
+            "max": "Cel mult {count, plural, one {# pachet} few {# pachete} other {# de pachete}}."
+        },
+        "trialReason": "Dimensiunile de mașină vin cu Pro. Începeți Pro acum pentru a alege una.",
+        "lifetimeTrialReason": "Proba aplicațiilor este încă în curs. Alegeți o dimensiune de mașină după ce se încheie.",
+        "startPro": "Începeți Pro acum",
+        "locked": {
+            "pastDue": "Plătiți mai întâi factura refuzată.",
+            "canceling": "Reluați Pro pentru a schimba mașina."
+        },
+        "yourRenewal": "reînnoirea dvs.",
+        "tooFull": "Mașina dvs. conține {used} GB, prea mult pentru {size} GB.",
+        "acceptTerms": "Acceptați mai întâi termenii",
+        "nothingToday": "Nimic de plată azi.",
+        "rows": {
+            "storage": "Stocare",
+            "memory": "Memorie",
+            "processor": "Procesor",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "De plată azi",
+            "until": "Până la {date}",
+            "from": "De la {date}",
+            "machine": "{size}, {disk} GB",
+            "monthly": "În fiecare lună",
+            "perMonth": "{amount} pe lună"
+        },
+        "notes": {
+            "restart": "Mașina repornește o singură dată, în mai puțin de un minut, imediat ce niciun coworker nu rulează. Fișierele, coworkerii și conversațiile rămân neschimbate.",
+            "diskLive": "Discul crește pe loc. Nimic nu repornește.",
+            "partLater": "Ce returnați rămâne disponibil până la {date}.",
+            "move": "Pe {date}, spațiul de lucru se mută pe o mașină nouă de această dimensiune: câteva minute de indisponibilitate, iar totul vine cu el.",
+            "pending": "Mașina dvs. trece la {size} cu {disk} GB pe {date}. Alegeți dimensiunea actuală pentru a o păstra.",
+            "resizing": "Mașina dvs. este redimensionată. Va fi gata în câteva minute.",
+            "diskUsed": "Disc folosit: {used} din {total} GB. O mașină mai mare oferă mai mult spațiu pentru fișiere și mai mulți coworkeri simultan.",
+            "lifetimeCheckout": "Facturat lunar împreună cu locurile pentru aplicații, de azi.",
+            "lifetimeProrated": "Facturat azi pentru restul lunii, apoi lunar împreună cu locurile pentru aplicații."
+        },
+        "cta": {
+            "upgrade": "Măriți · plătiți <amount></amount>",
+            "upgradePlain": "Măriți",
+            "keep": "Păstrați {size}",
+            "switchOn": "Schimbați pe {date}",
+            "subscribe": "Abonați-vă · {amount} pe lună"
+        },
+        "success": {
+            "upTitle": "Mașina {size} este pe drum",
+            "upBody": "Mașina dvs. crește în următoarele minute.",
+            "keptTitle": "Mașina {size} a fost păstrată",
+            "keptBody": "Nimic nu se schimbă pe factură.",
+            "downTitle": "Mașina {size} de la {date}",
+            "downBody": "Păstrați mașina mai mare până atunci."
+        },
+        "lifetimeTitle": "Mașină"
+    }
+}

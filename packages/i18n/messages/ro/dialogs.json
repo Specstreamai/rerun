@@ -1,0 +1,753 @@
+{
+    "account": {
+        "emailChangeNeedsCurrentAddress": "Această modificare trebuie încă confirmată de pe adresa dumneavoastră actuală.",
+        "emailUpdated": "E-mail actualizat",
+        "phoneUpdated": "Număr de telefon actualizat",
+        "connectFailed": "Nu s-a putut conecta {provider}. Încercați din nou.",
+        "disconnectFailed": "Nu s-a putut deconecta {provider}. Încercați din nou.",
+        "onlySignInMethod": "{provider} este singura metodă de conectare legată de acest cont.",
+        "disconnected": "{provider} deconectat",
+        "changeEmail": "Schimbați e-mailul",
+        "addEmail": "Adăugați un e-mail",
+        "changePhone": "Schimbați numărul de telefon",
+        "addPhone": "Adăugați un număr de telefon",
+        "googleNeedsBrowser": "Deschideți {brand} în browser pentru a conecta Google."
+    },
+    "members": {
+        "title": "Membri",
+        "description": "Administratorii gestionează facturarea, membrii și setările. Membrii folosesc coworkerii.",
+        "adminOnly": "Doar un administrator poate gestiona membrii",
+        "seatsFullOne": "Spațiul de lucru este limitat la un singur loc.",
+        "seatsFull": "Spațiul de lucru este limitat la {count, plural, one {# loc} few {# locuri} other {# de locuri}}.",
+        "fallbackLabel": "Membru",
+        "nowAdmin": "{name} este acum administrator",
+        "nowMember": "{name} este acum membru",
+        "removed": "{name} a fost eliminat din spațiul de lucru",
+        "unknownUser": "Utilizator necunoscut",
+        "lastAdmin": "Spațiul de lucru are nevoie de cel puțin un administrator",
+        "you": "Dumneavoastră",
+        "adminBadge": "Admin",
+        "manage": "Gestionați {email}",
+        "makeAdmin": "Faceți administrator",
+        "makeMember": "Faceți membru",
+        "remove": "Eliminați",
+        "removeConfirm": {
+            "title": "Eliminați {email}?",
+            "description": "Persoana pierde imediat accesul la acest spațiu de lucru și la tot ce conține. O puteți invita din nou mai târziu."
+        },
+        "revokeConfirm": {
+            "title": "Revocați invitația pentru {email}?",
+            "description": "Linkul de invitație nu va mai funcționa. Puteți trimite unul nou oricând.",
+            "confirm": "Revocați"
+        },
+        "invite": {
+            "assignLater": "atribuire ulterioară",
+            "pending": "În așteptare",
+            "revoke": "Revocați invitația",
+            "linkHint": "Trimiteți acest link către {email}. Funcționează doar pentru această persoană, o singură dată.",
+            "copyLink": "Copiați linkul de invitație",
+            "emailLabel": "Invitați prin e-mail",
+            "emailPlaceholder": "coleg@{domain}",
+            "boxes": "Boxes",
+            "submit": "Invitați",
+            "sent": "Invitație trimisă către {email}"
+        },
+        "scope": {
+            "all": {
+                "label": "Toate Boxes",
+                "description": "Fiecare Box deschis spațiului de lucru"
+            },
+            "assigned": {
+                "label": "Niciunul, atribuire ulterioară",
+                "description": "Doar Boxes pe care i le atribuiți"
+            }
+        },
+        "boxes": {
+            "title": "Boxes pentru {person}",
+            "back": "Înapoi la membri",
+            "adminsSeeAll": "Administratorii au acces la fiecare Box",
+            "sharedField": "Boxes partajate cu spațiul de lucru",
+            "sharedAll": "Folosește fiecare Box deschis tuturor",
+            "sharedAssigned": "Folosește doar Boxes numite mai jos",
+            "limit": {
+                "title": "Limitați accesul pentru {person} la Boxes numite?",
+                "confirm": "Limitați"
+            },
+            "group": "Boxes",
+            "empty": "Niciun Box încă",
+            "everyone": {
+                "label": "Toată lumea",
+                "description": "Îl poate folosi, Box-ul este deschis spațiului de lucru"
+            },
+            "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+            "coworkersRestricted": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} · Doar persoanele selectate",
+            "accessTo": "Acces la {box}",
+            "restrictBox": "Restricționați acest Box",
+            "restrict": {
+                "title": "Restricționați {box}?",
+                "description": "Doar {person}, persoanele deja numite pe el și administratorii păstrează accesul.",
+                "confirm": "Restricționați"
+            },
+            "removeAccess": {
+                "title": "Eliminați accesul la {box}?",
+                "confirm": "Eliminați"
+            }
+        },
+        "descriptionManaged": "Administratorii gestionează membrii și setările. Membrii folosesc coworkerii."
+    },
+    "createWorkspace": {
+        "nameRequired": "Numele este obligatoriu",
+        "invitesFailed": "Spațiul de lucru a fost creat, dar {count, plural, one {# invitație nu a putut fi trimisă} few {# invitații nu au putut fi trimise} other {# de invitații nu au putut fi trimise}}. Treceți la un plan superior pentru a invita colegi.",
+        "steps": {
+            "name": {
+                "title": "Denumiți spațiul de lucru",
+                "description": "Un spațiu de lucru reunește Boxes, coworkerii și echipa dumneavoastră. Îl puteți redenumi mai târziu."
+            },
+            "icon": {
+                "title": "Alegeți o pictogramă",
+                "description": "Alegeți o ilustrație pentru spațiul de lucru. O puteți schimba mai târziu."
+            },
+            "team": {
+                "title": "Invitați echipa",
+                "description": "Adăugați colegi pentru a colabora în acest spațiu de lucru."
+            }
+        },
+        "name": "Nume",
+        "namePlaceholder": "ex. Acme SRL",
+        "email": "E-mail",
+        "emailPlaceholder": "coleg@{domain}",
+        "emailHint": "Colegii primesc o invitație prin e-mail când creați spațiul de lucru. Invitațiile necesită un plan Team sau Scale.",
+        "add": "Adăugați",
+        "removeMember": "Eliminați {email}",
+        "open": "Deschideți spațiul de lucru",
+        "back": "Înapoi",
+        "continue": "Continuați",
+        "creating": "Se creează",
+        "create": "Creați spațiul de lucru",
+        "preview": {
+            "you": "dumneavoastră",
+            "namePlaceholder": "Numele spațiului de lucru",
+            "solo": "Solo",
+            "members": "Membri",
+            "owner": "Proprietar"
+        }
+    },
+    "deleteAccount": {
+        "title": "Ștergeți contul?",
+        "description": "Veți fi deconectat și nu vă veți mai putea conecta la acest cont. Spațiile de lucru în care sunteți singurul membru se opresc definitiv. Această acțiune este ireversibilă.",
+        "typeToConfirm": "Tastați <strong>{word}</strong> pentru a confirma.",
+        "confirm": "Ștergeți"
+    },
+    "deleteBox": {
+        "title": "Ștergeți Box-ul?",
+        "holdsCoworkers": "Acest Box conține încă {count, plural, one {# coworker. Mutați-l în alt Box sau ștergeți-l mai întâi.} few {# coworkeri. Mutați-i în alt Box sau ștergeți-i mai întâi.} other {# de coworkeri. Mutați-i în alt Box sau ștergeți-i mai întâi.}}",
+        "description": "Această acțiune este ireversibilă. Box-ul va fi eliminat definitiv.",
+        "typeToConfirm": "Tastați <strong>{name}</strong> pentru a confirma.",
+        "confirm": "Ștergeți"
+    },
+    "claimBox": {
+        "title": "Box nou",
+        "description": "Denumiți Box-ul sau alegeți un nume sugerat.",
+        "boxFirst": {
+            "heading": "Creați mai întâi un Box",
+            "description": "Noul coworker va ajunge în el, iar dumneavoastră îl gestionați."
+        }
+    },
+    "boxExplainer": {
+        "title": "Ce este un Box?",
+        "points": {
+            "room": {
+                "label": "O cameră a spațiului de lucru",
+                "description": "Unul pentru fiecare echipă, client sau proiect."
+            },
+            "home": {
+                "label": "Casă pentru mai mulți coworkeri",
+                "description": "Coworkerii trăiesc și lucrează unul lângă altul în el."
+            },
+            "shared": {
+                "label": "Nimic nu este izolat",
+                "description": "Fiecare coworker partajează fișierele și datele spațiului de lucru."
+            },
+            "free": {
+                "label": "Gratuit și instantaneu",
+                "description": "Creați câte sunt necesare pentru munca dumneavoastră."
+            }
+        }
+    },
+    "phoneVerification": {
+        "title": "Un ultim pas",
+        "subtitle": "Adăugați numărul de telefon."
+    },
+    "boxAccess": {
+        "title": "Acces la {box}",
+        "description": "Accesul se aplică fiecărui coworker din acest Box",
+        "unnamedBox": "Box fără nume",
+        "visibilityField": "Cine poate folosi acest Box",
+        "visibility": {
+            "workspace": "Toată lumea din spațiul de lucru",
+            "restricted": "Doar persoanele selectate"
+        },
+        "people": "Persoane",
+        "addPeople": "Adăugați persoane",
+        "emptyRestricted": "Deocamdată, doar administratorii pot folosi acest Box.",
+        "emptyOpen": "Numiți persoane pentru a le permite să gestioneze acest Box.",
+        "restrict": {
+            "title": "Restricționați {box}?",
+            "descriptionWithPeople": "Doar persoanele listate aici și administratorii păstrează accesul.",
+            "descriptionEmpty": "Doar administratorii păstrează accesul până când adăugați persoane.",
+            "confirm": "Restricționați"
+        },
+        "admin": "Admin",
+        "createdBox": "A creat acest Box",
+        "accessOf": "Accesul pentru {person}",
+        "remove": {
+            "title": "Eliminați {person}?",
+            "confirm": "Eliminați",
+            "ariaLabel": "Eliminați {person}"
+        },
+        "add": {
+            "title": "Adăugați persoane",
+            "back": "Înapoi la acces",
+            "peopleField": "Persoane",
+            "placeholder": "Alegeți colegi",
+            "search": "Căutați după nume sau e-mail",
+            "empty": "Nu mai este nimeni de adăugat",
+            "accessField": "Acces",
+            "submit": "Adăugați",
+            "submitMany": "Adăugați {count, plural, one {# persoană} few {# persoane} other {# de persoane}}"
+        },
+        "levels": {
+            "none": {
+                "label": "Fără acces",
+                "description": "Nu vede acest Box"
+            },
+            "use": {
+                "label": "Poate folosi",
+                "description": "Discută cu coworkerii lui și vede munca lor"
+            },
+            "manage": {
+                "label": "Poate gestiona",
+                "description": "Poate și edita, muta și șterge coworkeri"
+            }
+        },
+        "teammate": "Coleg",
+        "adminOnly": "Doar un administrator poate schimba cine are acces la un Box",
+        "adminsAlways": "Administratorii au întotdeauna acces",
+        "manageReason": "Doar un administrator sau un manager al acestui Box poate schimba acest lucru",
+        "outcome": {
+            "admin": "Administratorii păstrează accesul la fiecare Box; acest lucru elimină doar rândul.",
+            "restricted": "Persoana pierde imediat accesul la acest Box și la coworkerii lui.",
+            "manage": "Persoana nu mai gestionează acest Box. Acesta rămâne deschis tuturor din spațiul de lucru.",
+            "use": "Accesul propriu dispare. Box-ul rămâne deschis tuturor din spațiul de lucru.",
+            "scope": "Persoana păstrează doar Boxes numite mai jos. Fiecare Box deschis tuturor iese imediat din accesul ei.",
+            "level": "Persoana pierde imediat accesul la acest Box și la coworkerii lui."
+        }
+    },
+    "newBox": {
+        "heading": "Denumiți noul Box",
+        "description": "Un Box este un nume pe panoul dumneavoastră, un loc în care vă organizați coworkerii pe departamente.",
+        "creating": "Se creează…",
+        "createNamed": "Creați {name}",
+        "create": "Creați Box-ul",
+        "nameLabel": "Numele Box-ului",
+        "failed": "Box-ul nu a putut fi creat",
+        "placeholderName": "Marketing",
+        "suggestedNames": {
+            "clients": "Clienți",
+            "marketing": "Marketing",
+            "newBusiness": "Afaceri noi",
+            "operations": "Operațiuni",
+            "finance": "Financiar",
+            "personal": "Personal",
+            "store": "Magazin",
+            "customerCare": "Relații clienți",
+            "supplyChain": "Aprovizionare",
+            "product": "Produs",
+            "engineering": "Dezvoltare",
+            "support": "Suport",
+            "sales": "Vânzări",
+            "accounts": "Conturi",
+            "recruiting": "Recrutare",
+            "listings": "Anunțuri",
+            "legal": "Juridic",
+            "compliance": "Conformitate",
+            "content": "Conținut",
+            "business": "Afaceri",
+            "community": "Comunitate",
+            "sponsors": "Sponsori",
+            "work": "Muncă",
+            "projects": "Proiecte",
+            "admin": "Administrativ",
+            "ops": "Operațional"
+        }
+    },
+    "renameBox": {
+        "title": "Redenumiți Box-ul",
+        "description": "Numele afișat pe panou. Nimic altceva nu depinde de el.",
+        "nameLabel": "Nume",
+        "placeholder": "Box fără nume",
+        "submit": "Redenumiți",
+        "nameRequired": "Numele este obligatoriu",
+        "nameTooLong": "Folosiți mai puțin de {max} caractere"
+    },
+    "newAgent": {
+        "title": "Coworker nou",
+        "description": "Descrieți sarcina sau porniți de la o sugestie ori de la un șablon.",
+        "headingNamed": "Ce ar trebui să facă {name}?",
+        "heading": "Ce ar trebui să facă noul coworker?",
+        "suggestionsForBox": "Sau porniți de la unul ales pentru {boxName}"
+    },
+    "renameAgent": {
+        "title": "Redenumiți coworkerul",
+        "description": "Numele afișat pe panou și în conversații. @handle-ul se actualizează odată cu el.",
+        "nameLabel": "Nume",
+        "submit": "Redenumiți",
+        "nameRequired": "Numele este obligatoriu",
+        "nameTooLong": "Folosiți mai puțin de {max} caractere"
+    },
+    "deleteAgent": {
+        "title": "Ștergeți acest coworker?",
+        "description": "Coworkerul și datele sale de pe engine vor fi șterse definitiv. Această acțiune este ireversibilă.",
+        "typeToConfirm": "Tastați <b>{name}</b> pentru a confirma.",
+        "confirm": "Ștergeți"
+    },
+    "importAgent": {
+        "title": "Importați un coworker",
+        "description": "Agentul dumneavoastră se mută singur aici, cu skill-urile, sarcinile și memoria sa.",
+        "connectorUrl": "URL-ul conectorului",
+        "copyConnectorUrl": "Copiați URL-ul conectorului",
+        "pasteIn": "Lipiți în {source}",
+        "expires": "Expiră în 24 de ore.",
+        "copyPrompt": "Copiați promptul",
+        "otherSource": "Altul",
+        "grokConnectorStep": "Adăugați URL-ul în grok.com/connectors ca un conector personalizat, apoi lipiți promptul."
+    },
+    "agentShare": {
+        "unavailable": "Acest link de partajare nu mai este disponibil",
+        "titleNamed": "Adăugați {name}",
+        "title": "Adăugați acest coworker",
+        "description": "Verificați ce face acest coworker, apoi plasați-l pe panoul dumneavoastră.",
+        "sentBy": "{name} v-a trimis o copie a acestui coworker. Va rula în propriul dumneavoastră Box.",
+        "sentBySomeone": "Cineva v-a trimis o copie a acestui coworker. Va rula în propriul dumneavoastră Box."
+    },
+    "templateDeepLink": {
+        "unavailable": "Acest link de șablon nu mai este disponibil",
+        "titleNamed": "Instalați „{title}”",
+        "title": "Instalați acest șablon",
+        "description": "Verificați ce instalează acest șablon, apoi plasați coworkerii lui pe panoul dumneavoastră."
+    },
+    "createTemplate": {
+        "defaultDescription": "Creați o ciornă de șablon din sandbox. Echipa Rerun o verifică înainte de publicare.",
+        "title": "Șablon nou",
+        "doneLabel": "Deschideți șablonul",
+        "titleField": "Titlu",
+        "titlePlaceholder": "ex. SDR outbound",
+        "helperWithSlug": "{length}/{limit} · /templates/{slug}",
+        "helperEmpty": "{length}/{limit} · Adresa publică este generată din titlu.",
+        "titleRequired": "Titlul este obligatoriu",
+        "continue": "Continuați"
+    },
+    "expertProfile": {
+        "title": "Profilul dumneavoastră public",
+        "submit": "Salvați și publicați",
+        "submitting": "Se salvează…",
+        "saved": "Profilul public a fost actualizat."
+    },
+    "apiKeys": {
+        "title": "Chei API",
+        "description": "Conectați Claude Code sau orice client MCP la acest spațiu de lucru.",
+        "connectSection": "Conectați un client",
+        "keysSection": "Chei",
+        "docsLink": "Chei API",
+        "newKey": {
+            "open": "Cheie nouă",
+            "title": "Cheie nouă",
+            "description": "Denumiți-o și setați-i accesul.",
+            "name": "Nume",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Tip",
+            "create": "Creați cheia",
+            "grantsNothing": "Acordați cheii Citire sau Scriere pe cel puțin un grup."
+        },
+        "types": {
+            "read_only": {
+                "label": "Doar citire",
+                "summary": "Listează, citește și caută. Orice modificare este refuzată."
+            },
+            "full": {
+                "label": "Acces complet",
+                "summary": "Tot ce puteți face, inclusiv ștergerea coworkerilor."
+            },
+            "custom": {
+                "label": "Personalizat",
+                "summary": "Alegeți dumneavoastră, grup cu grup."
+            },
+            "import": {
+                "label": "Import"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkeri",
+            "conversations": "Conversații",
+            "memory": "Memorie și fișiere",
+            "databases": "Baze de date",
+            "automations": "Automatizări",
+            "vault": "Vault și aplicații"
+        },
+        "levels": {
+            "none": "Niciunul",
+            "read": "Citire",
+            "write": "Scriere"
+        },
+        "revoked": "Cheia {name} a fost revocată",
+        "adminOnly": "Doar un administrator poate gestiona cheile API",
+        "empty": "Nicio cheie încă. Tratați o cheie ca pe o parolă: acționează cu accesul dumneavoastră.",
+        "lastUsed": "Folosită {time}",
+        "neverUsed": "Nefolosită niciodată",
+        "revokeThisKey": "Revocați această cheie",
+        "created": {
+            "warning": "Copiați această cheie acum. Nu va mai fi afișată niciodată.",
+            "copyKey": "Copiați cheia",
+            "dismiss": "Am copiat-o"
+        },
+        "revoke": {
+            "title": "Revocați această cheie?",
+            "description": "Cheia {name} nu mai funcționează imediat, iar tot ce rulează cu ea își pierde accesul la spațiul de lucru. Cheia nu poate fi recuperată, dar puteți crea alta.",
+            "descriptionUnnamed": "Această cheie nu mai funcționează imediat, iar tot ce rulează cu ea își pierde accesul la spațiul de lucru. Cheia nu poate fi recuperată, dar puteți crea alta.",
+            "confirm": "Revocați"
+        }
+    },
+    "copy": {
+        "snippet": "Copiați {label}",
+        "fullGuide": "Ghid complet de configurare"
+    },
+    "servers": {
+        "title": "Servere",
+        "description": "Mașina pe care rulează coworkerii. Una pentru fiecare spațiu de lucru.",
+        "connected": "Conectat",
+        "unreachable": "Inaccesibil",
+        "runningSummary": "{address} · {count, plural, one {# coworker activ} few {# coworkeri activi} other {# de coworkeri activi}}",
+        "runningSummaryWithCommit": "{address} · {count, plural, one {# coworker activ} few {# coworkeri activi} other {# de coworkeri activi}} · {commit}",
+        "unreachableSummary": "{address} · aplicația nu îl poate accesa acum",
+        "thisWorkspace": "Serverul acestui spațiu de lucru",
+        "remove": "Eliminați",
+        "manualSection": "Introduceți manual un server",
+        "address": "Adresă",
+        "apiKey": "Cheie API",
+        "apiKeyPlaceholder": "RERUN_API_KEY al engine-ului",
+        "back": "Înapoi",
+        "connect": "Conectați",
+        "addSection": "Adăugați un server",
+        "addIntro": "Coworkerii rulează pe o mașină care vă aparține. Rulați această comandă pe ea, cu Docker instalat. Se conectează singură.",
+        "publicAddress": "Adresa la care o accesează aplicația (opțional)",
+        "copyCommand": "Copiați comanda",
+        "waiting": "Se așteaptă serverul. Comanda funcționează o singură dată, timp de 15 minute.",
+        "enterManually": "Introduceți adresa și cheia",
+        "add": "Adăugați serverul",
+        "removed": "Server eliminat",
+        "confirmRemove": {
+            "title": "Eliminați acest server?",
+            "description": "Coworkerii nu mai răspund până când atașați din nou un server. Tot ce știu rămâne pe mașină: atașați-o din nou pentru a-i recupera.",
+            "confirm": "Eliminați"
+        }
+    },
+    "aiProviders": {
+        "title": "Furnizori AI",
+        "description": "Abonamentele și cheile API pe care rulează coworkerii."
+    },
+    "knowledgeBase": {
+        "title": "Brain",
+        "description": "Ce știe fiecare coworker din acest spațiu de lucru despre compania dumneavoastră, plus fișierele și tabelele pe care le partajează."
+    },
+    "clearMemories": {
+        "title": "Ștergeți toate amintirile?",
+        "description": "Toate amintirile acestui coworker vor fi șterse definitiv. Această acțiune este ireversibilă.",
+        "confirm": "Ștergeți tot"
+    },
+    "deleteTable": {
+        "title": "Ștergeți tabelul „{table}”?",
+        "description": "Întregul tabel și toate rândurile sale vor fi șterse definitiv. Această acțiune este ireversibilă.",
+        "confirm": "Ștergeți"
+    },
+    "purgeTable": {
+        "title": "Goliți tabelul „{table}”?",
+        "description": "Toate rândurile din tabel vor fi șterse, inclusiv cele ascunse de căutarea curentă. Tabelul și coloanele sale rămân. Această acțiune este ireversibilă.",
+        "confirm": "Goliți"
+    },
+    "notifications": {
+        "title": "Notificări",
+        "tabs": {
+            "coworkers": "Coworkeri",
+            "account": "Cont"
+        },
+        "descriptions": {
+            "coworkers": "Ce merită să vă întrerupă. Se salvează automat.",
+            "account": "Alegeți ce e-mailuri de cont primiți."
+        },
+        "pickCoworker": "Alegeți un coworker"
+    },
+    "notificationPermission": {
+        "title": "Doriți să fiți anunțat când coworkerul termină?",
+        "description": "Continuă să lucreze după ce închideți această filă. Vă anunțăm când are nevoie de dumneavoastră.",
+        "enable": "Activați notificările",
+        "later": "Nu acum"
+    },
+    "confirm": {
+        "confirm": "Ștergeți"
+    },
+    "closeRunningTab": {
+        "title": "Închideți această conversație?",
+        "description": "Agentul lucrează încă la această conversație. Închiderea filei nu oprește rularea: aceasta continuă în fundal.",
+        "confirm": "Închideți"
+    },
+    "shortcuts": {
+        "title": "Comenzi rapide de la tastatură",
+        "description": "Navigați mai rapid în {brand} cu aceste comenzi rapide.",
+        "groups": {
+            "general": "General",
+            "chat": "Chat",
+            "files": "Fișiere",
+            "board": "Panou"
+        },
+        "actions": {
+            "controlCenter": "Deschideți centrul de control",
+            "askRerun": "{named, select, yes {Întrebați-l pe {name}, în afara unui chat} other {Întrebați-l pe Chief of Staff, în afara unui chat}}",
+            "holdToTalk": "{named, select, yes {Țineți apăsat pentru a vorbi cu {name}} other {Țineți apăsat pentru a vorbi cu Chief of Staff}}",
+            "searchInPage": "Căutați în pagină",
+            "newConversation": "Conversație nouă",
+            "closeTab": "Închideți fila activă",
+            "sendMessage": "Trimiteți mesajul",
+            "newLine": "Rând nou",
+            "selectMessage": "Selectați un mesaj",
+            "editMessage": "Editați mesajul selectat",
+            "regenerateReply": "Regenerați răspunsul selectat",
+            "quoteSelection": "Răspundeți la textul selectat",
+            "copyMessage": "Copiați mesajul selectat",
+            "copyMessageLink": "Copiați un link către mesajul selectat",
+            "deleteMessage": "Ștergeți mesajul selectat",
+            "deselectMessage": "Anulați selecția",
+            "previousFile": "Fișierul anterior",
+            "nextFile": "Fișierul următor",
+            "zoomIn": "Măriți",
+            "zoomOut": "Micșorați",
+            "fitBoard": "Încadrați tot panoul",
+            "fitBox": "Încadrați Box-ul 1 până la 9"
+        }
+    },
+    "viewSettings": {
+        "layoutDescriptions": {
+            "table": "Comparați valori pe coloane.",
+            "list": "Rânduri citite după nume: persoane, companii, mesaje.",
+            "gallery": "Rânduri recunoscute după imagine: produse, anunțuri.",
+            "board": "Rânduri care trec prin statusuri: un pipeline, sarcini."
+        },
+        "editTitle": "Editați vizualizarea",
+        "newTitle": "Vizualizare nouă",
+        "description": "O vizualizare a tabelului <mono>{table}</mono>. Oricine deschide acest tabel o vede, iar coworkerul o poate afișa în chat.",
+        "name": "Nume",
+        "namePlaceholder": "ex. Pipeline",
+        "layout": "Aspect",
+        "columns": "Coloane",
+        "columnsHint": "Coloanele debifate rămân în tabel, doar ascunse în această vizualizare.",
+        "groupBy": "Grupați după",
+        "roles": {
+            "title": "Titlu",
+            "subtitle": "Subtitlu",
+            "image": "Imagine",
+            "badge": "Etichetă",
+            "value": "Valoare",
+            "date": "Dată"
+        },
+        "pictureShape": "Forma imaginii",
+        "shapes": {
+            "square": "Pătrat",
+            "landscape": "Peisaj",
+            "portrait": "Portret"
+        },
+        "sortBy": "Sortați după",
+        "insertionOrder": "Ordinea adăugării",
+        "ascending": "Crescător",
+        "descending": "Descrescător",
+        "formats": "Formate",
+        "formatsHint": "Cum se citește fiecare valoare: un preț, o dată, o notă, un status.",
+        "formatOf": "Formatul coloanei {column}",
+        "plainFormat": "Simplu",
+        "colors": "Culori",
+        "colorsBoardHint": "Coloanele listate aici apar primele, în această ordine.",
+        "emptyValue": "Gol",
+        "colorOf": "Culoarea pentru {value}",
+        "colorOfEmpty": "Culoarea valorilor goale",
+        "automaticColor": "Automat",
+        "create": "Creați vizualizarea",
+        "none": "Niciuna",
+        "pickColumn": "Alegeți o coloană",
+        "preview": "Previzualizare",
+        "nameRequired": "Denumiți vizualizarea",
+        "titleColumnRequired": "Alegeți coloana după care este denumit fiecare element",
+        "groupByRequired": "Alegeți coloana ale cărei valori devin coloane"
+    },
+    "engineWaitlist": {
+        "title": "Momentan suntem la capacitate maximă",
+        "subtitle": "Prea multe echipe s-au alăturat astăzi și toate mașinile sunt ocupate. Sunteți pe lista de așteptare: răspunsurile vă sunt salvate, iar această pagină se deblochează singură imediat ce se eliberează o mașină.",
+        "signedInAs": "Conectat ca <b>{email}</b>",
+        "signOut": "Deconectați-vă"
+    },
+    "sandboxReactivation": {
+        "title": "Solicitați reactivarea",
+        "description": "Sandboxul revine după ce vă aprobăm cererea.",
+        "asideTitle": "De ce a fost arhivat sandboxul meu?",
+        "points": {
+            "archived": {
+                "label": "Arhivat după 30 de zile de nefolosire",
+                "description": "Un sandbox ține o mașină pornită, așa că unul pe care nu-l deschide nimeni o eliberează."
+            },
+            "kept": {
+                "label": "Nu s-a pierdut nimic",
+                "description": "Coworkerii, memoria și fișierele lor sunt salvate în arhivă."
+            },
+            "reviewed": {
+                "label": "Verificăm fiecare cerere",
+                "description": "Spuneți-ne ce construiți și vă readucem sandboxul."
+            },
+            "restored": {
+                "label": "Exact cum l-ați lăsat",
+                "description": "După aprobare, restaurarea durează câteva minute."
+            }
+        },
+        "noteLabel": "Ce intenționați să construiți?",
+        "noteHint": "Una sau două propoziții sunt suficiente.",
+        "submit": "Trimiteți cererea",
+        "failed": "Cererea nu a putut fi trimisă. Încercați din nou."
+    },
+    "paidApp": {
+        "slotAdded": "Loc adăugat în planul dumneavoastră.",
+        "slotAddedTrial": "Loc adăugat, {price} în perioada de probă.",
+        "slotRemoved": "Loc eliberat. Rămâne utilizabil până la următoarea reînnoire."
+    },
+    "linkedinPro": {
+        "description": "Conturile LinkedIn cu care acționează coworkerii.",
+        "connectDescription": "Conectați contul LinkedIn cu care acționează coworkerii.",
+        "approvalNotSeen": "LinkedIn nu a primit încă aprobarea. Atingeți Da în aplicație, apoi încercați din nou.",
+        "codeResent": "Un cod nou este pe drum.",
+        "connect": {
+            "title": "Conectați LinkedIn",
+            "reconnectTitle": "Reconectați LinkedIn",
+            "back": "Înapoi la LinkedIn Pro"
+        },
+        "checkpoint": {
+            "title": "Confirmați că sunteți dumneavoastră",
+            "hint": "LinkedIn solicită un al doilea pas",
+            "cancel": "Anulați conectarea"
+        }
+    },
+    "whatsappPro": {
+        "description": "Numerele WhatsApp cu care acționează coworkerii.",
+        "connectDescription": "Asociați numărul WhatsApp cu care acționează coworkerii.",
+        "connect": {
+            "title": "Asociați WhatsApp",
+            "reconnectTitle": "Asociați din nou WhatsApp",
+            "back": "Înapoi la WhatsApp Pro"
+        },
+        "link": {
+            "title": "Asociați telefonul",
+            "hint": "WhatsApp adaugă {brand} ca dispozitiv asociat",
+            "cancel": "Anulați asocierea"
+        }
+    },
+    "subscriptionOffer": {
+        "title": "Rulați coworkerii pe abonamentul Claude sau ChatGPT",
+        "titleWithoutClaude": "Rulați coworkerii pe abonamentul ChatGPT sau cu o cheie API",
+        "back": "Înapoi",
+        "connect": "Conectați",
+        "or": "sau",
+        "useApiKey": "Folosiți o cheie API",
+        "plans": {
+            "claude": "Claude Pro sau Max",
+            "codex": "ChatGPT Plus sau Pro",
+            "grok": "SuperGrok"
+        },
+        "decline": {
+            "cloud": "Prefer să rămân pe creditele {brand}",
+            "selfHosted": "Prefer să rămân pe OpenRouter"
+        },
+        "offer": {
+            "title": "{brand} funcționează mai bine cu abonamentul dumneavoastră Claude sau ChatGPT",
+            "description": "Conectați-l, iar coworkerii rulează pe abonamentul pe care îl plătiți deja.",
+            "titleWithoutClaude": "Coworkerii rulează pe propriul dumneavoastră AI",
+            "descriptionWithoutClaude": "Conectați abonamentul ChatGPT sau o cheie API, iar coworkerii rulează pe acesta."
+        },
+        "arguments": {
+            "ownPlan": {
+                "label": "Fiecare vine cu propriul abonament",
+                "description": "Fiecare coleg conectează abonamentul pe care îl plătește. Niciun cont dat din mână în mână."
+            },
+            "password": {
+                "label": "{brand} nu vă vede niciodată parola",
+                "description": "Aprobați pe pagina furnizorului dumneavoastră și nicăieri altundeva."
+            },
+            "unplug": {
+                "label": "Deconectați oricând",
+                "descriptionCloud": "Deconectați cu un clic, iar coworkerii revin la creditele {brand}.",
+                "descriptionSelfHosted": "Deconectați cu un clic, iar coworkerii revin la cheia OpenRouter."
+            }
+        },
+        "board": {
+            "title": "Fiecare coworker pe o conexiune proprie",
+            "description": "Două abonamente și o cheie API, unul lângă altul pe același panou.",
+            "crew": {
+                "sales": "Vânzări",
+                "customer_support": "Asistență clienți",
+                "accounting": "Contabilitate"
+            }
+        },
+        "plan": {
+            "title": "Conectați abonamentul {name}",
+            "linked": "Coworkerii rulează pe {name}",
+            "switching": "Coworkerii trec pe {name}"
+        },
+        "key": {
+            "title": "Folosiți o cheie API",
+            "detail": "Coworkerii rulează pe cheia dumneavoastră, facturată per token de furnizorul ei.",
+            "opencodeTitle": "Conectați OpenCode",
+            "opencodeDetail": "Lipiți cheia OpenCode: modelele Go rulează pe abonamentul dumneavoastră, cele din Console pe creditele dumneavoastră.",
+            "field": "Cheie API",
+            "placeholder": "Lipiți cheia",
+            "add": "Adăugați cheia",
+            "connecting": "Se conectează…",
+            "failed": "Cheia nu a putut fi adăugată",
+            "somethingWentWrong": "A apărut o eroare. Încercați din nou."
+        },
+        "connected": {
+            "title": "{name} este conectat",
+            "planDetail": "Coworkerii rulează acum pe abonamentul {name}.",
+            "opencodeDetail": "Coworkerii rulează acum pe abonamentul OpenCode Go.",
+            "keyDetail": "Coworkerii rulează acum pe această cheie.",
+            "done": "Gata"
+        }
+    },
+    "boxPicker": {
+        "title": "Alegeți un Box",
+        "description": "Noul coworker se alătură acestuia, pe un loc liber.",
+        "coworkers": "{count, plural, =0 {Niciun coworker încă} one {# coworker} few {# coworkeri} other {# de coworkeri}}"
+    },
+    "mcpConnect": {
+        "otherClient": "Altul",
+        "labels": {
+            "terminal": "Terminal",
+            "shellProfile": "Profilul shell",
+            "coworkerPanel": "Panoul coworkerului, MCP, Nou",
+            "serverUrl": "URL-ul serverului",
+            "header": "Antet",
+            "stdioClients": "Clienți care folosesc doar stdio"
+        },
+        "hints": {
+            "codexCliOnly": "Codex CLI. În aplicația ChatGPT, adăugați un conector doar cu URL-ul serverului: se conectează singur.",
+            "coworkerReach": "Îi oferă unuia dintre coworkeri același acces la acest spațiu de lucru ca unui client extern.",
+            "urlOnly": "Adăugați un conector personalizat doar cu acest URL. Vă cere să vă conectați, apoi să alegeți spațiul de lucru și accesul."
+        }
+    },
+    "headerBar": {
+        "back": "Înapoi",
+        "backTo": "Înapoi la {page}"
+    }
+}

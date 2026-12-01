@@ -1,0 +1,33 @@
+{
+    "settings": {
+        "coworkersLanguage": "Limba coworkerilor",
+        "coworkersLanguageHint": "Limba în care scriu coworkerii când lucrează singuri, după o programare sau un declanșator.",
+        "reduceMotion": "Reduceți animațiile",
+        "reduceMotionHint": "Doar pe acest dispozitiv",
+        "reduceMotionSystem": "Sistemul dumneavoastră reduce deja animațiile",
+        "fallbackName": "Spațiu de lucru",
+        "adminOnly": "Doar un administrator poate modifica setările spațiului de lucru",
+        "nameRequired": "Numele este obligatoriu",
+        "nameTooLong": "Folosiți mai puțin de {max} caractere",
+        "title": "Setările spațiului de lucru",
+        "description": "Numele și logoul spațiului de lucru, așa cum le văd echipa și invitațiile dumneavoastră.",
+        "uploadLogo": "Încărcați un logo",
+        "name": "Nume",
+        "namePlaceholder": "ex. Acme SRL",
+        "logoLink": "Logo de pe un site sau dintr-un link",
+        "noLogoFound": "Niciun logo găsit la această adresă",
+        "pickIllustration": "Sau alegeți o ilustrație",
+        "showLess": "Afișați mai puțin",
+        "showAll": "Afișați toate cele {count}",
+        "illustrationOption": "Ilustrația {number}"
+    },
+    "access": {
+        "paused": "Abonați-vă mai întâi pentru a restabili spațiul de lucru",
+        "restoring": "Disponibil după restabilirea spațiului de lucru",
+        "paymentFailed": "Actualizați mai întâi plata pentru a restabili spațiul de lucru",
+        "sandboxArchived": "Disponibil după reactivarea sandboxului",
+        "sandboxNone": "Sandboxul de expert nu are așa ceva",
+        "adminsOnly": "Doar administratorii",
+        "sandboxSingleBox": "Un sandbox are un singur Box"
+    }
+}

@@ -1,0 +1,332 @@
+{
+    "hub": {
+        "eyebrow": "Domenii",
+        "title": "Coworkeri AI pentru domeniul dumneavoastră",
+        "headline": "Găsiți coworkerii meseriei dumneavoastră.",
+        "description": "Agenții, freelanceri, e-commerce, imobiliare, startupuri, SaaS, juridic și recrutare: cei opt coworkeri pe care îi angajează primii și de ce.",
+        "gridLabel": "{count, plural, one {# domeniu} few {# domenii} other {# de domenii}}",
+        "gridTitle": "Porniți de la ceea ce faceți cu adevărat.",
+        "gridLede": "Fiecare pagină începe cu cei opt coworkeri pe care îi angajează primii firmele din acel domeniu."
+    },
+    "page": {
+        "breadcrumbLabel": "Fir de navigare",
+        "breadcrumbRoot": "Domenii",
+        "wallLabel": "Pe cine angajați",
+        "wallLede": "Fiecare este un șablon din bibliotecă: instalați-l, conectați-i aplicațiile și rulează.",
+        "painsLabel": "Unde doare",
+        "proofLabel": "De ce funcționează",
+        "proofTitle": "Ce are un coworker și nu are o fereastră de chat.",
+        "faqLabel": "Întrebări",
+        "faqTitle": "{industry} pe Rerun: întrebările dumneavoastră.",
+        "othersLabel": "Alte domenii",
+        "othersTitle": "Nu e chiar domeniul dumneavoastră?",
+        "othersLink": "Toate domeniile",
+        "notFoundTitle": "Domeniu negăsit"
+    },
+    "industries": {
+        "agencies": {
+            "crumb": "Agenții",
+            "title": "Coworkeri AI pentru agenții.",
+            "lede": "Munca ce se repetă la fiecare client (prospectarea, auditurile SEO, raportul săptămânal, urmărirea unei facturi neplătite), predată unor coworkeri care o fac în propriile dumneavoastră instrumente și vă raportează.",
+            "metaTitle": "Agenți AI pentru agenții: prospectare, SEO, rapoarte",
+            "metaDescription": "Agențiile repetă aceeași muncă la fiecare client. Angajați coworkeri AI pentru prospectare, audituri SEO, postări, rapoarte și facturi neplătite.",
+            "wallTitle": "Opt coworkeri pe care o agenție i-ar angaja primii.",
+            "templatesLink": "Șabloane pentru agenții",
+            "painsTitle": "Ce nu mai face o agenție de mână.",
+            "pains": {
+                "1": {
+                    "title": "Clienți noi între două livrări",
+                    "body": "Prospectarea este primul lucru care se amână când un proiect întârzie. Un coworker construiește lista și scrie mai departe, fie că săptămâna e liniștită, fie că nu."
+                },
+                "2": {
+                    "title": "Același raport, de douăsprezece ori",
+                    "body": "Cifre extrase, comentate și trimise, câte o prezentare pentru fiecare client. Munca e identică în fiecare lună și nimeni nu vrea s-o facă."
+                },
+                "3": {
+                    "title": "Facturi pe care nimeni nu le urmărește",
+                    "body": "Mementoul care trebuia trimis în ziua 31 pleacă în ziua 60. Un coworker îl trimite în ziua 31, cu cuvintele dumneavoastră."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Pot ține fiecare client separat?",
+                    "answer": "Da, și chiar ar trebui. Dați fiecărui client propriul spațiu de lucru: proprii coworkeri, propriile aplicații conectate, propriul creier. Nimic nu trece de la un client la altul, iar comutarea se face din butonul din colț."
+                },
+                "2": {
+                    "question": "Va suna munca a noi sau a robot?",
+                    "answer": "Tonul, oferta și regulile dumneavoastră stau în creierul spațiului de lucru, iar fiecare coworker le citește înainte să scrie. Într-un spațiu de lucru al unui client, este tonul clientului, nu al dumneavoastră."
+                },
+                "3": {
+                    "question": "Plătesc per client sau per persoană?",
+                    "answer": "Niciuna. Planul acoperă spațiul de lucru, iar locurile sunt gratuite, așa că toată echipa (și clientul, dacă îl vreți acolo) poate citi ce au făcut coworkerii și poate răspunde când unul întreabă ceva."
+                }
+            }
+        },
+        "freelancers": {
+            "crumb": "Freelanceri",
+            "title": "Coworkeri AI pentru freelanceri.",
+            "lede": "Sunteți și cel care livrează, și echipa de vânzări, și contabilitatea. Predați ultimele două unor coworkeri care lucrează cât sunteți pe un proiect.",
+            "metaTitle": "Agenți AI pentru freelanceri: vânzări, inbox, facturi",
+            "metaDescription": "Livrați, vindeți și țineți contabilitatea. Angajați coworkeri AI pentru prospectare, triajul inboxului, follow-up, facturi și conținut.",
+            "wallTitle": "Opt coworkeri care vă dau serile înapoi.",
+            "templatesLink": "Șabloane de productivitate",
+            "painsTitle": "Ce scapă mereu o afacere de o singură persoană.",
+            "pains": {
+                "1": {
+                    "title": "Vânzările se opresc când sunteți ocupat",
+                    "body": "Pipeline-ul se golește exact când se termină proiectul curent, pentru că nimeni n-a prospectat în timpul lui. Un coworker prospectează în timpul lui."
+                },
+                "2": {
+                    "title": "Facturi neurmărite",
+                    "body": "Să-i amintiți unui client că vă datorează bani este sarcina pe care o tot amânați pe mâine. Nu costă nimic să lăsați un coworker s-o trimită la timp."
+                },
+                "3": {
+                    "title": "Un inbox citit de cinci ori pe zi",
+                    "body": "Doar trei mesaje au cu adevărat nevoie de dumneavoastră. Un coworker vă spune care sunt și redactează răspunsurile pentru restul."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Merită pentru o singură persoană?",
+                    "answer": "Exact pentru asta a fost creat: sarcinile pentru care un freelancer ar angaja pe cineva dacă ar avea sens (o jumătate de zi de prospectare, o oră de facturare, inboxul). Un singur plan le acoperă pe toate."
+                },
+                "2": {
+                    "question": "Funcționează când laptopul e închis?",
+                    "answer": "Da. Coworkerii rulează pe o mașină în cloud, în Europa. Rularea de luni dimineață are loc fie că sunteți la birou, la un client sau plecat."
+                },
+                "3": {
+                    "question": "Poate trimite lucruri în numele meu fără să întrebe?",
+                    "answer": "Doar cât îi permiteți. Un coworker nu poate cheltui bani fără aprobare, iar dumneavoastră decideți în instrucțiunile lui dacă trimite singur sau vă dă o ciornă."
+                }
+            }
+        },
+        "ecommerce": {
+            "crumb": "E-commerce",
+            "title": "Coworkeri AI pentru e-commerce.",
+            "lede": "Ce a făcut magazinul săptămâna aceasta, ce stă să se termine, ce coșuri pot fi recuperate și ce au schimbat concurenții: citite zilnic, tratate și raportate într-un singur mesaj.",
+            "metaTitle": "Agenți AI pentru e-commerce: comenzi, stoc, coșuri",
+            "metaDescription": "Angajați coworkeri AI care analizează magazinul săptămânal, prind stocul scăzut, recuperează coșuri, urmăresc prețurile concurenței și repară paginile.",
+            "wallTitle": "Opt coworkeri pentru un magazin care nu se închide niciodată.",
+            "templatesLink": "Șabloane pentru e-commerce",
+            "painsTitle": "Ce află prea târziu proprietarul unui magazin.",
+            "pains": {
+                "1": {
+                    "title": "Produsul vedetă care s-a terminat vineri",
+                    "body": "Nimeni nu s-a uitat la stoc până nu s-au oprit comenzile. Un coworker se uită zilnic și vă anunță cu o săptămână înainte."
+                },
+                "2": {
+                    "title": "Prețul unui concurent aflat de la un client",
+                    "body": "Promoția lor a pornit luni și ați aflat joi, dintr-o recenzie. Un coworker le citește paginile în locul dumneavoastră."
+                },
+                "3": {
+                    "title": "Coșuri abandonate, niciodată urmărite",
+                    "body": "Secvența pe care voiați s-o construiți e încă o notiță. Un coworker segmentează după ce au cumpărat efectiv clienții și scrie mesajul de follow-up."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Se conectează la Shopify și la restul instrumentelor mele?",
+                    "answer": "Shopify, Stripe, platforma de e-mail, conturile de reclame, foile de calcul și peste 3.000 de alte instrumente. Și un back office fără API rămâne accesibil: coworkerul îl deschide pe propriul ecran și navighează prin el."
+                },
+                "2": {
+                    "question": "Poate un coworker să schimbe prețuri sau să trimită o campanie singur?",
+                    "answer": "Cheltuielile sunt blocate: nu poate cumpăra reclame sau altceva fără un „da”. Pentru rest, decideți dumneavoastră: să redacteze campania ca s-o trimiteți dumneavoastră, sau s-o trimită el și să vă raporteze."
+                },
+                "3": {
+                    "question": "Cât de repede îmi va cunoaște catalogul?",
+                    "answer": "Îl citește la prima rulare și păstrează ce contează în creierul spațiului de lucru: gama, marjele, tonul dumneavoastră. Fiecare coworker angajat ulterior pornește de la aceleași pagini."
+                }
+            }
+        },
+        "real-estate": {
+            "crumb": "Imobiliare",
+            "title": "Coworkeri AI pentru imobiliare.",
+            "lede": "Proprietari dispuși să vândă, cereri la care se răspunde în câteva minute, anunțuri scrise cât vizionarea e proaspătă, chirii urmărite automat. Munca ce umple săptămâna unui agent, făcută de coworkeri.",
+            "metaTitle": "Agenți AI pentru imobiliare: vânzători, lead-uri, anunțuri",
+            "metaDescription": "Angajați coworkeri AI care găsesc proprietari dispuși să vândă, califică orice cerere, scriu anunțul, stabilesc prețul pe date reale și urmăresc chiriile.",
+            "wallTitle": "Opt coworkeri pentru o agenție care nu ratează niciun lead.",
+            "templatesLink": "Șabloane pentru imobiliare",
+            "painsTitle": "Unde pierde o agenție mandatul.",
+            "pains": {
+                "1": {
+                    "title": "Cererea la care s-a răspuns după trei ore",
+                    "body": "Primul agent care răspunde obține vizionarea. Un coworker răspunde în câteva minute, pune întrebările de calificare și o trece în agendă."
+                },
+                "2": {
+                    "title": "Un preț argumentat din memorie",
+                    "body": "Proprietarul vrea o cifră și un motiv. Un coworker face comparația pe baza a ce s-a vândut efectiv în zonă, înainte de întâlnire."
+                },
+                "3": {
+                    "title": "Proprietari pe care nu i-ați contactat niciodată",
+                    "body": "Semnalele sunt publice: anunțuri expirate, succesiuni, proprietăți de mult pe piață. Un coworker le citește în fiecare săptămână și ordonează pe cine să sunați."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Funcționează cu CRM-ul meu?",
+                    "answer": "Dacă CRM-ul are un API sau un server MCP, se conectează. Dacă este un portal vechi fără niciuna, coworkerul îl deschide pe propriul ecran și îl completează așa cum ați face-o dumneavoastră."
+                },
+                "2": {
+                    "question": "Poate răspunde lead-urilor în numele meu?",
+                    "answer": "Da, iar dumneavoastră stabiliți cât de departe merge: doar ciornă, sau trimite și programează. În ambele cazuri conversația rămâne ușor de citit, iar orice nu știe sigur ajunge la dumneavoastră."
+                },
+                "3": {
+                    "question": "Sunt fiabile datele de piață?",
+                    "answer": "Un coworker citează ce a folosit. Face comparația din anunțurile și tranzacțiile pe care le-a citit efectiv, iar sursele apar lângă cifră, nu o cifră scoasă de nicăieri."
+                }
+            }
+        },
+        "startups": {
+            "crumb": "Startupuri",
+            "title": "Coworkeri AI pentru startupuri.",
+            "lede": "Cinci oameni care fac munca a cincisprezece. Angajați coworkeri pentru rolurile pentru care nu puteți justifica încă un om: demo-uri programate, pipeline analizat, lansare pregătită, cifrele în inbox lunea.",
+            "metaTitle": "Agenți AI pentru startupuri: pipeline, lansări, metrici",
+            "metaDescription": "O echipă mică nu poate angaja pentru orice rol. Angajați coworkeri AI care programează demo-uri, citesc pipeline-ul, pregătesc lansări și raportează lunea.",
+            "wallTitle": "Opt coworkeri pentru rolurile pe care nu le puteți încă angaja.",
+            "templatesLink": "Șabloane SaaS",
+            "painsTitle": "Ce nu reușește să facă o echipă mică.",
+            "pains": {
+                "1": {
+                    "title": "Roluri fără responsabil",
+                    "body": "Prospectarea, notele de lansare, cifrele săptămânale. Toată lumea e de acord că sunt importante și nimeni nu are o zi pentru ele."
+                },
+                "2": {
+                    "title": "Cifre extrase de mână lunea",
+                    "body": "Cineva exportă, lipește, comentează, postează. Patruzeci de minute pe săptămână pe care un coworker le face la 7 dimineața, gratuit."
+                },
+                "3": {
+                    "title": "Lansări care întârzie din cauza detaliilor",
+                    "body": "Mesajele, changelogul, e-mailul, postarea. Un coworker le redactează pe toate din specificații cât timp dumneavoastră construiți."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Cât durează până când un coworker devine util?",
+                    "answer": "Câteva minute, dacă porniți de la un șablon: îi conectați aplicațiile, îi verificați programul și rulează. Să creați unul pornind de la propria descriere durează cam cât să scrieți fișa postului."
+                },
+                "2": {
+                    "question": "Îl poate folosi toată echipa?",
+                    "answer": "Da, fără costuri suplimentare: locurile sunt gratuite. Toată lumea vede același panou, poate da de lucru unui coworker și poate răspunde când unul cere un „da”."
+                },
+                "3": {
+                    "question": "Înlocuiește instrumentele noastre de automatizare?",
+                    "answer": "Le înlocuiește pe cele pe care tot trebuie să le întrețineți. Unui coworker i se spune sarcina, nu i se desenează un flux, așa că un câmp nou sau o coloană redenumită nu îl strică așa cum strică un graf de noduri."
+                }
+            }
+        },
+        "saas": {
+            "crumb": "SaaS",
+            "title": "Coworkeri AI pentru echipe SaaS.",
+            "lede": "Semnalele pe care le citiți doar când se strică ceva (utilizarea care scade la un client important, aceeași cerere în cinci tichete, bugurile care se adună înainte de standup), citite zilnic de coworkeri care vi le aduc.",
+            "metaTitle": "Agenți AI pentru SaaS: churn, feedback, lansări, metrici",
+            "metaDescription": "Angajați coworkeri AI care semnalează conturile cu risc de churn, grupează feedbackul pe teme, triază buguri, scriu note de lansare și raportează cifrele.",
+            "wallTitle": "Opt coworkeri pentru produs și venituri.",
+            "templatesLink": "Șabloane SaaS",
+            "painsTitle": "Semnalele citite prea târziu de o echipă SaaS.",
+            "pains": {
+                "1": {
+                    "title": "Churnul observat la data reînnoirii",
+                    "body": "Utilizarea a scăzut acum opt săptămâni și nimeni nu s-a uitat. Un coworker urmărește conturile și vă anunță cât mai este timp."
+                },
+                "2": {
+                    "title": "Feedback împrăștiat în patru instrumente",
+                    "body": "Tichete, apeluri, comunitatea, recenziile. Un coworker le citește pe toate și vă aduce ce revine mereu, cu citatele."
+                },
+                "3": {
+                    "title": "Versiuni lansate fără note",
+                    "body": "Schimbările sunt în PR-uri, iar clienții nu află niciodată de ele. Un coworker scrie notele pe baza a ceea ce s-a lansat efectiv."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "De unde citește datele de utilizare și de facturare?",
+                    "answer": "Din instrumentele pe care le folosiți deja: Stripe, baza de date sau depozitul de date, analiza de produs, platforma de suport. Le conectați o singură dată și fiecare coworker din spațiul de lucru le poate citi."
+                },
+                "2": {
+                    "question": "Poate scrie în sistemul nostru de tichete?",
+                    "answer": "Da. A tria un bug înseamnă a elimina duplicatele, a adăuga contextul și a-l înregistra acolo unde se uită efectiv echipa: Linear, Jira, GitHub, Notion."
+                },
+                "3": {
+                    "question": "Sunt datele noastre folosite la antrenarea unui model?",
+                    "answer": "Nu. Spațiul dumneavoastră de lucru rulează pe propria mașină în Europa, iar ce citesc coworkerii rămâne acolo. Puteți conecta și abonamentul Claude sau ChatGPT pe care îl plătiți deja, păstrând relația pe care o aveți cu furnizorul modelului."
+                }
+            }
+        },
+        "legal": {
+            "crumb": "Juridic și conformitate",
+            "title": "Coworkeri AI pentru juridic și conformitate.",
+            "lede": "Lectura pentru care nimeni nu are timp: contracte verificate după propriile reguli, obligații și termene de preaviz extrase, modificări legislative explicate, dovezi de audit adunate. Întotdeauna validate de un om.",
+            "metaTitle": "Agenți AI pentru juridic și conformitate: contracte, audit",
+            "metaDescription": "Angajați coworkeri AI care verifică contractele după regulile dumneavoastră, extrag obligații și termene, urmăresc legislația și adună dovezi de audit.",
+            "wallTitle": "Opt coworkeri pentru actele pe care nimeni nu le citește la timp.",
+            "templatesLink": "Șabloane pentru juridic și conformitate",
+            "painsTitle": "Unde se află de fapt riscul.",
+            "pains": {
+                "1": {
+                    "title": "Un preaviz ratat cu o săptămână",
+                    "body": "Clauza era la pagina nouă, iar data nu era în calendarul nimănui. Un coworker extrage fiecare dată de reînnoire și vă avertizează înainte de termen."
+                },
+                "2": {
+                    "title": "Contracte semnate fără o a doua lectură",
+                    "body": "Echipa comercială avea nevoie de el ieri. Un coworker îl citește după propriile dumneavoastră reguli și semnalează doar ce merită timpul dumneavoastră."
+                },
+                "3": {
+                    "title": "Un audit pierdut căutând documente",
+                    "body": "Dovezile există, în șase drive-uri și un inbox. Un coworker le găsește, le denumește și le arhivează pentru fiecare cerință."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Oferă un coworker consultanță juridică?",
+                    "answer": "Nu. Citește, extrage și semnalează, iar fiecare rezultat este scris pentru a fi verificat de un specialist calificat. Vă arată de unde din document provine fiecare punct, ca să-l puteți verifica în câteva secunde."
+                },
+                "2": {
+                    "question": "Unde stau documentele?",
+                    "answer": "În propriile drive-uri și instrumente, pe care coworkerul le citește cu accesul pe care i-l dați. Mașina lui este în Europa, iar fișierele rămân în spațiul dumneavoastră de lucru."
+                },
+                "3": {
+                    "question": "Putem introduce propriile standarde de clauze?",
+                    "answer": "Da. Pozițiile, liniile roșii și formulările de rezervă intră în creierul spațiului de lucru, iar coworkerul verifică după ele, nu după o listă generică."
+                }
+            }
+        },
+        "recruiting": {
+            "crumb": "Recrutare și HR",
+            "title": "Coworkeri AI pentru recrutare și HR.",
+            "lede": "Fiecare candidatură citită la fel în raport cu postul, interviuri pregătite pe baza CV-ului, debriefuri transformate într-o decizie și niciun candidat lăsat fără răspuns.",
+            "metaTitle": "Agenți AI pentru recrutare: selecție, interviuri, follow-up",
+            "metaDescription": "Angajați coworkeri AI care evaluează fiecare candidatură față de post, rezumă CV-urile cu dovezi, pregătesc interviurile și țin candidații la curent.",
+            "wallTitle": "Opt coworkeri pentru un proces de recrutare care își ține promisiunile.",
+            "templatesLink": "Șabloane pentru recrutare",
+            "painsTitle": "Unde amuțește un proces de recrutare.",
+            "pains": {
+                "1": {
+                    "title": "Două sute de candidaturi, o după-amiază",
+                    "body": "Ultimele cincizeci primesc câte treizeci de secunde. Un coworker le citește pe toate după aceleași criterii și își arată dovezile."
+                },
+                "2": {
+                    "title": "Candidați care nu primesc niciun răspuns",
+                    "body": "Nu din nepolitețe, ci din cauza volumului. Un coworker ține fiecare candidat la curent la fiecare etapă, cu cuvintele dumneavoastră."
+                },
+                "3": {
+                    "title": "Debriefuri care nu devin niciodată o decizie",
+                    "body": "Patru seturi de notițe în patru formate. Un coworker le transformă în dovezi, întrebări deschise și o comparație cu cerințele postului."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Decide un coworker pe cine angajați?",
+                    "answer": "Nu. Citește după criteriile pe care le-ați scris și arată dovezile din spatele fiecărui punct, inclusiv ce nu a putut verifica. Lista scurtă este o lectură, iar decizia rămâne la echipa dumneavoastră."
+                },
+                "2": {
+                    "question": "Cum tratează datele candidaților?",
+                    "answer": "Citește candidaturile din instrumentele pe care le conectați și lucrează pe o mașină din Europa care aparține spațiului dumneavoastră de lucru. Nimic nu este copiat într-un depozit comun."
+                },
+                "3": {
+                    "question": "Poate scrie în ATS-ul nostru?",
+                    "answer": "Dacă ATS-ul are un API sau un server MCP, da. Dacă nu, coworkerul îl deschide pe propriul ecran și îl completează așa cum ar face-o un om."
+                }
+            }
+        }
+    }
+}

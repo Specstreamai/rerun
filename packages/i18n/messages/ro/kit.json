@@ -1,0 +1,520 @@
+{
+    "close": "Închideți",
+    "chat": {
+        "actionApproval": {
+            "title": "Aprobare necesară",
+            "previous": "Aprobarea anterioară",
+            "next": "Aprobarea următoare",
+            "decline": "Nu acum",
+            "explain": "Explicați",
+            "approve": "Aprobați",
+            "approved": "Aprobat"
+        },
+        "alert": {
+            "title": "Notificare",
+            "markAsRead": "Marcați ca citit"
+        },
+        "approval": {
+            "title": "Aprobare necesară: {label}",
+            "responded": "Răspuns: <b>{choice}</b>",
+            "choices": {
+                "once": "Permiteți o dată",
+                "session": "Această sesiune",
+                "always": "Întotdeauna",
+                "deny": "Refuzați"
+            }
+        },
+        "decline": {
+            "placeholder": "De ce nu? (opțional)",
+            "back": "Înapoi",
+            "confirm": "Confirmați"
+        },
+        "question": {
+            "typeAnswer": "Scrieți răspunsul…",
+            "somethingElse": "Altceva",
+            "attachFiles": "Atașați fișiere",
+            "dropFiles": "Plasați fișierele pentru a le atașa",
+            "record": "Răspundeți cu vocea",
+            "useRecording": "Folosiți această înregistrare",
+            "discardRecording": "Renunțați la înregistrare",
+            "selectAll": "Bifați tot ce se aplică",
+            "dismiss": "Închideți întrebările",
+            "skip": "Omiteți",
+            "submit": "Trimiteți răspunsurile",
+            "next": "Întrebarea următoare"
+        },
+        "reasoning": {
+            "thinking": "Se gândește...",
+            "thoughtFor": "A gândit {duration}",
+            "thought": "A gândit"
+        },
+        "secret": {
+            "saveFailed": "Datele de acces nu au putut fi salvate",
+            "titleOne": "Date de acces necesare",
+            "titleMany": "Date de acces necesare",
+            "dismiss": "Închideți cererea de date de acces",
+            "storedAs": "Stocat ca {key}",
+            "replacePlaceholder": "Deja salvat. Introduceți o valoare pentru a-l înlocui",
+            "placeholder": "Lipiți valoarea",
+            "whereToFind": "Unde o găsiți",
+            "storageNote": "Stocată pe motorul dumneavoastră ca variabilă a coworkerului. Nu este trimisă niciodată modelului.",
+            "vaultNote": "Salvată în Vault-ul spațiului de lucru. Nu este trimisă niciodată modelului.",
+            "skip": "Omiteți",
+            "saving": "Se salvează…",
+            "save": "Salvați"
+        },
+        "skillProposal": {
+            "remembering": "Se memorează",
+            "remembered": "Memorat",
+            "failed": "Nu s-a putut memora",
+            "retry": "Reîncercați",
+            "dismiss": "Închideți",
+            "notRemembered": "Nememorat",
+            "remember": "Memorați",
+            "no": "Nu",
+            "view": "Vedeți",
+            "hideDetails": "Ascundeți detaliile",
+            "showDetails": "Afișați detaliile"
+        },
+        "steps": {
+            "previous": "Pasul anterior",
+            "next": "Pasul următor",
+            "goTo": "Mergeți la pasul {step}"
+        },
+        "table": {
+            "boxDatabase": "Baza de date a Box-ului",
+            "coworkerDatabase": "Baza de date a coworkerului",
+            "rows": "{count, plural, one {# rând} few {# rânduri} other {# de rânduri}}",
+            "columnsHidden": "unele coloane ascunse",
+            "groupedBy": "grupat după {column}",
+            "open": "Deschideți baza de date",
+            "empty": "Niciun rând deocamdată.",
+            "more": "+ încă {count}",
+            "rating": "{value} din 5"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Măriți",
+        "zoomOut": "Micșorați",
+        "recenter": "Recentrați",
+        "recenterView": "Recentrați vizualizarea"
+    },
+    "consent": {
+        "rejectAll": "Respingeți tot",
+        "acceptAll": "Acceptați tot",
+        "region": "Consimțământ cookie-uri",
+        "title": "Cookie-uri",
+        "short": "Folosim {ads, select, true {cookie-uri de analiză și de publicitate} other {cookie-uri de analiză}}. <policy>Politica de cookie-uri</policy>",
+        "long": "{ads, select, true {Folosim cookie-uri de analiză și de publicitate pentru a înțelege cum este folosit {brand} și pentru a măsura reclamele noastre.} other {Folosim cookie-uri de analiză pentru a înțelege cum este folosit {brand}.}} Cookie-urile necesare pentru conectare, chatul de asistență și memorarea preferințelor sunt mereu active. <policy>Politica de cookie-uri</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Identitatea dumneavoastră",
+                    "description": "Fotografia, bannerul, numele și modul în care lucrați."
+                },
+                "about": {
+                    "title": "Despre dumneavoastră",
+                    "description": "Unde vă aflați și ce faceți."
+                },
+                "pricing": {
+                    "title": "Tarife și disponibilitate",
+                    "description": "Disponibilitatea și o idee despre tarifele dumneavoastră."
+                },
+                "expertise": {
+                    "title": "Expertiza dumneavoastră",
+                    "description": "Competențele și limbile în care lucrați. Opțional."
+                },
+                "links": {
+                    "title": "Linkuri și publicare",
+                    "description": "Adăugați linkurile, apoi publicați profilul."
+                }
+            },
+            "name": "Nume",
+            "namePlaceholder": "ex. Mira Labs",
+            "email": "E-mail",
+            "emailHelper": "Privat. Doar echipa Rerun îl poate vedea.",
+            "type": "Tip",
+            "location": "Locație",
+            "locationPlaceholder": "ex. București",
+            "bio": "Prezentare",
+            "bioPlaceholder": "Ce construiți și pe cine ajutați.",
+            "availability": "Disponibilitate",
+            "budget": "Buget",
+            "budgetPlaceholder": "Selectați un interval",
+            "skills": "Competențe",
+            "skillsPlaceholder": "Selectați competențele",
+            "languages": "Limbi",
+            "languagesPlaceholder": "Selectați limbile",
+            "website": "Site web",
+            "back": "Înapoi",
+            "continue": "Continuați"
+        },
+        "types": {
+            "studio": {
+                "title": "Studio",
+                "description": "O agenție sau o echipă care construiește pentru clienți"
+            },
+            "freelancer": {
+                "title": "Freelancer",
+                "description": "Un independent care lucrează singur"
+            },
+            "expert": {
+                "title": "Expert",
+                "description": "Un specialist care oferă consultanță și îndrumare"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Disponibil",
+                "hint": "Acceptă proiecte noi acum"
+            },
+            "soon": {
+                "label": "Disponibil în curând",
+                "hint": "Se eliberează în curând"
+            },
+            "unavailable": {
+                "label": "Indisponibil",
+                "hint": "Complet ocupat deocamdată"
+            }
+        },
+        "validation": {
+            "nameRequired": "Numele este obligatoriu",
+            "nameTooLong": "Numele este prea lung",
+            "nameInvalid": "Numele nu poate conține < sau >",
+            "emailRequired": "E-mailul este obligatoriu",
+            "emailInvalid": "E-mail invalid",
+            "bioTooLong": "Prezentarea este prea lungă",
+            "budgetInvalid": "Buget invalid",
+            "skillInvalid": "Competență invalidă",
+            "languageInvalid": "Limbă invalidă"
+        },
+        "images": {
+            "title": "Fotografie și banner",
+            "drop": "Plasați",
+            "dropBanner": "Plasați bannerul",
+            "dropPhoto": "Plasați fotografia",
+            "upload": "Încărcați",
+            "uploading": "Se încarcă…",
+            "changeBanner": "Schimbați bannerul",
+            "uploadPhoto": "Încărcați o fotografie",
+            "remove": "Eliminați",
+            "notAnImage": "Alegeți un fișier imagine."
+        },
+        "card": {
+            "location": "Locație",
+            "status": "Statut",
+            "links": "Linkuri",
+            "namePlaceholder": "Numele dumneavoastră",
+            "rolePlaceholder": "Expert Rerun"
+        },
+        "preview": {
+            "hire": "Angajați"
+        },
+        "skills": {
+            "agentDesign": "Design de agenți",
+            "workflowAutomation": "Automatizare fluxuri",
+            "ragKnowledgeBases": "RAG și baze de cunoștințe",
+            "integrationsApis": "Integrări și API-uri",
+            "mcpServers": "Servere MCP",
+            "promptEngineering": "Prompt engineering",
+            "dataPipelines": "Pipeline-uri de date",
+            "chatbotsSupport": "Chatboți și asistență",
+            "voiceAgents": "Agenți vocali",
+            "leadGenOutreach": "Lead-uri și prospectare",
+            "crmAutomation": "Automatizare CRM",
+            "webScraping": "Web scraping",
+            "ecommerceAutomation": "Automatizare e-commerce",
+            "analyticsReporting": "Analiză și raportare",
+            "fineTuning": "Fine-tuning",
+            "noCodeAutomation": "Automatizare no-code"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Întrebați-l pe Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Întrebați orice despre spațiul de lucru",
+            "description": "Chief of Staff creează și administrează coworkerii împreună cu dumneavoastră"
+        },
+        "header": {
+            "closeChat": "Închideți chatul",
+            "resize": "Redimensionați chatul"
+        },
+        "tabs": {
+            "assistant": "Întrebați",
+            "tasks": "Sarcini",
+            "routines": "Rutine",
+            "card": "Card"
+        },
+        "periods": {
+            "running": "În desfășurare",
+            "morning": "Dimineața aceasta",
+            "afternoon": "După-amiaza aceasta",
+            "tonight": "Diseară",
+            "tomorrow": "Mâine",
+            "week": "Săptămâna aceasta",
+            "later": "Mai târziu",
+            "paused": "Pe pauză"
+        },
+        "routines": {
+            "setupFirst": "Finalizați mai întâi configurarea",
+            "pause": "Puneți pe pauză {name}",
+            "resume": "Reluați {name}",
+            "nameLabel": "Numele rutinei",
+            "runningJustNow": "Rulează · <1 min",
+            "runningMinutes": "Rulează · {minutes} min",
+            "runningHours": "Rulează · {hours} h",
+            "startsNow": "Pornește acum",
+            "startsInMinutes": "Pornește în {minutes} min",
+            "startsInHours": "Pornește în {hours} h"
+        },
+        "agentPicker": {
+            "openTab": "Deschideți {tab} pentru {name}"
+        }
+    },
+    "forms": {
+        "optional": "Opțional",
+        "hidePassword": "Ascundeți parola",
+        "showPassword": "Afișați parola",
+        "select": "Selectați…",
+        "search": "Scrieți pentru a căuta…",
+        "noResults": "Niciun rezultat",
+        "dropFile": "Plasați fișierul aici",
+        "remove": "Eliminați {item}"
+    },
+    "primitives": {
+        "loading": "Se încarcă",
+        "scrollLeft": "Derulați la stânga",
+        "scrollRight": "Derulați la dreapta",
+        "carousel": {
+            "previous": "{label}: anterior",
+            "next": "{label}: următor",
+            "goTo": "Mergeți la {label} {index}"
+        }
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Număr",
+            "totalTokens": "Total tokenuri",
+            "inputTokens": "Tokenuri de intrare",
+            "outputTokens": "Tokenuri de ieșire",
+            "cachedInputTokens": "Tokenuri din cache",
+            "reasoningTokens": "Tokenuri de raționament",
+            "cost": "Cost",
+            "avgDurationMs": "Durată medie",
+            "errorCount": "Erori",
+            "errorRate": "Rată de eroare"
+        },
+        "live": "Live",
+        "runStatus": {
+            "running": "Rulează",
+            "done": "Finalizată",
+            "error": "Eroare",
+            "cancelled": "Anulată"
+        },
+        "runs": {
+            "emptyTitle": "Nicio rulare deocamdată",
+            "emptyDescription": "Fiecare rulare a coworkerului este înregistrată aici",
+            "steps": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
+            "tokens": "{tokens} tokenuri"
+        },
+        "agentStatus": {
+            "idle": "Inactiv",
+            "working": "Lucrează",
+            "error": "Eroare",
+            "waiting_human": "Așteaptă o persoană",
+            "offline": "Offline",
+            "empty": "Niciun coworker de afișat."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "Rulări: {count}",
+                "runSteps": "Pași de rulare: {count}",
+                "toolCalls": "Apeluri de unelte: {count}",
+                "sessions": "Sesiuni: {count}"
+            },
+            "other": "Altele",
+            "loading": "Se încarcă...",
+            "noData": "Nicio dată în această perioadă."
+        },
+        "usage": {
+            "input": "Intrare",
+            "output": "Ieșire",
+            "cached": "Din cache",
+            "cost": "Cost",
+            "tokens": "Tokenuri",
+            "totalCost": "Cost total",
+            "totalTokens": "Total tokenuri",
+            "runs": "{count, plural, one {# rulare} few {# rulări} other {# de rulări}}",
+            "noUsage": "Nicio utilizare în această perioadă."
+        }
+    },
+    "inbox": {
+        "title": "Notificări",
+        "resize": "Redimensionați notificările",
+        "close": "Închideți notificările",
+        "preferences": "Preferințe",
+        "preferencesUnavailable": "Preferințele nu sunt disponibile aici",
+        "markAllRead": "Marcați toate ca citite",
+        "nothingToMark": "Nimic de marcat ca citit",
+        "markRead": "Marcați ca citit",
+        "noUpdates": "Nicio noutate",
+        "pillLabel": "Notificări: {summary}",
+        "pillLabelEmpty": "Notificări: nicio noutate",
+        "needsYouRow": "Vă așteaptă",
+        "needsYouCount": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
+        "doneCount": "{count, plural, one {# finalizată} few {# finalizate} other {# de finalizate}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> vă așteaptă} few {<b>#</b> vă așteaptă} other {<b>#</b> vă așteaptă}}",
+        "doneRich": "{count, plural, one {<b>#</b> finalizată} few {<b>#</b> finalizate} other {<b>#</b> finalizate}}",
+        "newUpdates": "{count, plural, one {<b>#</b> noutate} few {<b>#</b> noutăți} other {<b>#</b> de noutăți}}",
+        "running": "{count, plural, one {<n>#</n> sarcină în lucru} few {<n>#</n> sarcini în lucru} other {<n>#</n> de sarcini în lucru}}",
+        "empty": {
+            "title": "Nimic de rezolvat",
+            "description": "Când un coworker are nevoie de dumneavoastră sau termină o sarcină, apare aici."
+        },
+        "sections": {
+            "needsYou": "Vă așteaptă",
+            "headsUps": "De reținut",
+            "errors": "Erori",
+            "done": "Finalizate"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} v-a pus o întrebare",
+            "awaiting_approval": "{agent} are nevoie de aprobarea dumneavoastră",
+            "awaiting_connector": "{agent} are nevoie de o aplicație conectată",
+            "waiting_human": "{agent} vă așteaptă",
+            "awaiting_ack": "{agent} v-a semnalat ceva",
+            "error": "{agent} a întâmpinat o eroare",
+            "done": "{agent} și-a terminat rularea"
+        }
+    },
+    "richText": {
+        "bold": "Aldin",
+        "italic": "Cursiv",
+        "heading": "Titlu",
+        "subheading": "Subtitlu",
+        "bulletList": "Listă cu marcatori",
+        "numberedList": "Listă numerotată",
+        "quote": "Citat",
+        "inlineCode": "Cod în linie",
+        "codeBlock": "Bloc de cod",
+        "link": "Link",
+        "linkPrompt": "URL-ul linkului"
+    },
+    "theme": {
+        "label": "Temă",
+        "options": {
+            "system": "Sistem",
+            "light": "Luminoasă",
+            "dark": "Întunecată"
+        }
+    },
+    "newAgent": {
+        "create": "Creați {name}",
+        "createCoworker": "Creați coworkerul",
+        "apps": "Aplicații",
+        "pickedApps": "Aplicații: {apps}",
+        "or": "Sau",
+        "browseTemplates": "Răsfoiți șabloanele",
+        "job": {
+            "placeholder": "Descrieți sarcina, așa cum i-ați explica-o unui coleg.",
+            "label": "Ce ar trebui să facă noul coworker?"
+        },
+        "name": {
+            "placeholder": "Dați un nume coworkerului",
+            "label": "Numele coworkerului"
+        },
+        "forYou": {
+            "heading": "Sau porniți de la unul ales pentru dumneavoastră",
+            "closeToIdea": "Aproape de ideea dumneavoastră",
+            "otherIdeas": "Alte idei"
+        },
+        "appsPicker": {
+            "search": "Căutați aplicații",
+            "all": "Toate",
+            "empty": "Nicio aplicație cu acest nume.",
+            "limit": "Până la {max} aplicații la început. Agentul poate conecta mai multe ulterior.",
+            "categories": {
+                "payments": "Plăți",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Marketing",
+                "seo": "SEO",
+                "analytics": "Analiză",
+                "dev": "Dezvoltare",
+                "productivity": "Productivitate",
+                "other": "Altele"
+            }
+        },
+        "schedule": {
+            "button": "Program",
+            "readFromDescription": "Preluat din descrierea dumneavoastră",
+            "onASchedule": "După un program",
+            "custom": "Personalizat",
+            "noSchedule": "Fără program",
+            "onDemand": "Doar când cer eu",
+            "timeOfDay": "Ora din zi",
+            "presets": {
+                "weekday": {
+                    "label": "În fiecare zi lucrătoare la 9:00",
+                    "detail": "De luni până vineri"
+                },
+                "monday": {
+                    "label": "În fiecare luni la 9:00",
+                    "detail": "O dată pe săptămână"
+                }
+            },
+            "everyDay": "În fiecare zi la {time}",
+            "everyWeekday": "În fiecare zi lucrătoare la {time}",
+            "everyDays": "În fiecare {days} la {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Panoul coworkerilor",
+        "addBlock": "Adăugați un bloc pe această parte",
+        "status": {
+            "idle": "Inactiv",
+            "working": "Lucrează",
+            "error": "Eroare",
+            "offline": "Offline",
+            "waiting_human": "Vă așteaptă",
+            "disabled": "Dezactivat",
+            "paused": "Suspendat",
+            "restoring": "Se restaurează"
+        },
+        "countdown": {
+            "seconds": "{count}s",
+            "minutes": "{count}m",
+            "hours": "{count}h",
+            "days": "{count}z"
+        },
+        "untitledBox": "Box fără nume",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} one {, # de rezolvat} few {, # de rezolvat} other {, # de rezolvat}}{results, plural, =0 {} one {, # rezultat nou} few {, # rezultate noi} other {, # de rezultate noi}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Rulează",
+            "approval": "Vă așteaptă",
+            "success": "Gata",
+            "done": "Gata"
+        },
+        "approve": "Aprobați",
+        "edit": "Editați"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Vânzări",
+            "ops": "Operațiuni"
+        },
+        "roles": {
+            "headOfGrowth": "Șef de creștere",
+            "accountExecutive": "Agent de vânzări",
+            "operationsSpecialist": "Specialist operațiuni"
+        }
+    }
+}

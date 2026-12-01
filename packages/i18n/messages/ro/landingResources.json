@@ -1,0 +1,45 @@
+{
+    "metadata": {
+        "title": "Texturi pentru bannere",
+        "description": "Texturi gratuite pentru bannerul profilului de expert Rerun: descărcați un fundal gata făcut și adăugați-l pe pagina publică de expert într-un minut."
+    },
+    "banners": {
+        "eyebrow": "Pentru experți",
+        "title": "Texturi pentru bannere",
+        "description": "Un set de texturi din sticlă fluidă pe care le folosim pentru profilurile de expert Rerun. Gratuite de descărcat și de folosit cum doriți.",
+        "download": "Descărcați",
+        "downloadFile": "Descărcați {file}",
+        "alts": {
+            "lime-glass-crumple": "Sticlă verde-lime strălucitoare, foi mototolite și pliate",
+            "pastel-holographic-knot": "Panglici de sticlă înnodate, pastel holografic",
+            "blue-glass-crystal": "Sticlă cristalină fațetată, albastru electric",
+            "violet-lime-swirl": "Vârtej de sticlă mov și verde-lime",
+            "crimson-fluid-blob": "Formă fluidă lucioasă, carmin și magenta",
+            "amber-droplet-blob": "Picături de sticlă chihlimbar-portocaliu, umflături lucioase",
+            "amber-chrome-swirl": "Spirale cromate portocalii și negre",
+            "dark-lime-crumple": "Sticlă neagră mototolită cu vinișoare verde acid",
+            "pastel-iridescent-bloom": "Floare de sticlă irizată, pastel holografic",
+            "violet-lime-vortex": "Tuneluri-vârtej de sticlă mov și verde-lime",
+            "lavender-glass-vortex": "Vârtej de sticlă lavandă",
+            "violet-lime-crystal": "Bucăți de sticlă cristalină mov și verde",
+            "pink-swirl-vortex": "Vârtej de sticlă roz aprins și roșu",
+            "violet-lime-knot": "Inele toroidale înnodate, mov și verde-lime",
+            "lavender-glass-crystal": "Sticlă cristalină fațetată, lavandă",
+            "blue-chrome-knot": "Inele toroidale înnodate, crom albastru",
+            "blue-plasma-smoke": "Fum de plasmă albastru electric peste sticlă",
+            "violet-iridescent-vortex": "Vârtej mov irizat",
+            "dark-lime-knot": "Noduri de sticlă neagră cu strălucire verde acid",
+            "pastel-holographic-vortex": "Vârtej pastel holografic",
+            "blue-liquid-ripple": "Sticlă lichidă albastră irizată, unduită",
+            "blue-glass-bloom": "Floare de sticlă albastru cobalt cu petale încrețite",
+            "blue-chrome-vortex": "Vârtej de sticlă, crom albastru",
+            "pastel-holographic-smoke": "Sticlă cu fum fin, pastel holografic",
+            "crimson-swirl-vortex": "Vârtej roșu închis și magenta",
+            "amethyst-crystal-facets": "Fațete cristaline mov ametist",
+            "violet-iridescent-crumple": "Bucăți de cristal mototolite, mov irizat",
+            "violet-glossy-bloom": "Floare din petale de sticlă mov lucioasă",
+            "violet-lime-fluid-blob": "Forme fluide lucioase, mov și verde acid",
+            "dark-green-swirl-vortex": "Vârtej lucios verde închis și negru"
+        }
+    }
+}

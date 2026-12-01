@@ -1,0 +1,25 @@
+{
+    "price": {
+        "free": "Gratuit",
+        "monthly": "{amount}/lună",
+        "useForFree": "Folosiți gratuit",
+        "hire": "{count, plural, one {Angajați acest coworker · {price}} few {Angajați acești # coworkeri · {price}} other {Angajați acești # de coworkeri · {price}}}",
+        "hireCard": "Angajați · {price}"
+    },
+    "categories": {
+        "agencies": "Agenții",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Vânzări",
+        "recruiting": "Recrutare",
+        "real-estate": "Imobiliare",
+        "legal": "Juridic și conformitate",
+        "creators": "Creatori",
+        "productivity": "Productivitate",
+        "other": "Altele"
+    },
+    "connectors": {
+        "none": "Nu necesită aplicații",
+        "label": "Aplicații: {apps}"
+    }
+}

@@ -1,0 +1,411 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "Inclus",
+            "plan": "Plan",
+            "key": "Cheie API"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude Pro sau Max",
+                "hint": "Conectați-vă cu contul Claude"
+            },
+            "codex": {
+                "title": "ChatGPT Plus sau Pro",
+                "hint": "Conectați-vă cu contul ChatGPT"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Modele Claude, facturate per token"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "Modele GPT, facturate per token"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Modele Gemini, facturate per token"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "Toate modelele cu o singură cheie"
+            },
+            "opencode": {
+                "title": "OpenCode Go sau Console",
+                "hint": "Lipiți cheia OpenCode"
+            },
+            "custom": {
+                "title": "Endpoint personalizat",
+                "hint": "Ollama, LM Studio, vLLM sau orice server compatibil OpenAI"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "Conectați-vă cu contul xAI"
+            }
+        },
+        "summary": "{kind} · {count, plural, one {# model} few {# modele} other {# de modele}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "Creditele {brand} sunt suspendate",
+        "creditNotIncluded": "Nu sunt incluse în planul dumneavoastră",
+        "creditUsed": "{percent}% din creditele lunii folosite",
+        "creditUsedUpOn": "Creditele lunare s-au epuizat, revin pe {date}",
+        "creditUsedUpNextMonth": "Creditele lunare s-au epuizat, revin luna viitoare",
+        "creditBackOn": "pe {date}",
+        "creditBackNextMonth": "luna viitoare",
+        "windows": {
+            "session": "Sesiune",
+            "fiveHour": "5 ore",
+            "weekly": "Săptămânal",
+            "monthly": "Lunar",
+            "modelWeekly": "{label} săptămânal",
+            "modelWeeklyUnnamed": "Model săptămânal",
+            "monthlyCredit": "Credit lunar",
+            "credit": "Credite"
+        },
+        "windowResets": "se resetează {when}",
+        "tiers": {
+            "fast": "Rapid și ieftin",
+            "smart": "Cel mai inteligent"
+        },
+        "opencodePlan": {
+            "go": "Inclus în Go",
+            "console": "Credite Console",
+            "free": "Gratuit"
+        },
+        "unavailable": {
+            "opencodeRetired": "Nu mai este oferit de OpenCode",
+            "codexOutdated": "Codex CLI învechit pe această mașină",
+            "notInChatgptPlan": "Nu este inclus în planul ChatGPT",
+            "notInGrokPlan": "Nu este inclus în planul Grok"
+        },
+        "pricePerMillion": "{input} intrare · {output} ieșire /M",
+        "guide": {
+            "anthropic": {
+                "title": "Cum obțineți cheia Anthropic",
+                "step1": "Deschideți [Anthropic Console](https://console.anthropic.com/settings/keys) și conectați-vă.",
+                "step2": "Faceți clic pe **Create Key** și dați-i un nume, de exemplu „{brand}”.",
+                "step3": "Copiați cheia (începe cu `sk-ant-`) și lipiți-o mai sus. Este afișată o singură dată."
+            },
+            "openai": {
+                "title": "Cum obțineți cheia OpenAI",
+                "step1": "Deschideți [OpenAI API keys](https://platform.openai.com/api-keys) și conectați-vă.",
+                "step2": "Faceți clic pe **Create new secret key** și dați-i un nume, de exemplu „{brand}”.",
+                "step3": "Copiați cheia (începe cu `sk-`) și lipiți-o mai sus. Este afișată o singură dată."
+            },
+            "google": {
+                "title": "Cum obțineți cheia Google",
+                "step1": "Deschideți [Google AI Studio](https://aistudio.google.com/apikey) și conectați-vă cu contul Google.",
+                "step2": "Faceți clic pe **Create API key** și alegeți un proiect Google Cloud.",
+                "step3": "Copiați cheia și lipiți-o mai sus."
+            },
+            "openrouter": {
+                "title": "Cum obțineți cheia OpenRouter",
+                "step1": "Deschideți [OpenRouter keys](https://openrouter.ai/keys) și conectați-vă.",
+                "step2": "Faceți clic pe **Create API Key** și adăugați credite dacă soldul este gol.",
+                "step3": "Copiați cheia (începe cu `sk-or-`) și lipiți-o mai sus. Este afișată o singură dată."
+            },
+            "opencode": {
+                "title": "Cum obțineți cheia OpenCode",
+                "step1": "Deschideți [OpenCode](https://opencode.ai/auth) și conectați-vă.",
+                "step2": "Abonați-vă la **OpenCode Go** sau adăugați credite pentru a folosi modelele Console.",
+                "step3": "Creați o cheie API, copiați-o (începe cu `oc_sk_`) și lipiți-o mai sus."
+            }
+        },
+        "creditManagedUsed": "{percent}% din credite folosite",
+        "creditManagedUsedUp": "Credite epuizate",
+        "creditBackManaged": "după ce se adaugă altele"
+    },
+    "noPlan": {
+        "trialText": "Începeți perioada de probă gratuită pentru a vă conecta propriul plan Claude, plan ChatGPT sau cheie API.",
+        "subscribeText": "Abonați-vă pentru a vă conecta propriul plan Claude, plan ChatGPT sau cheie API.",
+        "startTrial": "Începeți perioada de probă",
+        "subscribe": "Abonați-vă"
+    },
+    "baseUrl": {
+        "label": "URL de bază personalizat",
+        "helper": "Trimiteți cererile către propriul router compatibil OpenRouter",
+        "inputLabel": "URL de bază OpenRouter"
+    },
+    "planLimits": {
+        "title": "Utilizarea planului",
+        "empty": "Utilizarea apare aici după următoarea rulare pe acest plan.",
+        "updatedJustNow": "Actualizat chiar acum",
+        "updatedAgo": "Actualizat acum {age}",
+        "used": "{percent} folosit",
+        "usedWithReset": "{percent} folosit, {reset}"
+    },
+    "meter": {
+        "planLimit": "Limită {name} folosită",
+        "monthlyCredits": "Credite lunare folosite"
+    },
+    "providerPicker": {
+        "added": "Adăugat"
+    },
+    "status": {
+        "paused": "Suspendat",
+        "notIncluded": "Neinclus",
+        "creditsUsedUp": "Credite epuizate",
+        "signInAgain": "Reconectați-vă",
+        "keyRejected": "Cheie respinsă",
+        "keyMissing": "Cheie lipsă",
+        "ready": "Pregătit"
+    },
+    "backToProviders": "Înapoi la furnizorii AI",
+    "subtitle": {
+        "included": "Inclus în planul dumneavoastră",
+        "notIncluded": "Nu este inclus în planul dumneavoastră",
+        "apiKey": "Cheie API {provider}"
+    },
+    "key": {
+        "label": "Cheie API",
+        "placeholder": "Lipiți cheia"
+    },
+    "name": {
+        "label": "Nume",
+        "helper": "Afișat în selectorul de modele al fiecărui coworker"
+    },
+    "becomesDefault": "Aceasta devine opțiunea implicită a spațiului de lucru: fiecare coworker fără model propriu va rula pe ea.",
+    "connecting": "Se conectează…",
+    "errors": {
+        "nameRequired": "Dați un nume acestei conexiuni",
+        "createFailed": "Conexiunea nu a putut fi creată",
+        "renameFailed": "Conexiunea nu a putut fi redenumită",
+        "saveFailed": "Salvarea a eșuat",
+        "startFailed": "Conexiunea nu a putut porni",
+        "saveTokenFailed": "Tokenul nu a putut fi salvat",
+        "saveConnectionFailed": "Conexiunea nu a putut fi salvată",
+        "codeExpired": "Codul a expirat, începeți din nou",
+        "deleteFailed": "Conexiunea nu a putut fi ștearsă",
+        "defaultFailed": "Modelul implicit nu a putut fi schimbat",
+        "backupsFailed": "Modelele de rezervă nu au putut fi salvate"
+    },
+    "addProvider": {
+        "addKey": "Adăugați cheia"
+    },
+    "remove": {
+        "button": "Eliminați {name}",
+        "confirmTitle": "Eliminați {name}?",
+        "confirm": "Eliminați",
+        "removed": "{name} a fost eliminat",
+        "checking": "Verificăm ce mai rulează pe ea…",
+        "fallBack": {
+            "agents": "Pentru {agents} se va folosi modelul implicit al spațiului de lucru.",
+            "automations": "{count, plural, one {# automatizare va reveni} few {# automatizări vor reveni} other {# de automatizări vor reveni}} la modelul implicit al spațiului de lucru.",
+            "both": "{agents} și {count, plural, one {# automatizare} few {# automatizări} other {# de automatizări}} vor reveni la modelul implicit al spațiului de lucru."
+        },
+        "holdsDefault": "Ea conține modelul implicit al spațiului de lucru, care va fi șters: fiecare coworker care nu a ales niciun model revine la {brand}.",
+        "nothingRuns": "Datele de acces sunt eliminate din Box. Nimic nu rulează pe ea.",
+        "released": {
+            "agents": "{agents} rulează acum pe modelul implicit al spațiului de lucru.",
+            "automations": "{count, plural, one {# automatizare rulează} few {# automatizări rulează} other {# de automatizări rulează}} acum pe modelul implicit al spațiului de lucru.",
+            "both": "{agents} și {count, plural, one {# automatizare} few {# automatizări} other {# de automatizări}} rulează acum pe modelul implicit al spațiului de lucru."
+        },
+        "defaultCleared": "Opțiunea implicită a spațiului de lucru a fost ștearsă."
+    },
+    "customModels": {
+        "remove": "Eliminați",
+        "add": "Adăugați",
+        "addCustom": "Adăugați un model personalizat",
+        "openrouterHint": "Adăugați orice ID de model OpenRouter (de ex. <mono>x-ai/grok-4</mono>).",
+        "serverHint": "Adăugați un model pe care serverul îl oferă, dar nu îl listează (de ex. <mono>llama3.3:70b</mono>).",
+        "idPlaceholder": "ID model"
+    },
+    "models": {
+        "title": "Modele",
+        "defaultModel": "Model implicit",
+        "turnOff": "Dezactivați {model}",
+        "turnOn": "Activați {model}",
+        "lockDefault": "Acesta este modelul implicit. Alegeți mai întâi alt model implicit.",
+        "lockLast": "Coworkerii au nevoie de cel puțin un model din această sursă.",
+        "lockCustom": "Model personalizat. Eliminați-l mai jos.",
+        "available": "Coworkerii pot folosi",
+        "count": "{on} din {total}",
+        "availableEmpty": "Trageți un model aici ca să-l poată folosi coworkerii.",
+        "hidden": "Dezactivate",
+        "hiddenEmpty": "Trageți un model aici ca să nu-l folosească coworkerii."
+    },
+    "opencode": {
+        "goTitle": "Incluse în OpenCode Go",
+        "goHint": "Plătite prin planul Go. Cele gratuite sunt dezactivate până le activați.",
+        "consoleTitle": "Console, plătite cu creditele dumneavoastră",
+        "consoleHint": "Facturate per token, dezactivate până activați unul.",
+        "included": "Inclus",
+        "credits": "Credite",
+        "free": "Gratuit",
+        "new": "Nou",
+        "noVision": "Fără imagini",
+        "search": "Căutați modele",
+        "emptySection": "OpenCode nu listează momentan niciun model aici.",
+        "noMatch": "Niciun model nu corespunde cu „{query}”."
+    },
+    "detail": {
+        "readOnly": "{reason}.",
+        "keyReplaced": "Cheie înlocuită",
+        "signedInAgain": "Reconectat",
+        "creditsTitle": "Creditele lunii",
+        "topUp": "Reîncărcați",
+        "creditsUsedUpOn": "Coworkerii care rulează pe {brand} sunt în pauză până când creditele revin, pe {date}. Reîncărcați sau alegeți alt model implicit ca să continue.",
+        "creditsUsedUpNextMonth": "Coworkerii care rulează pe {brand} sunt în pauză până când creditele revin luna viitoare. Reîncărcați sau alegeți alt model implicit ca să continue.",
+        "creditsIncluded": "Inclus în planul {brand}. Fără cheie, nimic de configurat.",
+        "creditsNotIncluded": "Planul dumneavoastră nu include credite {brand}. Adăugați un plan sau o cheie API și alegeți-l ca implicit pentru ca coworkerii să lucreze în continuare, sau reîncărcați creditele {brand}.",
+        "signInRejected": "Această conectare a fost respinsă. Coworkerii care o folosesc sunt opriți până vă reconectați.",
+        "signInExpired": "Această conectare a expirat. Coworkerii care o folosesc sunt opriți până vă reconectați.",
+        "reconnected": "Coworkerii pornesc din nou",
+        "keyRejected": "Această cheie a fost respinsă. Coworkerii care o folosesc sunt opriți până lipiți una nouă.",
+        "keyMissing": "Nicio cheie salvată. Coworkerii care o folosesc sunt opriți până lipiți una."
+    },
+    "panel": {
+        "adminOnly": "Doar un administrator poate schimba furnizorii AI",
+        "groups": {
+            "default": "Model implicit",
+            "backups": "Rezerve",
+            "included": "Inclus",
+            "plans": "Abonamentele dumneavoastră",
+            "keys": "Cheile dumneavoastră API",
+            "noPlan": "Abonamentele și cheile API"
+        },
+        "pitch": {
+            "plans": "Folosiți deja {tools}? Coworkerii pot rula pe planul dumneavoastră.",
+            "keysWithCustom": "Plătiți furnizorul direct, per token, sau rulați propriul model.",
+            "keys": "Plătiți furnizorul direct, per token."
+        },
+        "default": {
+            "via": "Prin {source}. Coworkerii fără model propriu rulează pe el.",
+            "pausedPick": "Creditele {brand} sunt suspendate, deci și coworkerii fără model propriu sunt în pauză. Alegeți alt model ca să continue.",
+            "pausedAdd": "Creditele {brand} sunt suspendate, deci și coworkerii fără model propriu sunt în pauză. Adăugați un plan sau o cheie API ca să continue.",
+            "notIncludedPick": "Planul dumneavoastră nu include credite {brand}, deci coworkerii fără model propriu nu pot rula. Alegeți alt model ca să continue.",
+            "notIncludedAdd": "Planul dumneavoastră nu include credite {brand}, deci coworkerii fără model propriu nu pot rula. Adăugați un plan sau o cheie API ca să continue.",
+            "usedUpOnPick": "Creditele {brand} sunt epuizate până revin, pe {date}, deci coworkerii fără model propriu sunt în pauză. Alegeți alt model ca să continue.",
+            "usedUpOnAdd": "Creditele {brand} sunt epuizate până revin, pe {date}, deci coworkerii fără model propriu sunt în pauză. Adăugați un plan sau o cheie API ca să continue.",
+            "usedUpNextMonthPick": "Creditele {brand} sunt epuizate până revin luna viitoare, deci coworkerii fără model propriu sunt în pauză. Alegeți alt model ca să continue.",
+            "usedUpNextMonthAdd": "Creditele {brand} sunt epuizate până revin luna viitoare, deci coworkerii fără model propriu sunt în pauză. Adăugați un plan sau o cheie API ca să continue.",
+            "stopped": "Coworkerii fără model propriu sunt opriți. Reparați {source} sau alegeți alt model.",
+            "noOtherModel": "Niciun alt model nu este pregătit. Adăugați mai întâi un plan sau o cheie API.",
+            "change": "Schimbați"
+        },
+        "backups": {
+            "add": "Adăugați o rezervă",
+            "rank": "{rank, selectordinal, one {Primul} other {Al #-lea}} · prin {source}",
+            "rankNotReady": "{rank, selectordinal, one {Primul} other {Al #-lea}} · {source} nu este pregătit, omis",
+            "moveUp": "Mutați {model} mai sus",
+            "moveDown": "Mutați {model} mai jos",
+            "remove": "Eliminați {model}",
+            "full": "Cel mult {max} rezerve",
+            "noneLeft": "Niciun alt model nu este pregătit. Adăugați mai întâi un plan sau o cheie API.",
+            "credit": {
+                "title": "Creditul {brand} ca ultimă soluție",
+                "description": "Doar când toate planurile sunt epuizate"
+            }
+        },
+        "addSubscription": "Adăugați un abonament",
+        "addApiKey": "Adăugați o cheie API"
+    },
+    "chatgpt": {
+        "allowStep": "Permiteți conectarea prin cod în ChatGPT",
+        "openSettings": "Deschideți setările ChatGPT",
+        "alreadyOn": "Este deja activată",
+        "codeStep": "Introduceți codul pe OpenAI",
+        "remarks": {
+            "connected": "Gata!",
+            "starting": "Obțin un cod",
+            "expired": "Codul a expirat.",
+            "stuck": "Încă nimic de la OpenAI.",
+            "waiting": "Aștept OpenAI",
+            "grabCode": "Acum obțineți un cod.",
+            "turnOn": "Activați asta o singură dată."
+        },
+        "setting": {
+            "path": "Unde se află setarea în ChatGPT",
+            "settings": "Setări",
+            "security": "Securitate",
+            "deviceCode": "Activează autorizarea prin codul dispozitivului pentru Codex"
+        },
+        "adminSwitches": "Administratorul ChatGPT o activează pentru întregul spațiu de lucru. <copy></copy>",
+        "plusOrPro": "Am Plus sau Pro",
+        "businessQuestion": "Folosiți ChatGPT Business sau Enterprise?",
+        "copyCode": "Copiați codul",
+        "enterCode": "Introduceți-l pe <link>pagina OpenAI</link> și aprobați. Această fereastră îl preia automat.",
+        "opening": "OpenAI se deschide într-o filă nouă",
+        "gettingCode": "Se obține codul…",
+        "newCode": "Obțineți un cod nou",
+        "getCode": "Obțineți codul",
+        "stuck": {
+            "expiredAdmin": "Codul a expirat. Probabil administratorul nu a permis încă conectarea prin cod. <copy></copy>",
+            "errorAdmin": "Eroare pe pagina OpenAI? Probabil administratorul nu a permis încă conectarea prin cod. <copy></copy>",
+            "expiredSelf": "Codul a expirat. Conectarea prin cod este probabil încă dezactivată: activați-o în <link>Setări → Securitate</link>, apoi obțineți un cod nou.",
+            "errorSelf": "Eroare pe pagina OpenAI? Conectarea prin cod este probabil încă dezactivată: activați-o în <link>Setări → Securitate</link>, apoi introduceți codul din nou."
+        },
+        "copied": "Copiat",
+        "copyMessage": "Copiați un mesaj",
+        "adminMessage": "Bună ziua! Ați putea activa „Autorizarea prin codul dispozitivului pentru Codex” în setările spațiului nostru de lucru ChatGPT? Am nevoie de ea pentru a conecta planul meu ChatGPT la {brand}."
+    },
+    "claude": {
+        "remarks": {
+            "idle": "Vă aștept chiar aici.",
+            "waiting": "Lipiți ce v-a dat Claude.",
+            "checking": "Verific",
+            "connected": "Gata!"
+        },
+        "approveStep": "Aprobați {brand} în Claude",
+        "opening": "Claude se deschide într-o filă nouă",
+        "openAgain": "Deschideți Claude din nou",
+        "open": "Deschideți Claude",
+        "pasteStep": "Lipiți codul",
+        "checkingCode": "Se verifică codul…",
+        "codeAccepted": "Cod acceptat",
+        "codePlaceholder": "Codul de la Claude",
+        "paste": "Lipiți",
+        "pasteHint": "Lipiți-l în câmp cu ⌘V sau Ctrl+V."
+    },
+    "nameStep": {
+        "title": "Dați-i un nume",
+        "remark": "Un ultim lucru: un nume.",
+        "fieldLabel": "Numele conexiunii",
+        "saving": "Se salvează…",
+        "done": "Gata",
+        "helper": "Afișat în selectorul de modele al fiecărui coworker."
+    },
+    "letsGo": "Să începem",
+    "custom": {
+        "server": "Server",
+        "other": "Altul",
+        "baseUrl": "URL de bază",
+        "keyOptionalPlaceholder": "Niciuna pentru un server local",
+        "modelId": "ID model",
+        "connect": "Conectați",
+        "endpoint": "Endpoint",
+        "contextWindow": "Fereastră de context",
+        "contextWindowHelper": "În tokeni, pentru modelele a căror dimensiune serverul nu o indică",
+        "vision": "Modelele văd imagini",
+        "visionHelper": "Necesar pentru capturi de ecran și computer",
+        "probe": {
+            "unreachableCloud": "{host} nu a putut fi accesat. Trebuie să fie o adresă publică ce răspunde.",
+            "unreachableLocal": "{host} nu a putut fi accesat. Verificați dacă serverul rulează și poate fi accesat de motor.",
+            "unauthorized": "Serverul a respins această cheie. Verificați dacă a fost copiată integral.",
+            "notListed": "Acest server nu își listează modelele. Introduceți ID-ul celui de rulat.",
+            "refused": "Serverul a refuzat {model}: {detail}",
+            "refusedPlain": "Serverul a refuzat {model}.",
+            "refusedUnnamedDetail": "Serverul a refuzat acest model: {detail}",
+            "refusedUnnamed": "Serverul a refuzat acest model."
+        }
+    },
+    "grok": {
+        "codeStep": "Obțineți un cod de la xAI",
+        "approveStep": "Aprobați-l pe xAI",
+        "getCode": "Obțineți codul",
+        "gettingCode": "Se obține codul…",
+        "newCode": "Obțineți un cod nou",
+        "copyCode": "Copiați codul",
+        "enterCode": "Introduceți-l pe <link>pagina xAI</link> și aprobați. Această fereastră îl preia automat.",
+        "opening": "xAI se deschide într-o filă nouă",
+        "plans": "Funcționează cu un plan Grok care include Grok Build, precum SuperGrok.",
+        "remarks": {
+            "connected": "Gata!",
+            "starting": "Obțin un cod",
+            "waiting": "Aștept xAI",
+            "expired": "Codul a expirat.",
+            "retry": "Să încercăm din nou.",
+            "grabCode": "Mai întâi obțineți un cod."
+        }
+    }
+}

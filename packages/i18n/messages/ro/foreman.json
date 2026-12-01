@@ -1,0 +1,355 @@
+{
+    "welcome": {
+        "title": "Bună! Sunteți gata să delegați prima sarcină?",
+        "preparing": "Pregătim spațiul dumneavoastră de lucru..."
+    },
+    "header": {
+        "closeDisabled": "Finalizați configurarea pentru a închide chatul",
+        "move": "Mutați",
+        "moveChat": "Mutați chatul",
+        "position": {
+            "dockLeft": "Fixat în stânga",
+            "dockRight": "Fixat în dreapta",
+            "float": "Flotant"
+        },
+        "newConversation": "Conversație nouă",
+        "conversations": "Conversații"
+    },
+    "threads": {
+        "general": "General",
+        "back": "Înapoi la General",
+        "untitled": "Conversație nouă"
+    },
+    "history": {
+        "title": "Conversații",
+        "close": "Închideți",
+        "empty": "Niciun fir deocamdată."
+    },
+    "resize": "Redimensionați chatul",
+    "modelPill": {
+        "hubReason": "Acest chat rulează mereu pe {brand} Balanced"
+    },
+    "nextSteps": {
+        "turnOn": "Porniți coworkerul meu",
+        "yourInstallStarted": "Instalarea coworkerului dumneavoastră a început",
+        "installStarted": "Instalarea lui {name} a început",
+        "startInstallingMine": "Începeți instalarea coworkerului meu",
+        "startInstalling": "Începeți instalarea lui {name}",
+        "startTrial": "Începeți perioada de probă",
+        "startPlan": "Activați planul meu",
+        "starting": "Se pornește…",
+        "openChat": "Deschideți chatul",
+        "installFailed": "Instalarea nu a putut fi pornită"
+    },
+    "notification": {
+        "title": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "waiting": "{named, select, yes {{name} vă așteaptă.} other {Chief of Staff vă așteaptă.}}"
+    },
+    "dock": {
+        "tooltip": "{named, select, yes {Căutați sau întrebați-l pe {name}} other {Căutați sau întrebați-l pe Chief of Staff}} <key>{shortcut}</key>",
+        "failedReply": "Ceva nu a funcționat de data aceasta."
+    },
+    "nudge": {
+        "approval": "Așteaptă aprobarea",
+        "question": "Așteaptă răspunsul",
+        "more": "+{count} în plus",
+        "review": "Verificați",
+        "answer": "Răspundeți",
+        "later": "Mai târziu"
+    },
+    "reply": {
+        "open": "Deschideți conversația",
+        "dismiss": "Închideți"
+    },
+    "voice": {
+        "listening": "Ascult · eliberați Space pentru a trimite",
+        "transcribing": "Se transcrie...",
+        "nothingHeard": "Nu s-a auzit nimic în această înregistrare.",
+        "sendFailed": "Mesajul vocal nu a putut fi trimis."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Ce a rulat azi-noapte?",
+            "failedRun": "De ce a eșuat acea rulare?",
+            "newCoworker": "Creați-mi un coworker nou"
+        },
+        "ask": "{named, select, yes {Întrebați-l pe {name}} other {Întrebați-l pe Chief of Staff}}",
+        "send": "Trimiteți"
+    },
+    "routines": {
+        "resumeFailed": "{name} nu a putut fi reluată",
+        "pauseFailed": "{name} nu a putut fi pusă pe pauză",
+        "renameFailed": "{name} nu a putut fi redenumită",
+        "runFailed": "{name} nu a putut fi rulată",
+        "started": "{name} a pornit",
+        "emptyTitle": "Nicio rutină deocamdată",
+        "emptyDescription": "Cereți unui coworker să facă ceva după un program (un raport zilnic, un rezumat săptămânal) și va apărea aici.",
+        "unknownCoworker": "Coworker necunoscut",
+        "options": "Opțiuni pentru {name}",
+        "rename": "Redenumiți",
+        "edit": "Editați",
+        "runNow": "Rulați acum"
+    },
+    "ownEntry": "Știu de ce am nevoie",
+    "ownEntryPlaceholder": "Știu de ce am nevoie…",
+    "gettingStarted": {
+        "title": "Primii pași",
+        "hide": "Ascundeți",
+        "pillLabel": "Primii pași: {done} din {total} finalizați",
+        "steps": {
+            "phone": {
+                "title": "Verificați numărul de telefon",
+                "description": "Securizați-vă contul și primiți vești de la coworkeri pe WhatsApp sau prin SMS."
+            },
+            "first_agent": {
+                "title": "Creați primul coworker",
+                "description": "Un coleg care lucrează cât timp lipsiți."
+            },
+            "ai_provider": {
+                "title": "Conectați abonamentul AI",
+                "description": "Claude, ChatGPT, Gemini sau propria cheie API."
+            },
+            "invite": {
+                "title": "Invitați un coleg",
+                "description": "Partajați coworkerii cu persoanele cu care lucrați."
+            },
+            "schedule": {
+                "title": "Programați o sarcină recurentă",
+                "description": "Puneți unul dintre coworkeri pe pilot automat."
+            },
+            "payment_method": {
+                "title": "Adăugați o metodă de plată",
+                "description": "Coworkerii continuă să lucreze după perioada de probă. Nu se percepe nimic astăzi."
+            }
+        },
+        "reward": {
+            "grantedTitle": "{days, plural, one {# zi adăugată} few {# zile adăugate} other {# de zile adăugate}} la perioada de probă",
+            "grantedDescription": "Spațiul de lucru este gata. Bucurați-vă de timpul suplimentar.",
+            "claimingTitle": "Adăugăm {days, plural, one {# zi} few {# zile} other {# de zile}} la perioada de probă",
+            "claimingDescription": "Un moment.",
+            "doneTitle": "Spațiul de lucru este gata",
+            "doneDescription": "Coworkerii pot lucra acum singuri.",
+            "lockedTitle": "Primiți încă {days, plural, one {# zi} few {# zile} other {# de zile}} de probă gratuită",
+            "lockedDescription": "Finalizați cei {total} pași de mai sus. {remaining, plural, one {Mai rămâne #} few {Mai rămân #} other {Mai rămân #}}."
+        },
+        "prompts": {
+            "first_agent": "Ajutați-mă să creez primul meu coworker",
+            "ai_provider": "Ajutați-mă să conectez abonamentul Claude sau ChatGPT, ori o cheie API",
+            "invite": "Ajutați-mă să invit un coleg în spațiul meu de lucru",
+            "schedule": "Programați o sarcină recurentă pentru unul dintre coworkerii mei"
+        }
+    },
+    "contact": {
+        "defaultSummary": "M-am blocat la configurarea primului meu coworker și am nevoie de ajutor.",
+        "sentWithEmail": "Trimis echipei {brand}. Vă răspunde în chat și la {email}.",
+        "sent": "Trimis echipei {brand}. Vă răspunde în chat.",
+        "openChat": "Deschideți chatul",
+        "stillStuck": "Tot blocat? Cineva din echipă vă poate ajuta.",
+        "send": "Trimiteți echipei",
+        "title": "Vorbiți cu cineva de la {brand}",
+        "description": "Mesajul ajunge la echipă împreună cu contul dumneavoastră, iar ei vă răspund în chat.",
+        "notNow": "Nu acum"
+    },
+    "template": {
+        "skipped": "Omis",
+        "buildingElse": "Se creează altceva",
+        "installing": "Se instalează acest șablon",
+        "install": "Instalați acest șablon",
+        "buildElse": "Creați-mi altceva",
+        "buildElseDescription": "Niciunul nu se potrivește. Porniți de la ce v-am spus și proiectați-l.",
+        "notNow": "Nu acum",
+        "somethingCustom": "Ceva personalizat",
+        "label": "Șablon",
+        "agents": "{count, plural, one {# agent} few {# agenți} other {# de agenți}}"
+    },
+    "question": {
+        "fallback": "O întrebare",
+        "skipped": "Omis",
+        "neither": "Niciuna",
+        "typed": "Răspuns în chat"
+    },
+    "plan": {
+        "defaultTitle": "Primul dumneavoastră coworker",
+        "skipped": "Omis",
+        "confirmed": "Confirmat",
+        "askedChanges": "Modificări cerute",
+        "goesAfter": "<label>Vizează:</label> {need}",
+        "thisWeek": "Ce primiți săptămâna aceasta",
+        "previousBox": "Box anterior",
+        "nextBox": "Box următor",
+        "build": "Creați coworkerul meu",
+        "change": "Modificați ceva",
+        "standingBy": "În așteptare",
+        "lifeWorking": "Lucrează la asta",
+        "lifeDelivered": "Predat dumneavoastră",
+        "scene": {
+            "planned": "{name}, planificat",
+            "plannedBox": "Box planificat"
+        }
+    },
+    "starterPack": {
+        "title": "Echipa de start",
+        "subtitle": "Alegeți până la {max}. Fiecare se configurează împreună cu dumneavoastră după ce ajunge pe panou.",
+        "fullTitle": "Perioada de probă include {max} coworkeri",
+        "fullDescription": "Renunțați la unul pentru a-l lua pe acesta. Ceilalți se pot alătura după ce aveți un plan.",
+        "pickAtLeastOne": "Alegeți cel puțin unul",
+        "hireOne": "Angajați-l pe acesta",
+        "hireMany": "Angajați-i pe cei {count}",
+        "progress": "{count} din {max} aleși",
+        "picked": "Ales",
+        "trialFull": "Probă completă",
+        "pick": "Alegeți"
+    },
+    "agentTabs": {
+        "chat": "Chat",
+        "actions": "De rezolvat",
+        "services": "Aplicații",
+        "mcp": "MCP",
+        "skills": "Skill-uri",
+        "data": "Bază de date",
+        "memories": "Cunoștințe",
+        "files": "Fișiere",
+        "published": "Publicate",
+        "scheduled": "Rutine",
+        "triggers": "Declanșatoare",
+        "tools": "Capabilități",
+        "monitoring": "Monitorizare",
+        "logs": "Jurnale",
+        "setup": "Instalare",
+        "settings": "Setări"
+    },
+    "arrival": {
+        "youPicked": "Ați ales",
+        "by": "de {name}",
+        "gestures": {
+            "account": "Cont",
+            "trial": "Probă gratuită",
+            "template": "Șablon",
+            "installed": "Instalat"
+        },
+        "headings": {
+            "account": {
+                "title": "Puneți-l pe {name} la treabă",
+                "description": "Creați-vă contul și {name} se instalează pentru dumneavoastră. Fără formular de configurare, fără întrebări înainte."
+            },
+            "phone": {
+                "title": "Un ultim pas",
+                "description": "Adăugați numărul de telefon. Urmează {name}."
+            },
+            "trial": {
+                "title": "Încercați {name} timp de {days, plural, one {# zi} few {# zile} other {# de zile}}",
+                "description": "{name} se instalează imediat ce începe perioada de probă."
+            },
+            "purchase": {
+                "title": "Obțineți {name}",
+                "description": "Perioada de probă este activă. Acest șablon are un preț separat și se instalează imediat după plată."
+            },
+            "installing": {
+                "title": "Se instalează {name}",
+                "description": "Nu aveți nimic de făcut. Durează mai puțin de un minut."
+            }
+        }
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "working": "{count} lucrează acum"
+    },
+    "trialGate": {
+        "plan": "Activați planul pentru a continua.",
+        "trial": "Începeți perioada de probă gratuită pentru a continua.",
+        "talk": "Vorbiți cu echipa"
+    },
+    "trial": {
+        "badge": {
+            "cardless": "Fără card",
+            "card_trial": "{days, plural, one {Probă gratuită de # zi} few {Probă gratuită de # zile} other {Probă gratuită de # de zile}}",
+            "paid": "Probă gratuită deja folosită"
+        },
+        "titleTrial": "Începeți perioada de probă gratuită de {days, plural, one {# zi} few {# zile} other {# de zile}}",
+        "titlePlan": "Activați planul",
+        "pitchPaidInstall": "{subject} se instalează imediat după. Puteți anula oricând din spațiul de lucru.",
+        "pitchPaidTeam": "Echipa este creată imediat după. Puteți anula oricând din spațiul de lucru.",
+        "pitchCardInstall": "Card necesar, 0 $ astăzi. {price} se percepe pe {date}, dacă nu anulați înainte. {subject} se instalează imediat după.",
+        "pitchCardTeam": "Card necesar, 0 $ astăzi. {price} se percepe pe {date}, dacă nu anulați înainte. Echipa este creată imediat după.",
+        "pitchCardlessInstall": "Fără card, 0 $ astăzi. Adăugați unul înainte de {date} pentru a continua la {price}/lună. {subject} se instalează imediat după.",
+        "pitchCardlessTeam": "Fără card, 0 $ astăzi. Adăugați unul înainte de {date} pentru a continua la {price}/lună. Echipa este creată imediat după.",
+        "includes": "Perioada de probă include {agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}}.",
+        "thenPay": "Apoi {price} pentru acest șablon, facturat separat.",
+        "dueToday": "De plată astăzi",
+        "withCard": "Cu un card",
+        "dueOn": "Pe {date}",
+        "then": "Apoi",
+        "perMonth": "/lună",
+        "today": "Astăzi",
+        "todayInstall": "Perioada de probă începe și {subject} se instalează.",
+        "todayTeam": "Perioada de probă începe și echipa este creată.",
+        "reminder": "Vă trimitem un e-mail, ca să nu se încheie prin surprindere.",
+        "chargeCardless": "Adăugați un card pentru a continua la {price}/lună. Fără card, coworkerii se opresc și nu se percepe nimic.",
+        "chargeCard": "{price} se percepe de pe cardul adăugat, apoi lunar. Dacă anulați înainte, nu se percepe nimic.",
+        "startingTrial": "Se pornește perioada de probă…",
+        "opening": "Se deschide…",
+        "startAndInstall": "Începeți proba și instalați",
+        "startTrial": "Începeți proba gratuită",
+        "startPlan": "Activați planul"
+    },
+    "checkout": {
+        "started": "Perioada de probă a început",
+        "cardUsed": "Acest card a fost deja folosit pentru o perioadă de probă",
+        "startPlan": "Activați planul",
+        "pending": "Se așteaptă încă Stripe",
+        "notStarted": "Perioada de probă nu a început. Nu se poate crea nimic până atunci.",
+        "startTrial": "Începeți proba gratuită"
+    },
+    "purchase": {
+        "owned": "{title} vă aparține",
+        "recurring": "Facturat lunar",
+        "oneTime": "Plată unică",
+        "billedTo": "Facturat către {name}, separat de planul {brand}. Se instalează imediat ce plata este confirmată.",
+        "billedToWorkspace": "Facturat către spațiul dumneavoastră de lucru, separat de planul {brand}. Se instalează imediat ce plata este confirmată.",
+        "dueToday": "De plată astăzi",
+        "perMonth": "/lună",
+        "opening": "Se deschide…",
+        "subscribe": "Abonați-vă cu {price}",
+        "pay": "Plătiți {price}"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Bună, sunt {name}} other {Bună, sunt Chief of Staff}}",
+        "greetingNamed": "{named, select, yes {Bună, {firstName}, sunt {name}} other {Bună, {firstName}, sunt Chief of Staff}}",
+        "greetingWithTeam": "{greeting}. Iată echipa dumneavoastră.",
+        "emptySubtitle": "Nu aveți încă niciun coworker. Spuneți-mi o sarcină pe care ați delega-o și îl creez pe primul.",
+        "buildPrompt": "Creați-mi un coworker care ",
+        "buildFirst": {
+            "title": "Creați primul coworker",
+            "description": "Descrieți sarcina într-o propoziție"
+        },
+        "template": {
+            "title": "Porniți de la un șablon",
+            "description": "Coworkeri gata făcuți pentru tipul dumneavoastră de afacere",
+            "send": "Arătați-mi șabloane potrivite pentru afacerea mea"
+        },
+        "guide": {
+            "title": "Cum funcționează?",
+            "description": "Coworkeri, Boxes, rutine, în două minute",
+            "send": "Cum funcționează {brand}?"
+        },
+        "checkWorking": {
+            "title": "Ce face {name}?",
+            "description": "Lucrează acum",
+            "send": "Ce face {mention} chiar acum?"
+        },
+        "checkIdle": {
+            "title": "Ce a făcut {name} astăzi?",
+            "description": "Vedeți ultimele rulări",
+            "send": "Ce a făcut {mention} astăzi?"
+        },
+        "handOff": {
+            "title": "Dați o sarcină lui {name}",
+            "description": "Îi explic sarcina și o urmăresc până la capăt",
+            "prefill": "Cereți-i lui {mention} să "
+        },
+        "build": {
+            "title": "Creați un coworker nou",
+            "description": "Pentru o sarcină pe care nu o face încă nimeni din echipă"
+        }
+    }
+}

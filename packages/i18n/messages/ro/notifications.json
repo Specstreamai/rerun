@@ -1,0 +1,175 @@
+{
+    "toast": {
+        "close": "Închideți notificarea",
+        "openConversation": "Deschideți conversația",
+        "coworker": "Coworker",
+        "scheduledTask": "{name} · Sarcină programată"
+    },
+    "inbox": {
+        "unknownCoworker": "Coworker",
+        "detail": {
+            "close": "Închideți",
+            "back": "Înapoi",
+            "seeAll": "Vedeți tot",
+            "seeAllCount": "Vedeți toate ({count})",
+            "markRead": "Marcați ca citit",
+            "notInList": "Această actualizare nu este încă în lista dumneavoastră",
+            "openConversation": "Deschideți conversația",
+            "noCoworker": "Această actualizare nu este legată de un coworker",
+            "status": {
+                "error": "Eroare",
+                "awaiting_question": "Întrebare",
+                "awaiting_approval": "Aprobare",
+                "awaiting_ack": "Necitit",
+                "done": "Finalizat",
+                "waiting_human": "În așteptare"
+            }
+        },
+        "peek": {
+            "close": "Închideți",
+            "back": "Înapoi",
+            "openConversation": "Deschideți conversația",
+            "showMore": "Afișați mai mult",
+            "showLess": "Afișați mai puțin",
+            "sent": "Trimis către {agent}",
+            "stale": "S-a răspuns deja la aceasta.",
+            "openToAnswer": "Deschideți conversația ca să răspundeți.",
+            "busy": "{agent} încă lucrează. Încercați din nou peste câteva momente.",
+            "failed": "Răspunsul nu a fost trimis. Încercați din nou."
+        },
+        "markAll": {
+            "label": "Marcați notificările ca citite",
+            "markRead": "{count, plural, one {Marcați # notificare ca citită} few {Marcați # notificări ca citite} other {Marcați # de notificări ca citite}}",
+            "nothingToMark": "Nicio notificare de marcat",
+            "clearAll": "{count, plural, one {Ștergeți tot, inclusiv # cerere} few {Ștergeți tot, inclusiv # cereri} other {Ștergeți tot, inclusiv # de cereri}}",
+            "confirmTitle": "Ștergeți toate notificările?",
+            "confirmDescription": "{count, plural, one {# cerere în așteptare iese din inbox fără răspuns, iar coworkerul așteaptă în continuare.} few {# cereri în așteptare ies din inbox fără răspuns, iar coworkerii așteaptă în continuare.} other {# de cereri în așteptare ies din inbox fără răspuns, iar coworkerii așteaptă în continuare.}}",
+            "confirm": "Ștergeți tot"
+        },
+        "rowMenu": {
+            "options": "Opțiuni de notificare",
+            "undo": "Anulați",
+            "unfollow": "Nu mai urmăriți sarcinile programate",
+            "unfollowed": "Nu mai urmăriți sarcinile programate ale lui {name}.",
+            "mute": "Dezactivați notificările de la {name}",
+            "muted": "{name} nu mai trimite notificări.",
+            "settings": "Setări de notificare"
+        },
+        "untitledSession": "Sesiune fără titlu",
+        "reasons": {
+            "mine": "Ați pornit această rulare",
+            "participant": "Participați la această conversație",
+            "followed": "Urmăriți sarcinile programate ale lui {agentName}",
+            "allActivity": "Primiți toată activitatea de la {agentName}",
+            "everything": "Primiți fiecare rulare din spațiul de lucru",
+            "workspace": "Privește spațiul dumneavoastră de lucru"
+        }
+    },
+    "settings": {
+        "scopeTitle": "Notificați-mă despre",
+        "recommended": "Recomandat",
+        "notificationsFor": "Notificări pentru {name}",
+        "scopes": {
+            "everything": {
+                "label": "Tot",
+                "detail": "Fiecare rulare din spațiul de lucru, indiferent cine a pornit-o."
+            },
+            "mine": {
+                "label": "Rulările mele și ce urmăresc",
+                "detail": "Rulările pe care le pornesc, conversațiile în care sunt, coworkerii pe care îi urmăresc."
+            },
+            "needed": {
+                "label": "Doar când este nevoie de mine",
+                "detail": "Întrebări, aprobări și erori din rulările mele. O rulare finalizată nu trimite nimic."
+            },
+            "nothing": {
+                "label": "Nimic",
+                "detail": "Verific singur inboxul."
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "Implicit",
+                "yourSetting": "Setarea dumneavoastră: „{scope}”."
+            },
+            "everything": {
+                "label": "Toată activitatea",
+                "hint": "Fiecare rulare, indiferent cine a pornit-o."
+            },
+            "muted": {
+                "label": "Fără notificări",
+                "hint": "Nimic. Panoul o afișează în continuare."
+            }
+        },
+        "bell": {
+            "title": "Notificați-mă despre {name}",
+            "follow": "Urmăriți sarcinile programate",
+            "noSchedule": "{name} nu are încă nicio sarcină programată",
+            "nothingScheduled": "Nimic programat deocamdată.",
+            "scheduled": "{count, plural, one {# programată, vă ajunge} few {# programate, vă ajung} other {# de programate, vă ajung}} ca rulările dumneavoastră.",
+            "allSettings": "Toate setările de notificare"
+        },
+        "perCoworker": {
+            "title": "Per coworker",
+            "detail": "Se setează și din clopoțelul fiecărui coworker.",
+            "add": "Adăugați",
+            "allListed": "Toți coworkerii sunt deja în listă",
+            "empty": "Fiecare coworker urmează regula de mai sus.",
+            "following": "Urmărește sarcinile programate",
+            "alreadyDefault": "{name} urmează deja setarea dumneavoastră",
+            "reset": "Resetați {name}"
+        },
+        "channels": {
+            "title": "Cum",
+            "toast": {
+                "label": "Notificare în aplicație",
+                "description": "Apare deasupra inboxului cât timp {brand} este deschis."
+            },
+            "sound": {
+                "label": "Sunet",
+                "description": "Doar când un coworker are nevoie de dumneavoastră sau ceva nu funcționează.",
+                "play": "Redați sunetul de notificare"
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Când are nevoie de dumneavoastră și sunteți absent. Un e-mail pe incident, niciodată mai mult de 3 pe zi."
+            }
+        },
+        "accountEmails": {
+            "title": "E-mailuri despre cont",
+            "billing": {
+                "label": "Perioadă de probă și facturare",
+                "description": "Mementouri despre perioada de probă, notificări de facturare și alerte când un cont de AI sau creditele vă opresc coworkerii."
+            },
+            "product": {
+                "label": "Noutăți despre produs",
+                "description": "Funcții noi, sfaturi și, ocazional, noutăți despre produs."
+            }
+        },
+        "saveFailed": "Setările de notificare nu au putut fi salvate",
+        "networkError": "Eroare de rețea"
+    },
+    "emailPreferences": {
+        "coworkerTitle": "Notificări de la coworkeri",
+        "email": {
+            "label": "E-mail",
+            "description": "Când un coworker are nevoie de dumneavoastră sau se blochează cât sunteți absent. Un e-mail pe incident, niciodată mai mult de 3 pe zi."
+        },
+        "saveFailed": "Preferințele nu au putut fi salvate",
+        "saving": "Se salvează…",
+        "saved": "Toate modificările au fost salvate"
+    },
+    "notices": {
+        "slotsPaused": "Abonamentul are acum {slots, plural, one {# loc {provider}} few {# locuri {provider}} other {# de locuri {provider}}}, așa că {paused, plural, one {# cont conectat este în pauză} few {# conturi conectate sunt în pauză} other {# de conturi conectate sunt în pauză}}. Adăugați un loc în Facturare ca să {paused, plural, one {îl reactivați} few {le reactivați} other {le reactivați}}.",
+        "workspaceBack": "Spațiul de lucru este din nou activ. Reconectați contul {provider} din Setări → Aplicații ca coworkerii să îl poată folosi din nou.",
+        "trialEndsSoon": "Locul {provider} gratuit se încheie pe {endsAt, date, long}. Apoi devine un loc plătit în abonament. Deconectați contul din Setări → Aplicații înainte de această dată dacă nu doriți să îl păstrați.",
+        "trialEndedPlanInactive": "Locul {provider} gratuit s-a încheiat cât timp abonamentul nu este activ, așa că {account, select, none {contul} other {{account}}} este în pauză. Adăugați un loc în Facturare în decurs de o săptămână ca să îl păstrați, altfel va fi deconectat.",
+        "trialEndedDeclined": "Locul {provider} gratuit s-a încheiat, iar cardul a fost refuzat, așa că {account, select, none {contul} other {{account}}} este în pauză. Adăugați un loc în Facturare în decurs de o săptămână ca să îl păstrați, altfel va fi deconectat.",
+        "rateLimited": "{provider} a cerut ca {account, select, none {unul dintre conturile dumneavoastră} other {{account}}} să încetinească. Coworkerii nu îl vor folosi timp de 24 de ore, ca să fie în siguranță.",
+        "signedOut": "{provider} a deconectat {account, select, none {unul dintre conturile dumneavoastră} other {{account}}}. Reconectați-l din Setări → Aplicații ca coworkerii să îl poată folosi din nou.",
+        "budgetExhausted": "Creditele {brand} din această lună sunt epuizate. Rulările programate și declanșate pe modelele {brand} sunt în pauză, iar coworkerii nu pot cumpăra leaduri, date SEO sau de social media până la reînnoire sau până adăugați credite.",
+        "rerunCreditNotIncluded": "Abonamentul nu include credite {brand}, așa că coworkerii nu pot rula pe modelele {brand} și nici nu pot cumpăra leaduri, date SEO sau de social media. Rulați-i pe propriul AI din Furnizori de AI sau cumpărați credite {brand}.",
+        "managedCreditOut": "Acest spațiu de lucru nu mai are credite. Contactați {manager} ca să primiți mai multe: până atunci, rulările programate și declanșate sunt în pauză, iar coworkerii nu pot cumpăra leaduri, date SEO sau de social media.",
+        "managedCreditNotGiven": "{manager} nu a alocat credite acestui spațiu de lucru, așa că coworkerii nu pot rula pe modelele {manager} și nici nu pot cumpăra leaduri, date SEO sau de social media. Rulați-i pe propriul AI din Furnizori de AI."
+    }
+}

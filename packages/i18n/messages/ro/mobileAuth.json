@@ -1,0 +1,127 @@
+{
+    "start": {
+        "title": "Bun venit în Rerun",
+        "continueWithApple": "Continuați cu Apple",
+        "continueWithGoogle": "Continuați cu Google",
+        "continueWithPhone": "Continuați cu telefonul",
+        "continueWithEmail": "Continuați cu e-mailul",
+        "or": "Sau",
+        "welcome": "Bun venit în Rerun",
+        "ownServer": "Folosiți propriul server",
+        "useCloud": "Folosiți Rerun Cloud"
+    },
+    "back": "Înapoi",
+    "phone": {
+        "title": "Numărul de telefon",
+        "unsupportedCountry": "Încă nu putem trimite coduri în această țară.",
+        "consent": "Continuând, acceptați să fiți contactat de Rerun pe WhatsApp sau prin SMS.",
+        "sendByWhatsapp": "Trimiteți prin WhatsApp",
+        "sendBySms": "Trimiteți prin SMS",
+        "countryLabel": "Țara, {name}",
+        "numberLabel": "Număr de telefon"
+    },
+    "email": {
+        "title": "Continuați cu e-mailul",
+        "label": "E-mail",
+        "placeholder": "nume@companie.ro",
+        "send": "Trimiteți codul"
+    },
+    "code": {
+        "title": "Introduceți codul",
+        "sentByPhone": "Trimis prin {channel} la {number}",
+        "sentByEmail": "Trimis la {email}",
+        "fieldLabel": "Cod de verificare",
+        "continue": "Continuați",
+        "resendIn": "Retrimiteți codul în {seconds} s",
+        "resend": "Retrimiteți codul",
+        "switchChannel": "Trimiteți prin {channel}",
+        "differentNumber": "Folosiți alt număr",
+        "differentEmail": "Folosiți alt e-mail"
+    },
+    "country": {
+        "search": "Căutați",
+        "searchLabel": "Căutați țări"
+    },
+    "errors": {
+        "generic": "Ceva nu a funcționat. Încercați din nou.",
+        "offline": "Nu am putut contacta Rerun. Verificați conexiunea și încercați din nou.",
+        "session": "Nu am putut deschide sesiunea. Încercați din nou.",
+        "apple": "Nu v-am putut conecta cu Apple. Încercați din nou.",
+        "google": "Nu v-am putut conecta cu Google. Încercați din nou.",
+        "phone": {
+            "taken": "Acest număr este deja folosit pentru alt cont Rerun.",
+            "same_number": "Acesta este deja numărul contului dumneavoastră.",
+            "not_required": "Numărul de telefon este deja verificat.",
+            "too_soon": "Un cod este deja pe drum. Așteptați puțin înainte să cereți altul.",
+            "too_many": "Prea multe coduri cerute pentru acest număr. Încercați mai târziu.",
+            "invalid_number": "Introduceți un număr de mobil valid.",
+            "unsupported_country": "Încă nu putem trimite coduri în această țară. Folosiți e-mailul sau Google.",
+            "undeliverable": "Nu am putut livra un cod la acest număr. Încercați celălalt canal sau folosiți e-mailul ori Google.",
+            "blocked": "Nu putem trimite un cod la acest număr. Folosiți e-mailul sau Google.",
+            "rate_limited": "Prea multe încercări pe acest număr. Încercați mai târziu.",
+            "wrong_code": "Acest cod este greșit sau a expirat.",
+            "expired": "Acest cod a expirat. Cereți unul nou.",
+            "unavailable": "Nu am putut contacta telefonul. Încercați din nou sau folosiți celălalt canal.",
+            "busy": "Conectarea prin telefon este aglomerată acum. Folosiți e-mailul sau Google.",
+            "captcha_failed": "Nu am putut confirma că nu sunteți un robot. Încercați din nou.",
+            "signed_out": "Creați-vă mai întâi contul."
+        },
+        "email": {
+            "invalid_email": "Introduceți un e-mail valid",
+            "captcha_failed": "Nu am putut confirma că nu sunteți un robot. Încercați din nou.",
+            "blocked_domain": "Acest domeniu de e-mail nu este acceptat. Folosiți altă adresă.",
+            "too_many": "Prea multe conturi create din rețeaua dumneavoastră. Încercați mai târziu.",
+            "too_many_codes": "Prea multe coduri cerute din rețeaua dumneavoastră. Încercați mai târziu.",
+            "unavailable": "Nu am putut trimite codul. Încercați din nou.",
+            "rate_limited": "Prea multe coduri cerute pentru această adresă. Încercați mai târziu.",
+            "wrong_code": "Acest cod este greșit sau a expirat."
+        }
+    },
+    "consent": {
+        "title": "Coworkerii lucrează cu AI",
+        "body": "Pentru a vă face sarcinile, Rerun trimite mesajele, fotografiile, mesajele vocale, fișierele și site-ul dumneavoastră către furnizori AI: OpenAI, Anthropic și Google prin OpenRouter, precum și orice furnizor pe care îl conectați singur.",
+        "noTraining": "Furnizorii Rerun nu se antrenează pe datele dumneavoastră.",
+        "privacy": "Politica de confidențialitate",
+        "notNow": "Nu acum",
+        "agree": "Acceptați și continuați"
+    },
+    "server": {
+        "title": "Serverul dumneavoastră Rerun",
+        "address": "Adresa serverului",
+        "connect": "Conectați",
+        "problems": {
+            "invalid": "Introduceți adresa serverului Rerun.",
+            "insecure": "Folosiți https:// în afara rețelei locale.",
+            "unreachable": "Serverul nu a putut fi contactat.",
+            "not-rerun": "Această adresă nu este un server Rerun.",
+            "outdated": "Actualizați acest server Rerun pentru a-l folosi din aplicație."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Încă un pas",
+            "subtitle": "Introduceți codul de 6 cifre din aplicația de autentificare.",
+            "wrong": "Cod greșit. Încercați codul afișat acum în aplicație.",
+            "verify": "Verificați"
+        },
+        "passkey": {
+            "title": "Confirmați identitatea",
+            "subtitle": "Folosiți cheia de acces de pe acest dispozitiv: Face ID, Touch ID sau cheia de securitate.",
+            "use": "Folosiți cheia de acces",
+            "failed": "Cheia de acces nu a răspuns. Încercați din nou sau folosiți altă metodă."
+        },
+        "backup": {
+            "title": "Folosiți un cod de rezervă",
+            "subtitle": "Fiecare cod merge o singură dată. Introduceți un cod salvat.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Verificați",
+            "wrong": "Acest cod nu funcționează. Verificați-l sau încercați altul.",
+            "tooMany": "Prea multe încercări. Așteptați câteva minute, apoi încercați din nou.",
+            "back": "Înapoi la celelalte metode"
+        },
+        "useApp": "Folosiți aplicația de autentificare",
+        "usePasskey": "Folosiți cheia de acces",
+        "useBackup": "Folosiți un cod de rezervă",
+        "otherAccount": "Conectați-vă cu alt cont"
+    }
+}

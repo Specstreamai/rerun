@@ -1,0 +1,292 @@
+{
+    "seo": {
+        "title": "Prețuri",
+        "headline": "Un singur plan. Totul inclus.",
+        "description": "Un plan Rerun de la {price} pe lună: agenți și locuri nelimitate, mașina dumneavoastră privată, toate aplicațiile, rulări nelimitate. Probă de {trialDays} zile.",
+        "breadcrumbHome": "Acasă"
+    },
+    "hero": {
+        "eyebrow": "Prețuri",
+        "description": "Încercați Rerun gratuit {trialDays, plural, one {# zi} few {# zile} other {# de zile}}. Apoi alegeți de câți Coworkeri aveți nevoie și invitați toată echipa."
+    },
+    "price": {
+        "perMonth": "/lună",
+        "perMonthBilledYearly": "/lună, facturat {total}/an",
+        "once": "o singură dată"
+    },
+    "billing": {
+        "label": "Perioadă de facturare",
+        "monthly": "Lunar",
+        "yearly": "Anual",
+        "discount": "-{percent}%"
+    },
+    "tiers": {
+        "trial": {
+            "name": "Probă gratuită",
+            "description": "Puneți la treabă primii Coworkeri și vedeți ce pot face.",
+            "control": "Proba pornește cu un card și nu se percepe nimic timp de {trialDays, plural, one {# zi} few {# zile} other {# de zile}}. Anulați înainte și nu plătiți nimic.",
+            "cta": "Începeți proba gratuită de {trialDays, plural, one {# zi} few {# zile} other {# de zile}}",
+            "featuresLabel": "Proba gratuită include",
+            "features": {
+                "agents": "<b>Până la {agents, plural, one {# Coworker} few {# Coworkeri} other {# de Coworkeri}}</b> pentru primele sarcini delegate",
+                "seats": "<b>Locuri nelimitate</b> ca să încercați cu echipa",
+                "credits": "<b>{credits, plural, one {# credit gratuit} few {# credite gratuite} other {# de credite gratuite}}</b> pentru încercare",
+                "models": "Aceleași <b>modele inteligente</b> ca în Pro",
+                "privacy": "Datele rămân într-un <b>spațiu de lucru privat și securizat</b>",
+                "apps": "<b>Peste {connectors} de aplicații și MCP-uri</b> în care lucrează Coworkerii",
+                "byom": "Conectați <b>propriul abonament AI</b> sau o cheie API"
+            }
+        },
+        "pro": {
+            "name": "Pro",
+            "description": "Pentru echipele care pun Coworkeri la treabă în fiecare zi.",
+            "cta": "Începeți",
+            "featuresLabel": "Tot ce include proba gratuită, plus",
+            "features": {
+                "coworkers": "<b>Coworkeri nelimitați</b> care lucrează în paralel pentru dumneavoastră",
+                "seats": "<b>Locuri nelimitate</b>, fără taxe per utilizator",
+                "team": "Gestionați Coworkerii cu <b>toată echipa</b>",
+                "credits": "<b>{credits, plural, one {# credit oferit} few {# credite oferite} other {# de credite oferite}}</b> în fiecare lună",
+                "autopilot": "Puneți afacerea pe <b>pilot automat</b>"
+            },
+            "creditsNote": "Reîncărcați oricând"
+        }
+    },
+    "socialApps": {
+        "label": "Suplimente",
+        "caption": "Acces complet la cont, exact ca dumneavoastră.",
+        "lede": "Tot ce faceți de mână pot face și Coworkerii.",
+        "details": "Ce le permite {app} Coworkerilor",
+        "add": "Adăugați {app}",
+        "price": "<b>+{price}</b>/lună",
+        "can": {
+            "linkedin_slot": {
+                "search": "Căutați persoane, citiți profiluri",
+                "invite": "Trimiteți și acceptați invitații",
+                "message": "Scrieți mesaje, citiți orice conversație",
+                "post": "Postați, comentați și reacționați"
+            },
+            "whatsapp_slot": {
+                "send": "Trimiteți mesaje, fișiere, mesaje vocale",
+                "reply": "Citiți și răspundeți la orice chat",
+                "check": "Verificați numere pe WhatsApp"
+            }
+        }
+    },
+    "enterprise": {
+        "name": "Enterprise",
+        "description": "Pentru organizații mari cu cerințe proprii",
+        "features": {
+            "everything": "Tot ce oferă Rerun",
+            "infrastructure": "Infrastructură personalizată",
+            "infrastructureDetail": "Dedicată sau self-hosted: Coworkerii rulează acolo unde are nevoie organizația dumneavoastră.",
+            "support": "Suport dedicat",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "cta": "Contactați vânzările",
+        "ctaNote": "Preț personalizat, adaptat organizației dumneavoastră"
+    },
+    "plan": {
+        "tagline": "Tot ce vă trebuie ca să puneți Coworkeri la treabă",
+        "from": "De la",
+        "flexible": "Adăugați Coworkeri sau credite oricând aveți nevoie.",
+        "cta": "Începeți proba gratuită",
+        "trialNote": "Probă gratuită de {trialDays, plural, one {# zi} few {# zile} other {# de zile}} · card obligatoriu, {free} astăzi",
+        "included": "Inclus",
+        "alsoIncluded": "Inclus de asemenea",
+        "features": {
+            "coworkers": {
+                "label": "Coworkeri nelimitați",
+                "caption": "Câți Coworkeri aveți nevoie, rulând unul lângă altul, fiecare cu propria sarcină și propriile instrumente."
+            },
+            "machine": {
+                "label": "Propria mașină",
+                "caption": "Un computer privat în cloud unde trăiește fiecare Coworker din spațiul de lucru și își împarte fișierele și datele. Doar al dumneavoastră."
+            },
+            "seats": {
+                "label": "Locuri nelimitate",
+                "caption": "Toată echipa în același spațiu de lucru, fără taxă per loc."
+            },
+            "byoAi": {
+                "label": "Folosiți propriul AI",
+                "caption": "Opțional: propria cheie, propriul abonament sau un model local."
+            },
+            "apps": {
+                "label": "Peste {connectors} de aplicații",
+                "caption": "Toate instrumentele gata de conectat, plus orice MCP sau API."
+            },
+            "delegate": {
+                "label": "Delegați orice sarcină",
+                "caption": "Scăpați de munca repetitivă. Coworkerii o fac non-stop."
+            },
+            "invite": {
+                "label": "Invitați-vă colegii",
+                "caption": "Partajați spațiul de lucru și construiți Coworkerii împreună."
+            }
+        }
+    },
+    "addons": {
+        "label": "Suplimente",
+        "title": "Creșteți pas cu pas.",
+        "lede": "Nu un alt nivel de plan. Luați mai mult când aveți nevoie.",
+        "items": {
+            "machine_medium": {
+                "title": "Mașină medie",
+                "unit": "{vcpus} vCPU, {memory} GB memorie, {disk} GB disc",
+                "caption": "Pentru un spațiu de lucru ai cărui coworkeri umplu discul sau deschid multe browsere. În locul mașinii Small incluse."
+            },
+            "machine_large": {
+                "title": "Mașină mare",
+                "unit": "{vcpus} vCPU, {memory} GB memorie, {disk} GB disc",
+                "caption": "Pentru mulți coworkeri simultan, video și lucru cu date."
+            },
+            "storage_pack": {
+                "title": "Stocare suplimentară",
+                "unit": "+{gb} GB per pachet, până la {max, plural, one {# pachet} few {# pachete} other {# de pachete}}",
+                "caption": "Mai mult spațiu pe disc pentru orice mărime de mașină, facturat cu planul."
+            },
+            "credit_pack": {
+                "title": "Credite Rerun",
+                "unit": "+{credits, plural, one {# credit} few {# credite} other {# de credite}}, fără expirare",
+                "caption": "Mai multe credite pentru modelele găzduite de noi, pe lângă plan. Plătite o singură dată."
+            }
+        }
+    },
+    "comparison": {
+        "badge": "Comparație",
+        "title": "De ce trec oamenii la Rerun.",
+        "compareWith": "Comparați Rerun cu",
+        "fullComparison": "Citiți comparația completă Rerun vs {competitor}",
+        "allComparisons": "Toate comparațiile",
+        "alsoCompared": "Alte comparații",
+        "versus": "Rerun vs {competitor}"
+    },
+    "faq": {
+        "label": "Întrebări despre preț",
+        "title": "Întrebări despre factură.",
+        "items": {
+            "basePlan": {
+                "question": "Ce primesc în planul de bază?",
+                "answer": "Coworkeri nelimitați, propria mașină privată în cloud, locuri nelimitate și {credits, plural, one {# credit} few {# credite} other {# de credite}} în fiecare lună, plus toate aplicațiile, toate șabloanele și rulări nelimitate. Nicio funcție nu e blocată în spatele unui nivel superior."
+            },
+            "trial": {
+                "question": "Există o probă gratuită?",
+                "answer": "Da, {trialDays, plural, one {# zi} few {# zile} other {# de zile}} cu {agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {trialCredits, plural, one {# credit} few {# credite} other {# de credite}}. Este nevoie de un card, astăzi se percep {free}, iar planul începe în ziua {trialDays}. Vă construiți prima echipă, o vedeți lucrând și decideți după. Anulați înainte de sfârșitul probei și nu se percepe nimic."
+            },
+            "perTask": {
+                "question": "Taxați per sarcină sau per rulare?",
+                "answer": "Nu. Coworkerii pot rula în fiecare oră a fiecărei zile la același preț fix, oricâți ați construi. Execuțiile nu sunt niciodată numărate."
+            },
+            "ownAi": {
+                "question": "Pot folosi propriul abonament AI sau propriile chei API?",
+                "answer": "Da. Conectați abonamentul Claude sau ChatGPT, propriile chei API sau un model local, iar modelele nu vă costă nimic din partea noastră. Creditele incluse sunt acolo pentru când preferați să nu o faceți."
+            },
+            "whereRun": {
+                "question": "Unde rulează de fapt Coworkerii mei?",
+                "answer": "Pe propriul computer privat în cloud, unul per spațiu de lucru, unde trăiesc Coworkerii și unde rămân datele. Înăuntru îi organizați în Boxes, pe echipe, pe clienți sau pe proiecte, câte doriți."
+            },
+            "addons": {
+                "question": "Cum funcționează suplimentele?",
+                "answer": "Nu sunt un alt plan. O mașină mai mare și stocarea suplimentară se facturează lunar cu planul. Creditele Rerun se plătesc o singură dată și nu expiră niciodată: cumpărați mai multe oricând aveți nevoie."
+            },
+            "removeAddon": {
+                "question": "Ce se întâmplă când elimin un supliment?",
+                "answer": "Păstrați ce ați plătit până la sfârșitul perioadei de facturare, iar suma mai mică se aplică de la următoarea factură. Nimic nu se oprește la mijlocul lunii."
+            },
+            "cancel": {
+                "question": "Pot anula oricând?",
+                "answer": "Da, cu un clic din setările de facturare, fără preaviz și fără să scrieți cuiva. Politica noastră de rambursare explică restul."
+            },
+            "taxes": {
+                "question": "Taxele sunt incluse în preț?",
+                "answer": "Prețurile sunt afișate fără taxe. TVA-ul sau taxa pe vânzări, când se aplică în țara dumneavoastră, se calculează și se adaugă la plată."
+            },
+            "enterprise": {
+                "question": "Oferiți prețuri Enterprise?",
+                "answer": "Da. Infrastructură dedicată sau self-hosted, SSO, un SLA și suport dedicat, la un preț stabilit pentru organizația dumneavoastră. Scrieți-ne la help@rerun.build."
+            }
+        }
+    },
+    "lifetime": {
+        "seo": {
+            "title": "Rerun: ofertă pe viață",
+            "description": "Plătiți {price} o singură dată și păstrați Rerun pe viață: coworkeri și colegi nelimitați pe propria mașină privată, cu propriul AI."
+        },
+        "eyebrow": "Ofertă pe viață",
+        "headline": "Rerun pe viață, plătit o singură dată",
+        "description": "Coworkeri și colegi nelimitați pe propria mașină privată. O singură plată, fără abonament.",
+        "price": {
+            "once": "o singură dată",
+            "instead": "în loc de <s>{monthly} pe lună</s>"
+        },
+        "cta": "Obțineți acces pe viață",
+        "tiers": {
+            "label": "Prețuri",
+            "title": "Amortizat în {months, plural, one {# lună} few {# luni} other {# de luni}}",
+            "lede": "Planul lunar costă {monthly} pe lună. Oferta pe viață costă {price}, o singură dată.",
+            "pro": {
+                "description": "Plătiți în fiecare lună, cât timp folosiți Rerun.",
+                "control": "Asta înseamnă {yearly} pe an și {threeYears} în 3 ani.",
+                "featuresLabel": "Pro include"
+            },
+            "lifetime": {
+                "name": "Pe viață",
+                "description": "Plătiți o dată și păstrați Rerun definitiv.",
+                "control": "Amortizat în {months, plural, one {# lună} few {# luni} other {# de luni}}. Nimic de reînnoit.",
+                "featuresLabel": "Planul pe viață include",
+                "features": {
+                    "coworkers": "<b>Coworkeri nelimitați</b> care lucrează în paralel pentru dumneavoastră",
+                    "seats": "<b>Locuri nelimitate</b>, fără taxe per utilizator",
+                    "machine": "Propria <b>mașină privată</b>, pornită non-stop",
+                    "ownAi": "Propriul AI: <b>o cheie API</b> sau <b>abonamentul ChatGPT</b>",
+                    "noCredits": "Creditul Rerun <b>nu este inclus</b>"
+                }
+            }
+        },
+        "plan": {
+            "label": "Inclus",
+            "title": "AI-ul, echipa și programul dumneavoastră"
+        },
+        "steps": {
+            "label": "Cum funcționează",
+            "title": "Trei pași, două minute",
+            "pay": {
+                "title": "Plătiți o dată",
+                "body": "Finalizați plata pe Stripe în mai puțin de un minut."
+            },
+            "code": {
+                "title": "Primiți codul",
+                "body": "Apare imediat după plată și ajunge în inboxul dumneavoastră."
+            },
+            "redeem": {
+                "title": "Activați-l",
+                "body": "Conectați-vă, lipiți codul, iar spațiul de lucru trece pe planul pe viață."
+            }
+        },
+        "faq": {
+            "label": "Întrebări frecvente",
+            "title": "Întrebări",
+            "subscribed": {
+                "question": "Plătesc deja un plan lunar. Pot trece pe acesta?",
+                "answer": "Da. Scrieți la help@rerun.build înainte să activați codul și vă mutăm spațiul de lucru pe planul pe viață."
+            },
+            "workspaces": {
+                "question": "Poate un cod să deblocheze mai multe spații de lucru?",
+                "answer": "Un cod schimbă un spațiu de lucru. Cumpărați un cod pentru fiecare."
+            },
+            "ownAi": {
+                "question": "Pe ce AI rulează coworkerii mei?",
+                "answer": "Pe al dumneavoastră: o cheie API de la furnizorul ales sau abonamentul ChatGPT. Creditul Rerun nu face parte din ofertă."
+            },
+            "notIncluded": {
+                "question": "Ce nu este inclus?",
+                "answer": "Creditul Rerun, AI-ul pe care îl facturăm după utilizare. Coworkerii rulează în schimb pe propria cheie API sau pe abonamentul ChatGPT."
+            },
+            "updates": {
+                "question": "Primesc funcții noi?",
+                "answer": "Da. Un spațiu de lucru pe viață rulează același Rerun ca orice alt spațiu de lucru, cu actualizări incluse."
+            }
+        }
+    }
+}

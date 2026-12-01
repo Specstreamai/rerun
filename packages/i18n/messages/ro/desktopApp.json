@@ -1,0 +1,137 @@
+{
+    "menu": {
+        "app": {
+            "about": "Despre {name}",
+            "hide": "Ascunde {name}",
+            "hideOthers": "Ascunde-le pe celelalte",
+            "showAll": "Afișează-le pe toate",
+            "quit": "Ieși din {name}",
+            "checkForUpdates": "Caută actualizări…",
+            "changeServer": "Schimbă serverul…"
+        },
+        "file": {
+            "title": "Fișier",
+            "closeWindow": "Închide fereastra",
+            "newWindow": "Fereastră nouă"
+        },
+        "edit": {
+            "title": "Editare",
+            "undo": "Anulează",
+            "redo": "Refă",
+            "cut": "Taie",
+            "copy": "Copiază",
+            "paste": "Lipește",
+            "pasteAndMatchStyle": "Lipește și potrivește stilul",
+            "delete": "Șterge",
+            "selectAll": "Selectează tot",
+            "find": "Găsește…"
+        },
+        "view": {
+            "title": "Vizualizare",
+            "reload": "Reîncarcă",
+            "forceReload": "Forțează reîncărcarea",
+            "toggleDevTools": "Comută instrumentele pentru dezvoltatori",
+            "actualSize": "Dimensiune reală",
+            "zoomIn": "Mărește",
+            "zoomOut": "Micșorează",
+            "toggleFullScreen": "Comută la ecran complet"
+        },
+        "window": {
+            "title": "Fereastră",
+            "minimize": "Minimizează",
+            "zoom": "Zoom",
+            "front": "Adu-le pe toate în față"
+        },
+        "help": {
+            "title": "Ajutor",
+            "docs": "Documentație"
+        }
+    },
+    "offline": {
+        "title": "Rerun nu poate fi accesat",
+        "body": "Verificați conexiunea. Aplicația se reconectează automat la {host}.",
+        "unavailable": "{host} nu răspunde momentan. Aplicația reîncearcă automat.",
+        "retry": "Încercați din nou"
+    },
+    "incompatible": {
+        "title": "Actualizați Rerun pentru a continua",
+        "body": "Această versiune a aplicației este prea veche pentru {host}.",
+        "download": "Descărcați cea mai recentă versiune",
+        "downloading": "Se descarcă actualizarea… {percent}%",
+        "restart": "Reporniți pentru actualizare"
+    },
+    "unload": {
+        "message": "Părăsiți această pagină?",
+        "detail": "Un coworker încă lucrează sau un fișier are modificări nesalvate.",
+        "leave": "Părăsiți",
+        "stay": "Rămâneți"
+    },
+    "find": {
+        "placeholder": "Căutați în pagină",
+        "matches": "{active} din {total}",
+        "noMatches": "Niciun rezultat",
+        "previous": "Rezultatul anterior",
+        "next": "Rezultatul următor",
+        "close": "Închideți"
+    },
+    "server": {
+        "title": "Conectați-vă la server",
+        "description": "Introduceți adresa serverului Rerun pe care îl folosiți.",
+        "label": "Adresa serverului",
+        "connect": "Conectați",
+        "invalid": "Introduceți o adresă de tipul rerun.example.com.",
+        "unreachable": "Nu a răspuns nimic la această adresă.",
+        "notRerun": "Această adresă nu este un server Rerun.",
+        "tooOld": "Acest server necesită versiunea {version} a aplicației sau una mai nouă.",
+        "insecure": "Această adresă nu este criptată. Folosiți https://, cu excepția cazului în care serverul rulează pe acest computer.",
+        "useRerunCloud": "Folosiți Rerun Cloud",
+        "cancel": "Anulați"
+    },
+    "updates": {
+        "upToDate": "Aveți ultima versiune",
+        "upToDateDetail": "Rerun {version} este cea mai recentă versiune.",
+        "failed": "Actualizările nu au putut fi verificate",
+        "readyToInstall": "Rerun {version} este gata de instalare",
+        "readyDetail": "Aplicația repornește pentru a finaliza actualizarea.",
+        "restartNow": "Reporniți acum",
+        "later": "Mai târziu"
+    },
+    "tray": {
+        "open": "Deschideți {name}",
+        "waiting": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
+        "openAtLogin": "Deschideți la pornire",
+        "stillRunning": "{name} continuă să ruleze aici. Ieșiți din aplicație din această pictogramă.",
+        "quickAsk": "Întrebare rapidă",
+        "quickAskVoice": "Întrebare rapidă vocală"
+    },
+    "context": {
+        "addToDictionary": "Adăugați în dicționar",
+        "openLink": "Deschideți linkul în browser",
+        "copyLink": "Copiați linkul",
+        "copyImage": "Copiați imaginea",
+        "saveImage": "Salvați imaginea"
+    },
+    "computer": {
+        "defaultName": "Computerul meu",
+        "chooseFolder": "Alegeți dosarul în care lucrează coworkerii",
+        "trayOnline": "Acest computer: online",
+        "trayOffline": "Acest computer: offline",
+        "trayPaused": "Acest computer: în pauză",
+        "trayJobs": "{count, plural, one {Acest computer: # proces în curs} few {Acest computer: # procese în curs} other {Acest computer: # de procese în curs}}",
+        "pause": "Puneți pe pauză coworkerii pe acest computer",
+        "resume": "Reluați coworkerii pe acest computer",
+        "quitWithJobs": "{count, plural, one {Un proces al unui coworker rulează pe acest computer} few {# procese ale coworkerilor rulează pe acest computer} other {# de procese ale coworkerilor rulează pe acest computer}}",
+        "quitWithJobsDetail": "Ieșirea din Rerun îl oprește. Închideți mai bine fereastra ca să continue.",
+        "quitAnyway": "Ieșiți oricum",
+        "keepRunning": "Lăsați să ruleze"
+    },
+    "dock": {
+        "collapse": "Restrângeți",
+        "expand": "Extindeți",
+        "moveLeft": "Mutați la marginea stângă",
+        "moveRight": "Mutați la marginea dreaptă",
+        "hide": "Ascundeți bara",
+        "hideCoworker": "Ascundeți {name} din bară",
+        "showInDock": "Afișați în bară"
+    }
+}

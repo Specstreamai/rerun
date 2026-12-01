@@ -1,0 +1,88 @@
+{
+    "generic": "A apărut o problemă. Încercați să trimiteți mesajul din nou.",
+    "modelAtCapacity": {
+        "title": "Model la capacitate maximă",
+        "message": "Acest model nu are capacitate disponibilă acum. Încercați din nou peste câteva momente sau alegeți alt model."
+    },
+    "opencodePrivacy": {
+        "title": "Blocat de setările OpenCode",
+        "region": "Contul dumneavoastră OpenCode permite doar modele găzduite în Europa și Statele Unite. Selectați Global la Privacy în consola OpenCode sau alegeți alt model.",
+        "training": "Contul dumneavoastră OpenCode refuză modelele care se antrenează pe datele primite. Permiteți-le la Privacy în consola OpenCode sau alegeți alt model."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Cheia Anthropic nu este legată de un spațiu de lucru",
+        "message": "Această cheie funcționează în toate spațiile de lucru ale organizației sale Anthropic. Creați o cheie într-un singur spațiu de lucru din Anthropic Console, apoi reconectați-vă."
+    },
+    "titles": {
+        "budget": "Creditele {brand} s-au epuizat",
+        "unauthorized": "Conexiune deconectată",
+        "overloaded": "Furnizor supraîncărcat",
+        "context_window": "Conversație prea lungă",
+        "provider_error": "Modelul nu a putut răspunde",
+        "thinking_replay": "Rularea nu a putut continua",
+        "interrupted": "Rulare întreruptă",
+        "run_in_flight": "Această conversație este încă ocupată",
+        "session_gone": "Conversație indisponibilă",
+        "machine_memory": "Mașina nu mai are memorie",
+        "machine_disk": "Discul mașinii este plin",
+        "machine_busy": "Mașina este prea ocupată"
+    },
+    "messages": {
+        "budget": "Creditele {brand} s-au epuizat pentru această perioadă. Adăugați credite sau așteptați resetarea lunară.",
+        "unauthorized": "Trebuie să vă reconectați la această conexiune înainte ca coworkerul să poată rula.",
+        "overloaded": "Furnizorul este supraîncărcat acum. Reîncercați în curând.",
+        "context_window": "Această conversație nu mai încape în model, iar retrimiterea ei va da de aceeași limită. Treceți la un model cu o fereastră de context mai mare sau începeți o conversație nouă.",
+        "provider_error": "Furnizorul modelului a refuzat această cerere, iar retrimiterea ei va primi același răspuns. Treceți la alt model pentru a continua.",
+        "thinking_replay": "Motorul a reluat această etapă într-un mod pe care furnizorul modelului îl respinge. Este o eroare a motorului, nu a modelului: schimbarea modelului nu va ajuta. Încercați din nou și actualizați motorul dacă problema persistă.",
+        "interrupted": "Rularea a fost întreruptă înainte de a se putea încheia.",
+        "session_gone": "Acest coworker nu mai poate accesa această conversație, așa că mesajul nu a fost trimis. Începeți o conversație nouă pentru a continua.",
+        "machine_memory": "Memoria mașinii dumneavoastră s-a umplut și o comandă a fost oprită. Închideți browserele de care coworkerii nu mai au nevoie, dați-le pași mai mici sau treceți la o mașină mai mare.",
+        "machine_disk": "Discul mașinii dumneavoastră este plin, așa că nu se mai poate salva nimic. Ștergeți fișierele de care coworkerii nu mai au nevoie sau adăugați spațiu de stocare.",
+        "machine_busy": "Mașina dumneavoastră a fost prea ocupată pentru a răspunde la timp: rulează prea multe lucruri simultan. Încercați din nou peste câteva momente sau treceți la o mașină mai mare."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "Limită de utilizare atinsă",
+            "modelUnavailable": "{model} indisponibil",
+            "anyModelUnavailable": "Model indisponibil",
+            "modelNotInPlan": "{model} nu este inclus în planul {plan}",
+            "anyModelNotInPlan": "Modelul nu este inclus în planul {plan}",
+            "credits": "Credite de utilizare {plan} epuizate",
+            "spend": "Limita de cheltuieli {plan} atinsă",
+            "window": "Limita {window, select, weekly {săptămânală} other {lunară}} {plan} atinsă",
+            "model": "Limita {plan} {model} atinsă",
+            "claudeSession": "Limita de sesiune {plan} atinsă",
+            "usage": "Limita de utilizare {plan} atinsă",
+            "opencodeCredits": "Creditele OpenCode s-au epuizat",
+            "opencodeNoGo": "Niciun abonament OpenCode Go",
+            "opencodeWindow": "Limita {window, select, weekly {săptămânală} other {lunară}} OpenCode Go atinsă",
+            "opencode": "Limita OpenCode Go atinsă",
+            "openaiCredits": "Creditele OpenAI API s-au epuizat",
+            "anthropicCredits": "Creditele Anthropic API s-au epuizat",
+            "grokNoSubscription": "Niciun abonament Grok"
+        },
+        "messages": {
+            "openaiCredits": "Contul dumneavoastră OpenAI API nu mai are credite. Adăugați credite pe platform.openai.com sau treceți acest coworker la alt model.",
+            "anthropicCredits": "Contul dumneavoastră Anthropic API nu mai are credite. Adăugați credite în Anthropic Console, la Billing, sau treceți acest coworker la alt model.",
+            "grokNoSubscription": "Acest cont xAI nu are un abonament Grok care include Grok Build. Abonați-vă pe grok.com sau treceți acest coworker la alt furnizor.",
+            "chatgptCredits": "Spațiul de lucru ChatGPT nu mai are credite. Adăugați credite în ChatGPT sau cereți-i proprietarului să o facă, ori treceți acest coworker la alt model.",
+            "chatgptSpend": "Spațiul de lucru ChatGPT a atins plafonul de cheltuieli. Proprietarul îl poate mări; între timp, treceți acest coworker la alt model.",
+            "opencodeCredits": "Nu mai aveți credite Console. Adăugați credite pe opencode.ai sau alegeți un model Go pentru a continua.",
+            "opencodeNoGo": "Această cheie OpenCode nu are un abonament Go activ, așa că toate modelele Go sunt refuzate, inclusiv cele gratuite. Abonați-vă la OpenCode Go sau alegeți un model Console ori alt furnizor.",
+            "opencodeWindowResets": "Planul dumneavoastră OpenCode Go a atins limita {window, select, weekly {săptămânală} monthly {lunară} other {de 5 ore}}. Se resetează: {resetsAt}. Până atunci, treceți la un model Console sau la alt furnizor.",
+            "opencodeWindow": "Planul dumneavoastră OpenCode Go a atins limita {window, select, weekly {săptămânală} monthly {lunară} other {de 5 ore}}. Treceți la un model Console sau la alt furnizor până la resetare.",
+            "modelUnavailable": "Această conexiune nu poate rula {model}. Alegeți alt model pentru a continua.",
+            "anyModelUnavailable": "Această conexiune nu poate rula acest model. Alegeți alt model pentru a continua.",
+            "modelNotInPlan": "Planul dumneavoastră {plan} nu include {model}. Alegeți alt model pentru a continua.",
+            "anyModelNotInPlan": "Planul dumneavoastră {plan} nu include acest model. Alegeți alt model pentru a continua.",
+            "usageLimit": "Acest abonament a atins limita de utilizare. Treceți la alt model sau așteptați resetarea limitei.",
+            "credits": "Planul dumneavoastră {plan} și-a epuizat creditele de utilizare. Alegeți un model inclus în plan pentru a continua.",
+            "spend": "Organizația dumneavoastră a atins limita lunară de cheltuieli {plan}. Un administrator o poate mări; între timp, treceți acest coworker la alt model.",
+            "weeklyResets": "Planul dumneavoastră {plan} a atins limita săptămânală. Se resetează: {resetsAt}. Până atunci, treceți acest coworker la alt model.",
+            "weekly": "Planul dumneavoastră {plan} a atins limita săptămânală. Treceți acest coworker la alt model până la începutul săptămânii următoare.",
+            "model": "Planul dumneavoastră {plan} a atins limita pentru {model}. Celelalte modele {plan} încă funcționează: treceți la unul dintre ele.",
+            "sessionResets": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă la {resetsAt}; între timp, treceți acest coworker la alt model.",
+            "session": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă automat; între timp, treceți acest coworker la alt model."
+        }
+    }
+}

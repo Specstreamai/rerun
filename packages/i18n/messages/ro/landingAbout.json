@@ -1,0 +1,50 @@
+{
+    "metaTitle": "Despre Rerun: compania din spatele coworkerilor AI",
+    "metaDescription": "Rerun creează coworkeri AI care rulează pe planul ChatGPT sau Claude. Open source, auto-găzduibil, operat de Reunit SA din Luxemburg.",
+    "eyebrow": "Despre",
+    "headline": "Construim coworkerii pe care am fi vrut să-i angajăm.",
+    "lede": "Rerun oferă unei echipe coworkeri AI pentru vânzări, asistență, marketing și administrativ. Lucrează în aplicațiile dumneavoastră, pe planul ChatGPT sau Claude, cu credite incluse sau cu propria cheie API.",
+    "mission": {
+        "label": "De ce Rerun",
+        "title": "Delegați munca, nu un flux de lucru.",
+        "first": "Majoritatea instrumentelor AI vă cer să desenați o diagramă sau să stați într-un chat. Un coworker preia în schimb o sarcină: citește ce a notat echipa, vă deschide aplicațiile pe propriul ecran, lucrează după program și se oprește să întrebe înainte de orice acțiune importantă.",
+        "second": "O echipă mică ar trebui să poată angaja acest ajutor în câteva minute, să invite pe toată lumea fără cost suplimentar și să-l lase să lucreze chiar și cu laptopul închis."
+    },
+    "principles": {
+        "label": "Cum este construit",
+        "title": "Trei alegeri de la care nu ne abatem.",
+        "items": {
+            "machine": {
+                "title": "O mașină per spațiu de lucru",
+                "body": "Fiecare spațiu de lucru primește propria mașină, găzduită în Germania. Coworkerii lucrează acolo zi și noapte, separat de orice alt client."
+            },
+            "openSource": {
+                "title": "Open source",
+                "body": "Rerun este open source sub licența AGPL-3.0. Citiți codul, urmăriți fiecare modificare sau găzduiți-l pe propriul server."
+            },
+            "yourModel": {
+                "title": "Modelul și planul dumneavoastră",
+                "body": "Coworkerii rulează pe planul ChatGPT sau Claude pe care îl plătiți deja, pe creditele incluse într-un plan sau pe propria cheie API."
+            }
+        }
+    },
+    "company": {
+        "label": "Compania",
+        "title": "Operat din Luxemburg.",
+        "body": "Rerun este construit și operat de Reunit SA, o société anonyme înregistrată în Luxemburg, la adresa 177 Rue de Luxembourg, L-8077 Bertrange.",
+        "founder": "Fondat de <link>Clément Janssens</link>."
+    },
+    "contact": {
+        "label": "Contact",
+        "title": "Vorbiți cu noi.",
+        "email": "Întrebări, presă sau parteneriate: <link>help@rerun.build</link>.",
+        "links": {
+            "docs": "Documentație",
+            "brandKit": "Kit de brand",
+            "github": "GitHub",
+            "x": "X",
+            "linkedin": "LinkedIn",
+            "discord": "Discord"
+        }
+    }
+}

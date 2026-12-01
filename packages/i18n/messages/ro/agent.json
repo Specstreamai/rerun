@@ -1,0 +1,1188 @@
+{
+    "untitledBox": "Box fără nume",
+    "agentCard": {
+        "destinations": {
+            "services": "Aplicații",
+            "skills": "Skill-uri",
+            "memories": "Cunoștințe",
+            "scheduled": "Rutine",
+            "files": "Fișiere",
+            "data": "Bază de date",
+            "monitoring": "Activitate",
+            "settings": "Setări"
+        },
+        "delete": "Ștergeți acest coworker",
+        "share": "Partajați",
+        "close": "Închideți fișa",
+        "nameField": "Numele coworkerului",
+        "rename": "Redenumiți {name}",
+        "customize": "Personalizați",
+        "customizeMe": "Personalizați-mă!",
+        "customizeName": "Personalizați {name}",
+        "lookTitle": "Aspectul coworkerului {name}",
+        "lookDescription": "Culoarea, materialul și fața"
+    },
+    "agentChatsList": {
+        "title": "Conversații",
+        "newThread": "Conversație nouă",
+        "close": "Închideți",
+        "filters": {
+            "all": "Toate",
+            "chats": "Discuții",
+            "automations": "Automatizări",
+            "needs": "Vă așteaptă"
+        },
+        "markAllRead": {
+            "title": "Marcați totul ca citit?",
+            "description": "{count, plural, one {# conversație va dispărea} few {# conversații vor dispărea} other {# de conversații vor dispărea}} din această listă. Cererile care încă așteaptă un răspuns sunt și ele eliminate, fără să primească răspuns.",
+            "confirm": "Marcați toate ca citite"
+        },
+        "emptyNeeds": "Nimic nu vă așteaptă.",
+        "emptyThreads": "Nicio conversație încă.",
+        "emptyAutomations": "Nicio rulare automată încă.",
+        "running": "În desfășurare",
+        "startedBy": "Începută de {name}",
+        "moreFor": "Mai multe pentru {title}",
+        "loadOlderFailed": "Conversațiile mai vechi nu au putut fi încărcate. Încercați din nou"
+    },
+    "agentComputerThumbnail": {
+        "working": "Lucrează pe computerul său",
+        "live": "Computerul său",
+        "computer": "Computer",
+        "wentAway": "Ecranul a dispărut"
+    },
+    "agentView": {
+        "closePanel": "Închideți panoul",
+        "views": {
+            "apps": "Aplicații",
+            "skills": "Skill-uri",
+            "knowledge": "Cunoștințe",
+            "files": "Fișiere",
+            "data": "Bază de date",
+            "routines": "Rutine",
+            "activity": "Activitate",
+            "settings": "Setări"
+        },
+        "tabs": {
+            "services": "Aplicații",
+            "mcp": "MCP",
+            "skills": "Skill-uri",
+            "memories": "Cunoștințe",
+            "files": "Fișiere",
+            "published": "Publicate",
+            "data": "Bază de date",
+            "scheduled": "Programate",
+            "triggers": "Declanșatoare",
+            "monitoring": "Monitorizare",
+            "logs": "Jurnale",
+            "settings": "General",
+            "tools": "Capabilități",
+            "setup": "Instalare"
+        }
+    },
+    "openChatsTabs": {
+        "closeTab": "Închideți {title}",
+        "closeTabMenu": "Închideți fila",
+        "newThread": "Conversație nouă",
+        "general": "General"
+    },
+    "resumeChat": {
+        "continue": "<verb>Continuați</verb> <name>{title}</name>",
+        "dismiss": "Ignorați",
+        "untitled": "Conversație nouă"
+    },
+    "sessionRename": {
+        "rename": "Redenumiți",
+        "label": "Numele conversației",
+        "failed": "Redenumirea nu a reușit. Încercați din nou."
+    },
+    "threadBranch": {
+        "needs": "Vă așteaptă",
+        "error": "Eroare",
+        "opener": {
+            "schedule": "Rulare programată · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Cerută de {name}",
+            "askedByUnknown": "Cerută de un alt coworker",
+            "started": "A început o conversație"
+        }
+    },
+    "floating": {
+        "backToChat": "Înapoi la chat"
+    },
+    "agentPanelServices": {
+        "uninstallFailed": "Aplicația nu a putut fi dezinstalată",
+        "removeServerFailed": "Serverul nu a putut fi eliminat",
+        "loadServerFailed": "Acest server nu a putut fi încărcat din motor.",
+        "alternativeLoadFailed": "{name} nu a putut fi încărcat.",
+        "signInHint": "Conectați-vă la {host} pentru ca coworkerul să-i poată folosi instrumentele.",
+        "searchPlaceholder": "Căutați aplicații…",
+        "installed": "Instalate",
+        "library": "Bibliotecă",
+        "libraryHint": "Conectați o aplicație nouă.",
+        "vault": "Vault",
+        "noMatch": "Nicio aplicație nu corespunde cu „{query}”",
+        "needsAuthHint": "Trebuie să vă conectați la această aplicație înainte ca coworkerul să o poată folosi. Apăsați Conectați.",
+        "needsConfigHint": "Această aplicație are nevoie de date de acces înainte ca coworkerul să o poată folosi. Apăsați Configurați pentru a o configura.",
+        "errorHint": "Această aplicație nu mai funcționează. Deschideți-o pentru a o configura din nou.",
+        "configure": "Configurați",
+        "connect": "Conectați",
+        "account": "Cont",
+        "reconnect": "Reconectați",
+        "edit": "Editați",
+        "accounts": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}",
+        "uninstallConfirm": "Dezinstalați {name}?",
+        "uninstallLabeledConfirm": "Dezinstalați {name} ({label})?",
+        "uninstallDescription": "Coworkerul pierde acest serviciu și instrumentele lui. Conexiunea este revocată, deci la reinstalare trebuie să vă conectați din nou.",
+        "uninstallAction": "Dezinstalați",
+        "requestHint": "Nu găsiți ce căutați? Putem adăuga aplicația de care aveți nevoie.",
+        "requestApp": "Solicitați o aplicație",
+        "vaultAdd": "Adăugați",
+        "vaultShared": "Toți coworkerii o primesc din Vault. Modificați-o acolo.",
+        "vaultReady": "Disponibilă pentru acest coworker",
+        "vaultRemoveConfirm": "Eliminați {name} de la acest coworker?",
+        "vaultRemoveDescription": "Rămâne în Vault, pentru ceilalți coworkeri și pentru mai târziu.",
+        "vaultRemoveAction": "Eliminați",
+        "vaultAttachFailed": "{name} nu a putut fi adăugat"
+    },
+    "agentPanelMcp": {
+        "unreachableTitle": "Motor inaccesibil",
+        "unreachableDescription": "Motorul acestui coworker nu a putut fi contactat.",
+        "new": "Nou",
+        "emptyTitle": "Niciun server MCP încă",
+        "emptyDescription": "Serverele MCP oferă coworkerului instrumente suplimentare, pe lângă aplicațiile integrate. Adăugați unul pentru a extinde ce poate face.",
+        "appBadge": "Aplicație",
+        "count": "{count, plural, one {# server MCP} few {# servere MCP} other {# de servere MCP}}"
+    },
+    "mcpOAuthAuthorize": {
+        "discoveryFailed": "Detectarea a eșuat",
+        "authorizationFailed": "Autorizarea a eșuat",
+        "startFailed": "OAuth nu a putut porni",
+        "discovering": "Se detectează furnizorul OAuth...",
+        "connected": "Conectat",
+        "retry": "Reîncercați",
+        "waiting": "Se așteaptă autorizarea…",
+        "connect": "Conectați",
+        "askCoworker": "Întrebați coworkerul",
+        "askNamed": "Întrebați {name}",
+        "useBrowserPrompt": "{app} nu permite ca {brand} să se conecteze la serverul său MCP. Deschide mai bine {app} în browser și cere-mi să mă conectez când ai nevoie."
+    },
+    "mcpServerEditor": {
+        "invalidName": "Numele trebuie să aibă 1-64 de caractere: litere, cifre, liniuțe de subliniere sau cratime.",
+        "storeCredentialsFailed": "Datele de acces nu au putut fi salvate",
+        "saveFailed": "Salvarea a eșuat",
+        "deleteFailed": "Ștergerea a eșuat",
+        "secretWarning": "Aici a fost detectat un secret. La salvare, este mutat pe motor și devine un {token}.",
+        "titleReadOnly": "Server MCP",
+        "titleEdit": "Editați serverul MCP",
+        "titleNew": "Server MCP nou",
+        "providedByApp": "Acest server MCP este furnizat de o aplicație și este gestionat automat.",
+        "name": "Nume",
+        "nameHelper": "Instrumentele sunt combinate ca „{prefix}_{tool}”.",
+        "namePrefixFallback": "nume",
+        "transport": "Transport",
+        "command": "Comandă",
+        "arguments": "Argumente",
+        "argumentsHelper": "Un argument pe linie.",
+        "argumentsHelperEditable": "Un argument pe linie. Apăsați pe un {token} evidențiat pentru a schimba valoarea din spatele lui.",
+        "url": "URL",
+        "urlHelper": "Apăsați pe un {token} evidențiat pentru a schimba valoarea din spatele lui.",
+        "environment": "Mediu",
+        "environmentHelper": "Câte un KEY=value pe linie. Valorile sunt stocate pe motor.",
+        "environmentHelperEditable": "Câte un KEY=value pe linie. Valorile sunt stocate pe motor; apăsați pe un {token} evidențiat pentru a schimba valoarea din spatele lui.",
+        "headers": "Antete",
+        "headersHelper": "Câte un Header=value pe linie. Trimise cu fiecare cerere (pentru autentificare).",
+        "headersHelperEditable": "Câte un Header=value pe linie. Trimise cu fiecare cerere (pentru autentificare). Apăsați pe un {token} evidențiat pentru a schimba valoarea din spatele lui.",
+        "deleteServer": "Ștergeți serverul",
+        "deleteConfirm": "Ștergeți {name}?",
+        "deleteConfirmUnnamed": "Ștergeți acest server?",
+        "deleteDescription": "Coworkerul pierde toate instrumentele oferite de acest server. Variabilele stocate dispar odată cu el.",
+        "saveChanges": "Salvați modificările",
+        "createServer": "Creați serverul",
+        "nameProposed": "{source, select, address {Propus pe baza adresei, îl puteți redenumi} other {Propus pe baza pachetului, îl puteți redenumi}}",
+        "transportGuessed": "Dedus din adresă",
+        "incomplete": "Dați fiecărui server un nume și o comandă sau o adresă",
+        "duplicateName": "Două servere se numesc „{name}”",
+        "addServers": "{count, plural, one {Adăugați # server} few {Adăugați # servere} other {Adăugați # de servere}}"
+    },
+    "mcpVariableToken": {
+        "editVariable": "Editați variabila {name}",
+        "statusSaved": "Salvată",
+        "statusEngine": "Setată pe motor",
+        "statusUnset": "Nesetată",
+        "placeholderOverride": "Introduceți o valoare pentru a o înlocui",
+        "placeholderNew": "Introduceți o valoare",
+        "helperSaved": "Stocată pe motor și nu mai este afișată niciodată. Introduceți o valoare nouă pentru a o înlocui.",
+        "helperEngine": "Furnizată de mediul motorului. O valoare salvată o înlocuiește pentru acest coworker.",
+        "helperUnset": "Stocată pe motor, inaccesibilă pentru browser și baza de date.",
+        "remove": "Eliminați {name}",
+        "save": "Salvați",
+        "removeConfirm": "Eliminați {name}?",
+        "removeDescription": "Valoarea este ștearsă de pe motor. Orice server care folosește această variabilă nu mai funcționează până când o setați din nou.",
+        "removeAction": "Eliminați"
+    },
+    "agentPanelTools": {
+        "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
+        "updateFailed": "Actualizarea a eșuat",
+        "lockedByKind": "Chief of Staff păstrează mereu această capabilitate.",
+        "unavailableTitle": "Capabilități indisponibile",
+        "intro": "Alegeți ce poate face acest coworker. Modificările se aplică la următoarea rulare.",
+        "about": "Despre {capability}",
+        "includes": "Include",
+        "selfImprovement": {
+            "allowToolInstall": {
+                "label": "Instalare instrumente și MCP",
+                "description": "Permiteți coworkerului să instaleze pachete npm și să înregistreze servere MCP."
+            },
+            "allowSoulEdit": {
+                "label": "Editarea propriului suflet",
+                "description": "Permiteți coworkerului să își rescrie identitatea din SOUL.md."
+            },
+            "autoMemory": {
+                "label": "Memorie automată",
+                "description": "Organizează automat amintirile după fiecare tură."
+            }
+        },
+        "capabilities": {
+            "filesystem": {
+                "label": "Citire și scriere fișiere",
+                "blurb": "Lucrează cu fișierele din spațiul său de lucru",
+                "help": "Permite coworkerului să deschidă, să creeze și să editeze fișiere în propriul spațiu de lucru."
+            },
+            "shell": {
+                "label": "Executare comenzi",
+                "blurb": "Execută comenzi pe mașina sa",
+                "help": "Permite coworkerului să execute comenzi în terminal pentru a instala instrumente și a automatiza sarcini."
+            },
+            "web": {
+                "label": "Navigare pe web",
+                "blurb": "Caută și citește pagini web",
+                "help": "Permite coworkerului să caute pe internet și să citească pagini web pentru a găsi informații."
+            },
+            "memory": {
+                "label": "Memorare",
+                "blurb": "Salvează și își amintește informații",
+                "help": "Permite coworkerului să rețină informații de la o rulare la alta și să și le amintească mai târziu."
+            },
+            "db": {
+                "label": "Acces la date",
+                "blurb": "Interoghează baza sa de date",
+                "help": "Permite coworkerului să citească și să scrie date structurate în propria bază de date."
+            },
+            "brain": {
+                "label": "Folosirea Brain",
+                "blurb": "Citește ce a validat compania",
+                "help": "Permite coworkerului să caute și să citească în Brain paginile validate de echipa dumneavoastră despre companie și să propună modificări pe care le verificați înainte de orice salvare."
+            },
+            "sharedDb": {
+                "label": "Acces la datele comune",
+                "blurb": "Interoghează baza de date comună",
+                "help": "Permite coworkerului să citească și să scrie în baza de date comună tuturor coworkerilor din spațiul de lucru."
+            },
+            "skills": {
+                "label": "Folosirea skill-urilor",
+                "blurb": "Rulează skill-urile instalate",
+                "help": "Permite coworkerului să folosească skill-urile pe care le-ați instalat pentru sarcini specializate."
+            },
+            "self": {
+                "label": "Autoperfecționare",
+                "blurb": "Își ajustează propria configurare",
+                "help": "Permite coworkerului să își rafineze în timp propriile instrucțiuni și configurarea."
+            },
+            "schedule": {
+                "label": "Programarea sarcinilor",
+                "blurb": "Planifică munca pentru mai târziu",
+                "help": "Permite coworkerului să programeze sarcini care rulează automat la o oră aleasă."
+            },
+            "trigger": {
+                "label": "Reacție la webhook-uri",
+                "blurb": "Rulează când o altă aplicație îl apelează",
+                "help": "Permite coworkerului să expună URL-uri publice care pornesc o rulare atunci când un serviciu extern le apelează."
+            },
+            "callAgent": {
+                "label": "Colaborare cu alți coworkeri",
+                "blurb": "Deleagă colegilor",
+                "help": "Permite coworkerului să predea munca altor coworkeri din spațiul de lucru."
+            },
+            "team": {
+                "label": "Vizualizarea altor coworkeri",
+                "blurb": "Le citește rutinele și rulările",
+                "help": "Permite coworkerului să verifice ceilalți coworkeri din spațiul de lucru: starea lor, sarcinile programate, declanșatoarele și rulările recente, cu instrumentele apelate de fiecare rulare, atunci când trebuie să înțeleagă un eșec. Nu poate modifica nimic. O rulare poate conține date din aplicațiile conectate ale celuilalt coworker."
+            },
+            "aiProviders": {
+                "label": "Vizualizarea furnizorilor AI",
+                "blurb": "Modelul folosit, creditul și cotele",
+                "help": "Permite coworkerului să verifice pe ce furnizor AI și model rulează, ceilalți furnizori conectați la spațiul de lucru și ce a mai rămas la fiecare: creditul {brand} și limitele unui abonament Claude, Codex sau OpenCode. Nu poate modifica nimic."
+            },
+            "askUser": {
+                "label": "Întrebări către dumneavoastră",
+                "blurb": "Se oprește să întrebe, cu variante de răspuns",
+                "help": "Permite coworkerului să se oprească și să vă pună o întrebare cu variante de răspuns înainte de a continua."
+            },
+            "requestApproval": {
+                "label": "Cerere de aprobare",
+                "blurb": "Așteaptă acordul dumneavoastră",
+                "help": "Permite coworkerului să se oprească și să vă ceară să aprobați sau să refuzați o acțiune înainte de a o executa."
+            },
+            "cards": {
+                "label": "Carduri în chat",
+                "blurb": "Previzualizează un tabel sau un fișier",
+                "help": "Permite coworkerului să adauge în conversație un card de previzualizare: primele rânduri ale unuia dintre tabelele sale sau un fișier din spațiul său de lucru, pe care îl deschideți cu un clic."
+            },
+            "quickReplies": {
+                "label": "Sugestii de răspuns",
+                "blurb": "Oferă răspunsuri dintr-un clic",
+                "help": "Permite coworkerului să încheie un mesaj cu până la trei răspunsuri scurte pe care le puteți trimite dintr-un clic, de exemplu „Găsește încă 100”."
+            },
+            "computer": {
+                "label": "Folosirea computerului său",
+                "blurb": "Își vede și își controlează ecranul",
+                "help": "Permite coworkerului să își vadă desktopul și să facă clic, să tasteze și să deruleze în browser, în fișiere și în terminal, pentru munca ce trebuie făcută manual într-o aplicație sau pe un site. Îl puteți urmări în direct, iar el se oprește cât timp controlați dumneavoastră ecranul."
+            },
+            "remoteComputers": {
+                "label": "Folosirea computerelor asociate",
+                "blurb": "Lucrează pe PC-urile asociate de colegi",
+                "help": "Permite coworkerului să execute comenzi, să citească și să scrie fișiere și să pornească sarcini lungi pe computerele asociate spațiului de lucru din aplicația desktop {brand}, numite cu #. Fiecare comandă și fiecare dosar din afara celor permise așteaptă acordul persoanei din chat, cu excepția cazului în care proprietarul computerului a decis altfel."
+            },
+            "paidData": {
+                "label": "Date despre lead-uri, SEO și rețele sociale",
+                "blurb": "Plătite din creditele {brand}",
+                "help": "Permite coworkerului să găsească prospecți, adresele lor de e-mail profesionale, numerele de telefon și date despre companii, să verifice volume de căutare, idei de cuvinte cheie și backlink-uri, să citească rezultate Google și afaceri locale, precum și profiluri și postări publice pe LinkedIn, TikTok, Instagram, X, YouTube, Facebook și Reddit, fără abonament Apollo, Semrush sau de scraping. Fiecare apel este plătit din creditele {brand}, iar coworkerul vă cere mai întâi să aprobați un cost estimat."
+            },
+            "requestSecret": {
+                "label": "Cerere de date de acces",
+                "blurb": "Așteaptă o cheie, introdusă în siguranță",
+                "help": "Permite coworkerului să se oprească și să vă ceară o cheie API sau un token într-un formular mascat. Valoarea este stocată ca variabilă a coworkerului și nu ajunge niciodată în conversație."
+            }
+        },
+        "paidDataAlwaysAllow": {
+            "label": "Cheltuieli fără confirmare",
+            "description": "Omite aprobarea costului, astfel încât rulările programate și sarcinile delegate pot folosi date plătite cât timp sunteți plecat."
+        }
+    },
+    "agentPanelTriggers": {
+        "new": "Nou",
+        "emptyTitle": "Niciun declanșator încă",
+        "emptyDescription": "Un declanșator îi oferă coworkerului un URL public. De fiecare dată când un alt serviciu îl apelează, coworkerul rulează cu datele primite.",
+        "summary": "{methods} · {count, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
+        "paused": "în pauză",
+        "neverCalled": "Încă neapelat",
+        "count": "{count, plural, one {# declanșator} few {# declanșatoare} other {# de declanșatoare}}"
+    },
+    "triggerEditor": {
+        "saveFailed": "Salvarea a eșuat",
+        "rotateFailed": "Secretul nu a putut fi regenerat",
+        "deleteFailed": "Ștergerea a eșuat",
+        "titleEdit": "Editați declanșatorul",
+        "titleReadOnly": "Declanșator",
+        "titleNew": "Declanșator nou",
+        "history": "Istoric",
+        "name": "Nume",
+        "nameLockedHelper": "Numele nu poate fi schimbat (determină URL-ul).",
+        "nameHelper": "URL-ul este generat din acest nume.",
+        "namePlaceholder": "Push GitHub",
+        "description": "Descriere",
+        "descriptionPlaceholder": "Se declanșează când un commit ajunge pe main",
+        "methods": "Metode acceptate",
+        "methodsGetHelper": "GET este pentru serviciile care pot apela doar un URL simplu. Previzualizările de link și vizitele din browser sunt ignorate.",
+        "methodsHelper": "Majoritatea serviciilor trimit POST.",
+        "modelHelper": "Modelul cu care rulează acest declanșator când se activează. Necesită cheia API a furnizorului.",
+        "enabled": "Activat",
+        "prompt": "Promptul declanșatorului",
+        "promptDialogTitle": "Editați promptul declanșatorului",
+        "promptHelper": "Ce rulează coworkerul când URL-ul este apelat (de fiecare dată o sesiune nouă). Datele trimise de apelant sunt atașate sub el.",
+        "promptPlaceholder": "Tocmai a sosit un commit. Analizează diff-ul din date și publică un rezumat în Slack.",
+        "delete": "Ștergeți declanșatorul",
+        "deleteConfirm": "Ștergeți {name}?",
+        "deleteConfirmUnnamed": "Ștergeți acest declanșator?",
+        "deleteDescription": "URL-ul webhook nu mai răspunde imediat. Tot ce îl mai apelează începe să eșueze.",
+        "saveChanges": "Salvați modificările",
+        "create": "Creați declanșatorul"
+    },
+    "triggerUrlField": {
+        "label": "URL webhook",
+        "noSecretHelper": "Regenerarea emite un secret nou și URL-ul care îi corespunde.",
+        "noSecret": "Acest declanșator nu are încă un secret, deci nu are URL.",
+        "getUrl": "Obțineți URL-ul",
+        "helper": "Oricine are acest URL poate porni o rulare. Tratați-l ca pe un secret. Copierea lui, previzualizarea într-un chat sau deschiderea într-un browser nu pornesc nimic.",
+        "copy": "Copiați URL-ul webhook",
+        "rotateConfirm": "Regenerați secretul webhook?",
+        "rotateDescription": "URL-ul actual nu mai funcționează imediat. Trebuie să lipiți URL-ul nou peste tot de unde este apelat acest declanșator.",
+        "rotateAction": "Regenerați",
+        "rotate": "Regenerați secretul"
+    },
+    "agentPanelScheduled": {
+        "new": "Nou",
+        "emptyTitle": "Nicio sarcină programată încă",
+        "emptyDescription": "Cereți coworkerului să facă ceva periodic (un raport zilnic, un rezumat săptămânal), iar sarcinile recurente vor apărea aici.",
+        "paused": "în pauză",
+        "noExecutions": "Nicio execuție încă",
+        "picker": {
+            "when": "Când",
+            "notSet": "Nesetat",
+            "describe": "Descrieți programul",
+            "describePlaceholder": "în fiecare zi lucrătoare la ora 8",
+            "update": "Actualizați programul"
+        },
+        "editor": {
+            "saveFailed": "Salvarea a eșuat",
+            "runFailed": "Sarcina nu a putut fi rulată",
+            "deleteFailed": "Ștergerea a eșuat",
+            "titleEdit": "Editați sarcina",
+            "titleReadOnly": "Sarcină",
+            "titleNew": "Sarcină nouă",
+            "history": "Istoric",
+            "name": "Nume",
+            "nameLockedHelper": "Numele nu poate fi schimbat (determină identificatorul).",
+            "namePlaceholder": "Rezumat zilnic",
+            "description": "Descriere",
+            "descriptionPlaceholder": "Rezumatul de dimineață",
+            "timezone": "Fus orar",
+            "modelHelper": "Modelul cu care rulează această sarcină când se activează. Necesită cheia API a furnizorului.",
+            "enabled": "Activată",
+            "prompt": "Promptul sarcinii",
+            "promptDialogTitle": "Editați promptul sarcinii",
+            "promptHelper": "Promptul pe care îl rulează coworkerul când sarcina se activează (de fiecare dată o sesiune nouă).",
+            "promptPlaceholder": "Rezumă notițele de ieri și trimite-mi un rezumat pe e-mail.",
+            "setupPendingContinue": "Rularea de test se deblochează după finalizarea configurării. <link>Continuați configurarea</link>",
+            "setupPendingStart": "Rularea de test se deblochează după finalizarea configurării. Porniți-o mai întâi din chat.",
+            "delete": "Ștergeți sarcina",
+            "deleteConfirm": "Ștergeți {name}?",
+            "deleteConfirmUnnamed": "Ștergeți această sarcină?",
+            "deleteDescription": "Sarcina nu se mai activează, iar programul ei este eliminat. Rulările deja efectuate sunt păstrate.",
+            "testRun": "Rulare de test",
+            "saveChanges": "Salvați modificările",
+            "create": "Creați sarcina"
+        },
+        "count": "{count, plural, one {# sarcină programată} few {# sarcini programate} other {# de sarcini programate}}",
+        "script": {
+            "runInstead": "Rulați mai bine o comandă, fără model",
+            "instructionInstead": "Scrieți mai bine o instrucțiune",
+            "runsOn": "Rulează pe",
+            "workspaceMachine": "Mașina spațiului de lucru",
+            "linkedComputer": "{name} (computer asociat)",
+            "unlinkedComputer": "Un computer care nu mai este asociat",
+            "onlineOnly": "Rulează doar cât timp acest computer este online.",
+            "command": "Comandă",
+            "folder": "Dosar",
+            "stopAfter": "Oprire după",
+            "timeoutMinutes": "{minutes} min",
+            "timeoutHours": "{hours, plural, one {# oră} few {# ore} other {# de ore}}",
+            "notifyFailures": "Notificare doar la eșec",
+            "notifyHelper": "Fiecare rulare își păstrează rezultatul și codul de ieșire.",
+            "runNow": "Rulați acum",
+            "neverRan": "Nu a rulat niciodată",
+            "rowSucceeded": "Ieșire 0 în {duration} · {time}",
+            "rowFailed": "Eșuată, ieșire {code} · {time}",
+            "rowFailedNoCode": "Eșuată · {time}",
+            "cardSucceeded": "Reușită",
+            "cardFailed": "Eșuată, cod de ieșire {code}",
+            "cardFailedNoCode": "Eșuată",
+            "running": "În desfășurare",
+            "exitCode": "ieșire {code}",
+            "noExitCode": "fără cod de ieșire",
+            "noOutput": "Nu a afișat nimic."
+        }
+    },
+    "taskNotifyField": {
+        "label": "Notificați-mă",
+        "muted": "Acest coworker este pus pe silențios"
+    },
+    "taskOutcomeFooter": {
+        "lastRun": "ultima rulare acum {time}",
+        "neverRan": "Nu a rulat niciodată",
+        "failed": "Eșuată",
+        "done": "Finalizată"
+    },
+    "modelsShared": {
+        "boxManageReason": "Doar un administrator sau un manager al acestui Box poate modifica această setare",
+        "creditPaused": "Creditele {brand} sunt suspendate",
+        "creditNotIncluded": "Planul dumneavoastră nu include credite {brand}"
+    },
+    "modelSelector": {
+        "setUp": "Configurați un model",
+        "defaultLabel": "Implicit · {model}",
+        "select": "Alegeți modelul",
+        "loading": "Se încarcă",
+        "empty": "Niciun model disponibil",
+        "workspaceDefault": "Implicit al spațiului de lucru",
+        "coworkerDefault": "Implicit al coworkerului",
+        "setCoworkerDefault": "Setați ca implicit al coworkerului",
+        "makeDefault": "Setați {model} ca implicit pentru acest coworker",
+        "refused": "{model} · {reason}. Alegeți alt model mai jos.",
+        "pillWithEffort": "{model} · {effort}",
+        "reasoning": "Raționament",
+        "reasoningOf": "Raționamentul modelului {model}",
+        "effortDefault": "Implicit",
+        "effortLow": "Scăzut",
+        "effortMedium": "Mediu",
+        "effortHigh": "Ridicat",
+        "effortDefaultHint": "Alegerea furnizorului",
+        "effortLowHint": "Răspunsuri rapide",
+        "effortMediumHint": "Echilibrat",
+        "effortHighHint": "Gândește mai mult"
+    },
+    "modelPickerProviders": {
+        "pitch": {
+            "claude": {
+                "plan": "Claude Pro sau Max",
+                "hint": "Conectați-vă cu contul Claude",
+                "nudge": "Aveți Claude Pro sau Max?"
+            },
+            "codex": {
+                "plan": "ChatGPT Plus sau Pro",
+                "hint": "Conectați-vă cu contul ChatGPT",
+                "nudge": "Aveți ChatGPT Plus sau Pro?"
+            },
+            "grok": {
+                "plan": "SuperGrok",
+                "hint": "Conectați-vă cu contul xAI",
+                "nudge": "Aveți SuperGrok?"
+            }
+        },
+        "hints": {
+            "claude": "Pro sau Max",
+            "codex": "Plus sau Pro",
+            "anthropic": "Modele Claude",
+            "openai": "Modele GPT",
+            "google": "Modele Gemini",
+            "openrouter": "Toate modelele",
+            "grok": "SuperGrok"
+        },
+        "pitchHeading": "Folosiți abonamentul pe care îl plătiți deja",
+        "connect": "Conectați",
+        "addProvider": "Adăugați un furnizor",
+        "sections": {
+            "subscription": "Abonament",
+            "api": "Cheie API"
+        },
+        "connected": "Conectat",
+        "manage": "Gestionați conexiunile"
+    },
+    "runModelField": {
+        "label": "Model",
+        "placeholder": "Alegeți un model",
+        "coworkerDefault": "Implicit al coworkerului",
+        "coworkerDefaultWithModel": "Implicit al coworkerului · {model}",
+        "current": "Actual"
+    },
+    "planLimitHint": {
+        "windows": {
+            "session": "Sesiune",
+            "fiveHour": "5 ore",
+            "weekly": "Săptămânal",
+            "monthly": "Lunar",
+            "modelWeekly": "{label} săptămânal",
+            "modelWeeklyUnnamed": "Săptămânal pe model"
+        },
+        "windowUsed": "{name}: {percent} folosit",
+        "windowResets": "{name}: {percent} folosit, se resetează {when}",
+        "paused": "Suspendate",
+        "notIncluded": "Neincluse",
+        "credit": {
+            "usedUpOn": "Creditele lunare s-au epuizat, revin pe {date}",
+            "usedUpNextMonth": "Creditele lunare s-au epuizat, revin luna viitoare",
+            "usageOn": "Credite lunare: {percent}% folosite, se resetează pe {date}",
+            "usageNextMonth": "Credite lunare: {percent}% folosite, se resetează luna viitoare"
+        }
+    },
+    "skillEditor": {
+        "titleView": "Skill",
+        "titleEdit": "Editați skill-ul",
+        "titleNew": "Skill nou",
+        "download": "Descărcați skill-ul",
+        "connectorManaged": "Acest skill este furnizat de o aplicație și este gestionat automat.",
+        "name": "Nume",
+        "nameLocked": "Numele nu poate fi schimbat (determină identificatorul).",
+        "namePlaceholder": "Cercetare pe web",
+        "description": "Descriere",
+        "descriptionPlaceholder": "Cum se cercetează un subiect",
+        "procedure": "Procedură",
+        "procedureDialogTitle": "Editați procedura",
+        "procedurePlaceholder": "1. Identificarea surselor\n2. Colectarea\n3. Rezumarea",
+        "delete": "Ștergeți skill-ul",
+        "deleteTitle": "Ștergeți {name}?",
+        "deleteTitleUnnamed": "Ștergeți acest skill?",
+        "deleteDescription": "Skill-ul și toate fișierele incluse în el sunt eliminate de la coworker. Această acțiune este ireversibilă.",
+        "saveChanges": "Salvați modificările",
+        "create": "Creați skill-ul",
+        "saveFailed": "Salvarea a eșuat",
+        "downloadFailed": "Skill-ul nu a putut fi descărcat",
+        "deleteFailed": "Ștergerea a eșuat"
+    },
+    "skillFileEditor": {
+        "readFailed": "Acest fișier nu a putut fi citit",
+        "saveFailed": "Salvarea a eșuat",
+        "deleteFailed": "Ștergerea a eșuat",
+        "truncated": "Acest fișier este prea mare pentru a fi editat aici; sunt afișate doar primele 100 000 de caractere.",
+        "delete": "Ștergeți fișierul",
+        "deleteTitle": "Ștergeți {path}?",
+        "deleteDescription": "Fișierul este eliminat din skill. Această acțiune este ireversibilă.",
+        "saveChanges": "Salvați modificările"
+    },
+    "skillFilesSection": {
+        "label": "Fișiere incluse",
+        "helper": "Listele de verificare lungi, colecțiile și corpusurile stau aici. Coworkerul citește unul doar când procedura trimite la el.",
+        "empty": "Niciun fișier inclus.",
+        "pathRequired": "Introduceți calea unui fișier, de exemplu references/checklist.md",
+        "createFailed": "Fișierul nu a putut fi creat",
+        "deleteFailed": "Fișierul nu a putut fi șters",
+        "deleteLabel": "Ștergeți {path}",
+        "deleteTitle": "Ștergeți {path}?",
+        "deleteDescription": "Fișierul este eliminat din skill. Această acțiune este ireversibilă.",
+        "add": "Adăugați",
+        "cancel": "Anulați",
+        "addFile": "Adăugați un fișier"
+    },
+    "agentPanelSkills": {
+        "notFound": "Skill-ul nu a fost găsit",
+        "fileTooLarge": "Fișierul este prea mare (max. 10 MB)",
+        "importFailed": "Skill-ul nu a putut fi importat",
+        "folderImportFailed": "nu a putut fi importat",
+        "folderFailure": "{name}: {error}",
+        "readFolderFailed": "Dosarul nu a putut fi citit",
+        "imported": "{count, plural, one {# skill importat} few {# skill-uri importate} other {# de skill-uri importate}}",
+        "importedSkipped": "Importate: {count, plural, one {# skill} few {# skill-uri} other {# de skill-uri}}; omise: {skipped, plural, one {# fișier non-text} few {# fișiere non-text} other {# de fișiere non-text}}",
+        "upload": "Încărcați",
+        "markdownFile": "Fișier Markdown",
+        "skillFolder": "Dosar de skill",
+        "newSkill": "Nou",
+        "emptyTitle": "Niciun skill încă",
+        "emptyDescription": "Skill-urile sunt instrucțiuni pas cu pas, reutilizabile, pe care coworkerul le învață pentru a face sarcinile recurente la fel de fiecare dată.",
+        "appBadge": "Aplicație",
+        "count": "{count, plural, one {# skill} few {# skill-uri} other {# de skill-uri}}",
+        "ownGroup": "Doar {name}",
+        "brainGroup": "Din Brain",
+        "toBrain": "În Brain",
+        "toBrainHint": "Mutați-l în Brain, unde îl pot folosi toți coworkerii",
+        "sharedToBrain": "{name} este în Brain"
+    },
+    "shareAgentDialog": {
+        "titleLink": "Linkul de partajare",
+        "titleShare": "Partajați {name}",
+        "descriptionLink": "Trimiteți-l oricui ar trebui să primească o copie. Nu are nevoie încă de un cont.",
+        "descriptionShare": "Alegeți ce pleacă împreună cu copia. Tot ce face din el un coworker este deja inclus.",
+        "done": "Gata",
+        "cancel": "Anulați",
+        "packing": "Se pregătește coworkerul…",
+        "createLink": "Creați linkul",
+        "carried": {
+            "memories": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}}",
+            "database": "baza sa de date ({size}, nescanată pentru secrete)",
+            "files": "{count, plural, one {# fișier din spațiul de lucru} few {# fișiere din spațiul de lucru} other {# de fișiere din spațiul de lucru}}"
+        },
+        "confirmTitle": "Trimiteți {name} cu datele sale?",
+        "confirmDescription": "Copia va conține {items}. Oricine are linkul poate citi totul până când îl revocați."
+    },
+    "shareAgentLink": {
+        "label": "Link de partajare",
+        "reused": "Exista deja un link cu aceleași răspunsuri pentru acest coworker, așa că îl primiți pe acela în locul unei a doua copii.",
+        "fresh": "Oricine are acest link poate adăuga o copie a acestui coworker pe propriul panou. Îl puteți revoca oricând.",
+        "copy": "Copiați linkul de partajare"
+    },
+    "shareAgentOptions": {
+        "memories": "Amintiri",
+        "memoriesCount": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}} · {size}",
+        "memoriesEmpty": "Nimic memorat încă",
+        "database": "Baza de date a coworkerului",
+        "databaseSize": "{size} · nescanată pentru secrete",
+        "databaseEmpty": "Niciun tabel încă",
+        "files": "Fișierele spațiului de lucru",
+        "filesCount": "{count, plural, one {# fișier} few {# fișiere} other {# de fișiere}} · {size}",
+        "filesEmpty": "Niciun fișier încă"
+    },
+    "shareAgentSafety": {
+        "title": "Datele sensibile sunt eliminate",
+        "description": "Cheile API, conturile conectate și istoricul conversațiilor nu părăsesc niciodată spațiul de lucru, orice ați alege mai sus. Fișierele care par să conțină date de acces sunt excluse, iar aplicațiile ajung deconectate, pentru ca persoana care deschide linkul să le autorizeze singură."
+    },
+    "sharedLinksSection": {
+        "revokeFailed": "Acest link nu a putut fi revocat",
+        "revoked": "Link revocat",
+        "revokedDescription": "Copia pe care o conținea a fost ștearsă. Cine îl deschide acum nu primește nimic.",
+        "label": "Linkuri de partajare",
+        "helper": "Oricine are un astfel de link poate adăuga o copie a acestui coworker pe propriul panou.",
+        "carried": {
+            "memories": "Amintiri",
+            "database": "Bază de date",
+            "files": "Fișiere"
+        },
+        "notUsed": "Încă nefolosit",
+        "added": "Adăugat {count, plural, one {o dată} few {de # ori} other {de # de ori}}",
+        "agentOnly": "Doar coworkerul, fără date",
+        "copy": "Copiați linkul de partajare",
+        "revokeTitle": "Revocați acest link de partajare?",
+        "revokeDescription": "Copia pe care o conține este ștearsă imediat. Cei care au adăugat deja coworkerul îl păstrează pe al lor.",
+        "revoke": "Revocați",
+        "revokeLabel": "Revocați acest link"
+    },
+    "sharedAgentContents": {
+        "memories": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}}",
+        "memoriesSubtitle": "Tot ce a învățat până acum",
+        "database": "Baza sa de date",
+        "databaseSubtitle": "Propriile tabele, cu tot cu rânduri",
+        "files": "{count, plural, one {# fișier din spațiul de lucru} few {# fișiere din spațiul de lucru} other {# de fișiere din spațiul de lucru}}",
+        "keys": "{count, plural, one {# cheie API} few {# chei API} other {# de chei API}}",
+        "keysSubtitle": "De completat de dumneavoastră",
+        "mcpAuth": "{count, plural, one {# serviciu la care trebuie să vă reconectați} few {# servicii la care trebuie să vă reconectați} other {# de servicii la care trebuie să vă reconectați}}",
+        "mcpAuthSubtitle": "Cu propriile conturi",
+        "agentOnly": "Doar coworkerul",
+        "agentOnlySubtitle": "Nicio dată nu pleacă împreună cu el",
+        "connectorsNote": "Le veți conecta cu propriile conturi.",
+        "triggersNote": "Fiecare primește propriul URL nou."
+    },
+    "useShareAgentFlow": {
+        "failedRequest": "Cererea nu a ajuns la destinație. Verificați conexiunea și încercați din nou."
+    },
+    "agentTabs": {
+        "chat": {
+            "label": "Chat",
+            "description": "Discutați cu acest coworker"
+        },
+        "actions": {
+            "label": "De rezolvat",
+            "description": "Elemente care necesită atenția dumneavoastră"
+        },
+        "services": {
+            "label": "Aplicații",
+            "description": "Integrări gata făcute pe care le poate folosi acest coworker"
+        },
+        "mcp": {
+            "label": "MCP",
+            "description": "Servere Model Context Protocol"
+        },
+        "skills": {
+            "label": "Skill-uri",
+            "description": "Skill-uri reutilizabile pe care le poate rula coworkerul"
+        },
+        "data": {
+            "label": "Bază de date",
+            "description": "Datele acestui coworker"
+        },
+        "memories": {
+            "label": "Cunoștințe",
+            "description": "Ce își amintește acest coworker"
+        },
+        "files": {
+            "label": "Fișiere",
+            "description": "Fișierele acestui coworker"
+        },
+        "published": {
+            "label": "Publicate",
+            "description": "Ce a publicat acest coworker și cine poate deschide"
+        },
+        "scheduled": {
+            "label": "Rutine",
+            "description": "Sarcini recurente și programate"
+        },
+        "triggers": {
+            "label": "Declanșatoare",
+            "description": "URL-uri publice care pornesc o rulare când sunt apelate"
+        },
+        "tools": {
+            "label": "Capabilități",
+            "description": "Instrumentele pe care le poate folosi acest coworker"
+        },
+        "monitoring": {
+            "label": "Monitorizare",
+            "description": "Utilizare, cost și activitate pentru acest coworker"
+        },
+        "logs": {
+            "label": "Jurnale",
+            "description": "Jurnale de activitate și de rulare"
+        },
+        "setup": {
+            "label": "Instalare",
+            "description": "Ce face acest coworker prima dată când cineva îl instalează"
+        },
+        "settings": {
+            "label": "Setări",
+            "description": "Configurați acest coworker"
+        }
+    },
+    "accessSummary": {
+        "youManage": "Gestionați acest coworker",
+        "youCanUse": "Puteți folosi acest coworker",
+        "youManageViaBox": "Gestionați acest coworker prin Box-ul {box}",
+        "youCanUseViaBox": "Puteți folosi acest coworker prin Box-ul {box}",
+        "viaBox": "prin Box-ul {box}",
+        "everyone": "Toată lumea din spațiul de lucru",
+        "adminsOnly": "Doar administratorii",
+        "peopleViaBox": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}, prin Box-ul {box}"
+    },
+    "agentLockedOverlay": {
+        "saved": "Conversațiile, memoria, skill-urile, programările și fișierele sale sunt salvate.",
+        "savedUntil": "Conversațiile, memoria, skill-urile, programările și fișierele sale sunt salvate până pe {date}.",
+        "paused": {
+            "title": "{name} este în pauză împreună cu spațiul de lucru",
+            "subscribeToResume": "Abonați-vă, iar {name} continuă exact de unde a rămas.",
+            "updatePaymentToResume": "Actualizați metoda de plată, iar {name} continuă exact de unde a rămas.",
+            "updatePayment": "Actualizați plata",
+            "subscribe": "Abonați-vă pentru restaurare"
+        },
+        "sandboxArchived": {
+            "title": "{name} este arhivat împreună cu mediul de test",
+            "requestReactivation": "Cereți reactivarea din panou, iar {name} continuă exact de unde a rămas."
+        },
+        "restoring": {
+            "title": "{name} revine",
+            "description": "Spațiul de lucru este în curs de restaurare. {name} se trezește odată cu el în unul sau două minute."
+        },
+        "slot": {
+            "activateFailed": "Acest coworker nu a putut fi activat",
+            "backOnline": "{name} este din nou online",
+            "inactive": "{name} este inactiv",
+            "templateEnded": "Abonamentul la șablonul din care provine acest coworker s-a încheiat. Cumpărați din nou șablonul pentru a-l readuce.",
+            "nothingLost": "Nu s-a pierdut nimic: amintirile, fișierele și skill-urile sale sunt toate aici. Are nevoie doar de un loc liber de coworker pentru a rula din nou.",
+            "fixedLimit": "Acest spațiu de lucru are o limită fixă de coworkeri. Contactați asistența pentru a o mări.",
+            "upgradeToActivate": "Activați cu un plan superior",
+            "activeCount": "{active} din {max} coworkeri activi",
+            "activating": "Se activează…",
+            "activate": "Activați"
+        }
+    },
+    "panelsShared": {
+        "yourCoworker": "coworkerul dumneavoastră",
+        "closePanel": "Închideți panoul"
+    },
+    "agentPanel": {
+        "threads": "Conversații",
+        "coworkerCard": "Fișa coworkerului"
+    },
+    "agentAccessRow": {
+        "label": "Acces",
+        "manage": "Gestionați accesul"
+    },
+    "agentCombobox": {
+        "unassigned": "Neatribuit",
+        "selectMany": "Alegeți coworkeri",
+        "selectOne": "Alegeți un coworker",
+        "search": "Căutați coworkeri…",
+        "empty": "Niciun coworker găsit"
+    },
+    "timezoneCombobox": {
+        "placeholder": "Alegeți fusul orar",
+        "search": "Căutați fusul orar…",
+        "empty": "Niciun fus orar găsit"
+    },
+    "agentFileNavigation": {
+        "notFound": "Fișierul nu a fost găsit"
+    },
+    "agentSetupFields": {
+        "yes": "Da",
+        "no": "Nu",
+        "resetToDefault": "Reveniți la șablonul implicit",
+        "useDefault": "Folosiți șablonul implicit",
+        "needsSetup": {
+            "label": "Trebuie configurat acest coworker după instalare?",
+            "helper": "Răspundeți o singură dată. Cine instalează acest coworker vede rezultatul, așa că un coworker fără răspuns nu poate fi publicat."
+        },
+        "instructions": {
+            "label": "Instrucțiuni de instalare",
+            "helper": "Scrise pentru coworker, nu pentru utilizator: coworkerul le citește și îl ghidează pe utilizator prin ele în chat.",
+            "dialogTitle": "Editați instrucțiunile de instalare"
+        },
+        "resetConfirm": {
+            "title": "Reveniți la șablonul implicit?",
+            "description": "Ce este scris aici este înlocuit cu instrucțiunile implicite. Această acțiune este ireversibilă.",
+            "confirm": "Resetați"
+        }
+    },
+    "agentPanelData": {
+        "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
+        "emptyTitle": "Niciun tabel încă",
+        "emptyDescription": "Coworkerul are propria bază de date privată. Când trebuie să stocheze date structurate (contacte, rezultate, liste de urmărire), creează aici tabele pe care le puteți consulta oricând.",
+        "dialogTitle": "Baza de date a coworkerului",
+        "dialogDescription": "Baza de date privată a acestui coworker, pe tot ecranul."
+    },
+    "agentSheetChat": {
+        "anotherCoworker": "un alt coworker",
+        "replyPlaceholder": "Răspundeți în {title}...",
+        "startedBy": "Această sesiune a fost începută de <b>{name}</b>"
+    },
+    "agentPanelChat": {
+        "notSetUp": "Acest coworker nu a fost încă configurat",
+        "setUp": "Configurați-l"
+    },
+    "agentPanelSetup": {
+        "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
+        "saveFailed": "Salvarea a eșuat",
+        "intro": "O copie a acestui coworker ajunge în contul altcuiva fără date de acces și fără nimic conectat. Aceste instrucțiuni sunt ce rulează, singur, prima dată când persoana îl deschide.",
+        "saved": "Salvat",
+        "saving": "Se salvează...",
+        "save": "Salvați"
+    },
+    "agentPanelSettings": {
+        "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
+        "saveFailed": "Salvarea a eșuat",
+        "name": "Nume",
+        "inactive": "Acest coworker este inactiv, deci configurația sa nu poate fi încărcată sau modificată.",
+        "soul": {
+            "label": "Suflet (prompt de sistem)",
+            "dialogTitle": "Editați promptul de sistem",
+            "placeholder": "Ești..."
+        },
+        "verbosity": {
+            "label": "Nivel de detaliu",
+            "helper": "Cât de lungi sunt răspunsurile sale, nu cât lucrează.",
+            "minimal": "Minim",
+            "concise": "Concis",
+            "normal": "Normal",
+            "detailed": "Detaliat"
+        },
+        "notifications": {
+            "label": "Notificări",
+            "choose": "Alegeți ce notificări primiți"
+        },
+        "delete": "Ștergeți coworkerul",
+        "saved": "Salvat",
+        "save": "Salvați modificările",
+        "appearance": "Aspect"
+    },
+    "coworkerLook": {
+        "color": "Culoare",
+        "material": "Material",
+        "eyes": "Ochi",
+        "mouth": "Gură",
+        "face": "Față",
+        "sticker": "Autocolant",
+        "shuffle": "Aleatoriu",
+        "reset": "Implicit",
+        "customColor": "Culoare personalizată",
+        "materialOptions": {
+            "classic": "Clasic",
+            "fluffy": "Pufos",
+            "plush": "Pluș",
+            "felt": "Fetru",
+            "knit": "Tricotat",
+            "clay": "Lut",
+            "rubber": "Cauciuc",
+            "glass": "Sticlă",
+            "chrome": "Crom"
+        },
+        "colors": {
+            "sky": "Bleu",
+            "blue": "Albastru",
+            "indigo": "Indigo",
+            "violet": "Violet",
+            "purple": "Mov",
+            "pink": "Roz",
+            "rose": "Trandafiriu",
+            "orange": "Portocaliu",
+            "brown": "Maro",
+            "lime": "Verde crud",
+            "green": "Verde",
+            "teal": "Verde-albăstrui",
+            "graphite": "Grafit"
+        },
+        "eyesOptions": {
+            "pill": "Ochi ovali",
+            "round": "Ochi rotunzi",
+            "happy": "Ochi veseli",
+            "googly": "Ochi bulbucați",
+            "visor": "Vizor",
+            "sleepy": "Ochi somnoroși",
+            "wink": "Făcut cu ochiul",
+            "pixel": "Ochi pixelați",
+            "star": "Ochi-stea",
+            "heart": "Ochi-inimă",
+            "dot": "Ochi-punct",
+            "brows": "Ochi cu sprâncene",
+            "cyclops": "Un singur ochi",
+            "shades": "Ochelari de soare",
+            "glasses": "Ochelari",
+            "sparkle": "Ochi strălucitori",
+            "line": "Ochi închiși"
+        },
+        "mouthOptions": {
+            "none": "Fără gură",
+            "smile": "Zâmbet",
+            "open": "Gură deschisă",
+            "cat": "Gură de pisică",
+            "flat": "Gură dreaptă"
+        },
+        "tooClose": {
+            "working": "Apropiată de culoarea unui coworker la lucru. Va sări și va străluci în continuare când lucrează.",
+            "error": "Apropiată de culoarea unui coworker defect: va fi mai greu de observat când se defectează.",
+            "waiting": "Apropiată de culoarea unui coworker care vă așteaptă: va fi mai greu de observat când așteaptă."
+        },
+        "stickerPicker": {
+            "search": "Căutați autocolante",
+            "searchIcons": "Căutați printre {count, number} de pictograme",
+            "searchEmoji": "Căutați printre {count, number} de emoji",
+            "picturePlaceholder": "Propria imagine",
+            "sources": {
+                "icons": "Pictograme",
+                "emoji": "Emoji",
+                "picture": "Imagine"
+            },
+            "popularIcons": "Pictograme populare",
+            "allIcons": "Toate pictogramele · {count, number}",
+            "icons": "Pictograme",
+            "emoji": "Emoji",
+            "typedEmoji": "Emoji-ul dumneavoastră",
+            "categories": {
+                "people": "Fețe și oameni",
+                "nature": "Animale și natură",
+                "food": "Mâncare și băutură",
+                "activities": "Activități",
+                "travel": "Călătorii și locuri",
+                "objects": "Obiecte și muncă",
+                "symbols": "Simboluri",
+                "flags": "Steaguri"
+            },
+            "yourPicture": "Imaginea dumneavoastră",
+            "nothing": "Nimic nu corespunde cu „{query}”",
+            "dropTitle": "Plasați o imagine sau răsfoiți",
+            "replaceTitle": "Înlocuiți imaginea",
+            "dropHint": "Un PNG cu fundal transparent arată cel mai bine. Redimensionat la {size}×{size}.",
+            "dropOverlay": "Plasați imaginea",
+            "counts": "{icons, number} pictograme · {emoji, number} emoji",
+            "remove": "Eliminați",
+            "errors": {
+                "unreadable": "Acest fișier nu poate fi citit ca imagine.",
+                "tooLarge": "Această imagine are prea multe detalii pentru a fi imprimată. Încercați una mai simplă."
+            }
+        }
+    },
+    "agentPanelLogs": {
+        "empty": {
+            "title": "Nicio rulare încă",
+            "description": "Fiecare rulare a coworkerului este înregistrată aici, astfel încât puteți vedea pas cu pas ce a făcut și de ce."
+        },
+        "tokens": "{total} tokeni",
+        "tokensShort": "{total} tok",
+        "stepCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
+        "step": "Pasul {number}",
+        "noSteps": "Niciun pas înregistrat pentru această rulare.",
+        "input": "Intrare",
+        "output": "Ieșire"
+    },
+    "agentRunHistory": {
+        "tokens": "{total} tokeni",
+        "stepCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}"
+    },
+    "agentPanelMemories": {
+        "dormant": "inactivă",
+        "delete": {
+            "label": "Ștergeți amintirea",
+            "confirmTitle": "Ștergeți această amintire?",
+            "confirmDescription": "Coworkerul o uită definitiv. Această acțiune este ireversibilă."
+        },
+        "recallPlaceholder": "Căutați în amintiri...",
+        "new": "Nouă",
+        "clearAll": "Ștergeți toate amintirile",
+        "searching": "Se caută…",
+        "recalled": "{count, plural, one {# amintire găsită pentru „{query}”} few {# amintiri găsite pentru „{query}”} other {# de amintiri găsite pentru „{query}”}}",
+        "form": {
+            "contentPlaceholder": "Utilizatorul preferă răspunsuri concise.",
+            "kindPlaceholder": "tip (de ex. preferință)",
+            "tagsPlaceholder": "etichete, separate,prin virgulă",
+            "save": "Salvați amintirea"
+        },
+        "empty": {
+            "noMatches": "Niciun rezultat",
+            "title": "Nicio amintire încă",
+            "description": "Coworkerul salvează aici informații de durată despre dumneavoastră și despre munca sa, pentru a păstra contextul de la o conversație la alta.",
+            "add": "Adăugați o amintire"
+        }
+    },
+    "agentPanelMonitoring": {
+        "charts": {
+            "kpiRuns": "Rulări",
+            "kpiCost": "Cost total",
+            "kpiTokens": "Total tokeni",
+            "kpiErrorRate": "Rată de eroare",
+            "runsOverTime": "Rulări în timp",
+            "costOverTime": "Cost în timp",
+            "avgDuration": "Durata medie a rulării",
+            "runsByModel": "Rulări pe model",
+            "topTools": "Cele mai apelate instrumente",
+            "toolErrors": "Erori ale instrumentelor"
+        },
+        "tokenUsage": {
+            "title": "Consum de tokeni",
+            "subtitle": "Tokeni pe zi"
+        },
+        "ranges": {
+            "24h": {
+                "short": "24 h",
+                "label": "Ultimele 24 de ore"
+            },
+            "7d": {
+                "short": "7 z",
+                "label": "Ultimele 7 zile"
+            },
+            "30d": {
+                "short": "30 z",
+                "label": "Ultimele 30 de zile"
+            },
+            "90d": {
+                "short": "90 z",
+                "label": "Ultimele 90 de zile"
+            }
+        },
+        "empty": {
+            "title": "Nicio activitate încă",
+            "description": "Statisticile de utilizare, cost și rulări ale acestui coworker vor apărea aici după ce începe să lucreze."
+        },
+        "expand": "Extindeți {title}"
+    },
+    "agentPanelFiles": {
+        "publishFailed": "{name} nu a putut fi publicat",
+        "dropToUpload": "Plasați fișiere sau dosare pentru a le încărca",
+        "hideHidden": "Ascundeți fișierele ascunse",
+        "showHidden": "Afișați fișierele ascunse",
+        "emptyDescription": "Acesta este spațiul de lucru al coworkerului. Fișierele pe care le descarcă, le creează sau le editează în timpul rulărilor sunt stocate aici."
+    },
+    "shareCta": {
+        "placeLabel": "Plasați coworkerul",
+        "placeCaption": "Puneți-l pe panou, gata de lucru.",
+        "trialAdd": "Încercați gratuit și adăugați-l",
+        "planAdd": "Abonați-vă la {price}/lună și adăugați-l",
+        "add": "Adăugați pe panoul meu"
+    },
+    "schedule": {
+        "once": "o dată · {date}",
+        "onceOn": "O dată, {date}",
+        "everyMinutes": "{count, plural, one {În fiecare minut} few {La fiecare # minute} other {La fiecare # de minute}}",
+        "everyDay": "Zilnic la {time}",
+        "weekdays": "În zilele lucrătoare la {time}",
+        "everyWeekday": "În fiecare {day} la {time}",
+        "monthly": "Lunar, în ziua {day}, la {time}"
+    },
+    "mcpJsonPaste": {
+        "link": "Lipiți o configurație JSON",
+        "linkVault": "sau lipiți o configurație JSON",
+        "linkAgain": "Lipiți alt JSON",
+        "boxLabel": "Configurația JSON a serverului MCP",
+        "placeholder": "Lipiți JSON-ul din README-ul serverului\n{example}",
+        "close": "Închideți",
+        "unnamed": "fără nume",
+        "keysStored": "{count, plural, one {# valoare va fi stocată ca cheie, nu în configurație} few {# valori vor fi stocate ca chei, nu în configurație} other {# de valori vor fi stocate ca chei, nu în configurație}}",
+        "errors": {
+            "invalidJson": "JSON nevalid: {detail}",
+            "notAnObject": "Lipiți un obiect JSON: {example}",
+            "containerNotObject": "\"mcpServers\" trebuie să fie un obiect de servere",
+            "noServer": "Niciun server găsit: se aștepta \"mcpServers\", un server cu nume sau un server cu \"command\" sau \"url\"",
+            "emptyContainer": "\"mcpServers\" este gol",
+            "serverNotObject": "{scope, select, named {\"{server}\" trebuie să fie un obiect} other {Un server trebuie să fie un obiect}}",
+            "invalidName": "\"{server}\": un nume poate conține doar litere, cifre, - și _",
+            "unknownField": "{scope, select, named {\"{server}\": câmp necunoscut {fields}} other {Câmp necunoscut {fields}}}",
+            "notText": "{scope, select, named {\"{server}\": {field} trebuie să fie text} other {{field} trebuie să fie text}}",
+            "commandAndUrl": "{scope, select, named {\"{server}\" are și command, și url} other {Serverul are și command, și url}}",
+            "argsNotList": "{scope, select, named {\"{server}\": args trebuie să fie o listă de texte} other {args trebuie să fie o listă de texte}}",
+            "unknownTransport": "{scope, select, named {\"{server}\": transport necunoscut \"{transport}\"} other {Transport necunoscut \"{transport}\"}}",
+            "needsCommand": "{scope, select, named {\"{server}\": un server stdio are nevoie de command} other {Un server stdio are nevoie de command}}",
+            "needsUrl": "{scope, select, named {\"{server}\": un server {transport} are nevoie de url} other {Un server {transport} are nevoie de url}}",
+            "notMap": "{scope, select, named {\"{server}\": {field} trebuie să fie un obiect cu valori text} other {{field} trebuie să fie un obiect cu valori text}}",
+            "unresolvedRef": "{scope, select, named {\"{server}\": {field} folosește {ref}, puneți valoarea reală în locul ei} other {{field} folosește {ref}, puneți valoarea reală în locul ei}}",
+            "multiline": "{scope, select, named {\"{server}\": {field} trebuie să încapă pe un singur rând} other {{field} trebuie să încapă pe un singur rând}}"
+        }
+    },
+    "memberInstructions": {
+        "label": "Instrucțiunile dumneavoastră",
+        "helper": "Cum ar trebui să vi se adreseze Chief of Staff și cum să lucreze cu dumneavoastră. Doar dumneavoastră le vedeți, iar el le urmează în fiecare conversație a dumneavoastră. Până la {max, number} de caractere.",
+        "dialogTitle": "Instrucțiunile dumneavoastră pentru Chief of Staff",
+        "placeholder": "Nu mi te adresa niciodată pe prenume. Răspunde scurt."
+    }
+}

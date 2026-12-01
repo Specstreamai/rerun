@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "Azi",
+        "yesterday": "Ieri",
+        "now": "acum",
+        "minutesAgo": "{count} min",
+        "hoursAgo": "{count} h",
+        "daysAgo": "{count} z"
+    },
+    "actions": {
+        "close": "Închideți",
+        "cancel": "Anulați",
+        "done": "Gata",
+        "share": "Partajați",
+        "update": "Actualizați"
+    },
+    "errors": {
+        "tryAgainShortly": "Reîncercați în curând.",
+        "generic": "Ceva nu a funcționat. Încercați din nou.",
+        "requestFailed": "Cererea a eșuat cu {status}",
+        "uploadFailed": "Încărcarea a eșuat cu {status}"
+    },
+    "unread": "Necitit",
+    "viewer": {
+        "shareFailed": "Fișierul nu a putut fi partajat",
+        "noPreview": "Nicio previzualizare pentru acest fișier. Partajați-l pentru a-l deschide în altă aplicație.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Deja în Vault",
+        "useAccount": "Folosiți {label}",
+        "manageBox": "Nu gestionați acest Box",
+        "lendFailed": "Acest cont nu a putut fi folosit"
+    }
+}

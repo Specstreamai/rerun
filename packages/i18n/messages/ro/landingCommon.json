@@ -1,0 +1,511 @@
+{
+    "site": {
+        "title": "Rerun: angajați AI pe planul ChatGPT sau Claude",
+        "description": "Angajați AI de vânzări, asistență, marketing și administrativ, pe planul ChatGPT sau Claude, credite incluse sau cheia API. Probă gratuită de {trialDays} zile."
+    },
+    "nav": {
+        "items": {
+            "features": "Funcționalități",
+            "useCases": "Cazuri de utilizare",
+            "industries": "Domenii",
+            "templates": "Șabloane",
+            "whiteLabel": "White label",
+            "pricing": "Prețuri",
+            "community": "Comunitate",
+            "resources": "Resurse"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Coworkeri",
+                "description": "Îi dați o sarcină, vă aduce munca gata făcută."
+            },
+            "coworker-manager": {
+                "label": "Manager de coworkeri",
+                "description": "Spuneți ce vă trebuie, el anunță coworkerul potrivit."
+            },
+            "computer-use": {
+                "label": "Utilizarea computerului",
+                "description": "Lucrează în aplicațiile dumneavoastră cum ar face-o un om."
+            },
+            "tools": {
+                "label": "{count}+ unelte incluse",
+                "description": "Gmail, Stripe, HubSpot și orice server MCP."
+            },
+            "human-in-the-loop": {
+                "label": "Omul are ultimul cuvânt",
+                "description": "Întreabă înainte de orice acțiune importantă."
+            },
+            "runs-24-7": {
+                "label": "Rulează 24/7, în Europa",
+                "description": "Noaptea, în weekend, cu laptopul închis: lucrează."
+            },
+            "second-brain": {
+                "label": "Al doilea creier",
+                "description": "Vă cunoaște oferta, piața și tonul."
+            },
+            "workspaces": {
+                "label": "Spații de lucru",
+                "description": "Un cont, un spațiu de lucru per afacere."
+            },
+            "invite-your-team": {
+                "label": "Invitați toată echipa",
+                "description": "Toată lumea, fără cost suplimentar, pe același panou."
+            },
+            "coworkers-work-together": {
+                "label": "Coworkerii lucrează împreună",
+                "description": "Unul găsește lead-urile, următorul le scrie."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Agenție",
+                "description": "Clienți noi, livrare și rapoarte pentru clienți."
+            },
+            "freelancers": {
+                "label": "Freelance",
+                "description": "Back office-ul pentru care n-ați avut niciodată timp."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Comenzi, stocuri, recenzii și concurența."
+            },
+            "real-estate": {
+                "label": "Imobiliare",
+                "description": "Vânzători, solicitări, anunțuri și închirieri."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Pipeline, lansări, indicatori și asistență."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Churn, feedback, versiuni noi și cereri primite."
+            },
+            "legal": {
+                "label": "Juridic și conformitate",
+                "description": "Contracte, obligații, termene și audituri."
+            },
+            "recruiting": {
+                "label": "Recrutare și HR",
+                "description": "Selecție, interviuri și urmărirea candidaților."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Găsiți lead-uri",
+                "description": "Anunțuri de angajare, efective și CRM-ul, corelate."
+            },
+            "trackSales": {
+                "label": "Urmăriți vânzările",
+                "description": "Venituri, pipeline și tabelul, în fiecare dimineață."
+            },
+            "runAds": {
+                "label": "Gestionați reclamele",
+                "description": "Cheltuieli verificate zilnic, cele care pierd bani, oprite."
+            },
+            "watchCompetitors": {
+                "label": "Urmăriți concurența",
+                "description": "Prețurile lor, lansările lor, cuvintele cheie care vă lipsesc."
+            },
+            "createContent": {
+                "label": "Creați conținut",
+                "description": "De la căutarea în scădere la articolul republicat."
+            },
+            "postSocial": {
+                "label": "Postați pe rețelele sociale",
+                "description": "O postare în fiecare dimineață, comentarii cu răspuns."
+            },
+            "replyCustomers": {
+                "label": "Răspundeți clienților",
+                "description": "Mesaje necitite sortate și cu răspuns pe tonul dumneavoastră."
+            },
+            "triageInbox": {
+                "label": "Sortați inboxul",
+                "description": "Etichetat, răspunsuri pregătite, două pentru dumneavoastră."
+            },
+            "prepareMeetings": {
+                "label": "Pregătiți întâlnirile",
+                "description": "Un scurt rezumat despre cine întâlniți, înainte de fiecare apel."
+            },
+            "trackOrders": {
+                "label": "Urmăriți comenzile",
+                "description": "Întârzierile depistate, clienții anunțați primii."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Experți",
+                "description": "Găsiți dezvoltatori de coworkeri verificați și angajați-i."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Intrați în comunitate și primiți ajutor în timp real."
+            }
+        },
+        "resources": {
+            "docs": {
+                "label": "Documentație",
+                "description": "Creați, conectați și lansați coworkerii."
+            },
+            "blog": {
+                "label": "Blog",
+                "description": "Noutăți despre produs, ghiduri și rețete pentru coworkeri."
+            }
+        },
+        "faq": "Întrebări frecvente",
+        "solution": "Soluție",
+        "trialCta": "Începeți proba la $0",
+        "openMenu": "Deschideți meniul",
+        "closeMenu": "Închideți meniul",
+        "menu": "Meniu",
+        "main": "Principal",
+        "starOnGithub": "Stea pe GitHub",
+        "login": "Conectare",
+        "download": "Descărcați",
+        "openWebApp": "Deschideți aplicația web",
+        "browseAll": {
+            "label": "Toate șabloanele",
+            "description": "Întreaga bibliotecă, toate categoriile pe o singură pagină."
+        },
+        "becomeExpert": "Deveniți expert",
+        "startFree": "Începeți gratuit",
+        "goToApp": "Mergeți la aplicație",
+        "logo": {
+            "brandKit": "Vedeți kitul de brand",
+            "copy": "Copiați logoul (SVG)",
+            "download": "Descărcați logoul"
+        },
+        "featureGroups": {
+            "coworkers": "Coworkerii dumneavoastră",
+            "how": "Cum lucrează",
+            "everywhere": "Peste tot",
+            "control": "Păstrați controlul"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Coworkeri",
+                "description": "Îi dați o sarcină, vă aduce munca gata făcută."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Spuneți ce vă trebuie, el îi explică sarcina coworkerului potrivit."
+            },
+            "coworkers-work-together": {
+                "label": "Coworkerii lucrează împreună",
+                "description": "Unul găsește lead-urile, următorul le scrie."
+            },
+            "second-brain": {
+                "label": "Al doilea creier",
+                "description": "Oferta, piața și tonul dumneavoastră, într-un singur loc."
+            },
+            "computer-use": {
+                "label": "Utilizarea computerului",
+                "description": "Lucrează în aplicațiile dumneavoastră cum ar face-o un om."
+            },
+            "your-computer": {
+                "label": "Propriul computer",
+                "description": "Conectați Mac-ul sau PC-ul și apelați-l cu # în chat."
+            },
+            "tools": {
+                "label": "{connectors}+ unelte",
+                "description": "Gmail, Stripe, LinkedIn, WhatsApp și orice server MCP."
+            },
+            "lead-data": {
+                "label": "Date despre lead-uri și SEO",
+                "description": "E-mailuri, numere de telefon și poziționări, la cerere."
+            },
+            "desktop-app": {
+                "label": "Aplicația desktop",
+                "description": "Întrebări rapide din orice aplicație, coworkerii în dock."
+            },
+            "mobile-app": {
+                "label": "Aplicația mobilă",
+                "description": "iPhone, iPad și Android, cu widgeturi."
+            },
+            "runs-24-7": {
+                "label": "Rulează 24/7, în Europa",
+                "description": "Rutine și webhookuri, chiar și cu laptopul închis."
+            },
+            "human-in-the-loop": {
+                "label": "Omul are ultimul cuvânt",
+                "description": "Întreabă înainte de orice acțiune importantă."
+            },
+            "bring-your-own-ai": {
+                "label": "Folosiți propriul AI",
+                "description": "Planul Claude sau ChatGPT ori propria cheie API."
+            },
+            "security": {
+                "label": "Securitate",
+                "description": "Backupuri criptate în fiecare noapte, servere în Europa."
+            },
+            "workspaces": {
+                "label": "Spații de lucru și echipă",
+                "description": "Un spațiu de lucru pentru fiecare afacere, toată echipa gratuit."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Agenție",
+                "description": "Clienți noi, livrare și rapoarte pentru clienți."
+            },
+            "freelancers": {
+                "label": "Freelance",
+                "description": "Back office-ul pentru care n-ați avut niciodată timp."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Comenzi, stocuri, recenzii și concurența."
+            },
+            "real-estate": {
+                "label": "Imobiliare",
+                "description": "Vânzători, solicitări, anunțuri și închirieri."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Finanțare, pipeline și lansarea."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Churn, asistență, onboarding și versiuni noi."
+            },
+            "legal": {
+                "label": "Juridic și conformitate",
+                "description": "Contracte, obligații, termene și audituri."
+            },
+            "recruiting": {
+                "label": "Recrutare și HR",
+                "description": "Selecție, interviuri și urmărirea candidaților."
+            },
+            "creators": {
+                "label": "Creatori și media",
+                "description": "Scenarii, montaje, sponsori și comunitatea."
+            },
+            "consulting": {
+                "label": "Consultanță și coaching",
+                "description": "Apeluri de descoperire, livrabile și follow-up."
+            },
+            "accounting": {
+                "label": "Contabilitate și finanțe",
+                "description": "Încasări, plăți, închideri de lună și taxe."
+            },
+            "marketing": {
+                "label": "Echipă de marketing",
+                "description": "Campanii, conținut, SEO și cifrele."
+            },
+            "sales": {
+                "label": "Echipă de vânzări",
+                "description": "Prospectare, pipeline și urmărirea conturilor."
+            },
+            "hospitality": {
+                "label": "Ospitalitate",
+                "description": "Oaspeți, recenzii, personal și evenimente."
+            },
+            "local-business": {
+                "label": "Afacere locală",
+                "description": "Solicitări, recenzii, facturi și contabilitatea."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Găsiți lead-uri",
+                "description": "Anunțuri de angajare, efective și CRM-ul, corelate."
+            },
+            "track-sales": {
+                "label": "Urmăriți vânzările",
+                "description": "Venituri, pipeline și tabelul, în fiecare dimineață."
+            },
+            "run-ads": {
+                "label": "Gestionați reclamele",
+                "description": "Cheltuieli verificate zilnic, cele care pierd bani, oprite."
+            },
+            "watch-competitors": {
+                "label": "Urmăriți concurența",
+                "description": "Prețurile lor, lansările lor, cuvintele cheie care vă lipsesc."
+            },
+            "create-content": {
+                "label": "Creați conținut",
+                "description": "De la căutarea în scădere la articolul republicat."
+            },
+            "post-on-social": {
+                "label": "Postați pe rețelele sociale",
+                "description": "O postare în fiecare dimineață, comentarii cu răspuns."
+            },
+            "reply-to-customers": {
+                "label": "Răspundeți clienților",
+                "description": "Mesaje necitite sortate și cu răspuns pe tonul dumneavoastră."
+            },
+            "triage-inbox": {
+                "label": "Sortați inboxul",
+                "description": "Etichetat, răspunsuri pregătite, două pentru dumneavoastră."
+            },
+            "prepare-meetings": {
+                "label": "Pregătiți întâlnirile",
+                "description": "Un scurt rezumat despre cine întâlniți, înainte de fiecare apel."
+            },
+            "track-orders": {
+                "label": "Urmăriți comenzile",
+                "description": "Întârzierile depistate, clienții anunțați primii."
+            },
+            "chase-invoices": {
+                "label": "Urmăriți facturile",
+                "description": "Restanțele urmărite, plățile potrivite cu facturile."
+            },
+            "screen-candidates": {
+                "label": "Selectați candidații",
+                "description": "Aplicații citite, o listă scurtă cu motivele."
+            }
+        },
+        "breadcrumb": "Fir de navigare"
+    },
+    "github": {
+        "star": "Stea",
+        "ariaStar": "Dați o stea lui Rerun pe GitHub",
+        "ariaCount": "Rerun pe GitHub, stele: {count}"
+    },
+    "heroCta": "Începeți acum gratuit",
+    "finalCta": {
+        "proof": "{count}+ afaceri folosesc Rerun",
+        "titleLead": "Angajați coworkeri pe planul <switch></switch>",
+        "titleTail": "<mark>pe care îl plătiți deja.</mark>",
+        "steps": {
+            "plug": "Conectați abonamentul",
+            "hire": "Configurați coworkerii",
+            "run": "Conduceți afacerea cu coworkeri"
+        },
+        "step": "{rank}. {label}"
+    },
+    "openSource": {
+        "announce": "Rerun este acum open source<wide> sub AGPL-3.0</wide>",
+        "cta": "Dați-ne o stea pe GitHub"
+    },
+    "footer": {
+        "ctaTitle": "Primul coworker este<br></br>la trei minute distanță",
+        "ctaButton": "Începeți gratuit",
+        "tagline": "Lăsați coworkerii să facă munca. Creați-i, priviți-i cum lucrează și păstrați controlul asupra tuturor lucrurilor.",
+        "productHuntAlt": "Rerun - Coworkeri AI open source care chiar fac treaba | Product Hunt",
+        "columns": {
+            "features": "Funcționalități",
+            "industries": "Domenii",
+            "solutions": "Soluții",
+            "compare": "Comparații",
+            "guides": "Ghiduri",
+            "resources": "Resurse",
+            "legal": "Legal"
+        },
+        "resources": {
+            "about": "Despre",
+            "docs": "Documentație",
+            "github": "GitHub",
+            "pricing": "Prețuri",
+            "support": "Asistență",
+            "templates": "Șabloane",
+            "compare": "Comparații",
+            "blog": "Blog",
+            "findExpert": "Găsiți un expert",
+            "becomeExpert": "Deveniți expert",
+            "whatsNew": "Noutăți",
+            "brandKit": "Kit de brand",
+            "community": "Comunitate",
+            "affiliate": "Program de afiliere",
+            "partnerBadge": "Insignă de partener"
+        },
+        "compareLink": "Rerun vs {name}",
+        "guides": {
+            "aiEmployees": "Angajați AI",
+            "smallBusiness": "Agenți AI pentru firme mici",
+            "cost": "Costul unui angajat AI",
+            "noCode": "Platforme no-code de agenți AI",
+            "n8n": "Alternative la n8n",
+            "personal": "Agenți AI personali",
+            "hermes": "Alternative la Hermes"
+        },
+        "legal": {
+            "terms": "Termeni și condiții",
+            "refunds": "Politica de rambursare",
+            "acceptableUse": "Utilizare acceptabilă",
+            "creatorTerms": "Termeni pentru creatori",
+            "privacy": "Politica de confidențialitate",
+            "cookies": "Politica de cookie-uri",
+            "dpa": "DPA",
+            "partnerTerms": "Termeni white label"
+        },
+        "copyright": "© {year} Rerun de la {legalName}. Toate drepturile rezervate.",
+        "language": "Limbă",
+        "categories": {
+            "agencies": "Agenții",
+            "ecommerce": "E-commerce",
+            "saas": "SaaS",
+            "sales": "Vânzări",
+            "recruiting": "Recrutare",
+            "real-estate": "Imobiliare",
+            "legal": "Juridic și conformitate",
+            "creators": "Creatori",
+            "productivity": "Productivitate",
+            "other": "Altele"
+        },
+        "cookieSettings": "Setări cookie-uri"
+    },
+    "discord": "Intrați pe Discordul nostru",
+    "tabNudge": {
+        "firstCoworker": "3 min până la primul coworker",
+        "allDay": "Coworkeri care lucrează 24/7 pentru dumneavoastră",
+        "welcomeGuest": "Bine ați revenit. Primul coworker este la 3 minute distanță.",
+        "welcomeMember": "Bine ați revenit. Coworkerii lucrează în aplicație.",
+        "start": "Începeți gratuit",
+        "goToApp": "Mergeți la aplicație",
+        "dismiss": "Închideți"
+    },
+    "notFound": {
+        "homeAria": "Pagina principală Rerun",
+        "title": "Această pagină a ieșit din scenariu.",
+        "body": "Pagina pe care o căutați nu există sau a fost mutată. Să vă aducem înapoi pe drumul cel bun.",
+        "back": "Înapoi la pagina principală"
+    },
+    "crash": {
+        "title": "Ceva nu a funcționat.",
+        "body": "Această pagină a întâmpinat o eroare neașteptată. Reîncărcați-o pentru a continua de unde ați rămas.",
+        "reload": "Reîncărcați",
+        "back": "Înapoi la pagina principală"
+    },
+    "og": {
+        "default": {
+            "line1": "Lăsați sarcinile",
+            "line2": "în grija AI-ului",
+            "accent": "Chiar și când dormiți."
+        },
+        "experts": {
+            "line1": "Angajați cei mai buni",
+            "accent": "experți AI",
+            "cta": "Angajați un expert",
+            "hire": "Angajați",
+            "badges": {
+                "Studio": "Studio",
+                "Freelancer": "Freelancer",
+                "Expert": "Expert"
+            }
+        },
+        "compare": {
+            "vs": "Rerun vs",
+            "cta": "Vedeți comparația"
+        }
+    },
+    "composerPlaceholder": "Trimiteți un mesaj...",
+    "dialog": {
+        "close": "Închideți"
+    },
+    "app": {
+        "download": "Descărcați aplicația",
+        "appStore": "Descărcați din App Store",
+        "playStore": "Disponibil pe Google Play",
+        "menu": "macOS, Windows și Linux",
+        "desktop": "Aplicația desktop",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

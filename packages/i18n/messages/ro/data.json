@@ -1,0 +1,100 @@
+{
+    "browser": {
+        "tableNotFound": "Tabelul nu a fost găsit",
+        "deleteRowsFailed": "Rândurile nu au putut fi șterse",
+        "saveRowFailed": "Acest rând nu a putut fi salvat",
+        "deleteTableFailed": "Tabelul nu a putut fi șters",
+        "purgeTableFailed": "Tabelul nu a putut fi golit",
+        "addViewFailed": "Această vizualizare nu a putut fi adăugată",
+        "deleteViewFailed": "Această vizualizare nu a putut fi ștearsă",
+        "unavailable": "Bază de date indisponibilă",
+        "tryAgain": "Încercați din nou",
+        "rowCount": "{count, plural, one {{total} rând} few {{total} rânduri} other {{total} de rânduri}}",
+        "rowCountFound": "{count, plural, one {{total} rând găsit} few {{total} rânduri găsite} other {{total} de rânduri găsite}}",
+        "noRows": "Niciun rând",
+        "noSearchMatch": "Niciun rând nu corespunde acestei căutări.",
+        "tableEmpty": "Acest tabel este gol."
+    },
+    "pagination": {
+        "count": "Total <value>{count}</value>",
+        "rowsPerPage": "Rânduri pe pagină",
+        "perPage": "{size} pe pagină",
+        "range": "{range} din {total}",
+        "firstPage": "Prima pagină",
+        "previousPage": "Pagina anterioară",
+        "nextPage": "Pagina următoare",
+        "lastPage": "Ultima pagină"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {# selectat} few {# selectate} other {# de selectate}}",
+        "deleteRowTitle": "Ștergeți acest rând?",
+        "deleteRowsTitle": "Ștergeți {count, plural, one {# rând} few {# rânduri} other {# de rânduri}}?",
+        "deleteRowDescription": "Rândul este eliminat definitiv din tabel. Acțiunea nu poate fi anulată.",
+        "deleteRowsDescription": "Rândurile sunt eliminate definitiv din tabel. Acțiunea nu poate fi anulată.",
+        "delete": "Ștergeți",
+        "clearSelection": "Anulați selecția",
+        "search": "Căutați",
+        "searchRows": "Căutați rânduri",
+        "clearSearch": "Ștergeți căutarea",
+        "tableActions": "Acțiuni pentru tabel",
+        "export": "Export",
+        "purgeTable": "Goliți tabelul",
+        "deleteTable": "Ștergeți tabelul"
+    },
+    "viewBar": {
+        "allRows": "Toate rândurile",
+        "viewOptions": "Opțiuni pentru {name}",
+        "editView": "Editați vizualizarea",
+        "deleteView": "Ștergeți vizualizarea",
+        "addView": "Adăugați o vizualizare",
+        "addNewView": "Adăugați o vizualizare nouă",
+        "expand": "Extindeți",
+        "deleteViewTitle": "Ștergeți vizualizarea „{name}”?",
+        "deleteViewDescription": "Dispare doar vizualizarea. Rândurile tabelului rămân neatinse."
+    },
+    "layouts": {
+        "table": "Tabel",
+        "list": "Listă",
+        "gallery": "Galerie",
+        "board": "Panou"
+    },
+    "table": {
+        "selectAllRows": "Selectați toate rândurile de pe această pagină",
+        "selectRow": "Selectați rândul",
+        "sources": "Surse"
+    },
+    "cell": {
+        "yes": "Da",
+        "no": "Nu"
+    },
+    "board": {
+        "moveFailed": "Acest rând nu a putut fi mutat",
+        "unavailable": "Panou indisponibil",
+        "showMore": "Afișați încă {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Verificat",
+                "detail": "Căsuța de e-mail există"
+            },
+            "unconfirmed": {
+                "label": "Neconfirmat",
+                "detail": "Căsuța de e-mail nu este confirmată"
+            },
+            "invalid": {
+                "label": "Invalid",
+                "detail": "Căsuța de e-mail nu există"
+            }
+        },
+        "openSource": "Deschideți sursa",
+        "verified": "Verificat",
+        "row": "Rând",
+        "cellLabel": "Surse: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Încă nu există tabele partajate",
+        "emptyDescription": "Toți coworkerii spațiului de lucru citesc și scriu în această bază de date. Când au nevoie de o evidență comună (un catalog, o coadă, o listă prin care trec mai mulți coworkeri), creează aici tabele pe care le puteți consulta oricând.",
+        "unreachable": "Mașina acestui spațiu de lucru nu a putut fi accesată."
+    }
+}

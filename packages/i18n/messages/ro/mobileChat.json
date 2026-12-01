@@ -1,0 +1,369 @@
+{
+    "composer": {
+        "attach": "Atașați",
+        "camera": "Cameră",
+        "coworkers": "Coworkeri",
+        "discardRecording": "Renunțați la înregistrare",
+        "files": "Fișiere",
+        "modelLabel": "Model, {model}",
+        "photos": "Fotografii",
+        "recordVoice": "Înregistrați un mesaj vocal",
+        "removeAttachment": "Eliminați {name}",
+        "retryRecording": "Retrimiteți înregistrarea",
+        "send": "Trimiteți",
+        "sendRecording": "Trimiteți înregistrarea",
+        "sendTo": "Trimiteți către {name}",
+        "skills": "Skill-uri",
+        "stop": "Opriți",
+        "tooLargeBody": "{files}: maximum {megabytes} MB.",
+        "tooLargeTitle": "{count, plural, one {Acest fișier este prea mare} few {Aceste fișiere sunt prea mari} other {Aceste fișiere sunt prea mari}}",
+        "tooManyBody": "Maximum {max}: {files} lăsate deoparte.",
+        "tooManyTitle": "Prea multe fișiere",
+        "computers": "Calculatoare",
+        "offline": "deconectat",
+        "placeholder": "@ coworker, / skill, # calculator",
+        "placeholderNoSkill": "@ coworker, # calculator",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Menționați un coworker",
+                "description": "Aduceți un coworker în această conversație",
+                "empty": "Încă nu există alt coworker în acest spațiu de lucru"
+            },
+            "skill": {
+                "menuLabel": "/ Folosiți un skill",
+                "description": "Rulați o procedură salvată a coworkerului",
+                "empty": "Acest coworker nu are încă niciun skill"
+            },
+            "computer": {
+                "menuLabel": "# Folosiți un calculator",
+                "description": "Lăsați coworkerul să lucreze pe un calculator conectat",
+                "empty": "Niciun calculator conectat"
+            },
+            "side": {
+                "menuLabel": "/btw Întrebați în paralel",
+                "description": "O întrebare rapidă, coworkerul continuă să lucreze"
+            }
+        }
+    },
+    "desktop": {
+        "connecting": "Se conectează la ecran…",
+        "dropping": "Ecranul se tot deconectează. Reîncercați în curând.",
+        "handingBack": "Se predă controlul…",
+        "keys": {
+            "delete": "Ștergere",
+            "return": "Enter",
+            "tab": "Tab"
+        },
+        "retry": "Reîncercați",
+        "screen": "Ecran",
+        "screenOf": "Ecranul lui {name}",
+        "type": "Tastați",
+        "typePlaceholder": "Tastați pe ecran",
+        "unreachable": "Ecranul nu a putut fi accesat."
+    },
+    "empty": {
+        "asleep": "Inactiv. Un mesaj îl trezește.",
+        "loading": "Se încarcă",
+        "pulseCoworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "pulseWorking": "{count} lucrează acum",
+        "sendToCoworker": "Trimiteți un mesaj acestui coworker",
+        "startTitle": "Începeți o conversație",
+        "starters": {
+            "capabilities": "Cu ce mă puteți ajuta?",
+            "recentWork": "Rezumați munca recentă",
+            "projectFiles": "Analizați fișierele proiectului meu",
+            "tools": "La ce instrumente aveți acces?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Bună, sunt {name}} other {Bună, sunt Chief of Staff}}",
+            "greetingNamed": "{named, select, yes {Bună, {firstName}, sunt {name}} other {Bună, {firstName}, sunt Chief of Staff}}",
+            "greetingWithTeam": "{greeting}. Iată echipa dumneavoastră.",
+            "emptySubtitle": "Încă nu aveți coworkeri. Spuneți-mi o sarcină pe care ați delega-o și îl creez pe primul.",
+            "buildPrompt": "Vreau un coworker care ",
+            "buildFirst": {
+                "title": "Creați primul coworker",
+                "description": "Descrieți munca într-o propoziție"
+            },
+            "template": {
+                "title": "Porniți de la un șablon",
+                "description": "Coworkeri gata făcuți pentru tipul dumneavoastră de afacere",
+                "send": "Ce șabloane se potrivesc afacerii mele?"
+            },
+            "guide": {
+                "title": "Cum funcționează?",
+                "description": "Coworkeri, Boxes, rutine, în două minute",
+                "send": "Cum funcționează Rerun?"
+            },
+            "checkWorking": {
+                "title": "Ce face {name}?",
+                "description": "Lucrează acum",
+                "send": "Ce face {mention} chiar acum?"
+            },
+            "checkIdle": {
+                "title": "Ce a făcut {name} azi?",
+                "description": "Aflați ultimele rulări",
+                "send": "Ce a făcut {mention} azi?"
+            },
+            "handOff": {
+                "title": "Dați o sarcină lui {name}",
+                "description": "Îi explic și urmăresc până la capăt",
+                "prefill": "Vreau ca {mention} să "
+            },
+            "build": {
+                "title": "Creați un coworker nou",
+                "description": "Pentru o sarcină nouă în echipă"
+            }
+        }
+    },
+    "error": {
+        "connectChatGpt": "Conectați ChatGPT",
+        "connectClaude": "Conectați Claude",
+        "creditsBody": "Ați epuizat creditele Rerun pentru această perioadă. Plătiți deja pentru Claude sau ChatGPT? Rulați coworkerii pe acel abonament, fără cost suplimentar aici.",
+        "creditsTitle": "Credite Rerun",
+        "fallbackTitle": "Ceva nu a funcționat",
+        "reconnect": "Reconectați",
+        "switchModel": "Schimbați modelul",
+        "tryAgain": "Încercați din nou"
+    },
+    "feedback": {
+        "cancel": "Anulați",
+        "categories": {
+            "did_not_follow": "Nu mi-a urmat cererea",
+            "incomplete": "Răspuns incomplet",
+            "memory": "Problemă de memorie",
+            "not_factual": "Informații incorecte",
+            "other": "Altceva",
+            "too_slow": "Prea lent",
+            "tool_error": "Eroare de instrument sau conexiune",
+            "ui_bug": "Eroare de afișare",
+            "wrong_tool": "Instrument sau aplicație greșită"
+        },
+        "categoryLabel": "Ce tip de problemă doriți să raportați?",
+        "disclaimer": "Trimițând acest raport, partajați conversația cu echipa Rerun, ca să vă putem îmbunătăți coworkerii.",
+        "negativePlaceholder": "Ce nu v-a mulțumit la acest răspuns?",
+        "negativeTitle": "Feedback negativ",
+        "positivePlaceholder": "Ce v-a mulțumit la acest răspuns?",
+        "removeFailed": "Feedbackul nu a putut fi eliminat",
+        "saveFailed": "Feedbackul nu a putut fi salvat",
+        "skip": "Săriți",
+        "submit": "Trimiteți"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Acest spațiu de lucru nu are momentan o mașină. Verificați pe {host}.",
+                "title": "Rerun nu rulează"
+            },
+            "onboarding": {
+                "body": "Finalizați configurarea pe {host}.",
+                "title": "Rerun vă configurează spațiul de lucru"
+            }
+        },
+        "retry": "Reîncercați",
+        "role": "Chief of Staff",
+        "unreachableBody": "Verificați conexiunea și încercați din nou.",
+        "unreachableTitle": "Nu am putut contacta Rerun"
+    },
+    "header": {
+        "back": "Înapoi",
+        "closeConversation": "Închideți conversația",
+        "conversationCount": "{count, plural, one {# conversație} few {# conversații} other {# de conversații}}",
+        "conversations": "Conversații",
+        "coworkerDetails": "Detaliile coworkerului",
+        "earlier": "Mai devreme",
+        "general": "General",
+        "identityLabel": "{name}, {title}",
+        "newChat": "Chat nou",
+        "newConversation": "Conversație nouă",
+        "newThread": "Fir nou",
+        "rename": "Redenumiți",
+        "renameConversation": "Redenumiți conversația",
+        "renameFailed": "Redenumirea a eșuat",
+        "save": "Salvați",
+        "sections": {
+            "needs-you": "Vă așteaptă",
+            "new": "Necitite",
+            "running": "În curs"
+        },
+        "threadCount": "{count, plural, one {# fir} few {# fire} other {# de fire}}",
+        "threads": "Fire"
+    },
+    "markdown": {
+        "code": "cod",
+        "copied": "Copiat",
+        "copy": "Copiați",
+        "draft": "Ciornă",
+        "image": "Imagine"
+    },
+    "messages": {
+        "askRerun": "{named, select, yes {Întrebați-l pe {name}} other {Întrebați-l pe Chief of Staff}}",
+        "badResponse": "Răspuns slab",
+        "compacting": "Se compactează",
+        "copy": "Copiați",
+        "goodResponse": "Răspuns bun",
+        "needsYourAnswer": "Vă așteaptă răspunsul",
+        "open": "Deschideți {name}",
+        "photo": "Fotografie",
+        "regenerate": "Regenerați",
+        "replyBelow": "Răspundeți mai jos.",
+        "runningTool": "Rulează {tool}",
+        "scrollToLatest": "Derulați la ultimul mesaj",
+        "sentBy": "Trimis de {name}",
+        "relayedFor": "{named, select, yes {{name} pentru {person}} other {Chief of Staff pentru {person}}}",
+        "share": "Partajați",
+        "showLess": "Afișați mai puțin",
+        "showMore": "Afișați mai mult",
+        "thinking": "Se gândește"
+    },
+    "origins": {
+        "copied": "Copiat",
+        "copy": "Copiați",
+        "installComplete": "Instalare finalizată",
+        "installGuideOf": "Ghid de instalare {name}",
+        "installStarted": "Instalare începută",
+        "noPayload": "Fără conținut",
+        "payload": "Conținutul cererii",
+        "prompt": "Prompt",
+        "promptOf": "Prompt {name}",
+        "scheduledRun": "Rulare programată",
+        "startedBy": "Această sesiune a fost pornită de <strong>{name}</strong>",
+        "truncated": "trunchiat",
+        "viewDetails": "Vedeți detaliile",
+        "viewGuide": "Vedeți ghidul",
+        "viewPayload": "Vedeți conținutul",
+        "viewPrompt": "Vedeți promptul",
+        "webhookReceived": "Webhook primit",
+        "jobEnded": "Sarcină încheiată pe #{computer}",
+        "viewReport": "Vedeți raportul",
+        "reportOf": "Ce a raportat #{computer}"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}",
+        "emailsVerified": "{valid} din {checked, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}} verificate",
+        "title": "Surse"
+    },
+    "pane": {
+        "answerPlaceholder": "Răspundeți lui {name}",
+        "attachFailed": "Fișierele nu au putut fi atașate",
+        "defaultModel": "Implicit · {model}",
+        "loadFailed": "Nu am putut încărca această conversație.",
+        "loading": "Se încarcă conversația",
+        "openBrowser": "Deschideți browserul",
+        "retry": "Reîncercați",
+        "stopTaskFailed": "Această sarcină nu a putut fi oprită",
+        "takeControl": "Preluați controlul"
+    },
+    "queued": {
+        "attachmentsOnly": "Doar atașamente",
+        "badge": "În așteptare",
+        "remove": "Eliminați mesajul din așteptare",
+        "sendNow": "Trimiteți acum",
+        "sendNowStops": "Trimiteți acum, oprește rularea curentă"
+    },
+    "side": {
+        "strip": "{name} continuă să lucreze · nu se adaugă în conversație",
+        "exit": "Înapoi la un mesaj normal",
+        "placeholder": "Întrebați fără să îl opriți pe {name}",
+        "badge": "În paralel",
+        "close": "Închideți",
+        "answering": "{name} răspunde…",
+        "footer": "Nu se adaugă în conversație",
+        "errors": {
+            "engineOutdated": "Mașina spațiului de lucru nu poate încă răspunde în paralel. Se actualizează singură, încercați mai târziu.",
+            "budget": "Creditele {brand} sunt epuizate, așa că {name} nu a putut răspunde.",
+            "planLimit": "Abonamentul acestui model a atins limita de utilizare. Alegeți alt model și întrebați din nou.",
+            "sessionNotFound": "Această conversație nu mai există. Deschideți-o din nou pentru a întreba în paralel.",
+            "failed": "{name} nu a putut răspunde. Încercați din nou."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Se gândește",
+        "waking": "Se trezește",
+        "working": "Lucrează"
+    },
+    "resume": {
+        "continue": "<verb>Continuați</verb> <name>{title}</name>",
+        "dismiss": "Ascundeți",
+        "untitled": "Conversație nouă"
+    },
+    "screen": {
+        "disconnected": "Ecranul a dispărut",
+        "error": "Ecranul nu este disponibil",
+        "handBackFailed": "Browserul nu a putut fi predat înapoi",
+        "resize": "Redimensionați ecranul"
+    },
+    "skillUpdateFailed": "Skill-ul nu a putut fi actualizat",
+    "takeover": {
+        "closing": "Se închide…",
+        "done": "Gata",
+        "openAgain": "Deschideți din nou",
+        "openBrowser": "Deschideți browserul",
+        "opened": "Browserul este deschis pe desktopul coworkerului. Reveniți aici când terminați.",
+        "opensBrowser": "Deschide browserul coworkerului, ca să îl controlați dumneavoastră.",
+        "opensSite": "Deschide {site} în browserul coworkerului, ca să îl controlați dumneavoastră.",
+        "privacy": "Conturile în care vă conectați rămân în browserul acestui coworker, pe mașina dumneavoastră.",
+        "skip": "Săriți",
+        "skipTakeover": "Săriți preluarea browserului"
+    },
+    "threadBranch": {
+        "needs": "Vă așteaptă",
+        "error": "Eroare",
+        "running": "În curs",
+        "open": "Deschideți firul {title}",
+        "opener": {
+            "schedule": "Rulare programată · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Cerut de {name}",
+            "askedByUnknown": "Cerut de alt coworker",
+            "started": "A pornit un fir"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Copiați transcrierea",
+        "hideTranscript": "Ascundeți transcrierea",
+        "pause": "Pauză",
+        "play": "Redați mesajul vocal",
+        "recording": "Se înregistrează",
+        "seek": "Derulați",
+        "sendFailed": "Înregistrarea nu a putut fi trimisă.",
+        "sending": "Se trimite înregistrarea",
+        "silent": "Nu s-a auzit nimic în această înregistrare.",
+        "transcript": "Transcriere",
+        "waitingForMicrophone": "Se așteaptă microfonul…"
+    },
+    "browser": {
+        "close": "Închideți",
+        "reload": "Reîncărcați",
+        "pageActions": "Acțiuni pentru {host}",
+        "share": "Partajați",
+        "openInBrowser": "Deschideți în browser",
+        "copyLink": "Copiați linkul",
+        "backToChat": "Înapoi la conversație",
+        "brand": "Rerun"
+    },
+    "quote": {
+        "placeholder": "Răspundeți la acest pasaj…",
+        "remove": "Eliminați citatul",
+        "you": "Dumneavoastră",
+        "showSource": "Mergeți la mesajul citat"
+    },
+    "messageActions": {
+        "edit": "Editați",
+        "regenerate": "Regenerați",
+        "copy": "Copiați",
+        "copyLink": "Copiați linkul",
+        "delete": "Ștergeți",
+        "cancel": "Anulați",
+        "editing": "Editarea mesajului",
+        "editHint": "Răspunsurile de după el sunt înlocuite.",
+        "cancelEdit": "Anulați editarea",
+        "deleteTitle": "Ștergeți acest mesaj?",
+        "deleteUserDescription": "Nici {name} nu îl va mai vedea. Răspunsurile rămân în conversație.",
+        "deleteReplyDescription": "Iese din conversație, iar {name} nu îl va mai vedea nici el.",
+        "busy": "Așteptați să se termine răspunsul înainte să modificați un mesaj.",
+        "engineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a edita mesaje.",
+        "notReady": "Acest mesaj încă se salvează. Încercați din nou peste câteva momente.",
+        "failed": "Mesajul nu a putut fi modificat. Încercați din nou."
+    }
+}

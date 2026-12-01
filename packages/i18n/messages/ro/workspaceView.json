@@ -1,0 +1,74 @@
+{
+    "switch": {
+        "label": "Vizualizare",
+        "board": "Panou",
+        "simple": "Clasic"
+    },
+    "list": {
+        "label": "Coworkeri",
+        "search": "Căutați",
+        "empty": "Niciun coworker încă",
+        "newBox": "Box nou",
+        "emptyBox": "Niciun coworker",
+        "boxMore": "Acțiuni pentru {name}"
+    },
+    "tile": {
+        "more": "Mai multe pentru {name}",
+        "newConversation": "Conversație nouă",
+        "allConversations": "Toate conversațiile",
+        "card": "Fișa coworkerului",
+        "pin": "Fixați sus",
+        "unpin": "Anulați fixarea"
+    },
+    "chat": {
+        "allConversations": "Toate conversațiile",
+        "pick": "Alegeți un coworker din stânga.",
+        "card": "Fișa coworkerului"
+    },
+    "line": {
+        "paused": "În pauză",
+        "waiting": "Vă așteaptă",
+        "error": "Ceva nu a funcționat",
+        "working": "Lucrează",
+        "workingOn": "Lucrează · {detail}",
+        "asleep": "Inactiv",
+        "asleepAbout": "Inactiv · {about}",
+        "you": "Dvs.: {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Întrebați orice",
+        "card": "{named, select, yes {Fișa lui {name}} other {Fișa Chief of Staff}}",
+        "rename": "Denumiți Chief of Staff"
+    },
+    "details": {
+        "label": "Fișa lui {name}"
+    },
+    "phone": {
+        "pinned": "Fixate",
+        "recent": "Recente",
+        "byBox": "După Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Check-inuri",
+        "toggle": "Check-in din proprie inițiativă",
+        "next": "Următoarea verificare {when}",
+        "waiting": "Așteaptă ca cineva să scrie primul",
+        "off": "Dezactivat",
+        "unavailable": "Dezactivat pe acest server",
+        "switchedOff": "Activați mai întâi check-inurile",
+        "recent": "Recente",
+        "runNow": "Check-in acum",
+        "started": "Check-in în curs. Vă scrie doar dacă are ceva de spus.",
+        "empty": "Niciun check-in încă",
+        "reasons": {
+            "pulse": "Verificare zilnică, nimic de spus",
+            "promise": "A revenit cum a promis, nimic nou",
+            "manual": "Check-in făcut, nimic de spus"
+        },
+        "failed": "Check-inul nu s-a terminat",
+        "running": "Check-in în curs",
+        "stopped": "Check-in oprit"
+    }
+}

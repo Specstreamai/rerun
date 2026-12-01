@@ -1,0 +1,142 @@
+{
+    "contextMenu": {
+        "newCoworker": "Coworker nou",
+        "openChat": "Deschideți chatul",
+        "rename": "Redenumiți",
+        "settings": "Setări",
+        "share": "Partajați",
+        "duplicate": "Duplicați",
+        "moveToBox": "Mutați în Box",
+        "noOtherBox": "Niciun alt Box administrat",
+        "delete": "Ștergeți",
+        "manageAccess": "Gestionați accesul",
+        "boxAccessAdminOnly": "Doar un administrator poate schimba cine are acces la un Box",
+        "manageReason": "Doar un administrator sau un manager al acestui Box poate face asta",
+        "untitledBox": "Box fără nume",
+        "thisCoworker": "acest coworker"
+    },
+    "toolbar": {
+        "placementPrompt": "Plasați {name} într-un Box",
+        "placementPromptDefault": "Plasați coworkerul într-un Box",
+        "placementProgress": "Coworkerul {current} din {total}",
+        "newCoworker": "Coworker nou",
+        "template": "Șablon",
+        "create": "Creați",
+        "search": "Căutați",
+        "unplaced": "{count, plural, one {# neplasat} few {# neplasați} other {# de neplasați}}"
+    },
+    "isoBoard": {
+        "boxCta": "Explorați șabloanele {name}",
+        "boxCtaFallback": "Explorați șabloanele",
+        "recruitFirst": "Clic pentru primul coworker",
+        "createBox": "Faceți clic pentru a crea un Box",
+        "preparingSandbox": "Vă pregătim mediul de test…",
+        "settingUpTemplate": "Se configurează {title}…",
+        "settingUpCoworker": "Se configurează coworkerul…",
+        "installTemplate": "Faceți clic pentru a instala {title}",
+        "addBoxOnSide": "Adăugați un Box pe această parte",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Tot panoul",
+            "noBox": "Niciun Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Facem cunoștință cu {name}",
+        "statusDone": "{name}, pe scurt",
+        "found": "{count, plural, one {# găsit} few {# găsite} other {# de găsite}}",
+        "sources": {
+            "website": "Site-ul dumneavoastră",
+            "domain": "Domeniul dumneavoastră",
+            "registry": "Registrul public",
+            "web": "Internetul"
+        },
+        "teasers": {
+            "profile": "Citim {domain}…",
+            "stack": "Aruncăm o privire în culisele {domain}…",
+            "dns": "Verificăm cum vă gestionați e-mailul…",
+            "registry": "Vă căutăm în registrul public…",
+            "site": "Citim fiecare pagină de pe {domain}…",
+            "search": "Căutăm pe internet {name}…",
+            "linkedinPerson": "Vă căutăm pe LinkedIn…",
+            "linkedinCompany": "Căutăm {name} pe LinkedIn…",
+            "googleBusiness": "Citim recenziile dumneavoastră Google…",
+            "catalog": "Răsfoim magazinul {domain}…",
+            "synthesis": "Punem totul cap la cap…"
+        },
+        "cards": {
+            "identity": {
+                "title": "V-am găsit"
+            },
+            "audience": {
+                "title": "Cui vindeți"
+            },
+            "tools": {
+                "title": "Instrumente identificate"
+            },
+            "mail": {
+                "title": "Căsuța de e-mail",
+                "runsOn": "E-mailul rulează pe <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Unde sunteți prezent"
+            },
+            "brand": {
+                "title": "Brandul dumneavoastră"
+            },
+            "registry": {
+                "title": "Date oficiale",
+                "since": "Din <b>{year}</b>",
+                "people": "<b>{headcount}</b> angajați"
+            },
+            "person": {
+                "title": "Dumneavoastră sunteți, {firstName}?"
+            },
+            "linkedin": {
+                "title": "Pagina dumneavoastră LinkedIn",
+                "followers": "urmăritori",
+                "team": "în echipă"
+            },
+            "reviews": {
+                "title": "Ce spun clienții",
+                "count": "{count, plural, one {<n>#</n> recenzie Google} few {<n>#</n> recenzii Google} other {<n>#</n> de recenzii Google}}"
+            },
+            "products": {
+                "title": "Ce vindeți"
+            },
+            "competitors": {
+                "title": "Cu cine concurați"
+            },
+            "customers": {
+                "title": "Cine cumpără deja"
+            },
+            "brain": {
+                "title": "Brain-ul companiei",
+                "pages": "{count, plural, one {# pagină citită} few {# pagini citite} other {# de pagini citite}} de agenți înainte de a începe",
+                "productsAndCompetitors": "+ {products, plural, one {# produs} few {# produse} other {# de produse}}, {competitors, plural, one {# concurent} few {# concurenți} other {# de concurenți}}",
+                "productsOnly": "+ {products, plural, one {# produs} few {# produse} other {# de produse}}",
+                "competitorsOnly": "+ {competitors, plural, one {# concurent} few {# concurenți} other {# de concurenți}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "„{name}” a fost creat, dar este inactiv",
+        "createdInactiveHint": "Planul dumneavoastră nu mai are niciun loc liber pentru coworkeri. Activați-l din panoul coworkerului.",
+        "addFailed": "Acest coworker nu a putut fi adăugat",
+        "lookFailed": "Aspectul acestui coworker nu a putut fi schimbat",
+        "duplicateFailed": "Acest coworker nu a putut fi duplicat",
+        "importFailed": "Acest șablon nu a putut fi importat",
+        "importInterrupted": "Importul a fost întrerupt",
+        "importInterruptedHint": "Verificați mașina înainte de a importa din nou.",
+        "moveAgentFailed": "Acest coworker nu a putut fi mutat",
+        "moveBoxFailed": "Acest Box nu a putut fi mutat",
+        "deleteBoxFailed": "Acest Box nu a putut fi șters",
+        "checkConnection": "Verificați conexiunea și încercați din nou.",
+        "shareLinkGone": "Acest link de partajare nu mai este disponibil",
+        "prepareBoxFailed": "Box-ul nu a putut fi pregătit",
+        "startCoworkerFailed": "Coworkerul nu a putut fi pornit",
+        "placeOutsideBox": "Atingeți un loc liber dintr-un Box",
+        "placeOnTakenSpot": "Acest loc este ocupat. Atingeți unul liber.",
+        "placeInBox": "Atingeți un loc liber în {box}"
+    }
+}

@@ -1,0 +1,141 @@
+{
+    "access": {
+        "short": {
+            "public": "Public",
+            "workspace": "Spațiu de lucru",
+            "password": "Parolă",
+            "invited": "Invitați"
+        },
+        "hint": {
+            "public": "Fără conectare",
+            "workspace": "Doar membrii conectați",
+            "password": "Vizitatorii o introduc o singură dată",
+            "invited": "Vizitatorii își confirmă e-mailul"
+        },
+        "label": {
+            "public": "Oricine are linkul",
+            "workspace": "Membrii {workspace}",
+            "password": "Oricine are parola",
+            "invited": "Doar persoanele invitate"
+        },
+        "anyoneAt": "Oricine de la {domain}",
+        "workspaceFallback": "Spațiu de lucru"
+    },
+    "gate": {
+        "madeWith": "Creat cu {brand}",
+        "locked": "Pagină {workspace}, blocată",
+        "code": "Cod",
+        "switchAccount": "Schimbați contul"
+    },
+    "viewer": {
+        "download": "Descărcați",
+        "report": "Raportați",
+        "updated": "Actualizat {when}",
+        "slides": "{count, plural, one {# diapozitiv} few {# diapozitive} other {# de diapozitive}}",
+        "page": "Pagina {page}",
+        "previousSlide": "Diapozitivul anterior",
+        "nextSlide": "Diapozitivul următor"
+    },
+    "csv": {
+        "meta": "{rows, plural, one {# rând} few {# rânduri} other {# de rânduri}}{truncated, select, true {+} other {}} · {columns, plural, one {# coloană} few {# coloane} other {# de coloane}}",
+        "truncated": "{rows, plural, one {Se afișează primul rând} few {Se afișează primele # rânduri} other {Se afișează primele # de rânduri}}. Descărcați fișierul pentru restul."
+    },
+    "row": {
+        "more": "Mai multe",
+        "open": "Deschideți",
+        "copyLink": "Copiați linkul",
+        "shareSettings": "Setări de partajare",
+        "unpublish": "Anulați publicarea",
+        "unpublishFailed": "Publicarea nu a putut fi anulată"
+    },
+    "unpublishConfirm": {
+        "title": "Anulați publicarea pentru {title}?",
+        "description": "Linkul nu va mai funcționa imediat, pentru toți cei care îl au.",
+        "confirm": "Anulați publicarea"
+    },
+    "panel": {
+        "emptyTitle": "Nimic publicat deocamdată",
+        "emptyDescription": "Paginile, rapoartele și fișierele partajate de {agent} apar aici.",
+        "updated": "Actualizat {when}",
+        "copyLink": "Copiați linkul"
+    },
+    "list": {
+        "filterAll": "Toate {count}",
+        "emptyTitle": "Nimic publicat deocamdată",
+        "emptyDescription": "Paginile, rapoartele și fișierele partajate de coworkeri apar aici.",
+        "fallbackCoworker": "Coworker"
+    },
+    "chat": {
+        "unpublished": "Nepublicat",
+        "updateFailed": "Linkul nu a putut fi actualizat",
+        "copy": "Copiați",
+        "open": "Deschideți",
+        "fallbackCoworker": "Coworkerul dumneavoastră",
+        "asksPublic": "{coworker} dorește ca oricine are linkul să îl poată deschide",
+        "keepPrivate": "Păstrați privat",
+        "makePublic": "Faceți public",
+        "madePublicByYou": "Făcut public de dumneavoastră",
+        "madePublic": "Făcut public",
+        "keptFor": "Păstrat pentru membrii {workspace}"
+    },
+    "share": {
+        "title": "Partajare",
+        "description": "Cine poate deschide această pagină și ce poate face cu datele dumneavoastră.",
+        "updateFailed": "Linkul nu a putut fi actualizat",
+        "unpublishFailed": "Publicarea nu a putut fi anulată",
+        "unpublish": "Anulați publicarea",
+        "publicOff": "Dezactivat pentru {workspace}",
+        "noEmail": "Acest server nu trimite e-mailuri",
+        "passwordSet": "Parolă setată",
+        "setPassword": "Setați o parolă",
+        "password": "Parolă",
+        "invitePlaceholder": "E-mailuri sau @companie.ro",
+        "invite": "Invitați e-mailuri sau domenii",
+        "removeInvite": "Eliminați {entry}",
+        "copyLink": "Copiați linkul",
+        "copied": "Copiat",
+        "data": {
+            "title": "Date în timp real",
+            "empty": "Această pagină afișează ce conținea în momentul publicării.",
+            "addTable": "Adăugați un tabel",
+            "rows": "{count, plural, one {# rând} few {# rânduri} other {# de rânduri}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Spațiu de lucru",
+            "grant": {
+                "read": {
+                    "label": "Poate vedea",
+                    "hint": "Vizitatorii îi văd rândurile, în timp real"
+                },
+                "write": {
+                    "label": "Poate vedea și adăuga",
+                    "hint": "Vizitatorii pot și adăuga și edita rânduri"
+                },
+                "off": {
+                    "label": "Fără acces",
+                    "hint": "Pagina nu poate vedea acest tabel"
+                }
+            },
+            "publicWrite": "Oricine are linkul poate adăuga rânduri în tabelele acestei pagini.",
+            "updateFailed": "Nu s-a putut schimba ce poate face această pagină cu datele dumneavoastră",
+            "loadFailed": "Tabelele acestui spațiu de lucru nu au putut fi citite"
+        }
+    },
+    "policy": {
+        "label": "Linkuri publice",
+        "people": {
+            "title": "Doar oamenii pot face public un link",
+            "hint": "Coworkerii publică pentru {workspace} și cer permisiunea înainte de a face public"
+        },
+        "anyone": {
+            "title": "Coworkerii pot face public un link",
+            "hint": "Aleg singuri accesul"
+        },
+        "never": {
+            "title": "Nimic nu devine public",
+            "hint": "Doar linkuri pentru spațiul de lucru, cu parolă sau pentru invitați"
+        },
+        "turnOffTitle": "Dezactivați linkurile publice?",
+        "turnOffDescription": "{count, plural, one {# link public va trece la membrii {workspace} după salvare.} few {# linkuri publice vor trece la membrii {workspace} după salvare.} other {# de linkuri publice vor trece la membrii {workspace} după salvare.}}",
+        "turnOff": "Dezactivați"
+    }
+}

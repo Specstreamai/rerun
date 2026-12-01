@@ -1,0 +1,415 @@
+{
+    "hub": {
+        "name": "Funcționalități",
+        "metaTitle": "Funcționalități: tot ce primește un coworker AI",
+        "headline": "Tot ce primește un coworker.",
+        "description": "Un coworker ajunge la instrumentele dumneavoastră, lucrează pe propriul ecran, rulează 24/7 în Europa și întreabă înainte de orice acțiune importantă.",
+        "count": "{count, plural, one {# funcționalitate} few {# funcționalități} other {# de funcționalități}}",
+        "pickTitle": "Alegeți-o pe cea pentru care ați venit.",
+        "pickLede": "Fiecare pagină arată funcționalitatea la lucru, în produs, nu într-o diagramă."
+    },
+    "page": {
+        "breadcrumbLabel": "Navigare",
+        "notFound": "Funcționalitatea nu a fost găsită",
+        "libraryLabel": "Din bibliotecă",
+        "browseTemplates": "Explorați toate șabloanele",
+        "faqLabel": "Întrebări frecvente",
+        "faqTitle": "{crumb}: întrebările dumneavoastră.",
+        "moreLabel": "Alte funcționalități",
+        "moreTitle": "Restul a ceea ce primește un coworker.",
+        "allFeatures": "Toate funcționalitățile"
+    },
+    "stage": {
+        "job": "Contabil",
+        "shift": "În fiecare luni, 07:00"
+    },
+    "items": {
+        "coworkers": {
+            "crumb": "Coworkeri",
+            "title": "Angajați un coworker AI, nu scrieți un prompt.",
+            "lede": "Dați-i un post, aplicațiile de care are nevoie și o oră de rulare. Lucrează în propriile instrumente și raportează: nicio diagramă de desenat, niciun prompt de construit.",
+            "metaTitle": "Coworkeri AI: angajați un agent, nu un flux de lucru",
+            "metaDescription": "Un coworker Rerun primește un post, aplicațiile și un program, apoi lucrează în instrumentele dumneavoastră și raportează. Fără diagrame, fără prompturi.",
+            "stageCaption": "Doi coworkeri la lucru în același Box, spunând ce tocmai au făcut.",
+            "points": {
+                "first": {
+                    "title": "Are un post, nu un declanșator",
+                    "body": "Îl angajați pentru un rol (contabil, agent de vânzări, community manager) și își păstrează acel rol de la o rulare la alta."
+                },
+                "second": {
+                    "title": "Își amintește afacerea dumneavoastră",
+                    "body": "Fiecare coworker are propria memorie: ce vindeți, cum scrieți și ce a făcut la ultima rulare."
+                },
+                "third": {
+                    "title": "Apare singur",
+                    "body": "În fiecare dimineață, în fiecare luni sau când se întâmplă ceva într-una dintre aplicațiile dumneavoastră. Nu trebuie să-l porniți niciodată."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Ce este un coworker AI?",
+                    "answer": "Un coworker este un agent pe care îl angajați pentru un post, nu un flux de lucru pe care îl desenați. Are un nume, un rol, propria memorie, aplicațiile de care are nevoie și un program. Odată angajat, își face treaba iar și iar și vă spune de fiecare dată ce a făcut."
+                },
+                "second": {
+                    "question": "Trebuie să știu să programez sau să scriu prompturi?",
+                    "answer": "Nu. Descrieți postul într-o frază, iar Rerun îl transformă într-un coworker, alege aplicațiile de care are nevoie și îi setează programul. Tot ce a configurat rămâne lizibil și editabil după aceea."
+                },
+                "third": {
+                    "question": "Câți coworkeri pot angaja?",
+                    "answer": "Câți are nevoie spațiul de lucru. Împart aceeași mașină și același plan, pot folosi aceleași aplicații conectate și își pot preda munca unii altora."
+                }
+            },
+            "templatesTitle": "Trei coworkeri pe care îi puteți angaja azi."
+        },
+        "coworker-manager": {
+            "crumb": "Managerul de coworkeri",
+            "title": "Un singur manager pentru toți coworkerii angajați.",
+            "lede": "Rerun vă gestionează spațiul de lucru: cunoaște fiecare coworker, îi angajează pe cei care lipsesc și transmite fiecare cerere celui care se ocupă de ea. Vorbiți cu el sau lăsați-l pe pilot automat cât lipsiți.",
+            "metaTitle": "Managerul de coworkeri: echipa AI, vocal sau automat",
+            "metaDescription": "Rerun vă gestionează spațiul de lucru: angajează coworkerii necesari, dă fiecare cerere celui potrivit, ascultă când țineți Space și are pilot automat.",
+            "stageCaption": "Țineți apăsat Space, spuneți de ce aveți nevoie: managerul o transmite coworkerului care se ocupă.",
+            "points": {
+                "first": {
+                    "title": "Vă cunoaște toată echipa",
+                    "body": "Pe cine ați angajat, ce face fiecare și la ce lucrează acum. Îl întrebați pe manager, nu pe coworker."
+                },
+                "second": {
+                    "title": "Țineți apăsat Space și vorbiți",
+                    "body": "Spuneți cu voce tare de ce aveți nevoie, oriunde în spațiul de lucru. Transcrie, găsește coworkerul potrivit și îi predă cererea."
+                },
+                "third": {
+                    "title": "Ține lucrurile în mișcare cât lipsiți",
+                    "body": "Pe pilot automat, răspunde la întrebările coworkerilor după regulile stabilite de dumneavoastră, așa că o rulare se încheie în loc să vă aștepte."
+                }
+            },
+            "acts": {
+                "voice": {
+                    "eyebrow": "Gestionare vocală",
+                    "title": "Ce îi puteți spune de fapt.",
+                    "body": "„Întreabă-l pe contabil unde suntem cu factura Dupont.” „Spune-i agentului de vânzări să nu mai scrie agențiilor.” „Ce au rezolvat coworkerii mei în weekend?” Numiți postul, nu coworkerul: managerul știe cine îl ocupă. Dacă nu îl ocupă nimeni încă, se oferă să angajeze pe cineva."
+                },
+                "partner": {
+                    "eyebrow": "Un partener proactiv",
+                    "title": "Vede întreaga afacere.",
+                    "body": "Un coworker își vede doar propriul post. Managerul le vede pe toate deodată: rularea care eșuează de trei zile, răspunsul pe care nu l-a trimis nimeni, ciorna pe care o tot rescrieți de mână. Vi le aduce în atenție în loc să aștepte să fie întrebat."
+                },
+                "autopilot": {
+                    "eyebrow": "Pilot automat",
+                    "title": "Ce decide cât sunteți plecat.",
+                    "body": "Scrieți regulile o singură dată: cât are voie să aprobe, ce nu trebuie să trimită niciodată, ce să facă atunci când un coworker are îndoieli. Pilotul automat răspunde în limitele lor ca munca să se încheie, iar tot ce a decis vă așteaptă în conversație la întoarcere. Orice iese din ele vă așteaptă în continuare."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Ce este managerul de coworkeri?",
+                    "answer": "Este chiar Rerun, managerul spațiului dumneavoastră de lucru. Cunoaște fiecare coworker angajat, ce face fiecare și la ce lucrează. Îi spuneți de ce aveți nevoie, iar el îi transmite coworkerului potrivit sau angajează unul dacă postul nu are încă titular."
+                },
+                "second": {
+                    "question": "Cum funcționează gestionarea vocală?",
+                    "answer": "Țineți apăsată bara de spațiu oriunde în spațiul de lucru și spuneți de ce aveți nevoie. Ce spuneți este transcris în bara managerului, acesta alege coworkerul care se ocupă, iar răspunsul apare în același loc."
+                },
+                "third": {
+                    "question": "Ce face exact pilotul automat?",
+                    "answer": "Când un coworker se oprește să întrebe ceva și nu sunteți acolo, pilotul automat îi răspunde după regulile stabilite de dumneavoastră, așa că rularea se încheie în loc să aștepte. Tot ce a decis vă așteaptă în conversație la întoarcere."
+                }
+            },
+            "templatesTitle": "Dați-i o echipă de gestionat."
+        },
+        "computer-use": {
+            "crumb": "Utilizarea computerului",
+            "title": "Fiecare coworker lucrează pe propriul ecran.",
+            "lede": "Când o aplicație nu are API, coworkerul o deschide pe propriul ecran și navighează prin ea ca un om. Îl puteți urmări cum lucrează și puteți relua mouse-ul oricând doriți.",
+            "metaTitle": "Utilizarea computerului: un agent AI care navighează singur",
+            "metaDescription": "Coworkerul deschide un browser real pe propriul ecran și navighează prin portalurile fără API. Urmăriți-l în direct și reluați mouse-ul oricând.",
+            "stageCaption": "Un browser real, pe ecranul coworkerului, conectat la contul dumneavoastră.",
+            "points": {
+                "first": {
+                    "title": "Un ecran real, nu un scraper",
+                    "body": "Un desktop complet în cloud, cu browser. Portalul furnizorului fără API devine accesibil ca orice alt instrument."
+                },
+                "second": {
+                    "title": "Urmăriți-l în direct",
+                    "body": "Deschideți ecranul cât rulează și urmăriți fiecare clic. Reluați mouse-ul oricând, apoi predați-l din nou."
+                },
+                "third": {
+                    "title": "Conectat o singură dată",
+                    "body": "Vă conectați pe ecranul său prima dată. Sesiunea rămâne pe mașina sa, în spațiul dumneavoastră de lucru."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Ce este utilizarea computerului?",
+                    "answer": "Este un desktop real, pe mașina spațiului de lucru, pe care un coworker îl poate vedea și folosi. Așa poate folosi o aplicație fără API: deschide browserul, navighează, completează formularul și citește rezultatul ca un om."
+                },
+                "second": {
+                    "question": "Pot urmări ce face?",
+                    "answer": "Da. Deschideți ecranul cât rulează și vedeți fiecare clic pe loc. Puteți relua mouse-ul oricând, faceți un pas chiar dumneavoastră și îl lăsați să continue."
+                },
+                "third": {
+                    "question": "Cum se conectează la conturile mele?",
+                    "answer": "Vă conectați o singură dată pe ecranul său, ca pe un laptop nou. Sesiunea rămâne pe acea mașină, în spațiul de lucru, iar coworkerul o refolosește la următoarea rulare."
+                }
+            },
+            "templatesTitle": "Coworkeri care ajung unde niciun API nu ajunge."
+        },
+        "tools": {
+            "crumb": "Instrumente",
+            "title": "Conectat nativ la peste {count, number} de instrumente.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify și orice server MCP indicați. Un clic pentru conectare, iar coworkerul îl folosește la următoarea rulare. Fără proiect de integrare, fără factură în plus.",
+            "metaTitle": "Peste {count, number} de instrumente și integrări, incluse",
+            "metaDescription": "Coworkerii ajung la Gmail, Slack, Stripe, HubSpot, Shopify și peste {count, number} de alte instrumente, plus orice server MCP. Conectare dintr-un clic, gratuit.",
+            "stageCaption": "Aplicațiile pe care le deschide un coworker și peste {count, number} de altele la care ajunge.",
+            "points": {
+                "first": {
+                    "title": "Conectare dintr-un clic",
+                    "body": "Alegeți aplicația, conectați-vă o dată și orice coworker din spațiul de lucru o poate folosi. Nu e nimic de instalat."
+                },
+                "second": {
+                    "title": "Orice server MCP",
+                    "body": "Propriul server intern sau unul dintre miile deja găzduite. Indicați-i-l coworkerului și acesta îi folosește instrumentele."
+                },
+                "third": {
+                    "title": "Incluse, nu contorizate",
+                    "body": "Conectarea unui instrument nu costă nimic peste plan. Nu există taxă pe sarcină și nici taxă pe conector."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Care sunt cele {count, number} de instrumente incluse?",
+                    "answer": "Cele pe care funcționează de fapt o afacere mică: e-mail și calendar, Slack, CRM-urile, Stripe, platformele de reclame, Notion și spațiile de stocare, back office-urile de e-commerce, bazele de date. Orice altceva este accesibil printr-un server MCP găzduit sau prin propriul ecran al coworkerului."
+                },
+                "second": {
+                    "question": "Ce fac dacă instrumentul meu nu este în listă?",
+                    "answer": "Există două variante. Dacă are un server MCP, indicați-i-l coworkerului și acesta îi folosește instrumentele imediat. Dacă nu are deloc API, coworkerul îl deschide pe propriul ecran și navighează prin el ca un om."
+                },
+                "third": {
+                    "question": "Costă în plus aplicațiile conectate?",
+                    "answer": "Nu. Conectarea unui instrument face parte din plan, oricâte ați conecta și oricât de des le-ar folosi coworkerii."
+                }
+            },
+            "templatesTitle": "Coworkeri care trăiesc în aplicațiile dumneavoastră."
+        },
+        "human-in-the-loop": {
+            "crumb": "Supraveghere umană",
+            "title": "Autonom, până are nevoie de un da.",
+            "lede": "Coworkerul lucrează singur și se oprește înainte de orice acțiune importantă: o plată, o trimitere, o ștergere. Întreabă, așteaptă, iar oricine din echipă poate răspunde.",
+            "metaTitle": "Supraveghere umană: agentul AI întreabă înainte să acționeze",
+            "metaDescription": "Un coworker Rerun lucrează singur și se oprește înainte de orice acțiune importantă. Întreabă, așteaptă un da, iar oricine din echipă poate răspunde.",
+            "stageCaption": "Un coworker care se oprește în timpul rulării, întreabă și așteaptă un răspuns.",
+            "points": {
+                "first": {
+                    "title": "Se oprește înainte să se angajeze",
+                    "body": "Cheltuielile sunt blocate chiar în produs; restul (ce trimite, ce șterge) îl stabiliți în instrucțiunile sale."
+                },
+                "second": {
+                    "title": "Oricine din echipă poate răspunde",
+                    "body": "Întrebarea apare pe panou și în notificări. Cine ajunge primul la ea deblochează rularea."
+                },
+                "third": {
+                    "title": "Fiecare rulare rămâne consemnată",
+                    "body": "Ce a întrebat, cine a răspuns și ce a făcut apoi rămân în conversație. Nimic nu se întâmplă în afara paginii."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Pentru ce se oprește un coworker?",
+                    "answer": "Cheltuirea banilor este blocată în produs: un coworker nu poate cumpăra nimic fără aprobare. Tot restul (trimiterea unui e-mail către un client, ștergerea înregistrărilor, publicarea) se stabilește în instrucțiunile sale, așa că decideți cât de multă libertate are."
+                },
+                "second": {
+                    "question": "Cine poate aproba o cerere?",
+                    "answer": "Oricine din spațiul de lucru. Locurile sunt gratuite, așa că persoana care trebuie să decidă poate fi chiar cea care decide, în loc să trimită cererea titularului contului."
+                },
+                "third": {
+                    "question": "Ce se întâmplă dacă nu răspunde nimeni?",
+                    "answer": "Rularea așteaptă, iar întrebarea rămâne pe panou. Dacă activați pilotul automat, Chief of Staff răspunde după regulile pe care le-ați scris, iar rularea se încheie fără dumneavoastră."
+                }
+            },
+            "templatesTitle": "Coworkeri pe care vreți să-i țineți din scurt."
+        },
+        "runs-24-7": {
+            "crumb": "Rulează 24/7",
+            "title": "Rulează 24/7, pe servere din Europa.",
+            "lede": "Spațiul dumneavoastră de lucru primește propria mașină, găzduită în Germania. Nu doarme niciodată, așa că rularea de la ora 7 are loc fie că laptopul este deschis, fie că nu.",
+            "metaTitle": "Agenți AI care rulează 24/7 pe servere din Europa",
+            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină, în Germania. Coworkerii rulează după program noaptea, în weekend și în concediu, cu laptopul închis.",
+            "stageCaption": "Același spațiu de lucru la ora 7 și la ora 3 noaptea: rularea are loc oricum.",
+            "points": {
+                "first": {
+                    "title": "Propria dumneavoastră mașină",
+                    "body": "Nu o coadă comună: o mașină pentru spațiul dumneavoastră de lucru, unde coworkerii își păstrează fișierele, sesiunile și ecranele."
+                },
+                "second": {
+                    "title": "Găzduit în Germania",
+                    "body": "Mașinile se află în Europa, deci acolo rămân datele dumneavoastră cât timp coworkerii lucrează cu ele."
+                },
+                "third": {
+                    "title": "După program sau la un eveniment",
+                    "body": "În fiecare dimineață, în fiecare luni sau în clipa în care apare ceva într-una dintre aplicațiile dumneavoastră. Nimeni nu trebuie să apese pe start."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Trebuie să-mi las calculatorul pornit?",
+                    "answer": "Nu. Coworkerii rulează pe o mașină în cloud, nu pe laptopul dumneavoastră. Închideți-l, plecați undeva cu avionul, iar rularea de luni dimineață tot are loc."
+                },
+                "second": {
+                    "question": "Unde sunt serverele?",
+                    "answer": "În Germania. Spațiul dumneavoastră de lucru are acolo propria mașină: acolo lucrează coworkerii și acolo păstrează ce le trebuie între rulări."
+                },
+                "third": {
+                    "question": "Poate un coworker să reacționeze la ceva în loc să-și aștepte ora?",
+                    "answer": "Da. Un coworker poate rula după program și poate porni și atunci când se întâmplă ceva într-una dintre aplicațiile conectate: un e-mail nou, o comandă nouă, un rând nou."
+                }
+            },
+            "templatesTitle": "Coworkeri care lucrează cât dormiți."
+        },
+        "second-brain": {
+            "crumb": "Al doilea creier",
+            "title": "Al doilea creier al afacerii dumneavoastră.",
+            "lede": "Coworkerii citesc aceleași pagini: ce vindeți, cui vindeți, cum scrieți. Ei țin aceste pagini la zi, iar fiecare rulare pornește de la ele.",
+            "metaTitle": "Un al doilea creier citit de coworkeri la fiecare rulare",
+            "metaDescription": "Oferta, piața, tonul și regulile dumneavoastră, scrise o dată în pagini citite de fiecare coworker. Ei le țin la zi, așa că nu mai lipiți context.",
+            "stageCaption": "Paginile citite de coworkeri și sursele din care le actualizează.",
+            "points": {
+                "first": {
+                    "title": "Pagini, nu prompturi",
+                    "body": "Oferta, clienții, tonul și regulile dumneavoastră, scrise o singură dată și citite de fiecare coworker."
+                },
+                "second": {
+                    "title": "Se ține singur la zi",
+                    "body": "Coworkerii notează ce învață la fiecare rulare, așa că acest creier nu rămâne niciodată versiunea scrisă în prima lună."
+                },
+                "third": {
+                    "title": "Comun pentru toată echipa",
+                    "body": "Angajați un coworker nou și el cunoaște deja afacerea. Colegii dumneavoastră citesc și corectează aceleași pagini."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Ce intră în al doilea creier?",
+                    "answer": "Ce i-ați spune unui angajat nou în prima săptămână: ce vindeți și la ce preț, cine cumpără, cu cine concurați, cum scrieți și regulile pe care nu le încălcați niciodată. Totul stă în pagini, nu într-un prompt pe care îl lipiți."
+                },
+                "second": {
+                    "question": "Trebuie să-l actualizez manual?",
+                    "answer": "Nu. Coworkerii notează ce găsesc la o rulare (noul preț al unui concurent, o întrebare pe care clienții o tot pun), așa că paginile urmează afacerea în loc să se învechească."
+                },
+                "third": {
+                    "question": "Are fiecare coworker și propria memorie?",
+                    "answer": "Da. Creierul este ceea ce împarte tot spațiul de lucru; peste el, fiecare coworker își păstrează propria memorie despre rolul său și despre ce a făcut data trecută."
+                }
+            },
+            "templatesTitle": "Coworkeri care trebuie să sune ca dumneavoastră."
+        },
+        "workspaces": {
+            "crumb": "Spații de lucru",
+            "title": "Un cont, câte un spațiu de lucru per afacere.",
+            "lede": "Un client, o marcă, un proiect secundar: fiecare are propriul spațiu de lucru, proprii coworkeri, propriile aplicații conectate și propriul creier. Comutați din butonul din colț.",
+            "metaTitle": "Spații de lucru: fiecare afacere, client sau marcă separat",
+            "metaDescription": "Un cont Rerun are oricâte spații de lucru: fiecare cu proprii coworkeri, propriile aplicații și propriul creier. Nimic nu trece dintr-unul în altul.",
+            "stageCaption": "Comutatorul: toate afacerile într-un singur cont, niciuna amestecată.",
+            "points": {
+                "first": {
+                    "title": "Nimic nu trece dincolo",
+                    "body": "Coworkeri separați, aplicații separate, creier separat. Inboxul unui client nu este niciodată la o completare automată distanță de al altuia."
+                },
+                "second": {
+                    "title": "Departamente în fiecare",
+                    "body": "Marketing, Finanțe, Administrativ: grupați coworkerii în Boxes, ca un spațiu de lucru să rămână ușor de citit pe măsură ce crește."
+                },
+                "third": {
+                    "title": "Un comutator, o singură conectare",
+                    "body": "Schimbați spațiul de lucru din butonul din colț. Același cont, aceeași parolă, altă firmă."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Când ar trebui să folosesc mai multe spații de lucru?",
+                    "answer": "Când afacerile nu au nimic în comun: o agenție cu câte unul pentru fiecare client, un fondator cu o firmă și un proiect secundar, un grup cu câte unul pentru fiecare marcă. Dacă este aceeași afacere cu mai multe echipe, folosiți Boxes în același spațiu de lucru."
+                },
+                "second": {
+                    "question": "Are nevoie fiecare spațiu de lucru de propriile aplicații?",
+                    "answer": "Da, și tocmai acesta este scopul: fiecare își conectează propriul Gmail, propriul Stripe, propriul CRM. Un coworker poate accesa doar aplicațiile spațiului de lucru în care se află."
+                },
+                "third": {
+                    "question": "Poate echipa mea să fie în mai multe spații de lucru?",
+                    "answer": "Da. Oamenii sunt invitați separat în fiecare spațiu de lucru, așa că un coleg poate fi în două, iar un client doar într-unul."
+                }
+            },
+            "templatesTitle": "Un spațiu de lucru, o linie de business."
+        },
+        "invite-your-team": {
+            "crumb": "Toată echipa",
+            "title": "Invitați toată echipa, fără costuri suplimentare.",
+            "lede": "Locurile sunt gratuite. Toată lumea vede același panou, vorbește cu aceiași coworkeri și poate răspunde când unul dintre ei cere un „da”.",
+            "metaTitle": "Invitați toată echipa: locuri gratuite în orice plan",
+            "metaDescription": "Rerun nu taxează per loc. Invitați pe toată lumea, lucrați pe același panou, vorbiți cu aceiași coworkeri și lăsați pe oricine e acolo să aprobe o rulare.",
+            "stageCaption": "Același panou, aceiași coworkeri, mai mulți oameni pe el în același timp.",
+            "points": {
+                "first": {
+                    "title": "Locuri gratuite, nu preț per utilizator",
+                    "body": "Planul acoperă spațiul de lucru, nu numărul de oameni. Un coleg în plus nu schimbă factura."
+                },
+                "second": {
+                    "title": "Un singur panou comun",
+                    "body": "Vedeți în timp real cursoarele celorlalți, coworkerii la lucru și ce tocmai au terminat."
+                },
+                "third": {
+                    "title": "Oricine poate debloca o rulare",
+                    "body": "Când un coworker cere un „da”, răspunde cine este prezent. Nimic nu așteaptă după contul unei singure persoane."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Cât costă un loc în plus?",
+                    "answer": "Nimic. Planul este per spațiu de lucru, nu per persoană, așa că puteți invita toată echipa, inclusiv pe cei care răspund doar la o întrebare pe săptămână."
+                },
+                "second": {
+                    "question": "Vede toată lumea totul?",
+                    "answer": "În interiorul unui spațiu de lucru, da: același panou, aceiași coworkeri, aceleași conversații. Dacă ceva trebuie să rămână separat, puneți-l în propriul spațiu de lucru și invitați doar pe cine are nevoie."
+                },
+                "third": {
+                    "question": "Poate un coleg să vorbească cu un coworker angajat de mine?",
+                    "answer": "Da. Un coworker aparține spațiului de lucru, nu persoanei care l-a angajat. Oricine îi poate da de lucru, poate citi ce a făcut și îi poate răspunde la întrebări."
+                }
+            },
+            "templatesTitle": "Coworkeri pe care se sprijină toată echipa."
+        },
+        "coworkers-work-together": {
+            "crumb": "Lucru în echipă",
+            "title": "Coworkerii își predau munca unii altora.",
+            "lede": "Unul găsește lead-urile, următorul le scrie, al treilea le înregistrează în CRM. Nimeni nu copiază nimic între ei, iar dumneavoastră citiți tot lanțul într-un singur loc.",
+            "metaTitle": "Coworkeri AI care își predau munca unii altora",
+            "metaDescription": "Un coworker găsește lead-urile, următorul le scrie, al treilea le pune în CRM. Își predau munca direct și lasă o singură conversație ușor de citit.",
+            "stageCaption": "Trei coworkeri care își transmit aceeași sarcină pe rând.",
+            "points": {
+                "first": {
+                    "title": "Își transmit munca",
+                    "body": "Un coworker care își termină partea îl anunță pe următorul și îi spune ce a găsit. Nu dumneavoastră faceți pe curierul."
+                },
+                "second": {
+                    "title": "Aceleași aplicații, același creier",
+                    "body": "Împart instrumentele conectate ale spațiului de lucru și al doilea creier al acestuia, așa că nimic nu trebuie explicat de două ori."
+                },
+                "third": {
+                    "title": "O singură conversație de citit",
+                    "body": "Lanțul apare pe panou pe măsură ce se desfășoară: cine ce a făcut, în ce ordine și ce a rezultat."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Cum își predau coworkerii munca unii altora?",
+                    "answer": "Un coworker îi poate scrie altuia așa cum ați face-o dumneavoastră, transmițându-i ce a găsit. Lanțul se desfășoară pe panou și îl puteți urmări fără să deschideți trei conversații."
+                },
+                "second": {
+                    "question": "Trebuie să construiesc singur lanțul?",
+                    "answer": "Nu. Spuneți de ce răspunde fiecare; Chief of Staff știe cine ce face și dirijează munca între ei. Puteți și să numiți următorul coworker în instrucțiunile unui coworker, dacă ordinea contează."
+                },
+                "third": {
+                    "question": "Este același lucru cu un flux multi-agent?",
+                    "answer": "Rezolvă aceeași problemă, fără diagramă. Nu există o planșă de noduri de întreținut: angajați oameni pentru roluri, iar munca circulă între ei așa cum circulă într-o echipă."
+                }
+            },
+            "templatesTitle": "Configurații în care mai mulți coworkeri împart sarcina."
+        }
+    }
+}

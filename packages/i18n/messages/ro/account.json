@@ -1,0 +1,190 @@
+{
+    "title": "Cont",
+    "tabs": {
+        "profile": {
+            "label": "Profil",
+            "description": "Fotografia și numele dumneavoastră, așa cum le văd colegii."
+        },
+        "signIn": {
+            "label": "Conectare",
+            "description": "Modurile în care vă puteți conecta la acest cont."
+        },
+        "security": {
+            "label": "Securitate",
+            "description": "Verificarea în doi pași, cheile de acces și dispozitivele pe care sunteți conectat."
+        },
+        "language": {
+            "label": "Limbă",
+            "description": "Limba în care vă vorbește {brand}."
+        },
+        "desktop": {
+            "label": "Aplicația desktop",
+            "description": "Cum se comportă aplicația Rerun pe acest computer."
+        },
+        "delete": {
+            "label": "Ștergeți contul",
+            "description": "Închideți definitiv contul {brand}."
+        }
+    },
+    "language": {
+        "field": "Limbă",
+        "automatic": "Automat",
+        "automaticHint": "Urmează browserul: {language}.",
+        "failed": "Limba nu a putut fi schimbată. Încercați din nou."
+    },
+    "profile": {
+        "photo": "Fotografie",
+        "photoHelp": "Afișată colegilor, lângă mesajele și cursorul dumneavoastră.",
+        "dropPhoto": "Plasați fotografia aici",
+        "changePhoto": "Schimbați fotografia",
+        "uploadPhoto": "Încărcați o fotografie",
+        "removePhoto": "Eliminați",
+        "name": "Nume",
+        "namePlaceholder": "de ex. Ada Lovelace",
+        "save": "Salvați",
+        "notAnImage": "Alegeți un fișier imagine.",
+        "nameUpdated": "Numele a fost actualizat",
+        "failed": "Ceva nu a funcționat. Încercați din nou."
+    },
+    "signIn": {
+        "email": {
+            "title": "E-mail",
+            "empty": "Neconectat. Adăugați o adresă pentru a vă conecta cu un cod primit pe e-mail."
+        },
+        "phone": {
+            "title": "Telefon",
+            "empty": "Neconectat. Adăugați un număr pentru a vă conecta cu un cod primit pe WhatsApp sau prin SMS.",
+            "otherAccount": "Acest număr deschide un alt cont {brand}. Schimbați-l pentru a vă conecta aici prin telefon."
+        },
+        "change": "Schimbați",
+        "add": "Adăugați",
+        "connect": "Conectați",
+        "disconnect": "Deconectați",
+        "connected": "Conectat",
+        "notConnected": "Neconectat.",
+        "onlyMethod": "{provider} este singura metodă de conectare asociată acestui cont.",
+        "disconnectTitle": "Deconectați {provider}?",
+        "disconnectDescription": "Nu vă veți mai putea conecta la acest cont cu {provider}. Celelalte metode de conectare continuă să funcționeze.",
+        "linkError": {
+            "identityTaken": "Acest cont {provider} deschide deja un alt cont {brand}.",
+            "denied": "{provider} nu a fost conectat.",
+            "failed": "{provider} nu a putut fi conectat. Încercați din nou."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Spații de lucru partajate",
+                "description": "Părăsiți fiecare spațiu de lucru pe care îl partajați cu colegii. Ei îl păstrează, cu coworkerii și fișierele sale."
+            },
+            "own": {
+                "title": "Spațiile dumneavoastră de lucru",
+                "description": "Un spațiu de lucru în care sunteți singur se oprește definitiv: coworkerii lui sunt opriți, iar mașina lui este ștearsă împreună cu fișierele."
+            },
+            "signIn": {
+                "title": "Conectarea",
+                "description": "Sunteți deconectat peste tot. Adresa de e-mail, contul Google și numărul de telefon sunt eliberate, așa că vă puteți înregistra din nou mai târziu."
+            }
+        },
+        "blocker": {
+            "current": "Abonamentul lui încă se reînnoiește. Anulați-l din Facturare înainte de a vă șterge contul.",
+            "other": "Abonamentul lui încă se reînnoiește. Treceți la acest spațiu de lucru și anulați-l din Facturare înainte de a vă șterge contul.",
+            "openBilling": "Deschideți facturarea"
+        },
+        "submit": "Ștergeți contul",
+        "failed": "Contul nu a putut fi șters."
+    },
+    "security": {
+        "twoStep": "Verificare în doi pași",
+        "hint": "Încă un pas după conectare.",
+        "on": "Activată",
+        "remove": "Eliminați",
+        "app": {
+            "title": "Aplicație de autentificare",
+            "description": "Un cod de 6 cifre din aplicație.",
+            "added": "Adăugată {date}",
+            "setUp": "Configurați",
+            "removeTitle": "Eliminați aplicația de autentificare?",
+            "removeDescription": "La conectare nu vi se va mai cere codul ei."
+        },
+        "passkeys": {
+            "title": "Chei de acces",
+            "description": "Touch ID, Face ID sau o cheie de securitate.",
+            "add": "Adăugați",
+            "addInBrowser": "Adăugați o cheie de acces din browser: această aplicație nu poate accesa Touch ID sau Windows Hello.",
+            "notHere": "Cheile de acces nu sunt disponibile la această adresă.",
+            "rename": "Redenumiți",
+            "used": "Adăugată {added} · folosită {used}",
+            "neverUsed": "Adăugată {added} · nefolosită niciodată",
+            "removeTitle": "Eliminați {name}?",
+            "removeDescription": "Această cheie de acces nu vă va mai deschide contul.",
+            "failed": "Cheia de acces nu a fost adăugată. Încercați din nou."
+        },
+        "lastMethod": "Aceasta este ultima dumneavoastră metodă: verificarea în doi pași se dezactivează, iar codurile de rezervă nu mai funcționează.",
+        "backup": {
+            "title": "Coduri de rezervă",
+            "description": "Au rămas {left, number} din {total, number}.",
+            "newCodes": "Coduri noi",
+            "newTitle": "Generați coduri de rezervă noi?",
+            "newDescription": "Codurile salvate nu vor mai funcționa."
+        },
+        "sessions": {
+            "title": "Unde sunteți conectat",
+            "thisDevice": "Acest dispozitiv",
+            "signOut": "Deconectați",
+            "signOutOthers": "Deconectați celelalte dispozitive",
+            "signOutOthersTitle": "Deconectați celelalte dispozitive?",
+            "signOutOthersDescription": "Toate celelalte browsere și aplicații conectate la acest cont vor trebui să se conecteze din nou.",
+            "signedOut": "Deconectat",
+            "activeNow": "Activ acum",
+            "device": {
+                "browserOn": "{browser} pe {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Browser pe {os}",
+                "desktopOn": "{brand} desktop pe {os}",
+                "desktop": "{brand} desktop",
+                "ios": "{brand} pentru iPhone",
+                "android": "{brand} pentru Android",
+                "unknown": "Dispozitiv necunoscut"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Configurați o aplicație de autentificare",
+                "scan": "Scanați-l cu aplicația sau introduceți cheia.",
+                "copyKey": "Copiați cheia",
+                "keyCopied": "Cheie copiată",
+                "codeLabel": "Codul de 6 cifre afișat de aplicație",
+                "confirm": "Confirmați",
+                "wrong": "Acest cod nu se potrivește. Verificați ora de pe telefon și încercați codul următor.",
+                "qrAlt": "Cod QR de scanat cu aplicația de autentificare"
+            },
+            "codes": {
+                "title": "Salvați codurile de rezervă",
+                "intro": "Dacă pierdeți telefonul și cheile de acces, fiecare cod vă deschide contul o singură dată. Nu vor mai fi afișate.",
+                "copy": "Copiați",
+                "download": "Descărcați",
+                "saved": "Le-am salvat",
+                "copied": "Coduri copiate",
+                "fileHeading": "Coduri de rezervă {brand} pentru {account}. Fiecare cod vă deschide contul o singură dată."
+            },
+            "passkey": {
+                "title": "Denumiți cheia de acces",
+                "renameTitle": "Redenumiți cheia de acces",
+                "added": "Cheie de acces adăugată",
+                "hint": "Dați-i un nume pe care îl veți recunoaște în listă.",
+                "save": "Salvați"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Cheie de securitate",
+            "passkey": "Cheie de acces"
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Sub-coworker {index}",
+    "untitledAgent": "Coworker",
+    "trouble": {
+        "stalled": "{count, plural, one {# blocată} few {# blocate} other {# de blocate}}",
+        "failing": "{count} eșuează"
+    },
+    "progress": {
+        "step": "Pasul {steps}",
+        "calls": "{count, plural, =0 {# apeluri} one {# apel} few {# apeluri} other {# de apeluri}}"
+    },
+    "headline": {
+        "messageSent": "Mesaj trimis către {name}",
+        "calling": "Apelează {name}",
+        "callFailed": "{name} a eșuat",
+        "callStopped": "{name} a fost oprit",
+        "callAnswered": "{name} a răspuns",
+        "building": "Se construiește {name}",
+        "buildFailed": "{name} nu a putut fi construit",
+        "built": "{name} a fost construit",
+        "buildingTeam": "Vă construim echipa · {count, plural, =0 {# coworkeri} one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "delegating": "Delegare · {count, plural, =0 {# sarcini} one {# sarcină} few {# sarcini} other {# de sarcini}}",
+        "doneOfTotal": "{done}/{total} finalizate",
+        "coworkersBuilt": "{count, plural, =0 {# coworkeri construiți} one {# coworker construit} few {# coworkeri construiți} other {# de coworkeri construiți}}",
+        "openFromBoard": "Deschideți unul de pe panou",
+        "tasksDone": "{count, plural, =0 {# sarcini finalizate} one {# sarcină finalizată} few {# sarcini finalizate} other {# de sarcini finalizate}}",
+        "doneAndFailed": "{done} finalizate · {failed} eșuate",
+        "doneAndStopped": "{done} finalizate · {stopped} oprite"
+    }
+}

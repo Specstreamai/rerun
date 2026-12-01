@@ -1,0 +1,80 @@
+{
+    "intake": {
+        "steps": {
+            "company": {
+                "title": "Care este site-ul companiei?",
+                "description": "Îl citim ca să aflăm ce vindeți și cui vindeți."
+            },
+            "industry": {
+                "title": "În ce domeniu activați?",
+                "description": "Așa alegem echipele de pe panoul dumneavoastră."
+            },
+            "role": {
+                "title": "Și ce rol aveți acolo?",
+                "description": "De aici alegem pentru cine construim primul coworker."
+            },
+            "name": {
+                "title": "Ultima întrebare: prenumele dumneavoastră?",
+                "description": "Ca să nu vorbim cu un spațiu de lucru."
+            }
+        },
+        "progress": "Întrebarea {current} din {total}",
+        "website": {
+            "label": "Site-ul companiei",
+            "placeholder": "acme.com",
+            "none": "Nu am un site"
+        },
+        "industry": {
+            "placeholder": "Domeniul dumneavoastră"
+        },
+        "industries": {
+            "agencies": "Agenții",
+            "ecommerce": "E-commerce",
+            "saas": "SaaS",
+            "sales": "Vânzări",
+            "recruiting": "Recrutare",
+            "real-estate": "Imobiliare",
+            "legal": "Juridic și conformitate",
+            "creators": "Creatori de conținut",
+            "productivity": "Productivitate",
+            "other": "Altul"
+        },
+        "role": {
+            "placeholder": "Director de creștere"
+        },
+        "name": {
+            "placeholder": "Andrei"
+        },
+        "back": "Înapoi",
+        "next": "Înainte",
+        "continue": "Continuați",
+        "saveFailed": "Nu am putut salva. Încercați din nou."
+    },
+    "setup": {
+        "starting": {
+            "title": "Pregătim spațiul de lucru",
+            "body": "Îl trezim pe Chief of Staff…"
+        },
+        "failed": {
+            "title": "Operațiunea nu a reușit",
+            "body": "Nu s-a pierdut nimic. Încercați din nou peste câteva momente."
+        },
+        "blocked": {
+            "title": "Acest spațiu de lucru nu poate porni aici",
+            "body": "Finalizați configurarea pe {host}."
+        },
+        "tryAgain": "Încercați din nou"
+    },
+    "waitlist": {
+        "title": "Momentan suntem la capacitate maximă",
+        "body": "Toate mașinile sunt ocupate. Sunteți pe lista de așteptare: răspunsurile dumneavoastră sunt salvate, iar accesul se deschide singur imediat ce se eliberează una."
+    },
+    "noPlan": {
+        "title": "Acest spațiu de lucru este în pauză",
+        "body": "Schimbați spațiul de lucru sau contul din meniurile de mai sus."
+    },
+    "update": {
+        "title": "Actualizare necesară",
+        "body": "Această versiune nu mai este acceptată."
+    }
+}

@@ -1,0 +1,1960 @@
+{
+    "hub": {
+        "title": "Rerun vs Zapier, n8n, Lindy, Claude și altele: comparații",
+        "headline": "Rerun vs instrumentele pe care le cunoașteți deja.",
+        "description": "Cum se compară Rerun cu Zapier, Make, n8n, Lindy, Manus, Claude Cowork și alte șapte: ușurință, lucru în echipă, flexibilitate și cost, alăturate.",
+        "eyebrow": "Comparații",
+        "faqLabel": "Întrebări frecvente",
+        "faqTitle": "Cum alegeți între Rerun și celelalte.",
+        "faq": {
+            "1": {
+                "question": "Pentru ce este Rerun o alternativă?",
+                "answer": "Rerun înlocuiește instrumentele de flux de lucru precum Zapier, Make și n8n pentru sarcinile care cer discernământ, platformele de agenți taxate pe credite precum Lindy, Twin sau Dust și agenții auto-găzduiți precum OpenClaw sau Hermes Agent pentru echipele care nu vor să administreze un server. Fiecare agent trăiește pe mașina privată a spațiului de lucru și lucrează non-stop."
+            },
+            "2": {
+                "question": "Rerun este un instrument de automatizare sau o platformă de agenți AI?",
+                "answer": "O platformă de agenți AI. Descrieți o sarcină în cuvinte simple, vă conectați aplicațiile, iar agentul planifică pașii, ține minte ce a învățat și vă întreabă înainte de orice acțiune riscantă. Nu trebuie să construiți nicio diagramă."
+            },
+            "3": {
+                "question": "Pot folosi Rerun alături de instrumentele pe care le am deja?",
+                "answer": "Da. Majoritatea echipelor își păstrează automatizările simple și instrumentele pentru dezvoltatori și îi încredințează lui Rerun munca recurentă care se tot strică sau care cere pe cineva care să gândească."
+            },
+            "4": {
+                "question": "Cât costă Rerun în comparație cu aceste instrumente?",
+                "answer": "Un singur plan de la {price} pe lună, cu o mașină privată securizată, agenți și credit de model nelimitate și o perioadă de probă gratuită de 5 zile. Rerun nu facturează niciodată per sarcină, per credit sau per execuție, iar agenții pot rula pe planul ChatGPT sau Claude pe care îl plătiți deja."
+            }
+        }
+    },
+    "breadcrumb": {
+        "aria": "Fir de navigare",
+        "home": "Acasă",
+        "compare": "Comparații"
+    },
+    "vs": "Rerun vs {competitor}",
+    "actions": {
+        "trial": "Începeți proba gratuită",
+        "browse": "Vedeți agenții gata făcuți"
+    },
+    "card": {
+        "cta": "Citiți comparația"
+    },
+    "page": {
+        "reviewed": "Verificat ultima dată în <time>{date}</time>, pe baza prețurilor și a documentației publice ale fiecărui produs.",
+        "sideBySide": {
+            "badge": "Alăturat",
+            "title": "Rerun vs {competitor} dintr-o privire."
+        },
+        "switching": {
+            "badge": "Trecerea",
+            "title": "Treceți de la {competitor} în trei pași.",
+            "subtitle": "Fără proiect de migrare. Începeți cu sarcina care vă costă cel mai mult și lăsați rezultatele să vorbească."
+        },
+        "pricing": {
+            "badge": "Prețuri",
+            "title": "Ce plătiți de fapt."
+        },
+        "furtherReading": {
+            "label": "Mai multe lecturi",
+            "title": "Mai multe despre {competitor} și alternativele sale."
+        },
+        "others": {
+            "label": "Alte comparații",
+            "title": "Cântăriți altă variantă?"
+        },
+        "faq": {
+            "label": "Întrebări frecvente",
+            "title": "Rerun vs {competitor}, întrebările dumneavoastră."
+        }
+    },
+    "verdict": {
+        "shortAnswer": "Pe scurt",
+        "chooseThem": "Alegeți {competitor} dacă",
+        "chooseRerun": "Alegeți Rerun dacă"
+    },
+    "grid": {
+        "rerunSubtitle": "Echipa dumneavoastră AI",
+        "caption": "{competitor} vs Rerun, comparate după {criteria}"
+    },
+    "differences": {
+        "badge": "Diferențe esențiale",
+        "title": "Unde se despart Rerun și {competitor}.",
+        "subtitle": "Patru diferențe care vă schimbă munca de zi cu zi, arătate în produsul real.",
+        "cta": {
+            "connect": "Conectați-vă instrumentele",
+            "approvals": "Configurați aprobările",
+            "memory": "Vedeți cum învață",
+            "triggers": "Automatizați o sarcină",
+            "computer": "Dați-i o mașină"
+        }
+    },
+    "families": {
+        "assistant": {
+            "badge": "Asistenți AI",
+            "title": "Asistenți AI care preiau sarcini",
+            "subtitle": "Asistenți care acum execută sarcini singuri. Rerun adaugă o echipă de agenți, orice model și o mașină mereu pornită."
+        },
+        "developer-agent": {
+            "badge": "Open source",
+            "title": "Agenți open source",
+            "subtitle": "Gratuiți și deschiși, dar îi instalați, îi găzduiți și îi securizați singur. Agenții Rerun rulează pe o mașină privată securizată, configurată din browser."
+        },
+        "automation": {
+            "badge": "Automatizare",
+            "title": "Instrumente de automatizare a fluxurilor",
+            "subtitle": "Proiectați fiecare pas, iar fluxul face exact atât. Agenții Rerun primesc obiectivul și găsesc singuri pașii."
+        },
+        "agent-platform": {
+            "badge": "Platforme de agenți",
+            "title": "Platforme de agenți AI",
+            "subtitle": "Agenți găzduiți cărora le explicați sarcina în cuvinte simple, ca la Rerun. Diferența ține de modul de facturare, de AI-ul care îi rulează și de ce au la dispoziție."
+        }
+    },
+    "criteria": {
+        "easeOfUse": "Ușurință în utilizare",
+        "getTheJobDone": "Duce treaba la capăt",
+        "agentTeamwork": "Echipa de agenți",
+        "collaboration": "Colaborare",
+        "business": "Afaceri",
+        "flexibility": "Flexibilitate",
+        "pricing": "Prețuri"
+    },
+    "competitors": {
+        "claude-cowork": {
+            "subtitle": "Agentul Claude pentru sarcini, acum integrat în Claude",
+            "pitch": "Claude preia sarcinile pe care i le dați, pe modelele Claude. Rerun vă rulează munca recurentă cu o echipă de agenți, pe orice model, inclusiv planul Claude.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Explicați singur fiecare sarcină și programul ei.",
+                    "rerun": "Instalați un agent pentru fiecare sarcină și lucrează singur din prima zi."
+                },
+                "getTheJobDone": {
+                    "them": "O sarcină care are nevoie de un dosar sau de o aplicație de pe computer rulează doar cât acesta e pornit.",
+                    "rerun": "Lucrează și când lipsiți: Autopilot le răspunde agenților după regulile dumneavoastră."
+                },
+                "agentTeamwork": {
+                    "them": "Un singur asistent preia toate sarcinile.",
+                    "rerun": "O echipă de specialiști care comunică între ei, fiecare sarcină ajungând la cel potrivit."
+                },
+                "collaboration": {
+                    "them": "Fiecare coleg lucrează cu propriul Claude, de la 20 $ per loc.",
+                    "rerun": "Invitați toată echipa fără cost suplimentar: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Un asistent general pentru orice, de la cod la prezentări.",
+                    "rerun": "Gândit pentru afaceri: {templates}+ agenți pentru vânzări, inbox, facturi și raportare, plus experți care îi construiesc pe ai dumneavoastră."
+                },
+                "flexibility": {
+                    "them": "Doar modele Claude.",
+                    "rerun": "Orice model pentru fiecare agent, inclusiv planul Claude."
+                },
+                "pricing": {
+                    "them": "Un plan per persoană: 20 $ pe Pro, 25 $ per loc pe Team, fiecare cu limite de utilizare.",
+                    "rerun": "{price} pe lună pentru agenți nelimitați și o mașină securizată, iar aceștia pot rula pe planul Claude."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Alegerea modelului",
+                    "them": "Doar modele Claude.",
+                    "rerun": "Claude pe planul Claude pe care îl aveți deja, sau GPT, Gemini și altele, alese pentru fiecare agent."
+                },
+                "2": {
+                    "label": "Munca programată",
+                    "them": "Sarcinile programate rulează în cloud pe orice plan plătit, cel mult o dată pe oră. Una care are nevoie de un dosar sau de o aplicație de pe computer rulează doar acolo, cât acesta e pornit.",
+                    "rerun": "Agenții rulează pe propria mașină mereu pornită, la minut, acolo unde se află fișierele și bazele lor de date."
+                },
+                "3": {
+                    "label": "O echipă de agenți",
+                    "them": "Propriul Claude, organizat în proiecte cu fișiere, instrucțiuni și memorie proprii.",
+                    "rerun": "Mai mulți agenți, fiecare cu sarcinile lui. Spuneți-i lui Rerun ce aveți în minte și el dă fiecare sarcină celui potrivit."
+                },
+                "4": {
+                    "label": "Lucrul în aplicații",
+                    "them": "Conectorii, skill-urile și proiectele se preiau din chat, iar Claude scrie Docs și Slides direct în conversație.",
+                    "rerun": "Agenții ajung la {connectors}+ aplicații și la orice server MCP și lucrează pe o mașină unde rulează scripturi, controlează un browser și folosesc o aplicație pe ecran ca un om."
+                },
+                "5": {
+                    "label": "Preț",
+                    "them": "Inclus în planurile Claude: Pro 20 $ pe lună (17 $ la plata anuală), Max de la 100 $, Team 25 $ per loc (20 $ anual, minimum două locuri), fiecare cu limite de utilizare.",
+                    "rerun": "{price} pe lună pentru agenți nelimitați, comuni întregii echipe, care pot rula pe un plan Claude pe care îl plătiți deja."
+                }
+            }
+        },
+        "manus": {
+            "subtitle": "Agent AI general cu propriul computer",
+            "pitch": "Manus livrează cercetări, prezentări și site-uri punctuale, facturate în credite. Rerun vă rulează munca recurentă în fiecare zi, la un preț fix.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Descrieți fiecare sarcină și fiecare încercare consumă credite.",
+                    "rerun": "Instalați un agent gata făcut și conectați-vă aplicațiile din browser."
+                },
+                "getTheJobDone": {
+                    "them": "20 de sarcini programate și 20 simultan, pe orice plan individual.",
+                    "rerun": "Câte programări și webhookuri cere munca, iar Autopilot răspunde cât lipsiți."
+                },
+                "agentTeamwork": {
+                    "them": "Un singur agent general, cu Wide Research pentru munca în paralel.",
+                    "rerun": "O echipă de specialiști care comunică între ei, fiecare sarcină ajungând la cel potrivit."
+                },
+                "collaboration": {
+                    "them": "20 $ per loc, iar fiecare membru își rulează propriile sarcini din creditele comune.",
+                    "rerun": "Invitați toată echipa fără cost suplimentar: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Un agent general pentru cercetare, prezentări și site-uri web.",
+                    "rerun": "Gândit pentru afaceri: {templates}+ agenți pentru vânzări, inbox, facturi și raportare, plus experți care îi construiesc pe ai dumneavoastră."
+                },
+                "flexibility": {
+                    "them": "Conectori predefiniți și fiecare sarcină facturată în credite.",
+                    "rerun": "Propriul plan ChatGPT sau Claude, {connectors}+ aplicații și orice server MCP."
+                },
+                "pricing": {
+                    "them": "Fiecare sarcină consumă credite: 20 $ aduc 4.000 pe lună, plus 300 pe zi.",
+                    "rerun": "{price} pe lună, rulări fără număr: o mașină securizată, agenți și credit de model nelimitate."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Cum se facturează utilizarea",
+                    "them": "Fiecare sarcină consumă credite: 20 $ pe lună aduc 4.000, plus 300 reînnoite zilnic.",
+                    "rerun": "Rerun nu numără niciodată sarcinile: {price} pe lună, fix."
+                },
+                "2": {
+                    "label": "Munca recurentă",
+                    "them": "20 de sarcini programate și 20 rulând simultan, la fel pe planurile de 20 $, 40 $ și 200 $.",
+                    "rerun": "Câte programări și webhookuri cere munca, la minut, toate într-o singură listă de Rutine."
+                },
+                "3": {
+                    "label": "O echipă de agenți",
+                    "them": "Un singur agent care vă preia sarcinile, până la 20 simultan.",
+                    "rerun": "Mai mulți agenți, fiecare cu sarcinile lui. Spuneți-i lui Rerun ce aveți în minte și el dă fiecare sarcină celui potrivit."
+                },
+                "4": {
+                    "label": "Ce se păstrează",
+                    "them": "O programare poate rula în aceeași sarcină și îi poate refolosi fișierele și rezultatele, iar un Project partajează fișiere, skill-uri și conectori.",
+                    "rerun": "Fiecare agent își păstrează memoria, skill-urile, fișierele și propria bază de date, iar toți agenții citesc un singur creier al companiei: oferta, prețurile și tonul dumneavoastră."
+                },
+                "5": {
+                    "label": "Echipa dumneavoastră",
+                    "them": "Planuri de echipă de la 20 $ per loc pe lună, 4.000 de credite per loc, puse în comun.",
+                    "rerun": "Invitați echipa în același spațiu de lucru fără cost suplimentar: toată lumea vede agenții și le răspunde."
+                }
+            }
+        },
+        "grok-bot": {
+            "subtitle": "Agenți mereu activi de la xAI",
+            "pitch": "Grok Bot vine inclus în planurile SuperGrok și Cursor, în beta. Rerun este un plan separat, cu agenți gata de instalat pe modelul ales de dumneavoastră.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Explicați sarcina fiecărui Bot sau îi arătați o dată un flux de lucru.",
+                    "rerun": "{templates}+ agenți gata făcuți, sau un expert îl construiește pe al dumneavoastră."
+                },
+                "getTheJobDone": {
+                    "them": "Boții lucrează non-stop pe un computer din cloud și revin când au nevoie de o aprobare.",
+                    "rerun": "Lucrează și când lipsiți: Autopilot le răspunde agenților după regulile dumneavoastră."
+                },
+                "agentTeamwork": {
+                    "them": "Boții își trimit mesaje, iar un Bot de tip chief of staff supraveghează specialiștii.",
+                    "rerun": "Agenții comunică între ei și își transmit munca: agentul de inbox îi dă vânzărilor un lead nou."
+                },
+                "collaboration": {
+                    "them": "Legat de contul SuperGrok sau Cursor, pe desktop și iOS.",
+                    "rerun": "Invitați toată echipa pe același panou, în orice browser."
+                },
+                "business": {
+                    "them": "Un asistent general în Grok și Cursor.",
+                    "rerun": "Gândit pentru afaceri: {templates}+ agenți pentru vânzări, inbox, facturi și raportare, plus experți care îi construiesc pe ai dumneavoastră."
+                },
+                "flexibility": {
+                    "them": "Doar modele xAI, iar boții trăiesc în aplicațiile Grok și Cursor.",
+                    "rerun": "Claude, GPT, Gemini sau Grok pentru fiecare agent, plus {connectors}+ aplicații."
+                },
+                "pricing": {
+                    "them": "Doar cu un plan SuperGrok sau Cursor, încă în beta, cu propriul volum de utilizare.",
+                    "rerun": "Un plan separat: {price} pe lună cu o mașină securizată, 5 zile gratuit."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Cum îl obțineți",
+                    "them": "Inclus, în beta, în orice plan SuperGrok și în Cursor Pro, Pro+, Ultra și Teams. Enterprise este încă pe lista de așteptare.",
+                    "rerun": "Un plan separat: {price} pe lună, cu o perioadă de probă gratuită de 5 zile."
+                },
+                "2": {
+                    "label": "Unde îl folosiți",
+                    "them": "Aplicația desktop și iOS.",
+                    "rerun": "Orice browser, pe un panou live partajat de toată echipa."
+                },
+                "3": {
+                    "label": "Alegerea modelului",
+                    "them": "Doar modelele xAI, cu un volum de utilizare separat de planul Grok sau Cursor.",
+                    "rerun": "La alegere, pentru fiecare agent: modelul Rerun inclus în plan, abonamentul ChatGPT sau Claude ori propria cheie."
+                },
+                "4": {
+                    "label": "În absența dumneavoastră",
+                    "them": "Boții vă contactează când ceva necesită aprobarea dumneavoastră.",
+                    "rerun": "Cu Autopilot activat, Rerun răspunde agenților după regulile stabilite de dumneavoastră, niciodată pentru cheltuieli sau ștergeri, și vă pregătește un rezumat pentru când reveniți."
+                },
+                "5": {
+                    "label": "Acces la instrumente",
+                    "them": "Boții se conectează la aplicațiile dumneavoastră și folosesc site-urile fără API sau MCP, așa cum ar face o persoană.",
+                    "rerun": "{connectors}+ aplicații prin API-urile lor, plus un browser și un desktop pentru site-urile care nu au."
+                },
+                "6": {
+                    "label": "Agenți gata făcuți",
+                    "them": "Instruiți fiecare Bot în chat sau îi arătați o dată un flux de lucru.",
+                    "rerun": "{templates}+ agenți gata făcuți de instalat sau unul construit pentru dumneavoastră de un expert."
+                }
+            }
+        },
+        "paperclip": {
+            "subtitle": "Organigramă open-source pentru agenți AI",
+            "pitch": "Paperclip le oferă agenților pe care îi rulați deja o organigramă, bugete și puncte de aprobare, pe un server găzduit de dumneavoastră. Rerun vă oferă agenții înșiși, care rulează deja pe o mașină întreținută de noi.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Se instalează cu o singură comandă, apoi instalați Node 24 și un agent de programare pe aceeași mașină înainte ca primul agent angajat să lucreze.",
+                    "rerun": "Nimic de instalat: alegeți un agent gata făcut, conectați Gmail cu un clic și se apucă de treabă."
+                },
+                "getTheJobDone": {
+                    "them": "Agenții rulează acolo unde l-ați instalat, deci acea mașină trebuie să rămână pornită, actualizată și salvată.",
+                    "rerun": "Lucrează și în absența dumneavoastră: Autopilot răspunde agenților după regulile pe care le-ați stabilit."
+                },
+                "agentTeamwork": {
+                    "them": "O organigramă reală, cu delegare, după ce furnizați un mediu de execuție pentru fiecare rol.",
+                    "rerun": "O echipă de specialiști care comunică între ei, fiecare sarcină ajungând la cel potrivit."
+                },
+                "collaboration": {
+                    "them": "Colegii au nevoie de modul autentificat și de un server accesibil pentru ei, în LAN, prin VPN sau pe internetul public.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Echipele din catalog sunt pentru conducere, inginerie, design și conținut, construite în jurul agenților de programare.",
+                    "rerun": "Gândit pentru afaceri: {templates}+ agenți pentru vânzări, e-mail, facturi și rapoarte, plus experți care îi construiesc pe ai dumneavoastră."
+                },
+                "flexibility": {
+                    "them": "Orice cadru de rulare și orice model, inclusiv contul Claude sau ChatGPT, fiecare instalat pe server.",
+                    "rerun": "Orice model pentru fiecare agent sau abonamentul ChatGPT ori Claude, plus {connectors}+ aplicații conectate din browser."
+                },
+                "pricing": {
+                    "them": "Gratuit și sub licență MIT, apoi factura pentru modele, serverul și întreținerea: propriul ghid de pornire estimează între 20 și 100 $ pe lună pentru o companie activă.",
+                    "rerun": "{price} pe lună: o mașină securizată, agenți nelimitați și credit pentru modele incluse."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Agentul propriu-zis",
+                    "them": "Paperclip este managerul, nu executantul: pentru fiecare rol instalați pe server un cadru de rulare, Claude Code, Codex sau Cursor, și îi dați o cheie sau un cont.",
+                    "rerun": "Agentul vine odată cu produsul. Îl creați în browser și îi alegeți modelul sau îl conectați la abonamentul Claude ori ChatGPT pe care îl plătiți deja."
+                },
+                "2": {
+                    "label": "Unde rulează",
+                    "them": "Pe mașina pe care l-ați instalat. Ca să rulați agenți în altă parte, trebuie să aduceți și să plătiți un furnizor de sandbox: E2B, Modal, Daytona, Cloudflare sau propriul Kubernetes.",
+                    "rerun": "O mașină virtuală privată pentru fiecare spațiu de lucru, ținută pornită și actualizată pentru dumneavoastră, cu browser, terminal și baze de date proprii."
+                },
+                "3": {
+                    "label": "Primii pași",
+                    "them": "O companie goală: angajați un CEO, aprobați strategia pe care o scrie, iar sarcinile pe care le creează ajung pe panou. Echipele gata făcute sunt pentru conducere, inginerie, design și conținut.",
+                    "rerun": "{templates}+ agenți gata făcuți pentru vânzări, e-mail, facturi și rapoarte sau un expert vi-l construiește pe al dumneavoastră și vi-l predă."
+                },
+                "4": {
+                    "label": "Echipa dumneavoastră",
+                    "them": "Pentru mai mulți utilizatori, instanța trebuie trecută în modul autentificat și pusă undeva unde colegii pot ajunge: în LAN, prin VPN sau pe internetul public.",
+                    "rerun": "Invitați un coleg prin e-mail. Deschide același panou în browser și poate răspunde oricărui agent care pune o întrebare."
+                },
+                "5": {
+                    "label": "Conectarea aplicațiilor",
+                    "them": "62 de conectori, iar unii se opresc intenționat la jumătate: conectorul lor Gmail citește și creează ciorne, trimiterea e dezactivată, iar o persoană trimite ciorna din Gmail.",
+                    "rerun": "O singură conectare Google și agentul citește, etichetează, răspunde și trimite. Celelalte {connectors}+ aplicații se adaugă din același ecran, prin conectare, cu o cheie sau prin orice server MCP."
+                },
+                "6": {
+                    "label": "Ce plătiți",
+                    "them": "Software-ul este gratuit. Plătiți apelurile către modele, iar propriul ghid de pornire estimează între 20 și 100 $ pe lună pentru o companie activă, plus serverul, baza de date și o versiune nouă de aplicat aproape în fiecare săptămână.",
+                    "rerun": "{price} pe lună, totul inclus: mașina, agenți nelimitați, credit pentru modele și toată echipa, iar rulările nu se contorizează niciodată."
+                }
+            }
+        },
+        "hermes": {
+            "subtitle": "Agent open-source care se autoperfecționează",
+            "pitch": "Hermes este un singur agent pe care îl instalați și îl rulați sau îl găzduiți pe Hermes Cloud, plătit pe zi. Rerun vă oferă o echipă de agenți care deja fac treaba, pe o singură mașină inclusă în plan.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "O aplicație desktop sau o instalare în terminal, apoi conectați singur fiecare instrument și canal.",
+                    "rerun": "Nimic de instalat: alegeți un agent gata făcut, conectați Gmail cu un clic și se apucă de treabă."
+                },
+                "getTheJobDone": {
+                    "them": "Găzduit de dumneavoastră, rulează cât timp mașina rămâne pornită; pe Hermes Cloud, o instanță per agent rămâne activă, facturată pe zi.",
+                    "rerun": "Rulează 24/7 pe o mașină întreținută de noi, iar Autopilot îi răspunde în absența dumneavoastră."
+                },
+                "agentTeamwork": {
+                    "them": "Un singur agent care își pornește propriii subagenți.",
+                    "rerun": "Agenții comunică între ei și își transmit sarcinile: agentul de e-mail predă un client potențial nou agentului de vânzări."
+                },
+                "collaboration": {
+                    "them": "Un agent per persoană, accesat din Telegram, Discord, Slack sau e-mail.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Un agent generalist: nu cunoaște din start nicio activitate de business.",
+                    "rerun": "Gândit pentru afaceri: {templates}+ agenți pentru vânzări, e-mail, facturi și rapoarte, plus experți care îi construiesc pe ai dumneavoastră."
+                },
+                "flexibility": {
+                    "them": "Orice model, orice server MCP și cinci sandbox-uri, după ce le configurați.",
+                    "rerun": "Orice model sau abonamentul ChatGPT ori Claude, plus {connectors}+ aplicații de business din browser."
+                },
+                "pricing": {
+                    "them": "Gratuit dacă îl găzduiți singur; pe Hermes Cloud instanța se facturează pe zi, iar inferența și instrumentele se plătesc separat.",
+                    "rerun": "{price} pe lună: o mașină securizată, agenți nelimitați și credit pentru modele incluse."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Unde rulează",
+                    "them": "Pe computerul sau serverul dumneavoastră, pe unul din cinci backend-uri la alegere, ori pe Hermes Cloud, unde fiecare agent primește propria instanță dedicată.",
+                    "rerun": "O mașină privată per spațiu de lucru rulează toți agenții și este inclusă în plan."
+                },
+                "2": {
+                    "label": "Preț",
+                    "them": "Gratuit dacă îl găzduiți singur. Hermes Cloud cere 2 $ credit înainte de implementare, apoi facturează instanța pe zi, la secundă, cu inferența și instrumentele separat. Planurile Nous Portal costă 20, 100 sau 200 $ pe lună în credit.",
+                    "rerun": "{price} pe lună pentru o mașină securizată, agenți nelimitați și credit pentru modele."
+                },
+                "3": {
+                    "label": "Conectarea aplicațiilor",
+                    "them": "Orice server MCP, configurat și filtrat de dumneavoastră.",
+                    "rerun": "{connectors}+ aplicații cu conectare ghidată, plus orice server MCP."
+                },
+                "4": {
+                    "label": "Unde îl vedeți lucrând",
+                    "them": "Telegram, Discord, Slack, WhatsApp, Signal, e-mail sau CLI.",
+                    "rerun": "Un panou în browser unde apare fiecare rulare, apel de instrument și amintire nouă, iar orice coleg poate răspunde agentului."
+                },
+                "5": {
+                    "label": "Punctul de plecare",
+                    "them": "Un agent gol care își scrie singur skill-urile pe parcurs.",
+                    "rerun": "{templates}+ agenți gata făcuți de instalat sau unul construit pentru dumneavoastră de un expert."
+                }
+            }
+        },
+        "openclaw": {
+            "subtitle": "Asistent AI personal open-source",
+            "pitch": "OpenClaw este un asistent pe care îl instalați, îl găzduiți și îl securizați singur, iar fundația din spatele lui nu vinde nimic. Agenții Rerun fac aceleași sarcini de pe o mașină izolată, administrată de noi.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Îl instalați, țineți o mașină pornită și configurați modelul și canalele.",
+                    "rerun": "Nimic de instalat: alegeți un agent gata făcut, conectați Gmail cu un clic și se apucă de treabă."
+                },
+                "getTheJobDone": {
+                    "them": "Se oprește odată cu computerul, dacă nu rulați un gateway pe un server.",
+                    "rerun": "Rulează 24/7 pe propria mașină izolată, iar Autopilot îi răspunde în absența dumneavoastră."
+                },
+                "agentTeamwork": {
+                    "them": "Implicit, un singur asistent personal; un gateway partajat reunește mai multe persoane și sesiuni.",
+                    "rerun": "Agenții comunică între ei și își transmit sarcinile: agentul de e-mail predă un client potențial nou agentului de vânzări."
+                },
+                "collaboration": {
+                    "them": "Echipa împarte un gateway găzduit de cineva, iar acel gateway este un singur domeniu de încredere.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Un asistent personal pentru orice, care nu e construit pentru activități de business.",
+                    "rerun": "Gândit pentru afaceri: {templates}+ agenți pentru vânzări, e-mail, facturi și rapoarte, plus experți care îi construiesc pe ai dumneavoastră."
+                },
+                "flexibility": {
+                    "them": "Foarte deschis, inclusiv cu modele locale, dar fiecare skill și plugin trebuie configurat de dumneavoastră.",
+                    "rerun": "Abonamentul ChatGPT sau Claude ori orice model, plus {connectors}+ aplicații de business din browser."
+                },
+                "pricing": {
+                    "them": "Gratuit, dar îl securizați singur: izolarea și aprobarea comenzilor sunt dezactivate implicit.",
+                    "rerun": "{price} pe lună: o mașină securizată, agenți nelimitați și credit pentru modele incluse."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Unde rulează",
+                    "them": "Pe o mașină pe care o țineți pornită, computerul dumneavoastră sau un server. Fundația „nu vinde nimic: niciun plan plătit, niciun serviciu găzduit, niciun token”.",
+                    "rerun": "Pe o mașină privată și izolată în cloud, ținută pornită și actualizată pentru dumneavoastră."
+                },
+                "2": {
+                    "label": "Izolare",
+                    "them": "Izolarea și aprobarea comenzilor sunt incluse, dar dezactivate implicit, așa că, până îl securizați, instrumentele sale ajung la fișierele și terminalul mașinii pe care rulează.",
+                    "rerun": "Fiecare spațiu de lucru are propria mașină virtuală, separată de laptopul dumneavoastră și de ceilalți clienți."
+                },
+                "3": {
+                    "label": "Întreținere",
+                    "them": "Actualizările, disponibilitatea și alertele de securitate sunt treaba dumneavoastră, cu o comandă de audit care detectează abaterile.",
+                    "rerun": "Nimic de corectat, de actualizat sau de ținut pornit."
+                },
+                "4": {
+                    "label": "Echipa dumneavoastră",
+                    "them": "Personal, implicit. O echipă împarte un gateway găzduit de cineva, iar un gateway e un singur domeniu de încredere: cei care nu ar trebui să-și acorde încredere au nevoie fiecare de unul.",
+                    "rerun": "Un spațiu de lucru în browser: invitați colegi fără costuri suplimentare, partajați agenți, răspundeți la întrebările lor."
+                },
+                "5": {
+                    "label": "Aplicații",
+                    "them": "Skill-uri și pluginuri pe care le instalați și le configurați.",
+                    "rerun": "{connectors}+ aplicații din browser, plus orice server MCP."
+                }
+            }
+        },
+        "zapier": {
+            "subtitle": "Automatizare între aplicații",
+            "pitch": "Un Zap mută date între aplicații. Un agent Rerun sortează e-mailurile, răspunde clientului potențial și urmărește plata facturii.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Alegeți declanșatorul, apoi fiecare acțiune și maparea câmpurilor, sau lăsați Copilot să le schițeze, iar apoi le întrețineți.",
+                    "rerun": "Descrieți sarcina într-o propoziție și conectați aplicațiile. Niciun flux de construit."
+                },
+                "getTheJobDone": {
+                    "them": "Rulează aceiași pași: un nou format de e-mail sau un câmp redenumit cere o altă ramură.",
+                    "rerun": "Gestionează cazurile neprevăzute, întreabă când nu e sigur și raportează ce a făcut."
+                },
+                "agentTeamwork": {
+                    "them": "Zap-urile nu comunică între ele: le legați prin Tables sau sub-Zap-uri.",
+                    "rerun": "Agenții comunică între ei din proprie inițiativă și împart o bază de date. Nimic de conectat."
+                },
+                "collaboration": {
+                    "them": "Zap-urile partajate încep cu planul Team, 69 $ pe lună pentru 2.000 de sarcini.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Mută date între aplicații; ce faceți cu ele depinde de Zap-ul pe care îl desenați.",
+                    "rerun": "Agenți construiți pentru activități de business: {templates}+ pentru vânzări, e-mail, facturi și rapoarte, care învață din fiecare corectură."
+                },
+                "flexibility": {
+                    "them": "Peste 10.000 de aplicații, iar fiecare caz nou cere o ramură proprie.",
+                    "rerun": "Gestionează cazuri noi, rulează scripturi și un browser pe propria mașină, cu orice model."
+                },
+                "pricing": {
+                    "them": "Facturat per sarcină: 750 pe lună pentru 19,99 $, cu apelurile AI, de cod și MCP din același buget.",
+                    "rerun": "{price} pe lună, rulări necontorizate: o mașină securizată, agenți nelimitați și credit pentru modele."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Configurarea",
+                    "them": "Alegeți un declanșator, apoi adăugați și mapați fiecare pas. Copilot poate schița Zap-ul, iar după aceea întrețineți fiecare pas.",
+                    "rerun": "Descrieți sarcina într-o propoziție, de exemplu „sortează e-mailurile în fiecare dimineață”. Agentul planifică singur pașii."
+                },
+                "2": {
+                    "label": "Un caz pe care nu l-a mai întâlnit",
+                    "them": "Zap-ul rulează aceiași pași de fiecare dată, așa că un nou tip de e-mail sau de înregistrare cere o altă ramură sau un alt filtru. Un Zapier Agent decide singur, în limita celor 40 de activități permise per rulare.",
+                    "rerun": "Agentul citește fiecare caz, decide de ce are nevoie și vă întreabă când nu este sigur."
+                },
+                "3": {
+                    "label": "Fișiere, cod, un browser",
+                    "them": "Codul rulează ca pas în Zap: 30 de secunde incluse per pas pe Pro, apoi o sarcină pentru fiecare bloc suplimentar de 30 de secunde. Nicio mașină nu păstrează fișiere sau un browser între rulări.",
+                    "rerun": "Mașina privată a spațiului de lucru: agenții scriu fișiere, rulează scripturi, controlează un browser și păstrează acolo baze de date între rulări."
+                },
+                "4": {
+                    "label": "Ce reține",
+                    "them": "Fiecare rulare pornește de la zero. Ce trebuie păstrat merge într-un Table sau un pas de stocare construit de dumneavoastră.",
+                    "rerun": "Notează ce ați corectat și își păstrează fișierele și tabelele, așa că rularea 50 știe ce a învățat rularea 1."
+                },
+                "5": {
+                    "label": "AI-ul din spate",
+                    "them": "Pașii AI se facturează în sarcini, după nivelul modelului, iar chiar exemplul Zapier socotește un apel de instrument MCP la 2 sarcini.",
+                    "rerun": "Rulați pe modelul Rerun inclus în plan, conectați-vă cu abonamentul ChatGPT sau Claude pe care îl plătiți deja ori folosiți o cheie API."
+                },
+                "6": {
+                    "label": "În absența dumneavoastră",
+                    "them": "Un pas Human in the Loop pune Zap-ul pe pauză până când răspunde un evaluator sau expiră timpul.",
+                    "rerun": "Cu Autopilot activat, Rerun răspunde agenților după regulile stabilite de dumneavoastră, niciodată pentru cheltuieli sau ștergeri, și vă pregătește un rezumat pentru când reveniți."
+                },
+                "7": {
+                    "label": "Cât costă utilizarea",
+                    "them": "Fiecare pas de acțiune este o sarcină: 750 pe lună pentru 19,99 $, cu plata anuală. Zapier Agents se facturează separat, în activități, 1.500 pe lună pe Pro, iar o rulare se oprește la 40 și vă întreabă.",
+                    "rerun": "{price} pe lună pentru agenți nelimitați. Rerun nu contorizează nici rulările, nici pașii."
+                }
+            }
+        },
+        "make": {
+            "subtitle": "Scenarii vizuale de automatizare",
+            "pitch": "Un scenariu Make trece datele din modul în modul. Un agent Rerun răspunde clientului potențial, urmărește plata facturii și învață din corecturile dumneavoastră.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Plasați fiecare modul pe o pânză și mapați datele dintre ele sau lăsați asistentul AI să schițeze primul scenariu.",
+                    "rerun": "Descrieți sarcina într-o propoziție și conectați aplicațiile. Niciun flux de construit."
+                },
+                "getTheJobDone": {
+                    "them": "Urmează traseele stabilite: un nou tip de date de intrare cere un alt router.",
+                    "rerun": "Gestionează cazurile neprevăzute, întreabă când nu e sigur și raportează ce a făcut."
+                },
+                "agentTeamwork": {
+                    "them": "Scenariile împart depozite de date create de dumneavoastră, iar un agent AI apelează altul doar ca instrument conectat.",
+                    "rerun": "Agenții comunică între ei din proprie inițiativă și împart o bază de date. Nimic de conectat."
+                },
+                "collaboration": {
+                    "them": "Rolurile de echipă încep cu planul Teams.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Direcționează date între aplicații; deciziile rămân în modulele pe care le plasați.",
+                    "rerun": "Agenți construiți pentru activități de business: {templates}+ pentru vânzări, e-mail, facturi și rapoarte, care învață din fiecare corectură."
+                },
+                "flexibility": {
+                    "them": "Peste 3.500 de aplicații, cu un credit per acțiune de modul.",
+                    "rerun": "Gestionează cazuri noi, rulează scripturi și un browser pe propria mașină, cu orice model."
+                },
+                "pricing": {
+                    "them": "Un credit pentru fiecare acțiune de modul, așa că buclele se adună, iar chatul agentului AI consumă și el credite.",
+                    "rerun": "{price} pe lună, rulări necontorizate: o mașină securizată, agenți nelimitați și credit pentru modele."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Configurarea",
+                    "them": "Plasați fiecare modul pe o pânză și mapați datele dintre ele sau lăsați asistentul AI să schițeze un prim scenariu, pe care îl întrețineți apoi.",
+                    "rerun": "Descrieți rezultatul dorit într-o propoziție și conectați aplicațiile. Agentul planifică singur pașii."
+                },
+                "2": {
+                    "label": "Un caz pe care nu l-a mai întâlnit",
+                    "them": "Scenariul își urmează traseele, așa că un nou tip de date de intrare cere un alt router sau filtru. Agenții AI își aleg instrumentele în timpul rulării, în interiorul scenariului construit de dumneavoastră.",
+                    "rerun": "Agentul citește fiecare intrare, decide ce are de făcut și vă întreabă când nu este sigur."
+                },
+                "3": {
+                    "label": "Fișiere, cod, un browser",
+                    "them": "Codul rulează într-un modul și nimic nu păstrează fișiere sau un browser între rulări.",
+                    "rerun": "Mașina privată a spațiului de lucru: fișiere, scripturi, un browser și baze de date, toate păstrate între rulări."
+                },
+                "4": {
+                    "label": "Ce reține",
+                    "them": "Nu se păstrează nimic dacă nu proiectați un depozit de date și nu îl citiți din nou.",
+                    "rerun": "Notează ce ați corectat și își păstrează fișierele și tabelele între rulări."
+                },
+                "5": {
+                    "label": "AI-ul din spate",
+                    "them": "AI Provider de la Make, facturat în credite care variază după tokeni, sau propria cheie OpenAI ori Anthropic pe un plan plătit, la un credit per operațiune.",
+                    "rerun": "Rulați pe modelul Rerun inclus în plan, conectați-vă cu abonamentul ChatGPT sau Claude pe care îl plătiți deja ori folosiți o cheie API."
+                },
+                "6": {
+                    "label": "Cât costă utilizarea",
+                    "them": "Implicit un credit per acțiune de modul, unele funcții facturate dinamic după tokeni, dimensiunea fișierelor sau durata rulării și 1.000 de credite pe lună în planul gratuit.",
+                    "rerun": "{price} pe lună pentru agenți nelimitați. Rerun nu contorizează nici rulările, nici pașii."
+                }
+            }
+        },
+        "n8n": {
+            "subtitle": "Automatizare de fluxuri, găzduită local sau în cloud",
+            "pitch": "n8n le oferă inginerilor fluxuri de construit și de găzduit. Rerun îi oferă echipei agenți care răspund clienților potențiali și urmăresc facturile, fără nimic de găzduit.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Legați noduri cu expresii sau cod, apoi le găzduiți ori plătiți n8n Cloud.",
+                    "rerun": "Descrieți sarcina în cuvinte simple. Nimic de conectat, găzduit sau securizat."
+                },
+                "getTheJobDone": {
+                    "them": "Urmează ramurile construite, iar nodul AI Agent decide doar în pasul său.",
+                    "rerun": "Gestionează cazuri noi, întreabă când nu e sigur, iar Autopilot îi răspunde în absența dumneavoastră."
+                },
+                "agentTeamwork": {
+                    "them": "Fluxurile comunică doar prin subfluxuri conectate de dumneavoastră.",
+                    "rerun": "Agenții comunică între ei din proprie inițiativă și împart o bază de date. Nimic de conectat."
+                },
+                "collaboration": {
+                    "them": "Utilizatori nelimitați, un proiect partajat pe Starter, trei pe Pro.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Un motor de fluxuri pentru ingineri: sarcina este graficul pe care îl desenați.",
+                    "rerun": "Agenți construiți pentru activități de business: {templates}+ pentru vânzări, e-mail, facturi și rapoarte, care învață din fiecare corectură."
+                },
+                "flexibility": {
+                    "them": "Orice API și orice cod, după ce scrieți nodurile.",
+                    "rerun": "Orice model, propriul abonament AI, {connectors}+ aplicații, scripturi și un browser."
+                },
+                "pricing": {
+                    "them": "n8n Cloud contorizează execuțiile: 2.500 pe lună pentru 20 € pe Starter.",
+                    "rerun": "{price} pe lună, rulări necontorizate: o mașină securizată, agenți nelimitați și credit pentru modele."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Configurarea",
+                    "them": "Legați noduri pe o pânză, adesea cu expresii JSON sau cod. AI Workflow Builder poate schița o primă versiune.",
+                    "rerun": "Descrieți sarcina în cuvinte simple. Agentul planifică pașii și își stabilește singur programul."
+                },
+                "2": {
+                    "label": "Găzduire",
+                    "them": "Îl găzduiți singur, cu actualizări, backupuri și disponibilitate în grija dumneavoastră, sau plătiți n8n Cloud. Planul Business se găzduiește doar de client.",
+                    "rerun": "Găzduit pentru dumneavoastră pe o mașină privată și izolată, ținută la zi."
+                },
+                "3": {
+                    "label": "Un caz pe care nu l-a mai întâlnit",
+                    "them": "Fluxul își urmează nodurile. Nodul AI Agent decide doar în pasul în care l-ați plasat.",
+                    "rerun": "Toată sarcina îi aparține agentului: citește fiecare caz, își alege instrumentele și vă întreabă când nu este sigur."
+                },
+                "4": {
+                    "label": "În absența dumneavoastră",
+                    "them": "Un pas de verificare pune fluxul pe pauză înainte de rularea instrumentului și așteaptă pe Slack, Gmail, Teams sau în chatul n8n până răspunde cineva.",
+                    "rerun": "Cu Autopilot activat, Rerun răspunde agenților după regulile stabilite de dumneavoastră, niciodată pentru cheltuieli sau ștergeri, și vă pregătește un rezumat pentru când reveniți."
+                },
+                "5": {
+                    "label": "Ce reține",
+                    "them": "Memoria e un nod pe care îl adăugați, cu o bază de date configurată de dumneavoastră.",
+                    "rerun": "Memoria, fișierele și bazele de date stau pe mașina lui, iar fiecare corectură rămâne."
+                },
+                "6": {
+                    "label": "Cât costă utilizarea",
+                    "them": "n8n Cloud contorizează execuțiile: 2.500 pe lună pentru 20 € cu plata anuală pe Starter, 10.000 pentru 50 € pe Pro. Găzduirea proprie e gratuită, serverul e al dumneavoastră.",
+                    "rerun": "{price} pe lună, cu mașina inclusă. Rerun nu contorizează nici rulările, nici pașii."
+                }
+            }
+        },
+        "lindy": {
+            "subtitle": "Asistent AI pentru echipa și instrumentele dumneavoastră",
+            "pitch": "Lindy facturează fiecare utilizator activ, apoi fiecare sarcină în credite. Rerun face aceleași sarcini la un preț fix, cu AI-ul pe care îl plătiți deja.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Construit în jurul Slack: un administrator îl conectează înainte ca cineva să înceapă.",
+                    "rerun": "Copilotul Rerun vă planifică echipa pornind de la site-ul dumneavoastră sau instalați unul dintre cei {templates}+ agenți."
+                },
+                "getTheJobDone": {
+                    "them": "Acțiunile cu impact extern așteaptă aprobarea dumneavoastră.",
+                    "rerun": "Lucrează și în absența dumneavoastră: Autopilot răspunde agenților după regulile pe care le-ați stabilit."
+                },
+                "agentTeamwork": {
+                    "them": "Un singur asistent face totul pentru toată lumea.",
+                    "rerun": "O echipă de specialiști care comunică între ei, fiecare sarcină ajungând la cel potrivit."
+                },
+                "collaboration": {
+                    "them": "Fiecare utilizator activ din spațiul de lucru se facturează, de la 49,99 $ pe lună.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Peste 40 de skill-uri integrate, aceleași pentru orice companie.",
+                    "rerun": "{templates}+ agenți pentru industria și sarcinile dumneavoastră, plus experți care vi-i construiesc."
+                },
+                "flexibility": {
+                    "them": "Peste 1.500 de integrări, iar fiecare model se facturează în credite, la 0,01 $ bucata.",
+                    "rerun": "Rulați pe propriul abonament ChatGPT sau Claude, pe propria cheie sau pe modelul Rerun inclus."
+                },
+                "pricing": {
+                    "them": "49,99 $ per utilizator activ pentru 5.000 de credite; la zero, Lindy se oprește până la ciclul următor.",
+                    "rerun": "{price} pe lună pentru agenți nelimitați și o mașină securizată. Rulările nu se contorizează niciodată."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Prețul pentru o echipă de trei",
+                    "them": "Fiecare utilizator activ se facturează, de la 49,99 $ pe lună pentru 5.000 de credite, deci aproximativ 150 $ pentru trei persoane.",
+                    "rerun": "{price} pe lună pentru toți trei, cu agenți nelimitați."
+                },
+                "2": {
+                    "label": "Cum se facturează utilizarea",
+                    "them": "Un credit costă 0,01 $ și orice sarcină consumă credite: între 2 și 250 pentru o cerere obișnuită, între 1.000 și 2.500 pentru o construcție mare. La zero, Lindy se oprește până la ciclul următor.",
+                    "rerun": "Rerun nu contorizează rulările, iar agenții pe propriul abonament AI sau propria cheie nu se opresc din lipsă de buget."
+                },
+                "3": {
+                    "label": "Propriul AI",
+                    "them": "Alegeți modelul, iar Lindy le facturează pe toate în propriile credite. Folosirea propriei chei sau a propriului abonament AI nu este documentată.",
+                    "rerun": "Rulați pe modelul Rerun inclus în plan, conectați-vă cu abonamentul ChatGPT sau Claude pe care îl plătiți deja ori folosiți o cheie API."
+                },
+                "4": {
+                    "label": "În absența dumneavoastră",
+                    "them": "Acțiunile cu impact extern așteaptă aprobarea dumneavoastră, cu o regulă de protecție per integrare în Slack.",
+                    "rerun": "Cu Autopilot activat, Rerun răspunde agenților după regulile stabilite de dumneavoastră, niciodată pentru cheltuieli sau ștergeri, și vă pregătește un rezumat pentru când reveniți."
+                },
+                "5": {
+                    "label": "Agenți gata făcuți",
+                    "them": "Peste 40 de skill-uri de bază.",
+                    "rerun": "{templates}+ agenți gata făcuți și experți care îi construiesc pe ai dumneavoastră și vi-i predau."
+                }
+            }
+        },
+        "twin": {
+            "subtitle": "Agenți AI pentru un singur operator și clienții săi",
+            "pitch": "Și Twin are preț fix, dar agentul de browser și datele despre clienți potențiali sunt în planul de 149 $, iar persoanele invitate sunt clienți, nu colegi.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Discutați cu Twin, iar el organizează munca, cu prima sarcină gata în câteva minute.",
+                    "rerun": "Copilotul Rerun vă planifică echipa pornind de la site-ul dumneavoastră sau instalați unul dintre cei {templates}+ agenți."
+                },
+                "getTheJobDone": {
+                    "them": "Ciornele așteaptă într-o coadă de verificare: nimic nu pleacă fără dumneavoastră.",
+                    "rerun": "Lucrează și în absența dumneavoastră: Autopilot răspunde agenților după regulile pe care le-ați stabilit."
+                },
+                "agentTeamwork": {
+                    "them": "Agenți nelimitați, fiecare cu sarcina lui.",
+                    "rerun": "Agenții comunică între ei și își transmit sarcinile: agentul de e-mail predă un client potențial nou agentului de vânzări."
+                },
+                "collaboration": {
+                    "them": "Fără colegi de invitat: Plus și Pro invită până la 5 clienți, fiecare cu propriul tablou de bord.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Prospectare, contactare, conținut, reclame și rapoarte, configurate din descrierea dumneavoastră.",
+                    "rerun": "{templates}+ agenți de business gata făcuți și experți care îi construiesc pe ai dumneavoastră și vi-i predau."
+                },
+                "flexibility": {
+                    "them": "Twin alege modelul și nu permite propria cheie sau propriul abonament AI.",
+                    "rerun": "Alegeți modelul: abonamentul ChatGPT sau Claude, propria cheie sau modelul Rerun inclus."
+                },
+                "pricing": {
+                    "them": "29 $ pe lună și 149 $ pentru agentul de browser și datele despre clienți potențiali.",
+                    "rerun": "{price} pe lună: o mașină securizată, agenți nelimitați și credit pentru modele incluse."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Ce include planul de bază",
+                    "them": "Cu 29 $ pe lună primiți agenți nelimitați, rulări programate, webhookuri și aplicațiile conectate. Agentul de browser, prospectarea și cercetarea aprofundată încep de la 149 $.",
+                    "rerun": "Cu {price} pe lună, fiecare agent primește din primul plan o mașină privată cu terminal, browser și un desktop pe care îl folosește ca o persoană."
+                },
+                "2": {
+                    "label": "Echipa dumneavoastră",
+                    "them": "Nimic nu se facturează per utilizator, dar nici nu puteți invita colegi: invitați până la 5 clienți, fiecare cu propriul tablou de bord.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare. Toată lumea vede agenții lucrând și orice coleg poate răspunde unuia care se oprește să întrebe."
+                },
+                "3": {
+                    "label": "Propriul AI",
+                    "them": "Twin trimite fiecare sarcină către modelul ales de el, iar niciun plan nu permite propria cheie sau propriul abonament AI.",
+                    "rerun": "Alegeți pentru fiecare agent: modelul Rerun inclus în plan, abonamentul ChatGPT sau Claude ori propria cheie."
+                },
+                "4": {
+                    "label": "Clienți potențiali",
+                    "them": "Prospectarea, îmbogățirea datelor și cartografierea afacerilor locale vin cu planul de 149 $.",
+                    "rerun": "E-mailuri verificate, numere de telefon, listări Google Maps și poziții în căutări sunt incluse în produs, iar agentul estimează costul căutării și întreabă înainte să cheltuie un cent."
+                },
+                "5": {
+                    "label": "Ce reține",
+                    "them": "Twin învață din modificările pe care le faceți ciornelor sale.",
+                    "rerun": "Memorie, skill-uri, fișiere, propria bază de date și cea a spațiului de lucru, plus un creier al companiei citit de toți agenții: oferta, prețurile și tonul dumneavoastră."
+                }
+            }
+        },
+        "dust": {
+            "subtitle": "Agenți AI pe cunoștințele companiei",
+            "pitch": "Dust răspunde din documentele companiei, cu preț per utilizator. Agenții Rerun fac munca recurentă pentru toată echipa, la un singur preț.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Construiți agenți în editorul său, iar planul cu abonare directă conectează cel mult 3 surse de date.",
+                    "rerun": "Instalați un agent gata făcut și conectați din browser oricare dintre cele {connectors}+ aplicații."
+                },
+                "getTheJobDone": {
+                    "them": "Programările și webhookurile pornesc un agent, iar un webhook se declanșează de cel mult 42 de ori pe zi.",
+                    "rerun": "Rulează 24/7 pe propria mașină, iar Autopilot îi răspunde în absența dumneavoastră."
+                },
+                "agentTeamwork": {
+                    "them": "Fluxuri cu mai mulți agenți, proiectate în editorul său.",
+                    "rerun": "Agenții comunică între ei și își transmit sarcinile: agentul de e-mail predă un client potențial nou agentului de vânzări."
+                },
+                "collaboration": {
+                    "them": "Un declanșator aparține celui care l-a creat, iar rulările lui ajung în istoricul acelei persoane.",
+                    "rerun": "Invitați toată echipa: toată lumea vede fiecare rulare și poate răspunde agentului."
+                },
+                "business": {
+                    "them": "Gândit întâi să răspundă din documentele companiei.",
+                    "rerun": "Construit ca să facă munca: {templates}+ agenți pentru vânzări, e-mail, facturi și rapoarte."
+                },
+                "flexibility": {
+                    "them": "Doar 3 conectori și 5 servere MCP la distanță pe planul cu abonare directă.",
+                    "rerun": "{connectors}+ aplicații și orice server MCP, pe propriul abonament AI dacă doriți."
+                },
+                "pricing": {
+                    "them": "Între 24 și 30 € per utilizator, cu 8.000 de credite fiecare, plus 0,01 $ per credit pentru utilizarea automată.",
+                    "rerun": "{price} pe lună pentru agenți nelimitați și o mașină securizată. Automatizările nu costă nimic în plus."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Prețul pentru o echipă de trei",
+                    "them": "24 € per utilizator pe lună cu plata anuală sau 30 € lunar: între 72 și 90 €, fără TVA.",
+                    "rerun": "{price} pe lună pentru toți trei, cu agenți nelimitați."
+                },
+                "2": {
+                    "label": "Adăugarea unui coleg",
+                    "them": "Oricine îl folosește ocupă un loc plătit, cu propria alocare de credite, iar creditele nu se reportează.",
+                    "rerun": "Locurile sunt gratuite și nelimitate: colegul care aprobă e-mailul unui agent nu costă nimic."
+                },
+                "3": {
+                    "label": "Utilizarea automată",
+                    "them": "Utilizarea pe care nu o tastează nimeni, ca un apel API sau o rulare declanșată, se facturează la 0,01 $ per credit, din creditele dumneavoastră sau ale spațiului de lucru.",
+                    "rerun": "Rulările programate și cele prin webhook nu costă nimic în plus din partea Rerun."
+                },
+                "4": {
+                    "label": "Aplicații pe planul cu abonare directă",
+                    "them": "Până la 3 conectori de date și 5 servere MCP la distanță.",
+                    "rerun": "Toate cele {connectors}+ aplicații și orice server MCP, pe orice plan."
+                },
+                "5": {
+                    "label": "Rulări programate",
+                    "them": "„Declanșatoarele aparțin membrului care le-a creat”: rularea ajunge în istoricul acelei persoane, dacă nu o mută într-un Pod, iar un declanșator webhook pornește de cel mult 42 de ori pe zi.",
+                    "rerun": "Fiecare rutină a fiecărui agent apare într-o singură listă Rutine partajată de spațiul de lucru, cu următoarea rulare, iar orice coleg poate răspunde agentului."
+                },
+                "6": {
+                    "label": "AI-ul din spate",
+                    "them": "Peste 20 de modele, facturate în credite Dust per mesaj.",
+                    "rerun": "Rulați pe modelul Rerun inclus în plan, conectați-vă cu abonamentul ChatGPT sau Claude pe care îl plătiți deja ori folosiți o cheie API."
+                }
+            }
+        },
+        "squad": {
+            "subtitle": "Colegi AI pe abonamentul AI pe care îl aduceți",
+            "pitch": "Squad costă 99 $ pe lună, peste abonamentul AI pe care îl aduceți. Rerun costă mai puțin, include credit pentru modele și are agenți gata de instalat.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Un AI Chief of Staff vă proiectează echipa, iar dumneavoastră cumpărați un abonament AI înainte ca primul coleg AI să ruleze.",
+                    "rerun": "{templates}+ agenți gata făcuți, cu AI inclus, sau un expert îl construiește pe al dumneavoastră."
+                },
+                "getTheJobDone": {
+                    "them": "Aprobările dintr-o atingere așteaptă în coada sa până ajungeți la ele.",
+                    "rerun": "Lucrează și în absența dumneavoastră: Autopilot răspunde agenților după regulile pe care le-ați stabilit."
+                },
+                "agentTeamwork": {
+                    "them": "Colegii AI împart o memorie, o bibliotecă de documente și un seif de secrete.",
+                    "rerun": "Agenții comunică între ei și își transmit sarcinile: agentul de e-mail predă un client potențial nou agentului de vânzări."
+                },
+                "collaboration": {
+                    "them": "Un singur spațiu de lucru pentru echipa AI, cu o căsuță de e-mail per coleg AI la 10 $ pe lună fiecare.",
+                    "rerun": "Invitați toată echipa fără costuri suplimentare: toată lumea vede agenții la lucru și le poate răspunde."
+                },
+                "business": {
+                    "them": "Niciun agent gata făcut: îl instruiți pe fiecare ca pe un angajat nou.",
+                    "rerun": "{templates}+ agenți de business gata făcuți și experți care îi construiesc pe ai dumneavoastră și vi-i predau."
+                },
+                "flexibility": {
+                    "them": "Rulează doar pe abonamentele AI pe care le aduceți, cu peste 70 de integrări.",
+                    "rerun": "Abonamentul dumneavoastră AI sau al nostru, inclus, plus {connectors}+ aplicații din browser."
+                },
+                "pricing": {
+                    "them": "99 $ pe lună, plus un abonament AI recomandat, între 100 și 200 $.",
+                    "rerun": "{price} pe lună cu credit pentru modele și o mașină securizată, plus 5 zile gratuite."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Preț",
+                    "them": "99 $ pe lună, plus abonamentul AI pe care îl aduceți, pentru care Squad recomandă între 100 și 200 $ pe lună.",
+                    "rerun": "{price} pe lună cu credit pentru modele inclus. Propriul abonament AI este opțional."
+                },
+                "2": {
+                    "label": "Testarea",
+                    "them": "Fără perioadă de probă gratuită: plătiți prima lună, cu garanția returnării banilor în 7 zile.",
+                    "rerun": "Perioadă de probă gratuită de 5 zile: cardul este necesar, iar astăzi se debitează 0 $."
+                },
+                "3": {
+                    "label": "Aplicații",
+                    "them": "Peste 70 de integrări, cu acces stabilit per coleg AI.",
+                    "rerun": "{connectors}+ aplicații din browser, plus orice server MCP."
+                },
+                "4": {
+                    "label": "În absența dumneavoastră",
+                    "them": "Aprobările dintr-o atingere așteaptă în coada de tichete până ajungeți la ele.",
+                    "rerun": "Cu Autopilot activat, Rerun răspunde agenților după regulile stabilite de dumneavoastră, niciodată pentru cheltuieli sau ștergeri, și vă pregătește un rezumat pentru când reveniți."
+                },
+                "5": {
+                    "label": "Agenți gata făcuți",
+                    "them": "Un AI Chief of Staff vă proiectează echipa alături de dumneavoastră.",
+                    "rerun": "{templates}+ agenți gata făcuți de instalat sau o echipă construită pentru dumneavoastră dintr-o scurtă descriere."
+                },
+                "6": {
+                    "label": "Ajutor la construire",
+                    "them": "Integrare și asistență din partea echipei Squad.",
+                    "rerun": "O rețea de experți care vă construiesc agentul și vi-l predau, gata de lucru."
+                }
+            }
+        }
+    },
+    "pages": {
+        "claude-cowork": {
+            "metaTitle": "Rerun vs Claude Cowork: o echipă de agenți (2026)",
+            "metaDescription": "Rerun vs Claude Cowork: modele, sarcini programate și preț. Păstrați abonamentul Claude și rulați pe el o echipă de agenți sau pe orice alt model.",
+            "headline": "Rerun vs Claude Cowork",
+            "intro": "Cowork, integrat în aplicația Claude în septembrie 2026, îi permite lui Claude să preia sarcini pentru dumneavoastră, pe modelele Claude. Rerun rulează o echipă de agenți pe o mașină mereu pornită, pe orice model, inclusiv pe abonamentul Claude pe care îl plătiți deja.",
+            "verdict": "Alegeți Claude dacă vreți ca el să preia sarcini din aplicația în care conversați deja, cu conectorii, skill-urile, programările în cloud și documentele și prezentările pe care acum le scrie direct în conversație. Alegeți Rerun dacă vreți mai mulți agenți, fiecare cu sarcina lui, care lucrează pentru toată echipa de pe o mașină mereu pornită, pe modelul ales de dumneavoastră. Cele două se completează: conectați un agent la abonamentul Claude, iar Rerun îl rulează pe Claude.",
+            "chooseRerun": {
+                "1": "Vreți ca unii agenți să ruleze pe GPT sau Gemini, nu doar pe Claude",
+                "2": "Mai mulți agenți trebuie să împartă date și să își predea sarcini",
+                "3": "Agenții au nevoie de fișiere și baze de date care rămân pe o mașină mereu pornită",
+                "4": "Toată echipa trebuie să vadă agenții și să le răspundă, fără un loc plătit pentru fiecare"
+            },
+            "chooseThem": {
+                "1": "Vreți ca Claude să preia sarcini în aplicația în care conversați deja",
+                "2": "Munca dumneavoastră se află în fișiere de pe propriul computer",
+                "3": "Aveți nevoie doar de modelele Claude"
+            },
+            "differences": {
+                "1": {
+                    "title": "Orice model, inclusiv abonamentul Claude",
+                    "desc": "Claude rulează pe modelele Claude. Fiecare agent Rerun se poate conecta cu abonamentul Claude sau poate rula pe GPT, Gemini ori alt model cu cheia dumneavoastră, iar modelul se poate schimba per agent sau per sarcină programată."
+                },
+                "2": {
+                    "title": "O mașină care rămâne pornită",
+                    "desc": "Sarcinile programate ale lui Claude rulează în cloud pe orice plan plătit, cel mult o dată pe oră, dar o sarcină care are nevoie de un folder sau de o aplicație de pe computer rulează doar acolo, cât timp acesta e pornit. Agenții Rerun rulează pe mașina privată a spațiului de lucru, la nivel de minut, acolo unde le stau fișierele, bazele de date și browserul, zi și noapte."
+                },
+                "3": {
+                    "title": "O echipă, nu un singur asistent",
+                    "desc": "Spuneți-i asistentului Chief of Staff, care vă conduce agenții, ce aveți în minte: el dă fiecare sarcină agentului responsabil sau propune unul nou. Agenții împart un folder, o bază de date și un creier al companiei, așa că agentul de e-mail poate preda un client potențial nou agentului de vânzări."
+                },
+                "4": {
+                    "title": "Toată echipa răspunde",
+                    "desc": "Pe Claude, fiecare persoană lucrează cu propriul abonament, de la 20 $ per utilizator. Pe Rerun, fiecare agent aparține spațiului de lucru, locurile sunt gratuite și nelimitate, colegii văd ce a făcut și oricare dintre ei poate răspunde când se oprește să întrebe. Cu Autopilot activat, Chief of Staff răspunde după regulile dumneavoastră cât timp toată lumea lipsește."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Păstrați abonamentul Claude",
+                    "desc": "Conectați un agent la contul Claude, ca munca să ruleze pe abonamentul pe care îl plătiți deja."
+                },
+                "2": {
+                    "title": "Împărțiți munca pe sarcini",
+                    "desc": "Dați fiecare sarcină recurentă unui agent propriu sau instalați unul gata făcut din bibliotecă."
+                },
+                "3": {
+                    "title": "Programați-l și închideți laptopul",
+                    "desc": "Agenții rulează pe mașina lor după un program sau la un webhook și întreabă echipa când au nevoie de o decizie."
+                }
+            },
+            "theirPricing": "Cowork face parte din planurile plătite Claude: Pro costă 20 $ pe lună (17 $ cu plata anuală), Max de la 100 $, cu între 100 și 200 $ credit API, Team 25 $ per utilizator (20 $ cu plata anuală, minimum două locuri), cu până la 500 $ credit API comun, iar Enterprise 20 $ per utilizator, cu utilizarea facturată la tarifele API. Fiecare are propriile limite de utilizare. Rerun este un singur plan de la {price} pe lună pentru agenți nelimitați partajați de echipă, cu locurile incluse, iar agenții pot rula pe un abonament Claude pe care îl aveți deja.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Claude Cowork?",
+                    "answer": "Mai degrabă un complement. Claude preia sarcini pentru persoana care îl folosește, pe modelele Claude. Rerun rulează o echipă de agenți pe o mașină mereu pornită, pe orice model, și îi poate rula pe abonamentul Claude."
+                },
+                "2": {
+                    "question": "Pot folosi abonamentul Claude cu Rerun?",
+                    "answer": "Da. Conectați un agent la contul Claude și acesta rulează pe abonamentul dumneavoastră, în limitele lui de utilizare. Rerun nu adaugă nicio limită proprie."
+                },
+                "3": {
+                    "question": "Pot să-i dau lui Rerun o listă de sarcini?",
+                    "answer": "Da. Scrieți sau dictați ce aveți în minte asistentului Chief of Staff, care vă conduce agenții, sau țineți apăsată tasta Space și spuneți. El dă fiecare sarcină agentului potrivit, propune un agent nou când niciunul nu o poate face și păstrează în lista dumneavoastră de sarcini ce puteți face doar dumneavoastră."
+                },
+                "4": {
+                    "question": "Mai există Claude Cowork?",
+                    "answer": "Anthropic a integrat Cowork în aplicația Claude pe 16 septembrie 2026. Ce făcea Cowork este acum disponibil din orice conversație Claude: Pro și Max l-au primit primele, urmate de Team și Free."
+                },
+                "5": {
+                    "question": "Agenții Rerun rulează când computerul meu e oprit?",
+                    "answer": "Da. Rulează pe mașina privată a spațiului de lucru, în cloud, după un program sau la un webhook, fie că laptopul e deschis, fie că nu. Pe Claude, o sarcină care are nevoie de un folder sau de o aplicație locală rulează doar pe propriul computer."
+                }
+            }
+        },
+        "manus": {
+            "metaTitle": "Rerun vs Manus: preț fix pentru munca recurentă (2026)",
+            "metaDescription": "Rerun vs Manus: credite, programări și echipe. Manus facturează fiecare sarcină în credite și limitează la 20 de sarcini programate; Rerun are un preț fix.",
+            "headline": "Rerun vs Manus",
+            "intro": "Manus este un agent AI generalist care cercetează, construiește și livrează, facturat în credite per sarcină. Rerun rulează o echipă de agenți pe munca recurentă a afacerii, pe o mașină privată, la un preț fix.",
+            "verdict": "Alegeți Manus pentru livrabile unice, ca o cercetare aprofundată, o prezentare sau un site, pentru care e construit agentul său generalist, și pentru Wide Research pe multe surse deodată. Alegeți Rerun pentru munca ce se repetă: atâtea programări și webhookuri câte cere munca, nu doar 20, agenți care împart date și răspund întregii echipe, la {price} pe lună în loc de credite per sarcină.",
+            "chooseRerun": {
+                "1": "Munca se repetă zilnic sau la fiecare eveniment",
+                "2": "Aveți nevoie de peste 20 de sarcini programate sau de una care rulează la câteva minute",
+                "3": "Nu vreți ca fiecare sarcină să consume credite",
+                "4": "Mai mulți agenți trebuie să împartă date și să își predea sarcini"
+            },
+            "chooseThem": {
+                "1": "Aveți nevoie punctual de o cercetare, o prezentare sau un site",
+                "2": "Vreți Wide Research pe multe surse deodată",
+                "3": "Rulați câteva sarcini pe lună și preferați să plătiți per utilizare"
+            },
+            "differences": {
+                "1": {
+                    "title": "Muncă recurentă, fără limită",
+                    "desc": "Orice plan Manus se oprește la 20 de sarcini programate și 20 care rulează simultan, fie la 20 $, la 40 $ sau la 200 $. Agenții Rerun primesc atâtea programări și webhookuri câte cere munca, la nivel de minut, pe același plan fix, iar o singură listă Rutine arată ce rulează în continuare, cu pauză și rulare imediată."
+                },
+                "2": {
+                    "title": "AI-ul propriu, nu un sold de credite",
+                    "desc": "Fiecare sarcină Manus consumă credite: 20 $ pe lună cumpără 4.000, plus 300 reîncărcate zilnic. Rerun nu contorizează niciodată sarcinile: agenții rulează pe abonamentul ChatGPT sau Claude, pe propria cheie sau pe creditul inclus."
+                },
+                "3": {
+                    "title": "O echipă de agenți",
+                    "desc": "Manus păstrează contextul rulând o programare în aceeași sarcină sau partajând fișierele și conectorii unui proiect. Pe Rerun, mai mulți agenți au fiecare câte o sarcină, își păstrează memoria și skill-urile și împart un folder, o bază de date și un creier al companiei. Spuneți-i asistentului Chief of Staff ce aveți în minte, iar el dă fiecare sarcină agentului potrivit."
+                },
+                "4": {
+                    "title": "Un singur panou pentru toată echipa",
+                    "desc": "Pe un plan de echipă Manus, fiecare membru își rulează propriile sarcini din creditele comune, de la 20 $ per utilizator. Pe Rerun, locurile sunt gratuite și nelimitate, echipa împarte aceiași agenți și orice coleg poate răspunde unuia care se oprește să întrebe."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți sarcina programată cel mai des",
+                    "desc": "Descrieți-o în cuvinte simple sau instalați un agent gata făcut care o face deja."
+                },
+                "2": {
+                    "title": "Conectați aplicațiile și AI-ul",
+                    "desc": "O conectare per aplicație, un token pentru cele care îl cer. Conectați-vă cu abonamentul ChatGPT sau Claude ori folosiți propria cheie."
+                },
+                "3": {
+                    "title": "Programați-o",
+                    "desc": "Orice program sau webhook, fără limita de 20. Rulează pe mașina sa și întreabă când are nevoie de o decizie."
+                }
+            },
+            "theirPricing": "Manus facturează în credite per sarcină: 20 $ pe lună pentru 4.000 de credite, 40 $ pentru 8.000 și 200 $ pentru 40.000, fiecare cu 300 de credite reîncărcate zilnic, 20 de sarcini programate și 20 de sarcini simultane. Planurile de echipă încep de la 20 $ per utilizator pe lună, cu 4.000 de credite per utilizator, puse în comun. Rerun este un singur plan de la {price} pe lună pentru agenți nelimitați, cu locuri nelimitate incluse, și nu contorizează niciodată sarcinile.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Manus?",
+                    "answer": "Pentru munca recurentă, da. Manus excelează la livrabile unice. Agenții Rerun se ocupă de sarcini care se repetă, după un program sau la un webhook, la un preț fix."
+                },
+                "2": {
+                    "question": "Rerun folosește credite ca Manus?",
+                    "answer": "Nu. Rerun nu contorizează niciodată sarcinile. Planul include un mic credit pentru modelele găzduite de Rerun, iar agenții pe propriul abonament ChatGPT sau Claude ori pe propria cheie nu costă nimic în plus din partea Rerun."
+                },
+                "3": {
+                    "question": "Pot să-i dau lui Rerun o listă de sarcini?",
+                    "answer": "Da. Scrieți sau dictați ce aveți în minte asistentului Chief of Staff, care vă conduce agenții. El dă fiecare sarcină agentului potrivit, propune un agent nou când niciunul nu o poate face și păstrează în lista dumneavoastră de sarcini ce puteți face doar dumneavoastră."
+                },
+                "4": {
+                    "question": "Câte sarcini programate pot rula pe Rerun?",
+                    "answer": "Câte cere munca: fiecare agent poate avea mai multe programări și webhookuri, la nivel de minut. Orice plan Manus se oprește la 20 de sarcini programate și 20 care rulează simultan."
+                },
+                "5": {
+                    "question": "Pot agenții Rerun să navigheze pe web și să creeze fișiere?",
+                    "answer": "Da. Caută, controlează un browser, preiau un desktop pentru aplicațiile fără API și scriu fișiere pe mașina privată a spațiului de lucru, iar un fișier poate fi publicat la un link public."
+                }
+            }
+        },
+        "grok-bot": {
+            "metaTitle": "Rerun vs Grok Bot: orice model, vizibilitate totală (2026)",
+            "metaDescription": "Rerun vs Grok Bot de la xAI: acces, modele, vizibilitate și cost. Ambele le dau agenților un computer în cloud. Vedeți care se potrivește echipei.",
+            "headline": "Rerun vs Grok Bot",
+            "intro": "Grok Bot, de la xAI, le oferă colegilor AI mereu activi un computer comun în cloud. Rerun face la fel, pe modelul ales de dumneavoastră, cu un panou pe care îl poate citi toată echipa.",
+            "verdict": "Ambele pun agenții pe un computer în cloud, îi lasă să se conecteze la instrumentele dumneavoastră și să lucreze non-stop, iar în ambele un agent poate preda munca altuia. Alegeți Grok Bot dacă plătiți deja SuperGrok sau un plan Cursor care îl include și vă convine o versiune beta în aplicațiile lor. Alegeți Rerun dacă vreți să alegeți modelul, să porniți de la {templates}+ agenți gata făcuți, să dați întregii echipe un panou de urmărit și să cumpărați agenți pe un plan propriu, cu preț public, încă de azi.",
+            "chooseRerun": {
+                "1": "Vreți să rulați pe Claude, ChatGPT sau pe propriul model",
+                "2": "Vreți un plan separat, cu prețuri publice, nu un pachet în beta",
+                "3": "Echipa are nevoie de un panou comun și de locuri gratuite, nu de un cont per persoană",
+                "4": "Vreți agenți gata făcuți dintr-o bibliotecă de șabloane"
+            },
+            "chooseThem": {
+                "1": "Plătiți deja SuperGrok sau Cursor Pro ori mai mult și vreți agenți incluși",
+                "2": "Instrumentele pe care le folosiți nu au API și trebuie operate prin interfață",
+                "3": "Vreți ca agenții să stea în aplicațiile Grok sau Cursor, pe desktop și iOS"
+            },
+            "differences": {
+                "1": {
+                    "title": "Modelul ales, nu un singur furnizor",
+                    "desc": "Grok Bot rulează pe modelele xAI, cu un buget de utilizare separat de planul Grok sau Cursor. Agenții Rerun rulează pe modelul inclus în plan sau pe Claude, ChatGPT, Gemini și altele, cu propriul abonament sau propria cheie, și ajung la {connectors}+ aplicații ori la orice server MCP."
+                },
+                "2": {
+                    "title": "Un panou, nu doar un chat",
+                    "desc": "Fiecare rulare, fiecare apel de instrument și ce reține acum agentul apar pe un panou în timp real, lângă conversație, în orice browser. Grok Bot trăiește în aplicațiile pentru desktop și iOS."
+                },
+                "3": {
+                    "title": "Aprobări la care răspunde toată echipa",
+                    "desc": "Boții se întorc la proprietarul lor când au nevoie de o aprobare. Pe Rerun, agenții se opresc înaintea oricărei acțiuni riscante și întreabă în aplicație, locurile sunt gratuite și oricine din spațiul de lucru poate răspunde. Cu Autopilot activat, Chief of Staff răspunde după regulile dumneavoastră cât lipsiți, niciodată pentru cheltuieli sau ștergeri."
+                },
+                "4": {
+                    "title": "Un plan separat",
+                    "desc": "Grok Bot este încă în beta, inclus în planurile SuperGrok și Cursor, nevândut niciodată separat, iar accesul Enterprise se face pe o listă de așteptare. Rerun este un singur plan de la {price} pe lună, cu o perioadă de probă gratuită de 5 zile."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Dați-i agentului sarcina",
+                    "desc": "Descrieți de ce se ocupă sau porniți de la un agent gata făcut din bibliotecă."
+                },
+                "2": {
+                    "title": "Alegeți modelul și aplicațiile",
+                    "desc": "Alegeți Claude, ChatGPT sau propriul abonament, apoi conectați-vă la instrumente."
+                },
+                "3": {
+                    "title": "Urmăriți-l lucrând",
+                    "desc": "Rulează pe mașina sa, după program sau la un declanșator, și fiecare acțiune apare pe panou."
+                }
+            },
+            "theirPricing": "Grok Bot nu se vinde separat: este inclus, în beta, în toate nivelurile SuperGrok și în planurile Cursor Pro, Pro+, Ultra și Teams, iar utilizarea lui se contorizează separat de aceste planuri. Accesul Enterprise este încă pe listă de așteptare. Rerun este un singur plan de la {price} pe lună, cu locuri incluse, iar rulările nu se contorizează niciodată.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Grok Bot?",
+                    "answer": "Da. La fel ca Grok Bot, Rerun vă rulează agenții pe un computer în cloud și permite ca un agent să predea munca altuia. Rerun vă lasă să alegeți modelul, arată fiecare acțiune pe un panou pe care îl poate citi orice coleg și este disponibil pe un plan propriu, cu preț public."
+                },
+                "2": {
+                    "question": "Poate Rerun folosi modelele Grok?",
+                    "answer": "Da, cu o cheie OpenRouter: Grok apare alături de Claude, GPT, Gemini și altele în selectorul de modele."
+                },
+                "3": {
+                    "question": "Am nevoie de un plan SuperGrok sau Cursor pentru Rerun?",
+                    "answer": "Nu. Rerun are propriul plan, de la {price} pe lună, cu o perioadă de probă gratuită de 5 zile."
+                },
+                "4": {
+                    "question": "Unde rulează agenții Rerun?",
+                    "answer": "Pe computerul privat și izolat pe care rulează spațiul de lucru, inclus în orice plan, cu un browser și un desktop pe care le pot controla. Fișierele și datele dumneavoastră rămân acolo."
+                }
+            }
+        },
+        "paperclip": {
+            "metaTitle": "Rerun vs Paperclip: agenți găzduiți sau autogăzduiți? (2026)",
+            "metaDescription": "Rerun vs Paperclip: găzduire, runtime, conectori și cost. Când merită organigrama open-source pentru agenți și când e mai simplă o variantă găzduită.",
+            "headline": "Rerun vs Paperclip",
+            "intro": "Paperclip este un panou de control open-source pe care îl găzduiți singur: le oferă agenților pe care îi rulați deja o organigramă, bugete și puncte de aprobare. Rerun vă oferă agenții înșiși, care rulează deja pe o mașină privată în cloud.",
+            "verdict": "Alegeți Paperclip dacă rulați deja mai mulți agenți de programare și vreți o singură organigramă, bugete per agent și puncte de aprobare peste toți, iar găzduirea unui server Node și a bazei sale de date nu vă deranjează. Alegeți Rerun dacă vreți agenții, nu locul în care să-i administrați: fiecare rulează pe mașina privată a spațiului de lucru, cu {connectors}+ aplicații conectate cu un clic și memorie între rulări, la un preț fix de {price} pe lună.",
+            "chooseRerun": {
+                "1": "Vreți agenți care deja funcționează, nu un panou de control peste agenți pe care trebuie încă să-i instalați",
+                "2": "Nimeni din echipă nu vrea să găzduiască un server, o bază de date și backupurile lor",
+                "3": "Colegii trebuie să le răspundă agenților din browser, fără VPN",
+                "4": "Vreți un agent care poate trimite e-mailul, nu doar să-l scrie ca ciornă"
+            },
+            "chooseThem": {
+                "1": "Rulați deja mai mulți agenți de programare și vreți o singură organigramă peste ei",
+                "2": "Vreți software gratuit, cu licență MIT, pe care îl puteți citi, ramifica și extinde cu pluginuri",
+                "3": "Vreți bugete per agent și per proiect care opresc totul la 100%",
+                "4": "Lucrați cu repository-uri, pull request-uri și previzualizări"
+            },
+            "differences": {
+                "1": {
+                    "title": "Agenții vin cu mașina",
+                    "desc": "Paperclip angajează agenți pe care trebuie apoi să-i furnizați: un cadru de rulare instalat pe server pentru fiecare rol sau un furnizor de sandbox adus și plătit de dumneavoastră. Un agent Rerun vine cu mașina sa, unde scrie fișiere, rulează scripturi, controlează un browser și își păstrează bazele de date."
+                },
+                "2": {
+                    "title": "Nimic de instalat sau de găzduit",
+                    "desc": "Paperclip este un server Node pe care îl instalați, îl legați la un Postgres și îl țineți actualizat, iar accesul unui coleg înseamnă trecerea lui în modul autentificat, pe un server accesibil pentru acesta, în LAN, prin VPN sau pe internetul public. Paperclip Cloud este încă pe listă de așteptare. Agenții Rerun rulează deja în cloud, după program, fie că sunteți online, fie că nu."
+                },
+                "3": {
+                    "title": "Aplicații cu care agentul poate acționa",
+                    "desc": "Catalogul Paperclip are 62 de conectori, iar configurarea vă revine: conectorul Gmail se limitează la citit și creat ciorne, pe care le trimite o persoană, iar cât timp Google le verifică aplicația, conectorii Google sunt ascunși din listă. Conectarea gestionată cu un clic funcționează doar pe instanțele înscrise în Paperclip Cloud. Pe Rerun, o singură conectare Google îi dă agentului un Gmail pe care îl citește, îl etichetează, răspunde din el și trimite, iar restul catalogului se adaugă din același ecran sau prin orice server MCP."
+                },
+                "4": {
+                    "title": "Memorie, deja inclusă",
+                    "desc": "Paperclip trece memoria și cunoștințele ca direcție de dezvoltare viitoare, cu conexiuni experimentale la Mem0, Zep sau Supermemory, activate dintr-o setare a instanței. Agenții Rerun își păstrează memoria, skill-urile și o bază de date privată între rulări și devin mai buni de fiecare dată când îi corectați."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți agentul care vă costă cele mai multe ore",
+                    "desc": "Descrieți-i sarcina în cuvinte simple. Agentul își scrie singur instrucțiunile și skill-urile, fără niciun cadru de instalat."
+                },
+                "2": {
+                    "title": "Conectați aplicațiile și modelul",
+                    "desc": "Un clic per aplicație. Păstrați contul Claude sau ChatGPT pe care îl plăteați deja sau o cheie API."
+                },
+                "3": {
+                    "title": "Opriți serverul",
+                    "desc": "Agentul rulează acum pe mașina spațiului de lucru, după propriul program, și întreabă orice coleg înaintea oricărei acțiuni riscante."
+                }
+            },
+            "theirPricing": "Paperclip este gratuit, cu licență MIT, și nu există niciun plan Paperclip de cumpărat. Propriul ghid de pornire estimează între 5 și 20 $ pentru o încercare și între 20 și 100 $ pe lună pentru o companie activă, în apeluri către modele, pe lângă mașină, baza de date și întreținere, cu o versiune nouă aproape în fiecare săptămână. Rerun este un singur plan de la {price} pe lună, cu o mașină privată securizată, agenți nelimitați și credit pentru modele incluse, iar rulările nu se contorizează niciodată.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă găzduită la Paperclip?",
+                    "answer": "Da, cu o diferență bună de știut de la început. Paperclip organizează agenți pe care îi instalați și îi găzduiți singur; agenții Rerun vin cu produsul, rulând deja pe mașina privată a spațiului de lucru, cu aplicațiile conectate din browser și un panou în timp real pe care îl poate citi echipa."
+                },
+                "2": {
+                    "question": "Rulează Paperclip agenții singur?",
+                    "answer": "Nu. Paperclip este panoul de control: „dacă poate primi un semnal de activitate, e angajat.” Aduceți mediul de execuție pentru fiecare rol, Claude Code, Codex, Cursor, OpenCode, Hermes sau OpenClaw, și îl instalați pe server. Pe Rerun, agentul este produsul, iar dumneavoastră alegeți doar modelul pe care rulează."
+                },
+                "3": {
+                    "question": "Cât costă de fapt Paperclip?",
+                    "answer": "Software-ul este gratuit, cu licență MIT. Plătiți factura pentru modele, iar ghidul lor de pornire estimează între 5 și 20 $ pentru o încercare și între 20 și 100 $ pe lună pentru o companie activă, plus serverul, baza Postgres și timpul necesar ca să le țineți pe amândouă la zi. Rerun costă {price} pe lună, cu mașina, agenți nelimitați și credit pentru modele incluse."
+                },
+                "4": {
+                    "question": "Poate rula Rerun pe abonamentul meu Claude sau ChatGPT, ca Paperclip?",
+                    "answer": "Da, și Paperclip poate, deci nu aici diferă. Paperclip se conectează prin CLI-ul furnizorului instalat pe server; pe Rerun vă conectați din browser și puteți folosi și o cheie API sau creditul inclus în plan."
+                },
+                "5": {
+                    "question": "Are Rerun bugete și aprobări ca Paperclip?",
+                    "answer": "Aprobări, da: agenții se opresc înaintea oricărei acțiuni importante și întreabă în aplicație, iar orice coleg poate răspunde. La bugete, Paperclip e înainte, cu reguli per companie, agent și proiect care opresc munca la 100%. Rerun limitează creditul inclus pentru modele și nu contorizează niciodată rulările."
+                },
+                "6": {
+                    "question": "Este Rerun open-source?",
+                    "answer": "Nu. Rerun este un produs găzduit. Infrastructura dedicată sau găzduită de dumneavoastră este disponibilă pe Enterprise."
+                }
+            }
+        },
+        "hermes": {
+            "metaTitle": "Rerun vs Hermes Agent: o echipă de agenți găzduită (2026)",
+            "metaDescription": "Rerun vs Hermes Agent (Nous Research): găzduire, cost și aplicații. Când rulați Hermes singur sau pe Hermes Cloud și când e mai simplă o echipă găzduită.",
+            "headline": "Rerun vs Hermes Agent",
+            "intro": "Hermes Agent de la Nous Research este un agent open-source care învață skill-uri pe parcurs, rulat pe propria mașină în cinci sandbox-uri posibile sau găzduit pe Hermes Cloud. Rerun îi oferă echipei agenți care învață și ei, găzduiți împreună pe o singură mașină privată, cu aplicațiile și panoul în jurul lor.",
+            "verdict": "Alegeți Hermes Agent dacă vreți cod cu licență MIT, cinci backend-uri la alegere, de la local la Modal, și control total asupra mediului de execuție, sau un singur agent pe Hermes Cloud, accesat din Telegram, Discord sau WhatsApp. Alegeți Rerun dacă vreți mai mulți agenți pentru o echipă, pe o singură mașină inclusă într-un plan fix, {connectors}+ aplicații conectate din browser și agenți gata făcuți ca punct de plecare.",
+            "chooseRerun": {
+                "1": "Mai mulți agenți trebuie să ruleze în paralel pe un singur plan, nu câte o instanță fiecare",
+                "2": "Colegii fără cunoștințe tehnice trebuie să folosească și să ghideze agenții",
+                "3": "Vreți aplicații conectate din browser, nu configurate manual",
+                "4": "Vreți să porniți de la agenți gata făcuți"
+            },
+            "chooseThem": {
+                "1": "Vreți cod open-source și control total asupra mediului de execuție",
+                "2": "Vreți să alegeți propriul sandbox: local, Docker, SSH, Singularity sau Modal",
+                "3": "Vorbiți cu agentul mai ales din Telegram, Discord, WhatsApp sau Signal"
+            },
+            "differences": {
+                "1": {
+                    "title": "O singură mașină pentru toți agenții",
+                    "desc": "Hermes rulează acolo unde îl instalați sau pe Hermes Cloud, unde fiecare agent are propria instanță dedicată, facturată pe zi. Pe Rerun, o singură mașină privată per spațiu de lucru rulează toți agenții și este inclusă în plan."
+                },
+                "2": {
+                    "title": "Învățare pe care o puteți citi",
+                    "desc": "Hermes păstrează conversații, amintiri și skill-uri între sesiuni și își scrie singur skill-uri. Agenții Rerun fac la fel, iar dumneavoastră vedeți ce au învățat și fiecare acțiune pe un panou în timp real, lângă un creier al companiei partajat de tot spațiul de lucru."
+                },
+                "3": {
+                    "title": "Aprobări pentru toată echipa",
+                    "desc": "Agenții se opresc înaintea oricărei acțiuni importante și întreabă în aplicație, locurile sunt gratuite și orice coleg poate răspunde. Cu Autopilot activat, Chief of Staff răspunde după regulile dumneavoastră cât lipsiți, niciodată pentru cheltuieli sau ștergeri."
+                },
+                "4": {
+                    "title": "Aplicații și modele din browser",
+                    "desc": "Hermes ajunge la orice server MCP pe care îl configurați și îl filtrați singur. Pe Rerun, {connectors}+ aplicații se adaugă din browser cu conectare ghidată, orice server MCP funcționează în continuare, iar fiecare agent rulează pe modelul Rerun inclus în plan, pe abonamentul ChatGPT sau Claude ori pe propria cheie."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Descrieți ce făcea Hermes",
+                    "desc": "Dați-i agentului sarcina în cuvinte simple. Își scrie singur instrucțiunile și skill-urile."
+                },
+                "2": {
+                    "title": "Conectați aplicațiile și modelul",
+                    "desc": "Păstrați furnizorul de modele preferat și conectați-vă la instrumente din browser."
+                },
+                "3": {
+                    "title": "Renunțați la vechea configurare",
+                    "desc": "Agentul rulează acum pe mașina privată, după propriul program, iar dumneavoastră nu mai plătiți și nu mai întrețineți instanța pe care rula Hermes."
+                }
+            },
+            "theirPricing": "Hermes Agent este gratuit și cu licență MIT dacă îl rulați singur, iar dumneavoastră plătiți modelul și mașina. Hermes Cloud cere cel puțin 2 $ credit înainte de a implementa un Cloud Agent, apoi facturează fiecare instanță pe zi, la secundă de funcționare plus stocarea, cu inferența și instrumentele facturate separat; dimensiunile și prețurile instanțelor apar doar în Nous Portal, ale cărui planuri costă 20, 100 sau 200 $ pe lună în credit. Rerun este un singur plan de la {price} pe lună, cu o mașină privată securizată, agenți nelimitați, locuri nelimitate și credit pentru modele incluse.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă găzduită la Hermes Agent?",
+                    "answer": "Da. Și Nous găzduiește Hermes, câte o instanță dedicată per agent pe Hermes Cloud. Rerun găzduiește o echipă de agenți pe o singură mașină privată per spațiu de lucru, cu {connectors}+ aplicații și un panou folosit de toată echipa."
+                },
+                "2": {
+                    "question": "Agenții Rerun învață ca Hermes Agent?",
+                    "answer": "Da. Agenții Rerun își construiesc skill-uri și păstrează memoria între rulări și devin mai buni de fiecare dată când îi corectați. Puteți citi pe panou ce au învățat."
+                },
+                "3": {
+                    "question": "Cât costă rularea Hermes Agent?",
+                    "answer": "Software-ul este gratuit. Dacă îl găzduiți singur, plătiți modelul și mașina. Pe Hermes Cloud aveți nevoie de 2 $ credit pentru implementare, fiecare instanță activă se facturează pe zi, la secundă, iar inferența și instrumentele se facturează separat; planurile Nous Portal costă 20, 100 sau 200 $ pe lună. Rerun include mașina, agenți nelimitați, locuri nelimitate și credit pentru modele într-un singur plan, de la {price} pe lună."
+                },
+                "4": {
+                    "question": "Pot folosi modele Nous sau OpenRouter pe Rerun?",
+                    "answer": "Rerun rulează pe Claude, ChatGPT și altele, iar o cheie OpenRouter, inclusiv cu un endpoint personalizat, dă acces la alte modele."
+                },
+                "5": {
+                    "question": "Am nevoie de un terminal pentru Rerun?",
+                    "answer": "Nu. Creați și administrați agenții în browser."
+                }
+            }
+        },
+        "openclaw": {
+            "metaTitle": "Rerun vs OpenClaw: agenți AI găzduiți (2026)",
+            "metaDescription": "Rerun vs OpenClaw: configurare, găzduire, securitate și cost. Când se potrivește asistentul open-source și când e mai simplă o alternativă găzduită.",
+            "headline": "Rerun vs OpenClaw",
+            "intro": "OpenClaw este un asistent AI personal open-source pe care îl instalați și îl rulați pe propria mașină sau pe un server. Rerun vă rulează agenții, pe o mașină privată și izolată în cloud.",
+            "verdict": "Alegeți OpenClaw dacă vreți software gratuit, cu licență MIT, pe care îl puteți citi și modifica, modele locale pe propriul hardware și nu vă deranjează să țineți o mașină pornită și securizată: fundația sa „nu vinde nimic: niciun plan plătit, niciun serviciu găzduit, niciun token.” Alegeți Rerun dacă vreți aceeași autonomie fără să găzduiți sau să securizați ceva, cu aprobări, agenți gata făcuți și un panou pe care îl poate citi echipa.",
+            "chooseRerun": {
+                "1": "Nu vreți un agent cu acces la terminal pe propriul laptop",
+                "2": "Nu vreți să țineți pentru el o mașină pornită, actualizată și securizată",
+                "3": "Colegii trebuie să folosească agenții fără ca cineva să administreze un gateway",
+                "4": "Vreți aplicații conectate din browser, nu configurate manual"
+            },
+            "chooseThem": {
+                "1": "Vreți software gratuit, open-source, pe care îl puteți citi și modifica",
+                "2": "Vreți asistentul în aplicațiile de mesagerie",
+                "3": "Vreți să rulați modele locale pe propriul hardware, prin Ollama sau LM Studio"
+            },
+            "differences": {
+                "1": {
+                    "title": "Nimic de instalat sau de găzduit",
+                    "desc": "OpenClaw rulează pe o mașină pe care o țineți pornită, computerul sau un server, iar fundația sa nu oferă niciun serviciu găzduit. Agenții Rerun stau pe o mașină privată în cloud și rulează după program, fie că sunteți online, fie că nu."
+                },
+                "2": {
+                    "title": "Izolat, cu măsuri de protecție",
+                    "desc": "În OpenClaw, „izolarea și aprobarea comenzilor sunt dezactivate implicit”, așa că instrumentele sale ajung la fișierele și terminalul mașinii pe care rulează până când o securizați. Fiecare spațiu de lucru Rerun rulează pe propria mașină virtuală izolată, agenții se opresc înaintea oricărei acțiuni riscante și așteaptă aprobarea în aplicație, iar o căutare de date plătită nu rulează până nu îi aprobați costul."
+                },
+                "3": {
+                    "title": "Aplicații fără configurare",
+                    "desc": "Gmail, Google Calendar, Notion, Stripe și {connectors}+ aplicații se adaugă din browser, majoritatea cu o singură conectare, plus orice server MCP sau API. Aduceți propriul abonament sau propria cheie ori folosiți modelele noastre."
+                },
+                "4": {
+                    "title": "O echipă, fără gateway de administrat",
+                    "desc": "O echipă OpenClaw împarte un gateway găzduit de cineva, iar un gateway este un singur domeniu de încredere: cei care nu ar trebui să-și acorde încredere au nevoie fiecare de unul. Pe Rerun, invitați colegi fără costuri suplimentare, partajați agenți și urmăriți fiecare rulare pe un panou în timp real, cu o memorie care îmbunătățește agentul după fiecare corectură."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți sarcina dată lui OpenClaw",
+                    "desc": "Descrieți-o în cuvinte simple. Agentul își configurează singur instrucțiunile și skill-urile."
+                },
+                "2": {
+                    "title": "Conectați aplicațiile și modelul",
+                    "desc": "O conectare per aplicație. Păstrați modelul folosit, cu propria cheie API sau propriul cont."
+                },
+                "3": {
+                    "title": "Opriți procesul local",
+                    "desc": "Agentul rulează acum pe mașina sa, non-stop, și vă întreabă înaintea oricărei acțiuni riscante."
+                }
+            },
+            "theirPricing": "OpenClaw este gratuit, cu licență MIT, iar OpenClaw Foundation nu vinde nimic: niciun plan plătit, niciun serviciu găzduit, niciun token. Plătiți modelul pe care îl conectați și mașina pe care rulează, iar disponibilitatea, actualizările și securizarea vă revin. Rerun este un singur plan de la {price} pe lună, cu mașina privată, credit pentru modele, agenți nelimitați și locuri nelimitate incluse, iar rulările nu se contorizează niciodată.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă găzduită la OpenClaw?",
+                    "answer": "Da. Rerun vă oferă agenți autonomi fără să instalați nimic: fiecare rulează pe mașina privată în cloud, cu aprobări, memorie și un panou în timp real."
+                },
+                "2": {
+                    "question": "Este sigur să rulez OpenClaw pe computerul meu?",
+                    "answer": "Izolarea și aprobarea comenzilor sunt dezactivate implicit în OpenClaw, așa că, dacă nu le configurați, instrumentele sale au acces la terminal și la fișierele mașinii pe care rulează; există o comandă de audit de securitate care detectează abaterile, iar proiectul publică avertismente pe care trebuie să le urmăriți. Agenții Rerun rulează pe o mașină izolată, nu pe laptopul dumneavoastră, și așteaptă aprobarea înaintea oricărei acțiuni importante."
+                },
+                "3": {
+                    "question": "Pot folosi propriul model cu Rerun, ca în OpenClaw?",
+                    "answer": "Da. Aduceți propria cheie API sau contul Claude ori ChatGPT sau folosiți modelele găzduite de Rerun. Modelele locale pe propriul hardware, prin Ollama sau LM Studio, sunt punctul forte al OpenClaw."
+                },
+                "4": {
+                    "question": "Rerun are nevoie de un terminal?",
+                    "answer": "Nu. Totul se întâmplă în browser: creați agentul, îi descrieți sarcina, conectați aplicațiile."
+                },
+                "5": {
+                    "question": "Este Rerun open-source?",
+                    "answer": "Nu. Rerun este un produs găzduit. Infrastructura dedicată sau găzduită de dumneavoastră este disponibilă pe Enterprise."
+                }
+            }
+        },
+        "zapier": {
+            "metaTitle": "Rerun vs Zapier: agenți AI sau Zap-uri? (2026)",
+            "metaDescription": "Rerun vs Zapier: configurare, întreținere și cost. Când ajunge un Zap pas cu pas și când un agent AI care se adaptează e alternativa mai bună la Zapier.",
+            "headline": "Rerun vs Zapier",
+            "intro": "Zapier conectează aplicații prin Zap-uri pe care le construiți pas cu pas. Rerun vă oferă agenți AI care primesc un obiectiv, aleg instrumentele și se adaptează când ceva se schimbă.",
+            "verdict": "Alegeți Zapier pentru declanșatoare fixe, cu volum mare, între aplicații, ca a copia un formular într-un tabel, sau când aveți nevoie de una dintre cele peste 10.000 de integrări ale sale. Alegeți Rerun când sarcina cere judecată: să citească un e-mail, să decidă ce e de făcut, să revină, cu fișiere și memorie păstrate pe mașina proprie a spațiului de lucru. Rerun costă un preț fix de {price} pe lună pentru agenți nelimitați și nu facturează niciodată per sarcină.",
+            "chooseRerun": {
+                "1": "Sarcina arată diferit de fiecare dată, iar Zap-ul cere mereu ramuri noi",
+                "2": "Vreți să descrieți sarcina în cuvinte simple, nu să mapați câmpuri",
+                "3": "Sarcina are nevoie de fișiere, scripturi sau un browser, nu doar de apeluri între aplicații",
+                "4": "Nu vreți ca factura să crească la fiecare pas"
+            },
+            "chooseThem": {
+                "1": "Aveți nevoie de un declanșator și o acțiune, la fel, de mii de ori pe zi",
+                "2": "Folosiți o aplicație de nișă dintre cele peste 10.000 de integrări Zapier",
+                "3": "Echipa rulează deja sute de Zap-uri care funcționează"
+            },
+            "differences": {
+                "1": {
+                    "title": "Un obiectiv, nu o schemă logică",
+                    "desc": "În Zapier alegeți un declanșator, apoi fiecare acțiune și maparea câmpurilor, sau îi cereți lui Copilot să le schițeze și le întrețineți în continuare. În Rerun îi spuneți agentului care e sarcina, vă conectați la Gmail, Notion sau Stripe, iar el stabilește pașii la fiecare rulare."
+                },
+                "2": {
+                    "title": "Un computer, nu doar conectori",
+                    "desc": "Un Zap trece datele de la o aplicație la alta, iar codul din el are 30 de secunde per pas înainte să coste încă o sarcină. Un agent Rerun lucrează pe mașina privată a spațiului de lucru: scrie fișiere, rulează scripturi, controlează un browser și își păstrează bazele de date, așa că poate construi raportul, nu doar muta cifrele."
+                },
+                "3": {
+                    "title": "Se adaptează în loc să cedeze",
+                    "desc": "O coloană redenumită sau un nou format de e-mail pot strica maparea câmpurilor unui Zap. Un agent Rerun citește ce are în față, ține minte ce ați corectat și citește un creier al companiei care conține oferta, prețurile și tonul dumneavoastră."
+                },
+                "4": {
+                    "title": "Preț fix, rulări necontorizate",
+                    "desc": "Zapier contorizează fiecare pas de acțiune ca sarcină, cu pașii AI și de cod din același buget, și facturează separat Zapier Agents, în activități: 1.500 pe lună pe Pro, iar o singură rulare se oprește la 40 și revine să vă întrebe. Rerun costă {price} pe lună pentru agenți nelimitați, iar un agent care lucrează în fiecare oră costă cât unul care lucrează o dată pe zi."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți Zap-ul care se strică cel mai des",
+                    "desc": "Descrieți ce ar trebui să obțină, nu pașii. Agentul se configurează singur pornind de aici."
+                },
+                "2": {
+                    "title": "Conectați aceleași aplicații",
+                    "desc": "O conectare pentru Gmail, Sheets, Notion sau Stripe; Slack și HubSpot cer un token lipit o singură dată. Rulați pe AI-ul nostru, pe propria cheie sau pe abonamentul ChatGPT."
+                },
+                "3": {
+                    "title": "Lăsați-l să ruleze, apoi opriți Zap-ul",
+                    "desc": "Programați-l sau declanșați-l la un eveniment. Când o săptămână de rulări arată bine, puteți opri Zap-ul."
+                }
+            },
+            "theirPricing": "Zapier facturează per sarcină: 100 de sarcini pe lună în planul gratuit, iar Professional pornește de la 19,99 $ pe lună cu plata anuală (29,99 $ lunar) pentru 750 de sarcini. Pașii AI, codul de peste 30 de secunde și apelurile MCP consumă din același buget, chiar exemplul Zapier socotind un apel de instrument MCP la 2 sarcini, iar Zapier Agents se facturează separat, în activități, 1.500 pe lună pe Pro. Peste limită, sarcinile suplimentare costă 1,25× tariful de bază pe un plan anual și 2,5× pe unul lunar. Rerun este un singur plan de la {price} pe lună, iar rulările nu se contorizează niciodată.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Zapier?",
+                    "answer": "Da, pentru munca ce cere judecată. Zapier mută date între aplicații pe un traseu pe care îl proiectați. Agenții Rerun primesc un obiectiv, aleg instrumentele și tratează cazurile pe care un traseu fix nu le acoperă. Multe echipe păstrează Zap-urile simple și mută pe Rerun pe cele fragile."
+                },
+                "2": {
+                    "question": "Rerun facturează per sarcină, ca Zapier?",
+                    "answer": "Nu. Rerun este un plan fix de la {price} pe lună și nu contorizează niciodată rulările sau pașii. Plătiți capacitate, adică agenți și credit pentru modele, locurile sunt gratuite și nelimitate, iar AI-ul poate rula pe propriul abonament ChatGPT sau Claude ori pe o cheie API în locul creditului inclus."
+                },
+                "3": {
+                    "question": "Prin ce diferă Rerun de Zapier Agents?",
+                    "answer": "Zapier Agents rulează în Zapier și se facturează per activitate: 1.500 pe lună pe Pro, iar o rulare se oprește la 40 de activități și vă cere intervenția. Un agent Rerun lucrează pe mașina privată a spațiului de lucru, păstrează fișiere, baze de date și memorie între rulări și nu se contorizează niciodată per rulare."
+                },
+                "4": {
+                    "question": "Poate Rerun folosi aplicațiile conectate în Zapier?",
+                    "answer": "Rerun ajunge la {connectors}+ aplicații și la orice server MCP. Cele mari cer o singură conectare: Gmail, Google Calendar, Drive, Sheets, Notion, Stripe, Linear, Asana, Outlook; Slack și HubSpot cer un token pe care îl creați o dată și îl lipiți. Zapier are în continuare catalogul mai mare, cu peste 10.000 de aplicații, așa că verificați mai întâi aplicațiile de nișă."
+                },
+                "5": {
+                    "question": "Trebuie să știu să programez ca să trec de la Zapier la Rerun?",
+                    "answer": "Nu. Descrieți sarcina în cuvinte simple și conectați aplicațiile. Nu există câmpuri de mapat și nimic de instalat."
+                }
+            }
+        },
+        "make": {
+            "metaTitle": "Rerun vs Make: agenți AI sau scenarii? (2026)",
+            "metaDescription": "Rerun vs Make (Integromat): configurare, întreținere și cost. Când ajunge un scenariu vizual și când un agent AI e alternativa mai bună la Make.",
+            "headline": "Rerun vs Make",
+            "intro": "Make construiește automatizări ca scenarii vizuale, câte un modul pe rând. Rerun vă oferă agenți AI care primesc obiectivul și se ocupă singuri de pași.",
+            "verdict": "Alegeți Make când vreți control precis asupra ramificărilor și mapării datelor pe o pânză și un preț per acțiune greu de bătut la volum mare. Alegeți Rerun când munca cere judecată și nu vreți să refaceți un scenariu de fiecare dată când se schimbă datele de intrare. Rerun costă un preț fix de {price} pe lună, fără credite consumate per modul.",
+            "chooseRerun": {
+                "1": "Scenariile adună tot mai multe routere și gestionări de erori",
+                "2": "Vreți munca făcută, nu o pânză de întreținut",
+                "3": "Buclele și interogările repetate vă consumă creditele",
+                "4": "Aveți nevoie de un agent care ține minte contextul între rulări"
+            },
+            "chooseThem": {
+                "1": "Vă place să proiectați singur traseul exact al datelor",
+                "2": "Volumul e mare și fiecare rulare urmează același traseu",
+                "3": "Aveți nevoie de o anumită aplicație din catalogul lor de peste 3.500"
+            },
+            "differences": {
+                "1": {
+                    "title": "Nicio pânză de conectat",
+                    "desc": "Un scenariu Make este un lanț de module pe care le plasați și le mapați, chiar și când asistentul AI îl schițează pe primul, iar un agent AI adăugat decide în interiorul scenariului construit în jurul lui. Un agent Rerun primește o descriere a sarcinii, se conectează la Gmail, Notion sau Stripe, ajunge la {connectors}+ aplicații și la orice server MCP și își planifică singur toată munca."
+                },
+                "2": {
+                    "title": "Memorie fără depozite de date",
+                    "desc": "În Make, tot ce trebuie să rețină un scenariu ajunge într-un depozit de date proiectat de dumneavoastră. Agenții Rerun își păstrează memoria, fișierele și bazele de date pe mașina lor și citesc un creier al companiei cu oferta și tonul dumneavoastră, așa că învață că un anumit client plătește mereu cu întârziere fără să adăugați vreun filtru."
+                },
+                "3": {
+                    "title": "Fișiere și scripturi, nu doar module",
+                    "desc": "În Make, totul se întâmplă în modulele pe care le plasați și nimic nu rămâne după rulare. Un agent Rerun lucrează pe mașina privată a spațiului de lucru: scrie fișiere, rulează scripturi, controlează un browser, folosește o aplicație pe ecran ca o persoană și își păstrează bazele de date între rulări."
+                },
+                "4": {
+                    "title": "Niciun credit per modul",
+                    "desc": "Make consumă implicit un credit la fiecare acțiune de modul, facturează unele funcții după tokeni, dimensiunea fișierelor sau durata rulării, iar chatul agentului AI consumă și el credite, așa că buclele se adună. Rerun este un singur plan de la {price} pe lună, iar rulările nu se contorizează niciodată."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți scenariul refăcut cel mai des",
+                    "desc": "Scrieți ce ar trebui să obțină, în una sau două propoziții. Asta e toată configurarea."
+                },
+                "2": {
+                    "title": "Conectați aceleași aplicații",
+                    "desc": "O conectare pentru Gmail, Sheets sau Notion, un token pentru cele care îl cer. Rulați pe AI-ul nostru, pe propriul abonament ChatGPT sau Claude ori pe o cheie API."
+                },
+                "3": {
+                    "title": "Rulați-le în paralel, apoi opriți scenariul",
+                    "desc": "Puneți agentul pe același program sau declanșator, comparați rezultatele unei săptămâni, apoi puneți scenariul pe pauză."
+                }
+            },
+            "theirPricing": "Make facturează în credite: implicit unul per acțiune de modul, unele funcții facturate dinamic după tokeni, dimensiunea fișierelor, pagini sau durata rulării, iar un agent AI consumă un credit per operațiune, plus credite pentru tokeni, dacă nu aduceți propria cheie OpenAI sau Anthropic. Routerele și gestionarea erorilor sunt gratuite. Planul gratuit include 1.000 de credite pe lună, iar planurile plătite se vând pe niveluri de credite, de la 10.000 pe lună în sus. Rerun este un singur plan de la {price} pe lună, iar rulările nu se contorizează niciodată.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Make?",
+                    "answer": "Da, când munca cere judecată, nu un traseu fix. Make excelează la direcționarea precisă a datelor. Agenții Rerun citesc datele de intrare, decid ce e de făcut și vă întreabă înaintea oricărei acțiuni riscante."
+                },
+                "2": {
+                    "question": "Rerun folosește credite sau operațiuni ca Make?",
+                    "answer": "Nu. Rerun este un plan fix de la {price} pe lună și nu contorizează niciodată rulările. Adăugați capacitate, ca agenți sau credit pentru modele, doar când aveți nevoie, iar locurile sunt gratuite."
+                },
+                "3": {
+                    "question": "Prin ce diferă Rerun de Make AI Agents?",
+                    "answer": "Un agent Make primește un obiectiv și își alege instrumentele, module, scenarii sau instrumente MCP, dar trăiește în scenariul construit în jurul lui și consumă credite la fiecare operațiune. Un agent Rerun este produsul însuși: se ocupă de toată sarcina, stă pe mașina privată a spațiului de lucru cu fișierele, bazele de date și memoria sa, iar dumneavoastră îi urmăriți munca pe un panou în timp real."
+                },
+                "4": {
+                    "question": "Pot folosi Make și Rerun în paralel?",
+                    "answer": "Da. Multe echipe păstrează în Make scenariile simple, cu volum mare, și le dau agenților Rerun sarcinile care cer judecată."
+                },
+                "5": {
+                    "question": "Trebuie să învăț o pânză ca să folosesc Rerun?",
+                    "answer": "Nu. Nu există nicio pânză. Descrieți sarcina în cuvinte simple, conectați aplicațiile, iar agentul se configurează singur."
+                }
+            }
+        },
+        "n8n": {
+            "metaTitle": "Rerun vs n8n: agenți AI sau fluxuri de lucru? (2026)",
+            "metaDescription": "Rerun vs n8n: configurare, găzduire și cost. Când are sens un flux n8n și când un agent AI fără cod e alternativa mai bună la n8n.",
+            "headline": "Rerun vs n8n",
+            "intro": "n8n este un instrument de automatizare a fluxurilor pentru echipe tehnice, găzduit de dumneavoastră sau în cloudul lor. Rerun vă oferă agenți AI care rulează pe propria mașină privată, fără noduri de conectat.",
+            "verdict": "Alegeți n8n dacă aveți ingineri care vor noduri de cod, Git și propriile servere și care se vor ocupa de actualizări. Alegeți Rerun dacă vreți agenți care fac treaba fără ca cineva să întrețină fluxuri sau infrastructură. Rerun costă un preț fix de {price} pe lună și include mașina privată pe care rulează agenții.",
+            "chooseRerun": {
+                "1": "Nimeni din echipă nu vrea să se ocupe de un server și de actualizările lui",
+                "2": "Cei care au nevoie de automatizare nu scriu expresii",
+                "3": "Vreți agenți care se adaptează, nu fluxuri care cad la cazurile limită",
+                "4": "Vreți ca toată echipa să vadă în timp real ce au făcut agenții"
+            },
+            "chooseThem": {
+                "1": "Trebuie să rulați totul gratuit, pe propria infrastructură",
+                "2": "Echipa vrea JavaScript sau Python în fiecare flux",
+                "3": "Vă bazați pe versionarea în Git a automatizărilor"
+            },
+            "differences": {
+                "1": {
+                    "title": "Fără noduri, fără expresii",
+                    "desc": "Fluxurile n8n sunt grafuri de noduri, adesea cu expresii JSON sau cod, chiar și când le schițează AI Workflow Builder. Un agent Rerun primește sarcina în cuvinte simple, se conectează la Gmail, Notion sau Stripe și ajunge la {connectors}+ aplicații și la orice server MCP."
+                },
+                "2": {
+                    "title": "Găzduit, izolat, întreținut",
+                    "desc": "Găzduirea proprie a n8n înseamnă actualizări, backupuri și disponibilitate, iar planul Business există doar în varianta găzduită de dumneavoastră, la 667 € pe lună. n8n Cloud facturează în schimb per execuție. Orice plan Rerun include o mașină privată, propriul computer izolat în cloud, unde agenții își păstrează fișierele și bazele de date, ținută la zi pentru dumneavoastră."
+                },
+                "3": {
+                    "title": "Aprobări care nu vă așteaptă",
+                    "desc": "n8n poate pune un agent pe pauză înainte să ruleze un instrument și poate aștepta pe Slack, Gmail, Teams sau în propriul chat până răspunde cineva. Și Rerun se oprește să întrebe în aplicație, iar cu Autopilot activat, Chief of Staff, asistentul care vă conduce agenții, răspunde după regulile dumneavoastră cât lipsiți, niciodată pentru cheltuieli sau ștergeri, apoi rezumă munca și orele economisite."
+                },
+                "4": {
+                    "title": "Execuțiile nu se contorizează",
+                    "desc": "n8n Cloud contorizează fiecare execuție a unui flux, 2.500 pe lună pe Starter și 10.000 pe Pro. Un agent Rerun poate rula la câteva minute sau la fiecare webhook, iar planul rămâne {price} pe lună."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți fluxul cel mai greu de întreținut",
+                    "desc": "Descrieți rezultatul dorit în cuvinte simple. Agentul își scrie singur planul pornind de aici."
+                },
+                "2": {
+                    "title": "Conectați aplicațiile și AI-ul",
+                    "desc": "O conectare per aplicație, un token pentru cele care îl cer, plus orice server MCP sau API. Folosiți modelele noastre sau propriile chei."
+                },
+                "3": {
+                    "title": "Rulați-l, apoi renunțați la flux",
+                    "desc": "Programați-l sau declanșați-l. Când rezultatele se mențin o săptămână, aveți un flux mai puțin de întreținut."
+                }
+            },
+            "theirPricing": "n8n Cloud facturează per execuție a unui flux, de la 20 € pe lună cu plata anuală pentru 2.500 de execuții și un proiect partajat pe Starter, sau 50 € pentru 10.000 și trei proiecte pe Pro. Business, la 667 €, există doar găzduit de dumneavoastră. Community Edition este gratuită dacă o găzduiți singur, dar serverul, actualizările și securitatea vă revin. Rerun este un singur plan de la {price} pe lună, cu mașina privată inclusă, iar rulările nu se contorizează niciodată.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la n8n?",
+                    "answer": "Da, pentru echipele care vor rezultatul fără să întrețină fluxuri. n8n li se potrivește inginerilor cărora le place să construiască grafuri și să le găzduiască. Agenții Rerun primesc obiectivul în cuvinte simple și rulează pe o mașină întreținută pentru dumneavoastră."
+                },
+                "2": {
+                    "question": "Pot găzdui Rerun singur, ca n8n?",
+                    "answer": "Orice plan vă oferă deja o mașină privată și izolată. Infrastructura dedicată sau găzduită de dumneavoastră este disponibilă pe Enterprise; scrieți-ne la help@rerun.build."
+                },
+                "3": {
+                    "question": "Prin ce diferă Rerun de nodul AI Agent din n8n?",
+                    "answer": "Nodul n8n este un pas într-un flux pe care îl proiectați și îl găzduiți. Un agent Rerun este lucrătorul întreg: planifică pașii, păstrează memoria și fișierele, rulează după propriul program și vă întreabă înaintea oricărei acțiuni riscante."
+                },
+                "4": {
+                    "question": "Rerun facturează per execuție?",
+                    "answer": "Nu. Rerun este un plan fix de la {price} pe lună și nu contorizează niciodată rulările."
+                },
+                "5": {
+                    "question": "Ce se întâmplă când un agent are nevoie de o aprobare cât lipsesc?",
+                    "answer": "Se oprește și întreabă, primiți un e-mail și răspundeți în aplicație. Pe planurile plătite puteți activa și Autopilot: cât lipsiți, Chief of Staff, asistentul care vă conduce agenții, le răspunde la întrebări și aprobă acțiunile de rutină după regulile dumneavoastră. Cheltuielile și ștergerile vă așteaptă mereu, iar fiecare decizie este înregistrată."
+                },
+                "6": {
+                    "question": "Trebuie să scriu cod cu Rerun?",
+                    "answer": "Nu. Descrieți sarcina, conectați aplicațiile, iar agentul se configurează singur. Dezvoltatorii pot conecta în continuare orice server MCP sau API."
+                }
+            }
+        },
+        "lindy": {
+            "metaTitle": "Rerun vs Lindy: preț fix, AI-ul dumneavoastră (2026)",
+            "metaDescription": "Rerun vs Lindy: preț, credite și modele. Lindy facturează fiecare utilizator și fiecare sarcină în credite; Rerun e un plan fix pe ChatGPT sau Claude.",
+            "headline": "Rerun vs Lindy",
+            "intro": "Lindy este un asistent AI pe care echipa îl accesează din Slack și din aplicațiile sale, facturat per utilizator activ și în credite. Rerun îi oferă echipei agenți care rulează pe propriul abonament AI, pe o mașină privată, la un preț fix.",
+            "verdict": "Alegeți Lindy dacă echipa trăiește în Slack și vrea un singur asistent pe care toată lumea îl poate @menționa, cu peste 1.500 de integrări, notițe de ședință incluse și HIPAA cu BAA semnat pe Enterprise. Alegeți Rerun dacă vreți agenți al căror cost nu crește cu fiecare sarcină sau persoană: un singur plan de la {price} pe lună acoperă agenți nelimitați și toată echipa fără costuri suplimentare, iar AI-ul rulează pe abonamentul ChatGPT sau Claude pe care îl plătiți deja.",
+            "chooseRerun": {
+                "1": "Nu vreți ca fiecare sarcină să consume dintr-un sold de credite",
+                "2": "Plătiți deja ChatGPT sau Claude și vreți ca agenții să-l folosească",
+                "3": "Vreți să porniți de la {templates}+ agenți gata făcuți sau ca un expert să-l construiască pe al dumneavoastră",
+                "4": "O echipă de trei nu ar trebui să coste trei abonamente"
+            },
+            "chooseThem": {
+                "1": "Echipa lucrează în Slack și vrea să @menționeze un asistent comun",
+                "2": "Aveți nevoie de HIPAA cu BAA semnat",
+                "3": "Vreți înregistrarea și notițele ședințelor incluse"
+            },
+            "differences": {
+                "1": {
+                    "title": "Un plan fix, nu un contor de credite",
+                    "desc": "Pe Lindy, un credit costă 0,01 $ și orice sarcină consumă credite, de la 2 pentru o cerere obișnuită la 2.500 pentru o construcție mare, iar când se termină, Lindy oprește acțiunile care folosesc credite până la ciclul următor. Rerun costă {price} pe lună pentru agenți nelimitați și nu contorizează niciodată rulările."
+                },
+                "2": {
+                    "title": "AI-ul pe care îl plătiți deja",
+                    "desc": "Lindy vă lasă să alegeți modelul, dar le facturează pe toate în propriile credite, fără o modalitate documentată de a folosi propria cheie. Pe Rerun, fiecare agent se poate conecta cu abonamentul ChatGPT sau Claude, poate folosi cheia Anthropic, OpenAI, Google sau OpenRouter ori poate rula pe modelul Rerun inclus în plan, iar alegerea se poate schimba per agent."
+                },
+                "3": {
+                    "title": "Agenți care vin pregătiți",
+                    "desc": "Porniți de la {templates}+ agenți gata făcuți, construiți de comunitate și de experți, sau cereți unui expert să-l construiască pe al dumneavoastră și să vi-l predea. Fiecare continuă să învețe din corecturile dumneavoastră și toți citesc un creier al companiei: oferta, prețurile și tonul dumneavoastră."
+                },
+                "4": {
+                    "title": "Echipa este inclusă în preț",
+                    "desc": "Lindy facturează fiecare utilizator activ din spațiul de lucru, de la 49,99 $ pe lună fiecare, așa că o echipă de trei pornește de la circa 150 $. Pe Rerun, locurile sunt gratuite și nelimitate, deci colegul care aprobă e-mailul unui agent nu are nevoie de un abonament propriu."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți sarcina făcută des de Lindy",
+                    "desc": "Descrieți-o în cuvinte simple sau instalați agentul gata făcut care o face deja."
+                },
+                "2": {
+                    "title": "Conectați aplicațiile și AI-ul",
+                    "desc": "O conectare per aplicație, un token pentru cele care îl cer. Conectați-vă cu abonamentul ChatGPT sau Claude ori folosiți propria cheie."
+                },
+                "3": {
+                    "title": "O săptămână în paralel",
+                    "desc": "Puneți agentul pe același program sau declanșator, comparați rezultatele, apoi renunțați treptat la Lindy."
+                }
+            },
+            "theirPricing": "Lindy se facturează per utilizator activ: planul gratuit oferă 50 $ în credite care expiră după 7 zile, iar Team pornește de la 49,99 $ pe lună per utilizator activ pentru câte 5.000 de credite, puse în comun la nivelul spațiului de lucru, cu niveluri mai mari de credite peste el. Un credit costă 0,01 $, orice sarcină consumă credite, iar la zero Lindy oprește acțiunile care folosesc credite până la ciclul următor; un administrator poate reîncărca la 10 $ pentru 1.000 de credite. Rerun este un singur plan de la {price} pe lună pentru agenți nelimitați folosiți de toată echipa, cu locurile incluse, și nu contorizează niciodată rulările.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Lindy?",
+                    "answer": "Da. Ambele vă oferă agenți AI care lucrează cu instrumentele dumneavoastră. Rerun cere un singur plan fix în loc de un loc plătit plus credite pentru fiecare utilizator activ și vă rulează agenții pe abonamentul ChatGPT sau Claude pe care îl plătiți deja, pe propria cheie sau pe creditul inclus."
+                },
+                "2": {
+                    "question": "Rerun folosește credite ca Lindy?",
+                    "answer": "Rerun nu contorizează niciodată rulările sau sarcinile. Planul include un mic credit pentru modelele găzduite de Rerun, iar agenții pe propriul abonament ChatGPT sau Claude ori pe propria cheie API nu costă nimic în plus din partea Rerun."
+                },
+                "3": {
+                    "question": "Pot folosi abonamentul ChatGPT sau Claude cu Rerun?",
+                    "answer": "Da. Conectați un agent la abonamentul Claude sau ChatGPT și rulează pe el, în limitele de utilizare ale acelui abonament. Sau folosiți o cheie Anthropic, OpenAI, Google ori OpenRouter. Lindy nu documentează nimic echivalent."
+                },
+                "4": {
+                    "question": "Ce se întâmplă când un agent are nevoie de o aprobare cât lipsesc?",
+                    "answer": "Se oprește și întreabă, primiți un e-mail și răspundeți în aplicație. Pe planurile plătite puteți activa și Autopilot: cât lipsiți, Chief of Staff, asistentul care vă conduce agenții, le răspunde la întrebări și aprobă acțiunile de rutină după regulile dumneavoastră. Cheltuielile și ștergerile vă așteaptă mereu, iar fiecare decizie este înregistrată."
+                },
+                "5": {
+                    "question": "Rerun funcționează în Slack, ca Lindy?",
+                    "answer": "Agenții Rerun citesc și postează în Slack printr-o aplicație Slack pe care o creați o singură dată, dar îi instruiți și le răspundeți la întrebări în aplicația Rerun. Dacă echipa vrea un singur asistent de @menționat în Slack toată ziua, Lindy este făcut pentru asta."
+                },
+                "6": {
+                    "question": "Există o probă gratuită?",
+                    "answer": "Rerun are o perioadă de probă gratuită de 5 zile, cu card necesar și 0 $ debitați astăzi, apoi un singur plan de la {price} pe lună. Planul gratuit Lindy oferă 50 $ în credite care expiră după 7 zile."
+                }
+            }
+        },
+        "twin": {
+            "metaTitle": "Rerun vs Twin: ce include de fapt fiecare plan fix (2026)",
+            "metaDescription": "Rerun vs Twin (twin.so): ambele au preț fix. Comparați planul de bază, agentul de browser de 149 $, colegi față de clienți și modelul pe care rulați.",
+            "headline": "Rerun vs Twin",
+            "intro": "Twin construiește un agent dintr-un chat și îl rulează pe un plan fix, fără credite. Rerun face la fel și oferă fiecărui agent o mașină privată, toată echipa și modelul ales de dumneavoastră.",
+            "verdict": "Twin a renunțat la credite, deci întrebarea nu mai e cât costă o rulare, ci ce include planul. Twin costă 29 $ pe lună pentru agenți, programări și conexiuni cu aplicații și 149 $ pentru agentul de browser, prospectare și cercetare aprofundată. Rerun costă {price} pe lună, cu o mașină privată din primul plan, un browser și un desktop pe care agentul le folosește ca o persoană, date plătite pentru care întreabă înainte să cheltuie și toată echipa invitată fără costuri suplimentare. Alegeți Twin dacă lucrați singur, deserviți clienți și vreți agentul său de browser; planul Store adaptează câte un agent pentru fiecare client.",
+            "chooseRerun": {
+                "1": "Colegii trebuie să folosească agenții, nu doar clienții",
+                "2": "Vreți să alegeți modelul sau să rulați pe abonamentul ChatGPT ori Claude pe care îl plătiți deja",
+                "3": "Vreți un browser și un computer real din planul de bază, nu la 149 $",
+                "4": "Preferați să instalați unul dintre cei {templates}+ agenți gata făcuți decât să instruiți unul de la zero"
+            },
+            "chooseThem": {
+                "1": "Mare parte din muncă înseamnă clicuri pe site-uri fără API",
+                "2": "Conduceți o agenție și vreți câte un agent adaptat fiecărui client, cu propriul tablou de bord",
+                "3": "Vreți să începeți fără să introduceți un card"
+            },
+            "differences": {
+                "1": {
+                    "title": "O mașină, nu doar un browser",
+                    "desc": "Agentul de browser Twin lucrează pe orice site, în planul de 149 $. Pe Rerun, fiecare agent are o mașină privată de la {price} pe lună: terminal, fișiere, două baze de date, un browser și un desktop pe care îl folosește ca o persoană pentru aplicațiile fără API."
+                },
+                "2": {
+                    "title": "Dumneavoastră alegeți modelul",
+                    "desc": "Twin trimite fiecare sarcină către modelul ales de el și niciun plan nu permite propria cheie sau propriul abonament AI. Pe Rerun alegeți per agent: modelul Rerun inclus în plan, abonamentul ChatGPT sau Claude ori o cheie Anthropic, OpenAI, Google sau OpenRouter, și puteți schimba oricând."
+                },
+                "3": {
+                    "title": "Echipa, nu doar clienții",
+                    "desc": "Twin invită până la 5 clienți, fiecare cu un tablou de bord, și spune că doar dumneavoastră trebuie să-l folosiți. Pe Rerun, locurile sunt gratuite și nelimitate: colegii împart același panou, oricare dintre ei poate răspunde unui agent care se oprește să întrebe, iar cu Autopilot activat, Chief of Staff răspunde după regulile dumneavoastră când nu e nimeni prin preajmă."
+                },
+                "4": {
+                    "title": "Date despre clienți, cu un preț pe care îl aprobați",
+                    "desc": "Prospectarea, îmbogățirea datelor și cartografierea afacerilor locale de la Twin vin cu planul de 149 $. Pe Rerun, e-mailurile verificate, numerele de telefon, listările Google Maps și pozițiile în căutări sunt incluse în produs: agentul estimează costul lotului, vă arată costul linie cu linie, iar căutarea nu rulează până nu o aprobați."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți agentul pe care îl rulați cel mai des",
+                    "desc": "Descrieți-i sarcina în cuvinte simple sau instalați agentul gata făcut care o face deja."
+                },
+                "2": {
+                    "title": "Conectați aceleași aplicații, alegeți modelul",
+                    "desc": "O conectare pentru Gmail, Sheets sau Notion. Apoi alegeți modelul: al nostru, propria cheie sau abonamentul ChatGPT ori Claude pe care îl plătiți deja."
+                },
+                "3": {
+                    "title": "Invitați-i pe cei rămași pe dinafară",
+                    "desc": "Colegii intră pe același panou fără costuri suplimentare, urmăresc rulările și le răspund agenților când aceștia întreabă."
+                }
+            },
+            "theirPricing": "Twin are preț fix, fără credite: Plus la 29 $ pe lună pentru agenți nelimitați, rulări programate, webhookuri și conexiuni cu aplicații, Pro la 149 $ pentru agentul de browser, prospectare, cercetare aprofundată, generare de imagini și video și date imobiliare, iar Store de la 399 $ pentru câte un agent adaptat fiecărui client. Plus și Pro invită până la 5 clienți, fiecare cu un tablou de bord, iar fiecare plan are o perioadă de probă gratuită de 7 zile, fără card. Documentația Twin descrie încă vechiul sistem de credite. Rerun este un singur plan de la {price} pe lună pentru agenți nelimitați, o mașină privată, credit pentru modele și locuri nelimitate, cu o perioadă de probă gratuită de 5 zile.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Twin?",
+                    "answer": "Da, iar cele două sunt mai apropiate decât erau: ambele construiesc agenți dintr-o descriere simplă, îi rulează după un program sau la un eveniment și cer un preț fix, fără credite. Rerun adaugă o mașină privată din planul de bază, alegerea modelului, locuri gratuite nelimitate și {templates}+ agenți gata făcuți."
+                },
+                "2": {
+                    "question": "Mai facturează Twin în credite?",
+                    "answer": "Nu pe pagina de prețuri, unde acum scrie „Unlimited Plans. No Credits.” Documentația descrie încă vechile niveluri de credite, așa că reperul rămân planurile: 29 $, 149 $ și de la 399 $ pe lună."
+                },
+                "3": {
+                    "question": "Pot alege modelul pe Rerun?",
+                    "answer": "Da, per agent și chiar per sarcină programată: modelul Rerun inclus în plan sau Claude, GPT, Gemini și altele, pe propriul abonament ori cu propria cheie. Twin alege modelul în locul dumneavoastră."
+                },
+                "4": {
+                    "question": "Pot agenții Rerun să folosească un browser?",
+                    "answer": "Da, din primul plan. Agenții controlează un browser pe propria mașină și pot prelua un desktop complet pentru aplicațiile fără API, pe lângă cele {connectors}+ aplicații la care ajung prin API-urile lor. Agentul de browser Twin e construit special pentru clicuri intense pe multe site-uri, în planul de 149 $."
+                },
+                "5": {
+                    "question": "Pot colegii mei să folosească Rerun?",
+                    "answer": "Da, iar locurile sunt gratuite și nelimitate. Toată lumea vede agenții la lucru și poate răspunde unuia care se oprește să întrebe. Invitațiile Twin sunt pentru clienți, cu propriul tablou de bord, nu pentru colegi."
+                }
+            }
+        },
+        "dust": {
+            "metaTitle": "Rerun vs Dust: preț fix și locuri gratuite (2026)",
+            "metaDescription": "Rerun vs Dust: locuri, credite și conectori. Dust taxează fiecare loc și automatizarea; Rerun e un plan fix cu locuri nelimitate și toate aplicațiile.",
+            "headline": "Rerun vs Dust",
+            "intro": "Dust îi oferă fiecărei persoane agenți care cunosc documentele companiei, cu preț per utilizator și în credite. Rerun îi oferă echipei agenți care fac singuri munca, pe o mașină privată, la un preț fix.",
+            "verdict": "Alegeți Dust când sarcina este să răspundă din cunoștințele companiei din Notion, Drive și Slack, pentru o echipă mare care are nevoie de SSO, SOC 2 Type II și găzduire în UE sau SUA. Alegeți Rerun când agenții trebuie să ruleze singuri operațiuni, după un program sau la un webhook, în {connectors}+ aplicații, cu fiecare rulare vizibilă pentru o echipă cu locuri gratuite, la {price} pe lună în loc de un loc plătit și o alocare de credite per persoană.",
+            "chooseRerun": {
+                "1": "Agenții trebuie să acționeze după un program, iar toată echipa trebuie să vadă rulările",
+                "2": "Aveți nevoie de mai mult de 3 conectori fără un contract enterprise",
+                "3": "Rulările automate nu ar trebui contorizate în credite",
+                "4": "Nu vreți să plătiți pentru colegul care îi răspunde unui agent doar de două ori pe săptămână"
+            },
+            "chooseThem": {
+                "1": "Sarcina principală este căutarea și răspunsurile din documentele companiei",
+                "2": "Aveți nevoie astăzi de stocarea datelor în UE, SSO și SOC 2 Type II",
+                "3": "Implementați un singur asistent în toată compania"
+            },
+            "differences": {
+                "1": {
+                    "title": "Automatizarea nu se contorizează",
+                    "desc": "Dust facturează utilizarea pe care nu o tastează nimeni, ca un apel API sau o rulare declanșată, la 0,01 $ per credit, iar un declanșator webhook pornește de cel mult 42 de ori pe zi. Pe Rerun, rulările programate și prin webhook nu costă nimic în plus: planul costă {price} pe lună, rulările nu se contorizează niciodată, iar o programare poate porni în fiecare minut."
+                },
+                "2": {
+                    "title": "Toate aplicațiile, pe orice plan",
+                    "desc": "Planul Dust cu abonare directă leagă până la 3 surse de date și 5 servere MCP la distanță. Orice plan Rerun ajunge la {connectors}+ aplicații, cu o conectare pentru Gmail, Drive, Notion sau Stripe și un token pentru restul, plus orice server MCP."
+                },
+                "3": {
+                    "title": "Rulări pe care le vede toată echipa",
+                    "desc": "Pe Dust, „declanșatoarele aparțin membrului care le-a creat”, iar rularea ajunge în istoricul acelei persoane, dacă nu mută conversația într-un Pod. Pe Rerun, fiecare rutină a fiecărui agent apare într-o singură listă Rutine partajată de spațiul de lucru, cu următoarea rulare, iar orice coleg poate răspunde unui agent care se oprește să întrebe."
+                },
+                "4": {
+                    "title": "Locuri gratuite și cunoștințe comune",
+                    "desc": "Dust taxează fiecare persoană care îl folosește, fiecare cu propria alocare de credite, care nu se reportează. Pe Rerun, locurile sunt gratuite și nelimitate, iar fiecare agent citește același creier al companiei, cu oferta, prețurile, piața și tonul dumneavoastră, pe lângă propria memorie și propriile fișiere."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Alegeți agentul pornit cel mai des",
+                    "desc": "Descrieți-i sarcina în cuvinte simple sau instalați un agent gata făcut care o face deja."
+                },
+                "2": {
+                    "title": "Conectați aceleași surse",
+                    "desc": "Notion, Drive, Gmail și încă {connectors}+ aplicații, fără limită de conectori și fără contor de credite pe deasupra."
+                },
+                "3": {
+                    "title": "Programați-l și invitați pe toată lumea",
+                    "desc": "Setați un program sau un webhook, apoi invitați toată echipa fără costuri suplimentare ca să urmărească rulările și să răspundă agentului."
+                }
+            },
+            "theirPricing": "Dust taxează fiecare loc: Pro costă 24 € pe lună cu plata anuală sau 30 € lunar, cu 8.000 de credite, Max 120 € sau 150 €, cu 40.000, fără TVA, iar un loc gratuit primește o singură dată 500 de credite. Creditele nu se reportează, utilizarea automată se facturează la 0,01 $ per credit, iar planul cu abonare directă conectează până la 3 surse de date și 5 servere MCP la distanță. Rerun este un singur plan de la {price} pe lună pentru agenți nelimitați, cu locuri nelimitate și fără limită de conectori.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Dust?",
+                    "answer": "Pentru echipele care vor ca agenții să facă singuri munca, da. Dust excelează la răspunsuri din cunoștințele companiei, în conversații. Agenții Rerun rulează după un program sau la un webhook, în {connectors}+ aplicații, pe o mașină privată, la un preț fix."
+                },
+                "2": {
+                    "question": "Rerun taxează per loc, ca Dust?",
+                    "answer": "Nu. Locurile sunt gratuite și nelimitate pe un plan Rerun plătit și nu vin cu nicio alocare de credite de urmărit. Plătiți agenții și creditul pentru modele, iar rulările nu se contorizează niciodată."
+                },
+                "3": {
+                    "question": "Poate Rerun căuta în documentele companiei, ca Dust?",
+                    "answer": "Agenții citesc Notion, Google Drive, Gmail și alte aplicații prin conexiunile lor, iar spațiul de lucru păstrează un creier al companiei citit de toți agenții, cu paginile validate despre afacerea dumneavoastră. Pentru căutare la nivelul întregii companii, în toate documentele, cu permisiuni, Dust este construit special."
+                },
+                "4": {
+                    "question": "Cât de des poate rula un agent Rerun?",
+                    "answer": "Cât de des cere munca: o programare poate porni în fiecare minut, iar webhookurile nu sunt limitate. Declanșatoarele webhook Dust rulează implicit de cel mult 42 de ori la 24 de ore."
+                },
+                "5": {
+                    "question": "Există o probă gratuită?",
+                    "answer": "Rerun are o perioadă de probă gratuită de 5 zile, cu card necesar și 0 $ debitați astăzi, apoi un singur plan de la {price} pe lună."
+                }
+            }
+        },
+        "squad": {
+            "metaTitle": "Rerun vs Squad: un singur plan, AI inclus (2026)",
+            "metaDescription": "Rerun vs Squad (squad.so): preț și modele. Squad costă 99 $ pe lună peste abonamentul AI pe care îl aduceți; Rerun costă mai puțin și include credit.",
+            "headline": "Rerun vs Squad",
+            "intro": "Squad vă închiriază colegi AI și vă cere să aduceți AI-ul. Rerun este întregul spațiu de lucru în care trăiesc, cu credit pentru modele inclus: o bibliotecă de agenți gata de instalat, {connectors}+ aplicații și un panou pe care urmăriți munca.",
+            "verdict": "Squad și Rerun seamănă: agenți pe un computer în cloud, cu aprobări și jurnale de rulare. Diferența stă în factură și în ce vine în jur. Squad costă 99 $ pe lună peste un abonament AI recomandat între 100 și 200 $, deci minimul real e aproape de 200 $. Rerun costă {price} pe lună, cu credit pentru modele inclus, {templates}+ agenți gata făcuți, {connectors}+ aplicații și experți care construiesc agenți pentru dumneavoastră. Alegeți Squad dacă vreți să cumulați mai multe conturi AI cu rezervă sau să dați fiecărui coleg AI propria căsuță de e-mail.",
+            "chooseRerun": {
+                "1": "Nu vreți să cumpărați un abonament AI de 100 $ înainte ca primul agent să ruleze",
+                "2": "Preferați să instalați unul dintre cei {templates}+ agenți gata făcuți decât să instruiți unul de la zero",
+                "3": "Aveți nevoie de peste 70 de integrări",
+                "4": "Vreți ca un expert să vă construiască agentul și să vi-l predea gata de lucru"
+            },
+            "chooseThem": {
+                "1": "Vreți să cumulați mai multe conturi AI și să treceți la altul când unul atinge limita",
+                "2": "Vreți ca fiecare coleg AI să aibă propria adresă și căsuță de e-mail",
+                "3": "Vreți un AI Chief of Staff care să vă proiecteze echipa împreună cu dumneavoastră"
+            },
+            "differences": {
+                "1": {
+                    "title": "O factură în loc de două",
+                    "desc": "Squad cere 99 $ pe lună pentru platformă, iar munca rulează pe un abonament AI pe care îl aduceți, recomandat între 100 și 200 $. Rerun costă {price} pe lună cu credit pentru modele inclus, iar propriul abonament rămâne o opțiune, nu o condiție."
+                },
+                "2": {
+                    "title": "Agenți care vin pregătiți",
+                    "desc": "Rerun pornește cu {templates}+ agenți gata făcuți, construiți de comunitate și de experți: instalați unul, îl conectați la instrumente și schimbați ce vă este specific. Își păstrează fișierele, bazele de date și corecturile dumneavoastră pe mașina sa și citește un creier al companiei partajat de tot spațiul de lucru."
+                },
+                "3": {
+                    "title": "Mai multe instrumente, din browser",
+                    "desc": "Squad leagă peste 70 de instrumente. Rerun ajunge la {connectors}+ aplicații, cu o conectare pentru Gmail, Notion, Stripe sau Linear și un token pentru restul, plus orice server MCP, și rulează fiecare agent pe modelul ales: modelul Rerun inclus în plan, abonamentul Claude sau ChatGPT ori propria cheie."
+                },
+                "4": {
+                    "title": "Echipa pe același panou",
+                    "desc": "Invitați echipa fără costuri suplimentare, împărțiți agenții pe Box, iar toată lumea urmărește același panou în timp real. Când un agent se oprește să întrebe înaintea unei acțiuni importante, orice coleg poate răspunde, iar cu Autopilot activat, Chief of Staff răspunde după regulile dumneavoastră când nu e nimeni prin preajmă."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Porniți de la un agent, nu de la zero",
+                    "desc": "Instalați un agent gata făcut din bibliotecă sau descrieți sarcina în cuvinte simple și lăsați-l să-și scrie singur instrucțiunile și skill-urile."
+                },
+                "2": {
+                    "title": "Conectați aceleași aplicații, alegeți modelul",
+                    "desc": "O conectare pentru Gmail, Stripe sau Notion. Rulați pe creditul Rerun, pe propria cheie API sau pe abonamentul ChatGPT ori Claude pe care îl aduceați deja în Squad."
+                },
+                "3": {
+                    "title": "Urmăriți-l pe panou, apoi anulați",
+                    "desc": "Lucrează pe mașina sa, după un program sau la un declanșator, și fiecare rulare apare pe panoul urmărit de echipă. Anulați Squad după o săptămână de rulări bune."
+                }
+            },
+            "theirPricing": "Squad costă 99 $ pe lună pentru colegi AI nelimitați, un computer dedicat în cloud pentru toată echipa AI și peste 70 de integrări, cu o căsuță de e-mail per coleg AI la 10 $ pe lună fiecare. Munca rulează pe un abonament AI pe care îl aduceți, recomandat de Squad între 100 și 200 $ pe lună, deci minimul real e aproape de 200 $. Squad oferă garanția returnării banilor în 7 zile, nu o perioadă de probă gratuită. Rerun este un singur plan de la {price} pe lună, cu o mașină privată, credit pentru modele, locuri nelimitate și {templates}+ agenți gata făcuți, plus o perioadă de probă gratuită de 5 zile.",
+            "faq": {
+                "1": {
+                    "question": "Este Rerun o alternativă la Squad?",
+                    "answer": "Da, și oferă mai mult în jurul agenților: o bibliotecă de {templates}+ agenți gata făcuți, experți care construiesc unul pentru dumneavoastră, {connectors}+ aplicații și un panou în timp real. Pornește de la {price} pe lună, cu credit pentru modele inclus, deci nu mai trebuie să cumpărați nimic înainte ca un agent să poată lucra."
+                },
+                "2": {
+                    "question": "Cât costă de fapt Squad?",
+                    "answer": "Squad costă 99 $ pe lună, iar munca rulează pe un abonament AI pe care îl aduceți. Squad recomandă ChatGPT între 100 și 200 $ pe lună, deci minimul real e aproape de 200 $, plus 10 $ pe lună pentru fiecare căsuță de e-mail a unui coleg AI."
+                },
+                "3": {
+                    "question": "Ce primesc și nu vinde Squad?",
+                    "answer": "O bibliotecă de {templates}+ agenți pe care îi instalați în loc să-i instruiți, o rețea de experți care construiesc agentul și vi-l predau, {connectors}+ aplicații plus orice server MCP și date verificate despre clienți potențiali, numere de telefon, listări Google Maps și poziții în căutări, pentru care agentul întreabă înainte să cheltuie."
+                },
+                "4": {
+                    "question": "Pot folosi propriul abonament ChatGPT sau Claude în Rerun?",
+                    "answer": "Da, și este opțional. Orice plan vine cu credit pentru modele, așa că agenții rulează din prima zi. Dacă plătiți deja Claude sau ChatGPT, puteți conecta un agent la acel abonament sau folosi propria cheie API, iar fiecare agent poate rula pe alt model."
+                },
+                "5": {
+                    "question": "Le oferă Rerun agenților un computer, ca Squad?",
+                    "answer": "Da. Spațiul de lucru primește odată cu planul un computer privat și izolat în cloud, unde agenții își păstrează fișierele, bazele de date și memoria între rulări, iar mai mulți agenți îl pot folosi împreună pentru același proiect. Și Squad oferă fiecărei echipe AI un computer în cloud, cu un profil de browser separat pentru fiecare coleg AI."
+                },
+                "6": {
+                    "question": "Există o probă gratuită?",
+                    "answer": "Rerun are o perioadă de probă gratuită de 5 zile, cu card necesar și 0 $ debitați astăzi. Squad vă cere să plătiți prima lună și oferă în schimb garanția returnării banilor în 7 zile."
+                }
+            }
+        }
+    },
+    "howItWorks": {
+        "step": "Pasul {number}",
+        "steps": {
+            "job": {
+                "title": "Încredințați o sarcină coworkerului",
+                "desc": "Descrieți sarcina cu propriile cuvinte. Se configurează singur."
+            },
+            "stack": {
+                "title": "Conectați instrumentele și AI-ul",
+                "desc": "Gmail, Slack, Notion, cu câte un clic. Rulează pe Claude, ChatGPT sau pe propriul abonament."
+            },
+            "work": {
+                "title": "Face munca în locul dumneavoastră",
+                "desc": "Rulează după un program sau la un declanșator. Vă treziți cu munca gata făcută."
+            }
+        },
+        "job": {
+            "chaseInvoices": {
+                "title": "Urmărirea facturilor",
+                "meta": "În fiecare luni"
+            },
+            "replyToLeads": {
+                "title": "Răspuns la prospecți",
+                "meta": "La fiecare e-mail nou"
+            },
+            "findLeads": {
+                "title": "20 de prospecți noi",
+                "meta": "Zilnic, 8:00"
+            }
+        },
+        "work": {
+            "title": "Azi-dimineață",
+            "running": "În curs",
+            "runs": {
+                "sortInbox": "Sortarea e-mailurilor",
+                "chaseInvoices": "Urmărirea a 2 facturi",
+                "weeklyReport": "Redactarea raportului săptămânal"
+            }
+        }
+    }
+}

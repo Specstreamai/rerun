@@ -1,0 +1,143 @@
+{
+    "preferences": {
+        "title": "Preferințe",
+        "close": "Închideți",
+        "yourAccount": "Contul dumneavoastră",
+        "workspace": "Spațiu de lucru",
+        "aiProviders": "Furnizori de AI",
+        "appearance": "Aspect",
+        "appearanceSystem": "Sistem",
+        "appearanceLight": "Luminos",
+        "appearanceDark": "Întunecat",
+        "coworkers": "Coworkeri",
+        "groupRecent": "Recenți",
+        "groupByBox": "După Box",
+        "openLinksIn": "Deschideți linkurile în",
+        "linksBrowser": "Browser",
+        "linksRerun": "Rerun",
+        "language": "Limbă",
+        "notifications": "Notificări",
+        "pushOff": "Push dezactivat",
+        "support": "Asistență",
+        "contactSupport": "Contactați asistența",
+        "privacy": "Politica de confidențialitate",
+        "terms": "Termeni și condiții",
+        "about": "Despre",
+        "version": "Versiune",
+        "environment": "Mediu",
+        "signOut": "Deconectați-vă",
+        "deleteAccount": "Ștergeți contul",
+        "server": "Server"
+    },
+    "notifications": {
+        "title": "Notificări",
+        "saveFailed": "Salvarea nu a reușit",
+        "tryAgainShortly": "Încercați din nou peste câteva momente.",
+        "loadFailed": "Setările nu au putut fi încărcate. Încercați din nou peste câteva momente.",
+        "push": {
+            "label": "Notificări push",
+            "off": "Dezactivate",
+            "turnOn": "Activați",
+            "openSettings": "{platform, select, android {Deschideți setările Android} other {Deschideți Setările iOS}}",
+            "footnote": "{platform, select, android {Nimic de mai jos nu ajunge pe acest telefon până nu activați notificările push.} other {Nimic de mai jos nu ajunge pe acest iPhone până nu activați notificările push.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Mesaje de la coworkeri",
+                "description": "Când un coworker are nevoie de dumneavoastră sau are ceva de spus."
+            },
+            "silent": {
+                "name": "Sarcini finalizate",
+                "description": "Când un coworker finalizează o sarcină, fără sunet."
+            },
+            "crew": {
+                "name": "Echipa la lucru",
+                "description": "Cine lucrează și cine are nevoie de dumneavoastră, afișat sus cât timp durează."
+            }
+        },
+        "scopeTitle": "Notificați-mă despre",
+        "recommended": "Recomandat",
+        "scopes": {
+            "everything": {
+                "label": "Tot",
+                "detail": "Fiecare rulare din spațiul de lucru, indiferent cine a pornit-o."
+            },
+            "mine": {
+                "label": "Rulările mele și ce urmăresc",
+                "detail": "Rulările pe care le pornesc, conversațiile în care sunt, coworkerii pe care îi urmăresc."
+            },
+            "needed": {
+                "label": "Doar când este nevoie de mine",
+                "detail": "Întrebări, aprobări și erori din rulările mele. O rulare finalizată nu trimite nimic."
+            },
+            "nothing": {
+                "label": "Nimic",
+                "detail": "Verific singur inboxul."
+            }
+        },
+        "email": {
+            "label": "E-mail",
+            "footnote": "Când are nevoie de dumneavoastră și sunteți absent. Un e-mail pe incident, niciodată mai mult de 3 pe zi."
+        },
+        "perCoworker": {
+            "title": "Per coworker",
+            "add": "Adăugați un coworker",
+            "pickTitle": "Primiți fiecare rulare a acestui coworker",
+            "cancel": "Anulați",
+            "empty": "Fiecare coworker urmează regula de mai sus.",
+            "detail": "Se setează și din detaliile fiecărui coworker.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Urmărește sarcinile",
+            "yourSetting": "Setarea dumneavoastră"
+        },
+        "accountEmails": {
+            "title": "E-mailuri despre cont",
+            "billing": "Perioadă de probă și facturare",
+            "product": "Noutăți despre produs"
+        },
+        "modes": {
+            "default": {
+                "label": "Implicit",
+                "hint": "Urmează setarea dumneavoastră."
+            },
+            "everything": {
+                "label": "Toată activitatea",
+                "hint": "Fiecare rulare, indiferent cine a pornit-o."
+            },
+            "muted": {
+                "label": "Fără notificări",
+                "hint": "Nimic. Panoul o afișează în continuare."
+            }
+        },
+        "coworker": {
+            "title": "Notificați-mă despre {name}",
+            "yourSetting": "Setarea dumneavoastră",
+            "quotedScope": "„{scope}”",
+            "follow": "Urmăriți sarcinile programate",
+            "nothingScheduled": "Nimic programat deocamdată.",
+            "scheduled": "{count, plural, one {# programată, vă ajunge} few {# programate, vă ajung} other {# de programate, vă ajung}} ca rulările dumneavoastră.",
+            "reachYou": "Vă ajung ca rulările dumneavoastră.",
+            "tasksTitle": "Sarcini programate",
+            "tasksFailed": "Sarcinile nu au putut fi încărcate. Încercați din nou peste câteva momente.",
+            "taskSwitch": "Notificați-mă despre {name}",
+            "muted": "{name} nu trimite notificări."
+        },
+        "actions": {
+            "approve": "Aprobați",
+            "deny": "Refuzați",
+            "answer": "Răspundeți",
+            "reply": "Răspundeți",
+            "open": "Deschideți",
+            "replyPlaceholder": "Răspunsul dumneavoastră",
+            "send": "Trimiteți"
+        },
+        "receipts": {
+            "approve": "Aprobat. {agent} se ocupă.",
+            "deny": "Refuzat. {agent} nu va face acest lucru.",
+            "reply": "Trimis. {agent} se ocupă.",
+            "failed": "Netrimis: {reason}",
+            "signedOut": "Deschideți Rerun ca să vă reconectați.",
+            "fallbackAgent": "Coworkerul dumneavoastră"
+        }
+    }
+}

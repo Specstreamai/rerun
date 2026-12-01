@@ -1,0 +1,96 @@
+{
+    "title": "Computere",
+    "description": "Computerele dumneavoastră, pe care coworkerii rulează comenzi și procese lungi",
+    "thisComputer": {
+        "heading": "Acest computer",
+        "offer": "Lăsați coworkerii să ruleze aici comenzi și procese lungi",
+        "offerLong": "Coworkerii pot rula aici comenzi și procese lungi, fiecare program nou cu aprobarea dumneavoastră",
+        "link": "Conectați",
+        "inWorkspace": "în {workspace}",
+        "pause": "Pauză",
+        "pauseHint": "Nimic nu rulează aici până nu reluați",
+        "folder": "Dosar de lucru",
+        "changeFolder": "Schimbați",
+        "unlink": "Deconectați acest computer",
+        "unlinkTitle": "Deconectați acest computer?",
+        "unlinkBody": "Coworkerii din {workspace} nu vor mai rula nimic aici. Îl puteți conecta din nou mai târziu.",
+        "unlinkConfirm": "Deconectați",
+        "noKeychain": "Acest sistem nu are un keychain: legătura este păstrată într-un fișier pe care doar contul dumneavoastră îl poate citi."
+    },
+    "linked": "Conectat",
+    "linkFromApp": "Conectați un computer din aplicația desktop.",
+    "getTheApp": "Descărcați aplicația",
+    "lastSeen": "Văzut ultima dată {when}",
+    "neverConnected": "Încă neconectat",
+    "engineNeedsUpdate": "Computerele vin odată cu următoarea actualizare a mașinii acestui spațiu de lucru. Până atunci apar offline.",
+    "engineUnreachable": "Mașina spațiului de lucru nu răspunde: computerele apar offline deocamdată.",
+    "managersOnly": "Doar un administrator sau persoana care l-a conectat poate schimba asta",
+    "settingsNeedEngine": "Disponibil când mașina spațiului de lucru răspunde",
+    "empty": {
+        "title": "Niciun computer conectat",
+        "body": "Coworkerii rulează sarcinile grele pe propria dumneavoastră mașină: video, modele locale, placa grafică.",
+        "getApp": "Descărcați aplicația desktop"
+    },
+    "status": {
+        "online": "Online",
+        "busy": "{count, plural, one {Rulează un proces} few {# procese în curs} other {# de procese în curs}}",
+        "paused": "În pauză",
+        "offline": "Offline"
+    },
+    "modes": {
+        "ask": {
+            "label": "Întreabă de fiecare dată",
+            "description": "Fiecare comandă așteaptă un „da”"
+        },
+        "remember": {
+            "label": "Întreabă, apoi reține",
+            "description": "Permiteți mereu un program după ce aveți încredere în el"
+        },
+        "full": {
+            "label": "Acces complet",
+            "description": "Rulează fără să întrebe, cu excepția dosarelor sensibile"
+        }
+    },
+    "detail": {
+        "back": "Înapoi la computere",
+        "linkedBy": "Conectat de {name}",
+        "offlineSince": "Offline din {when}. Coworkerii vă anunță în loc să ruleze ceva.",
+        "neverConnected": "Încă neconectat. Apare online după ce aplicația {brand} rulează pe el.",
+        "paused": "Pus pe pauză chiar de pe computer. Nimic nu rulează până nu este reluat de acolo.",
+        "approvals": "Aprobări",
+        "commands": "Comenzi",
+        "modeLabel": "Mod de aprobare",
+        "unattended": "Fără nimeni în chat",
+        "unattendedHint": "Programările, declanșatoarele, alți coworkeri și finalul unui proces îl pot folosi",
+        "alwaysAllowed": "Permise mereu",
+        "nothingAllowed": "Nimic deocamdată. Alegeți „Permiteți mereu” la o aprobare din chat.",
+        "interpreterWarning": "Dacă permiteți un interpretor, permiteți orice cod rulat de acesta",
+        "stopAllowing": "Nu mai permiteți {label}",
+        "screen": "Ecran",
+        "screenOn": "Activat. Coworkerii pot vedea și folosi ecranul, câte o conversație pe rând.",
+        "screenOff": "Dezactivat. Poate fi activat doar din aplicația {brand} de pe acest computer.",
+        "machine": "Mașină",
+        "system": "Sistem",
+        "processor": "Procesor",
+        "graphics": "Placă grafică",
+        "memory": "Memorie",
+        "folder": "Dosar",
+        "remove": "Eliminați computerul",
+        "removeTitle": "Eliminați {name}?",
+        "removeBody": "Coworkerii nu vor mai rula nimic pe el. Regulile lui sunt uitate și poate fi conectat din nou din aplicația desktop.",
+        "removeConfirm": "Eliminați",
+        "jobs": "Procese"
+    },
+    "linkDialog": {
+        "title": "Conectați acest computer",
+        "description": "Coworkerii acestui spațiu de lucru vor putea rula comenzi aici",
+        "name": "Nume",
+        "handle": "În chat: <handle></handle>",
+        "everyone": "Oricine din acest spațiu de lucru îl poate folosi prin coworkerii săi",
+        "approval": "Fiecare program nou vă cere mai întâi aprobarea",
+        "pauseAnyTime": "Puneți pe pauză sau deconectați oricând, de aici sau din bara de sistem",
+        "cancel": "Anulați",
+        "link": "Conectați",
+        "linked": "Conectat. Coworkerii îl găsesc ca #{handle}"
+    }
+}

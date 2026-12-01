@@ -1,0 +1,127 @@
+{
+    "hero": {
+        "crumb": "Prețuri",
+        "title": "{price}/lună. Toți Coworkerii incluși.",
+        "lede": "Un singur plan cu Coworkeri și locuri nelimitate, propria mașină în cloud și credite Rerun în fiecare lună. Încercați gratuit {trialDays, plural, one {# zi} few {# zile} other {# de zile}}."
+    },
+    "faqSub": "Tot ce întreabă oamenii despre factură. Dacă întrebarea dumneavoastră nu e aici, fondatorii sunt chiar mai jos.",
+    "plans": {
+        "billingPeriod": "Perioadă de facturare",
+        "monthly": "Lunar",
+        "yearly": "Anual",
+        "discount": "-{percent}",
+        "save": "Economisiți {percent}",
+        "recommended": "Recomandat",
+        "included": "Inclus",
+        "rowIncluded": "Inclus",
+        "rowNotIncluded": "Neinclus",
+        "names": {
+            "trial": "Probă gratuită",
+            "pro": "Pro",
+            "enterprise": "Enterprise"
+        },
+        "lines": {
+            "trial": "Puneți la treabă primii Coworkeri și vedeți ce fac.",
+            "pro": "Toți Coworkerii de care are nevoie afacerea, la lucru în fiecare zi.",
+            "enterprise": "Pentru organizații cu cerințe proprii."
+        },
+        "rows": {
+            "coworkers": {
+                "trial": "{trialAgents, plural, one {# Coworker} few {# Coworkeri} other {# de Coworkeri}} simultan",
+                "pro": "Coworkeri nelimitați",
+                "enterprise": "Coworkeri nelimitați"
+            },
+            "team": "Invitați gratuit toată echipa",
+            "own-ai": "Folosiți propriul AI",
+            "devices": "Aplicație desktop și mobilă",
+            "apps": "Peste {connectors} de aplicații, MCP și API",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "trial": {
+            "priceNote": "timp de {trialDays, plural, one {# zi} few {# zile} other {# de zile}}, apoi Pro",
+            "cta": "Începeți proba gratuită"
+        },
+        "pro": {
+            "monthlyNote": "pe lună, facturat lunar",
+            "yearlyNote": "pe lună, facturat {total} pe an",
+            "cta": "Începeți"
+        },
+        "enterprise": {
+            "perks": {
+                "1": "Tot ce include Pro",
+                "2": "Infrastructură personalizată",
+                "3": "Suport dedicat",
+                "4": "SSO",
+                "5": "SLA"
+            },
+            "cta": "Contactați vânzările"
+        }
+    },
+    "credits": {
+        "title": "Ce sunt creditele Rerun?",
+        "lead": "Date pentru care ați plăti de obicei un instrument dedicat, integrate în Rerun și plătite per utilizare. Gata cu abonamentul la fiecare: Coworkerul caută ce îi trebuie pentru sarcină și plătește doar pentru asta.",
+        "items": {
+            "leads": {
+                "title": "Leaduri",
+                "body": "Prospecți cu e-mailurile de serviciu, numerele de telefon și datele companiei.",
+                "insteadOf": "FullEnrich, Clay"
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Volume de căutare, idei de cuvinte cheie și backlinkuri, rezultate Google și afaceri locale.",
+                "insteadOf": "Semrush, Ahrefs"
+            },
+            "social": {
+                "title": "Social media",
+                "body": "Profiluri și postări publice pe LinkedIn, TikTok, Instagram, X, YouTube, Facebook și Reddit.",
+                "insteadOf": "un instrument de scraping"
+            }
+        },
+        "instead": "În loc de <name>{tools}</name>",
+        "sources": "Surse: {sources}",
+        "note": "Pro include {monthlyCredits} de credite pe lună, iar încă {packCredits} costă {packPrice}. Coworkerul arată costul și întreabă înainte să cheltuiască."
+    },
+    "faq": {
+        "1": {
+            "question": "Plătesc credite ca să folosesc Rerun?",
+            "answer": "Nu. Planul acoperă Rerun în sine: Coworkerii, aplicațiile lor, memoria, skill-urile, rutinele și fiecare rulare. Creditele plătesc doar modelele Rerun și datele plătite. Un Coworker pe propriul abonament Claude sau ChatGPT ori pe propria cheie API nu consumă niciunul."
+        },
+        "2": {
+            "question": "Ce se întâmplă când rămân fără credite?",
+            "answer": "Coworkerii pe propriul AI continuă să lucreze. Cei pe modelele Rerun, precum și datele plătite, așteaptă cele {monthlyCredits} de credite ale lunii următoare sau un pachet de {packCredits} pentru {packPrice}, care nu expiră niciodată."
+        },
+        "3": {
+            "question": "Creditele se reportează?",
+            "answer": "Creditele lunare din Pro se resetează în fiecare lună, deci ce rămâne nu se reportează. Creditele dintr-un pachet nu expiră niciodată, la fel nici creditele din perioada de probă: ce rămâne din ele se reportează când începe Pro."
+        },
+        "4": {
+            "question": "Plătesc per Coworker sau per loc?",
+            "answer": "Nu. Pro are Coworkeri nelimitați și locuri nelimitate. Doar perioada de probă rulează un număr limitat de Coworkeri simultan."
+        },
+        "5": {
+            "question": "Există o probă gratuită?",
+            "answer": "Da, {trialDays, plural, one {# zi} few {# zile} other {# de zile}} cu {trialAgents, plural, one {# Coworker activ} few {# Coworkeri activi} other {# de Coworkeri activi}} simultan și {trialCredits} de credite. Perioada de probă pornește cu un card și astăzi se percep {free}. Anulați înainte de ziua {trialDays} și nu plătiți nimic."
+        },
+        "6": {
+            "question": "LinkedIn și WhatsApp sunt incluse?",
+            "answer": "Sunt aplicații plătite: LinkedIn Pro la {linkedinPrice} pe lună per cont și WhatsApp Pro la {whatsappPrice} pe lună per număr, pe aceeași factură cu planul dumneavoastră. Toate celelalte aplicații din bibliotecă sunt incluse."
+        },
+        "7": {
+            "question": "Șabloanele sunt incluse?",
+            "answer": "Șabloanele din bibliotecă sunt incluse, cu excepția celor cărora creatorul le-a stabilit un preț: acestea se facturează separat de plan, iar pagina lor spune asta."
+        },
+        "8": {
+            "question": "Taxați per sarcină sau per rulare?",
+            "answer": "Nu. Coworkerii pot rula în fiecare oră a fiecărei zile la același preț. Rulările nu sunt niciodată numărate."
+        },
+        "9": {
+            "question": "Pot anula oricând?",
+            "answer": "Da, din Facturare. Coworkerii continuă să ruleze până la sfârșitul perioadei plătite, apoi spațiul de lucru este păstrat 90 de zile, în caz că reveniți."
+        },
+        "10": {
+            "question": "Taxele sunt incluse în preț?",
+            "answer": "Prețurile sunt afișate fără taxe. TVA-ul sau taxa pe vânzări, când se aplică în țara dumneavoastră, se adaugă la plată. Adăugați codul de TVA sau codul fiscal în Facturare pentru facturi."
+        }
+    }
+}

@@ -1,0 +1,63 @@
+{
+    "close": "Închideți",
+    "back": "Înapoi",
+    "moreOptions": "Mai multe opțiuni",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Paleta de comenzi",
+        "description": "Căutați o comandă de executat..."
+    },
+    "combobox": {
+        "placeholder": "Selectați o opțiune",
+        "placeholderMultiple": "Selectați opțiuni",
+        "search": "Căutați…",
+        "empty": "Niciun rezultat",
+        "selected": "Selectate",
+        "remove": "Eliminați {option}",
+        "reorder": "Reordonați {option}"
+    },
+    "filter": {
+        "search": "Căutați: {label}…",
+        "empty": "Nicio potrivire",
+        "clear": "Ștergeți"
+    },
+    "phone": {
+        "code": "Prefix de țară, introduceți un prefix sau o țară",
+        "noCountry": "Nicio țară găsită"
+    },
+    "powerBars": "Putere {filled} din {max}",
+    "markdown": {
+        "openEditor": "Deschideți editorul complet",
+        "done": "Gata"
+    },
+    "upload": {
+        "menu": "Încărcați",
+        "files": "Încărcați fișiere",
+        "folder": "Încărcați un dosar",
+        "failed": "Încărcare eșuată",
+        "finishing": "Se finalizează",
+        "waiting": "În așteptare · {size}",
+        "progress": "Progresul încărcării",
+        "uploadingFile": "Se încarcă {name}",
+        "totalProgress": "Progresul total al încărcării",
+        "retry": "Reîncercați",
+        "cancel": "Anulați",
+        "cancelAll": "Anulați tot",
+        "dismiss": "Închideți",
+        "headingFailed": "{failed, plural, one {# fișier din {total} nu a putut fi încărcat} few {# fișiere din {total} nu au putut fi încărcate} other {# de fișiere din {total} nu au putut fi încărcate}}",
+        "headingDone": "{count, plural, one {# fișier încărcat} few {# fișiere încărcate} other {# de fișiere încărcate}}",
+        "headingUploading": "Se încarcă {current} din {total}",
+        "more": "+ încă {count}"
+    },
+    "waveform": {
+        "live": "Formă de undă audio în timp real",
+        "processing": "Se procesează sunetul",
+        "idle": "Formă de undă audio inactivă"
+    },
+    "colorPicker": {
+        "saturationBrightness": "Saturație și luminozitate",
+        "saturationBrightnessValue": "Saturație {saturation}%, luminozitate {brightness}%",
+        "hue": "Nuanță",
+        "hex": "Culoare hex"
+    }
+}

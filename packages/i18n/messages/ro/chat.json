@@ -1,0 +1,664 @@
+{
+    "actions": {
+        "copy": "Copiați",
+        "copied": "Copiat",
+        "connect": "Conectați",
+        "cancel": "Anulați",
+        "continue": "Continuați",
+        "notNow": "Nu acum",
+        "copiedExclaim": "Copiat!"
+    },
+    "messageActions": {
+        "edit": "Editați",
+        "regenerate": "Regenerați",
+        "copy": "Copiați",
+        "copyLink": "Copiați linkul",
+        "link": "Link",
+        "delete": "Ștergeți",
+        "editHint": "Răspunsurile de după acest mesaj vor fi înlocuite.",
+        "cancel": "Anulați",
+        "send": "Trimiteți",
+        "copied": "Mesaj copiat",
+        "selectionCopied": "Selecție copiată",
+        "linkCopied": "Link copiat",
+        "deleted": "Mesaj șters",
+        "deleteTitle": "Ștergeți acest mesaj?",
+        "deleteUserDescription": "Nici {name} nu îl va mai vedea. Răspunsurile rămân în conversație.",
+        "deleteReplyDescription": "Dispare din conversație, iar nici {name} nu îl va mai vedea.",
+        "voiceNotEditable": "Un mesaj vocal nu poate fi editat.",
+        "busy": "Așteptați să se termine răspunsul înainte de a modifica un mesaj.",
+        "engineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a edita mesajele.",
+        "notReady": "Acest mesaj încă se salvează. Încercați din nou peste câteva momente.",
+        "failed": "Mesajul nu a putut fi modificat. Încercați din nou."
+    },
+    "sources": {
+        "used": "{count, plural, one {# sursă folosită} few {# surse folosite} other {# de surse folosite}}"
+    },
+    "draft": {
+        "label": "Ciornă"
+    },
+    "mcpServer": {
+        "failed": "Conectarea la {name} a eșuat",
+        "notAdded": "Neadăugat",
+        "added": "{name} a fost adăugat",
+        "custom": "Server MCP personalizat",
+        "customWithHost": "Server MCP personalizat · {host}"
+    },
+    "mcpSignIn": {
+        "title": "Conectați-vă la {name}"
+    },
+    "mentions": {
+        "coworkers": "Coworkeri",
+        "commands": "Comenzi",
+        "skills": "Skill-uri",
+        "computers": "Computere",
+        "button": "Menționați un coworker, un skill sau un computer",
+        "coworker": {
+            "action": "Menționați un coworker",
+            "description": "Aduceți un coworker în această conversație",
+            "empty": "Încă niciun alt coworker în acest spațiu de lucru"
+        },
+        "skill": {
+            "action": "Folosiți un skill",
+            "description": "Rulați un ghid salvat pe care coworkerul îl cunoaște",
+            "empty": "Acest coworker nu are încă niciun skill"
+        },
+        "computer": {
+            "action": "Folosiți un computer",
+            "description": "Lăsați coworkerul să lucreze pe un computer conectat",
+            "empty": "Încă niciun computer conectat"
+        }
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}",
+        "emailsVerified": "{valid} din {checked} e-mailuri verificate"
+    },
+    "tableCard": {
+        "openDisabledReason": "Deschideți acest coworker din panou pentru a-i răsfoi baza de date."
+    },
+    "conversation": {
+        "emptyTitle": "Încă nu există mesaje",
+        "emptyDescription": "Începeți o conversație pentru a vedea mesajele aici",
+        "scrollToLatest": "Derulați la cel mai recent mesaj"
+    },
+    "brainProposal": {
+        "create": "Pagină nouă în Brain: {title}",
+        "edit": "Modificare în Brain: {title}",
+        "description": "Propusă spre revizuire. Nimic nu se schimbă până când cineva o acceptă.",
+        "review": "Revizuiți"
+    },
+    "attachments": {
+        "attach": "Atașați fișiere",
+        "open": "Deschideți {name}",
+        "position": "{current} / {total}",
+        "previous": "Atașamentul anterior",
+        "next": "Atașamentul următor",
+        "download": "Descărcați",
+        "waiting": "În așteptare",
+        "finishing": "Se finalizează",
+        "progress": "{percent}%",
+        "progressWithEta": "{percent}% · {eta}",
+        "fileFallback": "fișier",
+        "uploading": "Se încarcă {name}",
+        "retryUpload": "Reîncercați încărcarea",
+        "cancelUpload": "Anulați încărcarea",
+        "remove": "Eliminați atașamentul",
+        "openMore": "Deschideți încă {count}",
+        "uploadFailed": "Încărcarea a eșuat",
+        "uploadingProgress": "Se încarcă · {percent}%",
+        "retryUploading": "Reîncercați {name}",
+        "removeNamed": "Eliminați {name}"
+    },
+    "screen": {
+        "openBrowser": "Deschideți browserul",
+        "takeControl": "Preluați controlul"
+    },
+    "composer": {
+        "link": {
+            "open": "Deschideți",
+            "unlink": "Eliminați linkul"
+        },
+        "subscriptionCta": "Plătiți deja un abonament AI? Rulați acest coworker cu el.",
+        "placeholder": "Tastați @ pentru un coworker, / pentru un skill, # pentru un computer",
+        "placeholderNoSkill": "Tastați @ pentru un coworker, # pentru un computer",
+        "attachmentsMissing": "Unele atașamente nu au fost încărcate. Eliminați-le și atașați-le din nou înainte de a trimite.",
+        "attachmentsFailed": "{count, plural, one {# atașament nu s-a încărcat. Reîncercați sau eliminați-l înainte de a trimite.} few {# atașamente nu s-au încărcat. Reîncercați sau eliminați-le înainte de a trimite.} other {# de atașamente nu s-au încărcat. Reîncercați sau eliminați-le înainte de a trimite.}}",
+        "noFiles": "Acest chat nu acceptă încă fișiere.",
+        "sendFailed": "Mesajul nu a putut fi trimis",
+        "openEditor": "Deschideți editorul complet",
+        "stop": "Opriți rularea curentă",
+        "editor": {
+            "title": "Scrieți mesajul",
+            "description": "Spațiu pentru a structura un mesaj lung. Enter începe un rând nou.",
+            "hint": "Trimiteți cu Cmd + Enter",
+            "cancel": "Anulați",
+            "send": "Trimiteți"
+        },
+        "sidePlaceholder": "Întrebați fără a-l opri pe {name}"
+    },
+    "message": {
+        "showLess": "Afișați mai puțin",
+        "showMore": "Afișați mai mult",
+        "openFile": "Deschideți {path}",
+        "branch": {
+            "previous": "Varianta anterioară",
+            "next": "Varianta următoare",
+            "page": "{current} din {total}"
+        },
+        "goodResponse": "Răspuns bun",
+        "badResponse": "Răspuns slab",
+        "regenerate": "Regenerați",
+        "relayedFor": "{named, select, yes {{name} pentru {person}} other {Chief of Staff pentru {person}}}"
+    },
+    "installGate": {
+        "title": "Configurați {name}",
+        "inProgressTitle": "{name} se configurează",
+        "inProgressHint": "Într-o altă conversație",
+        "facts": "{apps, plural, =0 {~{minutes} min} one {# aplicație · ~{minutes} min} few {# aplicații · ~{minutes} min} other {# de aplicații · ~{minutes} min}}",
+        "continue": "Continuați configurarea",
+        "installing": "Se instalează",
+        "install": "Instalați {name}",
+        "skip": "Omiteți deocamdată"
+    },
+    "activity": {
+        "thinking": "Se gândește...",
+        "processing": "Se procesează cererea...",
+        "crafting": "Se pregătește un răspuns...",
+        "writing": "Scrie...",
+        "runningTool": "Rulează {tool}",
+        "waitingOn": "Îl așteaptă pe {name}",
+        "building": "Se creează {name}",
+        "buildingCoworkers": "Se creează {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} · {done} gata",
+        "waitingOnSubCoworkers": "Așteaptă {count, plural, one {# sub-coworker} few {# sub-coworkeri} other {# de sub-coworkeri}} · {done} gata"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {Întrebare în așteptare} one {Întrebare în așteptare} few {# întrebări în așteptare} other {# de întrebări în așteptare}}",
+        "approval": "{count, plural, =0 {Aprobare necesară} one {Aprobare necesară} few {# aprobări necesare} other {# de aprobări necesare}}",
+        "secret": "{count, plural, =0 {Date de acces necesare} one {Date de acces necesare} few {# date de acces necesare} other {# de date de acces necesare}}",
+        "mcpNamed": "Conectați-vă la {name}",
+        "mcp": "Conectare necesară",
+        "service": "{count, plural, =0 {Aplicație de conectat} one {Aplicație de conectat} few {# aplicații de conectat} other {# de aplicații de conectat}}",
+        "takeover": "E rândul dumneavoastră pe ecran",
+        "spend": "Cheltuială de aprobat",
+        "computer": "Aprobați o comandă pe #{computer}",
+        "feature": "Cerere de trimis echipei {brand}"
+    },
+    "pendingHitl": {
+        "goTo": "{label}, mergeți la ea"
+    },
+    "reasoning": {
+        "thinking": "Se gândește...",
+        "thought": "Gând"
+    },
+    "secretRequest": {
+        "saveFailed": "Datele de acces nu au putut fi salvate"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "Brain actualizat: {title}",
+            "created": "Pagină nouă în Brain: {title}",
+            "deleted": "Eliminat din Brain: {title}",
+            "accepted": "Modificare acceptată: {title}",
+            "acceptedBy": "Modificare de la {name} acceptată: {title}",
+            "dismissed": "Modificare respinsă: {title}",
+            "dismissedBy": "Modificare de la {name} respinsă: {title}"
+        },
+        "notes": {
+            "saved": "Salvat. Toți coworkerii o citesc de la următoarea rulare.",
+            "deleted": "Niciun coworker nu o mai citește. Istoricul ei este păstrat.",
+            "accepted": "Salvat. Toți coworkerii o citesc de la următoarea rulare.",
+            "dismissed": "Pagina rămâne neschimbată."
+        },
+        "undone": "Anulat: {title}",
+        "undoneNote": "Versiunea anterioară a revenit.",
+        "undo": "Anulați",
+        "open": "Deschideți"
+    },
+    "compaction": {
+        "running": "Se compactează contextul…",
+        "failed": "Compactarea contextului a eșuat",
+        "done": "Context compactat",
+        "summarized": "{count, plural, one {# mesaj anterior rezumat} few {# mesaje anterioare rezumate} other {# de mesaje anterioare rezumate}}",
+        "recovered": "~{tokens} tokeni recuperați"
+    },
+    "providerSwitch": {
+        "limit": "Limita {plan} atinsă · {model}",
+        "limitUntil": "Limita {plan} atinsă · {model} până la {time}",
+        "limitUntilDate": "Limita {plan} atinsă · {model} până pe {date}, {time}",
+        "back": "{plan} resetat. Din nou pe {model}."
+    },
+    "scheduledRun": {
+        "label": "Rulare programată",
+        "viewPrompt": "Vedeți promptul",
+        "promptTitle": "Promptul {name}"
+    },
+    "steps": {
+        "count": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
+        "countWithFailures": "{count, plural, one {# pas} few {# pași} other {# de pași}}, {failed, plural, one {# eșuat} few {# eșuați} other {# de eșuați}}",
+        "failed": "{failed, plural, one {# eșuat} few {# eșuați} other {# de eșuați}}",
+        "thinking": "Se gândește",
+        "compacting": "Se compactează"
+    },
+    "subRun": {
+        "failuresInARow": "{count, plural, one {# eșec consecutiv} few {# eșecuri consecutive} other {# de eșecuri consecutive}}",
+        "idle": "Inactiv de {minutes} min",
+        "stopTask": "Opriți această sarcină",
+        "stopped": "Oprit, munca parțială a fost păstrată",
+        "stoppedWithRun": "Oprit odată cu rularea",
+        "failed": "Eșuat",
+        "earlier": "+{count} anterioare",
+        "verbs": {
+            "search": "Caută {summary}",
+            "read": "Citește {summary}",
+            "browse": "Navighează {summary}",
+            "run": "Rulează {summary}",
+            "write": "Scrie {summary}",
+            "edit": "Editează {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "trunchiat",
+        "empty": "Niciun conținut",
+        "payload": "Conținut"
+    },
+    "voice": {
+        "sendFailed": "Înregistrarea nu a putut fi trimisă.",
+        "sendFailedHint": "Reîncercați sau renunțați la ea.",
+        "waitingForMicrophone": "Se așteaptă microfonul...",
+        "microphone": "Microfon...",
+        "transcribing": "Se transcrie...",
+        "hideTranscript": "Ascundeți transcrierea",
+        "transcript": "Transcriere",
+        "copyTranscript": "Copiați transcrierea",
+        "pause": "Pauză",
+        "play": "Redați mesajul vocal",
+        "seek": "Derulați",
+        "record": "Înregistrați un mesaj vocal",
+        "discard": "Renunțați",
+        "discardLabel": "Renunțați la înregistrare",
+        "retry": "Reîncercați",
+        "send": "Trimiteți",
+        "retryLabel": "Reîncercați trimiterea înregistrării",
+        "sendLabel": "Trimiteți înregistrarea",
+        "unsupported": "Mesajele vocale nu sunt acceptate în acest browser.",
+        "microphoneBlocked": "Accesul la microfon este blocat. Permiteți-l din setările browserului pentru a înregistra.",
+        "noMicrophone": "Niciun microfon disponibil.",
+        "startFailed": "Înregistrarea nu a putut porni.",
+        "nothingHeard": "Nu s-a auzit nimic în această înregistrare.",
+        "voiceMessageFailed": "Mesajul vocal nu a putut fi trimis.",
+        "nothingRecorded": "Nu s-a înregistrat nimic."
+    },
+    "agentInstall": {
+        "started": "Instalare începută",
+        "complete": "Instalare finalizată",
+        "viewGuide": "Vedeți ghidul",
+        "guideTitle": "Ghid de instalare {name}"
+    },
+    "setupEvents": {
+        "notificationSent": "V-a trimis o notificare",
+        "read": "Citită",
+        "schedulesOn": "{count, plural, one {# programare activă} few {# programări active} other {# de programări active}}",
+        "triggersOn": "{count, plural, one {# declanșator activ} few {# declanșatoare active} other {# de declanșatoare active}}",
+        "setUp": "{name} este configurat",
+        "setupComplete": "Configurare finalizată",
+        "connectedHint": "Conectat, coworkerul îl poate folosi",
+        "signInHint": "Conectați-vă o dată ca să-l poată folosi coworkerul",
+        "connected": "Conectat",
+        "signIn": "Conectați-vă"
+    },
+    "takeover": {
+        "opened": "Browserul este deschis pe desktopul coworkerului. Reveniți aici când ați terminat.",
+        "opensSite": "Deschide {site} în browserul coworkerului, ca să-l controlați dumneavoastră.",
+        "opens": "Deschide browserul coworkerului, ca să-l controlați dumneavoastră.",
+        "skipLabel": "Omiteți preluarea browserului",
+        "privacy": "Conturile în care vă conectați rămân în browserul acestui coworker, pe mașina dumneavoastră.",
+        "openAgain": "Deschideți din nou",
+        "closing": "Se închide…",
+        "done": "Gata",
+        "skip": "Omiteți",
+        "openBrowser": "Deschideți browserul"
+    },
+    "video": {
+        "play": "Redați {name}",
+        "pause": "Puneți pe pauză {name}",
+        "previewUnavailable": "Previzualizare indisponibilă",
+        "openFullScreen": "Deschideți {name} pe tot ecranul"
+    },
+    "tool": {
+        "error": "Eroare",
+        "output": "Rezultat",
+        "input": "Date de intrare",
+        "completedIn": "Finalizat în {duration}"
+    },
+    "webhookRun": {
+        "label": "Webhook primit",
+        "viewPrompt": "Vedeți promptul",
+        "viewPayload": "Vedeți conținutul",
+        "promptTitle": "Promptul {name}",
+        "payloadTitle": "Conținutul {name}"
+    },
+    "question": {
+        "tooManyFiles": "Puteți atașa cel mult {max} fișiere. {rejected, plural, one {# fișier nu a fost adăugat.} few {# fișiere nu au fost adăugate.} other {# de fișiere nu au fost adăugate.}}",
+        "uploadsFailed": "{count, plural, one {# atașament nu a putut fi încărcat. Reîncercați sau eliminați-l înainte de a răspunde.} few {# atașamente nu au putut fi încărcate. Reîncercați sau eliminați-le înainte de a răspunde.} other {# de atașamente nu au putut fi încărcate. Reîncercați sau eliminați-le înainte de a răspunde.}}"
+    },
+    "queued": {
+        "stopping": "Se oprește rularea curentă",
+        "badge": "În coadă",
+        "attachmentsOnly": "Doar atașamente",
+        "sendNowStops": "Trimiteți acum, oprește rularea curentă",
+        "sendNow": "Trimiteți acum",
+        "sendNowLabel": "Trimiteți acum mesajul din coadă",
+        "remove": "Eliminați",
+        "removeLabel": "Eliminați mesajul din coadă"
+    },
+    "side": {
+        "command": "Întrebați în paralel",
+        "commandDescription": "Întrebare rapidă, {name} continuă să lucreze",
+        "strip": "{name} continuă să lucreze · nu se adaugă la conversație",
+        "exit": "Înapoi la un mesaj normal",
+        "badge": "În paralel",
+        "close": "Închideți (Esc)",
+        "closeLabel": "Închideți",
+        "answering": "{name} răspunde…",
+        "footer": "Nu se adaugă la conversație · Esc pentru a închide",
+        "errors": {
+            "engineOutdated": "Mașina spațiului dumneavoastră de lucru nu poate încă răspunde în paralel. Se actualizează singură, încercați din nou mai târziu.",
+            "budget": "Creditele {brand} s-au epuizat, așa că {name} nu a putut răspunde.",
+            "planLimit": "Planul acestui model a atins limita de utilizare. Alegeți alt model și întrebați din nou.",
+            "sessionNotFound": "Această conversație nu mai există. Deschideți-o din nou pentru a întreba în paralel.",
+            "failed": "{name} nu a putut răspunde. Încercați din nou."
+        }
+    },
+    "quote": {
+        "reply": "Răspundeți",
+        "replyToBubble": "Răspundeți la acest mesaj",
+        "placeholder": "Răspundeți la acest pasaj…",
+        "remove": "Eliminați citatul",
+        "you": "Dumneavoastră",
+        "showSource": "Mergeți la mesajul citat"
+    },
+    "context": {
+        "usedLabel": "Context folosit: {percent}%",
+        "title": "Context",
+        "input": "Intrare",
+        "cached": "Din cache",
+        "reasoning": "Raționament",
+        "output": "Ieșire",
+        "total": "Total"
+    },
+    "feedback": {
+        "negativeTitle": "Trimiteți feedback negativ",
+        "positiveTitle": "Trimiteți feedback pozitiv",
+        "categoryLabel": "Ce tip de problemă doriți să raportați?",
+        "categoryPlaceholder": "Selectați…",
+        "detailsLabel": "Vă rugăm să oferiți detalii",
+        "negativePlaceholder": "Ce nu v-a mulțumit la acest răspuns?",
+        "positivePlaceholder": "Ce v-a mulțumit la acest răspuns?",
+        "disclaimer": "Trimiterea acestui raport partajează conversația cu echipa {brand}, ca să putem îmbunătăți coworkerii dumneavoastră.",
+        "cancel": "Anulați",
+        "submit": "Trimiteți",
+        "categories": {
+            "ui_bug": "Eroare de interfață",
+            "did_not_follow": "Nu a urmat cererea mea",
+            "not_factual": "Informații incorecte",
+            "incomplete": "Răspuns incomplet",
+            "wrong_tool": "Instrument sau aplicație greșită",
+            "tool_error": "Eroare de instrument sau de conexiune",
+            "too_slow": "Prea lent",
+            "memory": "Problemă cu memoria",
+            "other": "Altceva"
+        },
+        "removeFailed": "Feedbackul nu a putut fi eliminat",
+        "saveFailed": "Feedbackul nu a putut fi salvat",
+        "thanks": "Vă mulțumim pentru feedback"
+    },
+    "providerError": {
+        "fallbackTitle": "A apărut o problemă",
+        "runInFlight": "O rulare pornită anterior ocupă încă această conversație. Opriți-o pentru a trimite mesajul.",
+        "stop": {
+            "title": "Opriți această rulare",
+            "cta": "Opriți rularea",
+            "description": "Eliberează conversația pentru mesajul dumneavoastră."
+        },
+        "newConversation": {
+            "title": "Începeți o conversație nouă",
+            "cta": "Conversație nouă",
+            "description": "Deschide o conversație nouă cu acest coworker."
+        },
+        "continue": {
+            "title": "Continuați rularea",
+            "cta": "Continuați",
+            "description": "Reia de unde a fost întrerupt coworkerul."
+        },
+        "retry": {
+            "title": "Încercați din nou",
+            "cta": "Reîncercați",
+            "description": "Retrimite ultimul mesaj."
+        },
+        "switch": {
+            "title": "Treceți la alt model",
+            "cta": "Schimbați",
+            "descriptionModel": "Alegeți alt model pentru această conversație.",
+            "descriptionConnection": "Alegeți altă conexiune a acestui spațiu de lucru."
+        },
+        "reconnect": {
+            "title": "Reconectați",
+            "cta": "Reconectați",
+            "description": "Conectați-vă din nou la conexiunea pe care rulează acest coworker.",
+            "descriptionReplaceKey": "Lipiți noua cheie în conexiunea pe care rulează acest coworker."
+        }
+    },
+    "budget": {
+        "title": "Credite {brand}",
+        "paused": {
+            "title": "Credite {brand} suspendate",
+            "body": "Coworkerii dumneavoastră nu pot folosi modelele {brand} sau datele plătite până când cineva nu le reactivează.",
+            "actionTitle": "Reactivați creditele {brand}",
+            "actionDescription": "Cheltuielile reîncep imediat.",
+            "cta": "Reactivați"
+        },
+        "preTrial": {
+            "body": "Ați consumat {credits} incluse la un cont nou. Abonamentul deblochează restul.",
+            "actionDescription": "Coworkerii continuă să lucreze, anulați oricând."
+        },
+        "subscribe": {
+            "title": "Abonați-vă acum",
+            "cta": "Abonați-vă",
+            "descriptionTrial": "Perioada de probă se încheie azi. {credits} incluse în fiecare lună.",
+            "description": "{credits} incluse în fiecare lună."
+        },
+        "topUp": {
+            "title": "Reîncărcați creditele {brand}",
+            "cta": "Reîncărcați",
+            "description": "Sau așteptați, se resetează luna viitoare."
+        },
+        "usedUp": {
+            "noCredit": "Acest spațiu de lucru nu are încă credite {brand}.",
+            "trial": "Ați consumat {credits} din perioada de probă gratuită.",
+            "period": "Ați consumat creditele {brand} pentru această perioadă."
+        },
+        "ownConnection": {
+            "body": "Această conversație a rulat pe {brand}, iar planul dumneavoastră {plan} este conectat."
+        },
+        "runOn": "Rulați pe {plan}",
+        "or": "Sau",
+        "connectProvider": {
+            "body": "Plătiți deja Claude sau ChatGPT? Rulați coworkerii pe acel plan, fără costuri suplimentare aici.",
+            "claude": "Conectați Claude",
+            "chatgpt": "Conectați ChatGPT"
+        },
+        "subscribeToKeepWorking": "Abonați-vă ca coworkerii să lucreze în continuare.",
+        "resetsNextMonth": "Se resetează luna viitoare.",
+        "lifetime": {
+            "ownConnection": "Planul pe viață rulează pe propria dumneavoastră AI, iar planul {plan} este conectat.",
+            "connectProvider": "Planul pe viață rulează pe propria dumneavoastră AI. Adăugați o cheie API sau conectați ChatGPT ca coworkerii să lucreze în continuare.",
+            "connectProviderWithClaude": "Planul pe viață rulează pe propria dumneavoastră AI. Adăugați o cheie API sau conectați Claude ori ChatGPT ca coworkerii să lucreze în continuare.",
+            "apiKeyTitle": "Folosiți o cheie API",
+            "apiKeyDescription": "Anthropic, OpenAI, Google, OpenRouter sau un endpoint personalizat.",
+            "apiKeyCta": "Adăugați o cheie",
+            "body": "Planul pe viață rulează pe propria dumneavoastră AI.",
+            "connectTitle": "Conectați-vă AI-ul",
+            "connectDescription": "O cheie API sau ChatGPT.",
+            "connectDescriptionWithClaude": "O cheie API, Claude sau ChatGPT.",
+            "connectCta": "Conectați"
+        },
+        "trial": {
+            "onPro": "Sunteți pe Pro.",
+            "resuming": "Coworkerul reia sarcina.",
+            "resumingNamed": "{name} reia sarcina.",
+            "title": "Creditele de probă s-au epuizat",
+            "stopped": "{name} s-a oprit.",
+            "continueWithPro": "Continuați cu Pro · {price}/lună",
+            "useMyPlan": "Sau folosiți planul meu:"
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "Conectat",
+            "skipped": "Omis",
+            "notReconnected": "Nereconectat",
+            "notFound": "Negăsit",
+            "stored": "Salvată",
+            "approved": "Aprobat",
+            "notNow": "Nu acum"
+        },
+        "apps": {
+            "title": "Aplicații",
+            "meta": "{connected} din {total} conectate",
+            "insteadOf": "În loc de {name}"
+        },
+        "answers": {
+            "title": {
+                "one": "Răspuns",
+                "other": "Răspunsuri"
+            },
+            "meta": "{answered} din {total} cu răspuns"
+        },
+        "keys": {
+            "title": "Chei",
+            "meta": "{stored} din {total} salvate",
+            "note": "Stocate în Box. Coworkerul vede doar numele.",
+            "vaultNote": "Stocate în Vault. Chief of Staff vede doar numele."
+        },
+        "approvals": {
+            "title": {
+                "one": "Aprobare",
+                "other": "Aprobări"
+            },
+            "metaBoth": "{approved} aprobate, {declined} nu acum",
+            "metaApproved": "{approved} aprobate",
+            "metaDeclined": "{declined} nu acum"
+        },
+        "mcp": {
+            "title": "Server MCP"
+        },
+        "takeover": {
+            "handedBackOn": "Ați predat browserul înapoi pe {url}",
+            "handedBack": "Ați predat browserul înapoi"
+        },
+        "dismissed": {
+            "service": "Ați închis configurarea aplicației",
+            "question": "Ați omis întrebările",
+            "secret": "Ați refuzat să partajați cheile",
+            "mcp": "Ați omis conectarea",
+            "takeover": "Ați lăsat browserul coworkerului",
+            "feature": "Cerere netrimisă"
+        },
+        "computer": {
+            "status": {
+                "allowed": "Permis",
+                "always": "Permis mereu",
+                "denied": "Refuzat"
+            },
+            "screen": "Ecran, mouse și tastatură"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "Rularea curentă nu a putut fi oprită. Mesajul va fi trimis când se încheie.",
+        "selectModel": "Alegeți un model pentru a începe: deschideți meniul de modele de mai jos.",
+        "emptyTitle": "Începeți o conversație",
+        "emptyDescription": "Trimiteți un mesaj acestui coworker",
+        "runStoppedResponding": "Rularea nu mai răspunde. Opriți-o pentru a trimite alt mesaj.",
+        "continueWhereLeftOff": "Continuați de unde ați rămas.",
+        "alwaysAllowFailed": "„Cheltuiți fără a întreba” nu a putut fi activat. Această aprobare rămâne valabilă, în limita estimării."
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, one {{names} este prea mare pentru a fi atașat.} =2 {{names} sunt prea mari pentru a fi atașate.} few {{names} și încă {more} sunt prea mari pentru a fi atașate.} other {{names} și încă {more} sunt prea mari pentru a fi atașate.}}",
+        "addFiles": "Adăugați fotografii sau fișiere",
+        "takeScreenshot": "Faceți o captură de ecran",
+        "noMatchingFiles": "Niciun fișier nu corespunde tipurilor acceptate.",
+        "tooManyFiles": "Puteți atașa cel mult {max} fișiere. {rejected, plural, one {# fișier nu a fost adăugat.} few {# fișiere nu au fost adăugate.} other {# de fișiere nu au fost adăugate.}}",
+        "uploadFiles": "Încărcați fișiere",
+        "dropFiles": "Plasați fișierele pentru atașare",
+        "placeholder": "Ce doriți să aflați?",
+        "stop": "Opriți",
+        "submit": "Trimiteți"
+    },
+    "spend": {
+        "estimatedTotal": "Total estimat",
+        "creditsUnit": "{count, plural, one {credit} few {credite} other {de credite}}",
+        "creditsLeft": "{amount} {count, plural, one {credit rămas} few {credite rămase} other {de credite rămase}}",
+        "creditsMissing": "Lipsesc {amount}",
+        "notNow": "Nu acum",
+        "alwaysAllow": "Permiteți mereu",
+        "approveOnce": "Aprobați o dată",
+        "addCredits": "Adăugați credite",
+        "receipt": {
+            "approvedOnce": "Aprobat o dată",
+            "alwaysAllowed": "Permis mereu",
+            "notNow": "Nu acum",
+            "ofTotal": "/ {amount} {count, plural, one {credit} few {credite} other {de credite}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "Rularea unei comenzi pe <computer></computer>",
+        "titleCommands": "{count, plural, one {Rularea a # comandă pe <computer></computer>} few {Rularea a # comenzi pe <computer></computer>} other {Rularea a # de comenzi pe <computer></computer>}}",
+        "titleScreen": "Folosirea ecranului <computer></computer>",
+        "deny": "Refuzați",
+        "allow": "Permiteți",
+        "alwaysAllow": "Permiteți mereu {program}",
+        "interpreterWarning": "Dacă permiteți mereu {program}, permiteți orice cod rulat de acesta",
+        "alwaysFailed": "Regula nu a putut fi păstrată pe computer: permis doar de această dată.",
+        "titleFiles": "{count, plural, one {Folosirea unui fișier de pe <computer></computer>} few {Folosirea a # fișiere de pe <computer></computer>} other {Folosirea a # de fișiere de pe <computer></computer>}}",
+        "alwaysAllowFolder": "Permiteți mereu acest dosar",
+        "folderNote": "„Mereu” permite toate fișierele din {folder}",
+        "inFolder": "În {folder}"
+    },
+    "computerJob": {
+        "state": {
+            "running": "Rulează",
+            "succeeded": "Gata",
+            "failed": "Eșuat",
+            "stopped": "Oprit",
+            "lost": "Pierdut",
+            "offline": "Computer deconectat",
+            "gone": "Indisponibil"
+        },
+        "stop": "Opriți",
+        "offlineNote": "Continuă să ruleze acolo. Coworkerul primește răspunsul când computerul revine.",
+        "lostNote": "{brand} a fost închis pe computer în timpul rulării.",
+        "goneNote": "Acest proces nu mai poate fi citit: computerul a fost eliminat sau nu mai recunoaște procesul."
+    },
+    "jobEnd": {
+        "label": "Proces încheiat pe <computer>#{handle}</computer>",
+        "viewReport": "Vedeți raportul",
+        "reportTitle": "Ce a raportat #{computer}"
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "Funcționalitate",
+            "bug": "Eroare",
+            "improvement": "Îmbunătățire"
+        },
+        "today": "<strong>Astăzi:</strong> {workaround}",
+        "notNow": "Nu acum",
+        "edit": "Editați",
+        "done": "Gata",
+        "send": "Trimiteți echipei",
+        "titleLabel": "Titlu",
+        "descriptionLabel": "Descriere",
+        "sent": "Trimis echipei {brand}: <muted>{title}</muted>",
+        "reviewIt": "Revizuiți",
+        "sendFailed": "Cererea nu a putut fi trimisă. Încercați din nou."
+    }
+}

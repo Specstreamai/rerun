@@ -1,0 +1,43 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
+        "stepsWithFailures": "{count, plural, one {# pas} few {# pași} other {# de pași}}, {failed, plural, one {# eșuat} few {# eșuați} other {# de eșuați}}",
+        "failed": "{failed, plural, one {# eșuat} few {# eșuați} other {# de eșuați}}"
+    },
+    "tool": {
+        "input": "Intrare",
+        "error": "Eroare",
+        "output": "Rezultat",
+        "completedInMs": "Finalizat în {ms} ms",
+        "completedInSeconds": "Finalizat în {seconds} s"
+    },
+    "reasoning": {
+        "thinking": "Se gândește...",
+        "thought": "Raționament"
+    },
+    "compaction": {
+        "running": "Se compactează contextul…",
+        "failed": "Compactarea contextului a eșuat",
+        "done": "Context compactat",
+        "summarized": "Mesaje anterioare rezumate: {count}",
+        "recovered": "~{count} tokeni recuperați"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# eșec} few {# eșecuri} other {# de eșecuri}}",
+        "idle": "Inactiv de {minutes} min",
+        "stop": "Opriți această sarcină",
+        "failed": "Eșuată",
+        "stopped": "Oprită, munca parțială a fost păstrată",
+        "stoppedWithRun": "Oprită odată cu rularea",
+        "earlier": "+{count} anterioare",
+        "verbs": {
+            "web_search": "Caută {summary}",
+            "web_fetch": "Citește {summary}",
+            "browser_navigate": "Navighează pe {summary}",
+            "shell_exec": "Rulează {summary}",
+            "fs_read": "Citește {summary}",
+            "fs_write": "Scrie {summary}",
+            "fs_edit": "Editează {summary}"
+        }
+    }
+}

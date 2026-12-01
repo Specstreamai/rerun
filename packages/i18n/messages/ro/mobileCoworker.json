@@ -1,0 +1,88 @@
+{
+    "access": {
+        "boxManage": "Doar un administrator sau un manager al acestui Box poate modifica asta.",
+        "aiProvidersAdminOnly": "Doar un administrator poate modifica furnizorii AI.",
+        "noManagedBox": "Pentru a adăuga un coworker aveți nevoie de un Box pe care îl gestionați. Creați unul pe {host} sau întrebați un administrator.",
+        "boxesFailed": "Nu am putut încărca Boxes. Încercați din nou peste câteva momente.",
+        "noBoxYet": "Acest spațiu de lucru nu are încă niciun Box. Creați unul pe {host}.",
+        "foremanAdminOnly": "Doar un administrator poate modifica Chief of Staff."
+    },
+    "page": {
+        "loadFailed": "Încărcare eșuată. Reîncercați în curând."
+    },
+    "details": {
+        "back": "Înapoi",
+        "more": "Mai mult",
+        "delete": "Ștergeți coworkerul",
+        "edit": "Editați",
+        "files": "Fișiere",
+        "apps": "Aplicații",
+        "routines": "Rutine",
+        "computer": "Calculator",
+        "notifications": "Notificări",
+        "working": "Lucrează",
+        "idle": "Inactiv",
+        "off": "Oprit",
+        "none": "Niciuna",
+        "appsToConnect": "{count} de conectat",
+        "appsConnected": "{count} conectate",
+        "filesCount": "{count}",
+        "filesTruncated": "{count}+",
+        "routinesOn": "{count} active",
+        "renameTitle": "Redenumiți",
+        "save": "Salvați",
+        "renameFailed": "Redenumirea a eșuat",
+        "deleteTitle": "Ștergeți {name}?",
+        "deleteMessage": "Coworkerul și datele lui vor fi șterse definitiv. Acțiunea nu poate fi anulată.",
+        "deleteConfirm": "Ștergeți",
+        "deleteFailed": "Ștergerea a eșuat"
+    },
+    "apps": {
+        "title": "Aplicații",
+        "status": {
+            "needsSignIn": "Conectare necesară",
+            "needsSetup": "Configurare necesară",
+            "error": "Eroare"
+        },
+        "connect": "Conectați",
+        "connectNew": "Cont nou",
+        "empty": "Încă nicio aplicație.",
+        "askInChat": "Cereți-i lui {name} în chat să adauge o aplicație.",
+        "connectFailed": "Nu s-a putut conecta {name}"
+    },
+    "files": {
+        "title": "Fișiere",
+        "media": "Media",
+        "docs": "Documente",
+        "earlier": "Mai devreme",
+        "thisMonth": "Luna aceasta",
+        "open": "Deschideți {name}",
+        "fileFallback": "fișier",
+        "noMedia": "Niciun fișier media",
+        "noDocs": "Niciun document",
+        "emptyHint": "Ce creează {name} va apărea aici.",
+        "truncated": "Doar cele mai noi fișiere. Toate sunt pe web."
+    },
+    "routines": {
+        "title": "Rutine",
+        "once": "O dată, {date}",
+        "webhook": "Webhook",
+        "empty": "Încă nicio rutină.",
+        "askInChat": "Cereți-i lui {name} în chat să configureze una.",
+        "turnOnFailed": "Nu s-a putut activa {name}",
+        "turnOffFailed": "Nu s-a putut dezactiva {name}"
+    },
+    "create": {
+        "title": "Coworker nou",
+        "nameLabel": "Nume",
+        "namePlaceholder": "Scout",
+        "descriptionLabel": "Ce ar trebui să facă?",
+        "descriptionPlaceholder": "Agențiile de marketing din Cluj, cu un prim e-mail redactat pentru fiecare",
+        "descriptionHelp": "Prima lui sarcină. Începe imediat.",
+        "boxLabel": "Box",
+        "submit": "Creați",
+        "pausedTitle": "{name} este suspendat",
+        "pausedMessage": "Abonamentul nu mai are locuri libere pentru coworkeri. Treceți la Pro pe rerun.build pentru coworkeri nelimitați.",
+        "failed": "Coworkerul nu a putut fi creat"
+    }
+}

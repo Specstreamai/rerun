@@ -1,0 +1,45 @@
+{
+    "contact": "Contactați {manager}",
+    "contactShort": "Contactați",
+    "pay": "Plătiți",
+    "removeAsk": "Pentru a elimina pe cineva, contactați {manager}",
+    "templateUnavailable": "Indisponibil în acest spațiu de lucru",
+    "paused": {
+        "title": "Acest spațiu de lucru este suspendat.",
+        "body": "Contactați {manager} pentru a-l reactiva.",
+        "reason": "Acest spațiu de lucru este suspendat. Contactați {manager}.",
+        "coworker": "Contactați {manager}, iar {name} continuă exact de unde s-a oprit."
+    },
+    "restoring": {
+        "waiting": "Acest spațiu de lucru este primul la rând.",
+        "failed": "Am fost alertați și îl readucem manual."
+    },
+    "credit": {
+        "title": "Credite",
+        "providedBy": "Oferite de {manager}",
+        "outTitle": "Credite epuizate",
+        "out": "Contactați {manager} pentru mai multe.",
+        "outOwnPlan": "Contactați {manager} pentru a primi mai multe sau folosiți abonamentul {plan}, deja conectat.",
+        "outOwnAi": "Contactați {manager} pentru a primi mai multe sau rulați coworkerii pe propriul AI.",
+        "usedUp": "Credite epuizate. Contactați {manager}.",
+        "usage": "{percent}% din credite folosite",
+        "detailUsedUp": "Coworkerii care rulează pe aceste credite sunt suspendați. Contactați {manager} pentru a primi mai multe sau alegeți alt model implicit ca să continue.",
+        "detailIncluded": "Oferite de {manager}. Fără cheie, nimic de configurat.",
+        "defaultPick": "Creditele sunt epuizate, așa că coworkerii fără model propriu sunt suspendați. Contactați {manager} sau alegeți alt model ca să continue.",
+        "defaultAdd": "Creditele sunt epuizate, așa că coworkerii fără model propriu sunt suspendați. Contactați {manager} sau adăugați un abonament ori o cheie API ca să continue.",
+        "noneTitle": "Nu sunt incluse credite",
+        "noneBody": "Coworkerii rulează pe AI-ul pe care l-ați conectat. Dacă doriți credite, contactați {manager}.",
+        "notGiven": "{manager} nu a oferit credite acestui spațiu de lucru. Rulați coworkerii pe propriul AI."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Nu aveți acces",
+            "body": "{email} nu are niciun spațiu de lucru aici. Cereți o invitație de la {brand}.",
+            "bodyUnnamed": "Acest cont nu are niciun spațiu de lucru aici. Cereți o invitație de la {brand}."
+        },
+        "unavailable": {
+            "title": "{brand} este indisponibil",
+            "body": "Reveniți mai târziu."
+        }
+    }
+}

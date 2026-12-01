@@ -1,0 +1,97 @@
+{
+    "detail": {
+        "readOnly": "Acest fișier poate fi doar citit",
+        "stillLoading": "Fișierul încă se încarcă",
+        "previousFile": "Fișierul anterior",
+        "nextFile": "Fișierul următor",
+        "editNotText": "Aici pot fi editate doar fișiere text.",
+        "editTruncated": "Acest fișier depășește {limit} de caractere și nu poate fi editat aici. Descărcați-l sau cereți coworkerului să-l editeze.",
+        "editBinary": "Acest fișier nu este text, așa că editarea lui aici l-ar corupe."
+    },
+    "actions": {
+        "truncated": "Trunchiat",
+        "edit": "Editați",
+        "download": "Descărcați",
+        "deleteFile": "Ștergeți fișierul"
+    },
+    "delete": {
+        "title": "Ștergeți {name}?",
+        "file": "Fișierul este șters din Box. Această acțiune este ireversibilă.",
+        "folder": "Dosarul și tot conținutul lui sunt șterse din Box. Această acțiune este ireversibilă."
+    },
+    "editor": {
+        "unsaved": "Nesalvat",
+        "cancel": "Anulați",
+        "noChanges": "Nicio modificare de salvat",
+        "save": "Salvați modificările",
+        "conflictTitle": "{name} s-a modificat în Box",
+        "conflictDescription": "Cineva, sau un coworker, a scris în acest fișier după ce l-ați deschis. Dacă salvați acum, versiunea lor este înlocuită cu a dumneavoastră.",
+        "overwrite": "Suprascrieți",
+        "keepTheirs": "Păstrați versiunea lor",
+        "discardTitle": "Renunțați la modificări?",
+        "discardDescription": "Modificările aduse fișierului {name} nu sunt încă salvate. Dacă închideți editorul, se pierd.",
+        "discard": "Renunțați la modificări",
+        "keepEditing": "Continuați editarea"
+    },
+    "preview": {
+        "noPreview": "Nu există previzualizare pentru acest tip de fișier",
+        "download": "Descărcați",
+        "readFailed": "Acest fișier nu a putut fi citit",
+        "showSource": "Afișați sursa",
+        "showRendered": "Afișați ca pagină"
+    },
+    "publish": {
+        "publish": "Publicați",
+        "publishPublicly": "Publicați public",
+        "publishedLink": "Link publicat",
+        "publicLink": "Link public",
+        "open": "Deschideți",
+        "openPublicLink": "Deschideți linkul public",
+        "copyLink": "Copiați linkul",
+        "copyPublicLink": "Copiați linkul public",
+        "shareSettings": "Setări de partajare",
+        "unpublish": "Anulați publicarea",
+        "unshare": "Opriți partajarea",
+        "unpublishTitle": "Anulați publicarea {name}?",
+        "unshareTitle": "Opriți partajarea {name}?",
+        "unpublishDescription": "Linkul nu mai funcționează imediat, pentru toți cei care îl au.",
+        "unshareDescription": "Linkul public nu mai funcționează imediat. Oricine îl deține primește o eroare 404."
+    },
+    "empty": {
+        "title": "Dosar gol",
+        "goUp": "Cu un nivel mai sus"
+    },
+    "grid": {
+        "parentDirectory": "Dosarul părinte",
+        "openFolder": "Deschideți dosarul",
+        "open": "Deschideți",
+        "download": "Descărcați",
+        "rename": "Redenumiți",
+        "delete": "Ștergeți",
+        "published": "Publicat"
+    },
+    "list": {
+        "newName": "Nume nou",
+        "dropHere": "Plasați aici fișiere sau dosare pentru a le încărca",
+        "name": "Nume",
+        "size": "Dimensiune",
+        "type": "Tip",
+        "empty": "Nimic aici deocamdată. Tot ce descarcă, creează sau editează un coworker pentru întregul spațiu de lucru ajunge în acest dosar, la fel ca fișierele pe care le plasați pe această pagină.",
+        "actionsFor": "Acțiuni pentru {name}",
+        "folder": "Dosar",
+        "file": "Fișier"
+    },
+    "uploadOutcome": {
+        "allFailed": "Încărcarea a eșuat",
+        "someFailed": "{failed} din {total, plural, one {# fișier} few {# fișiere} other {# de fișiere}} nu au putut fi încărcate",
+        "uploaded": "{count, plural, one {# fișier încărcat} few {# fișiere încărcate} other {# de fișiere încărcate}}",
+        "sessionExpired": "Sesiunea a expirat. Reîncărcați pagina și încercați din nou.",
+        "tooLarge": "Acest fișier este prea mare pentru a fi încărcat.",
+        "retryLater": "Încărcarea a eșuat. Reîncercați în câteva momente.",
+        "networkFailed": "Încărcarea a eșuat. Verificați conexiunea și reîncercați.",
+        "oversized": "{names}{more, plural, =0 {} one { și încă #} few { și încă #} other { și încă #}} {count, plural, one {depășește} few {depășesc} other {depășesc}} limita de {limit} MB.",
+        "machineUpdating": "Mașina acestui spațiu de lucru se actualiza. Reîncercați încărcarea.",
+        "engineUpdateNeeded": "Acest spațiu de lucru rulează pe o mașină care are nevoie de o actualizare a motorului pentru a accepta fișiere de peste {limit} MB. Se actualizează singură, așa că încercați din nou în câteva minute.",
+        "machineUnreachable": "{name} nu a putut fi încărcat. Este posibil ca mașina dumneavoastră să nu poată fi accesată."
+    }
+}

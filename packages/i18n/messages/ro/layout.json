@@ -1,0 +1,281 @@
+{
+    "loading": "Se încarcă...",
+    "theme": "Temă",
+    "language": "Limbă",
+    "signIn": "Conectați-vă",
+    "purchaseCancelled": "Achiziție anulată",
+    "help": {
+        "label": "Ajutor",
+        "contactSupport": "Contactați asistența"
+    },
+    "menu": {
+        "whatsNew": "Noutăți",
+        "gettingStarted": "Primii pași",
+        "docs": "Documentație",
+        "community": "Comunitate",
+        "shortcuts": "Scurtături",
+        "installApp": "Instalați aplicația",
+        "desktopApp": "Descărcați aplicația desktop",
+        "hireExpert": "Angajați un expert"
+    },
+    "power": {
+        "menuItem": "Reporniți mașina",
+        "cancel": "Anulați",
+        "failed": "Ceva nu a funcționat",
+        "restart": {
+            "title": "Reporniți mașina?",
+            "description": "Niciun coworker din acest spațiu de lucru nu va fi accesibil timp de câteva minute.",
+            "confirmLabel": "Reporniți",
+            "pending": "Se repornește mașina…",
+            "success": "Repornirea a început, mașina revine în câteva minute."
+        }
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers} întâmpină probleme.",
+            "many": "{providers} întâmpină probleme."
+        },
+        "headlineLong": {
+            "one": "{providers} întâmpină probleme. Coworkerii pot fi mai lenți sau pot eșua.",
+            "many": "{providers} întâmpină probleme. Coworkerii pot fi mai lenți sau pot eșua."
+        },
+        "viewStatus": "Vedeți starea",
+        "dismiss": "Ascundeți starea furnizorului"
+    },
+    "sidePanel": {
+        "close": "Închideți panoul",
+        "resize": "Redimensionați panoul"
+    },
+    "paused": {
+        "title": "Spațiu de lucru suspendat.",
+        "paymentFailed": "Plată eșuată, spațiu de lucru suspendat.",
+        "saved": "Coworkerii și datele lor sunt salvate.",
+        "savedUntil": "Coworkerii și datele lor sunt salvate până la {date}.",
+        "updatePayment": "Actualizați plata",
+        "subscribe": "Abonați-vă pentru restaurare"
+    },
+    "sandboxArchived": {
+        "title": "Sandbox arhivat după 30 de zile de nefolosire.",
+        "requested": "Reactivare solicitată.",
+        "declined": "Reactivare refuzată.",
+        "declinedHint": "Contactați-ne dacă credeți că este o greșeală.",
+        "savedUntil": "Coworkerii și datele lor sunt salvate până la {date}.",
+        "expired": "Datele salvate au expirat, o reactivare pornește de la un sandbox gol.",
+        "requestedReason": "Analizăm solicitarea dumneavoastră",
+        "request": "Solicitați reactivarea"
+    },
+    "restoring": {
+        "title": "Se restaurează spațiul de lucru…",
+        "waitingApproved": "Reactivare aprobată, sunteți primul la rând.",
+        "waitingPaid": "Plată primită, sunteți primul la rând.",
+        "waitingHint": "Revine singur în câteva minute.",
+        "failed": "Restaurarea necesită o verificare din partea noastră.",
+        "failedApproved": "Am fost alertați și readucem sandboxul manual.",
+        "failedPaid": "Plată primită. Am fost alertați și readucem spațiul de lucru manual.",
+        "steps": {
+            "machine": "Mașină alocată",
+            "machineActive": "Se alocă o mașină",
+            "data": "Se restaurează datele",
+            "agents": "Se trezesc coworkerii"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Spațiu de lucru",
+        "summary": {
+            "sandbox": "Sandbox de expert",
+            "seats": "{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
+            "unlimitedSeats": "locuri nelimitate",
+            "limits": "{agents} coworkeri · {seats}",
+            "trial": "Probă · {limits}",
+            "lifetime": "Pe viață · {limits}",
+            "limitsUnlimited": "coworkeri nelimitați · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Doar un administrator poate gestiona cheile API",
+            "settings": "Doar un administrator poate modifica setările spațiului de lucru",
+            "servers": "Doar un administrator poate gestiona serverele",
+            "billing": "Doar un administrator poate gestiona facturarea"
+        },
+        "needsPlan": "Disponibil după începerea probei gratuite",
+        "apiKeys": "Chei API și MCP",
+        "settings": "Setări",
+        "members": "Membri",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, one {# propunere de revizuit} few {# propuneri de revizuit} other {# de propuneri de revizuit}}",
+        "aiProviders": "Furnizori AI",
+        "vault": "Vault",
+        "vaultSignedOut": "O aplicație din Vault este deconectată",
+        "computers": "Calculatoare",
+        "usage": "Consum",
+        "servers": "Servere",
+        "billing": "Facturare",
+        "inviteFriends": "Invitați prieteni",
+        "freeMonth": "O lună gratuită",
+        "newWorkspace": "Spațiu de lucru nou",
+        "templates": "Șabloane",
+        "myTemplates": "Șabloanele mele",
+        "newTemplate": "Șablon nou",
+        "expert": "Expert",
+        "sandbox": "Sandbox",
+        "preparingSandbox": "Se pregătește sandboxul…",
+        "publicProfile": "Profil public",
+        "admin": "Administrare",
+        "adminPanel": "Panou de administrare",
+        "notifications": "Notificări",
+        "account": "Cont",
+        "signOut": "Deconectați-vă"
+    },
+    "update": {
+        "reload": "Reîncărcați",
+        "available": {
+            "title": "Versiune nouă disponibilă",
+            "description": "Reîncărcați pentru ultima versiune {brand}."
+        },
+        "required": {
+            "title": "{brand} a fost actualizat",
+            "description": "Versiune nouă disponibilă. Reîncărcați pentru a continua."
+        }
+    },
+    "controlCenter": {
+        "title": "Centru de control",
+        "description": "{named, select, yes {Mergeți la un agent, o setare sau o conversație, ori întrebați-l pe {name}.} other {Mergeți la un agent, o setare sau o conversație, ori întrebați-l pe Chief of Staff.}}",
+        "back": "Înapoi",
+        "askRerun": "{named, select, yes {Întrebați-l pe {name}} other {Întrebați-l pe Chief of Staff}}",
+        "quotedQuery": "„{query}”",
+        "unnamedBox": "Box fără nume",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, one {# agent} few {# agenți} other {# de agenți}}",
+        "status": {
+            "off": "Oprit",
+            "waiting_human": "Vă așteaptă",
+            "working": "Lucrează",
+            "error": "Eroare",
+            "offline": "Offline"
+        },
+        "headings": {
+            "actions": "Acțiuni",
+            "settings": "Setări",
+            "agents": "Agenți",
+            "needsYou": "Vă așteaptă",
+            "recent": "Recente",
+            "boxes": "Boxes",
+            "conversations": "Conversații",
+            "recentConversations": "Conversații recente",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Deschideți",
+            "moveTo": "Mutați în",
+            "bestMatches": "Cele mai bune potriviri"
+        },
+        "agent": {
+            "desktop": "Desktop",
+            "desktopDetail": "Preluați controlul ecranului acestui coworker",
+            "move": "Mutați în alt Box",
+            "notifications": "Notificări",
+            "notificationsDetail": "Când vă contactează acest agent"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Căutați sau întrebați-l pe {name}…} other {Căutați sau întrebați-l pe Chief of Staff…}}",
+            "root": "Căutați orice în spațiul de lucru…",
+            "agent": "Căutați în {name}…",
+            "agentUnknown": "Căutați în acest agent…",
+            "box": "Căutați agenți în acest Box…",
+            "move": "Alegeți un Box…"
+        },
+        "empty": {
+            "box": "Încă nu există agenți în acest Box.",
+            "noMatch": "Niciun rezultat.",
+            "nothingMentions": "Nimic din acest spațiu de lucru nu menționează „{query}”."
+        },
+        "notice": {
+            "unavailable": "Sufletele, skill-urile, fișierele, Brain și tabelele nu au putut fi căutate.",
+            "partial": "Căutarea s-a oprit mai devreme, unele rezultate pot lipsi."
+        },
+        "hints": {
+            "open": "Deschideți",
+            "more": "Mai mult",
+            "searchPage": "<keys></keys> din nou pentru a căuta în pagină",
+            "nextSource": "Sursa următoare"
+        },
+        "commands": {
+            "new_agent": "Agent nou",
+            "browse_templates": "Răsfoiți șabloanele",
+            "new_box": "Box nou",
+            "ask_assistant": "{named, select, yes {Întrebați-l pe {name}} other {Întrebați-l pe Chief of Staff}}",
+            "contact_support": "Contactați asistența",
+            "recenter_board": "Recentrați panoul",
+            "toggle_theme_light": "Treceți la tema deschisă",
+            "toggle_theme_dark": "Treceți la tema întunecată",
+            "workspace": "Setările spațiului de lucru",
+            "members": "Membri",
+            "billing": "Facturare",
+            "ai_providers": "Furnizori AI",
+            "api_keys": "Chei API și MCP",
+            "company_brain": "Brain al companiei",
+            "shared_files": "Fișiere partajate",
+            "account": "Cont",
+            "notifications": "Notificări",
+            "shortcuts": "Scurtături de tastatură",
+            "whats_new": "Noutăți"
+        },
+        "sources": {
+            "all": "Toate",
+            "coworker": "Coworkeri",
+            "skill": "Skill-uri",
+            "file": "Fișiere",
+            "brain": "Brain",
+            "table": "Tabele",
+            "conversation": "Conversații"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Partajat",
+            "soul": "{box} · Suflet",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · rândul {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · rândul {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Sau alegeți un nume",
+    "dashboard": {
+        "metaTitle": "Tablou de bord",
+        "metaDescription": "Boxes și coworkerii dumneavoastră pe {brand}."
+    },
+    "site": {
+        "title": "{brand} | Sarcinile dumneavoastră, făcute de AI, chiar și cât dormiți",
+        "description": "Alegeți un agent AI gata de lucru din bibliotecă sau creați-vă propriul, conectați-vă instrumentele, iar el rulează 24/7 pe propria mașină privată din cloud. Probă gratuită de {trialDays} zile."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Discul mașinii este plin în proporție de {percent}",
+            "canAdd": "{used} din {total} GB folosiți. Adăugați spațiu de stocare înainte să se umple: discul crește imediat, nimic nu repornește.",
+            "cannotAdd": "{used} din {total} GB folosiți. Ștergeți fișierele de care coworkerii nu mai au nevoie înainte să se umple."
+        },
+        "full": {
+            "title": "Discul mașinii este aproape plin",
+            "canAdd": "{used} din {total} GB folosiți. Odată plin, coworkerii nu își mai pot salva munca. Adăugați spațiu de stocare: discul crește imediat, nimic nu repornește.",
+            "cannotAdd": "{used} din {total} GB folosiți. Odată plin, coworkerii nu își mai pot salva munca. Ștergeți fișierele de care nu mai au nevoie."
+        },
+        "addStorage": "Adăugați {gb} GB · {price}/lună",
+        "dismiss": "Ascundeți avertismentul despre disc",
+        "cleaned": "Mașina a golit deja singură {size} GB de cache."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Mașina este saturată",
+            "description": "Este prea ocupată ca să răspundă: rulează prea multe lucruri deodată. Își revine singură când scade încărcarea; cei care scriu rămân primii la rând."
+        },
+        "memory": {
+            "title": "Memoria mașinii este plină",
+            "description": "Comenzile sunt oprite când se termină cei {limit} GB pe care coworkerii îi împart. Închideți browserele de care nu mai au nevoie sau dați-le pași mai mici.",
+            "top": "{name} ocupă cel mai mult: {size} GB."
+        },
+        "cpu": {
+            "title": "Mașina rulează la capacitate maximă",
+            "description": "Toate procesoarele sunt ocupate: coworkerii rulează mai încet, iar cei care scriu au prioritate față de rutine."
+        },
+        "upgrade": "Mașină mai mare",
+        "noUpgrade": "Cereți unui administrator al spațiului de lucru o mașină mai mare."
+    }
+}

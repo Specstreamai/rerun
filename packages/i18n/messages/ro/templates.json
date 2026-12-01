@@ -1,0 +1,558 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "„{title}” nu mai este disponibil",
+        "buyFailed": "„{title}” nu a putut fi cumpărat",
+        "alreadyOnBoard": "„{title}” este deja pe panoul dumneavoastră",
+        "alreadyOnBoardHint": "Coworkerii lui se deschid acolo unde i-ați lăsat.",
+        "notImported": "{name} nu a putut fi importat.",
+        "inactiveCount": "{count, plural, one {# dintre ei este inactiv: abonamentul nu mai are niciun loc liber pentru coworkeri.} few {# dintre ei sunt inactivi: abonamentul nu mai are niciun loc liber pentru coworkeri.} other {# dintre ei sunt inactivi: abonamentul nu mai are niciun loc liber pentru coworkeri.}}",
+        "landed": "{count, plural, one {# coworker din „{title}” a ajuns pe panoul dumneavoastră} few {# coworkeri din „{title}” au ajuns pe panoul dumneavoastră} other {# de coworkeri din „{title}” au ajuns pe panoul dumneavoastră}}",
+        "openOne": "Deschideți unul și porniți instalarea: conectează împreună cu dumneavoastră ce îi trebuie.",
+        "landedInactive": "A ajuns inactiv: abonamentul nu mai are niciun loc liber pentru coworkeri.",
+        "agentLanded": "„{name}” a ajuns pe panoul dumneavoastră",
+        "openIt": "Deschideți-l și porniți instalarea: conectează împreună cu dumneavoastră ce îi trebuie.",
+        "webhooksMoved": "{count, plural, one {# webhook a primit un URL nou: direcționați serviciile către adresa proprie a copiei.} few {# webhook-uri au primit un URL nou: direcționați serviciile către adresa proprie a copiei.} other {# de webhook-uri au primit un URL nou: direcționați serviciile către adresa proprie a copiei.}}",
+        "schedulesDoubled": "{count, plural, one {# programare rulează și pe copie. Dezactivați-o dacă munca nu trebuie făcută de două ori.} few {# programări rulează și pe copie. Dezactivați-le dacă munca nu trebuie făcută de două ori.} other {# de programări rulează și pe copie. Dezactivați-le dacă munca nu trebuie făcută de două ori.}}",
+        "copyReady": "Conține tot ce avea originalul și este gata de rulare.",
+        "prepareBoxFailed": "Box-ul nu a putut fi pregătit",
+        "settingUp": "Se configurează „{title}”",
+        "settingUpHint": "Coworkerii vor apărea pe panou în câteva momente.",
+        "setUpFailed": "„{title}” nu a putut fi configurat"
+    },
+    "price": {
+        "free": "Gratuit",
+        "monthly": "{amount}/lună",
+        "useForFree": "Folosiți gratuit",
+        "hire": "{count, plural, one {Angajați acest coworker · {price}} few {Angajați acești # coworkeri · {price}} other {Angajați acești # de coworkeri · {price}}}",
+        "hireCard": "Angajați · {price}",
+        "purchased": "Cumpărat",
+        "expired": "Expirat",
+        "install": "Instalați",
+        "renew": "Reînnoiți"
+    },
+    "connectors": {
+        "none": "Nu necesită aplicații",
+        "label": "Aplicații: {names}"
+    },
+    "creator": {
+        "templateCount": "{count, plural, one {# șablon} few {# șabloane} other {# de șabloane}}",
+        "rerunTeam": "Echipa {brand}",
+        "verified": "Creator verificat"
+    },
+    "spotlight": {
+        "viewProfile": "Vedeți profilul lui {name}",
+        "workWith": "Lucrați cu {name}",
+        "badge": "Creatorul săptămânii",
+        "website": "Site web",
+        "socialLabel": "{name} pe {network}",
+        "openTemplate": "Deschideți șablonul",
+        "recognizedFor": "Cunoscut pentru"
+    },
+    "about": {
+        "showMore": "Afișați mai mult",
+        "showLess": "Afișați mai puțin"
+    },
+    "agentCard": {
+        "comesWith": "Include",
+        "apps": "Aplicații",
+        "skills": "Skill-uri",
+        "schedules": "Sarcini programate",
+        "webhooks": "Webhook-uri",
+        "more": "+{count} în plus"
+    },
+    "detail": {
+        "price": "Preț",
+        "coworkers": "Coworkeri",
+        "useCases": "Cazuri de utilizare",
+        "alsoDoes": "{coworker} se ocupă și de",
+        "apps": "Aplicații",
+        "setupTime": "Timp de configurare",
+        "minutes": "{minutes} min",
+        "category": "Categorie",
+        "about": "Despre",
+        "whatYouNeed": "De ce aveți nevoie",
+        "carousel": "coworkerii din acest șablon",
+        "securityTitle": "Securitate",
+        "securityBody": "Datele de acces și datele private au fost eliminate din acest șablon. Aplicațiile sosesc deconectate, iar dumneavoastră le autorizați după import.",
+        "cancelAnytime": "Puteți anula oricând din setările de facturare."
+    },
+    "library": {
+        "title": "Biblioteca de șabloane",
+        "templates": "Șabloane",
+        "hideDetails": "Ascundeți detaliile",
+        "newCoworker": "Coworker nou",
+        "createCoworker": "Creați un coworker nou",
+        "viewProfile": "Vedeți profilul",
+        "filters": {
+            "app": "Aplicație",
+            "status": "Stare"
+        },
+        "search": {
+            "placeholder": "Căutați șabloane",
+            "clear": "Ștergeți căutarea"
+        },
+        "mode": {
+            "coworkers": "Coworkeri",
+            "use-cases": "Cazuri de utilizare"
+        },
+        "nav": {
+            "discover": "Descoperiți",
+            "all": "Toate"
+        },
+        "heading": {
+            "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+            "useCases": "{count, plural, one {# caz de utilizare} few {# cazuri de utilizare} other {# de cazuri de utilizare}}",
+            "results": "Rezultate pentru „{query}”",
+            "discoverEmpty": "Șabloanele pe care le creați ajung aici.",
+            "discover": "Coworkeri gata făcuți, construiți de oameni care îi folosesc.",
+            "creator": "Creator"
+        },
+        "discover": {
+            "seeAll": "Vedeți tot",
+            "creators": "Creatori",
+            "creatorsSubtitle": "Oamenii din spatele șabloanelor.",
+            "allCreators": "Toți creatorii",
+            "forYou": "Pentru dumneavoastră",
+            "forYouSubtitle": "Potrivite domeniului și aplicațiilor pe care le folosiți.",
+            "featured": "Recomandate",
+            "featuredSubtitle": "Configurații alese de noi, care merită văzute primele.",
+            "justAdded": "Adăugate recent",
+            "justAddedSubtitle": "Cele mai noi șabloane publicate pe {brand}."
+        },
+        "empty": {
+            "filtered": "Niciun șablon nu corespunde acestor filtre",
+            "none": "Încă niciun șablon aici",
+            "selfHosted": "Recrutați un coworker, apoi salvați-l ca șablon.",
+            "cloud": "Construiți-l singur și vindeți-l pe Rerun.",
+            "become": "Deveniți expert Rerun"
+        }
+    },
+    "scratch": {
+        "title": "Porniți de la zero",
+        "description": "Fără șablon. Dați un nume coworkerului și plasați-l pe grilă."
+    },
+    "section": {
+        "back": "Înapoi la toate șabloanele",
+        "filterBy": "Filtrați după {title}"
+    },
+    "authoring": {
+        "prefill": "Completare magică",
+        "altText": "Scrieți textul alternativ",
+        "content": {
+            "title": "Conținut",
+            "tagline": "Slogan",
+            "taglineHelp": "{count}/{limit}, o singură propoziție.",
+            "taglinePlaceholder": "Găsește clienți potențiali, scrie primul mesaj și revine până când răspund.",
+            "longDescription": "Descriere lungă",
+            "longDescriptionPlaceholder": "Ce face acest șablon, pentru cine este și de ce are nevoie ca să ruleze."
+        },
+        "faq": {
+            "title": "Întrebări frecvente",
+            "hint": "Afișate pe pagina publică și trimise motoarelor de căutare ca date structurate FAQ.",
+            "empty": "Nicio întrebare deocamdată. Completați-le automat sau adăugați una manual.",
+            "question": "Întrebare",
+            "questionPlaceholder": "Ce conturi trebuie să conectez?",
+            "answer": "Răspuns",
+            "answerPlaceholder": "Două sau trei propoziții care răspund de sine stătător.",
+            "remove": "Eliminați această întrebare",
+            "add": "Adăugați o întrebare"
+        },
+        "media": {
+            "title": "Media",
+            "videoUrl": "URL video",
+            "videoPlaceholder": "https://youtube.com/watch?v=… sau un link Loom",
+            "ogImage": "Imagine OG personalizată",
+            "ogImagePlaceholder": "Lăsați gol ca să fie generată una",
+            "ogImageHelp": "Setați-o doar pentru un card social făcut la comandă.",
+            "gallery": "Galerie",
+            "galleryHelp": "Opțional: cardurile afișează în schimb panoul coworkerilor. Aceste imagini ilustrează pagina de detaliu: prima o deschide, iar una generată ajunge acolo. Salvați ca să le păstrați. Textul alternativ este recomandat: ajung pe o pagină indexată.",
+            "altCover": "Text alternativ (copertă)",
+            "alt": "Text alternativ",
+            "cover": "Copertă",
+            "remove": "Eliminați",
+            "dropOverlay": "Plasați imaginile",
+            "uploading": "Se încarcă…",
+            "drop": "Plasați imaginile aici sau faceți clic pentru a alege"
+        },
+        "meta": {
+            "title": "Metadate",
+            "titleLabel": "Titlu",
+            "titlePlaceholder": "Agent de prospectare",
+            "slug": "Slug",
+            "category": "Categorie",
+            "setupTime": "Timp de configurare (minute)",
+            "setupTimeHelp": "Afișat pe pagina publică. Fiți sincer în privința configurării aplicațiilor.",
+            "tags": "Etichete",
+            "tagsPlaceholder": "prospectare, vânzări, automatizare",
+            "tagsHelp": "Separate prin virgulă. Folosite pentru filtrare pe pagina publică.",
+            "metaTitle": "Meta titlu",
+            "metaTitlePlaceholder": "{title}, șablon de coworker AI",
+            "metaTitleDefault": "Implicit, titlul",
+            "metaDescription": "Meta descriere",
+            "metaDescriptionHelp": "{count}/{limit}, între {min} și {limit} caractere pentru publicare.",
+            "metaDescriptionPlaceholder": "Una sau două propoziții pentru rezultatele căutării."
+        }
+    },
+    "capture": {
+        "failedRequest": "Cererea nu a reușit. Verificați conexiunea și încercați din nou.",
+        "steps": {
+            "select": {
+                "title": "Capturați coworkeri",
+                "description": "Alegeți coworkerii al căror dosar va deveni acest șablon."
+            },
+            "review": {
+                "title": "Verificare de securitate",
+                "description": "Verificați ce conține fiecare coworker, apoi confirmați înainte de captură."
+            },
+            "done": {
+                "title": "Capturat",
+                "description": "Arhivele sunt stocate, iar șablonul descrie acum acești coworkeri."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "Dați un nume șablonului",
+                "description": "Ciorna se salvează imediat ce confirmați.",
+                "points": {
+                    "private": "Privat până la publicare",
+                    "signed": "Semnat cu numele dumneavoastră"
+                }
+            },
+            "select": {
+                "title": "Alegeți coworkerii",
+                "description": "Dosarul coworkerului este salvat exact cum este acum.",
+                "points": {
+                    "snapshot": "O copie, nu un link",
+                    "edits": "Modificările ulterioare rămân la dumneavoastră"
+                }
+            },
+            "review": {
+                "title": "Verificare de securitate",
+                "description": "Secretele sunt eliminate înainte ca ceva să iasă din mașină.",
+                "points": {
+                    "env": "Valorile env golite",
+                    "apps": "Aplicațiile resetate",
+                    "scan": "Scanare de secrete în fișiere și căi",
+                    "memories": "Amintirile rămân pe loc"
+                }
+            },
+            "done": {
+                "title": "Captură",
+                "description": "Arhiva este stocată privat și descrie șablonul.",
+                "points": {
+                    "stored": "Stocată în siguranță",
+                    "warnings": "Avertismente, nu surprize"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "Niciun coworker de capturat",
+            "emptyDescription": "Creați mai întâi un coworker într-un Box, apoi reveniți aici.",
+            "box": "Box",
+            "boxPlaceholder": "Alegeți Box-ul cu coworkerii",
+            "boxFallback": "Box",
+            "coworkers": "Coworkeri",
+            "coworkersIn": "Coworkeri în {box}",
+            "search": "Căutați după nume sau identificator",
+            "selected": "{selected} din {total} selectați",
+            "clear": "Goliți",
+            "selectAll": "Selectați tot",
+            "noMatch": "Niciun coworker nu corespunde acestei căutări."
+        },
+        "review": {
+            "reviewed": "{approved} din {total, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} verificați",
+            "files": "{kept} din {total} fișiere, {size}",
+            "tools": "Instrumente",
+            "apps": "Aplicații",
+            "skills": "Skill-uri",
+            "schedules": "Programări",
+            "oneShot": "O singură dată",
+            "webhooks": "Webhook-uri",
+            "memories": "Amintiri",
+            "memoriesNote": "{count, plural, one {# înregistrată, exclusă implicit din arhivă} few {# înregistrate, excluse implicit din arhivă} other {# de înregistrate, excluse implicit din arhivă}}",
+            "removed": "Eliminate la ieșire",
+            "toProvide": "De furnizat din nou pe o copie",
+            "envKeys": "Chei env",
+            "flagged": "Fișiere semnalate",
+            "flaggedKept": "{kept} din {total} fișiere care par să conțină date de acces sunt încă incluse. Vor călători în arhivă.",
+            "flaggedOut": "{count, plural, one {# fișier pare să conțină date de acces. Rămâne în afara arhivei.} few {# fișiere par să conțină date de acces. Rămân în afara arhivei.} other {# de fișiere par să conțină date de acces. Rămân în afara arhivei.}}",
+            "install": "Instalare",
+            "filesGroup": "Fișiere",
+            "hideFolder": "Ascundeți dosarul",
+            "showFolder": "Afișați dosarul",
+            "kept": "{kept} din {total} păstrate",
+            "confirm": "Am verificat ce conține acest coworker",
+            "answerFirst": "Răspundeți mai întâi la întrebarea de instalare de mai sus.",
+            "writeFirst": "Scrieți mai întâi instrucțiunile de instalare de mai sus.",
+            "flaggedTravel": "{count, plural, one {# fișier semnalat va fi inclus în arhivă.} few {# fișiere semnalate vor fi incluse în arhivă.} other {# de fișiere semnalate vor fi incluse în arhivă.}}",
+            "nothingSecret": "Nimic din această listă nu este un secret care nu trebuie distribuit.",
+            "more": "+{count} în plus"
+        },
+        "tree": {
+            "collapse": "Restrângeți",
+            "expand": "Extindeți",
+            "flagged": "{count, plural, one {# semnalat} few {# semnalate} other {# de semnalate}}"
+        },
+        "done": "{count, plural, one {# coworker capturat.} few {# coworkeri capturați.} other {# de coworkeri capturați.}} Skill-urile, programările și aplicațiile lor descriu acum acest șablon.",
+        "panel": {
+            "inspect": "Inspectați {count, plural, =0 {coworkerii} one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+            "reviewEach": "Verificați fiecare agent pentru a activa captura ({approved}/{total})",
+            "back": "Înapoi",
+            "capture": "Capturați"
+        },
+        "dialog": {
+            "cancel": "Anulați",
+            "done": "Gata"
+        }
+    },
+    "expert": {
+        "agents": {
+            "title": "Coworkeri ({count})",
+            "empty": "Niciun coworker capturat încă. Capturați unul din sandbox ca alții să poată instala această configurație.",
+            "noRole": "Fără rol încă",
+            "connectors": "{count, plural, one {# conector} few {# conectori} other {# de conectori}}",
+            "setup": {
+                "guided": "Instalare ghidată",
+                "none": "Fără instalare",
+                "missing": "Lipsește răspunsul de instalare"
+            },
+            "removeTitle": "Eliminați {name}?",
+            "removeDescription": "Arhiva capturată din dosarul său este ștearsă și ea. Pentru a readăuga coworkerul, trebuie capturat din nou.",
+            "removeConfirm": "Eliminați",
+            "removeLabel": "Eliminați {name}",
+            "capture": "Capturați din sandbox",
+            "removeNote": "Eliminarea unui coworker șterge și arhiva capturată din dosarul său. Pentru a-l readăuga, trebuie capturat din nou."
+        },
+        "list": {
+            "newTemplate": "Șablon nou",
+            "emptyTitle": "Niciun șablon încă",
+            "emptyDescription": "Descrieți o singură dată o configurație de coworkeri, iar noi o verificăm înainte să ajungă în marketplace."
+        },
+        "row": {
+            "agents": "{count, plural, one {# agent} few {# agenți} other {# de agenți}}"
+        },
+        "tabs": {
+            "details": "Detalii",
+            "pricing": "Preț",
+            "media": "Media",
+            "faq": "Întrebări frecvente",
+            "agents": "Coworkeri"
+        },
+        "dialog": {
+            "title": "Șabloanele mele",
+            "description": "Creați o ciornă de șablon din sandbox, apoi trimiteți-o. O verificăm înainte să fie publicată.",
+            "pickTitle": "Alegeți un șablon",
+            "pickDescription": "Sau începeți unul nou pentru a captura în el un coworker din sandbox."
+        },
+        "toasts": {
+            "saved": "Șablon salvat.",
+            "submitted": "Trimis. Vă vom răspunde în curând."
+        },
+        "footer": {
+            "requirements": {
+                "title": "Un titlu",
+                "tagline": "Un slogan",
+                "description": "O descriere",
+                "metaDescription": "O meta descriere de {min} până la {max} caractere",
+                "agent": "Cel puțin un coworker capturat",
+                "installAnswers": "Un răspuns de instalare pentru fiecare coworker",
+                "payouts": "Un cont Stripe care poate primi plăți"
+            },
+            "live": "Acest șablon este publicat în marketplace. Contactați echipa Rerun pentru a-l modifica.",
+            "inReview": "Verificăm acest șablon. Retrageți-l pentru a continua editarea.",
+            "withdraw": "Retrageți",
+            "completeChecklist": "Completați mai întâi lista de verificare",
+            "saveFirst": "Salvați mai întâi modificările",
+            "sentBack": "V-am returnat acest șablon",
+            "deleteTitle": "Ștergeți definitiv acest șablon?",
+            "deleteDescription": "Șablonul, fișierele sale media și toți coworkerii capturați pentru el sunt eliminați. Acțiunea este ireversibilă.",
+            "deleteTooltip": "Ștergeți definitiv acest șablon",
+            "deleteLabel": "Ștergeți șablonul",
+            "checklistLabel": "Lista de verificare pentru trimitere: {met} din {total} finalizate",
+            "ready": "Gata de trimis",
+            "checklistHint": "Ce trebuie să aibă un șablon înainte să-l verificăm.",
+            "setUpPayouts": "Configurați plățile",
+            "save": "Salvați",
+            "submit": "Trimiteți spre verificare"
+        }
+    },
+    "pricing": {
+        "title": "Preț",
+        "models": {
+            "free": "Gratuit",
+            "one_time": "Plată unică",
+            "recurring": "Abonament lunar"
+        },
+        "helpers": {
+            "free": "Oricine are un plan Rerun îl poate instala.",
+            "one_time": "Plătit o singură dată. Cumpărătorul îl păstrează definitiv.",
+            "recurring": "Plătit lunar. Accesul se încheie când cumpărătorul anulează."
+        },
+        "modelHelp": "{helper} Cumpărătorii au totuși nevoie de un plan Rerun activ pentru a instala un șablon.",
+        "priceLabel": "Preț (USD)",
+        "priceHelp": "Minimum {min}. O modificare ulterioară se aplică doar cumpărătorilor noi.",
+        "payoutsTitle": "Plățile nu sunt activate",
+        "payoutsBody": "Puteți salva acest preț acum, dar un șablon cu plată nu poate fi trimis spre verificare până când plățile Stripe nu sunt activate.",
+        "setUpPayouts": "Configurați plățile",
+        "payout": {
+            "yourPrice": "Prețul dumneavoastră{recurring, select, true { pe lună} other {}}",
+            "fee": "Comision Rerun ({fee})",
+            "earn": "Câștigați{recurring, select, true { pe lună} other {}}",
+            "vat": "TVA-ul se adaugă la prețul dumneavoastră la plată și este achitat de cumpărător, deci nu iese niciodată din partea dumneavoastră. Câștigați la fel, oriunde s-ar afla cumpărătorul."
+        }
+    },
+    "payouts": {
+        "expired": "Linkul de configurare a expirat, redeschidem Stripe.",
+        "title": "Plăți",
+        "subtitle": "Unde ajung banii din șabloanele dumneavoastră cu plată.",
+        "yourPrice": "Prețul dumneavoastră",
+        "yourPriceValue": "Îl stabiliți pentru fiecare șablon, fără TVA",
+        "commission": "Comision Rerun",
+        "schedule": "Calendarul plăților",
+        "scheduleValue": "Standard Stripe",
+        "planNote": "Cumpărătorii au totuși nevoie de un plan Rerun activ pentru a instala un șablon, deci o achiziție deblochează doar șablonul.",
+        "states": {
+            "not_started": {
+                "headline": "Fiți plătit pentru șabloanele dumneavoastră",
+                "body": "Rerun reține {fee} din fiecare vânzare. Restul ajunge în contul dumneavoastră bancar prin Stripe.",
+                "cta": "Configurați plățile"
+            },
+            "incomplete": {
+                "headline": "Finalizați configurarea Stripe",
+                "body": "Stripe mai are nevoie de câteva detalii înainte de a vă putea plăti.",
+                "cta": "Finalizați configurarea"
+            },
+            "pending_verification": {
+                "headline": "Stripe vă verifică datele",
+                "body": "De obicei durează câteva minute. Între timp puteți continua să lucrați la șabloane.",
+                "cta": "Verificați starea"
+            },
+            "restricted": {
+                "headline": "Plățile sunt suspendate",
+                "body": "Stripe a restricționat acest cont. Șabloanele publicate rămân online, dar nimeni nu le poate cumpăra până la rezolvarea problemei.",
+                "cta": "Rezolvați în Stripe"
+            },
+            "ready": {
+                "headline": "Sunteți pregătit pentru plăți",
+                "body": "Stabiliți un preț pentru un șablon și acesta intră la vânzare după ce îl verificăm. Rerun reține {fee} din fiecare vânzare.",
+                "cta": "Deschideți panoul Stripe"
+            }
+        },
+        "stripeReported": "Stripe a raportat: {reason}",
+        "terms": "Continuând, acceptați <link>Condițiile pentru creatorii din marketplace</link>, inclusiv modul de soluționare a rambursărilor și a contestațiilor de plată.",
+        "sidebar": {
+            "payouts": "Plăți",
+            "revenue": "Venituri"
+        },
+        "stateLabels": {
+            "not_started": "Neconfigurat",
+            "incomplete": "Acțiune necesară",
+            "pending_verification": "În verificare",
+            "restricted": "Restricționat",
+            "ready": "Pregătit"
+        },
+        "requirements": {
+            "business_profile": {
+                "url": "Un site web al firmei",
+                "mcc": "Domeniul dumneavoastră de activitate"
+            },
+            "external_account": "Un cont bancar",
+            "individual": {
+                "verification": {
+                    "document": "Un act de identitate",
+                    "additional_document": "O dovadă a adresei"
+                },
+                "id_number": "CNP-ul dumneavoastră",
+                "address": {
+                    "line1": "Adresa dumneavoastră"
+                },
+                "dob": {
+                    "day": "Data nașterii"
+                }
+            },
+            "tos_acceptance": {
+                "date": "Acceptarea condițiilor Stripe"
+            }
+        },
+        "saleKinds": {
+            "one_time": "Unică",
+            "recurring": "Lunar",
+            "refund": "Rambursare"
+        }
+    },
+    "revenue": {
+        "ranges": {
+            "30d": "30 de zile",
+            "12m": "12 luni",
+            "all": "Tot timpul"
+        },
+        "noAccountTitle": "Niciun cont de plăți încă",
+        "noAccountDescription": "Configurați plățile pentru a începe să vindeți șabloanele.",
+        "setUpPayouts": "Configurați plățile",
+        "title": "Venituri",
+        "openDashboard": "Deschideți panoul Stripe",
+        "youEarned": "Ați câștigat",
+        "noSales": "Nicio vânzare în această perioadă.",
+        "recentSales": "Vânzări recente",
+        "date": "Dată",
+        "template": "Șablon",
+        "type": "Tip",
+        "sales": "Vânzări",
+        "gross": "Brut",
+        "fee": "Comision Rerun",
+        "pending": "Plată în așteptare",
+        "available": "Disponibil acum",
+        "subscriptions": "{count, plural, one {# abonament activ} few {# abonamente active} other {# de abonamente active}}",
+        "perMonth": "{amount}/lună"
+    },
+    "categories": {
+        "agencies": "Agenții",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Vânzări",
+        "recruiting": "Recrutare",
+        "real-estate": "Imobiliare",
+        "legal": "Juridic și conformitate",
+        "creators": "Creatori",
+        "productivity": "Productivitate",
+        "other": "Altele"
+    },
+    "status": {
+        "draft": "Ciornă",
+        "in_review": "În verificare",
+        "published": "Publicat",
+        "unlisted": "Nelistat",
+        "archived": "Arhivat"
+    },
+    "creatorKind": {
+        "studio": "Studio",
+        "freelancer": "Freelancer",
+        "expert": "Expert"
+    },
+    "cta": {
+        "place": "{count, plural, one {Plasați # coworker} few {Plasați # coworkeri} other {Plasați # de coworkeri}}",
+        "placeCaption": "{count, plural, one {Trageți-l pe panou, gata de lucru.} few {Trageți-i pe panou, gata de lucru.} other {Trageți-i pe panou, gata de lucru.}}",
+        "trialInstall": "Începeți perioada de probă și instalați",
+        "trialThenSubscribe": "Perioadă de probă, apoi abonament {price}/lună",
+        "trialThenPay": "Perioadă de probă, apoi plătiți {price}",
+        "planInstall": "Abonați-vă la {plan}/lună și instalați",
+        "planThenSubscribe": "Abonament {plan}/lună, apoi abonament {price}/lună",
+        "planThenPay": "Abonament {plan}/lună, apoi plătiți {price}",
+        "subscribe": "Abonați-vă cu {price}/lună",
+        "pay": "Plătiți {price}",
+        "payCaption": "Acest șablon, facturat separat.",
+        "useTemplate": "Folosiți acest șablon",
+        "nothingCaptured": "Niciun coworker nu a fost capturat încă în acest șablon.",
+        "open": "Deschideți {name}",
+        "alreadyOnBoard": "Deja pe panoul dumneavoastră.",
+        "installAgain": "Instalați din nou",
+        "sandboxCannotBuy": "Treceți într-un spațiu de lucru pentru a cumpăra șabloane.",
+        "trialBilledSeparately": "{terms} Acest șablon este facturat separat.",
+        "trialUsedBilledSeparately": "Ați folosit deja perioada de probă gratuită. Facturat astăzi; acest șablon este facturat separat.",
+        "resubscribe": "Reabonați-vă cu {price}/lună",
+        "lapsed": "Abonamentul s-a încheiat. Coworkerii instalați de acest șablon sunt dezactivați.",
+        "billedTo": "Facturat către {workspace}. Planul {brand} este deja activ.",
+        "yours": "Șablonul dumneavoastră, fără cost."
+    },
+    "boardAlt": "Panoul de coworkeri {title}"
+}

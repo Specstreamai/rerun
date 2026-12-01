@@ -1,0 +1,167 @@
+{
+    "title": "Coworkeri",
+    "loadFailed": "Nu am putut încărca coworkerii.",
+    "retry": "Reîncercați",
+    "empty": "Încă nu există coworkeri.",
+    "loadingCoworkers": "Se încarcă coworkerii",
+    "newCoworker": "Coworker nou",
+    "untitledBox": "Box fără nume",
+    "teammate": "Coleg",
+    "pinned": {
+        "dragToReorder": "Trageți pentru a reordona",
+        "done": "Gata",
+        "unpin": "Anulați fixarea",
+        "details": "Detaliile coworkerului",
+        "edit": "Editați fixările",
+        "unreadLabel": "{name}, necitit"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "Deschide conversația",
+        "pin": "Fixați",
+        "unpin": "Anulați fixarea",
+        "pinToTop": "Fixați sus"
+    },
+    "line": {
+        "paused": "Suspendat",
+        "waiting": "Vă așteaptă",
+        "error": "Ceva nu a funcționat",
+        "working": "Lucrează",
+        "workingOn": "Lucrează · {detail}",
+        "asleep": "Inactiv",
+        "asleepAbout": "Inactiv · {about}",
+        "you": "Dumneavoastră: {message}"
+    },
+    "foreman": {
+        "askAnything": "Întrebați orice"
+    },
+    "header": {
+        "account": "Cont"
+    },
+    "account": {
+        "preferences": "Preferințe",
+        "contactSupport": "Contactați asistența",
+        "signOut": "Deconectați-vă",
+        "subscriptionTitle": "Anulați mai întâi abonamentul",
+        "subscriptionMessage": "Abonamentul pentru {workspaces} încă se reînnoiește. Anulați-l din Facturare pe rerun.build, apoi ștergeți-vă contul.",
+        "deleteTitle": "Ștergeți contul?",
+        "deleteMessage": "Părăsiți spațiile de lucru pe care le partajați. Un spațiu de lucru în care sunteți singur se oprește definitiv, cu coworkerii și fișierele lui. Acțiunea nu poate fi anulată.",
+        "delete": "Ștergeți",
+        "cancel": "Anulați",
+        "reauthTitle": "Conectați-vă din nou pentru a șterge contul",
+        "reauthMessage": "Pentru siguranța dumneavoastră, ștergerea contului necesită o conectare recentă. Conectați-vă din nou, apoi ștergeți-l de aici.",
+        "deleteFailedTitle": "Contul nu a putut fi șters",
+        "deleteFailedMessage": "Reîncercați în curând.",
+        "leaveServerTitle": "Părăsiți {host}?",
+        "leaveServerMessage": "Veți fi deconectat, iar Rerun se redeschide pe Rerun Cloud.",
+        "leaveServer": "Părăsiți"
+    },
+    "workspace": {
+        "untitled": "Spațiul meu de lucru",
+        "menuLabel": "Spațiul de lucru {name}"
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "Căutare",
+        "back": "Înapoi",
+        "placeholder": "Căutați coworkeri și conversații",
+        "askRerun": "{named, select, yes {Întrebați-l pe {name}} other {Întrebați-l pe Chief of Staff}}",
+        "quotedAsk": "„{query}”",
+        "coworkers": "Coworkeri",
+        "conversations": "Conversații",
+        "noCoworker": "Niciun coworker cu acest nume.",
+        "newConversation": "Conversație nouă",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "Notificări",
+        "bellLabel": "Notificări, {count}",
+        "close": "Închideți",
+        "settings": "Setări de notificare",
+        "markLabel": "Marcați notificările drept citite",
+        "markRead": "{count, plural, one {Marcați # notificare drept citită} few {Marcați # notificări drept citite} other {Marcați # de notificări drept citite}}",
+        "nothingToMark": "Nicio notificare de marcat",
+        "clearAll": "{count, plural, one {Ștergeți tot, inclusiv # cerere} few {Ștergeți tot, inclusiv # cereri} other {Ștergeți tot, inclusiv # de cereri}}",
+        "clearAllTitle": "Ștergeți toate notificările?",
+        "clearAllMessage": "{count, plural, one {# cerere în așteptare iese din inbox fără răspuns, iar coworkerul continuă să o aștepte.} few {# cereri în așteptare ies din inbox fără răspuns, iar coworkerii continuă să le aștepte.} other {# de cereri în așteptare ies din inbox fără răspuns, iar coworkerii continuă să le aștepte.}}",
+        "clearAllConfirm": "Ștergeți tot",
+        "cancel": "Anulați",
+        "running": "{count, plural, one {# sarcină în curs} few {# sarcini în curs} other {# de sarcini în curs}}",
+        "loadFailed": "Nu am putut încărca notificările.",
+        "retry": "Reîncercați",
+        "emptyTitle": "Nimic de rezolvat",
+        "emptyDescription": "Când un coworker are nevoie de dumneavoastră sau termină o sarcină, apare aici.",
+        "undo": "Anulați",
+        "ok": "OK",
+        "sections": {
+            "needsYou": "Vă așteaptă",
+            "headsUps": "Informări",
+            "errors": "Erori",
+            "done": "Finalizate"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} v-a pus o întrebare",
+            "awaiting_approval": "{agent} vă cere aprobarea",
+            "awaiting_connector": "{agent} cere o aplicație conectată",
+            "waiting_human": "{agent} vă așteaptă",
+            "awaiting_ack": "{agent} v-a semnalat ceva",
+            "error": "{agent} a întâmpinat o eroare",
+            "done": "{agent} și-a terminat rularea"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "Citit",
+            "markRead": "Marcați drept citit",
+            "opensConversation": "Deschide conversația",
+            "unfollow": "Nu mai urmăriți sarcinile programate",
+            "unfollowed": "Nu mai urmăriți sarcinile programate ale lui {name}.",
+            "mute": "Silențios pentru {name}",
+            "muted": "{name} este pe silențios.",
+            "settings": "Setări de notificare",
+            "cancel": "Anulați"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}} · {working} lucrează",
+            "waiting": "{waiting, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
+            "working": "{working} lucrează",
+            "none": "Totul e gata"
+        },
+        "crew": "Echipa",
+        "needsYou": "Vă așteaptă",
+        "atWork": "lucrează",
+        "allDone": "totul e gata",
+        "you": "Dumneavoastră",
+        "stopped": "Oprit",
+        "minutes": "{count} min",
+        "asks": "{name} întreabă",
+        "othersAtWork": "+{count} lucrează"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Mașina este saturată",
+            "body": "Este prea ocupată ca să răspundă: rulează prea multe lucruri deodată. Își revine singură când scade încărcarea."
+        },
+        "memory": {
+            "title": "Memoria mașinii este plină",
+            "body": "Comenzile sunt oprite când se termină cei {limit} GB pe care coworkerii îi împart. Închideți browserele de care nu mai au nevoie sau dați-le pași mai mici."
+        },
+        "cpu": {
+            "title": "Mașina rulează la capacitate maximă",
+            "body": "Toate procesoarele sunt ocupate: coworkerii rulează mai încet, iar cei care scriu au prioritate."
+        },
+        "diskFull": {
+            "title": "Discul mașinii este aproape plin"
+        },
+        "diskFilling": {
+            "title": "Discul mașinii este plin în proporție de {percent}"
+        },
+        "disk": {
+            "body": "{used} din {total} GB folosiți. Ștergeți fișierele de care coworkerii nu mai au nevoie."
+        }
+    }
+}

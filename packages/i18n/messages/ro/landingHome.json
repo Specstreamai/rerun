@@ -1,0 +1,734 @@
+{
+    "hero": {
+        "title": {
+            "lead": "Cunoașteți <keep><chip>coworkerii</chip> AI</keep>",
+            "tail": "Mai buni decât oamenii."
+        },
+        "subtitle": "Chatboții vă spun ce să faceți. Coworkerii AI fac treaba. Conectați la Rerun LLM-ul pe care îl plătiți deja și dați-le de lucru.",
+        "cta": "Încercați 5 zile pentru {price}",
+        "productHuntAlt": "Susțineți Rerun pe Product Hunt",
+        "trust": "{count, number}+ utilizatori se bazează pe Rerun în afacerea lor",
+        "pillLeads": {
+            "jobs": "Angajați un",
+            "tasks": "Angajați un coworker pentru:",
+            "sectors": "Rerun pentru"
+        },
+        "tiles": {
+            "tour-research": {
+                "job": "Agent de vânzări B2B",
+                "pill": "Agent de vânzări",
+                "task": "Găsirea de clienți noi"
+            },
+            "tour-social": {
+                "job": "Community manager",
+                "pill": "Community manager",
+                "task": "Postări pe rețelele sociale"
+            },
+            "tour-docs": {
+                "job": "Suport clienți",
+                "pill": "Specialist suport clienți",
+                "task": "Răspunsuri la e-mailuri"
+            },
+            "tour-invoices": {
+                "job": "Asistent executiv",
+                "pill": "Asistent executiv",
+                "task": "Partea administrativă"
+            },
+            "tour-watch": {
+                "job": "Analist de piață",
+                "pill": "Analist de piață",
+                "task": "Monitorizarea concurenței"
+            },
+            "tour-writer": {
+                "job": "Specialist content marketing"
+            },
+            "tour-desk": {
+                "job": "Analist de venituri"
+            }
+        },
+        "boxes": {
+            "tour-marketing": "Marketing",
+            "tour-sales": "Vânzări",
+            "tour-ops": "Administrativ"
+        },
+        "handoffs": {
+            "handoff-marketing-sales": "Postarea de ieri a adus 14 cereri. Patru au lăsat un e-mail de serviciu.",
+            "handoff-marketing-ops": "Studiul de caz Acme apare joi. A sosit factura lor?"
+        },
+        "sources": {
+            "lead": "Funcționează cu abonamentul pe care îl plătiți deja",
+            "router": "sau cu orice alt model, prin<router></router>"
+        },
+        "tools": {
+            "title": "<chip>Coworkerii</chip> lucrează cu instrumentele dumneavoastră.",
+            "count": "Peste {count, number} de integrări"
+        },
+        "screen": {
+            "hint": {
+                "tap": "Atingeți un coworker ca să-l vedeți la lucru",
+                "click": "Faceți clic pe un coworker ca să-l vedeți la lucru sau întrebați-l pe Chief of Staff"
+            },
+            "inboxSettings": "Preferințe: disponibile în propriul spațiu de lucru",
+            "useCases": {
+                "find-leads": {
+                    "label": "Găsiți lead-uri",
+                    "ask": "Găsiți firme SaaS din Franța care tocmai au început să angajeze oameni de vânzări.",
+                    "request": "Au rămas 26 de firme după ce le-am scos pe cele deja în HubSpot. Cum să le ordonez?"
+                },
+                "post-on-social": {
+                    "label": "Postați pe social media",
+                    "ask": "Transformați articolul de blog din această săptămână în postări pentru X și Instagram.",
+                    "request": "Două începuturi pentru thread. Care sună ca dumneavoastră?"
+                },
+                "reply-to-customers": {
+                    "label": "Răspundeți clienților",
+                    "ask": "Parcurgeți în fiecare dimineață inboxul de suport și redactați ce puteți.",
+                    "request": "Trimiteți cele 31 de răspunsuri redactate"
+                },
+                "handle-admin": {
+                    "label": "Administrativ",
+                    "ask": "Reconciliați facturile în fiecare noapte. Treziți-mă doar când vă blocați.",
+                    "request": "Trei facturi nu s-au reconciliat peste noapte, 4.210 $ în total. Acme și Northwind au amândouă carduri expirate, așa că nu pot reîncerca plata fără o nouă metodă de plată."
+                },
+                "track-sales": {
+                    "label": "Urmăriți vânzările",
+                    "ask": "Urmăriți veniturile și spuneți-mi când se schimbă ceva cu adevărat.",
+                    "request": "Postați cele două conturi care alunecă în #sales"
+                },
+                "watch-competitors": {
+                    "label": "Monitorizați concurența",
+                    "ask": "Spuneți-mi când cei trei concurenți ai noștri schimbă ceva important.",
+                    "request": "Vreți astfel de schimbări în clipa în care le văd sau grupate?"
+                },
+                "create-content": {
+                    "label": "Creați conținut",
+                    "ask": "Scrieți articolul săptămânii pe cuvântul-cheie pentru care suntem cel mai aproape de primele poziții.",
+                    "request": "„Agent orchestration” este pe poziția 11, cu 2.400 de căutări pe lună. Rescriu articolul existent sau scriu unul nou?"
+                }
+            },
+            "scripts": {
+                "find-leads": {
+                    "steps": {
+                        "1": "Citesc anunțuri de pe LinkedIn",
+                        "2": "Le compar cu clientul ideal",
+                        "3": "Verific CRM-ul"
+                    },
+                    "say": "Din 62 de anunțuri au rămas 26 de firme, după ce le-am scos pe cele cu care vorbiți deja.",
+                    "checks": {
+                        "linkedin": "62 de anunțuri citite",
+                        "apollo": "38 de firme îmbogățite",
+                        "hubspot": "12 eliminate · deja ale dumneavoastră"
+                    },
+                    "found": "26 de firme, top 3 după potrivire",
+                    "cards": {
+                        "forma": {
+                            "name": "Forma",
+                            "meta": "Director de vânzări",
+                            "line": "Angajează 2 account executives"
+                        },
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "Director vânzări",
+                            "line": "Deschide o echipă de vânzări la Paris"
+                        },
+                        "arc-labs": {
+                            "name": "Arc Labs",
+                            "meta": "VP Sales",
+                            "line": "Angajează 3 SDR"
+                        }
+                    },
+                    "relay": "Northstar și-a redus planul de bază la 59 $ acum două ore. Merită să începeți cu asta.",
+                    "reply": "Primele 3 arată bine. Puneți-le în HubSpot și rulați asta în fiecare luni.",
+                    "routine": "În fiecare luni la 9:00, doar nume noi"
+                },
+                "post-on-social": {
+                    "steps": {
+                        "1": "Citesc articolul săptămânii",
+                        "2": "Desenez 5 slide-uri de carusel",
+                        "3": "Programez ambele postări"
+                    },
+                    "say": "Un articol, două postări: un thread pe X azi și un carusel de cinci slide-uri mâine la 9:00.",
+                    "checks": {
+                        "canva": "5 slide-uri create",
+                        "buffer": "2 postări programate"
+                    },
+                    "found": "2 postări, așteaptă aprobarea",
+                    "cards": {
+                        "x": {
+                            "name": "Thread pe X",
+                            "meta": "Azi",
+                            "line": "Începe cu cele 20 de tichete repetate de toți"
+                        },
+                        "instagram": {
+                            "name": "Instagram",
+                            "meta": "Mâine, 9:00",
+                            "line": "5 slide-uri, câte o idee pe fiecare"
+                        }
+                    },
+                    "relay": "Articolul a apărut acum o oră. Am scos caruselul direct din el.",
+                    "reply": "Amândouă sunt bune. Faceți asta după fiecare articol.",
+                    "routine": "După fiecare articol publicat"
+                },
+                "reply-to-customers": {
+                    "steps": {
+                        "1": "Citesc 34 de conversații necitite",
+                        "2": "Caut în documentația de ajutor",
+                        "3": "Verific ce am răspuns înainte"
+                    },
+                    "say": "31 din cele 34 sunt redactate pe baza răspunsurilor trimise înainte, iar acestea trei au nevoie de dumneavoastră.",
+                    "checks": {
+                        "gmail": "34 de conversații citite · 31 redactate",
+                        "notion": "19 articole de ajutor potrivite",
+                        "intercom": "7 conversații anterioare refolosite"
+                    },
+                    "found": "3 conversații care vă așteaptă",
+                    "cards": {
+                        "refund": {
+                            "name": "Rambursare #1042",
+                            "meta": "Așteaptă de 2 zile",
+                            "line": "Plată contestată, în afara politicii"
+                        },
+                        "renewal": {
+                            "name": "Reînnoire de contract",
+                            "meta": "Așteaptă de 1 zi",
+                            "line": "Cere un SLA personalizat"
+                        },
+                        "export": {
+                            "name": "Export de date",
+                            "meta": "Așteaptă de 4 ore",
+                            "line": "Formulare juridică, nu ghicesc"
+                        }
+                    },
+                    "relay": "Rambursarea pentru #1042 nu a trecut niciodată prin bancă, așa că amânați-o până o închid eu.",
+                    "reply": "Trimiteți-le pe cele 31. Pe acestea trei le preiau eu.",
+                    "routine": "În fiecare dimineață la 7:30, doar cele dificile"
+                },
+                "handle-admin": {
+                    "steps": {
+                        "1": "Verific 148 de facturi plătite",
+                        "2": "Le potrivesc cu banca",
+                        "3": "Arhivez fiecare chitanță"
+                    },
+                    "say": "Toate cele 148 de chitanțe sunt arhivate și doar trei facturi nu s-au reconciliat, 4.210 $ în total.",
+                    "checks": {
+                        "stripe": "148 de facturi reconciliate",
+                        "mercury": "141 de transferuri bancare potrivite",
+                        "gmail": "148 de chitanțe arhivate"
+                    },
+                    "found": "3 facturi, 4.210 $ blocați",
+                    "cards": {
+                        "acme": {
+                            "name": "Acme",
+                            "meta": "#1042",
+                            "line": "Card expirat, nu pot reîncerca plata"
+                        },
+                        "northwind": {
+                            "name": "Northwind",
+                            "meta": "#1057",
+                            "line": "Card expirat, e nevoie de un card nou"
+                        },
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "#1061",
+                            "line": "Transferul a venit cu 120 $ mai puțin"
+                        }
+                    },
+                    "relay": "Diferența de 120 $ de la Halden este comisionul băncii lor, nu o plată incompletă. Se poate închide.",
+                    "reply": "Atunci închideți Halden. Pe celelalte două urmăriți-le în fiecare noapte.",
+                    "routine": "În fiecare noapte la 2:00, vă trezesc doar dacă mă blochez"
+                },
+                "track-sales": {
+                    "steps": {
+                        "1": "Adun ultimele 30 de zile",
+                        "2": "Citesc 54 de oportunități",
+                        "3": "Actualizez foaia de venituri"
+                    },
+                    "say": "Veniturile au crescut cu 11% față de luna trecută, la 482.000 $, dar două dintre cele mai mari cinci oportunități au dat înapoi.",
+                    "checks": {
+                        "stripe": "482.000 $ în 30 de zile",
+                        "hubspot": "54 de oportunități citite",
+                        "sheets": "3 file actualizate"
+                    },
+                    "found": "3 mișcări, 2 în sens greșit",
+                    "cards": {
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "84.000 $",
+                            "line": "Înapoi la Ofertă, după data de închidere"
+                        },
+                        "vessel": {
+                            "name": "Vessel",
+                            "meta": "61.500 $",
+                            "line": "A căzut din Închidere în Negociere"
+                        },
+                        "petra": {
+                            "name": "Petra",
+                            "meta": "38.000 $",
+                            "line": "A avansat, de la Ofertă la Închidere"
+                        }
+                    },
+                    "relay": "Petra a avansat pentru că VP-ul lor de vânzări a răspuns ieri. Am programat apelul.",
+                    "reply": "Bine. Anunțați-mă în zilele lucrătoare când se mișcă ceva.",
+                    "routine": "În fiecare zi lucrătoare la 8:00, doar când se mișcă ceva"
+                },
+                "watch-competitors": {
+                    "steps": {
+                        "1": "Reverific 3 pagini de prețuri",
+                        "2": "Caut lansări noi",
+                        "3": "Compar 212 diferențe de cuvinte-cheie"
+                    },
+                    "say": "Doar unul dintre cei trei s-a mișcat, și tocmai cel care vă costă: prețurile Northstar.",
+                    "checks": {
+                        "firecrawl": "3 pagini de prețuri parcurse",
+                        "producthunt": "1 lansare găsită",
+                        "semrush": "212 cuvinte-cheie comparate"
+                    },
+                    "found": "3 concurenți, 1 schimbare reală",
+                    "cards": {
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "Acum 2 ore",
+                            "line": "Plan de bază de la 79 $ la 59 $, plan gratuit nou"
+                        },
+                        "cobalt": {
+                            "name": "Cobalt",
+                            "meta": "Ieri",
+                            "line": "A lansat un director de integrări"
+                        },
+                        "tenley": {
+                            "name": "Tenley",
+                            "meta": "Verificat azi",
+                            "line": "Nicio schimbare, prețuri neatinse"
+                        }
+                    },
+                    "relay": "Rescriu deja pagina noastră de prețuri ca răspuns la cei 59 $ ai lor. Ciorna e gata diseară.",
+                    "reply": "Spuneți-mi în maximum o oră când se schimbă prețurile.",
+                    "routine": "Prețuri în maximum o oră, restul vinerea"
+                },
+                "create-content": {
+                    "steps": {
+                        "1": "Citesc 1.204 interogări de căutare",
+                        "2": "Deschid primele 3 rezultate",
+                        "3": "Rescriu articolul"
+                    },
+                    "say": "Am rescris articolul pe care îl aveam deja, în loc să încep unul nou care s-ar fi clasat în urma lui.",
+                    "checks": {
+                        "searchConsole": "1.204 interogări citite",
+                        "firecrawl": "primele 3 rezultate deschise",
+                        "notion": "1.850 de cuvinte redactate"
+                    },
+                    "found": "1 ciornă, 1.850 de cuvinte",
+                    "cards": {
+                        "orchestration": {
+                            "name": "Orchestrare",
+                            "meta": "Poziția 11",
+                            "line": "2.400 de căutări pe lună, azi pe pagina a doua"
+                        },
+                        "rewrite": {
+                            "name": "Rescrierea",
+                            "meta": "1.850 de cuvinte",
+                            "line": "Pe baza celor 3 întrebări de pe prima pagină"
+                        }
+                    },
+                    "relay": "Northstar a început să se claseze pe acest cuvânt-cheie acum două zile. Merită rescris.",
+                    "reply": "Publicați-l. La fel în fiecare marți.",
+                    "routine": "În fiecare marți la 10:00, cel mai apropiat cuvânt-cheie"
+                }
+            },
+            "chat": {
+                "customer": "Client",
+                "routineCreated": "Rutină creată · {routine}",
+                "relayFrom": "Mesaj de la {agent}",
+                "wantTitle": "Vreți un coworker ca {name}?",
+                "wantBody": "Al dumneavoastră, cu aplicațiile proprii, 5 zile pentru {price}.",
+                "start": "Începeți cu acest coworker"
+            },
+            "panel": {
+                "chats": "Conversații",
+                "card": "Fișa coworkerului",
+                "close": "Închideți coworkerul",
+                "newConversation": "Conversație nouă"
+            },
+            "foreman": {
+                "newTask": "Sarcină nouă",
+                "unknown": "Coworker necunoscut",
+                "running": {
+                    "prompt": "Ce rulează chiar acum?",
+                    "tool": "Listează coworkerii",
+                    "toolResult": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+                    "answer": "**3 coworkeri** lucrează chiar acum. {writer} redactează articolul săptămânii, {research} îmbogățește 40 de lead-uri noi, iar {invoices} verifică facturile restante."
+                },
+                "waiting": {
+                    "prompt": "Cine mă așteaptă?",
+                    "tool": "Citește inboxul",
+                    "toolResult": "deschise: {count}",
+                    "answer": "**{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}** vă așteaptă. Cel mai vechi este {name}: {message}",
+                    "empty": "Nimeni deocamdată. Inboxul este gol și fiecare coworker fie lucrează, fie a terminat."
+                },
+                "handoff": {
+                    "prompt": "Cereți-i lui {writer} un brief pentru {social}",
+                    "ask": "Cereți-i lui {writer} să-i facă lui {social} un brief despre articolul săptămânii.",
+                    "plan": "Articolul este treaba lui {writer}, iar postarea este treaba lui {social}. Le transmit sarcina în loc să rescriu eu articolul.",
+                    "tool": "Mesaj către {writer}",
+                    "toolResult": "trimis",
+                    "answer": "Gata. {writer} îi transmite ciorna lui {social}, care o transformă într-o postare LinkedIn și un thread pentru X."
+                },
+                "routines": {
+                    "chase-overdue": {
+                        "name": "Urmărirea facturilor restante",
+                        "frequency": "La fiecare 4 ore"
+                    },
+                    "enrich-leads": {
+                        "name": "Îmbogățirea lead-urilor noi",
+                        "frequency": "În fiecare oră"
+                    },
+                    "overnight-tickets": {
+                        "name": "Răspuns la tichetele din timpul nopții",
+                        "frequency": "În fiecare zi la 7:00"
+                    },
+                    "competitor-digest": {
+                        "name": "Rezumat zilnic al concurenței",
+                        "frequency": "În fiecare zi la 8:00"
+                    },
+                    "morning-thread": {
+                        "name": "Thread-ul de dimineață",
+                        "frequency": "În fiecare zi la 9:00"
+                    },
+                    "pipeline-digest": {
+                        "name": "Rezumatul pipeline-ului",
+                        "frequency": "În fiecare zi la 17:00"
+                    },
+                    "weekly-seo": {
+                        "name": "Raport SEO săptămânal",
+                        "frequency": "În fiecare săptămână la 8:00"
+                    },
+                    "churn-review": {
+                        "name": "Analiza lunară a clienților pierduți",
+                        "frequency": "Lunar, pe 1, la 9:00"
+                    }
+                }
+            },
+            "classic": {
+                "search": "Căutare",
+                "inbox": "Inbox",
+                "coworkers": "Coworkeri",
+                "chiefOfStaff": "Chief of Staff",
+                "chiefOfStaffLine": "Întrebați orice despre echipa dumneavoastră",
+                "recent": "Recente",
+                "byBox": "După Box",
+                "back": "Înapoi"
+            }
+        },
+        "lines": {
+            "plans": "Conectați <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> sau <opencode>OpenCode</opencode> și lăsați coworkerii să ducă la capăt fiecare sarcină.",
+            "team": "Invitați-vă echipa gratuit și începeți să lucrați împreună."
+        }
+    },
+    "cases": {
+        "title": "Angajați <keep><chip>coworkeri</chip> AI</keep>",
+        "industriesLead": "Pentru",
+        "industries": {
+            "agency": "Agenție",
+            "freelancer": "Freelancer",
+            "ecommerce": "E-commerce",
+            "real-estate": "Imobiliare",
+            "startup": "Startup",
+            "other": "Altele"
+        },
+        "create": "Creați-vă propriul coworker",
+        "quoteByline": "<author>{name}</author>, {role} la {company}",
+        "quoted": "„{quote}”",
+        "card": {
+            "tasks": "· {count, plural, one {# sarcină} few {# sarcini} other {# de sarcini}}",
+            "noApps": "Nu necesită aplicații",
+            "apps": "Aplicații: {list}",
+            "run": "Rulați coworkerul",
+            "priceMonthly": "{price}/lună"
+        }
+    },
+    "coworker": {
+        "label": "Ce îi face puternici",
+        "title": "<keep><chip>Coworkerii</chip></keep> sunt colegi augmentați.",
+        "traits": {
+            "delivers": {
+                "title": "Duc la capăt muncă reală.",
+                "body": "Conectați la peste {count, number} de instrumente și la datele pe care ChatGPT sau Claude nu le pot accesa din start."
+            },
+            "tools": {
+                "title": "Lucrează la calculator, ca un om",
+                "body": "Vă deschide aplicațiile pe propriul ecran și navighează prin ele, chiar și prin cele care nu au nicio integrare."
+            },
+            "always": {
+                "title": "Rulează 24/7, pe propria mașină",
+                "body": "Nopți, weekenduri, laptop închis: tot rulează. Al dumneavoastră e oprit, mașina lui niciodată."
+            },
+            "asks": {
+                "title": "Autonom, până are nevoie de un „da”",
+                "body": "Lucrează singur și se oprește înainte de orice pas important. Oricine din echipă poate spune „da”."
+            },
+            "together": {
+                "title": "Coworkerii lucrează împreună",
+                "body": "Unul găsește lead-urile, următorul le scrie, al treilea le înregistrează în CRM."
+            }
+        },
+        "subjectJob": "Contabil",
+        "delivers": {
+            "ask": "Găsiți-mi 50 de lead-uri care seamănă cu cei mai buni clienți ai noștri și puneți-le în HubSpot.",
+            "steps": {
+                "deals": {
+                    "label": "42 de oportunități câștigate citite",
+                    "elapsed": "6 s"
+                },
+                "screen": {
+                    "label": "312 firme analizate, cele mai apropiate 50 păstrate",
+                    "elapsed": "1 min 12 s"
+                },
+                "verify": {
+                    "label": "47 de e-mailuri verificate, niciunul ghicit",
+                    "elapsed": "48 s"
+                },
+                "create": {
+                    "label": "50 de lead-uri create, responsabil: dumneavoastră",
+                    "elapsed": "19 s"
+                }
+            },
+            "table": {
+                "name": "Lead-uri",
+                "noun": "lead-uri",
+                "company": "Firmă",
+                "contact": "Contact",
+                "fit": "De ce se potrivește",
+                "rows": {
+                    "alvera": {
+                        "company": "Alvera Logistics",
+                        "contact": "Camille Perrin · COO",
+                        "fit": "Aceeași mărime, aceleași unelte"
+                    },
+                    "northbay": {
+                        "company": "Northbay Freight",
+                        "contact": "Tom Vasquez · Șef operațiuni",
+                        "fit": "Tocmai a trecut pe Shopify"
+                    },
+                    "kerio": {
+                        "company": "Kerio Supply",
+                        "contact": "Lena Haas · Aprovizionare",
+                        "fit": "A atras 4 mil. € în ianuarie"
+                    },
+                    "portside": {
+                        "company": "Portside Group",
+                        "contact": "Marc Dubreuil · CFO",
+                        "fit": "A renunțat la un concurent"
+                    },
+                    "mairon": {
+                        "company": "Mairon & Co",
+                        "contact": "Sofia Lindqvist · CEO",
+                        "fit": "Se potrivește, fără e-mail găsit"
+                    }
+                }
+            },
+            "reply": "50 de lead-uri în HubSpot, alese pe baza celor 42 de oportunități câștigate. 47 au un e-mail de serviciu verificat. Pe cele trei pe care nu le-am putut verifica le-am lăsat goale, în loc să ghicesc."
+        },
+        "tools": {
+            "windowTitle": "Mesaje primite - Gmail - Chromium",
+            "tab": "Mesaje primite (12)",
+            "available": "Aplicații disponibile: <strong>{count, number}</strong>",
+            "gmail": {
+                "search": "Căutați în e-mailuri",
+                "compose": "Scrieți",
+                "folders": {
+                    "inbox": "Mesaje primite",
+                    "starred": "Cu stea",
+                    "snoozed": "Amânate",
+                    "sent": "Trimise",
+                    "drafts": "Ciorne"
+                },
+                "threads": {
+                    "invoice4412": {
+                        "subject": "Factura #4412",
+                        "preview": "- scadentă acum 14 zile, plata nu a fost primită",
+                        "at": "09:12"
+                    },
+                    "payment": {
+                        "subject": "Plată primită",
+                        "preview": "- mulțumim, am achitat #4408",
+                        "at": "08:40"
+                    },
+                    "summary": {
+                        "subject": "Rezumatul săptămânal",
+                        "preview": "- 14.208 € încasați din 62 de plăți",
+                        "at": "07:55"
+                    },
+                    "statement": {
+                        "subject": "Extras disponibil",
+                        "preview": "- extrasul pe septembrie 2026 poate fi descărcat",
+                        "at": "1 oct."
+                    },
+                    "vat": {
+                        "subject": "Ciornă decont TVA",
+                        "preview": "- 3 înregistrări fără categorie înainte de depunere",
+                        "at": "30 sept."
+                    },
+                    "invoice4390": {
+                        "subject": "Factura #4390 plătită",
+                        "preview": "- chitanța este atașată, vă mulțumim",
+                        "at": "28 sept."
+                    },
+                    "payout": {
+                        "subject": "Plata este pe drum",
+                        "preview": "- 3.912 € ajung pe 3 octombrie",
+                        "at": "27 sept."
+                    },
+                    "card": {
+                        "subject": "Extras de card",
+                        "preview": "- 48 de tranzacții de reconciliat în septembrie",
+                        "at": "25 sept."
+                    },
+                    "invoice4377": {
+                        "subject": "Factura #4377 achitată",
+                        "preview": "- nimic de făcut, arhivată săptămâna trecută",
+                        "at": "24 sept."
+                    }
+                },
+                "newMessage": "Mesaj nou",
+                "to": "Către",
+                "subject": "Al treilea memento: factura #4412",
+                "typed1": "Bună, factura #4412 e restantă de 14 zile.",
+                "typed2": "Puteți confirma data plății?",
+                "send": "Trimiteți",
+                "sent": "Mesaj trimis",
+                "undo": "Anulați",
+                "view": "Vedeți mesajul"
+            }
+        },
+        "always": {
+            "box": "Operațiuni",
+            "desks": {
+                "invoices": "Contabil",
+                "inbox": "Asistent executiv",
+                "nova": "Agent de suport"
+            },
+            "lines": {
+                "prep": "Pregătesc briefingul de la ora 9",
+                "tickets": "Am răspuns la 12 tichete",
+                "ready": "Briefingul este gata"
+            },
+            "place": "box-4417 · Falkenstein, Germania",
+            "clock": "Ora locală {time}",
+            "theme": "Temă",
+            "themes": {
+                "system": "Sistem",
+                "light": "Luminoasă",
+                "dark": "Întunecată"
+            }
+        },
+        "asks": {
+            "box": "Finanțe",
+            "desk": "Contabil",
+            "requests": {
+                "figma": {
+                    "action": "Reînnoiți planul Figma, 144 $ pe an",
+                    "resumes": "Reînnoit. Mă întorc la facturi"
+                },
+                "aws": {
+                    "action": "Plătiți factura AWS, 312 $",
+                    "resumes": "Plătit. Mai sunt 11 facturi"
+                }
+            }
+        },
+        "together": {
+            "desks": {
+                "scout": "Căutător de lead-uri",
+                "quill": "Copywriter",
+                "ledger": "Manager CRM"
+            },
+            "says": {
+                "scout": "50 de lead-uri noi, gata de preluat.",
+                "quill": "50 de e-mailuri redactate. Predau mai departe.",
+                "ledger": "Gata. Toate 50 sunt în HubSpot."
+            }
+        },
+        "apps": {
+            "caption": "Peste {count, number} de aplicații și orice server MCP",
+            "beyond": "+{count, number}"
+        }
+    },
+    "workspaces": {
+        "your-company": {
+            "name": "Firma dumneavoastră",
+            "crew": "6 coworkeri · Marketing, Finanțe, Administrativ"
+        },
+        "your-second-company": {
+            "name": "A doua firmă",
+            "crew": "3 coworkeri · Vânzări, Suport"
+        },
+        "your-side-project": {
+            "name": "Proiectul secundar",
+            "crew": "1 coworker · Conținut"
+        }
+    },
+    "jobs": {
+        "title": "Dați fiecărui <chip>coworker</chip> <end>un rol.</end>",
+        "lead": "Coworkerii sunt agenți AI adaptați oricărei afaceri. Începeți cu sarcina pe care i-ați da-o unui angajat nou."
+    },
+    "abilities": {
+        "title": "Fiecare <chip>coworker</chip> este independent.",
+        "items": {
+            "memory": {
+                "title": "Propria memorie",
+                "line": "Reține ce i-ați spus o dată: clienții, tonul, ce să nu mai facă."
+            },
+            "skills": {
+                "title": "Propriile skill-uri",
+                "line": "Pașii meseriei sale, scriși. Învățați-l unul nou și îl va face la fel de fiecare dată."
+            },
+            "apps": {
+                "title": "Propriile aplicații",
+                "line": "Instrumentele dumneavoastră, adăugate o singură dată: se conectează și lucrează singur în ele."
+            },
+            "computer": {
+                "title": "Propriul calculator",
+                "line": "Un ecran propriu în cloud, ca să vă deschidă aplicațiile și să navigheze prin ele ca un om."
+            }
+        },
+        "card": {
+            "share": "Distribuiți",
+            "apps": "Aplicații",
+            "skills": "Skill-uri",
+            "knowledge": "Cunoștințe",
+            "routines": "Rutine",
+            "files": "Fișiere",
+            "database": "Bază de date",
+            "working": "Lucrează pe calculatorul său",
+            "activity": "Activitate",
+            "settings": "Setări",
+            "delete": "Ștergeți acest coworker"
+        },
+        "hubspot": {
+            "contacts": "Contacte",
+            "search": "Căutare",
+            "create": "Creați un contact",
+            "name": "Nume",
+            "company": "Firmă",
+            "jobTitle": "Funcție",
+            "stage": "Etapă",
+            "lead": "Prospect"
+        }
+    },
+    "everywhere": {
+        "title": "Spațiul dumneavoastră de lucru, în cloud și oriunde.",
+        "lead": "Coworkerii lucrează 24/7 pe propria mașină, chiar și cu laptopul închis. Urmăriți-i de pe orice ecran.",
+        "local": "Preferați să-l rulați singur? Rerun este open source. <link>Găzduiți-l singur</link>",
+        "web": "Web",
+        "scene": {
+            "ask": "Găsiți firme SaaS din Franța care tocmai au început să angajeze oameni de vânzări.",
+            "found": "26 de firme găsite. Primele 3 sunt în HubSpot.",
+            "routine": "În fiecare luni la 9:00",
+            "composer": "Trimiteți un mesaj…",
+            "online": "Disponibil 24/7 · {time}"
+        }
+    },
+    "tools": {
+        "title": "<chip>Coworkerii</chip> lucrează cu instrumentele dumneavoastră, <even>chiar și cu cele interne.</even>",
+        "count": "Peste {count, number} de integrări, <own>plus propriile instrumente prin MCP sau API.</own>"
+    }
+}

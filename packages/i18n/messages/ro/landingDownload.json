@@ -1,0 +1,68 @@
+{
+    "title": "Descărcați aplicația desktop Rerun",
+    "eyebrow": "Aplicația desktop",
+    "headline": "Rerun pe computerul dumneavoastră",
+    "description": "Coworkerii dumneavoastră într-o fereastră proprie, cu notificări, o pictogramă în bara de meniu sau în zona de notificare și Quick ask.",
+    "mac": "Descărcați pentru macOS",
+    "windows": "Descărcați pentru Windows",
+    "linux": "Descărcați pentru Linux",
+    "allPlatforms": "Toate platformele",
+    "alternatives": {
+        "macIntel": "Descărcați pentru Mac cu Intel",
+        "macAppleSilicon": "Descărcați pentru Mac cu Apple Silicon",
+        "windowsArm64": "Descărcați pentru Windows on Arm",
+        "windowsX64": "Descărcați pentru Windows x64"
+    },
+    "beta": "Beta",
+    "webApp": "Rerun funcționează și în browser: <link>deschideți aplicația web</link>.",
+    "platforms": {
+        "label": "Descărcare",
+        "title": "macOS, Windows și Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 sau mai nou, Apple Silicon și Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 sau mai nou, x64 și Arm.",
+            "warning": "Aplicația Windows nu este încă semnată. Dacă Windows afișează „Windows a protejat PC-ul”, faceți clic pe Mai multe informații, apoi pe Executare oricum.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage funcționează pe majoritatea distribuțiilor și se actualizează singur.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Ce aduce aplicația",
+        "title": "Tot ce oferă Rerun, la o comandă rapidă distanță",
+        "notifications": {
+            "title": "Notificări care vă readuc",
+            "body": "Coworkerii vă contactează imediat ce sunteți în altă aplicație, iar un clic deschide conversația."
+        },
+        "quickAsk": {
+            "title": "Quick ask",
+            "body": "⌘⇧Space pe Mac, Ctrl+Shift+Space pe Windows și Linux: o întrebare pentru Chief of Staff din orice aplicație, iar răspunsul vă așteaptă în Rerun."
+        },
+        "always": {
+            "title": "Mereu pornită",
+            "body": "Dacă închideți fereastra, Rerun rămâne în bara de meniu sau în zona de notificare, cu numărul elementelor care vă așteaptă afișat pe pictogramă."
+        }
+    },
+    "section": {
+        "title": "Descărcați Rerun",
+        "lead": "Coworkerii dumneavoastră pe computer și în buzunar. Conectați o singură dată ChatGPT, Claude sau OpenCode și urmăriți-i de oriunde.",
+        "macMeta": "macOS 13+ · Apple Silicon și Intel",
+        "windowsMeta": "Windows 10+ · x64 și Arm",
+        "linuxMeta": "x64 · AppImage",
+        "iphone": "iPhone",
+        "android": "Android",
+        "phoneMeta": "Coworkerii dumneavoastră în buzunar"
+    }
+}

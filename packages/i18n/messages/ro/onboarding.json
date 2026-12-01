@@ -1,0 +1,276 @@
+{
+    "metaTitle": "Bun venit",
+    "back": "Înapoi",
+    "continue": "Continuați",
+    "sector": {
+        "title": "Spuneți-ne ce faceți",
+        "description": "Alegeți varianta cea mai apropiată sau căutați-o pe a dumneavoastră.",
+        "search": "Căutați domeniul de activitate",
+        "placeholder": "Căutați, de ex. student, brutărie…",
+        "more": "Vedeți mai multe",
+        "use": "Folosiți „{words}”",
+        "notListed": "Nu există nimic cu acest nume, dar nu e nicio problemă: mergem cu cuvintele dumneavoastră.",
+        "panel": {
+            "heading": "Echipa de start",
+            "anyone": "Orice afacere",
+            "title": "Echipa se schimbă odată cu el.",
+            "line": "O agenție începe cu cineva care caută clienți, un magazin cu cineva care îi analizează vânzările, o firmă de avocatură cu cineva care verifică contractele. Le puteți schimba pe toate mai târziu."
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Freelancer",
+            "keywords": "freelancer independent pfa liber profesionist colaborator o singură persoană solo"
+        },
+        "agency": {
+            "label": "Agenție",
+            "keywords": "studio marketing design branding web dezvoltare pr comunicare publicitate reclame"
+        },
+        "consulting": {
+            "label": "Consultanță și coaching",
+            "keywords": "consultant coach consilier trainer formator mentor"
+        },
+        "creators": {
+            "label": "Creatori și media",
+            "keywords": "youtube podcast newsletter influencer conținut scriitor autor artist muzician fotograf"
+        },
+        "ecommerce": {
+            "label": "Magazin online",
+            "keywords": "magazin shop shopify emag amazon etsy retail brand d2c dropshipping"
+        },
+        "saas": {
+            "label": "Software și tehnologie",
+            "keywords": "startup software aplicație saas dezvoltator programator it platformă"
+        },
+        "sales": {
+            "label": "Vânzări și B2B",
+            "keywords": "vânzări echipă de vânzări dezvoltare afaceri generare de leaduri prospectare outbound"
+        },
+        "real-estate": {
+            "label": "Imobiliare",
+            "keywords": "agent imobiliar broker proprietate închiriere chirie proprietar airbnb"
+        },
+        "legal": {
+            "label": "Juridic și conformitate",
+            "keywords": "avocat jurist cabinet de avocatură notar"
+        },
+        "finance": {
+            "label": "Contabilitate și finanțe",
+            "keywords": "contabil expert contabil taxe impozite cfo director financiar investiții bancă asigurări"
+        },
+        "recruiting": {
+            "label": "Recrutare și HR",
+            "keywords": "recrutor recrutare angajare personal talente resurse umane"
+        },
+        "health": {
+            "label": "Sănătate și wellness",
+            "keywords": "medic dentist clinică terapeut kinetoterapeut sală fitness yoga frumusețe salon spa"
+        },
+        "education": {
+            "label": "Educație și formare",
+            "keywords": "școală profesor meditator curs academie"
+        },
+        "hospitality": {
+            "label": "Restaurante și ospitalitate",
+            "keywords": "cafenea bar brutărie hotel catering evenimente nunți restaurant"
+        },
+        "trades": {
+            "label": "Meserii și servicii la domiciliu",
+            "keywords": "instalator electrician constructor construcții curățenie reparații grădinar zugrav"
+        },
+        "nonprofit": {
+            "label": "Non-profit",
+            "keywords": "asociație ong caritate fundație biserică club"
+        },
+        "personal": {
+            "label": "Uz personal",
+            "keywords": "eu personal viață hobby proiect personal familie casă"
+        },
+        "student": {
+            "label": "Student",
+            "keywords": "studiu studii școală universitate facultate doctorat teză lucrare de licență cercetare învățare"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Un rezumat în fiecare dimineață",
+        "chaseMyUnpaidInvoices": "Recuperarea facturilor neplătite",
+        "keepMyProjectsOnTrack": "Proiectele mele, mereu la zi",
+        "closeMyBooksEveryMonth": "Închiderea lunară a contabilității",
+        "findMyNextHire": "Găsirea următorului angajat",
+        "findOwnersAboutToSell": "Găsiți proprietari gata să vândă",
+        "runYourRentalsWithoutTheChasing": "Administrați chiriile fără alergătură",
+        "knowIfADealIsWorthIt": "Aflați dacă o tranzacție merită",
+        "findYourNextClients": "Găsiți-vă următorii clienți",
+        "getFoundOnGoogle": "Fiți găsit pe Google",
+        "deliverClientProjectsOnTime": "Livrați la timp proiectele clienților",
+        "bookMoreDemos": "Programați mai multe demonstrații",
+        "saveAccountsBeforeTheyChurn": "Păstrați clienții înainte să plece",
+        "makeTheNextLaunchLand": "Reușiți următoarea lansare",
+        "bookMoreMeetings": "Programați mai multe întâlniri",
+        "seeThePipelineBeforeYourMondayCall": "Vedeți vânzările în curs înainte de ședința de luni",
+        "walkIntoEveryMeetingPrepared": "Mergeți pregătit la fiecare întâlnire",
+        "knowWhatYourStoreDidThisWeek": "Aflați cum a mers magazinul săptămâna aceasta",
+        "winBackTheAbandonedCarts": "Recuperați coșurile abandonate",
+        "getTheOrdersOutTheDoor": "Expediați comenzile la timp",
+        "postEverywhereWithoutDoingItTwice": "Publicați peste tot fără muncă dublă",
+        "neverRunOutOfContentIdeas": "Nu mai rămâneți fără idei de conținut",
+        "turnOneIdeaIntoAFinishedArticle": "Transformați o idee într-un articol finalizat",
+        "reviewContractsBeforeYouSign": "Verificați contractele înainte să semnați",
+        "stayAuditReady": "Fiți mereu pregătit pentru audit",
+        "buildACaseFileFromAClientMatter": "Construiți un dosar din cazul unui client",
+        "findAndScreenYourNextHires": "Găsiți și evaluați viitorii angajați",
+        "onboardEveryNewHireProperly": "Integrați corect fiecare angajat nou",
+        "runPayrollWithoutTheErrors": "Calculați salariile fără erori",
+        "keepMyCourseworkOnTrack": "Temele mele, mereu la zi"
+    },
+    "team": {
+        "title": "Invitați-vă echipa",
+        "description": "Coworkerii lucrează pentru toți.",
+        "label": "E-mailul unui coleg",
+        "placeholder": "nume@companie.ro",
+        "invite": "Invitați",
+        "invited": "Invitat",
+        "link": "Link de invitație",
+        "copy": "Copiați",
+        "copied": "Copiat",
+        "skip": "Mai târziu",
+        "panel": {
+            "title": "O singură echipă, pentru toți.",
+            "line": "Toți cei pe care îi invitați lucrează cu aceiași coworkeri, văd ce au făcut și le pot da sarcini. Invitați gratuit întreaga echipă.",
+            "shared": "Fiecare coworker lucrează pentru toți",
+            "more": "{count, plural, one {încă #} few {încă #} other {încă #}}"
+        }
+    },
+    "view": {
+        "title": "Cum doriți să vedeți echipa?",
+        "description": "Alegeți una, puteți schimba oricând.",
+        "options": {
+            "simple": {
+                "line": "Coworkerii într-o listă, cu chatul alături."
+            },
+            "board": {
+                "line": "Echipa pe un panou 3D, într-un Box pentru fiecare echipă sau client."
+            }
+        },
+        "perks": {
+            "messaging": "Ca o aplicație de mesagerie",
+            "smallScreen": "Perfect pe un ecran mic",
+            "glance": "Îi vedeți pe toți dintr-o privire",
+            "live": "Îi vedeți lucrând în timp real"
+        },
+        "continue": {
+            "simple": "Continuați cu vizualizarea clasică",
+            "board": "Continuați cu panoul"
+        },
+        "hint": "Puteți schimba oricând din meniul spațiului de lucru.",
+        "panel": {
+            "simple": {
+                "title": "Vorbiți cu echipa.",
+                "line": "Coworkerii într-o listă, cu chatul alături, ca în aplicațiile de mesagerie pe care le folosiți deja."
+            },
+            "board": {
+                "title": "Priviți-i cum lucrează.",
+                "line": "Coworkerii stau în Boxes, câte unul pentru fiecare echipă sau client, iar colegii dumneavoastră lucrează alături de ei. Se luminează când lucrează și ridică mâna când au nevoie de dumneavoastră."
+            },
+            "app": {
+                "growth": "Creștere",
+                "backOffice": "Back office",
+                "triage": "Sortarea inboxului",
+                "report": "Raport săptămânal",
+                "now": "acum",
+                "lines": {
+                    "nova": "Dvs.: Trimiteți-le pe cele două.",
+                    "atlas": "14 leaduri calificate în această dimineață",
+                    "iris": "Ciornă gata pentru joi",
+                    "pico": "Urmăresc factura #2214"
+                },
+                "messages": {
+                    "first": "Am parcurs cele 34 de e-mailuri primite peste noapte. Nouă dintre ele sunt răspunsuri la discuția despre prețuri, așa că am scris răspunsurile și le-am lăsat în ciornele dumneavoastră.",
+                    "second": "Trimiteți-le pe cele două de la Acme, restul să mai aștepte.",
+                    "third": "Trimise. Celelalte șapte vă așteaptă în Gmail, iar următoarea trecere o fac la ora 9.",
+                    "fourth": "Puteți să urmăriți și cele două oferte de săptămâna trecută?",
+                    "fifth": "Gata, și a venit deja un răspuns. L-am pus în capul inboxului și revin joi la celălalt dacă nu răspunde."
+                },
+                "foreman": "Conduce spațiul de lucru alături de dumneavoastră",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "Alăturați-vă celor {count} de echipe care și-au angajat coworkerii",
+            "line": "Au început la fel: câteva zile de probă, apoi coworkerii lor au continuat să lucreze."
+        }
+    },
+    "engine": {
+        "title": "Pregătim spațiul de lucru",
+        "milestones": {
+            "trial": "Confirmăm perioada de probă…",
+            "machine": "Vă rezervăm mașina…",
+            "engine": "Îl trezim pe Chief of Staff…"
+        },
+        "ready": "Să vă construim echipa împreună.",
+        "greeting": "Bună ziua, sunt Chief of Staff-ul dumneavoastră",
+        "greetingNamed": "Bună ziua, {name}, sunt Chief of Staff-ul dumneavoastră",
+        "failed": "Mașina dumneavoastră durează mai mult decât de obicei.",
+        "retry": "Încercați din nou",
+        "enterAnyway": "Intrați oricum",
+        "enter": "Să începem",
+        "wait": "O clipă"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Abonamentul AI",
+            "title": "Conectați abonamentul AI.",
+            "line": "Coworkerii rulează pe abonamentul Claude, ChatGPT sau OpenCode pe care îl plătiți deja. Preferați plata per token? Aduceți o cheie Anthropic, OpenAI, Google sau OpenRouter, ori un model găzduit de dumneavoastră."
+        },
+        "create": {
+            "tab": "Coworkeri",
+            "title": "Creați coworkeri.",
+            "line": "Conectați-i la orice aplicație folosiți: Gmail, Slack, Notion, HubSpot și alte 200 din catalog, plus orice alt instrument cu un API sau un server MCP, chiar și unul nelistat.",
+            "job": "Răspundeți la e-mailurile clienților în Gmail {when} și publicați un rezumat în Slack",
+            "when": "în fiecare zi lucrătoare la 8",
+            "schedule": "În fiecare zi lucrătoare la 8:00"
+        },
+        "task": {
+            "tab": "Orice sarcină",
+            "title": "Dați-le orice sarcină.",
+            "line": "Spuneți-o într-o propoziție. O singură dată sau în fiecare luni la nouă.",
+            "conversation": "CFO din Dubai",
+            "placeholder": "Întrebați-l pe {name} orice…",
+            "ask": "Găsiți 30 de CFO din firme de logistică din Dubai și adăugați-i în HubSpot.",
+            "answer": "Am găsit 30 de CFO și i-am adăugat în HubSpot. Am scris în Gmail o ciornă de e-mail de prezentare pentru fiecare.",
+            "added": "În HubSpot",
+            "columns": {
+                "name": "Nume",
+                "company": "Companie",
+                "title": "Funcție",
+                "status": "Stare"
+            }
+        },
+        "done": {
+            "tab": "Gata",
+            "title": "Treaba e făcută.",
+            "line": "Lucrează noaptea, în weekend și cât laptopul e închis.",
+            "routine": "Inboxul de dimineață",
+            "instructions": "Citiți e-mailurile necitite, scrieți ciornele de răspuns, semnalați ce necesită atenția mea și publicați un rezumat în Slack.",
+            "answer": "Gata înainte să vă treziți: 34 de e-mailuri citite, 9 răspunsuri scrise, 1 pentru dumneavoastră. Rezumatul este în Slack.",
+            "draftReady": "Ciornă gata",
+            "needsYou": "Vă așteaptă",
+            "columns": {
+                "from": "De la",
+                "subject": "Subiect",
+                "status": "Stare"
+            },
+            "subjects": {
+                "invoice": "Factura #2214",
+                "renewal": "Prețul la reînnoire",
+                "delivery": "Livrare la Cluj",
+                "call": "Apel de onboarding"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>Peste {count} de utilizatori</b> au încredere în {brand} pentru afacerea lor"
+    }
+}

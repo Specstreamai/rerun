@@ -1,0 +1,13 @@
+{
+    "states": {
+        "done": "Finalizat",
+        "error": "Eșuat",
+        "question": "Întrebare",
+        "approval": "Necesită aprobare",
+        "connector": "Necesită o aplicație",
+        "info": "Noutate"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "coworkerul dumneavoastră"
+}
