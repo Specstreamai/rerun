@@ -10,6 +10,7 @@ import { prepareSession } from './session'
 import { decideNavigation, decideWindowOpen, isExternalUrl, isPaymentPage, isSameOrigin, parseUrl } from './url-policy'
 import { restoredBounds, trackBounds } from './window-state'
 import { attachContextMenu, desktopSettings, explainBackgroundOnce, hasTray } from './native'
+import { attachPageZoom } from './page-zoom'
 
 export const PRELOAD_PATH = join(import.meta.dirname, '../preload/index.cjs')
 
@@ -261,6 +262,7 @@ export function openNewWindow(): BrowserWindow | null {
     confirmUnload(window)
     broadcastWindowState(window)
     attachContextMenu(window.webContents)
+    attachPageZoom(window.webContents)
     window.once('ready-to-show', () => window.show())
     const page = from.webContents.getURL()
     void window.loadURL(isSameOrigin(page, origin) ? page : origin)
@@ -291,6 +293,7 @@ export function createMainWindow(origin: string | null, options: { hidden?: bool
     confirmUnload(window)
     broadcastWindowState(window)
     attachContextMenu(window.webContents)
+    attachPageZoom(window.webContents)
 
     let shown = false
     const show = () => {

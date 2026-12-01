@@ -137,6 +137,8 @@ function createDockWindow(origin: string): BrowserWindow {
     place(window)
     watchDisplays()
     const contents = window.webContents
+    // Chromium shares a zoom level across an origin: a fixed-size window would grow with the page.
+    contents.setZoomMode('isolated')
     contents.on('will-navigate', (event, url) => {
         event.preventDefault()
         if (decideNavigation(url, origin) === 'external') void openExternal(url)
