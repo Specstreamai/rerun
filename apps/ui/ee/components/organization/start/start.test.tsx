@@ -7,6 +7,9 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn(), replace: vi.fn() }), usePathname: () => '/organization', useSearchParams: () => new URLSearchParams() }))
 
+// NumberFlow draws in a custom element happy-dom cannot run: the figure alone is enough here.
+vi.mock('@number-flow/react', () => ({ default: ({ value }: { value: number }) => <span>{value}</span> }))
+
 const actions = vi.hoisted(() => ({ checkOrganizationSlugAction: vi.fn(), startOrganizationAction: vi.fn(), readOrganizationCheckoutAction: vi.fn() }))
 vi.mock('@/ee/actions/organization-billing.actions', () => actions)
 
@@ -34,6 +37,9 @@ const text = () => document.body.textContent ?? ''
 const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
 const button = (name: string) => buttons().find(candidate => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name)
 const input = (id: string) => document.getElementById(id) as HTMLInputElement
+// A stop of the bar reads its count, then its price: `10$15`.
+const stop = (count: number) => buttons().find(candidate => new RegExp(`^${count}\\D`).test(candidate.textContent ?? ''))
+const slider = () => document.querySelector('[role="slider"]')!
 
 // React listens to the native setter, not to `value =`.
 function type(element: HTMLInputElement, value: string) {
@@ -53,13 +59,24 @@ describe('the white label sign-up', () => {
         await start().rendered
         expect(text()).toContain('$15')
         expect(text()).toContain('$150')
-        await act(async () => button('60')!.click())
-        expect(text()).toContain('$10')
+        expect(text()).not.toContain('Talk to our team')
+        await act(async () => stop(60)!.click())
+        expect(slider().getAttribute('aria-valuetext')).toBe('60 workspaces')
         expect(text()).toContain('$600')
+        expect(text()).toContain('Talk to our team')
         expect(button('One workspace more')!.disabled).toBe(true)
-        await act(async () => button('5')!.click())
+        await act(async () => button('One workspace less')!.click())
+        expect(slider().getAttribute('aria-valuetext')).toBe('59 workspaces')
+        await act(async () => stop(5)!.click())
         expect(button('One workspace less')!.disabled).toBe(true)
         expect(text()).toContain('$100')
+        slider().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+        await act(async () => undefined)
+        expect(slider().getAttribute('aria-valuetext')).toBe('6 workspaces')
+        for (let press = 0; press < 3; press++) await act(async () => slider().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })))
+        expect(slider().getAttribute('aria-valuetext')).toBe('9 workspaces')
+        for (let press = 0; press < 3; press++) await act(async () => slider().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })))
+        expect(slider().getAttribute('aria-valuetext')).toBe('6 workspaces')
     })
 
     it('makes the address from the name, checks it, and pays only once everything is right', async () => {
@@ -71,13 +88,16 @@ describe('the white label sign-up', () => {
 
         await act(async () => type(input('white-label-name'), 'Nordlys'))
         expect(input('white-label-slug').value).toBe('nordlys')
+        expect(document.querySelector('[role="status"]')).not.toBeNull()
         await act(async () => vi.advanceTimersByTimeAsync(400))
         expect(onCheckSlug).toHaveBeenLastCalledWith('nordlys')
+        expect(document.querySelector('[role="status"]')).toBeNull()
         expect(text()).toContain('Already taken')
 
         await act(async () => type(input('white-label-slug'), 'nordlys-studio'))
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        expect(text()).toContain('Available')
+        expect(document.querySelector('[aria-label="Available"]')).not.toBeNull()
+        expect(text()).not.toContain('Available')
         expect(submit().every(candidate => candidate.disabled)).toBe(true)
 
         await act(async () => (document.querySelector('[role="checkbox"]') as HTMLButtonElement).click())
@@ -90,7 +110,7 @@ describe('the white label sign-up', () => {
         await start({ canceled: true, initial: { name: 'Studio Nova', slug: 'studio-nova', workspaces: 20 } }).rendered
         expect(text()).toContain('Payment canceled')
         expect(input('white-label-name').value).toBe('Studio Nova')
-        expect(input('white-label-workspaces').value).toBe('20')
+        expect(slider().getAttribute('aria-valuetext')).toBe('20 workspaces')
     })
 
     it('says a refusal from the server, and lets the agency try again', async () => {
@@ -98,7 +118,7 @@ describe('the white label sign-up', () => {
         const onStart = vi.fn(async () => ({ ok: false as const, error: 'taken', code: 'organizationSlugTaken' as const }))
         await start({ onStart, initial: { name: 'Studio', slug: 'studio', workspaces: 10 } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        expect(text()).toContain('Available')
+        expect(document.querySelector('[aria-label="Available"]')).not.toBeNull()
         await act(async () => (document.querySelector('[role="checkbox"]') as HTMLButtonElement).click())
         await act(async () => (document.getElementById('white-label-start') as HTMLFormElement).requestSubmit())
         expect(text()).toContain('This address is already taken.')

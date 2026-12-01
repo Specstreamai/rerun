@@ -1,9 +1,10 @@
 'use client'
 
 import { formatAmount, PLAN_CURRENCY, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
 import { formatNumber } from '@rerun/i18n/format'
 import { Logo } from '@rerun/ui/logo'
-import { ScrollFade } from '@rerun/ui/primitives'
+import { ScrollFade, Spinner, useScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
@@ -22,8 +23,8 @@ import { CheckIcon, GlobeIcon, InfoIcon, LayoutGridIcon, UsersIcon, WalletIcon, 
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-import { CountStepper } from '../CountStepper'
 import type { ConsoleResult } from '../types'
+import { WorkspacesPicker } from './WorkspacesPicker'
 
 const FORM_ID = 'white-label-start'
 const SLUG_CHECK_DELAY_MS = 350
@@ -102,8 +103,8 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                 </div>
             </header>
             <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <ScrollFade className="min-h-0">
-                    <div className="mx-auto w-full max-w-md px-4 py-8 sm:py-14">
+                <FadeScroller>
+                    <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-8 sm:py-14">
                         <form id={FORM_ID} onSubmit={submit} className="space-y-6">
                             <div className="space-y-2">
                                 <h1 className="text-3xl font-medium tracking-tight text-balance">{t('question')}</h1>
@@ -116,7 +117,7 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                                     <AlertDescription>{t('canceled.description')}</AlertDescription>
                                 </Alert>
                             )}
-                            <Field label={t('name')} htmlFor="white-label-name" helperText={t('nameHelper')} error={name && !nameValid ? t('nameInvalid', { max: ORGANIZATION_NAME_MAX }) : undefined}>
+                            <Field label={t('name')} htmlFor="white-label-name" error={name && !nameValid ? t('nameInvalid', { max: ORGANIZATION_NAME_MAX }) : undefined}>
                                 <Input id="white-label-name" autoFocus required maxLength={ORGANIZATION_NAME_MAX + 10} placeholder={t('namePlaceholder')} value={name} onChange={event => changeName(event.target.value)} />
                             </Field>
                             <SlugField
@@ -139,16 +140,35 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                                     {t('submit')}
                                 </Button>
                             </TooltipDisabledReason>
-                            {email && <p className="text-xs text-muted-foreground">{t('signedInAs', { email })}</p>}
                         </form>
+                        {email && (
+                            <div className="mt-auto pt-10">
+                                <div className="flex items-center gap-2 border-t border-border pt-5 text-xs text-muted-foreground">
+                                    <ExpertAvatar initials={initialsFromName(email)} rounded="rounded-full" className="size-5 shrink-0 text-[9px]" />
+                                    <span className="min-w-0 truncate">{t('signedInAs', { email })}</span>
+                                </div>
+                            </div>
+                        )}
                     </div>
-                </ScrollFade>
+                </FadeScroller>
                 <ScrollFade className="hidden min-h-0 bg-muted/60 lg:block">
                     <div className="mx-auto w-full max-w-md px-8 py-14">
                         <Summary workspaces={workspaces} />
                     </div>
                 </ScrollFade>
             </main>
+        </div>
+    )
+}
+
+// A column that scrolls on its own, faded at the edge that hides more. Its child can grow to the whole
+// height (`flex-1`) or center itself in it (`my-auto`).
+function FadeScroller({ className, children }: { className?: string; children: ReactNode }) {
+    const [element, setElement] = useState<HTMLDivElement | null>(null)
+    const mask = useScrollFade(element)
+    return (
+        <div ref={setElement} style={{ maskImage: mask, WebkitMaskImage: mask }} className={cn('flex min-h-0 flex-col overflow-y-auto', className)}>
+            {children}
         </div>
     )
 }
@@ -178,9 +198,8 @@ function useSlugCheck(slug: string, check: (slug: string) => Promise<SlugAvailab
 function SlugField({ slug, check, rootDomain, onChange }: { slug: string; check: SlugCheck; rootDomain: string | null; onChange: (slug: string) => void }) {
     const t = useTranslations('organization.start')
     const problem = check === 'taken' || check === 'reserved' || check === 'invalid' ? t(`slugStates.${check}`) : undefined
-    const helper = check === 'available' ? t('slugStates.available') : check === 'checking' ? t('slugStates.checking') : t('slugHelper')
     return (
-        <Field label={t('slug')} htmlFor="white-label-slug" error={problem} helperText={problem ? undefined : helper}>
+        <Field label={t('slug')} htmlFor="white-label-slug" error={problem} helperText={problem ? undefined : t('slugHelper')}>
             <div className={cn('flex h-10 items-center overflow-hidden rounded-lg border border-input bg-background focus-within:ring-2 focus-within:ring-ring/40', problem && 'border-destructive')}>
                 <input
                     id="white-label-slug"
@@ -195,7 +214,11 @@ function SlugField({ slug, check, rootDomain, onChange }: { slug: string; check:
                     className="h-full min-w-0 flex-1 bg-transparent ps-3 text-sm outline-none"
                 />
                 {rootDomain && <span className="shrink-0 pe-3 text-sm text-muted-foreground">.{rootDomain}</span>}
-                {check === 'available' && <CheckIcon aria-hidden className="me-3 size-4 shrink-0 text-emerald-500" />}
+                <span className="me-3 flex size-4 shrink-0 items-center justify-center empty:hidden">
+                    {check === 'checking' && <Spinner />}
+                    {check === 'available' && <CheckIcon aria-label={t('slugStates.available')} className="size-4 text-emerald-500" />}
+                    {problem && <XIcon aria-hidden className="size-4 text-destructive" />}
+                </span>
             </div>
         </Field>
     )
@@ -203,35 +226,9 @@ function SlugField({ slug, check, rootDomain, onChange }: { slug: string; check:
 
 function WorkspacesField({ workspaces, onChange }: { workspaces: number; onChange: (count: number) => void }) {
     const t = useTranslations('organization.start')
-    const locale = useLocale()
     return (
-        <Field label={t('workspaces')} htmlFor="white-label-workspaces" helperText={t('workspacesHelper', { min: WHITE_LABEL_MIN_WORKSPACES, max: WHITE_LABEL_SELF_SERVE_MAX })}>
-            <div className="space-y-3">
-                <CountStepper id="white-label-workspaces" value={workspaces} min={WHITE_LABEL_MIN_WORKSPACES} max={WHITE_LABEL_SELF_SERVE_MAX} labels={{ fewer: t('fewer'), more: t('more') }} onChange={onChange} />
-                <div role="group" aria-label={t('stops')} className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">
-                    {WHITE_LABEL_TIERS.map(tier => (
-                        <button
-                            key={tier.from}
-                            type="button"
-                            aria-pressed={tier.from === workspaces}
-                            onClick={() => onChange(tier.from)}
-                            className={cn('h-9 rounded-md border text-sm tabular-nums transition-colors', tier.from === workspaces ? 'border-foreground bg-foreground font-medium text-background' : 'border-input text-muted-foreground hover:bg-muted hover:text-foreground')}
-                        >
-                            {formatNumber(tier.from, locale)}
-                        </button>
-                    ))}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                    {t.rich('moreThanMax', {
-                        max: WHITE_LABEL_SELF_SERVE_MAX,
-                        call: chunks => (
-                            <a href={landingUrl('/white-label')} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">
-                                {chunks}
-                            </a>
-                        ),
-                    })}
-                </p>
-            </div>
+        <Field label={t('workspaces')} htmlFor="white-label-workspaces">
+            <WorkspacesPicker id="white-label-workspaces" workspaces={workspaces} onChange={onChange} />
         </Field>
     )
 }
