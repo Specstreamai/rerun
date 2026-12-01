@@ -249,6 +249,24 @@ describe('serveRelaysOverHttp', () => {
         }
     })
 
+    it('passes the signal of the run on with each call, so a stopped run stops it', async () => {
+        const run = new AbortController()
+        const seen: Array<AbortSignal | undefined> = []
+        const watched: Relay = { ...cloudflare, call: async (_name, _args, options) => (seen.push(options?.signal), { content: [{ type: 'text', text: 'ok' }] }) }
+        const relays = await serveRelaysOverHttp([{ ...declared, relay: watched }], { timeout: 1234, signal: run.signal })
+        try {
+            const client = await httpClientOf(relays.servers[0]!.relayHttp!)
+            await client.callTool({ name: 'execute', arguments: {} })
+            expect(seen).toHaveLength(1)
+            expect(seen[0]!.aborted).toBe(false)
+            run.abort()
+            expect(seen[0]!.aborted).toBe(true)
+            await client.close()
+        } finally {
+            await relays.close()
+        }
+    })
+
     it('answers 401 without the token of the run, and nothing once the run is over', async () => {
         const relays = await serveRelaysOverHttp([{ ...declared, relay: cloudflare }], { timeout: 1234 })
         const { url } = relays.servers[0]!.relayHttp!

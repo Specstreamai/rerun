@@ -22,7 +22,7 @@ import { childProcessEnv, envOverlay } from '../lib/child-env.js'
 import { newId } from '../lib/ids.js'
 import { resolveTransport } from '../tools/mcp.js'
 import { relayMcpServer, type RunMcpServer } from '../tools/mcp-relay.js'
-import { MCP_TOOL_CALL_OPTIONS, MCP_TOOL_TIMEOUT_MS } from '../tools/mcp-pool.js'
+import { MCP_TOOL_CALL_OPTIONS, MCP_TOOL_MAX_MS, MCP_TOOL_TIMEOUT_MS } from '../tools/mcp-pool.js'
 import { claudeContextCapture, type ClaudeCompaction, type ClaudeContextCapture } from './claude-context.js'
 import { claudeScreenshotMiddleware } from './claude-stream.js'
 import { codexContextCapture, codexMcpCompatibilityMiddleware } from './codex-stream.js'
@@ -259,6 +259,14 @@ export function codexMcpConfig(tools?: ToolSet, mcpServers: RunMcpServer[] = [])
     return servers
 }
 
+// Codex drops a tool call at its own default timeout, while the pool still waits on a server that
+// reports progress: a relayed server gets the pool's hour, so the pool decides, and the model reads
+// its message rather than Codex's generic one.
+export function codexRelayOverrides(mcpServers: RunMcpServer[]): CodexConfigOverrides {
+    const relayed = mcpServers.filter(server => server.relayHttp && server.name !== BRIDGE_SERVER_NAME)
+    return Object.fromEntries(relayed.map(server => [`mcp_servers.${server.name}.tool_timeout_sec`, MCP_TOOL_MAX_MS / 1000]))
+}
+
 // What a CLI provider takes from the run beyond its tools. `system` is the run's prompt, which the
 // CLI takes through its settings rather than through the AI SDK message (see `applyCaching`): a
 // one-shot call (compaction, curator, vision) has none here and keeps passing its own to
@@ -401,6 +409,7 @@ function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers:
             configOverrides: {
                 prefix_mcp_tool_names: true,
                 [`mcp_servers.${BRIDGE_SERVER_NAME}.tool_timeout_sec`]: BRIDGE_TOOL_TIMEOUT_SEC,
+                ...codexRelayOverrides(mcpServers),
                 model_reasoning_summary: 'auto',
                 ...codexHarnessOverrides(),
                 ...(agent.config.tools.web ? { web_search: 'live' } : {}),

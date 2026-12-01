@@ -32,7 +32,8 @@ function relayServer(relay: PooledMcp, callOptions: RequestOptions): SdkMcpServe
     server.server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }))
     server.server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
         try {
-            const result = await relay.call(request.params.name, request.params.arguments ?? {}, { ...callOptions, signal: extra.signal })
+            const signal = callOptions.signal ? AbortSignal.any([callOptions.signal, extra.signal]) : extra.signal
+            const result = await relay.call(request.params.name, request.params.arguments ?? {}, { ...callOptions, signal })
             return await capRelayedResult(relay.agentId, mcpToolNameFor('claude', relay.name, request.params.name), result)
         } catch (error) {
             return { isError: true, content: [{ type: 'text' as const, text: error instanceof Error ? error.message : String(error) }] }

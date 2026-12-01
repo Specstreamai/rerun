@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { tool, dynamicTool, jsonSchema, type ToolSet } from 'ai'
 import { z } from 'zod'
 import type { McpServer } from '@rerun/contracts'
-import { CLAUDE_COMPACTION_ENV, CLAUDE_HARNESS_ENV, CODEX_DISABLED_FEATURES, CODEX_HARNESS_OVERRIDES, CODEX_SKILL_OVERRIDES, claudeAuthEnv, claudeBridgeHandler, claudeMcpConfig, codexMcpConfig } from './providers.js'
+import { CLAUDE_COMPACTION_ENV, CLAUDE_HARNESS_ENV, CODEX_DISABLED_FEATURES, CODEX_HARNESS_OVERRIDES, CODEX_SKILL_OVERRIDES, claudeAuthEnv, claudeBridgeHandler, claudeMcpConfig, codexMcpConfig, codexRelayOverrides } from './providers.js'
 import { askUserTool, canonicalBridgeName, canonicalHitlName, isHitlToolName, requestApprovalTool } from '../tools/builtin/hitl.js'
 import { MCP_TOOL_TIMEOUT_MS } from '../tools/mcp-pool.js'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -203,6 +203,17 @@ describe('codexMcpConfig', () => {
     it('points a server the engine relays at the relay, under its own name', () => {
         const relayed = { ...server({ name: 'api', transport: 'http', url: 'https://mcp.example.com', headers: { Authorization: 'Bearer t' } }), relayHttp: { url: 'http://127.0.0.1:4100/api', bearerToken: 'k' } }
         expect(codexMcpConfig(undefined, [relayed]).api).toEqual({ transport: 'http', url: 'http://127.0.0.1:4100/api', httpHeaders: { Authorization: 'Bearer k' } })
+    })
+
+    it("gives a relayed server the pool's hour, and leaves the others to Codex", () => {
+        const relayHttp = { url: 'http://127.0.0.1:4100/google-calendar', bearerToken: 'k' }
+        const overrides = codexRelayOverrides([
+            { ...server({ name: 'google-calendar', transport: 'http', url: 'https://hub.example/mcp' }), relayHttp },
+            { ...server({ name: 'rerun', transport: 'http', url: 'https://hub.example/mcp' }), relayHttp },
+            server({ name: 'gh', transport: 'http', url: 'https://gh.example/mcp' }),
+        ])
+        expect(overrides).toEqual({ 'mcp_servers.google-calendar.tool_timeout_sec': 3600 })
+        for (const key of Object.keys(overrides)) expect(key).toMatch(/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/)
     })
 
     it('relays an sse server, which Codex could not dial', () => {
