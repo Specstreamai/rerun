@@ -97,6 +97,7 @@ export const CONTRACT_WORKSPACE = {
     boxes_archived_at: null,
     onboarded_at: '2026-11-02T09:00:00.000Z',
     locale: 'en',
+    timezone: null,
     organization_id: null,
 } satisfies WorkspaceContext['workspace']
 

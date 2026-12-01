@@ -23,6 +23,7 @@
     "nameRequired": "Назва обовʼязкова",
     "nameTooLong": "Назва має бути коротшою за {max} символів",
     "unknownLanguage": "Невідома мова.",
+    "unknownTimeZone": "Невідомий часовий пояс.",
     "chooseImage": "Виберіть файл зображення.",
     "noLogoFound": "За цією адресою логотип не знайдено",
     "invitationNotFound": "Запрошення не знайдено",

@@ -21,6 +21,8 @@ import { getServerSession } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 
 import { applyCoworkerLanguage } from '@/app/api/_services/coworker-language.service'
+import { applyAgentTimezone } from '@/app/api/_services/agent-timezone.service'
+import { validTimeZone } from '@rerun/contracts'
 import { isStableLocale } from '@rerun/i18n'
 import { failure } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
@@ -76,16 +78,19 @@ export async function updateWorkspaceAction(formData: FormData): Promise<ActionR
 
     const locale = formData.get('locale')
     if (locale !== null && !isStableLocale(locale)) return failure('unknownLanguage')
+    const timezone = formData.get('timezone')
+    if (timezone !== null && (typeof timezone !== 'string' || !validTimeZone(timezone))) return failure('unknownTimeZone')
 
     const logo = await readWorkspaceLogo(formData, workspace.id)
     if (!logo.ok) return logo
 
     const { error } = await supabase
         .from('workspaces')
-        .update<Database['public']['Tables']['workspaces']['Update']>({ name, ...(logo.iconUrl ? { icon_url: logo.iconUrl } : {}), ...(locale ? { locale } : {}) })
+        .update<Database['public']['Tables']['workspaces']['Update']>({ name, ...(logo.iconUrl ? { icon_url: logo.iconUrl } : {}), ...(locale ? { locale } : {}), ...(timezone ? { timezone } : {}) })
         .eq('id', workspace.id)
     if (error) return { ok: false, error: error.message }
     if (locale) await applyCoworkerLanguage(createServiceRoleClient(), workspace.id, locale)
+    if (timezone) await applyAgentTimezone(createServiceRoleClient(), workspace.id, timezone)
     return { ok: true }
 }
 

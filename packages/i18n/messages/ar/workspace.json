@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "لغة الزملاء",
         "coworkersLanguageHint": "اللغة التي يكتب بها زملاؤك عندما يعملون بمفردهم، وفق جدول أو مشغّل.",
+        "coworkersTimeZone": "المنطقة الزمنية للزملاء",
+        "coworkersTimeZoneHint": "المنطقة الافتراضية لتواريخ زملائك وأوقاتهم، وللروتينات الجديدة. ويظل بإمكان كل روتين اختيار منطقته.",
         "reduceMotion": "تقليل الحركة",
         "reduceMotionHint": "على هذا الجهاز فقط",
         "reduceMotionSystem": "نظامك يقلّل الحركة بالفعل",

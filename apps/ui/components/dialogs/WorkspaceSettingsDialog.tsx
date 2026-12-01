@@ -8,6 +8,7 @@ import type { ActionResult } from '@/app/api/_actions/space.actions'
 import { updatePublishPolicyAction } from '@/app/api/_actions/publish.actions'
 import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import { PublishPolicyField, usePublishPolicyDraft } from '@/components/published/PublishPolicyField'
+import { TimezoneCombobox } from '@/components/agent/TimezoneCombobox'
 import { ReduceMotionField } from '@/components/settings/ReduceMotionField'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
@@ -83,7 +84,7 @@ export function WorkspaceSettingsForm({
     showLanguage = false,
     disabledReason,
 }: {
-    workspace: { name: string | null; icon_url: string | null; locale?: string }
+    workspace: { name: string | null; icon_url: string | null; locale?: string; timezone?: string | null }
     fallbackIconUrl?: string
     onSave: (formData: FormData) => Promise<ActionResult>
     onCancel: () => void
@@ -103,6 +104,7 @@ export function WorkspaceSettingsForm({
 
     const [logo, setLogo] = useState<LogoDraft>({ kind: 'current' })
     const [locale, setLocale] = useState<Locale>(isStableLocale(workspace.locale) ? workspace.locale : DEFAULT_LOCALE)
+    const [timezone, setTimezone] = useState(workspace.timezone ?? '')
     const [linkInput, setLinkInput] = useState('')
     const [brokenSrc, setBrokenSrc] = useState<string | null>(null)
     const [brokenPreviewSrc, setBrokenPreviewSrc] = useState<string | null>(null)
@@ -145,6 +147,7 @@ export function WorkspaceSettingsForm({
         if (logo.kind === 'link') formData.set('logoLink', linkInput)
         if (logo.kind === 'upload') formData.set('logoFile', logo.file)
         if (showLanguage) formData.set('locale', locale)
+        if (showLanguage && timezone) formData.set('timezone', timezone)
 
         const result = await onSave(formData)
         if (result.ok) return
@@ -203,6 +206,8 @@ export function WorkspaceSettingsForm({
 
                         {showLanguage && <CoworkersLanguageField value={locale} onChange={setLocale} />}
 
+                        {showLanguage && <CoworkersTimeZoneField value={timezone} onChange={setTimezone} />}
+
                         {extra}
 
                         {form.formState.errors.root && <p className="text-sm text-destructive">{form.formState.errors.root.message}</p>}
@@ -241,6 +246,16 @@ function CoworkersLanguageField({ value, onChange }: { value: Locale; onChange: 
                     ))}
                 </SelectContent>
             </Select>
+        </Field>
+    )
+}
+
+// Empty until an admin picks one: the coworkers then stay in UTC, as they always were.
+function CoworkersTimeZoneField({ value, onChange }: { value: string; onChange: (timezone: string) => void }) {
+    const t = useTranslations('workspace.settings')
+    return (
+        <Field label={t('coworkersTimeZone')} helperText={t('coworkersTimeZoneHint')}>
+            <TimezoneCombobox value={value} onChange={onChange} placeholder="UTC" />
         </Field>
     )
 }

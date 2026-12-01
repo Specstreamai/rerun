@@ -6,7 +6,7 @@ import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { sessionWithMembership } from '@/test/session-membership'
 
-const mocks = vi.hoisted(() => ({ getServerSession: vi.fn(), getAuthUser: vi.fn(), uploadPublicImage: vi.fn(), lookup: vi.fn(), grantRerunTopup: vi.fn() }))
+const mocks = vi.hoisted(() => ({ getServerSession: vi.fn(), getAuthUser: vi.fn(), uploadPublicImage: vi.fn(), lookup: vi.fn(), grantRerunTopup: vi.fn(), applyAgentTimezone: vi.fn() }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession, getAuthUser: mocks.getAuthUser }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
@@ -15,6 +15,7 @@ vi.mock('@/app/api/_services/sandbox.service', () => ({ enterSandbox: vi.fn(), e
 vi.mock('@/lib/images/upload', () => ({ uploadPublicImage: mocks.uploadPublicImage }))
 vi.mock('node:dns/promises', () => ({ lookup: mocks.lookup }))
 vi.mock('@rerun/cloud/billing.server', () => ({ grantRerunTopup: mocks.grantRerunTopup }))
+vi.mock('@/app/api/_services/agent-timezone.service', () => ({ applyAgentTimezone: mocks.applyAgentTimezone }))
 // The public build stubs `@rerun/cloud/billing` with no signup allowance, so the test pins one of its own.
 const SIGNUP_ALLOWANCE_MICROS = vi.hoisted(() => 5_000_000)
 vi.mock('@rerun/cloud/billing', async (importOriginal) => ({ ...(await importOriginal<typeof import('@rerun/cloud/billing')>()), SIGNUP_BUDGET_MICROS: SIGNUP_ALLOWANCE_MICROS }))
@@ -121,6 +122,23 @@ describe('updateWorkspaceAction', () => {
         const [write] = db.writes('workspaces')
         expect(write.payload).toEqual({ name: 'Acme', icon_url: blobUrl('green-energy-blob.webp') })
         expect(write.filters.map(call => call.args)).toEqual([['id', WORKSPACE_ID]])
+    })
+
+    it('refuses a time zone Intl cannot read', async () => {
+        const db = memberDatabase()
+
+        await expect(updateWorkspaceAction(formOf({ name: 'Acme', timezone: 'Mars/Olympus' }))).resolves.toMatchObject({ ok: false, code: 'unknownTimeZone' })
+        expect(db.writes('workspaces')).toHaveLength(0)
+    })
+
+    it('stores the time zone an admin picked and hands it to every agent', async () => {
+        const db = memberDatabase()
+        mocks.applyAgentTimezone.mockClear()
+
+        await expect(updateWorkspaceAction(formOf({ name: 'Acme', timezone: 'Asia/Kolkata' }))).resolves.toEqual({ ok: true })
+
+        expect(db.writes('workspaces')[0].payload).toEqual({ name: 'Acme', timezone: 'Asia/Kolkata' })
+        expect(mocks.applyAgentTimezone).toHaveBeenCalledWith(expect.anything(), WORKSPACE_ID, 'Asia/Kolkata')
     })
 
     it('renames without touching the icon when none was picked', async () => {

@@ -49,6 +49,7 @@ type Workspace = Pick<
     | 'onboarded_at'
     | 'boxes_archived_at'
     | 'locale'
+    | 'timezone'
     | 'organization_id'
 >
 type User = Pick<Database['public']['Tables']['users']['Row'], 'id' | 'created_at' | 'workspace_id' | 'email_notification_prefs' | 'account_role' | 'expert_profile_id' | 'signed_up_at' | 'locale'>

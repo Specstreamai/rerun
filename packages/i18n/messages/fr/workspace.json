@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "Langue des coworkers",
         "coworkersLanguageHint": "La langue de vos coworkers quand ils travaillent seuls, sur un planning ou un déclencheur.",
+        "coworkersTimeZone": "Fuseau horaire des coworkers",
+        "coworkersTimeZoneHint": "Le fuseau par défaut des dates et heures de vos coworkers, et des nouvelles routines. Chaque routine peut toujours choisir le sien.",
         "reduceMotion": "Réduire les animations",
         "reduceMotionHint": "Seulement sur cet appareil",
         "reduceMotionSystem": "Votre système réduit déjà les animations",

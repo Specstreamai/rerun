@@ -23,6 +23,7 @@
     "nameRequired": "请填写名称",
     "nameTooLong": "名称请少于 {max} 个字符",
     "unknownLanguage": "未知语言。",
+    "unknownTimeZone": "未知时区。",
     "chooseImage": "请选择图片文件。",
     "noLogoFound": "此地址未找到徽标",
     "invitationNotFound": "未找到邀请",

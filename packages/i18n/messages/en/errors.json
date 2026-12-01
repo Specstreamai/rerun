@@ -99,6 +99,7 @@
     "nameRequired": "Name is required",
     "nameTooLong": "Keep the name under {max} characters",
     "unknownLanguage": "Unknown language.",
+    "unknownTimeZone": "Unknown time zone.",
     "chooseImage": "Please choose an image file.",
     "noLogoFound": "No logo found at this address",
     "invitationNotFound": "Invitation not found",

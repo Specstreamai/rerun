@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "同事的語言",
         "coworkersLanguageHint": "同事依排程或觸發條件自行工作時所使用的語言。",
+        "coworkersTimeZone": "同事的時區",
+        "coworkersTimeZoneHint": "同事所提供日期與時間的預設時區，也是新例行工作的預設時區。每個例行工作仍可選擇自己的時區。",
         "reduceMotion": "減少動態效果",
         "reduceMotionHint": "僅限此裝置",
         "reduceMotionSystem": "您的系統已開啟減少動態效果",

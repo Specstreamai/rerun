@@ -23,6 +23,7 @@
     "nameRequired": "必須填寫名稱",
     "nameTooLong": "名稱請勿超過 {max} 個字元",
     "unknownLanguage": "未知的語言。",
+    "unknownTimeZone": "未知的時區。",
     "chooseImage": "請選擇圖片檔案。",
     "noLogoFound": "此網址找不到標誌",
     "invitationNotFound": "找不到邀請",

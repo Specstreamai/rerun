@@ -1,6 +1,7 @@
 {
     "_context": {
         "settings.coworkersLanguage": "Label of a setting: the language AI coworkers write in when they work alone (schedules, triggers), with nobody talking to them.",
+        "settings.coworkersTimeZone": "Label of a setting: the default time zone AI coworkers give dates and hours in, and that new scheduled routines start in.",
         "settings.reduceMotion": "Label of a switch in the workspace settings that stops the animations of the app, for this person on this device only, not for the whole workspace.",
         "settings.fallbackName": "Shown in place of the workspace's name when it has none.",
         "settings.showAll": "Button expanding the grid of illustrations. {count} is how many there are.",
@@ -11,6 +12,8 @@
     "settings": {
         "coworkersLanguage": "Coworkers' language",
         "coworkersLanguageHint": "What your coworkers write in when they work on their own, on a schedule or a trigger.",
+        "coworkersTimeZone": "Coworkers' time zone",
+        "coworkersTimeZoneHint": "The default for your coworkers' dates and hours, and for new routines. Each routine can still pick its own.",
         "reduceMotion": "Reduce motion",
         "reduceMotionHint": "Only on this device",
         "reduceMotionSystem": "Your system already reduces motion",

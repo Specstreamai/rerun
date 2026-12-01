@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "Limba coworkerilor",
         "coworkersLanguageHint": "Limba în care scriu coworkerii când lucrează singuri, după o programare sau un declanșator.",
+        "coworkersTimeZone": "Fusul orar al coworkerilor",
+        "coworkersTimeZoneHint": "Fusul orar implicit pentru datele și orele coworkerilor, și pentru rutinele noi. Fiecare rutină își poate alege în continuare propriul fus.",
         "reduceMotion": "Reduceți animațiile",
         "reduceMotionHint": "Doar pe acest dispozitiv",
         "reduceMotionSystem": "Sistemul dumneavoastră reduce deja animațiile",

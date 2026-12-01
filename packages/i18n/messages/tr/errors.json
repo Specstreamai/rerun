@@ -23,6 +23,7 @@
     "nameRequired": "Ad gerekli",
     "nameTooLong": "Ad en fazla {max} karakter olmalı",
     "unknownLanguage": "Bilinmeyen dil.",
+    "unknownTimeZone": "Bilinmeyen saat dilimi.",
     "chooseImage": "Lütfen bir görsel dosyası seçin.",
     "noLogoFound": "Bu adreste logo bulunamadı",
     "invitationNotFound": "Davet bulunamadı",

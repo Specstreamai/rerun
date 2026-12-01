@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "동료 언어",
         "coworkersLanguageHint": "동료가 일정이나 트리거로 혼자 일할 때 쓰는 언어예요.",
+        "coworkersTimeZone": "동료 시간대",
+        "coworkersTimeZoneHint": "동료가 날짜와 시간을 알려 줄 때와 새 루틴에 쓰는 기본 시간대예요. 루틴마다 따로 정할 수도 있어요.",
         "reduceMotion": "동작 줄이기",
         "reduceMotionHint": "이 기기에서만",
         "reduceMotionSystem": "시스템에서 이미 동작을 줄이고 있어요",

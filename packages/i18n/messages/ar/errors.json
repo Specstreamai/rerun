@@ -23,6 +23,7 @@
     "nameRequired": "الاسم مطلوب",
     "nameTooLong": "اجعل الاسم أقل من {max} حرفًا",
     "unknownLanguage": "لغة غير معروفة.",
+    "unknownTimeZone": "منطقة زمنية غير معروفة.",
     "chooseImage": "يُرجى اختيار ملف صورة.",
     "noLogoFound": "لم يُعثر على شعار في هذا العنوان",
     "invitationNotFound": "الدعوة غير موجودة",

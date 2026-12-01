@@ -23,6 +23,7 @@
     "nameRequired": "El nombre es obligatorio",
     "nameTooLong": "El nombre debe tener menos de {max} caracteres",
     "unknownLanguage": "Idioma desconocido.",
+    "unknownTimeZone": "Zona horaria desconocida.",
     "chooseImage": "Elige un archivo de imagen.",
     "noLogoFound": "No se encontró ningún logo en esta dirección",
     "invitationNotFound": "Invitación no encontrada",

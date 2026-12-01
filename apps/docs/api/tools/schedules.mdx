@@ -40,7 +40,7 @@ Creates a scheduled task, or updates it when `slug` is given.
 </ParamField>
 
 <ParamField body="timezone" type="string">
-  IANA timezone, for example `Europe/Paris`. Without it, the cron is read in the timezone of your machine.
+  IANA timezone, for example `Europe/Paris`. Without it, a new task takes the [time zone of your workspace](/teams#time-zone), and the cron is read in the timezone of your machine when the workspace has none.
 </ParamField>
 
 <ParamField body="description" type="string" />

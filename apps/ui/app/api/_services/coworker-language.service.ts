@@ -1,7 +1,7 @@
 import 'server-only'
 
 import type { Database } from '@/app/api/database.types'
-import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
+import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { patchAgent } from '@/lib/engine/client'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { DEFAULT_LOCALE, isStableLocale } from '@rerun/i18n'
@@ -16,13 +16,15 @@ export async function coworkerLanguageFor(supabase: SupabaseClient<Database>, wo
 }
 
 // An admin picked the coworkers' language on purpose: every coworker of the workspace takes it,
-// English included. One that fails keeps its previous language and the others still change.
+// English included. One that fails keeps its previous language and the others still change. A
+// workspace without its machine (archived, or not claimed yet) changes nothing: the save goes through.
 export async function applyCoworkerLanguage(supabase: SupabaseClient<Database>, workspaceId: number, language: string): Promise<void> {
+    const engine = await findWorkspaceEngine(workspaceId)
+    if (!engine) return
     const { data: agents } = await selectMany(supabase, 'agents', ['engine_agent_id'] as const, { workspace_id: workspaceId, kind: 'coworker' })
     const ids = (agents ?? []).map(agent => agent.engine_agent_id).filter((id): id is string => Boolean(id))
     if (!ids.length) return
-    const conn = await getWorkspaceConnection(workspaceId)
-    const results = await Promise.allSettled(ids.map(id => patchAgent(conn, id, { language })))
+    const results = await Promise.allSettled(ids.map(id => patchAgent(engine.conn, id, { language })))
     const failed = results.filter(result => result.status === 'rejected').length
     if (failed) console.error(`[coworker-language] ${failed} of ${ids.length} coworkers kept their language in workspace ${workspaceId}`)
 }

@@ -23,6 +23,7 @@
     "nameRequired": "חובה להזין שם",
     "nameTooLong": "השם צריך להיות קצר מ-{max} תווים",
     "unknownLanguage": "שפה לא מוכרת.",
+    "unknownTimeZone": "אזור זמן לא ידוע.",
     "chooseImage": "יש לבחור קובץ תמונה.",
     "noLogoFound": "לא נמצא לוגו בכתובת הזו",
     "invitationNotFound": "ההזמנה לא נמצאה",

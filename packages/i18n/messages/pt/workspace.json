@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "Idioma dos coworkers",
         "coworkersLanguageHint": "O idioma em que seus coworkers escrevem quando trabalham sozinhos, por agendamento ou gatilho.",
+        "coworkersTimeZone": "Fuso horário dos coworkers",
+        "coworkersTimeZoneHint": "O fuso padrão das datas e horas dos seus coworkers e das novas rotinas. Cada rotina ainda pode escolher o seu.",
         "reduceMotion": "Reduzir movimento",
         "reduceMotionHint": "Somente neste dispositivo",
         "reduceMotionSystem": "Seu sistema já reduz o movimento",

@@ -23,6 +23,7 @@
     "nameRequired": "Name ist erforderlich",
     "nameTooLong": "Der Name darf höchstens {max} Zeichen haben",
     "unknownLanguage": "Unbekannte Sprache.",
+    "unknownTimeZone": "Unbekannte Zeitzone.",
     "chooseImage": "Bitte wähle eine Bilddatei.",
     "noLogoFound": "Unter dieser Adresse wurde kein Logo gefunden",
     "invitationNotFound": "Einladung nicht gefunden",

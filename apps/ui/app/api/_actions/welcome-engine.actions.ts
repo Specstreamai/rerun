@@ -1,10 +1,12 @@
 'use server'
 
 import { requireAdminContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import { applyAgentTimezone, workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { ensureWorkspaceEngine, findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { getEngineHealth } from '@/lib/engine/client'
 import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
 import { failureOf } from '@/lib/i18n/action-error'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
 import type { ActionResult } from './space.actions'
 
 // The end of the welcome page: the workspace's machine, then the hand-over to its Chief of Staff.
@@ -49,8 +51,21 @@ export async function finishWelcomeAction(): Promise<ActionResult> {
         if (ctx.workspace.onboarded_at) return { ok: true }
         const answers = await readAnswers(ctx)
         await writeAnswers(ctx, { ...answers, onboarding: { ...answers.onboarding, greetPending: true } }, true)
+        await handOverTimezone(ctx.workspace.id)
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'saveAnswerFailed')
+    }
+}
+
+// A zone picked before the machine was claimed reached no agent: the Chief of Staff gets it now that
+// its engine answers. Never what stops the onboarding from closing.
+async function handOverTimezone(workspaceId: number): Promise<void> {
+    try {
+        const supabase = createServiceRoleClient()
+        const timezone = await workspaceTimezoneFor(supabase, workspaceId)
+        if (timezone) await applyAgentTimezone(supabase, workspaceId, timezone)
+    } catch (err) {
+        console.error(`[welcome] the time zone of workspace ${workspaceId} did not reach its agents`, err)
     }
 }

@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "Coworker'ların dili",
         "coworkersLanguageHint": "Coworker'larınızın bir zamanlamayla veya tetikleyiciyle kendi başlarına çalışırken yazdığı dil.",
+        "coworkersTimeZone": "Coworker'ların saat dilimi",
+        "coworkersTimeZoneHint": "Coworker'larınızın tarih ve saatleri ile yeni rutinler için varsayılan saat dilimi. Her rutin yine de kendi saat dilimini seçebilir.",
         "reduceMotion": "Hareketi azalt",
         "reduceMotionHint": "Yalnızca bu cihazda",
         "reduceMotionSystem": "Sisteminiz hareketi zaten azaltıyor",

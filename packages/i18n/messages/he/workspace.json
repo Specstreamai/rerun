@@ -2,6 +2,8 @@
     "settings": {
         "coworkersLanguage": "השפה של העמיתים",
         "coworkersLanguageHint": "השפה שבה העמיתים שלך כותבים כשהם עובדים לבד, לפי לוח זמנים או טריגר.",
+        "coworkersTimeZone": "אזור הזמן של העמיתים",
+        "coworkersTimeZoneHint": "אזור הזמן שבו העמיתים שלך נותנים תאריכים ושעות, וברירת המחדל לשגרות חדשות. כל שגרה עדיין יכולה לבחור אזור משלה.",
         "reduceMotion": "הפחתת תנועה",
         "reduceMotionHint": "רק במכשיר הזה",
         "reduceMotionSystem": "המערכת שלך כבר מפחיתה תנועה",

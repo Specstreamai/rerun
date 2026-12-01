@@ -4486,6 +4486,7 @@ export type Database = {
           stripe_subscription_id: string | null
           subscription_cancel_at: string | null
           subscription_status: string | null
+          timezone: string | null
           trial_ends_at: string | null
           trial_started_at: string | null
           waitlisted_at: string | null
@@ -4531,6 +4532,7 @@ export type Database = {
           stripe_subscription_id?: string | null
           subscription_cancel_at?: string | null
           subscription_status?: string | null
+          timezone?: string | null
           trial_ends_at?: string | null
           trial_started_at?: string | null
           waitlisted_at?: string | null
@@ -4576,6 +4578,7 @@ export type Database = {
           stripe_subscription_id?: string | null
           subscription_cancel_at?: string | null
           subscription_status?: string | null
+          timezone?: string | null
           trial_ends_at?: string | null
           trial_started_at?: string | null
           waitlisted_at?: string | null

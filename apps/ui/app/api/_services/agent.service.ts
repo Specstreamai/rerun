@@ -14,6 +14,7 @@ import type { EngineAgentConfigPatch } from '@/lib/engine/types'
 import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
 import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
 import type { GridPosition } from '@/lib/board/types'
+import { workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { coworkerLanguageFor } from '@/app/api/_services/coworker-language.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -172,9 +173,9 @@ export async function createAgent(params: CreateAgentParams) {
     // returns its canonical id. We mirror only what the grid UI needs. The engine
     // stores the handle as config.name (mention/resolution key); the free display
     // name goes to displayName (used in the SOUL prompt).
-    const language = config?.language ?? (await coworkerLanguageFor(supabase, workspaceId))
+    const [language, timezone] = await Promise.all([config?.language ?? coworkerLanguageFor(supabase, workspaceId), config?.timezone ?? workspaceTimezoneFor(supabase, workspaceId)])
     const detail = await engineCreateAgent(conn, {
-        config: { ...config, name: handle, displayName: name, description: description || undefined, enabled, ...(language ? { language } : {}) },
+        config: { ...config, name: handle, displayName: name, description: description || undefined, enabled, ...(language ? { language } : {}), ...(timezone ? { timezone } : {}) },
         soul: soulMd || undefined,
         install: installMd || undefined,
     })
@@ -238,8 +239,9 @@ export async function importAgent(params: ImportAgentParams) {
     const imported = await importAgentArchive(conn, archive, handle, name)
     // The archive carries its own config, so unlike createAgent the flag has to be applied after
     // the unpack rather than passed into it.
-    // The archive may carry the language of the workspace it was captured in: this one's replaces it.
-    await enginePatchAgent(conn, imported.id, { ...(enabled ? {} : { enabled: false }), language: await coworkerLanguageFor(supabase, workspaceId) })
+    // The archive may carry the language and the time zone of the workspace it was captured in: this one's replace them.
+    const [language, timezone] = await Promise.all([coworkerLanguageFor(supabase, workspaceId), workspaceTimezoneFor(supabase, workspaceId)])
+    await enginePatchAgent(conn, imported.id, { ...(enabled ? {} : { enabled: false }), language, timezone })
 
     const cell = position ?? (await findFreeCellInSpace(supabase, spaceId))
     const { data: agent, error } = await supabase

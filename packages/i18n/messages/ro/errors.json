@@ -23,6 +23,7 @@
     "nameRequired": "Numele este obligatoriu",
     "nameTooLong": "Folosiți mai puțin de {max} caractere pentru nume",
     "unknownLanguage": "Limbă necunoscută.",
+    "unknownTimeZone": "Fus orar necunoscut.",
     "chooseImage": "Alegeți un fișier imagine.",
     "noLogoFound": "Nu s-a găsit niciun logo la această adresă",
     "invitationNotFound": "Invitația nu a fost găsită",
