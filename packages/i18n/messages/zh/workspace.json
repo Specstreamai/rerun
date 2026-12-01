@@ -28,7 +28,6 @@
         "sandboxArchived": "沙盒重新激活后即可使用",
         "sandboxNone": "专家沙盒没有自己的此项内容",
         "adminsOnly": "仅限管理员",
-        "apiNotIncluded": "您的 AppSumo 等级不包含此项",
         "sandboxSingleBox": "沙盒只有一个 Box"
     }
 }

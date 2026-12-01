@@ -78,7 +78,7 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
     const toolAccess = scope === 'custom' ? parseToolAccess(data.tool_access) : null
     if (scope === 'custom' && !toolAccess) return null
 
-    const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['subscription_status', 'is_sandbox', 'api_access'] as const, { id: data.workspace_id })
+    const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['subscription_status', 'is_sandbox'] as const, { id: data.workspace_id })
     if (!workspace || !isWorkspaceApiEntitled(workspace)) return null
 
     // Best-effort freshness marker: never let it fail or slow down the call it authenticates. Every
