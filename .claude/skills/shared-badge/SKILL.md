@@ -77,7 +77,7 @@ Do not convert: **icon chips placed on an image** that carry no state (the "Feat
 
 ## Verification
 
-- `cd apps/ui && npx tsc --noEmit` → exit 0.
+- `pnpm --filter rerun ts-check` → exit 0.
 - Anti-regression, spot the pills rebuilt by hand:
   ```
   rg -n "className=\"[^\"]*(bg-(amber|emerald|sky|red|orange|cyan|yellow)-[0-9]{3}/[0-9]{1,2})[^\"]*text-" apps/ui packages

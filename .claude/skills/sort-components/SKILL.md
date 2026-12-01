@@ -56,6 +56,6 @@ For a massive re-sort, a small Python script (basename→folder mapping, `git mv
 
 ## Verification
 
-- `cd apps/ui && npx tsc --noEmit` → **exit 0** proves that every import resolves (this is the decisive check).
+- `pnpm --filter rerun ts-check` → **exit 0** proves that every import resolves (this is the decisive check).
 - `npm run lint` → no new module resolution error (`import/no-unresolved`). Ignore the pre-existing code-quality errors (`no-explicit-any`, hooks).
 - `git status --short` → the files show up as **renames** (`R`), not delete+add: history is preserved.

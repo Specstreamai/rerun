@@ -70,4 +70,4 @@ if (confirm('Sure?')) destroy()
 rg -n 'variant="destructive"' apps/ui --glob '!**/admin/buttons/**' -A3 | rg -n "onClick"
 ```
 
-`cd apps/ui && pnpm ts-check` must stay at 0. Prettier is not uniform across `apps/ui`: format the touched lines by hand, never `--write` on a whole file.
+`pnpm --filter rerun ts-check` must stay at 0. Prettier is not uniform across `apps/ui`: format the touched lines by hand, never `--write` on a whole file.

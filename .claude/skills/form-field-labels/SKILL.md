@@ -90,7 +90,7 @@ Anti-patterns (what the skill removes):
 
 ## Verification
 
-- `cd apps/ui && npx tsc --noEmit` → exit 0.
+- `pnpm --filter rerun ts-check` → exit 0.
 - Anti-regression: no hand-written field title should come back. Spot the suspects:
   ```
   rg -n "className=\"[^\"]*text-(xs|sm|\[1[0-3]px\]) font-(medium|semibold)" apps/ui/components apps/ui/app

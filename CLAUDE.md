@@ -223,6 +223,9 @@ of `apps/ui/vitest.config.ts` for the tests. A checkout without `cloud/` builds 
   source build never switches them on: its `@rerun/cloud/billing` sells nothing.
 - A test of public code that checks Rerun Cloud's behaviour pins the `@rerun/cloud/*` module it reads
   (`vi.mock`), so it passes with and without `cloud/`.
+- The typecheck of the app (`pnpm --filter rerun ts-check`, also run by `pnpm typecheck`) typechecks
+  `cloud/` too when it is there (`cloud/scripts/check.sh`). Run it, never a bare `tsc --noEmit`: a
+  public change that breaks the code built on top of it fails there, not on a production build.
 
 # Commits and pull requests
 

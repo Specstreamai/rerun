@@ -33,7 +33,7 @@ In other words: the "one component per file" rule targets **feature** components
 2. For each heavy candidate: create `@/components/<folder>/<SubComponentName>.tsx`, move the component + its imports there.
 3. **Rewrite imports** with the absolute alias (`@/components/...`), never fragile `./Foo`.
 4. Pull logic out into a hook / helper if the file is still heavy after extracting the components.
-5. **Verify**: `cd apps/ui && npx tsc --noEmit` → exit 0 (all imports resolve).
+5. **Verify**: `pnpm --filter rerun ts-check` → exit 0 (all imports resolve).
 6. Diff: moves should show up cleanly; don't reformat the whole file along the way (see [[prettier-not-uniform-apps-ui]] — fix indentation by hand, no global `prettier --write` that bloats the diff).
 
 ## Before creating a new component
