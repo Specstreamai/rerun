@@ -11,6 +11,7 @@ import { useCanManageSpace } from '@/hooks/useBoxAccess'
 import { useConnectorCatalog } from '@/lib/new-agent/useConnectorCatalog'
 import { useBoxAgentSuggestions } from '@/lib/onboarding/useBoxAgentSuggestions'
 import { useStartScratchAgent } from '@/lib/templates/useStartScratchAgent'
+import { useSession } from '@/supabase/session/SessionProvider'
 
 // The agent described in one sentence: Rerun reads its name, its apps and its timing in it. The
 // dialog writes nothing and calls no action to create anything: the agent is created on the tile
@@ -28,6 +29,7 @@ export function NewAgentDialog({ open, onOpenChange, onBrowseTemplates, spaceId 
     const { suggestions, heading } = useBoxAgentSuggestions(spaceId, open)
     const catalog = useConnectorCatalog(open)
     const destination = useCanManageSpace(spaceId) ? spaceId : null
+    const timeZone = useSession().workspace?.timezone
 
     function create(agent: NewAgentRequest) {
         startScratchAgent(agent, destination)
@@ -39,7 +41,7 @@ export function NewAgentDialog({ open, onOpenChange, onBrowseTemplates, spaceId 
             <SplitDialogContent aside={null} gridClassName="sm:grid-cols-1">
                 <DialogTitle className="sr-only">{t('title')}</DialogTitle>
                 <DialogDescription className="sr-only">{t('description')}</DialogDescription>
-                <NewAgentForm suggestions={suggestions} suggestionsHeading={heading} catalog={catalog} read={readAgentJobAction} onCreate={create} onBrowseTemplates={() => onBrowseTemplates()} />
+                <NewAgentForm suggestions={suggestions} suggestionsHeading={heading} catalog={catalog} read={readAgentJobAction} onCreate={create} onBrowseTemplates={() => onBrowseTemplates()} timeZone={timeZone} />
             </SplitDialogContent>
         </Dialog>
     )

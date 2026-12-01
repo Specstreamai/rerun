@@ -42,13 +42,15 @@ export function suggestionsOnOffer(suggestions: AgentSuggestion[], offset: numbe
 // what the user changed by hand over that reading. `seed` is a draft, and the reading already known
 // for it, to open on.
 //
-// Nothing is created here: `onCreate` receives the agent as described.
-export function useNewAgentDraft({ suggestions, shown, read, onCreate, seed }: { suggestions: AgentSuggestion[]; shown?: number; read: JobReader; onCreate: (agent: NewAgentRequest) => void; seed?: { draft: NewAgentDraft; reading?: JobReading } }) {
+// Nothing is created here: `onCreate` receives the agent as described. `timeZone` is the workspace's,
+// when it has one: the hours of the planner and of the kickoff are read in it rather than the device's.
+export function useNewAgentDraft({ suggestions, shown, read, onCreate, seed, timeZone: workspaceTimeZone }: { suggestions: AgentSuggestion[]; shown?: number; read: JobReader; onCreate: (agent: NewAgentRequest) => void; seed?: { draft: NewAgentDraft; reading?: JobReading }; timeZone?: string | null }) {
     const [draft, setDraft] = useState(seed?.draft ?? EMPTY_DRAFT)
     const [creating, setCreating] = useState(false)
     const [previewed, setPreviewed] = useState<AgentSuggestion | null>(null)
     const [offset, setOffset] = useState(0)
-    const timeZone = useTimeZone()
+    const deviceTimeZone = useTimeZone()
+    const timeZone = workspaceTimeZone || deviceTimeZone
     const { reading, pending, settle } = useJobReading(draft.text, read, seed?.reading ? { text: seed.draft.text, reading: seed.reading } : undefined)
 
     const offered = suggestionsOnOffer(suggestions, offset, shown)
@@ -105,6 +107,7 @@ export function useNewAgentDraft({ suggestions, shown, read, onCreate, seed }: {
             onChoice: schedule => setDraft(current => ({ ...current, schedule })),
             open: draft.scheduleOpen,
             onOpenChange: scheduleOpen => setDraft(current => ({ ...current, scheduleOpen })),
+            timeZone,
         },
         canCreate: described,
         creating,

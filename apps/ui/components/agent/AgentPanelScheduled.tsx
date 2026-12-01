@@ -18,6 +18,7 @@ import { Switch } from '@/components/ui/switch'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { EngineRun, EngineSchedule } from '@/lib/engine/types'
 import { humanCron } from '@/lib/schedules/cron'
@@ -296,7 +297,9 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     const [scheduleMode, setScheduleMode] = useState<'cron' | 'runAt'>('cron')
     const [cron, setCron] = useState('0 8 * * *')
     const [runAtLocal, setRunAtLocal] = useState('')
-    const [timezone, setTimezone] = useState('')
+    // A new routine starts in the workspace's zone; an existing one is read back with its own below.
+    const workspaceTimezone = useSession().workspace?.timezone ?? ''
+    const [timezone, setTimezone] = useState(slug ? '' : workspaceTimezone)
     const [enabled, setEnabled] = useState(true)
     const [savedEnabled, setSavedEnabled] = useState(true)
     const [body, setBody] = useState('')

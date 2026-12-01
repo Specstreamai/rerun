@@ -24,7 +24,7 @@ export type FieldFooterProps = {
     catalog: ConnectorCatalog | null
     apps: string[]
     onToggleApp: (slug: string) => void
-    schedule: { read: JobSchedule | null; choice: ScheduleChoice; onChoice: (choice: ScheduleChoice) => void; open: boolean; onOpenChange: (open: boolean) => void }
+    schedule: { read: JobSchedule | null; choice: ScheduleChoice; onChoice: (choice: ScheduleChoice) => void; open: boolean; onOpenChange: (open: boolean) => void; timeZone?: string | null }
     canCreate: boolean
     creating: boolean
 }
@@ -53,7 +53,7 @@ export function FieldFooter({ name, nameProps, catalog, apps, onToggleApp, sched
                 </PopoverTrigger>
                 {/* Focus stays on the button: landing on the first row would ring an option nobody chose. */}
                 <PopoverContent container={portalContainer} align="start" sideOffset={8} onOpenAutoFocus={event => event.preventDefault()} className="w-[356px] max-w-[calc(100vw-2rem)] gap-0 rounded-xl p-1.5">
-                    <SchedulePlanner read={schedule.read} app={shown[0]} choice={schedule.choice} onChoice={schedule.onChoice} />
+                    <SchedulePlanner read={schedule.read} app={shown[0]} choice={schedule.choice} onChoice={schedule.onChoice} timeZone={schedule.timeZone} />
                 </PopoverContent>
             </Popover>
             {/* The only part of the row that gives way: a long name is cut in the button, where the pill
