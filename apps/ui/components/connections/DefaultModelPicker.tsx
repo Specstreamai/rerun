@@ -4,7 +4,7 @@ import { ModelTierRow } from '@/components/agent/ModelTierRow'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { PowerBars } from '@/components/ui/power-bars'
+import { IntelligenceLevel } from '@/components/ui/intelligence-level'
 import { enabledModels, isUsable, modelName, modelDescription, type RerunCredit } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection, BoxDefault } from '@/lib/engine/types'
@@ -71,7 +71,7 @@ export function DefaultModelPicker({ connections, current, exclude, withoutRerun
                                         <CommandItem key={model.id} value={`${source.id} ${model.id}`} onSelect={pick} className="gap-2 [&>svg:last-child]:hidden">
                                             <ProviderIcon provider={source.provider} className="size-3.5" />
                                             <span className="min-w-0 flex-1 truncate">{modelName(source.id, model.id, brandName)}</span>
-                                            <PowerBars power={model.power} />
+                                            <IntelligenceLevel power={model.power} />
                                             <CheckIcon className={cn('size-3.5', !selected && 'invisible')} />
                                         </CommandItem>
                                     )

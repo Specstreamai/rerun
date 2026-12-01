@@ -25,7 +25,7 @@
         "code": "國碼，請輸入代碼或國家",
         "noCountry": "找不到國家"
     },
-    "powerBars": "能力 {filled}／{max}",
+    "intelligence": "智慧：{tier, select, light {輕量} balanced {均衡} smart {高} other {最高}}（{power}／{max}）",
     "markdown": {
         "openEditor": "開啟完整編輯器",
         "done": "完成"

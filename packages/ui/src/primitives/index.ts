@@ -12,6 +12,7 @@ export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 export { SegmentedControl, SegmentedControlItem } from './segmented-control'
 export { Switch } from './switch'
 export { Stripes } from './stripes'
+export { IntelligenceBrain, intelligenceLines } from './intelligence-brain'
 export { CardCarousel } from './card-carousel'
 export { CardStack } from './card-stack'
 export { ScrollFade } from './scroll-fade'

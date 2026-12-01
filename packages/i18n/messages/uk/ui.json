@@ -25,7 +25,7 @@
         "code": "Код країни, введіть код або країну",
         "noCountry": "Країну не знайдено"
     },
-    "powerBars": "Потужність {filled} з {max}",
+    "intelligence": "Інтелект: {tier, select, light {Легкий} balanced {Збалансований} smart {Високий} other {Найвищий}} ({power} з {max})",
     "markdown": {
         "openEditor": "Відкрити повний редактор",
         "done": "Готово"

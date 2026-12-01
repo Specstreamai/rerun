@@ -25,7 +25,7 @@
         "code": "Ülke telefon kodu, bir kod ya da ülke yazın",
         "noCountry": "Ülke bulunamadı"
     },
-    "powerBars": "Güç: {filled}/{max}",
+    "intelligence": "Zekâ: {tier, select, light {Hafif} balanced {Dengeli} smart {Yüksek} other {En yüksek}} ({power}/{max})",
     "markdown": {
         "openEditor": "Tam düzenleyiciyi aç",
         "done": "Bitti"

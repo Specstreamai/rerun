@@ -25,7 +25,7 @@
         "code": "Código do país, digite um código ou um país",
         "noCountry": "Nenhum país encontrado"
     },
-    "powerBars": "Potência {filled} de {max}",
+    "intelligence": "Inteligência: {tier, select, light {Leve} balanced {Equilibrada} smart {Alta} other {Máxima}} ({power} de {max})",
     "markdown": {
         "openEditor": "Abrir o editor completo",
         "done": "Concluir"

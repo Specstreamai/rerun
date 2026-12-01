@@ -5,7 +5,7 @@
         "filter.search": "Placeholder of the search field of a filter. {label} is the name of the filter in lower case, such as 'status'.",
         "combobox.selected": "Heading of the group listing the options already picked.",
         "combobox.reorder": "Screen reader label of the handle that drags an option to change its order. {option} is the option.",
-        "powerBars": "Screen reader label of a row of bars rating how capable an AI model is.",
+        "intelligence": "Tooltip and screen reader label of the brain icon rating how capable an AI model is, on a scale of {max}. {tier} names the level: light, balanced, smart or smartest.",
         "phone.code": "Screen reader label of the field that holds the country calling code, such as +33.",
         "upload.waiting": "Status of a file waiting its turn to upload. {size} is its size, already formatted.",
         "upload.more": "Button that shows the rest of the upload list. {count} is the number of rows still hidden.",
@@ -38,7 +38,7 @@
         "code": "Country calling code, type a code or a country",
         "noCountry": "No country found"
     },
-    "powerBars": "Power {filled} of {max}",
+    "intelligence": "Intelligence: {tier, select, light {Light} balanced {Balanced} smart {Smart} other {Smartest}} ({power} of {max})",
     "markdown": {
         "openEditor": "Open the full editor",
         "done": "Done"

@@ -25,7 +25,7 @@
         "code": "Prefix de țară, introduceți un prefix sau o țară",
         "noCountry": "Nicio țară găsită"
     },
-    "powerBars": "Putere {filled} din {max}",
+    "intelligence": "Inteligență: {tier, select, light {Ușoară} balanced {Echilibrată} smart {Ridicată} other {Maximă}} ({power} din {max})",
     "markdown": {
         "openEditor": "Deschideți editorul complet",
         "done": "Gata"

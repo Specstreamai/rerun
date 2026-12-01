@@ -25,7 +25,7 @@
         "code": "קידומת מדינה, להקליד קידומת או מדינה",
         "noCountry": "לא נמצאה מדינה"
     },
-    "powerBars": "עוצמה {filled} מתוך {max}",
+    "intelligence": "אינטליגנציה: {tier, select, light {קלה} balanced {מאוזנת} smart {גבוהה} other {הגבוהה ביותר}} ({power} מתוך {max})",
     "markdown": {
         "openEditor": "לפתוח את העורך המלא",
         "done": "סיום"

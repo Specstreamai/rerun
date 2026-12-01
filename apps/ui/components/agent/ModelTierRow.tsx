@@ -1,4 +1,4 @@
-import { PowerBars } from '@/components/ui/power-bars'
+import { IntelligenceLevel } from '@/components/ui/intelligence-level'
 import type { ReactNode } from 'react'
 
 type ModelTierRowProps = {
@@ -16,7 +16,7 @@ export function ModelTierRow({ label, description, power, trailing }: ModelTierR
             <span className={description ? 'shrink-0' : 'min-w-0 flex-1 truncate text-start'}>{label}</span>
             {description && <span className="min-w-0 flex-1 truncate text-start text-xs text-muted-foreground">{description}</span>}
             {trailing}
-            <PowerBars power={power} className="shrink-0" />
+            <IntelligenceLevel power={power} />
         </span>
     )
 }

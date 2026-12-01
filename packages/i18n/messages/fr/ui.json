@@ -25,7 +25,7 @@
         "code": "Indicatif du pays, saisissez un indicatif ou un pays",
         "noCountry": "Aucun pays trouvé"
     },
-    "powerBars": "Puissance {filled} sur {max}",
+    "intelligence": "Intelligence : {tier, select, light {Légère} balanced {Équilibrée} smart {Élevée} other {Maximale}} ({power} sur {max})",
     "markdown": {
         "openEditor": "Ouvrir l'éditeur complet",
         "done": "Terminé"

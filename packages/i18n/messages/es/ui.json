@@ -25,7 +25,7 @@
         "code": "Prefijo del país, escribe un prefijo o un país",
         "noCountry": "No se encontró ningún país"
     },
-    "powerBars": "Potencia {filled} de {max}",
+    "intelligence": "Inteligencia: {tier, select, light {Ligera} balanced {Equilibrada} smart {Alta} other {Máxima}} ({power} de {max})",
     "markdown": {
         "openEditor": "Abrir el editor completo",
         "done": "Listo"

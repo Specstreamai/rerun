@@ -25,7 +25,7 @@
         "code": "رمز الاتصال الدولي، اكتب رمزًا أو اسم دولة",
         "noCountry": "لم يتم العثور على أي دولة"
     },
-    "powerBars": "القوة {filled} من {max}",
+    "intelligence": "الذكاء: {tier, select, light {خفيف} balanced {متوازن} smart {عالٍ} other {الأعلى}} ({power} من {max})",
     "markdown": {
         "openEditor": "فتح المحرر الكامل",
         "done": "تم"

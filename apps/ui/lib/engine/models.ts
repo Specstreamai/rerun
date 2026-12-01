@@ -13,8 +13,8 @@ import { RERUN_DEMO_MODEL_IDS } from './constants'
 export { modelContextWindow, modelLabel } from '@rerun/contracts'
 
 // `power` is a 1-6 capability rating on a single global scale (comparable across
-// providers), surfaced as ascending signal-style bars in the model picker. Optional:
-// custom/unknown models have none and show no bars.
+// providers), surfaced as the intelligence brain in the model picker (`IntelligenceLevel`). Optional:
+// custom/unknown models have none and show no brain.
 // Model context windows are not stored here: the authoritative values live in
 // `@rerun/contracts` (MODEL_CONTEXT_WINDOW) so the engine can read them too. Use
 // `modelContextWindow(id)` for the in-chat context gauge.
@@ -190,7 +190,7 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         // Read from the snapshot OpenCode published when this build was cut; a connection reads the
         // box's live catalog instead (`providerModels`). The Go models first, the default leading,
         // then the Console ones. The free Go models are in here though they start switched off: a
-        // picker still has to name one a member has switched on. No power bars: OpenCode lists
+        // picker still has to name one a member has switched on. No intelligence rating: OpenCode lists
         // dozens of models we never rated.
         provider: 'opencode',
         label: 'OpenCode',

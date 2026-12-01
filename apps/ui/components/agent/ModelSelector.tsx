@@ -10,7 +10,7 @@ import { ModelPillTrigger } from '@/components/agent/ModelPillTrigger'
 import { PlanLimitDetail, PlanLimitHint, RerunCreditHint, usePlanWindowsSummary, useRerunCreditDetail } from '@/components/agent/PlanLimitHint'
 import { ModelTierRow } from '@/components/agent/ModelTierRow'
 import { useClaudePlanOffered } from '@/components/connections/NoPlanNotice'
-import { PowerBars } from '@/components/ui/power-bars'
+import { IntelligenceLevel } from '@/components/ui/intelligence-level'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { readAgentModel, useAgentModel, type ModelSelection } from '@/hooks/useAgentModel'
 import { useAvailableModels, type ConnectionGroup } from '@/hooks/useAvailableModels'
@@ -86,15 +86,28 @@ function ReasoningEffortMenu({ modelName, effort, onPick }: { modelName: string;
     )
 }
 
-// The star, the reasoning settings and the power bars each keep a fixed column at the end of every row,
-// empty when the row has none, so they line up across rows. 17px is the width of the small PowerBars.
+// The filled star of the model the coworker runs by default. The tooltip sits on a span: CommandItem
+// swallows the pointer events of an svg.
+function CoworkerDefaultStar() {
+    const t = useTranslations('agent.modelSelector')
+    return (
+        <TooltipLabeled label={t('coworkerDefault')}>
+            <span className="inline-flex shrink-0">
+                <StarIcon className="size-3.5 text-primary [&_polygon]:fill-current" />
+            </span>
+        </TooltipLabeled>
+    )
+}
+
+// The star, the reasoning settings and the intelligence brain each keep a fixed column at the end of
+// every row, empty when the row has none, so they line up across rows.
 export function ModelRowControls({ star, effortMenu, power }: { star?: ReactNode; effortMenu?: ReactNode; power?: number }) {
     return (
         <span className="flex shrink-0 items-center gap-2">
             <span className="flex w-3.5 justify-center">{star}</span>
             <span className="flex w-6 justify-center">{effortMenu}</span>
-            <span className="flex w-[17px] justify-end">
-                <PowerBars power={power} />
+            <span className="flex w-4 justify-end">
+                <IntelligenceLevel power={power} />
             </span>
         </span>
     )
@@ -357,7 +370,7 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
                                         </span>
                                         {/* The star says what the agent runs by default, not what this conversation picked, so
                                             it stays filled while an override is in force. */}
-                                        <ModelRowControls star={followsBoxDefault && <StarIcon className="size-3.5 text-primary [&_polygon]:fill-current" />} />
+                                        <ModelRowControls star={followsBoxDefault && <CoworkerDefaultStar />} />
                                     </CommandItem>
                                 </TooltipDisabledReason>
                             </CommandGroup>
@@ -389,11 +402,7 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
                                         )
                                     }
                                     const defaultStar = isDefault ? (
-                                        <TooltipLabeled label={t('coworkerDefault')}>
-                                            <span className="inline-flex shrink-0">
-                                                <StarIcon className="size-3.5 text-primary [&_polygon]:fill-current" />
-                                            </span>
-                                        </TooltipLabeled>
+                                        <CoworkerDefaultStar />
                                     ) : !canSetDefault ? (
                                         <TooltipDisabledReason reason={tShared('boxManageReason')}>
                                             <span

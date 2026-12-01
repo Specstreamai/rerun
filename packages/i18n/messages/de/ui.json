@@ -25,7 +25,7 @@
         "code": "Ländervorwahl, gib eine Vorwahl oder ein Land ein",
         "noCountry": "Kein Land gefunden"
     },
-    "powerBars": "Leistung {filled} von {max}",
+    "intelligence": "Intelligenz: {tier, select, light {Leicht} balanced {Ausgewogen} smart {Hoch} other {Maximal}} ({power} von {max})",
     "markdown": {
         "openEditor": "Vollständigen Editor öffnen",
         "done": "Fertig"
