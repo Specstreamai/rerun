@@ -31,3 +31,9 @@ export function runningModel(models: AgentModels | null): { id: string; label: s
     const model = group?.models.find(entry => entry.id === running.model)
     return group ? { id: running.model, label: model?.label ?? running.model, provider: logoOf(group.provider) } : undefined
 }
+
+// The running model as the chat and the details name it: "Default (X)" while the coworker follows the workspace.
+export function modelChip(models: AgentModels | null, defaultLabel: (model: string) => string): { id: string; label: string; provider: ModelProvider } | undefined {
+    const chip = runningModel(models)
+    return chip && !models?.pinned ? { ...chip, label: defaultLabel(chip.label) } : chip
+}

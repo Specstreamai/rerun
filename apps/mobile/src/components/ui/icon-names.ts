@@ -39,6 +39,7 @@ export const ICON_NAMES = [
     'clock',
     'code',
     'copy',
+    'cpu',
     'credit-card',
     'database',
     'download',

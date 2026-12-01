@@ -40,6 +40,8 @@ export function Section({ title, children }: { title?: string; children: ReactNo
 type SettingsRowProps = {
     label: string
     value?: string
+    // Drawn just before the value, a provider's logo before its model.
+    valueIcon?: ReactNode
     // The value is still on its way: a placeholder holds its place.
     loading?: boolean
     icon?: IconName
@@ -55,9 +57,14 @@ const ROW_STYLE = { flexDirection: 'row', alignItems: 'center', gap: spacing.md,
 // The inset that lines a separator up with the label of a row that has an icon.
 export const ICON_ROW_INSET = spacing.lg + 24 + spacing.md
 
-export function SettingsRow({ label, value, loading, icon, accessory, tone = 'default', disabled, onPress, testID }: SettingsRowProps) {
+export function SettingsRow({ label, value, valueIcon, loading, icon, accessory, tone = 'default', disabled, onPress, testID }: SettingsRowProps) {
     const theme = useTheme()
     const trailingSymbol: IconName | null = accessory === 'external' ? 'arrow-up-right' : accessory === 'chevron' ? 'chevron-right' : null
+    const valueText = (
+        <AppText variant="body" tone="muted" numberOfLines={1} style={{ flexShrink: 1, textAlign: 'right' }}>
+            {value}
+        </AppText>
+    )
     const content = (
         <>
             {icon && (
@@ -71,10 +78,13 @@ export function SettingsRow({ label, value, loading, icon, accessory, tone = 'de
             <View style={{ flex: 1 }} />
             {loading ? (
                 <Skeleton style={{ width: 72, height: 14 }} />
+            ) : value && valueIcon ? (
+                <View style={{ flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    {valueIcon}
+                    {valueText}
+                </View>
             ) : value ? (
-                <AppText variant="body" tone="muted" numberOfLines={1} style={{ flexShrink: 1, textAlign: 'right' }}>
-                    {value}
-                </AppText>
+                valueText
             ) : null}
             {trailingSymbol && <Icon name={trailingSymbol} size={13} color={theme.mutedForeground} />}
         </>

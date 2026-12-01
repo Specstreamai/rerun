@@ -47,6 +47,7 @@ export function DetailsLab({ state }: { state: LabState }) {
     return (
         <CoworkerDetails
             coworker={{ id: SCOUT.id, name, status: state === 'off' ? 'offline' : 'working', boxName: 'Sales' }}
+            model={state === 'loading' ? null : { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', provider: 'claude' }}
             files={filesFor(state)}
             apps={appsFor(state)}
             routines={routinesFor(state)}
@@ -55,6 +56,7 @@ export function DetailsLab({ state }: { state: LabState }) {
             canDelete={state !== 'off'}
             lock={lockFor(state)}
             onBack={back}
+            onModel={() => Alert.alert('Model')}
             onEdit={rename}
             onDelete={remove}
             onFiles={() => router.push(`/lab-coworker?screen=files&state=${state}`)}

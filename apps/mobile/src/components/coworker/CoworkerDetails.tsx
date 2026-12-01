@@ -13,6 +13,8 @@ import { usePaneInsets } from '@/components/layout/PaneSize'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { Card, ICON_ROW_INSET, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
+import { ProviderLogo } from '@/components/ui/ProviderLogo'
+import type { ShownModel } from '@/data/useAgentModels'
 import type { CoworkerStatus } from '@/mocks/data'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
@@ -24,6 +26,7 @@ export type CoworkerSummary = { id: string; kind?: 'coworker' | 'foreman'; name:
 
 type CoworkerDetailsProps = {
     coworker: CoworkerSummary
+    model: ShownModel
     // Null while on their way.
     files: CoworkerFiles | null
     apps: InstalledServiceView[] | null
@@ -38,6 +41,7 @@ type CoworkerDetailsProps = {
     // Whether the caller can change the coworker, and why not when they cannot.
     lock: ManageLock
     onBack: () => void
+    onModel: () => void
     onEdit: () => void
     onDelete: () => void
     onFiles: () => void
@@ -67,9 +71,9 @@ function routinesValue(routines: RoutineView[], t: DetailsTranslator): string {
     return t('routinesOn', { count: routines.filter(routine => routine.enabled).length })
 }
 
-// The coworker at a glance, from its conversation: what it made, what it is connected to, what runs on its own, its
+// The coworker at a glance, from its conversation: the model it runs, what it made, what it is connected to, what runs on its own, its
 // screen, and what of it reaches you. Anything deeper stays on the web, or is asked in the chat.
-export function CoworkerDetails({ coworker, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onEdit, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
+export function CoworkerDetails({ coworker, model, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onModel, onEdit, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
@@ -107,6 +111,10 @@ export function CoworkerDetails({ coworker, files, apps, routines, notifications
                     </AppText>
                 ) : null}
             </View>
+
+            <Card>
+                <SettingsRow testID="row-model" icon="cpu" label={t('model')} value={model?.label} valueIcon={model ? <ProviderLogo provider={model.provider} size={15} /> : undefined} loading={model === null} accessory="chevron" onPress={onModel} />
+            </Card>
 
             <Card>
                 <SettingsRow icon="folder" label={t('files')} value={files ? filesValue(files, t) : undefined} loading={!files && !unavailable.files} accessory="chevron" onPress={onFiles} />

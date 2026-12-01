@@ -42,6 +42,7 @@ export const ICONS: IconSet = {
     clock: {box:24,stroke:2,shapes:[['circle',{cx:12,cy:12,r:10},'s'],['path',{d:'M12 6v6l4 2'},'s2']]},
     code: {box:24,stroke:2,shapes:[['path',{d:'m16 18 6-6-6-6'},'s'],['path',{d:'m8 6-6 6 6 6'},'s2']]},
     copy: {box:24,stroke:2,shapes:[['rect',{x:8,y:8,width:14,height:14,rx:2,ry:2},'s'],['path',{d:'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'},'s2']]},
+    cpu: {box:24,stroke:2,shapes:[['path',{d:'M12 20v2'},'s'],['path',{d:'M12 2v2'},'s2'],['path',{d:'M17 20v2'},'s2'],['path',{d:'M17 2v2'},'s2'],['path',{d:'M2 12h2'},'s2'],['path',{d:'M2 17h2'},'s2'],['path',{d:'M2 7h2'},'s2'],['path',{d:'M20 12h2'},'s2'],['path',{d:'M20 17h2'},'s2'],['path',{d:'M20 7h2'},'s2'],['path',{d:'M7 20v2'},'s2'],['path',{d:'M7 2v2'},'s2'],['rect',{x:4,y:4,width:16,height:16,rx:2},'s2'],['rect',{x:8,y:8,width:8,height:8,rx:1},'s2']]},
     'credit-card': {box:24,stroke:2,shapes:[['rect',{x:2,y:5,width:20,height:14,rx:2},'s'],['line',{x1:2,y1:10,x2:22,y2:10},'s2'],['path',{d:'M6 14h2'},'s2']]},
     database: {box:24,stroke:2,shapes:[['ellipse',{rx:9,ry:3,cx:12,cy:5},'s'],['path',{d:'M3 5V19A9 3 0 0 0 21 19V5'},'s2'],['path',{d:'M3 12A9 3 0 0 0 21 12'},'s2']]},
     download: {box:24,stroke:2,shapes:[['path',{d:'M12 15V3'},'s'],['path',{d:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'},'s2'],['path',{d:'m7 10 5 5 5-5'},'s2']]},

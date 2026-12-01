@@ -13,6 +13,7 @@ import { CoworkerDetails } from '@/components/coworker/CoworkerDetails'
 import { ruleValue } from '@/components/notifications/NotificationCenter'
 import { promptText } from '@/components/ui/system-dialogs'
 import { cachedBoard, loadCoworkerDetail, readCoworkerDetails, type CoworkerDetailsRead } from '@/data/local-cache'
+import { useAgentModels } from '@/data/useAgentModels'
 import { foremanLabel, setForemanName, useForemanName } from '@/data/useForemanName'
 import { useNotificationPrefs } from '@/data/useNotificationPrefs'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
@@ -26,6 +27,7 @@ export default function CoworkerDetailsScreen() {
     const { session, me } = useAuth()
     const t = useTranslations('mobileCoworker.details')
     const tCommon = useTranslations('mobileCommon')
+    const { shown: model } = useAgentModels(agentId)
     const errorText = (err: unknown) => (err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
     const rule = useNotificationPrefs().ruleOf(agentId)
     // Opens on what the last visit read, every value is replaced as the hub answers.
@@ -132,6 +134,7 @@ export default function CoworkerDetailsScreen() {
     return (
         <CoworkerDetails
             coworker={{ id: agentId, kind: isForeman ? 'foreman' : 'coworker', name: shownName, status: switchedOff ? 'offline' : (agent?.status ?? 'idle'), boxName }}
+            model={model}
             files={files}
             apps={apps}
             routines={routines}
@@ -141,6 +144,7 @@ export default function CoworkerDetailsScreen() {
             canDelete={!!caller && !isForeman}
             lock={lock}
             onBack={() => router.back()}
+            onModel={() => router.push({ pathname: '/model', params: { agent: agentId } })}
             onEdit={rename}
             onDelete={remove}
             onFiles={() => page('files')}

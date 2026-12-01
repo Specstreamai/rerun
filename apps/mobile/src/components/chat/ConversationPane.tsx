@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { acknowledgeAlert, cancelSubRun } from '@/api/chat'
-import { runningModel } from '@/api/models'
+import { modelChip } from '@/api/models'
 import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
@@ -414,8 +414,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
           }
         : undefined
 
-    const chip = runningModel(models)
-    const model = chip && !models?.pinned ? { ...chip, label: t('defaultModel', { model: chip.label }) } : chip
+    const model = modelChip(models, label => t('defaultModel', { model: label }))
 
     const skills = useCoworkerSkills(isForeman ? null : coworker.id)
     const mentionComputers = useMentionComputers()
