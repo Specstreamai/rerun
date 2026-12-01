@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, isQuietCompletion, scriptRoutineSlugOf, storedKind, type StoredNotification } from './inbound'
+import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, isQuietCompletion, isSilentRoutineEnd, scriptRoutineSlugOf, storedKind, type StoredNotification } from './inbound'
 import type { NotificationPayload } from '@/lib/engine/types'
 
 const BASE = {
@@ -119,6 +119,21 @@ describe('isQuietCompletion', () => {
         expect(isQuietCompletion(stored({ event: 'agent.schedule.completed', kind: 'error', metadata: { script: true, quiet: true } }))).toBe(false)
         expect(isQuietCompletion(stored({ event: 'agent.schedule.completed', kind: 'done', metadata: { script: true } }))).toBe(false)
         expect(isQuietCompletion(stored({ event: 'agent.notification', kind: 'done', metadata: { quiet: true } }))).toBe(false)
+    })
+})
+
+describe('isSilentRoutineEnd', () => {
+    it('is a schedule or a trigger that finished without a word', () => {
+        expect(isSilentRoutineEnd(stored({ event: 'agent.schedule.completed', kind: 'done', metadata: { sourceName: 'Work approved briefs' } }))).toBe(true)
+        expect(isSilentRoutineEnd(stored({ event: 'agent.schedule.completed', kind: 'done', metadata: { finalText: '   ' } }))).toBe(true)
+        expect(isSilentRoutineEnd(stored({ event: 'agent.trigger.completed', kind: 'done', metadata: {} }))).toBe(true)
+    })
+
+    it('is never a routine with an answer, a failure, a script, nor a chat run', () => {
+        expect(isSilentRoutineEnd(stored({ event: 'agent.schedule.completed', kind: 'done', metadata: { script: true, scheduleSlug: 'sync-prices' } }))).toBe(false)
+        expect(isSilentRoutineEnd(stored({ event: 'agent.schedule.completed', kind: 'done', metadata: { finalText: 'Two briefs written.' } }))).toBe(false)
+        expect(isSilentRoutineEnd(stored({ event: 'agent.schedule.completed', kind: 'error', metadata: { error: 'timeout' } }))).toBe(false)
+        expect(isSilentRoutineEnd(stored({ event: 'agent.message.completed', kind: 'done', metadata: {} }))).toBe(false)
     })
 })
 

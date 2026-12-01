@@ -66,6 +66,13 @@ export function automatedRunReport(notification: StoredNotification): { failed: 
     return { failed, report }
 }
 
+// A routine whose model found nothing to do and said nothing: its push would open a thread without a
+// word. A script never writes an answer and opens no thread: its own `notify` setting decides.
+export function isSilentRoutineEnd(notification: StoredNotification): boolean {
+    const run = automatedRunReport(notification)
+    return run !== null && !run.failed && run.report === null && notification.metadata?.script !== true
+}
+
 export function automatedRunOutcome(failed: boolean, nothingToReport: boolean): SessionOutcome {
     if (failed) return 'failed'
     return nothingToReport ? 'nothing' : 'done'
