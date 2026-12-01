@@ -741,8 +741,9 @@
             "stdioClients": "stdio만 지원하는 클라이언트"
         },
         "hints": {
-            "codexCliOnly": "Codex CLI용이에요. ChatGPT 앱은 OAuth 연결만 받기 때문에 키로는 연결할 수 없어요.",
-            "coworkerReach": "동료 한 명에게 외부 클라이언트와 같은 수준으로 이 워크스페이스에 접근할 권한을 줘요."
+            "codexCliOnly": "Codex CLI. ChatGPT 앱에서는 서버 URL만으로 커넥터를 추가하세요. 로그인은 알아서 진행돼요.",
+            "coworkerReach": "동료 한 명에게 외부 클라이언트와 같은 수준으로 이 워크스페이스에 접근할 권한을 줘요.",
+            "urlOnly": "이 URL만으로 사용자 지정 커넥터를 추가하세요. 로그인한 뒤 워크스페이스와 접근 권한을 고르라고 안내해요."
         }
     },
     "headerBar": {

@@ -44,11 +44,11 @@ export function mcpRemoteCommand(url: string, key: string): string {
     return `npx -y mcp-remote ${url} --header "Authorization: ${authorizationHeader(key)}"`
 }
 
-export type McpClientId = 'claude-code' | 'chatgpt' | 'cursor' | 'rerun' | 'other'
+export type McpClientId = 'claude-code' | 'claude-app' | 'chatgpt' | 'cursor' | 'rerun' | 'other'
 
 export type McpSnippetLabel = 'terminal' | 'shellProfile' | 'coworkerPanel' | 'serverUrl' | 'header' | 'stdioClients'
 
-export type McpSnippetHint = 'codexCliOnly' | 'coworkerReach'
+export type McpSnippetHint = 'codexCliOnly' | 'coworkerReach' | 'urlOnly'
 
 // `label` is a key of the `dialogs.mcpConnect.labels` messages, or a file path shown as it is.
 // `block` marks a snippet that is a config to paste rather than a command to run, so it renders
@@ -59,6 +59,7 @@ export type McpSnippet = { label: McpSnippetLabel | { file: string }; value: str
 // coworker, which goes by the name of the brand.
 export const MCP_CLIENTS: { id: McpClientId; brand: string | null; docs: string }[] = [
     { id: 'claude-code', brand: 'Claude Code', docs: '/api/connect#claude-code' },
+    { id: 'claude-app', brand: 'Claude app', docs: '/api/connect#claude-desktop-claude-ai-and-the-chatgpt-app' },
     { id: 'chatgpt', brand: 'ChatGPT', docs: '/api/connect#codex' },
     { id: 'cursor', brand: 'Cursor', docs: '/api/connect#cursor' },
     { id: 'rerun', brand: null, docs: '/api/connect#a-rerun-coworker' },
@@ -85,6 +86,10 @@ export function mcpClientSnippets(client: McpClientId, url: string, key: string,
     switch (client) {
         case 'claude-code':
             return [{ label: 'terminal', value: claudeMcpAddCommand(url, key, serverName) }]
+        // Claude Desktop, claude.ai and the ChatGPT app take the URL alone and sign in by OAuth, which
+        // issues a key of its own: the one just created is not needed there.
+        case 'claude-app':
+            return [{ label: 'serverUrl', value: url, hint: 'urlOnly' }]
         case 'chatgpt':
             return [
                 { label: 'shellProfile', value: `export ${codexKeyEnv(serverName)}="${key}"` },

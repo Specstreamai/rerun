@@ -1,6 +1,6 @@
 ---
 title: "Connect a client"
-description: "Wire Claude Code, Codex, Cursor, a Rerun coworker or any MCP client to your workspace."
+description: "Wire Claude Code, Claude Desktop, claude.ai, the ChatGPT app, Codex, Cursor, a Rerun coworker or any MCP client to your workspace."
 ---
 
 The server URL is the same for everyone:
@@ -9,7 +9,7 @@ The server URL is the same for everyone:
 https://app.rerun.build/api/mcp/account
 ```
 
-It is an HTTP MCP server. Every snippet below sends your key in an `Authorization` header. The app shows these same snippets with your real key already filled in, right after you create it, under the workspace pill then **API keys & MCP**.
+It is an HTTP MCP server. Claude Desktop, claude.ai and the ChatGPT app take this URL alone and sign in by OAuth. Every other snippet below sends your key in an `Authorization` header. The app shows these same snippets with your real key already filled in, right after you create it, under the workspace pill then **API keys & MCP**.
 
 <Info>
   Replace `rk_your_key` with the key you copied. See [Authentication](/api/authentication) if you do not have one yet.
@@ -23,6 +23,24 @@ claude mcp add --transport http rerun https://app.rerun.build/api/mcp/account --
 
 Then ask Claude Code what it can do with Rerun. It calls `tools/list` on its own and discovers the 88 tools.
 
+## Claude Desktop, claude.ai and the ChatGPT app
+
+These apps take a connector URL and nothing else, so they need no key: they sign in by OAuth, and Rerun creates the key for them.
+
+<Steps>
+  <Step title="Add a custom connector">
+    In Claude Desktop or claude.ai, open **Settings**, then **Connectors**, and add a custom connector. In ChatGPT, add a connector from its settings. Paste `https://app.rerun.build/api/mcp/account` as the URL and leave every other field empty.
+  </Step>
+  <Step title="Sign in to Rerun">
+    The app opens the Rerun sign-in. Once you are signed in, Rerun asks which workspace the app may work in and with which access: **Full access** is picked, **Read only** and **Custom** are there too. See [Key types](/api/authentication#key-types).
+  </Step>
+  <Step title="Allow">
+    Click **Allow**. You go back to the app, which lists the Rerun tools.
+  </Step>
+</Steps>
+
+Only an admin of a workspace can connect an app to it, and the workspace needs API access, as for a key. The connection is a key named after the app (for example `Claude`) in **API keys & MCP**. Revoke it there to disconnect the app: its next call gets a `401` and it asks you to sign in again.
+
 ## Codex
 
 Codex reads the key from the environment each time it starts the server, so export it first.
@@ -33,7 +51,7 @@ codex mcp add rerun --url https://app.rerun.build/api/mcp/account --bearer-token
 ```
 
 <Note>
-  This is the Codex CLI. The ChatGPT app only accepts OAuth connections, so an API key gets you nowhere there.
+  This is the Codex CLI. For the ChatGPT app, see [Claude Desktop, claude.ai and the ChatGPT app](#claude-desktop-claude-ai-and-the-chatgpt-app).
 </Note>
 
 ## Cursor

@@ -18,7 +18,7 @@ Rerun exposes two programmatic surfaces, and only two.
 
 ```mermaid
 flowchart TB
-  client["Claude Code, Codex, Cursor<br/>or any MCP client"] -->|"POST /api/mcp/account<br/>Bearer rk_..."| mcp["MCP server"]
+  client["Claude Code, Claude Desktop, ChatGPT,<br/>Codex, Cursor or any MCP client"] -->|"POST /api/mcp/account<br/>Bearer rk_..."| mcp["MCP server"]
   service["Stripe, a form, a cron,<br/>your own script"] -->|"POST /api/t/..."| trigger["Webhook trigger"]
   mcp -->|build and drive| workspace["Your workspace<br/>coworkers, skills, schedules, data"]
   trigger -->|start| run["A coworker run"]
@@ -32,7 +32,7 @@ Every capability is reached through the MCP server. There is no OpenAPI document
 
 ## Who this is for
 
-The API was designed for an AI coding assistant sitting next to you. You connect Claude Code, Codex or Cursor to your Rerun workspace, then describe what you want in plain language:
+The API was designed for an AI coding assistant sitting next to you. You connect Claude Code, Codex or Cursor to your Rerun workspace, or add it as a connector in Claude Desktop, claude.ai or the ChatGPT app, then describe what you want in plain language:
 
 > Create a coworker that watches our support inbox, writes a daily summary into the shared database, and pings me on Slack when a refund request comes in.
 

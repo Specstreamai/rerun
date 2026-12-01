@@ -741,8 +741,9 @@
             "stdioClients": "仅支持 stdio 的客户端"
         },
         "hints": {
-            "codexCliOnly": "Codex CLI。ChatGPT 应用只接受 OAuth 连接，所以在那里密钥没有用。",
-            "coworkerReach": "让您的一位同事对此工作区拥有与外部客户端相同的访问范围。"
+            "codexCliOnly": "Codex CLI。在 ChatGPT 应用中，仅用服务器 URL 添加连接器：它会自行完成登录。",
+            "coworkerReach": "让您的一位同事对此工作区拥有与外部客户端相同的访问范围。",
+            "urlOnly": "仅使用此 URL 添加自定义连接器。它会请您登录，然后选择工作区和访问权限。"
         }
     },
     "headerBar": {

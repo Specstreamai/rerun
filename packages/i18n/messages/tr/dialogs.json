@@ -741,8 +741,9 @@
             "stdioClients": "Yalnızca stdio destekleyen istemciler"
         },
         "hints": {
-            "codexCliOnly": "Codex CLI. ChatGPT uygulaması yalnızca OAuth bağlantılarını kabul eder, bu yüzden orada anahtar işe yaramaz.",
-            "coworkerReach": "Coworker'larınızdan birine bu çalışma alanında dış bir istemciyle aynı erişimi verir."
+            "codexCliOnly": "Codex CLI. ChatGPT uygulamasında yalnızca sunucu URL'si ile bir bağlayıcı ekleyin: girişi kendisi yapar.",
+            "coworkerReach": "Coworker'larınızdan birine bu çalışma alanında dış bir istemciyle aynı erişimi verir.",
+            "urlOnly": "Yalnızca bu URL ile özel bir bağlayıcı ekleyin. Sizden giriş yapmanızı, ardından çalışma alanını ve erişimi seçmenizi ister."
         }
     },
     "headerBar": {

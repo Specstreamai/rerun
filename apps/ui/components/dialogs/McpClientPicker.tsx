@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 // the same plug the MCP panels use.
 const CLIENT_PROVIDERS: Record<McpClientId, string | null> = {
     'claude-code': 'claude',
+    'claude-app': 'claude',
     chatgpt: 'openai',
     cursor: 'cursor',
     rerun: 'rerun',
@@ -18,7 +19,7 @@ const CLIENT_PROVIDERS: Record<McpClientId, string | null> = {
 }
 
 // A wrapping row rather than the equal-width Segmented: "Claude Code" and "ChatGPT" do not survive
-// five columns of the same width in the mobile bottom sheet.
+// six columns of the same width in the mobile bottom sheet.
 export function McpClientPicker({ value, onChange, className }: { value: McpClientId; onChange: (client: McpClientId) => void; className?: string }) {
     const t = useTranslations('dialogs.mcpConnect')
     const { name: brandName } = useBrand()

@@ -44,7 +44,7 @@ Only an admin of the workspace creates or revokes a key. For any other member th
 | --- | --- |
 | Prefix | `rk_` |
 | Length | 43 characters |
-| Who creates it | An admin, in **API keys & MCP** |
+| Who creates it | An admin, in **API keys & MCP**, or by allowing an app that signs in by OAuth |
 | Acts as | The member who created it |
 | Tools | Those its type allows: read only, full access or custom. See [Key types](#key-types) |
 | Expiry | None. A key is valid until you revoke it |
@@ -52,6 +52,10 @@ Only an admin of the workspace creates or revokes a key. For any other member th
 | Storage | SHA-256 hash. The first 12 characters are kept in clear so you can tell keys apart in the list |
 
 The key list shows each key by its name and its type, plus when it was last used, so you can spot one that nothing calls anymore.
+
+## Keys created by an app
+
+Claude Desktop, claude.ai and the ChatGPT app sign in by OAuth instead of taking a key: see [Connect a client](/api/connect#claude-desktop-claude-ai-and-the-chatgpt-app). When you click **Allow**, Rerun creates a key for the workspace and the access you picked, named after the app, and hands it to the app. It shows in the list like any other key, counts toward the 20 active keys, and is revoked the same way.
 
 ## Revoke a key
 
@@ -117,4 +121,4 @@ A read only key still reads what its creator reaches: conversations, memory, fil
 | A tool the key's type does not allow | `200 OK` with a JSON-RPC error, code `-32002`, and the reason |
 | Valid key, failing tool call | `200 OK` with a JSON-RPC result carrying `isError: true`. See [Protocol](/api/protocol) |
 
-The `401` is intentionally undetailed. It does not tell you which of these conditions failed.
+The `401` is intentionally undetailed. It does not tell you which of these conditions failed. It carries a `WWW-Authenticate: Bearer resource_metadata="…"` header, which is how an app that signs in by OAuth finds where to do it.

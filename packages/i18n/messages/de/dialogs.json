@@ -741,8 +741,9 @@
             "stdioClients": "Clients, die nur stdio können"
         },
         "hints": {
-            "codexCliOnly": "Codex CLI. Die ChatGPT-App akzeptiert nur OAuth-Verbindungen, ein Schlüssel bringt dir dort nichts.",
-            "coworkerReach": "Gibt einem deiner Coworker denselben Zugriff auf diesen Workspace wie einem externen Client."
+            "codexCliOnly": "Codex CLI. Füge in der ChatGPT-App einen Connector nur mit der Server-URL hinzu: Er meldet sich selbst an.",
+            "coworkerReach": "Gibt einem deiner Coworker denselben Zugriff auf diesen Workspace wie einem externen Client.",
+            "urlOnly": "Füge einen benutzerdefinierten Connector nur mit dieser URL hinzu. Er bittet dich, dich anzumelden und dann den Workspace und den Zugriff zu wählen."
         }
     },
     "headerBar": {
