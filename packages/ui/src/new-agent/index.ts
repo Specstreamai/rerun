@@ -1,7 +1,7 @@
 export { AppsPicker } from './AppsPicker'
 export { BrowseTemplates } from './BrowseTemplates'
 export { Composer } from './Composer'
-export { FieldFooter } from './FieldFooter'
+export { ACTIVE_CHIP, FieldFooter } from './FieldFooter'
 export type { FieldFooterProps } from './FieldFooter'
 export { Floor } from './Floor'
 export type { FloorLight } from './Floor'

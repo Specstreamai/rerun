@@ -293,7 +293,8 @@
         "description": "İşi tarif edin veya bir öneriden ya da şablondan başlayın.",
         "headingNamed": "{name} ne yapmalı?",
         "heading": "Yeni coworker'ınız ne yapmalı?",
-        "suggestionsForBox": "Veya {boxName} için seçilenlerden biriyle başlayın"
+        "suggestionsForBox": "Veya {boxName} için seçilenlerden biriyle başlayın",
+        "model": "Model: {model}"
     },
     "renameAgent": {
         "title": "Coworker'ı yeniden adlandır",

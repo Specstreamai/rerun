@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "建立 {name}",
         "createCoworker": "建立同事",
+        "createShort": "建立",
         "apps": "應用程式",
         "pickedApps": "應用程式：{apps}",
         "or": "或",

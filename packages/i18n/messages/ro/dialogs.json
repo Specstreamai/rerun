@@ -293,7 +293,8 @@
         "description": "Descrieți sarcina sau porniți de la o sugestie ori de la un șablon.",
         "headingNamed": "Ce ar trebui să facă {name}?",
         "heading": "Ce ar trebui să facă noul coworker?",
-        "suggestionsForBox": "Sau porniți de la unul ales pentru {boxName}"
+        "suggestionsForBox": "Sau porniți de la unul ales pentru {boxName}",
+        "model": "Model: {model}"
     },
     "renameAgent": {
         "title": "Redenumiți coworkerul",

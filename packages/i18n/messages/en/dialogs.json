@@ -383,7 +383,8 @@
         "description": "Describe the job, or start from a suggestion or a template.",
         "headingNamed": "What should {name} do?",
         "heading": "What should your new coworker do?",
-        "suggestionsForBox": "Or start from one picked for {boxName}"
+        "suggestionsForBox": "Or start from one picked for {boxName}",
+        "model": "Model: {model}"
     },
     "renameAgent": {
         "title": "Rename coworker",

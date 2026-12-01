@@ -293,7 +293,8 @@
         "description": "לתאר את התפקיד, או להתחיל מהצעה או מתבנית.",
         "headingNamed": "מה {name} צריך לעשות?",
         "heading": "מה העמית החדש שלך צריך לעשות?",
-        "suggestionsForBox": "או להתחיל מאחד שנבחר עבור {boxName}"
+        "suggestionsForBox": "או להתחיל מאחד שנבחר עבור {boxName}",
+        "model": "מודל: {model}"
     },
     "renameAgent": {
         "title": "לשנות את שם העמית",

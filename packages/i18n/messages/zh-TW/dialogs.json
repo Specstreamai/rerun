@@ -293,7 +293,8 @@
         "description": "描述工作內容，或從建議或範本開始。",
         "headingNamed": "{name} 應該做什麼？",
         "heading": "您的新同事應該做什麼？",
-        "suggestionsForBox": "或從為 {boxName} 挑選的建議開始"
+        "suggestionsForBox": "或從為 {boxName} 挑選的建議開始",
+        "model": "模型：{model}"
     },
     "renameAgent": {
         "title": "重新命名同事",

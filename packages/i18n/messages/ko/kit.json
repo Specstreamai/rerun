@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "{name} 만들기",
         "createCoworker": "동료 만들기",
+        "createShort": "만들기",
         "apps": "앱",
         "pickedApps": "앱: {apps}",
         "or": "또는",

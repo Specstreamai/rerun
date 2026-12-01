@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "Créer {name}",
         "createCoworker": "Créer le coworker",
+        "createShort": "Créer",
         "apps": "Apps",
         "pickedApps": "Apps : {apps}",
         "or": "Ou",

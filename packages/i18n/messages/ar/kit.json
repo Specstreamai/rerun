@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "إنشاء {name}",
         "createCoworker": "إنشاء زميل",
+        "createShort": "إنشاء",
         "apps": "التطبيقات",
         "pickedApps": "التطبيقات: {apps}",
         "or": "أو",

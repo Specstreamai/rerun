@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "Creați {name}",
         "createCoworker": "Creați coworkerul",
+        "createShort": "Creați",
         "apps": "Aplicații",
         "pickedApps": "Aplicații: {apps}",
         "or": "Sau",

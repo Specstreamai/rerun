@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "Oluştur: {name}",
         "createCoworker": "Coworker oluştur",
+        "createShort": "Oluştur",
         "apps": "Uygulamalar",
         "pickedApps": "Uygulamalar: {apps}",
         "or": "Veya",

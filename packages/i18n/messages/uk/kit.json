@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "Створити {name}",
         "createCoworker": "Створити колегу",
+        "createShort": "Створити",
         "apps": "Застосунки",
         "pickedApps": "Застосунки: {apps}",
         "or": "Або",

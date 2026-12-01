@@ -293,7 +293,8 @@
         "description": "صِف المهمة، أو ابدأ من اقتراح أو قالب.",
         "headingNamed": "ماذا يجب أن يفعل {name}؟",
         "heading": "ماذا يجب أن يفعل زميلك الجديد؟",
-        "suggestionsForBox": "أو ابدأ من زميل مختار لـ {boxName}"
+        "suggestionsForBox": "أو ابدأ من زميل مختار لـ {boxName}",
+        "model": "النموذج: {model}"
     },
     "renameAgent": {
         "title": "إعادة تسمية الزميل",

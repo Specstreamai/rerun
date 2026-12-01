@@ -293,7 +293,8 @@
         "description": "Descreva o trabalho, ou comece de uma sugestão ou de um template.",
         "headingNamed": "O que {name} deve fazer?",
         "heading": "O que seu novo coworker deve fazer?",
-        "suggestionsForBox": "Ou comece de um escolhido para {boxName}"
+        "suggestionsForBox": "Ou comece de um escolhido para {boxName}",
+        "model": "Modelo: {model}"
     },
     "renameAgent": {
         "title": "Renomear coworker",

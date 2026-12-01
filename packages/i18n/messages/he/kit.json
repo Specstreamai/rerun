@@ -415,6 +415,7 @@
     "newAgent": {
         "create": "ליצור את {name}",
         "createCoworker": "ליצור עמית",
+        "createShort": "ליצור",
         "apps": "אפליקציות",
         "pickedApps": "אפליקציות: {apps}",
         "or": "או",

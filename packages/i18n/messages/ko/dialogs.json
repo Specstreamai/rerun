@@ -293,7 +293,8 @@
         "description": "할 일을 설명하거나, 추천 또는 템플릿에서 시작하세요.",
         "headingNamed": "{name}에게 어떤 일을 맡길까요?",
         "heading": "새 동료에게 어떤 일을 맡길까요?",
-        "suggestionsForBox": "또는 {boxName}용 추천에서 시작하세요"
+        "suggestionsForBox": "또는 {boxName}용 추천에서 시작하세요",
+        "model": "모델: {model}"
     },
     "renameAgent": {
         "title": "동료 이름 변경",

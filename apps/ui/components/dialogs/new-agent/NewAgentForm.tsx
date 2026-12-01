@@ -30,8 +30,8 @@ function floorLight(focused: boolean): FloorLight {
 // other way in.
 //
 // Nothing is created here: `onCreate` receives the agent as described, and whoever owns the dialog
-// sends it to the board to be placed.
-export function NewAgentForm({ suggestions, suggestionsHeading, catalog, read, onCreate, onBrowseTemplates, still, timeZone }: { suggestions: AgentSuggestion[]; suggestionsHeading?: string; catalog: ConnectorCatalog | null; read: JobReader; onCreate: (agent: NewAgentRequest) => void; onBrowseTemplates: () => void; still?: NewAgentStill; timeZone?: string | null }) {
+// sends it to the board to be placed, with the model it put in `modelSlot`.
+export function NewAgentForm({ suggestions, suggestionsHeading, catalog, read, onCreate, onBrowseTemplates, modelSlot, still, timeZone }: { suggestions: AgentSuggestion[]; suggestionsHeading?: string; catalog: ConnectorCatalog | null; read: JobReader; onCreate: (agent: NewAgentRequest) => void; onBrowseTemplates: () => void; modelSlot?: ReactNode; still?: NewAgentStill; timeZone?: string | null }) {
     const t = useTranslations('dialogs.newAgent')
     const rootRef = useRef<HTMLDivElement>(null)
     const anchorRef = useRef<HTMLSpanElement>(null)
@@ -53,7 +53,7 @@ export function NewAgentForm({ suggestions, suggestionsHeading, catalog, read, o
                     </div>
                 </div>
                 <h2 className="mt-5 text-center font-heading text-2xl font-medium tracking-tight">{name ? t('headingNamed', { name }) : t('heading')}</h2>
-                <Composer {...composer} catalog={catalog} drawnCaret={Boolean(still?.drawnCaret) && !editing} className="mt-6 w-full" />
+                <Composer {...composer} catalog={catalog} modelSlot={modelSlot} drawnCaret={Boolean(still?.drawnCaret) && !editing} className="mt-6 w-full" />
                 <ForYouCards {...forYou} heading={suggestionsHeading} catalog={catalog} className="mt-9 w-full" />
                 <BrowseTemplates onBrowse={onBrowseTemplates} className="mt-7 w-full" />
             </div>
