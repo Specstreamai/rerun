@@ -97,8 +97,10 @@
         "partlyAdded": "{count, plural, one {# server added, the next one failed: {reason}} other {# servers added, the next one failed: {reason}}}"
     },
     "paid": {
-        "managedInApp": "Its sign-in, slot and billing live in the {provider} window of the Apps menu.",
+        "managedInApp": "Its slot and billing live in the {provider} window of the Apps menu.",
         "paused": "Paused",
-        "connecting": "Connecting"
+        "connecting": "Connecting",
+        "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its slot stays on your plan, ready for another account.",
+        "disconnected": "{name} disconnected"
     }
 }

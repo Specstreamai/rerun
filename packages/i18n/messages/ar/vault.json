@@ -86,8 +86,10 @@
         "partlyAdded": "{count, plural, zero {لم يُضف أي خادم، فشل التالي: {reason}} one {أُضيف خادم واحد، وفشل التالي: {reason}} two {أُضيف خادمان، وفشل التالي: {reason}} few {أُضيفت # خوادم، وفشل التالي: {reason}} many {أُضيف # خادمًا، وفشل التالي: {reason}} other {أُضيف # خادم، وفشل التالي: {reason}}}"
     },
     "paid": {
-        "managedInApp": "يُدار تسجيل الدخول والخانة والفوترة في نافذة {provider} من قائمة التطبيقات.",
+        "managedInApp": "تُدار الخانة والفوترة في نافذة {provider} من قائمة التطبيقات.",
         "paused": "متوقف مؤقتًا",
-        "connecting": "جارٍ الربط"
+        "connecting": "جارٍ الربط",
+        "disconnectDescription": "يفقد زملاؤه أدوات {provider} فورًا. تبقى الخانة في خطتك، جاهزة لحساب آخر.",
+        "disconnected": "تم فصل {name}"
     }
 }

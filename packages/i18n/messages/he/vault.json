@@ -86,8 +86,10 @@
         "partlyAdded": "{count, plural, one {שרת אחד נוסף, הבא נכשל: {reason}} two {שני שרתים נוספו, הבא נכשל: {reason}} other {# שרתים נוספו, הבא נכשל: {reason}}}"
     },
     "paid": {
-        "managedInApp": "ההתחברות, המשבצת והחיוב שלה נמצאים בחלון {provider} של תפריט האפליקציות.",
+        "managedInApp": "המשבצת והחיוב שלה נמצאים בחלון {provider} של תפריט האפליקציות.",
         "paused": "מושהה",
-        "connecting": "מתחבר"
+        "connecting": "מתחבר",
+        "disconnectDescription": "העמיתים שלו מאבדים מיד את כלי ה-{provider} שלהם. המשבצת נשארת בתוכנית שלך, מוכנה לחשבון אחר.",
+        "disconnected": "{name} נותק"
     }
 }

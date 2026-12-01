@@ -86,8 +86,10 @@
         "partlyAdded": "{count, plural, other {已添加 # 个服务器，下一个失败：{reason}}}"
     },
     "paid": {
-        "managedInApp": "它的登录、席位和计费都在“应用”菜单的 {provider} 窗口中。",
+        "managedInApp": "它的席位和计费都在“应用”菜单的 {provider} 窗口中。",
         "paused": "已暂停",
-        "connecting": "正在连接"
+        "connecting": "正在连接",
+        "disconnectDescription": "使用它的同事将立即失去其 {provider} 工具。该名额仍保留在您的套餐中，可供其他账号使用。",
+        "disconnected": "已断开 {name}"
     }
 }

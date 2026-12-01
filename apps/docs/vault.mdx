@@ -35,7 +35,7 @@ Each app and each MCP server shows its status, on its tile and in its entry. A s
 | Badge | What it means |
 | --- | --- |
 | **Connected** | It works: its coworkers use it. A paid app's account shows it once it is ready |
-| **Signed out** | Its coworkers can't use the app until someone signs in again. Open the entry and click **Reconnect**: it is signed in again for all of them at once |
+| **Signed out** | Its coworkers can't use the app until someone signs in again. Open the entry and click **Reconnect**: it is signed in again for all of them at once. For a paid app's account, **Reconnect** opens the app's window on that account |
 | **Sign-in required** | An MCP server that asks for a sign-in nobody has made yet. Its coworkers can't use it: open the entry and click **Connect** |
 | **Not set up** | The app is waiting for a credential. Open the entry and fill in its form |
 
@@ -145,7 +145,7 @@ An AI assistant connected to your workspace through the [Rerun API](/api/introdu
 
 ## Paid apps
 
-The accounts of paid apps, like LinkedIn Pro and WhatsApp Pro, show in the Vault next to the other apps, with **Connected** once they are ready, or **Paused** or **Connecting** while they are not. They are attached coworker by coworker: **Every coworker** stays off (**A paid app is attached coworker by coworker**). A coworker can have several accounts of the same paid app: switching one on adds it to those it has, and switching one off leaves the others and their wake-ups as they are. Their sign-in, slots and billing stay in the app's own window. See [Plans and billing](/billing).
+The accounts of paid apps, like LinkedIn Pro and WhatsApp Pro, show in the Vault next to the other apps, with **Connected** once they are ready, or **Paused** or **Connecting** while they are not. They are attached coworker by coworker: **Every coworker** stays off (**A paid app is attached coworker by coworker**). A coworker can have several accounts of the same paid app: switching one on adds it to those it has, and switching one off leaves the others and their wake-ups as they are. An admin signs a signed-out account in again with **Reconnect** in its entry, which opens the app's window on that account, and removes an account with **Disconnect** at the bottom of the entry: its coworkers lose its tools at once, and its slot stays on your plan for another account. Slots and billing stay in the app's own window. See [Plans and billing](/billing).
 
 ## Who can do what
 
@@ -158,5 +158,6 @@ The Vault follows the roles and the Box access of [Teams and workspaces](/teams)
 | Switch an entry on or off for a coworker | A member who manages that coworker's Box (**You don't manage this coworker's Box**) |
 | Change an entry other coworkers use, rename an account | An admin, or a member who manages the Box of every coworker that uses it |
 | Switch on **Every coworker**, change or rename an entry shared with every coworker, delete an entry | An admin (**Only an admin can do this**) |
+| Reconnect or disconnect an account of a paid app | An admin (**Only an admin can do this**) |
 
 A member only sees the coworkers of the Boxes they can open. The coworkers of the other Boxes are counted, not named: an entry says **2 coworkers in Boxes you can't see**, and so does the confirmation before a delete.

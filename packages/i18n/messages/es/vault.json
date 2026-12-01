@@ -86,8 +86,10 @@
         "partlyAdded": "{count, plural, one {# servidor añadido, el siguiente falló: {reason}} other {# servidores añadidos, el siguiente falló: {reason}}}"
     },
     "paid": {
-        "managedInApp": "Su inicio de sesión, su slot y su factura se gestionan en la ventana {provider} del menú Apps.",
+        "managedInApp": "Su slot y su factura se gestionan en la ventana {provider} del menú Apps.",
         "paused": "En pausa",
-        "connecting": "Conectando"
+        "connecting": "Conectando",
+        "disconnectDescription": "Sus coworkers pierden sus herramientas de {provider} al instante. Su slot sigue en tu plan, listo para otra cuenta.",
+        "disconnected": "{name} desconectada"
     }
 }

@@ -86,8 +86,10 @@
         "partlyAdded": "{count, plural, one {# sunucu eklendi, sonraki başarısız oldu: {reason}} other {# sunucu eklendi, sonraki başarısız oldu: {reason}}}"
     },
     "paid": {
-        "managedInApp": "Oturum açma, yer ve faturalandırma, Uygulamalar menüsündeki {provider} penceresinde yönetilir.",
+        "managedInApp": "Yer ve faturalandırma, Uygulamalar menüsündeki {provider} penceresinde yönetilir.",
         "paused": "Duraklatıldı",
-        "connecting": "Bağlanıyor"
+        "connecting": "Bağlanıyor",
+        "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yer planınızda kalır, başka bir hesaba hazır.",
+        "disconnected": "{name} bağlantısı kesildi"
     }
 }

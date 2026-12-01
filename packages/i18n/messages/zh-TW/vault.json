@@ -86,8 +86,10 @@
         "partlyAdded": "{count, plural, other {已新增 # 個伺服器，下一個失敗：{reason}}}"
     },
     "paid": {
-        "managedInApp": "它的登入、名額和帳單都在「應用程式」選單的 {provider} 視窗中。",
+        "managedInApp": "它的名額和帳單都在「應用程式」選單的 {provider} 視窗中。",
         "paused": "已暫停",
-        "connecting": "連線中"
+        "connecting": "連線中",
+        "disconnectDescription": "使用此帳號的同事會立即失去 {provider} 工具。名額會保留在您的方案中，可供其他帳號使用。",
+        "disconnected": "已中斷 {name} 的連線"
     }
 }

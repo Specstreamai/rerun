@@ -86,8 +86,10 @@
         "partlyAdded": "{count, plural, one {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}} other {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}}}"
     },
     "paid": {
-        "managedInApp": "Anmeldung, Slot und Abrechnung verwaltest du im Fenster {provider} des Apps-Menüs.",
+        "managedInApp": "Slot und Abrechnung verwaltest du im Fenster {provider} des Apps-Menüs.",
         "paused": "Pausiert",
-        "connecting": "Verbindet"
+        "connecting": "Verbindet",
+        "disconnectDescription": "Seine Coworker verlieren sofort ihre {provider}-Tools. Der Slot bleibt in deinem Plan, bereit für ein anderes Konto.",
+        "disconnected": "{name} getrennt"
     }
 }

@@ -107,7 +107,7 @@ export function WhatsappProDialog() {
             if (!result.ok) return setError(errorText(result))
             setOverview(result.value)
             const target = reconnectId ? result.value.connections.find(connection => connection.id === reconnectId) : undefined
-            if (target) {
+            if (target && !result.value.paused) {
                 setDefaultMethod(preferredMethod())
                 setScreen({ kind: 'connect', reconnect: { id: target.id, label: target.label } })
             }

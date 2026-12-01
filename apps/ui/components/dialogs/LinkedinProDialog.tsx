@@ -89,7 +89,7 @@ export function LinkedinProDialog() {
             if (!result.ok) return setError(errorText(result))
             setOverview(result.value)
             const target = reconnectId ? result.value.connections.find(connection => connection.id === reconnectId) : undefined
-            if (target) setScreen({ kind: 'connect', reconnect: { id: target.id, label: target.label } })
+            if (target && !result.value.paused) setScreen({ kind: 'connect', reconnect: { id: target.id, label: target.label } })
         })
         return () => {
             active = false
