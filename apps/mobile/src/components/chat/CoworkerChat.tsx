@@ -6,13 +6,13 @@ import { useSharedValue } from 'react-native-reanimated'
 
 import { fetchAgentView } from '@/api/chat'
 import { markInboxRead } from '@/api/inbox'
-import { fetchAgentModels } from '@/api/models'
 import { useAuth } from '@/auth/AuthProvider'
 import { coworkerEndpoints } from '@/chat/endpoints'
 import { useChatBack } from '@/components/layout/useChatBack'
 import { environment } from '@/config/environment'
 import { useHub } from '@/data/hub-store'
 import { coworkerScreenPart } from '@/data/local-cache'
+import { useAgentModels } from '@/data/useAgentModels'
 import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 
@@ -52,11 +52,9 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null }: { ag
     const caller = accessToken && workspaceId !== undefined ? { accessToken, workspaceId } : null
     // The header opens on what the last visit read: name, tabs and model are there before the hub answers.
     const persistedView = useMemo(() => (workspaceId === undefined ? undefined : coworkerScreenPart(workspaceId, agentId, 'view')), [workspaceId, agentId])
-    const persistedModels = useMemo(() => (workspaceId === undefined ? undefined : coworkerScreenPart(workspaceId, agentId, 'models')), [workspaceId, agentId])
     const viewRead = useHub(caller ? `view:${caller.workspaceId}:${agentId}` : null, () => fetchAgentView(caller!, agentId), { persisted: persistedView })
-    const modelsRead = useHub(caller ? `models:${caller.workspaceId}:${agentId}` : null, () => fetchAgentModels(caller!, agentId), { persisted: persistedModels })
+    const { models, shown: shownModel } = useAgentModels(agentId)
     const view = viewRead.value
-    const models = modelsRead.value
     const { conversations: listed, loaded: conversationsLoaded, fresh: conversationsFresh, reload: loadConversations } = useCoworkerConversations(agentId)
     const { titled, rename } = useConversationRename(loadConversations)
     const conversations = useMemo(() => listed.map(titled), [listed, titled])
@@ -67,11 +65,10 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null }: { ag
     const generalId = conversations.find(conversation => conversation.kind === 'general')?.id ?? knownGeneralId
     const { openIds, resume, select: pickChat, close: closeChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: sessionId === GENERAL_PAGE_ID || sessionId === knownGeneralId ? null : sessionId, activeId: activeId === GENERAL_PAGE_ID || (activeId && activeId === generalId) ? null : (activeId ?? undefined) })
     const generalThreads = useMemo(() => generalThreadsOf(conversations), [conversations])
-    // Read again when the model sheet closes on a new pick, or the details come back on a new name.
-    // The first focus is the opening, which the reads above already cover.
+    // Read again when the details come back on a new name. The first focus is the opening, which the
+    // read above already covers.
     const focusedBefore = useRef(false)
     const reloadView = viewRead.reload
-    const reloadModels = modelsRead.reload
     useFocusEffect(
         useCallback(() => {
             if (!focusedBefore.current) {
@@ -79,8 +76,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null }: { ag
                 return
             }
             reloadView()
-            reloadModels()
-        }, [reloadView, reloadModels])
+        }, [reloadView])
     )
 
     // On screen is read: a finished run leaves Unread once its conversation is the open one. Only an
@@ -176,7 +172,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null }: { ag
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
             <ConversationPager pages={pages} activeIndex={activeIndex} progress={progress} onSettle={settleOn} renderPage={(page: ConversationPage, onScreen) => (page.general && !page.sessionId && !conversationsLoaded ? <ConversationPagePlaceholder /> : <ConversationPane coworker={coworker} makeEndpoints={() => coworkerEndpoints(agentId, { general: page.general })} initialSessionId={page.sessionId} onSessionCreated={page.general ? onGeneralCreated : onSessionCreated} models={models} status={(page.sessionId && byId.get(page.sessionId)?.status) || null} updatedAt={conversationsFresh && page.sessionId ? (byId.get(page.sessionId)?.updatedAt ?? null) : null} onStatusChange={loadConversations} webUrl={`${environment.apiUrl}/?agent=${encodeURIComponent(agentId)}`} onScreen={onScreen} startedBy={startedByOf(page.sessionId ? byId.get(page.sessionId) : undefined)} threads={page.general ? generalThreads : undefined} onOpenThread={select} aboveComposer={onScreen ? resumePill : undefined} />)} />
-            <ChatHeader coworker={coworker} tabs={tabs} activeId={shownId ?? undefined} progress={progress} allSessions={allTabs} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, byId.get(closableId)?.title ?? null) : undefined} onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name } })} />
+            <ChatHeader coworker={coworker} tabs={tabs} activeId={shownId ?? undefined} progress={progress} allSessions={allTabs} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, byId.get(closableId)?.title ?? null) : undefined} onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name } })} model={shownModel} onOpenModel={() => router.push({ pathname: '/model', params: { agent: agentId } })} />
         </View>
     )
 }

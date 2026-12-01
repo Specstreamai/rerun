@@ -94,7 +94,7 @@ function ThreadsLab({ empty, threads }: { empty: boolean; threads: ThreadItem[] 
                 onSettle={index => setActiveId(pages[index]?.sessionId ?? null)}
                 renderPage={page => (page.sessionId === GENERAL_ID ? <GeneralPane empty={empty} threads={threads} coworkerName={coworker.name} topInset={topInset} onOpenThread={openThread} /> : <MockPane state={page.sessionId ? (THREAD_STATES[page.sessionId] ?? 'conversation') : 'empty'} topInset={topInset} seeThrough={false} coworkerName={coworker.name} />)}
             />
-            <ChatHeader coworker={coworker} tabs={tabs} activeId={activeId ?? undefined} progress={progress} allSessions={[general, ...threads.map(tabOf)]} onBack={() => router.back()} onSelect={id => (threadById.has(id) ? openThread(threadById.get(id)!) : setActiveId(id))} onNewSession={() => setActiveId(null)} onOpenDetails={() => router.push('/lab-coworker')} />
+            <ChatHeader coworker={coworker} tabs={tabs} activeId={activeId ?? undefined} progress={progress} allSessions={[general, ...threads.map(tabOf)]} onBack={() => router.back()} onSelect={id => (threadById.has(id) ? openThread(threadById.get(id)!) : setActiveId(id))} onNewSession={() => setActiveId(null)} onOpenDetails={() => router.push('/lab-coworker')} model={{ id: 'claude-opus-5-5', label: 'Claude Opus 5.5', provider: 'claude' }} onOpenModel={() => router.push({ pathname: '/model', params: { agent: coworker.id } })} />
         </View>
     )
 }

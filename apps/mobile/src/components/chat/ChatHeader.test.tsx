@@ -84,3 +84,26 @@ describe('the conversations menu', () => {
         expect(screen.queryByText('Rename')).toBeNull()
     })
 })
+
+// The model shows under the coworker's name before anything is typed, and opens the model sheet.
+describe('the model line', () => {
+    const renderLine = (model: Parameters<typeof ChatHeader>[0]['model'], onOpenModel?: () => void) => render(<ChatHeader coworker={coworker} tabs={tabs} activeId="g" progress={{ value: 0 } as never} allSessions={tabs} onBack={() => {}} onSelect={() => {}} onNewSession={() => {}} model={model} onOpenModel={onOpenModel} />)
+
+    it('names the model and opens the sheet on a tap', async () => {
+        const open = jest.fn()
+        await renderLine({ id: 'claude-opus-5-5', label: 'Claude Opus 5.5', provider: 'claude' }, open)
+        expect(screen.getByText('Claude Opus 5.5')).toBeTruthy()
+        await fireEvent.press(screen.getByLabelText('Model, Claude Opus 5.5'))
+        expect(open).toHaveBeenCalledTimes(1)
+    })
+
+    it('holds its place while the model is on its way', async () => {
+        await renderLine(null, () => {})
+        expect(screen.queryByTestId('chat-header-model')).toBeNull()
+    })
+
+    it('is left out without a way to change the model', async () => {
+        await renderLine({ id: 'rerun-max', label: 'Rerun Max', provider: 'rerun' })
+        expect(screen.queryByText('Rerun Max')).toBeNull()
+    })
+})

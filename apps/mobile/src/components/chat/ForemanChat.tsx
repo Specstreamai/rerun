@@ -1,5 +1,5 @@
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, FOREMAN_KICKOFF_MARKER, type AgentModels, type Conversation, type ForemanSurface } from '@rerun/contracts'
-import { router, useFocusEffect } from 'expo-router'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, FOREMAN_KICKOFF_MARKER, type Conversation, type ForemanSurface } from '@rerun/contracts'
+import { router } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
@@ -8,7 +8,6 @@ import { useTranslations } from 'use-intl'
 
 import { fetchForemanEngineFiles, fetchForemanState } from '@/api/foreman'
 import { markInboxRead } from '@/api/inbox'
-import { fetchAgentModels } from '@/api/models'
 import { useAuth } from '@/auth/AuthProvider'
 import { takePendingAsk } from '@/chat/pending-ask'
 import { foremanEndpoints } from '@/chat/endpoints'
@@ -18,6 +17,7 @@ import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
 import { environment, webHost } from '@/config/environment'
 import { cachedForeman } from '@/data/local-cache'
+import { useAgentModels } from '@/data/useAgentModels'
 import { foremanLabel, rememberForemanName, useForemanName } from '@/data/useForemanName'
 import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
@@ -102,13 +102,13 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const [draftKey, setDraftKey] = useState(() => `new-${Date.now()}`)
     const [bornKeys, setBornKeys] = useState<Record<string, string>>({})
     const [activeId, setActiveId] = useState(opensGeneral ? GENERAL_PAGE_ID : sessionId)
-    const [models, setModels] = useState<AgentModels | null>(null)
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     // Read by the pages' endpoints at upload time, long after the render that built them.
     const filesOnEngineRef = useRef(false)
     const generalId = conversations.find(conversation => conversation.kind === 'general')?.id ?? null
     const { openIds, resume, select: pickChat, close: closeChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(FOREMAN_AGENT_ID, { openedOn: opensGeneral ? null : sessionId, activeId: activeId === GENERAL_PAGE_ID || (activeId && activeId === generalId) ? null : (activeId ?? undefined) })
     const generalThreads = useMemo(() => generalThreadsOf(conversations), [conversations])
+    const { models, shown: shownModel } = useAgentModels(surface === 'engine' ? FOREMAN_AGENT_ID : null)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const signedIn = Boolean(accessToken)
@@ -163,17 +163,6 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
             cancelled = true
         }
     }, [signedIn, workspaceId, attempt, kept])
-
-    // Read again when the model sheet closes on a new pick, as a coworker's page does.
-    useFocusEffect(
-        useCallback(() => {
-            const token = latestToken.current
-            if (surface !== 'engine' || !token || !workspaceId) return
-            fetchAgentModels({ accessToken: token, workspaceId }, FOREMAN_AGENT_ID)
-                .then(setModels)
-                .catch(() => {})
-        }, [surface, workspaceId])
-    )
 
     useEffect(() => {
         const token = latestToken.current
@@ -302,7 +291,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                     }}
                 />
             )}
-            <ChatHeader coworker={foreman} tabs={surface === 'engine' ? tabs : []} activeId={shownId ?? undefined} progress={progress} allSessions={surface === 'engine' ? allTabs : []} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, conversations.find(conversation => conversation.id === closableId)?.title ?? null) : undefined} onOpenDetails={surface === 'engine' ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined} />
+            <ChatHeader coworker={foreman} tabs={surface === 'engine' ? tabs : []} activeId={shownId ?? undefined} progress={progress} allSessions={surface === 'engine' ? allTabs : []} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, conversations.find(conversation => conversation.id === closableId)?.title ?? null) : undefined} onOpenDetails={surface === 'engine' ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined} model={shownModel} onOpenModel={surface === 'engine' ? () => router.push({ pathname: '/model', params: { agent: FOREMAN_AGENT_ID } }) : undefined} />
         </View>
     )
 }

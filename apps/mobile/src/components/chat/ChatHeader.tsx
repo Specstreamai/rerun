@@ -14,7 +14,9 @@ import { GlassButton, GLASS_BUTTON_SIZE, useGlassStyle } from '@/components/ui/G
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon } from '@/components/ui/Icon'
 import { CircleTrigger, MenuItem, MenuSection, MenuToggle, NativeMenu, SubMenu } from '@/components/ui/NativeMenu'
+import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import { Skeleton } from '@/components/ui/Skeleton'
+import type { ShownModel } from '@/data/useAgentModels'
 import { READING_SIGN } from '@/lib/reading-direction'
 import { useMessageTimes } from '@/lib/time'
 import type { Coworker } from '@/mocks/data'
@@ -25,7 +27,9 @@ const PILL_HEIGHT = GLASS_BUTTON_SIZE
 const AVATAR = 32
 const AVATAR_INSET = (PILL_HEIGHT - AVATAR) / 2
 const AVATAR_SPACE = AVATAR_INSET + AVATAR + spacing.sm
-export const CHAT_HEADER_HEIGHT = PILL_HEIGHT + spacing.sm
+const MODEL_LINE_GAP = 2
+const MODEL_LINE_HEIGHT = 22
+export const CHAT_HEADER_HEIGHT = PILL_HEIGHT + MODEL_LINE_GAP + MODEL_LINE_HEIGHT + spacing.sm
 const CHIP_MAX_WIDTH = 240
 // The text beside the face never narrows below this, so a short name still reads as a pill.
 const TITLE_MIN_WIDTH = 56
@@ -137,6 +141,27 @@ function ConversationsMenu({ sessions, activeId, threaded, onSelect }: { session
     )
 }
 
+// The model the coworker runs, under its name: seen and changed before anything is typed. Glass like the
+// pill above it, so a conversation scrolling under the header never runs through its text.
+function ModelLine({ model, maxWidth, onPress }: { model: ShownModel; maxWidth: number; onPress: () => void }) {
+    const theme = useTheme()
+    const glass = useGlassStyle()
+    const t = useTranslations('mobileChat.composer')
+    if (model === undefined) return null
+    if (model === null) return <Skeleton style={{ width: 110, height: 12, marginTop: MODEL_LINE_GAP + 5 }} />
+    return (
+        <Pressable testID="chat-header-model" onPress={onPress} accessibilityRole="button" accessibilityLabel={t('modelLabel', { model: model.label })} hitSlop={{ top: 4, bottom: 8, left: 8, right: 8 }} style={({ pressed }) => ({ marginTop: MODEL_LINE_GAP, maxWidth, opacity: pressed ? 0.6 : 1 })}>
+            <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: MODEL_LINE_HEIGHT, borderRadius: MODEL_LINE_HEIGHT / 2, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.sm }}>
+                <ProviderLogo provider={model.provider} size={12} />
+                <AppText variant="caption" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1 }}>
+                    {model.label}
+                </AppText>
+                <Icon name="chevron-down" size={10} bold color={theme.mutedForeground} />
+            </GlassSurface>
+        </Pressable>
+    )
+}
+
 type ChatHeaderProps = {
     coworker: ChatCoworker
     // The open conversations in the pager's order. The pager ends on a draft, the chip's last page.
@@ -155,9 +180,12 @@ type ChatHeaderProps = {
     // Renames the thread on screen. General and the draft have none.
     onRenameSession?: () => void
     onOpenDetails?: () => void
+    // Without `onOpenModel` there is no model line, its place stays empty.
+    model?: ShownModel
+    onOpenModel?: () => void
 }
 
-export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, onBack, onSelect, onNewSession, onCloseSession, onRenameSession, onOpenDetails }: ChatHeaderProps) {
+export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, onBack, onSelect, onNewSession, onCloseSession, onRenameSession, onOpenDetails, model, onOpenModel }: ChatHeaderProps) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const insets = useSafeAreaInsets()
@@ -218,8 +246,8 @@ export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, on
     return (
         <View pointerEvents="box-none" style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
             {/* Android's pill is opaque, not glass: what scrolls under it is hidden down to its bottom, then fades. */}
-            <EdgeFade edge="top" height={insets.top + CHAT_HEADER_HEIGHT + 16} solid={Platform.OS === 'android' ? insets.top + spacing.xs + PILL_HEIGHT : undefined} />
-            <View pointerEvents="box-none" style={{ paddingTop: insets.top + spacing.xs, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <EdgeFade edge="top" height={insets.top + CHAT_HEADER_HEIGHT + 16} solid={Platform.OS === 'android' ? insets.top + spacing.xs + PILL_HEIGHT + MODEL_LINE_GAP + MODEL_LINE_HEIGHT : undefined} />
+            <View pointerEvents="box-none" style={{ paddingTop: insets.top + spacing.xs, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
                 {onBack ? <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} /> : <View style={{ width: GLASS_BUTTON_SIZE }} />}
                 <View pointerEvents="box-none" style={{ flex: 1, alignItems: 'center' }}>
                     {onOpenDetails ? (
@@ -231,6 +259,7 @@ export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, on
                             {pill}
                         </View>
                     )}
+                    {onOpenModel && <ModelLine model={model} maxWidth={chipWidth} onPress={onOpenModel} />}
                 </View>
                 {hasConversations ? (
                     <NativeMenu glass="circle" label={general ? t('threads') : t('conversations')} trigger={<CircleTrigger symbol="messages-square" />}>

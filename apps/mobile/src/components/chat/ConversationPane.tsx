@@ -543,7 +543,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                 <PillButton label={t('retry')} variant="secondary" onPress={chat.retry} />
                             </View>
                         )}
-                        {empty && (isForeman ? <ForemanEmptyState onSend={submit} onPrefill={setDraft} /> : <CoworkerEmptyState agentId={coworker.id} mood={moodOf(coworker.status)} asleep={coworker.status === 'offline'} onSend={submit} />)}
+                        {empty && (isForeman ? <ForemanEmptyState compact={keyboardRaise > 0} onSend={submit} onPrefill={setDraft} /> : <CoworkerEmptyState agentId={coworker.id} mood={moodOf(coworker.status)} asleep={coworker.status === 'offline'} onSend={submit} />)}
                         {chat.history === 'ready' && !empty && (
                             // The transcript a conversation opens on is already there; the first bubble of a
                             // new conversation, sent as the list appears, still rises.
