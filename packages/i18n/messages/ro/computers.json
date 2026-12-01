@@ -52,7 +52,6 @@
         }
     },
     "detail": {
-        "back": "Înapoi la computere",
         "linkedBy": "Conectat de {name}",
         "offlineSince": "Offline din {when}. Coworkerii vă anunță în loc să ruleze ceva.",
         "neverConnected": "Încă neconectat. Apare online după ce aplicația {brand} rulează pe el.",

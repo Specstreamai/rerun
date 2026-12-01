@@ -52,7 +52,6 @@
         }
     },
     "detail": {
-        "back": "Bilgisayarlara dön",
         "linkedBy": "Bağlayan: {name}",
         "offlineSince": "Çevrimdışı, son görülme: {when}. Coworker'lar bir şey çalıştırmak yerine bunu söyler.",
         "neverConnected": "Henüz bağlanmadı. {brand} uygulaması üzerinde çalıştığında çevrimiçi görünür.",

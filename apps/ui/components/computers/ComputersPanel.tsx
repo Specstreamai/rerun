@@ -20,11 +20,11 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { ComputerItem, ComputersList } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FolderIcon, MonitorIcon, TerminalIcon, XIcon } from '@/lib/icons'
+import { ChevronRightIcon, DownloadIcon, FolderIcon, MonitorIcon, TerminalIcon, XIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile, osLabel } from './ComputerBits'
+import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile, osGlyph, osLabel } from './ComputerBits'
 import { ComputerJobs } from './ComputerJobs'
 import { ThisComputerLinkRow } from './ThisComputer'
 
@@ -36,12 +36,28 @@ type PanelProps = { list: ComputersList | null; error: string | null; onChanged:
 // the workspace, then one computer's settings in a drill-in.
 export function ComputersPanel({ list, error, onChanged }: PanelProps) {
     const t = useTranslations('computers')
+    const tDetail = useTranslations('computers.detail')
     const [openId, setOpenId] = useState<string | null>(null)
     const selected = list?.computers.find(computer => computer.id === openId)
+    const header = selected
+        ? {
+              icon: osGlyph(selected.os),
+              title: selected.name,
+              description: (
+                  <>
+                      <ComputerHandle handle={selected.handle} />
+                      {selected.linkedBy?.name ? ` · ${tDetail('linkedBy', { name: selected.linkedBy.name })}` : ''}
+                  </>
+              ),
+              actions: <ComputerStatusBadge status={selected.status} jobs={selected.runningJobs} />,
+              onBack: () => setOpenId(null),
+              backLabel: t('title'),
+          }
+        : { icon: MonitorIcon, title: t('title'), description: t('description') }
 
     return (
         <>
-            <DialogHeaderBar icon={MonitorIcon} title={t('title')} description={t('description')} />
+            <DialogHeaderBar {...header} page={{ key: selected?.id ?? 'list', depth: selected ? 1 : 0 }} />
             <div className="flex min-h-0 flex-1 flex-col">
                 <PanelSteps stepKey={selected?.id ?? 'list'} depth={selected ? 1 : 0}>
                     {selected ? (
@@ -249,21 +265,6 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <div className="flex items-center gap-3 border-b px-3 py-2.5">
-                <Button aria-label={tDetail('back')} variant="ghost" size="icon-sm" className="shrink-0" onClick={onBack}>
-                    <ChevronLeftIcon className="size-4" />
-                </Button>
-                <OsTile os={computer.os} size="sm" />
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-sm font-medium">{computer.name}</span>
-                    <span className="truncate text-[11px] text-muted-foreground">
-                        <ComputerHandle handle={computer.handle} />
-                        {computer.linkedBy?.name ? ` · ${tDetail('linkedBy', { name: computer.linkedBy.name })}` : ''}
-                    </span>
-                </div>
-                <ComputerStatusBadge status={computer.status} jobs={computer.runningJobs} />
-            </div>
-
             <PanelScroller className="space-y-6 p-4">
                 {computer.status === 'offline' && <ComputerNote tone="neutral">{computer.lastSeenAt ? tDetail('offlineSince', { when: shortRelativeTime(computer.lastSeenAt, locale) }) : tDetail('neverConnected')}</ComputerNote>}
                 {computer.status === 'paused' && <ComputerNote>{tDetail('paused')}</ComputerNote>}

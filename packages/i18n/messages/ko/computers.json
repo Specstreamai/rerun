@@ -52,7 +52,6 @@
         }
     },
     "detail": {
-        "back": "컴퓨터 목록으로",
         "linkedBy": "연결한 사람: {name}",
         "offlineSince": "{when}부터 오프라인이에요. 동료는 아무것도 실행하지 않고 그렇게 알려요.",
         "neverConnected": "아직 연결되지 않았어요. 이 컴퓨터에서 {brand} 앱을 실행하면 온라인으로 표시돼요.",

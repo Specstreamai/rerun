@@ -52,7 +52,6 @@
         }
     },
     "detail": {
-        "back": "返回电脑列表",
         "linkedBy": "由 {name} 关联",
         "offlineSince": "自 {when} 起离线。同事会告知这一点，而不会运行任何内容。",
         "neverConnected": "尚未连接。在其上运行 {brand} 应用后即显示为在线。",

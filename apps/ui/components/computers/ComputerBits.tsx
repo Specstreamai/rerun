@@ -10,6 +10,10 @@ import { MonitorIcon, ServerIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 // The icon set has no OS logos: a monitor tile, the OS named in the subtitle.
+export function osGlyph(os: RemoteOs) {
+    return os === 'linux' ? ServerIcon : MonitorIcon
+}
+
 export function OsTile({ os, size = 'md' }: { os: RemoteOs; size?: 'sm' | 'md' }) {
     const Glyph = os === 'linux' ? ServerIcon : MonitorIcon
     return (

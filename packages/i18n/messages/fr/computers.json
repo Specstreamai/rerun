@@ -52,7 +52,6 @@
         }
     },
     "detail": {
-        "back": "Retour aux ordinateurs",
         "linkedBy": "Lié par {name}",
         "offlineSince": "Hors ligne depuis {when}. Les coworkers le disent au lieu de lancer quoi que ce soit.",
         "neverConnected": "Pas encore connecté. Il apparaît en ligne dès que l'app {brand} tourne dessus.",

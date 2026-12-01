@@ -59,7 +59,6 @@
         }
     },
     "detail": {
-        "back": "Back to computers",
         "linkedBy": "Linked by {name}",
         "offlineSince": "Offline since {when}. Coworkers say so instead of running anything.",
         "neverConnected": "Not connected yet. It shows online once the {brand} app runs on it.",

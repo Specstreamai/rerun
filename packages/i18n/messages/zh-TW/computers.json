@@ -52,7 +52,6 @@
         }
     },
     "detail": {
-        "back": "返回電腦列表",
         "linkedBy": "由 {name} 連結",
         "offlineSince": "自 {when} 起離線。同事會告知此狀況，而不會執行任何工作。",
         "neverConnected": "尚未連線。在這台電腦上執行 {brand} App 後即會顯示為線上。",
