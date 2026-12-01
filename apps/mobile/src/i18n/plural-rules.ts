@@ -36,6 +36,14 @@ function cardinal(locale: Locale, value: number): PluralCategory {
         const hundreds = absolute % 100
         return absolute === 0 || (hundreds >= 1 && hundreds <= 19) ? 'few' : 'other'
     }
+    if (locale === 'uk') {
+        if (!integer) return 'other'
+        const units = absolute % 10
+        const hundreds = absolute % 100
+        if (units === 1 && hundreds !== 11) return 'one'
+        if (units >= 2 && units <= 4 && (hundreds < 12 || hundreds > 14)) return 'few'
+        return 'many'
+    }
     if (locale === 'he') {
         if (absolute === 1 && integer) return 'one'
         if (Math.floor(absolute) === 0 && !integer) return 'one'
@@ -54,6 +62,7 @@ const CARDINAL_CATEGORIES: Partial<Record<Locale, PluralCategory[]>> = {
     'zh-TW': ['other'],
     ko: ['other'],
     ro: ['one', 'few', 'other'],
+    uk: ['one', 'few', 'many', 'other'],
 }
 
 const ORDINAL_CATEGORIES: Partial<Record<Locale, PluralCategory[]>> = { en: ['one', 'two', 'few', 'other'], fr: ['one', 'other'], ro: ['one', 'other'] }

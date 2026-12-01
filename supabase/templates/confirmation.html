@@ -62,6 +62,11 @@
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
     <p>Este valabil 15 minute. Puteți deschide și acest link pe același dispozitiv: <a href="{{ .ConfirmationURL }}">conectați-vă la Rerun</a>.</p>
     <p style="color: #666; font-size: 13px">Dacă nu ați solicitat acest cod, ignorați acest e-mail.</p>
+    {{ else if eq .Data.locale "uk" }}
+    <p>Ваш код Rerun:</p>
+    <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
+    <p>Код дійсний 15 хвилин. Також можна відкрити це посилання на тому самому пристрої: <a href="{{ .ConfirmationURL }}">Увійти в Rerun</a>.</p>
+    <p style="color: #666; font-size: 13px">Якщо ви не запитували код, просто проігноруйте цей лист.</p>
     {{ else }}
     <p>Your Rerun code:</p>
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>

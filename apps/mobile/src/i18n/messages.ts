@@ -180,6 +180,21 @@ import roMobileSettings from '@rerun/i18n/messages/ro/mobileSettings.json'
 import roMobileSteps from '@rerun/i18n/messages/ro/mobileSteps.json'
 import roSubRuns from '@rerun/i18n/messages/ro/subRuns.json'
 import roTools from '@rerun/i18n/messages/ro/tools.json'
+import ukChatErrors from '@rerun/i18n/messages/uk/chatErrors.json'
+import ukErrors from '@rerun/i18n/messages/uk/errors.json'
+import ukMobileAuth from '@rerun/i18n/messages/uk/mobileAuth.json'
+import ukMobileCards from '@rerun/i18n/messages/uk/mobileCards.json'
+import ukMobileChat from '@rerun/i18n/messages/uk/mobileChat.json'
+import ukMobileCommon from '@rerun/i18n/messages/uk/mobileCommon.json'
+import ukMobileCoworker from '@rerun/i18n/messages/uk/mobileCoworker.json'
+import ukMobileHitl from '@rerun/i18n/messages/uk/mobileHitl.json'
+import ukMobileHome from '@rerun/i18n/messages/uk/mobileHome.json'
+import ukMobileOnboarding from '@rerun/i18n/messages/uk/mobileOnboarding.json'
+import ukMobileProviders from '@rerun/i18n/messages/uk/mobileProviders.json'
+import ukMobileSettings from '@rerun/i18n/messages/uk/mobileSettings.json'
+import ukMobileSteps from '@rerun/i18n/messages/uk/mobileSteps.json'
+import ukSubRuns from '@rerun/i18n/messages/uk/subRuns.json'
+import ukTools from '@rerun/i18n/messages/uk/tools.json'
 
 // Only the app's own namespaces ship in the bundle: the web's strings would weigh on every launch.
 const english = fillBrand({ chatErrors: enChatErrors, errors: enErrors, mobileAuth: enMobileAuth, mobileCards: enMobileCards, mobileChat: enMobileChat, mobileCommon: enMobileCommon, mobileCoworker: enMobileCoworker, mobileHitl: enMobileHitl, mobileHome: enMobileHome, mobileOnboarding: enMobileOnboarding, mobileProviders: enMobileProviders, mobileSettings: enMobileSettings, mobileSteps: enMobileSteps, subRuns: enSubRuns, tools: enTools })
@@ -194,10 +209,11 @@ const taiwanese = { chatErrors: zhTwChatErrors, errors: zhTwErrors, mobileAuth: 
 const hebrew = { chatErrors: heChatErrors, errors: heErrors, mobileAuth: heMobileAuth, mobileCards: heMobileCards, mobileChat: heMobileChat, mobileCommon: heMobileCommon, mobileCoworker: heMobileCoworker, mobileHitl: heMobileHitl, mobileHome: heMobileHome, mobileOnboarding: heMobileOnboarding, mobileProviders: heMobileProviders, mobileSettings: heMobileSettings, mobileSteps: heMobileSteps, subRuns: heSubRuns, tools: heTools }
 const korean = { chatErrors: koChatErrors, errors: koErrors, mobileAuth: koMobileAuth, mobileCards: koMobileCards, mobileChat: koMobileChat, mobileCommon: koMobileCommon, mobileCoworker: koMobileCoworker, mobileHitl: koMobileHitl, mobileHome: koMobileHome, mobileOnboarding: koMobileOnboarding, mobileProviders: koMobileProviders, mobileSettings: koMobileSettings, mobileSteps: koMobileSteps, subRuns: koSubRuns, tools: koTools }
 const romanian = { chatErrors: roChatErrors, errors: roErrors, mobileAuth: roMobileAuth, mobileCards: roMobileCards, mobileChat: roMobileChat, mobileCommon: roMobileCommon, mobileCoworker: roMobileCoworker, mobileHitl: roMobileHitl, mobileHome: roMobileHome, mobileOnboarding: roMobileOnboarding, mobileProviders: roMobileProviders, mobileSettings: roMobileSettings, mobileSteps: roMobileSteps, subRuns: roSubRuns, tools: roTools }
+const ukrainian = { chatErrors: ukChatErrors, errors: ukErrors, mobileAuth: ukMobileAuth, mobileCards: ukMobileCards, mobileChat: ukMobileChat, mobileCommon: ukMobileCommon, mobileCoworker: ukMobileCoworker, mobileHitl: ukMobileHitl, mobileHome: ukMobileHome, mobileOnboarding: ukMobileOnboarding, mobileProviders: ukMobileProviders, mobileSettings: ukMobileSettings, mobileSteps: ukMobileSteps, subRuns: ukSubRuns, tools: ukTools }
 
 export type MobileMessages = typeof english
 
-const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian }
+const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian }
 
 const merged = new Map<Locale, MobileMessages>()
 

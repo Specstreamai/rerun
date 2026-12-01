@@ -10,6 +10,7 @@ import korean from 'i18n-iso-countries/langs/ko.json'
 import portuguese from 'i18n-iso-countries/langs/pt.json'
 import romanian from 'i18n-iso-countries/langs/ro.json'
 import turkish from 'i18n-iso-countries/langs/tr.json'
+import ukrainian from 'i18n-iso-countries/langs/uk.json'
 import chinese from 'i18n-iso-countries/langs/zh.json'
 import { getLocales } from 'expo-localization'
 import taiwanese from './countries-zh-TW.json'
@@ -29,6 +30,7 @@ countries.registerLocale(taiwanese)
 countries.registerLocale(hebrew)
 countries.registerLocale(korean)
 countries.registerLocale(romanian)
+countries.registerLocale(ukrainian)
 
 export type PhoneCountry = { code: CountryCode; name: string; callingCode: string; flag: string }
 
@@ -51,6 +53,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     he: { AC: 'האי אסנשן', TA: 'טריסטן דה קונה' },
     ko: { AC: '어센션섬', TA: '트리스탄다쿠냐' },
     ro: { AC: 'Insula Ascension', TA: 'Tristan da Cunha' },
+    uk: { AC: 'Острів Вознесіння', TA: 'Тристан-да-Кунья' },
 }
 
 // i18n-iso-countries only has European Portuguese: these are the names Brazil writes differently.

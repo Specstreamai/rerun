@@ -10,9 +10,9 @@ describe('PackPluralRules', () => {
         expect([0, 1, 1.5, 2].map(n => new PackPluralRules('tr-TR').select(n))).toEqual(['other', 'one', 'other', 'other'])
     })
 
-    it('gives Arabic, Hebrew, Chinese, Korean and Romanian the categories of the platform', () => {
-        const numbers = [0, 1, 2, 3, 10, 11, 99, 100, 101, 102, 103, 111, 1000, 1.5, 0.5]
-        for (const locale of ['ar', 'he', 'zh', 'zh-TW', 'ko', 'ro']) {
+    it('gives Arabic, Hebrew, Chinese, Korean, Romanian and Ukrainian the categories of the platform', () => {
+        const numbers = [0, 1, 2, 3, 4, 5, 10, 11, 12, 14, 21, 22, 25, 99, 100, 101, 102, 103, 111, 112, 1000, 1.5, 0.5]
+        for (const locale of ['ar', 'he', 'zh', 'zh-TW', 'ko', 'ro', 'uk']) {
             const native = new Intl.PluralRules(locale)
             const pack = new PackPluralRules(locale)
             expect(numbers.map(n => pack.select(n))).toEqual(numbers.map(n => native.select(n)))

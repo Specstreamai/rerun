@@ -33,6 +33,8 @@ describe('phone helpers', () => {
         expect(countryByCode('AC', 'ko').name).toBe('어센션섬')
         expect(countryByCode('DE', 'ro').name).toBe('Germania')
         expect(countryByCode('AC', 'ro').name).toBe('Insula Ascension')
+        expect(countryByCode('DE', 'uk').name).toBe('Німеччина')
+        expect(countryByCode('AC', 'uk').name).toBe('Острів Вознесіння')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

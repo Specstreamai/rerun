@@ -1,0 +1,7 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun використовує вашу фототеку, щоб додавати фото до повідомлень.",
+        "NSCameraUsageDescription": "Rerun використовує камеру, щоб додавати фото до повідомлень.",
+        "NSMicrophoneUsageDescription": "Rerun використовує мікрофон, щоб записувати голосові повідомлення."
+    }
+}
