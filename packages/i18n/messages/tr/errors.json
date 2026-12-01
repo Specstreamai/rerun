@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, one {En fazla # alan adı} other {En fazla # alan adı}}",
     "domainNotFound": "Alan adı bulunamadı",
     "domainsUnavailable": "Alan adları burada kullanılamıyor.",
+    "emailDomainsUnavailable": "Gönderim alan adları burada kullanılamıyor.",
+    "emailDomainAlreadySet": "Önce mevcut gönderim alan adını kaldırın.",
     "brandInvalid": "Markanızın alanlarını kontrol edin.",
     "brandIconNotSquare": "Simge kare olmalıdır.",
     "brandIconTooSmall": "Simge en az {min} px genişliğinde olmalıdır.",

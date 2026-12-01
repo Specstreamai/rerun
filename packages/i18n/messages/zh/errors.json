@@ -634,6 +634,8 @@
     "domainLimit": "最多 {max, plural, other {# 个域名}}",
     "domainNotFound": "未找到域名",
     "domainsUnavailable": "此处不支持域名。",
+    "emailDomainsUnavailable": "此处不支持发件域名。",
+    "emailDomainAlreadySet": "请先移除当前的发件域名。",
     "brandInvalid": "请检查品牌的各个字段。",
     "brandIconNotSquare": "图标必须是正方形。",
     "brandIconTooSmall": "图标宽度至少为 {min} px。",

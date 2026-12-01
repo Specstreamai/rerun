@@ -51,3 +51,14 @@ export function getResendClient(): Resend | null {
     if (!client) client = new Resend(key)
     return client
 }
+
+let domainsClient: Resend | null = null
+
+// The organizations' own sending domains are added and removed with a key of full access, kept apart
+// from the sending key so that the one every send carries can do nothing else.
+export function getResendDomainsClient(): Resend | null {
+    const key = process.env.RESEND_DOMAINS_API_KEY
+    if (!key) return null
+    if (!domainsClient) domainsClient = new Resend(key)
+    return domainsClient
+}

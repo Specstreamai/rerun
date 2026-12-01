@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, one {דומיין אחד לכל היותר} two {# דומיינים לכל היותר} other {# דומיינים לכל היותר}}",
     "domainNotFound": "הדומיין לא נמצא",
     "domainsUnavailable": "דומיינים אינם זמינים כאן.",
+    "emailDomainsUnavailable": "דומיינים לשליחה אינם זמינים כאן.",
+    "emailDomainAlreadySet": "יש להסיר קודם את דומיין השליחה הנוכחי.",
     "brandInvalid": "יש לבדוק את שדות המותג שלך.",
     "brandIconNotSquare": "האייקון חייב להיות ריבועי.",
     "brandIconTooSmall": "רוחב האייקון חייב להיות לפחות {min} פיקסלים.",

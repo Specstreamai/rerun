@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, one {# dominio como máximo} other {# dominios como máximo}}",
     "domainNotFound": "Dominio no encontrado",
     "domainsUnavailable": "Los dominios no están disponibles aquí.",
+    "emailDomainsUnavailable": "Los dominios de envío no están disponibles aquí.",
+    "emailDomainAlreadySet": "Quita primero el dominio de envío actual.",
     "brandInvalid": "Revisa los campos de tu marca.",
     "brandIconNotSquare": "El icono tiene que ser cuadrado.",
     "brandIconTooSmall": "El icono tiene que medir al menos {min} px de ancho.",

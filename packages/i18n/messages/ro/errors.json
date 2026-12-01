@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, one {Cel mult # domeniu} few {Cel mult # domenii} other {Cel mult # de domenii}}",
     "domainNotFound": "Domeniu negăsit",
     "domainsUnavailable": "Domeniile nu sunt disponibile aici.",
+    "emailDomainsUnavailable": "Domeniile de trimitere nu sunt disponibile aici.",
+    "emailDomainAlreadySet": "Eliminați mai întâi domeniul de trimitere actual.",
     "brandInvalid": "Verificați câmpurile mărcii dumneavoastră.",
     "brandIconNotSquare": "Pictograma trebuie să fie pătrată.",
     "brandIconTooSmall": "Pictograma trebuie să aibă o lățime de cel puțin {min} px.",

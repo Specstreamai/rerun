@@ -11,7 +11,7 @@ describe('slugProblem', () => {
         expect(slugProblem(slug)).toBe('invalid')
     })
 
-    it.each(['app', 'www', 'api', 'edge', 'mail', 'admin', 'docs', 'status', 'staging', 'test-1', 'test-2', 'test-30', 'send', 'rerun', 'rerun-build', 'rerun2', 'login', 'auth', 'support', 'edge-2'])('keeps %s for Rerun', slug => {
+    it.each(['app', 'www', 'api', 'edge', 'mail', 'admin', 'docs', 'status', 'staging', 'test-1', 'test-2', 'test-30', 'send', 'resend', 'rsend', 'rerun', 'rerun-build', 'rerun2', 'login', 'auth', 'support', 'edge-2'])('keeps %s for Rerun', slug => {
         expect(isReservedSlug(slug)).toBe(true)
         expect(slugProblem(slug)).toBe('reserved')
     })

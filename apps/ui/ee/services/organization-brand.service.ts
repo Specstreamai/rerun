@@ -15,21 +15,29 @@ const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'sup
 
 type BrandRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BRAND_COLUMNS)[number]>
 
-// `hostname` is the domain of theirs being served, if any.
-export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: string | null = null): Brand {
+// `hostname` is the domain of theirs being served, `emailDomain` the one their emails leave from.
+export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: string | null = null, emailDomain: string | null = null): Brand {
     return {
         organizationId: row.id,
         name: row.name,
         iconUrl: row.icon_url,
         color: row.color,
         supportEmail: row.support_email,
+        emailDomain,
         appUrl: organizationOrigin(row.slug, hostname),
         links: { docs: row.docs_url, terms: row.terms_url, privacy: row.privacy_url, billing: row.billing_url },
     }
 }
 
 export async function brandOfOrganization(supabase: Client, row: Omit<BrandRow, 'status'>): Promise<Brand> {
-    return organizationBrand(row, organizationDefaultOrigin(row.slug) ? await readServedHostname(supabase, row.id) : null)
+    const [hostname, emailDomain] = await Promise.all([organizationDefaultOrigin(row.slug) ? readServedHostname(supabase, row.id) : null, readEmailDomain(supabase, row.id)])
+    return organizationBrand(row, hostname, emailDomain)
+}
+
+async function readEmailDomain(supabase: Client, organizationId: string): Promise<string | null> {
+    const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', ['domain'] as const, { organization_id: organizationId, status: 'verified' })
+    if (error) throw new Error(`Could not read the email domain of organization ${organizationId}: ${error.message}`)
+    return data?.domain ?? null
 }
 
 // The first domain they had served keeps being the one they are reached at, while it points here: one

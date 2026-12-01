@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, one {Не більше # домену} few {Не більше # доменів} many {Не більше # доменів} other {Не більше # домену}}",
     "domainNotFound": "Домен не знайдено",
     "domainsUnavailable": "Домени тут недоступні.",
+    "emailDomainsUnavailable": "Домени для надсилання тут недоступні.",
+    "emailDomainAlreadySet": "Спершу видаліть поточний домен для надсилання.",
     "brandInvalid": "Перевірте поля вашого бренду.",
     "brandIconNotSquare": "Іконка має бути квадратною.",
     "brandIconTooSmall": "Ширина іконки має бути не менше {min} px.",

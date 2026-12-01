@@ -710,6 +710,8 @@
     "domainLimit": "{max, plural, one {# domain at most} other {# domains at most}}",
     "domainNotFound": "Domain not found",
     "domainsUnavailable": "Domains are not available here.",
+    "emailDomainsUnavailable": "Sending domains are not available here.",
+    "emailDomainAlreadySet": "Remove the current sending domain first.",
     "brandInvalid": "Check the fields of your brand.",
     "brandIconNotSquare": "The icon has to be square.",
     "brandIconTooSmall": "The icon has to be {min} px wide or more.",

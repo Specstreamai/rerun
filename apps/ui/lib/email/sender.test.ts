@@ -27,6 +27,14 @@ describe('emailSender', () => {
         expect(emailSender(AGENCY, 'Rerun <hey@mail.test>').from).toBe('"Nordlys" <hey@mail.test>')
     })
 
+    it('sends an organization’s from its own domain once Resend verified it, before the shared one', () => {
+        vi.stubEnv('ORGANIZATION_EMAIL_FROM_DOMAIN', 'rerun.work')
+        const verified = { ...AGENCY, emailDomain: 'mail.nordlys.no' }
+        expect(emailSender(verified, 'Rerun <hey@mail.test>').from).toBe('"Nordlys" <hey@mail.nordlys.no>')
+        expect(emailSender(verified, 'Rerun <news@marketing.test>').from).toBe('"Nordlys" <news@mail.nordlys.no>')
+        expect(emailSender(AGENCY, 'Rerun <hey@mail.test>').from).toBe('"Nordlys" <hey@rerun.work>')
+    })
+
     it('never sends the replies of an organization to Rerun', () => {
         expect(emailSender({ ...AGENCY, supportEmail: null }).replyTo).toBeUndefined()
     })

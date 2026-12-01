@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, other {도메인 최대 #개}}",
     "domainNotFound": "도메인을 찾을 수 없어요",
     "domainsUnavailable": "여기서는 도메인을 사용할 수 없어요.",
+    "emailDomainsUnavailable": "여기서는 발신 도메인을 사용할 수 없어요.",
+    "emailDomainAlreadySet": "먼저 현재 발신 도메인을 삭제하세요.",
     "brandInvalid": "브랜드 입력란을 확인하세요.",
     "brandIconNotSquare": "아이콘은 정사각형이어야 해요.",
     "brandIconTooSmall": "아이콘 너비는 {min}px 이상이어야 해요.",

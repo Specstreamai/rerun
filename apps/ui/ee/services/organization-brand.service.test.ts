@@ -31,6 +31,7 @@ describe('the brand of an organization', () => {
             iconUrl: 'https://cdn.test/nordlys.webp',
             color: '#0a7d5a',
             supportEmail: 'help@nordlys.test',
+            emailDomain: null,
             appUrl: null,
             links: { docs: 'https://docs.nordlys.test', terms: null, privacy: null, billing: 'https://billing.nordlys.test' },
         })
@@ -48,7 +49,7 @@ describe('the brand of an organization', () => {
         mocks.client = world.client
         await workspaceBrand(CLIENT)
         await workspaceBrand(CLIENT)
-        expect(world.chains).toHaveLength(2)
+        expect(world.chains.map(chain => chain[0].table)).toEqual(['workspaces', 'organizations', 'organization_email_domains'])
     })
 
     it('throws when it cannot be read, rather than speaking in Rerun’s name, and is asked for again', async () => {

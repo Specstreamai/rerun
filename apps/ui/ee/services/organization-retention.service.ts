@@ -7,6 +7,7 @@ import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { deletionDayOf } from '@/ee/lib/billing/white-label'
 import { noticeOrganizationDeletion } from '@/ee/services/organization-billing-notices.service'
 import { readOrganization, type OrganizationContext } from '@/ee/services/organization-context.service'
+import { releaseOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import { deleteOrganizationWorkspace } from '@/ee/services/organization-workspaces.service'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -84,6 +85,7 @@ export async function deleteEndedOrganization(supabase: Client, organizationId: 
     const { data: workspaces, error: workspacesError } = await selectAll(supabase, 'workspaces', ['id'] as const, { organization_id: organizationId })
     if (workspacesError) throw new Error(workspacesError.message)
     for (const { id } of workspaces) await deleteOrganizationWorkspace(ctx, id)
+    await releaseOrganizationEmailDomain(supabase, organizationId)
 
     const { error: deleteError } = await supabase.from('organizations').delete().eq('id', organizationId).eq('status', 'suspended')
     if (deleteError) throw new Error(deleteError.message)

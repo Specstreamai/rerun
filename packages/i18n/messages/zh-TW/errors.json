@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, other {最多 # 個網域}}",
     "domainNotFound": "找不到網域",
     "domainsUnavailable": "此處無法使用網域。",
+    "emailDomainsUnavailable": "此處無法使用寄件網域。",
+    "emailDomainAlreadySet": "請先移除目前的寄件網域。",
     "brandInvalid": "請檢查您品牌的欄位。",
     "brandIconNotSquare": "圖示必須是正方形。",
     "brandIconTooSmall": "圖示寬度必須至少 {min} px。",

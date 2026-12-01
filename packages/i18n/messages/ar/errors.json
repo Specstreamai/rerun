@@ -634,6 +634,8 @@
     "domainLimit": "{max, plural, zero {لا نطاقات} one {نطاق واحد على الأكثر} two {نطاقان على الأكثر} few {# نطاقات على الأكثر} many {# نطاقًا على الأكثر} other {# نطاق على الأكثر}}",
     "domainNotFound": "النطاق غير موجود",
     "domainsUnavailable": "النطاقات غير متاحة هنا.",
+    "emailDomainsUnavailable": "نطاقات الإرسال غير متاحة هنا.",
+    "emailDomainAlreadySet": "أزل نطاق الإرسال الحالي أولاً.",
     "brandInvalid": "تحقق من حقول علامتك التجارية.",
     "brandIconNotSquare": "يجب أن تكون الأيقونة مربعة.",
     "brandIconTooSmall": "يجب ألا يقل عرض الأيقونة عن {min} بكسل.",
