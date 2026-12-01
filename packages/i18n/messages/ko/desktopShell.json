@@ -106,6 +106,15 @@
         "send": "보내기",
         "markRead": "읽음으로 표시",
         "dismiss": "닫기",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {질문이 있어요} awaiting_approval {승인이 필요해요} done {완료했어요} error {막혔어요} other {확인이 필요해요}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {질문이 있어요} awaiting_approval {승인이 필요해요} done {완료했어요} error {막혔어요} other {확인이 필요해요}}</verb>",
+        "chats": "채팅",
+        "newChat": "새 채팅",
+        "general": "일반",
+        "messageTo": "{name}에게 메시지 보내기",
+        "askAnything": "{name}에게 무엇이든 물어보세요",
+        "noChats": "아직 채팅이 없어요",
+        "notesWaiting": "{count, plural, other {기다리는 노트 #개}}",
+        "notifications": "알림",
+        "typing": "입력 중"
     }
 }

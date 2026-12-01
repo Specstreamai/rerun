@@ -106,6 +106,15 @@
         "send": "לשלוח",
         "markRead": "לסמן כנקרא",
         "dismiss": "לסגור",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {שואל} awaiting_approval {צריך את האישור שלך} done {סיים} error {נתקע} other {צריך אותך}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {שואל} awaiting_approval {צריך את האישור שלך} done {סיים} error {נתקע} other {צריך אותך}}</verb>",
+        "chats": "צ'אטים",
+        "newChat": "צ'אט חדש",
+        "general": "כללי",
+        "messageTo": "הודעה ל-{name}",
+        "askAnything": "אפשר לשאול את {name} כל דבר",
+        "noChats": "עדיין אין צ'אטים",
+        "notesWaiting": "{count, plural, one {הערה אחת ממתינה לך} two {# הערות ממתינות לך} other {# הערות ממתינות לך}}",
+        "notifications": "התראות",
+        "typing": "מקליד"
     }
 }

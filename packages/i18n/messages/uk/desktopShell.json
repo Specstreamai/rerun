@@ -106,6 +106,15 @@
         "send": "Надіслати",
         "markRead": "Позначити прочитаним",
         "dismiss": "Закрити",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {питає} awaiting_approval {чекає вашого дозволу} done {має результат} error {не може продовжити} other {потребує вас}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {питає} awaiting_approval {чекає вашого дозволу} done {має результат} error {не може продовжити} other {потребує вас}}</verb>",
+        "chats": "Чати",
+        "newChat": "Новий чат",
+        "general": "Загальний",
+        "messageTo": "Повідомлення для {name}",
+        "askAnything": "Запитайте {name} про будь-що",
+        "noChats": "Чатів ще немає",
+        "notesWaiting": "{count, plural, one {# нотатка чекає на вас} few {# нотатки чекають на вас} many {# нотаток чекають на вас} other {# нотатки чекає на вас}}",
+        "notifications": "Сповіщення",
+        "typing": "Пише"
     }
 }

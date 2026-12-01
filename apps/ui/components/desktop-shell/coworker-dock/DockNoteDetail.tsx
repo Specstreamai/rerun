@@ -6,19 +6,18 @@ import { Button } from '@rerun/ui/primitives'
 import { shortRelativeTime } from '@rerun/ui/time'
 import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import { MessageResponse } from '@/components/ai-elements/message'
 import { PeekReceipt, PeekRequest, PeekSkeleton, usePeekAnswer, type PeekPhase } from '@/components/notifications/PendingRequestPeekBody'
-import { Textarea } from '@/components/ui/textarea'
 import { readAgentModel } from '@/hooks/useAgentModel'
 import { useInboxPeek } from '@/hooks/useInboxPeek'
 import { PEEK_STATUSES } from '@/lib/chat/pending-request-peek'
 import { sendSessionMessage } from '@/lib/chat/send-session-message'
-import { ArrowLeftIcon, ArrowRight, ArrowUpIcon, XIcon } from '@/lib/icons'
+import { ArrowLeftIcon, ArrowRight, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-const MARKDOWN = 'text-sm break-words text-foreground/85 [&_code]:text-[12px] [&_p]:my-1 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0'
+import { ComposerField, MARKDOWN } from './DockChatParts'
 
 const noDecision = async () => 'stale' as const
 
@@ -90,6 +89,7 @@ function RequestBody({ note, name, onBack, onOpenApp, onDone }: DockNoteDetailPr
 
 function MessageBody({ note, name, onOpenApp, onMarkRead, onDone }: DockNoteDetailProps) {
     const t = useTranslations('notifications.inbox.peek')
+    const tDock = useTranslations('desktopShell.coworkerDock')
     const { sessionId } = note
     const reply = async (text: string) => (sessionId ? sendSessionMessage({ agentId: note.agentId, sessionId, text, model: readAgentModel(note.agentId, sessionId) }) : 'failed')
     const { phase, notice, submit } = usePeekAnswer({ answer: reply, decide: noDecision }, () => {
@@ -109,7 +109,7 @@ function MessageBody({ note, name, onOpenApp, onMarkRead, onDone }: DockNoteDeta
                         <div className={cn(MARKDOWN, note.status === 'error' && 'text-destructive')}>
                             <MessageResponse>{note.text ?? note.title}</MessageResponse>
                         </div>
-                        {note.status === 'done' && sessionId && <ReplyField name={name} sending={phase.step === 'sending'} onSend={text => void submit(text)} />}
+                        {note.status === 'done' && sessionId && <ComposerField placeholder={tDock('replyTo', { name })} busy={phase.step === 'sending'} onSend={submit} />}
                         {notice && (
                             <p role="alert" className="text-xs text-destructive">
                                 {notice === 'busy' ? t('busy', { agent: name }) : t('failed')}
@@ -136,34 +136,6 @@ function Receipt({ children }: { children: ReactNode }) {
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="flex flex-col gap-2">
             {children}
         </motion.div>
-    )
-}
-
-function ReplyField({ name, sending, onSend }: { name: string; sending: boolean; onSend: (text: string) => void }) {
-    const t = useTranslations('desktopShell.coworkerDock')
-    const [text, setText] = useState('')
-    const send = () => {
-        if (text.trim() && !sending) onSend(text.trim())
-    }
-    return (
-        <div className="flex items-end gap-1.5 rounded-xl border bg-background/60 p-1.5 focus-within:ring-1 focus-within:ring-ring">
-            <Textarea
-                value={text}
-                rows={1}
-                onChange={event => setText(event.target.value)}
-                onKeyDown={event => {
-                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-                        event.preventDefault()
-                        send()
-                    }
-                }}
-                placeholder={t('replyTo', { name })}
-                className="max-h-28 min-h-8 resize-none border-0 bg-transparent px-1.5 py-1.5 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
-            />
-            <Button size="icon-sm" aria-label={t('send')} disabled={!text.trim() || sending} onClick={send}>
-                <ArrowUpIcon className="size-3.5" />
-            </Button>
-        </div>
     )
 }
 

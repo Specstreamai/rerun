@@ -42,7 +42,7 @@ const dockWindow = (app) =>
 const mainVisible = (app) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0].isVisible())
 
 // The buddies of the rail from top to bottom, by the name each one reads out.
-const RAIL_CONTROLS = ['Move', 'New coworker', 'Show coworkers']
+const RAIL_CONTROLS = ['Move', 'New coworker', 'Show coworkers', 'All notifications', 'Resize']
 const railNames = (dock) =>
     dock.evaluate((controls) => [...document.querySelectorAll('[data-coworker-dock] button[aria-label]')].map((button) => button.getAttribute('aria-label')).filter((name) => !controls.includes(name)), RAIL_CONTROLS)
 
@@ -70,11 +70,13 @@ const recordDockMenus = (app) =>
         }
     })
 
-// `labels`: the item, after the submenus that lead to it.
+// `labels`: the item, after the submenus that lead to it. The tray rebuilds its own menu whenever a
+// count changes, so the menu wanted is the latest one that holds the first label, not the latest built.
 async function clickDockMenuItem(app, labels) {
-    await waitUntil(() => app.evaluate(() => globalThis.__dockMenus.length), (count) => count > 0, 'the shell opens its menu')
+    const holding = () => app.evaluate((_electron, first) => globalThis.__dockMenus.some(({ template }) => template.some((entry) => entry.label === first)), labels[0])
+    await waitUntil(holding, Boolean, 'the shell opens its menu')
     const found = await app.evaluate((_electron, path) => {
-        const { template, menu } = globalThis.__dockMenus.pop()
+        const { template, menu } = globalThis.__dockMenus.findLast(({ template }) => template.some((entry) => entry.label === path[0]))
         globalThis.__dockMenus.length = 0
         menu.closePopup()
         let items = template
@@ -92,6 +94,8 @@ async function clickDockMenuItem(app, labels) {
 
 const LEAD_SCOUT = COWORKERS.leadScout
 const LEAD_SCOUT_SESSION = 'demo-session-lead-scout'
+const LEAD_SCOUT_OLDER_SESSION = 'dock-e2e-older-run'
+const LEAD_SCOUT_OLDER_TITLE = 'Agencies that raised'
 // Graphite and fur: a colour and a material no buddy is hashed to.
 const LEAD_SCOUT_LOOK = { eyes: 'heart', mouth: 'cat', color: '#5d6778', material: 'fluffy' }
 
@@ -108,6 +112,7 @@ export default async function coworkerDockScenario({ app, page, step, base, admi
     check(initial.coworkerDock === true, 'the dock is on by default')
     check((await page.evaluate(() => window.rerunShell.capabilities)).includes('coworkerDock'), 'the shell says it has a dock')
     check((await page.evaluate(() => window.rerunShell.capabilities)).includes('coworkerDockArrange'), 'and that it keeps the order and the hidden coworkers')
+    check((await page.evaluate(() => window.rerunShell.capabilities)).includes('coworkerDockChat'), 'and that it opens a conversation of the dock in the app')
 
     const dock = await waitUntil(() => app.windows().find((candidate) => isDock(candidate.url())), Boolean, 'the dock window opens', 60_000)
     await dock.getByRole('button', { name: LEAD_SCOUT.name, exact: true }).waitFor({ timeout: 30_000 })
@@ -136,21 +141,36 @@ export default async function coworkerDockScenario({ app, page, step, base, admi
     await waitUntil(() => leadScoutBuddy.getAttribute('data-buddy-motion').catch(() => null), (motion) => motion === 'bob', 'the buddy of a working coworker moves')
     await step('a coworker at work', { target: dock })
 
-    // It finishes: a pip counts the run waiting for the person.
+    // It finishes, and a run of an older conversation does too: a pip counts the run waiting for the
+    // person. That run is not in the conversation the card opens on, which the card reads as it shows it.
     await admin.from('sessions').update({ status: 'idle' }).eq('agent_id', LEAD_SCOUT.id).eq('engine_session_id', LEAD_SCOUT_SESSION)
-    await admin.from('notifications').insert({ workspace_id: workspaceId, agent_id: LEAD_SCOUT.id, engine_session_id: LEAD_SCOUT_SESSION, kind: 'done', message: 'Found 14 new agencies', recipients: [account.userId] })
+    const { error: olderError } = await admin.from('sessions').insert({ agent_id: LEAD_SCOUT.id, engine_session_id: LEAD_SCOUT_OLDER_SESSION, kind: 'thread', title: LEAD_SCOUT_OLDER_TITLE, status: 'idle', source: 'dashboard', created_at: '2026-11-01T09:00:00.000Z', updated_at: '2026-11-01T09:00:00.000Z' })
+    check(!olderError, `${LEAD_SCOUT.name} has an older conversation (${olderError?.message ?? 'seeded'})`)
+    await admin.from('notifications').insert({ workspace_id: workspaceId, agent_id: LEAD_SCOUT.id, engine_session_id: LEAD_SCOUT_OLDER_SESSION, kind: 'done', message: 'Found 14 new agencies', recipients: { [account.userId]: 'mine' } })
     const leadScoutButton = dock.getByRole('button', { name: LEAD_SCOUT.name, exact: true })
     await waitUntil(() => leadScoutButton.innerText(), (text) => text.trim() === '1', 'a pip appears on the coworker that finished')
     await step('a run waits', { target: dock })
 
-    // A click on it opens its notes on the dock; "Open in Rerun" brings the main window up on its
-    // conversation, and the pip goes.
+    // A click on it opens its card on the dock: its latest conversation, a field to write in, and a bell
+    // with a red dot that turns the card to its notes. "Open in Rerun" on the note brings the main window up on the conversation
+    // that finished, and the pip goes.
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0].hide())
     await leadScoutButton.click()
     const openInRerun = dock.getByRole('button', { name: 'Open in Rerun' })
     await openInRerun.waitFor()
-    check(!(await mainVisible(app)), 'the main window stays away while the notes show on the dock')
+    await dock.getByPlaceholder(`Message ${LEAD_SCOUT.name}`).waitFor()
+    await dock.getByText('Want me to draft the intro emails?').first().waitFor({ timeout: 30_000 })
+    const notesButton = dock.getByRole('button', { name: '1 note waiting for you' })
+    await notesButton.waitFor()
+    check((await notesButton.locator('[data-dock-dot]').count()) === 1, 'the bell wears a red dot while a note waits')
+    check(!(await mainVisible(app)), 'the main window stays away while the card shows on the dock')
+    await step('card of a coworker on the dock', { target: dock })
+    await notesButton.click()
     await step('notes of a coworker on the dock', { target: dock })
+    await dock.getByText('Found 14 new agencies').first().click()
+    await dock.getByPlaceholder(`Reply to ${LEAD_SCOUT.name}`).waitFor()
+    await waitUntil(() => openInRerun.count(), (count) => count === 1, 'the note replaces the card')
+    await step('a note of a coworker on the dock', { target: dock })
     await openInRerun.click()
     await waitUntil(() => mainVisible(app), Boolean, 'the main window comes back')
     await page.getByText(LEAD_SCOUT.name).first().waitFor()
@@ -161,14 +181,21 @@ export default async function coworkerDockScenario({ app, page, step, base, admi
     const foremanButton = dock.locator('button:has([data-dock-foreman])')
     check((await railNames(dock))[0] === (await foremanButton.getAttribute('aria-label')), 'the Chief of Staff leads the rail')
     const foremanLine = page.getByText('All three, start with Lead Scout.').first()
-    const leadScoutComposer = page.getByPlaceholder(`Message ${LEAD_SCOUT.name}...`)
-    check(await leadScoutComposer.isVisible(), 'the conversation of Lead Scout is open before the click')
+    // The note opened the conversation that finished, a thread of Lead Scout.
+    const leadScoutComposer = page.getByPlaceholder(`Reply in ${LEAD_SCOUT_OLDER_TITLE}...`)
+    await waitUntil(() => leadScoutComposer.isVisible(), Boolean, 'the conversation of Lead Scout is open before the click')
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0].hide())
     await foremanButton.click()
+    const foremanName = await foremanButton.getAttribute('aria-label')
+    await dock.getByPlaceholder(`Message ${foremanName}`).waitFor()
+    await dock.getByText('All three, start with Lead Scout.').first().waitFor({ timeout: 30_000 })
+    check(!(await mainVisible(app)), 'a click on the Chief of Staff opens its card on the dock, not the app')
+    await step('Chief of Staff on the dock', { target: dock })
+    await dock.getByRole('button', { name: 'Open in Rerun' }).click()
     await waitUntil(() => mainVisible(app), Boolean, 'the main window comes back for the Chief of Staff')
     await foremanLine.waitFor({ timeout: 30_000 })
     await waitUntil(() => leadScoutComposer.isVisible(), (visible) => !visible, 'the conversation of Lead Scout makes way for the Chief of Staff')
-    check(true, 'a click on the Chief of Staff opens its conversation')
+    check(true, '"Open in Rerun" opens the conversation of the Chief of Staff')
     await step('Chief of Staff opened from the dock')
 
     // A buddy dragged to the top of the rail stays there: the shell keeps the order in its settings.
@@ -304,8 +331,8 @@ export default async function coworkerDockScenario({ app, page, step, base, admi
     await fresh.evaluate(() => window.rerunShell.coworkerDock.drop({ x: screen.availLeft + screen.availWidth - 10, y: screen.availTop + screen.availHeight / 2 }))
     await waitUntil(() => dockWindow(app), (value) => value && value.bounds.x + value.bounds.width === value.workArea.x + value.workArea.width, 'and goes back to the right edge')
 
-    // The Desktop tab of the settings has the switch.
-    await page.getByRole('button', { name: /workspace/i }).first().click()
+    // The Desktop tab of the settings has the switch. The workspace menu is named after the workspace.
+    await page.getByRole('button', { name: /Acme Studio/ }).first().click()
     await page.getByRole('menuitem', { name: /account/i }).first().click()
     await page.getByRole('tab', { name: 'Desktop app' }).click()
     await page.locator('#desktop-coworker-dock').waitFor()

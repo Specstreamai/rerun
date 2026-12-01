@@ -106,6 +106,15 @@
         "send": "إرسال",
         "markRead": "تعليم كمقروء",
         "dismiss": "تجاهل",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {يسأل} awaiting_approval {ينتظر موافقتك} done {انتهى} error {متعثّر} other {يحتاج إليك}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {يسأل} awaiting_approval {ينتظر موافقتك} done {انتهى} error {متعثّر} other {يحتاج إليك}}</verb>",
+        "chats": "المحادثات",
+        "newChat": "محادثة جديدة",
+        "general": "عام",
+        "messageTo": "راسِل {name}",
+        "askAnything": "اسأل {name} عن أي شيء",
+        "noChats": "لا توجد محادثات بعد",
+        "notesWaiting": "{count, plural, zero {لا ملاحظات بانتظارك} one {ملاحظة واحدة بانتظارك} two {ملاحظتان بانتظارك} few {# ملاحظات بانتظارك} many {# ملاحظة بانتظارك} other {# ملاحظة بانتظارك}}",
+        "notifications": "الإشعارات",
+        "typing": "يكتب"
     }
 }

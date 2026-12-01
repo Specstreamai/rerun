@@ -100,9 +100,13 @@ follows the server the window shows, not only the configured one.
   the screen, glued to an edge (`/coworker-dock`), on top of every app and every desktop. The page
   draws the rail; outside it the clicks go through (`setIgnoreMouseEvents` with forwarding, a pointer
   poll on Linux). The main window publishes the coworkers and their counts (`coworkerDock.publish`),
-  so the dock follows its workspace and its badge; a click on a buddy or on "+" goes back to it. The
-  Chief of Staff is published first (`COWORKER_DOCK_FOREMAN_ID`), drawn as its orb, and its click opens
-  its conversation. With `coworkerDockArrange`, a buddy dragged up or down changes the order
+  so the dock follows its workspace and its badge; a click on "+" goes back to it. With
+  `coworkerDockNotes`, a click on a buddy opens its card on the dock: the page chats with the coworker
+  through the hub's own chat routes, on the session it shares with the main window, and shows its
+  notes. "Open in Rerun" on the card sends the conversation to the main window (`coworkerDock.openChat`,
+  capability `coworkerDockChat`); an older shell opens the coworker (`coworkerDock.open`). The
+  Chief of Staff is published first (`COWORKER_DOCK_FOREMAN_ID`), drawn as its orb, and opens the same
+  card. With `coworkerDockArrange`, a buddy dragged up or down changes the order
   (`coworkerDock.reorder`), a right-click on a buddy hides it and "Show in Dock" brings it back. The
   order and the hidden coworkers live in `settings.json` (`coworkerDock.arrangements`), for each
   server and workspace (`workspaceKey`), the 20 last ones; a new coworker shows until it is hidden,

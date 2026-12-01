@@ -106,6 +106,15 @@
         "send": "Gönder",
         "markRead": "Okundu olarak işaretle",
         "dismiss": "Kapat",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {soru soruyor} awaiting_approval {onayınızı bekliyor} done {bitirdi} error {takıldı} other {size ihtiyaç duyuyor}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {soru soruyor} awaiting_approval {onayınızı bekliyor} done {bitirdi} error {takıldı} other {size ihtiyaç duyuyor}}</verb>",
+        "chats": "Sohbetler",
+        "newChat": "Yeni sohbet",
+        "general": "Genel",
+        "messageTo": "{name} adlı coworker'a yazın",
+        "askAnything": "{name} adlı coworker'a istediğinizi sorun",
+        "noChats": "Henüz sohbet yok",
+        "notesWaiting": "{count, plural, one {Sizi bekleyen # not var} other {Sizi bekleyen # not var}}",
+        "notifications": "Bildirimler",
+        "typing": "Yazıyor"
     }
 }

@@ -106,6 +106,15 @@
         "send": "Enviar",
         "markRead": "Marcar como leído",
         "dismiss": "Descartar",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {pregunta} awaiting_approval {necesita tu visto bueno} done {terminó} error {está bloqueado} other {te necesita}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {pregunta} awaiting_approval {necesita tu visto bueno} done {terminó} error {está bloqueado} other {te necesita}}</verb>",
+        "chats": "Chats",
+        "newChat": "Nuevo chat",
+        "general": "General",
+        "messageTo": "Escribe a {name}",
+        "askAnything": "Pregúntale lo que quieras a {name}",
+        "noChats": "Aún no hay chats",
+        "notesWaiting": "{count, plural, one {# nota te espera} other {# notas te esperan}}",
+        "notifications": "Notificaciones",
+        "typing": "Escribiendo"
     }
 }

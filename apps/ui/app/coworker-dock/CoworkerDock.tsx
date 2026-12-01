@@ -4,7 +4,8 @@ import { COWORKER_DOCK_MIN_HEIGHT, parseCoworkerLook, type CoworkerDockCoworker,
 import { BuddyLooksProvider } from '@rerun/ui/iso-grid'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
-import { DockLayer, type DockAnchors } from '@/components/desktop-shell/coworker-dock/DockLayer'
+import type { DockAnchors } from '@/components/desktop-shell/coworker-dock/dock-layout'
+import { DockLayer } from '@/components/desktop-shell/coworker-dock/DockLayer'
 import { DOCK_RESIZE_HANDLE_OUTSET, DockResizeEdge } from '@/components/desktop-shell/coworker-dock/DockParts'
 import { RailDock } from '@/components/desktop-shell/coworker-dock/RailDock'
 import { useDockNotes, type DockFilter } from '@/components/desktop-shell/coworker-dock/useDockNotes'
@@ -83,6 +84,7 @@ function measureAnchors(rail: HTMLElement): DockAnchors {
 export function CoworkerDock() {
     const [view, setView] = useState<CoworkerDockView | null>(null)
     // The shells that predate the notes keep the dock of before: a count, and a click that opens the app.
+    // The others open a coworker's card: its chat, and its notes.
     const [withNotes, setWithNotes] = useState(false)
     const dock = useDockNotes(withNotes ? view?.state?.notes : undefined)
     const [layer, setLayer] = useState<{ height: number; anchors: DockAnchors } | null>(null)
@@ -224,6 +226,17 @@ export function CoworkerDock() {
         },
         [closePanel, dock.notes, view]
     )
+    // A shell that cannot open one conversation opens the coworker's.
+    const openChat = useCallback(
+        (agentId: string, sessionId: string | null) => {
+            const api = dockApi()
+            const openChatOf = desktopShell('coworkerDockChat') ? api?.openChat : undefined
+            if (sessionId && openChatOf) openChatOf(agentId, sessionId)
+            else api?.open(agentId)
+            closePanel()
+        },
+        [closePanel]
+    )
     const markRead = useCallback((note: CoworkerDockNote) => dockApi()?.markRead?.(note.id), [])
     const looks = useMemo(() => looksOf(view?.state?.coworkers), [view])
 
@@ -362,7 +375,7 @@ export function CoworkerDock() {
                             edge={edge}
                             collapsed={collapsed}
                             createBlockedReason={view.state.createBlockedReason}
-                            onOpen={coworker => (withNotes && !isForemanDockEntry(coworker) ? dock.togglePanel(coworker.id) : dockApi()?.open(coworker.id))}
+                            onOpen={coworker => (withNotes ? dock.togglePanel(coworker.id) : dockApi()?.open(coworker.id))}
                             onMenu={coworker => dockApi()?.showMenu(coworker.id)}
                             onReorder={
                                 reorder
@@ -386,7 +399,7 @@ export function CoworkerDock() {
                         )}
                     </div>
                 </div>
-                {withNotes && !collapsed && layer && <DockLayer layer={{ edge, ...layer }} dock={dock} nameOf={nameOf} onOpenNote={openNote} onOpenFilter={openFilter} onMarkRead={markRead} onSettled={report} />}
+                {withNotes && !collapsed && layer && <DockLayer layer={{ edge, ...layer }} dock={dock} coworkers={coworkers} nameOf={nameOf} onOpenChat={openChat} onOpenNote={openNote} onOpenFilter={openFilter} onMarkRead={markRead} onSettled={report} />}
             </BuddyLooksProvider>
         </main>
     )

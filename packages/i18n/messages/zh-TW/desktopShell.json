@@ -106,6 +106,15 @@
         "send": "傳送",
         "markRead": "標示為已讀",
         "dismiss": "關閉",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {提出問題} awaiting_approval {需要您同意} done {已完成} error {卡住了} other {需要您處理}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {提出問題} awaiting_approval {需要您同意} done {已完成} error {卡住了} other {需要您處理}}</verb>",
+        "chats": "聊天",
+        "newChat": "新聊天",
+        "general": "一般",
+        "messageTo": "傳訊息給 {name}",
+        "askAnything": "向 {name} 提出任何問題",
+        "noChats": "還沒有聊天",
+        "notesWaiting": "{count, plural, other {有 # 則筆記等你處理}}",
+        "notifications": "通知",
+        "typing": "正在輸入"
     }
 }

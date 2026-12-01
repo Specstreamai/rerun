@@ -1,51 +1,37 @@
 'use client'
 
-import { messagePreview, type CoworkerDockEdge, type CoworkerDockNote } from '@rerun/contracts'
-import { ATTENTION_STATUS_META, InboxRow, type InboxEntry } from '@rerun/ui/inbox'
+import { messagePreview, type CoworkerDockCoworker, type CoworkerDockNote } from '@rerun/contracts'
+import { ATTENTION_STATUS_META } from '@rerun/ui/inbox'
 import { Button } from '@rerun/ui/primitives'
 import { StepTransition } from '@rerun/ui/steps'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { dockEntryIdOf } from '@/lib/desktop-shell/coworker-dock'
 import { stackBubbleTops } from '@/lib/desktop-shell/coworker-dock-notes'
 import { ArrowRight, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
+import { CARD, clampTop, inwardStyle, MARGIN, slideFrom, type Layer } from './dock-layout'
+import { DockChatCard } from './DockChatCard'
 import { DockNoteDetail } from './DockNoteDetail'
+import { NoteList } from './NoteList'
 import type { DockFilter, DockNotes, DockPanel } from './useDockNotes'
 
-// Where the rail's buttons sit, in pixels from the top of the window: each coworker by id, and the
-// button that lists everyone.
-export type DockAnchors = { railWidth: number; byId: Record<string, number>; inbox: number }
-
-type Layer = { edge: CoworkerDockEdge; height: number; anchors: DockAnchors }
-
-const CARD = 'border bg-popover/95 text-popover-foreground shadow-2xl backdrop-blur'
-const GAP = 10
-const MARGIN = 16
 const BUBBLE_MS = 7000
-
-// Past the room it has, it keeps to the top: the card's header stays reachable.
-function clampTop(value: number, min: number, max: number) {
-    return Math.min(Math.max(value, min), Math.max(min, max))
-}
-
-function inwardStyle(edge: CoworkerDockEdge, anchors: DockAnchors): CSSProperties {
-    return edge === 'right' ? { right: anchors.railWidth + GAP } : { left: anchors.railWidth + GAP }
-}
 
 // A bubble is a line and two of text: two buddies side by side would have theirs overlap.
 const BUBBLE_PITCH = 88
 const BUBBLE_MARGIN = 60
 
-const slideFrom = (edge: CoworkerDockEdge) => ({ opacity: 0, x: edge === 'right' ? 14 : -14 })
-
 type DockLayerProps = {
     layer: Layer
     dock: DockNotes
+    coworkers: CoworkerDockCoworker[]
     nameOf: (agentId: string) => string
+    // "Open in Rerun" on a coworker's card: the conversation on screen, null for one not started yet.
+    onOpenChat: (agentId: string, sessionId: string | null) => void
     onOpenNote: (note: CoworkerDockNote) => void
     onOpenFilter: (filter: DockFilter) => void
     onMarkRead: (note: CoworkerDockNote) => void
@@ -53,8 +39,10 @@ type DockLayerProps = {
     onSettled: () => void
 }
 
-/** What opens beside the rail, towards the middle of the screen: the bubbles, then the card of notes. */
-export function DockLayer({ layer, dock, nameOf, onOpenNote, onOpenFilter, onMarkRead, onSettled }: DockLayerProps) {
+/** What opens beside the rail, towards the middle of the screen: the bubbles, a coworker's card, or everyone's notes. */
+export function DockLayer({ layer, dock, coworkers, nameOf, onOpenChat, onOpenNote, onOpenFilter, onMarkRead, onSettled }: DockLayerProps) {
+    const panel = dock.panel
+    const coworker = panel && panel.filter !== 'all' ? coworkers.find(item => item.id === panel.filter) : undefined
     const tops = stackBubbleTops(
         dock.bubbleNotes.map(note => ({ id: note.id, anchor: layer.anchors.byId[dockEntryIdOf(note.agentId)] ?? layer.height / 2 })),
         BUBBLE_PITCH,
@@ -64,7 +52,14 @@ export function DockLayer({ layer, dock, nameOf, onOpenNote, onOpenFilter, onMar
     return (
         <>
             <AnimatePresence onExitComplete={onSettled}>{!dock.panel && dock.bubbleNotes.map(note => <DockBubble key={note.id} note={note} name={nameOf(note.agentId)} top={tops.get(note.id) ?? layer.height / 2} layer={layer} dock={dock} onSettled={onSettled} />)}</AnimatePresence>
-            <AnimatePresence onExitComplete={onSettled}>{dock.panel && <DockCard panel={dock.panel} layer={layer} dock={dock} nameOf={nameOf} onOpenNote={onOpenNote} onOpenFilter={onOpenFilter} onMarkRead={onMarkRead} onSettled={onSettled} />}</AnimatePresence>
+            <AnimatePresence onExitComplete={onSettled}>
+                {panel &&
+                    (coworker ? (
+                        <DockChatCard key={coworker.id} coworker={coworker} panel={panel} layer={layer} dock={dock} nameOf={nameOf} onOpenChat={sessionId => onOpenChat(coworker.id, sessionId)} onOpenNote={onOpenNote} onMarkRead={onMarkRead} onSettled={onSettled} />
+                    ) : (
+                        <DockCard key="all" panel={panel} layer={layer} dock={dock} nameOf={nameOf} onOpenNote={onOpenNote} onOpenFilter={onOpenFilter} onMarkRead={onMarkRead} onSettled={onSettled} />
+                    ))}
+            </AnimatePresence>
         </>
     )
 }
@@ -119,10 +114,6 @@ function DockBubble({ note, name, top, layer, dock, onSettled }: { note: Coworke
     )
 }
 
-function entryOf(note: CoworkerDockNote, agentName: string): InboxEntry {
-    return { id: note.id, agentId: note.agentId, agentName, status: note.status, title: note.title, message: note.text ? messagePreview(note.text) || null : null, updatedAt: note.updatedAt, count: note.count }
-}
-
 function useHeight<T extends HTMLElement>() {
     const [element, setElement] = useState<T | null>(null)
     const [height, setHeight] = useState(0)
@@ -136,7 +127,10 @@ function useHeight<T extends HTMLElement>() {
     return [setElement, height] as const
 }
 
-function DockCard({ panel, layer, dock, nameOf, onOpenNote, onOpenFilter, onMarkRead, onSettled }: DockLayerProps & { panel: DockPanel }) {
+type DockCardProps = Pick<DockLayerProps, 'layer' | 'dock' | 'nameOf' | 'onOpenNote' | 'onOpenFilter' | 'onMarkRead' | 'onSettled'> & { panel: DockPanel }
+
+// Everyone's notes, from the inbox button of the rail.
+function DockCard({ panel, layer, dock, nameOf, onOpenNote, onOpenFilter, onMarkRead, onSettled }: DockCardProps) {
     const t = useTranslations('desktopShell.coworkerDock')
     const tPeek = useTranslations('notifications.inbox.peek')
     const [ref, height] = useHeight<HTMLDivElement>()
@@ -180,15 +174,7 @@ function DockCard({ panel, layer, dock, nameOf, onOpenNote, onOpenFilter, onMark
                                 <XIcon className="size-3.5" />
                             </Button>
                         </div>
-                        {dock.panelNotes.length === 0 ? (
-                            <p className="px-3 py-8 text-center text-sm text-muted-foreground">{t('nothingWaiting')}</p>
-                        ) : (
-                            <div className="flex min-h-0 flex-col overflow-y-auto overscroll-contain p-1.5 pt-0">
-                                {dock.panelNotes.map(item => (
-                                    <InboxRow key={item.id} item={entryOf(item, nameOf(item.agentId))} onOpen={() => dock.showNote(item)} onMarkRead={() => onMarkRead(item)} />
-                                ))}
-                            </div>
-                        )}
+                        <NoteList notes={dock.panelNotes} nameOf={nameOf} onShow={dock.showNote} onMarkRead={onMarkRead} />
                         <div className="flex shrink-0 justify-end border-t px-3 py-2">
                             <Button size="sm" variant="ghost" onClick={() => onOpenFilter(panel.filter)}>
                                 {t('openInRerun')}

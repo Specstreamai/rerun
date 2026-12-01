@@ -106,6 +106,15 @@
         "send": "Trimiteți",
         "markRead": "Marcați ca citit",
         "dismiss": "Închideți",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {întreabă} awaiting_approval {așteaptă acordul dumneavoastră} done {a terminat} error {s-a blocat} other {are nevoie de dumneavoastră}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {întreabă} awaiting_approval {așteaptă acordul dumneavoastră} done {a terminat} error {s-a blocat} other {are nevoie de dumneavoastră}}</verb>",
+        "chats": "Conversații",
+        "newChat": "Conversație nouă",
+        "general": "General",
+        "messageTo": "Mesaj către {name}",
+        "askAnything": "Orice întrebare pentru {name}",
+        "noChats": "Nicio conversație încă",
+        "notesWaiting": "{count, plural, one {# notă vă așteaptă} few {# note vă așteaptă} other {# de note vă așteaptă}}",
+        "notifications": "Notificări",
+        "typing": "Scrie"
     }
 }

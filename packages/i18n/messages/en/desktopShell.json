@@ -139,6 +139,15 @@
         "send": "Send",
         "markRead": "Mark as read",
         "dismiss": "Dismiss",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {asks} awaiting_approval {needs your go} done {finished} error {is stuck} other {needs you}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {asks} awaiting_approval {needs your go} done {finished} error {is stuck} other {needs you}}</verb>",
+        "chats": "Chats",
+        "newChat": "New chat",
+        "general": "General",
+        "messageTo": "Message {name}",
+        "askAnything": "Ask {name} anything",
+        "noChats": "No chats yet",
+        "notesWaiting": "{count, plural, one {# note waiting for you} other {# notes waiting for you}}",
+        "notifications": "Notifications",
+        "typing": "Typing"
     }
 }

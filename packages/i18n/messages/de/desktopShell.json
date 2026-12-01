@@ -106,6 +106,15 @@
         "send": "Senden",
         "markRead": "Als gelesen markieren",
         "dismiss": "Ausblenden",
-        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {fragt} awaiting_approval {braucht dein Okay} done {ist fertig} error {kommt nicht weiter} other {braucht dich}}</verb>"
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {fragt} awaiting_approval {braucht dein Okay} done {ist fertig} error {kommt nicht weiter} other {braucht dich}}</verb>",
+        "chats": "Chats",
+        "newChat": "Neuer Chat",
+        "general": "Allgemein",
+        "messageTo": "Nachricht an {name}",
+        "askAnything": "Frag {name}, was du willst",
+        "noChats": "Noch keine Chats",
+        "notesWaiting": "{count, plural, one {# Notiz wartet auf dich} other {# Notizen warten auf dich}}",
+        "notifications": "Benachrichtigungen",
+        "typing": "Schreibt"
     }
 }

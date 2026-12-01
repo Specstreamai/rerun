@@ -74,13 +74,15 @@ export function usePeekAnswer({ answer, decide }: PeekActions, onDone: (rearm: (
         setPhase({ step: 'asking' })
     }
 
-    const submit = async (text: string) => {
+    // False when the answer did not go, for a field to take its text back.
+    const submit = async (text: string): Promise<boolean> => {
         setNotice(null)
         setPhase({ step: 'sending' })
         const outcome = await answer(text)
-        if (outcome === 'sent') return setPhase({ step: 'sent', text })
-        if (outcome === 'stale') return setPhase({ step: 'stale' })
-        fail(outcome)
+        if (outcome === 'sent') setPhase({ step: 'sent', text })
+        else if (outcome === 'stale') setPhase({ step: 'stale' })
+        else fail(outcome)
+        return outcome === 'sent' || outcome === 'stale'
     }
 
     const submitDecision = async (proposalId: string, decision: SkillProposalDecision) => {
