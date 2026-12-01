@@ -9,7 +9,7 @@ import type { EngineProvider } from '@/lib/engine/types'
 import type { ReasoningEffort } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo } from 'react'
-import { connectionGroups, type ConnectionGroup } from '@/lib/engine/model-groups'
+import { boxDefaultPick as boxDefaultPickOf, connectionGroups, type ConnectionGroup } from '@/lib/engine/model-groups'
 
 export type { ConnectionGroup } from '@/lib/engine/model-groups'
 
@@ -44,11 +44,7 @@ export function useAvailableModels(agentId: string) {
 
     // The pair the engine falls back to for every agent that picked nothing. Taken from the Box
     // rather than from this agent's resolution, so the entry reads the same in every picker.
-    const boxDefaultPick: BoxDefault | null = useMemo(() => {
-        if (boxDefault) return boxDefault
-        const group = availableGroups[0]
-        return group ? { connectionId: group.connectionId, model: group.defaultModel } : null
-    }, [boxDefault, availableGroups])
+    const boxDefaultPick: BoxDefault | null = useMemo(() => boxDefaultPickOf(boxDefault, availableGroups), [boxDefault, availableGroups])
 
     // The effort is only sent when it changes something: an engine older than the setting refuses the
     // field on the Chief of Staff, and a new one already drops a saved effort when the model changes.

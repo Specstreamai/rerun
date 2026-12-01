@@ -155,6 +155,16 @@ describe('confirmPlacement', () => {
         expect(useBoardStore.getState().selectedAgentId).toBe('a1')
     })
 
+    it('creates a described agent on the model picked beside Create', async () => {
+        actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+        useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
+        const model = { connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' } as const
+        useBoardStore.getState().beginAgentPlacement({ name: 'Call Booker', serviceSlugs: [], kickoff: 'Book a call', model })
+        useBoardStore.getState().confirmPlacement({ col: 2, row: 1 }, ADMIN)
+        await vi.waitFor(() => expect(useBoardStore.getState().placement).toBeNull())
+        expect(actions.createAgentWithSetupAction).toHaveBeenCalledWith(expect.objectContaining({ name: 'Call Booker', spaceId: 's1', model }))
+    })
+
     it('says why when the creation of a described agent is refused', async () => {
         actions.createAgentWithSetupAction.mockResolvedValue({ ok: false, error: 'Box not found' })
         useBoardStore.setState({ spaces: [space('s1', 0, 9)] })

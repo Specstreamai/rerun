@@ -7,7 +7,8 @@ import { getBrand } from '@/lib/brand/server'
 import { refusal } from '@/lib/i18n/action-error'
 import { getAgent as engineGetAgent, listConnections, patchAgent as enginePatchAgent } from '@/lib/engine/client'
 import { brandConnections, creditWindowView, planWindowView, rerunCreditOf } from '@/lib/engine/ai-sources'
-import { connectionGroups } from '@/lib/engine/model-groups'
+import { boxDefaultPick, connectionGroups } from '@/lib/engine/model-groups'
+import type { EngineAgentConfigPatch, EngineConnection } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { RERUN_CONNECTION_ID, type AgentModels, type ModelChoice, type PinnedModel, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
@@ -47,7 +48,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         })),
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),
         resolved: choiceOf(detail.resolvedConnectionId, detail.resolvedModel),
-        boxDefault: list.default ?? (groups[0] ? { connectionId: groups[0].connectionId, model: groups[0].defaultModel } : null),
+        boxDefault: boxDefaultPick(list.default, groups),
     }
 }
 
@@ -61,7 +62,13 @@ export async function setAgentModel(ctx: WorkspaceContext, agentId: string, choi
         await enginePatchAgent(conn, engineAgentId, { connectionId: null, provider: null, model: null })
         return
     }
+    await enginePatchAgent(conn, engineAgentId, await modelPinOnMachine(conn, choice))
+}
+
+// The config fields that pin a coworker to a model, once the machine is known to hold its connection,
+// signed in. A connection removed or signed out since it was picked is refused rather than replaced.
+export async function modelPinOnMachine(conn: EngineConnection, choice: PinnedModel): Promise<Pick<EngineAgentConfigPatch, 'connectionId' | 'provider' | 'model' | 'effort'>> {
     const connection = (await listConnections(conn)).connections.find(entry => entry.id === choice.connectionId && entry.connected)
     if (!connection) throw new ApiError(400, refusal('connectionNotOnMachine'))
-    await enginePatchAgent(conn, engineAgentId, { connectionId: connection.id, provider: connection.provider, model: choice.model, ...(choice.effort !== undefined ? { effort: choice.effort } : {}) })
+    return { connectionId: connection.id, provider: connection.provider, model: choice.model, ...(choice.effort !== undefined ? { effort: choice.effort } : {}) }
 }

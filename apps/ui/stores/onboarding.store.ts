@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { z } from 'zod'
+import { pinnedModelSchema } from '@rerun/contracts'
 import type { PendingAgentDraft } from './board.store'
 
 // The first-agent draft captured during onboarding, persisted (store + localStorage) so it survives
@@ -18,6 +19,7 @@ const pendingFirstAgentSchema = z.object({
     description: z.string().optional(),
     serviceSlugs: z.array(z.string()),
     kickoff: z.string().optional(),
+    model: pinnedModelSchema.optional(),
     offset: spaceOffsetSchema.optional(),
 })
 

@@ -1,6 +1,6 @@
 import { cliUnavailableReason, inPlanOrder, inTierOrder, isHiddenModel, livePlanWindows, modelDescription, type SourceCopy } from '@/lib/engine/ai-sources'
 import { modelLabel, modelPower } from '@/lib/engine/models'
-import type { BoxConnection, EngineProvider } from '@/lib/engine/types'
+import type { BoxConnection, BoxDefault, EngineProvider } from '@/lib/engine/types'
 import { RERUN_CONNECTION_ID, type PlanLimitWindow } from '@rerun/contracts'
 
 export type ConnectionGroup = {
@@ -68,4 +68,12 @@ export function connectionGroups(connections: BoxConnection[], t: SourceCopy, br
             .filter(group => group.models.length > 0),
         group => group.connectionId === RERUN_CONNECTION_ID
     )
+}
+
+// The pair the engine falls back to for every agent that picked nothing: the Box's, or the first group's
+// own default on an engine that answers none.
+export function boxDefaultPick(boxDefault: BoxDefault | null | undefined, groups: ConnectionGroup[]): BoxDefault | null {
+    if (boxDefault) return boxDefault
+    const group = groups[0]
+    return group ? { connectionId: group.connectionId, model: group.defaultModel } : null
 }

@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { compileService } from '@/lib/services/compiler'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { readRegistry } from '@/lib/services/registry'
-import { declareService } from './agent-setup.service'
+import { createAgent } from './agent.service'
+import { modelPinOnMachine } from './agent-model.service'
+import { createAgentWithSetup, declareService } from './agent-setup.service'
 import { installService, markServiceNeedsConfig } from './services.service'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
@@ -11,6 +13,8 @@ vi.mock('@/lib/services/compiler', () => ({ compileService: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })) }))
 vi.mock('./agent.service', () => ({ createAgent: vi.fn() }))
+vi.mock('./agent-model.service', () => ({ modelPinOnMachine: vi.fn() }))
+vi.mock('./space.service', () => ({ getSpaceConnection: vi.fn(async () => ({ baseUrl: 'https://engine.test' })) }))
 vi.mock('./services.service', () => ({ installService: vi.fn(), markServiceNeedsConfig: vi.fn(), toAuthMethodSummaries: vi.fn(() => []) }))
 
 const oauthMethod = { id: 'oauth', kind: 'oauth', mcpServers: [{ name: 'linear', transport: 'http', url: 'https://mcp.linear.test/mcp' }] }
@@ -59,5 +63,32 @@ describe('declareService', () => {
         await expect(declareService('foreman', severalWays, undefined, { key: 'linear@k3x9ab', instanceId: 'k3x9ab', label: 'Linear 2' })).resolves.toBe('needs_config')
         expect(installService).toHaveBeenCalledWith('foreman', 'linear@k3x9ab', {}, undefined, undefined, { pending: true })
         expect(markServiceNeedsConfig).not.toHaveBeenCalled()
+    })
+})
+
+describe('createAgentWithSetup', () => {
+    const actor = { kind: 'user', userId: 'u1', workspaceId: 7, role: 'admin', boxScope: 'all' } as never
+    const params = { name: 'Call Booker', workspaceId: 7, spaceId: 's1', actor }
+
+    beforeEach(() => vi.mocked(createAgent).mockResolvedValue({ id: 'a1', disabled_at: null } as never))
+
+    it('pins the model picked in the dialog on the coworker it creates, so its first message runs on it', async () => {
+        const pin = { connectionId: 'claude', provider: 'claude', model: 'claude-opus-5-5', effort: 'high' } as const
+        vi.mocked(modelPinOnMachine).mockResolvedValue(pin)
+        await createAgentWithSetup({ ...params, model: { connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' } })
+        expect(modelPinOnMachine).toHaveBeenCalledWith({ baseUrl: 'https://engine.test' }, { connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' })
+        expect(createAgent).toHaveBeenCalledWith(expect.objectContaining({ config: pin }))
+    })
+
+    it('leaves a coworker created without a pick on the workspace default', async () => {
+        await createAgentWithSetup(params)
+        expect(modelPinOnMachine).not.toHaveBeenCalled()
+        expect(createAgent).toHaveBeenCalledWith(expect.objectContaining({ config: undefined }))
+    })
+
+    it('creates nothing when the picked connection is no longer on the machine', async () => {
+        vi.mocked(modelPinOnMachine).mockRejectedValue(new Error('connectionNotOnMachine'))
+        await expect(createAgentWithSetup({ ...params, model: { connectionId: 'gone', model: 'gpt-5.5' } })).rejects.toThrow('connectionNotOnMachine')
+        expect(createAgent).not.toHaveBeenCalled()
     })
 })

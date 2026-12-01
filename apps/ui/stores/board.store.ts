@@ -18,7 +18,7 @@ import { toast } from 'sonner'
 import type { ReactNode } from 'react'
 import { refusalText, translated } from '@/lib/i18n/toast-text'
 import { RefusalError } from '@/hooks/useErrorText'
-import type { CoworkerLook } from '@rerun/contracts'
+import type { CoworkerLook, PinnedModel } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createClient } from '@/supabase/client'
 import { selectMany } from '@/supabase/supabase-helpers'
@@ -57,7 +57,7 @@ export function refuseUnmanagedBox() {
 
 // Brouillon d'agent en attente de placement : le modal récolte ces champs, puis on entre en
 // mode placement. L'agent n'est créé (engine + DB) qu'au drop, une fois l'espace déduit de la tuile.
-export type PendingAgentDraft = { name: string; description?: string; serviceSlugs: string[]; kickoff?: string }
+export type PendingAgentDraft = { name: string; description?: string; serviceSlugs: string[]; kickoff?: string; model?: PinnedModel }
 
 // Ce que le placement va poser : un agent parti de zéro, les agents capturés d'une template, ou
 // l'agent unique qu'un lien de partage porte.
@@ -326,7 +326,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
     try {
         if (source.kind === 'scratch') {
             const draft = source.draft
-            const res = await createAgentWithSetupAction({ serviceSlugs: draft.serviceSlugs, name: draft.name, description: draft.description, workspaceId: space.workspace_id as number, spaceId: space.id, col: position?.col, row: position?.row })
+            const res = await createAgentWithSetupAction({ serviceSlugs: draft.serviceSlugs, name: draft.name, description: draft.description, workspaceId: space.workspace_id as number, spaceId: space.id, col: position?.col, row: position?.row, model: draft.model })
             if (!res.ok) {
                 toast.error(translated('builder.boardToasts.addFailed'), { description: refusalText(res) })
                 return

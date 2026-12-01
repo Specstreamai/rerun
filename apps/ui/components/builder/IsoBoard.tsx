@@ -356,7 +356,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                 const offsets = step.positions.map(p => ({ col: p.col - PLACEHOLDER_CONTAINER.col_start, row: p.row - PLACEHOLDER_CONTAINER.row_start }))
                 if (placement.source.kind === 'scratch') {
                     const draft = placement.source.draft
-                    setPendingFirstAgent({ name: draft.name, description: draft.description, serviceSlugs: draft.serviceSlugs, kickoff: draft.kickoff, offset: offsets[0] })
+                    setPendingFirstAgent({ name: draft.name, description: draft.description, serviceSlugs: draft.serviceSlugs, kickoff: draft.kickoff, model: draft.model, offset: offsets[0] })
                 } else if (placement.source.kind === 'share') {
                     // Rien à parker de plus que le token : la fiche se recharge toute seule au retour
                     // et refait franchir la porte du placement, cette fois sur un vrai Space.

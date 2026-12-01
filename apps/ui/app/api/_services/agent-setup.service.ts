@@ -5,9 +5,11 @@ import { type ServiceManifest, autoInstallableMethod, isPaidApp, serviceManifest
 import { readRegistry } from '@/lib/services/registry'
 import type { ServiceChecklistItem } from '@/lib/services/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { type CoworkerLook } from '@rerun/contracts'
+import { type CoworkerLook, type PinnedModel } from '@rerun/contracts'
 import { selectSingle } from '@/supabase/supabase-helpers'
 import { createAgent } from './agent.service'
+import { modelPinOnMachine } from './agent-model.service'
+import { getSpaceConnection } from './space.service'
 import type { ServiceInstanceSeed } from '@/lib/services/instances'
 import { installService, markServiceNeedsConfig, toAuthMethodSummaries } from './services.service'
 
@@ -60,8 +62,11 @@ export async function declareService(agentId: string, manifest: ServiceManifest,
 // Create an agent and install the services the user picked. Services with required secrets
 // can't be auto-supplied, so they are marked needs_config and returned in the checklist for
 // the user to finish configuring.
-export async function createAgentWithSetup(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; actor: Actor; col?: number; row?: number }): Promise<{ agentId: string; active: boolean; checklist: ServiceChecklistItem[] }> {
+// A model picked at creation is pinned on it, so its first message already runs on that model.
+export async function createAgentWithSetup(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; actor: Actor; col?: number; row?: number; model?: PinnedModel }): Promise<{ agentId: string; active: boolean; checklist: ServiceChecklistItem[] }> {
+    const config = params.model ? await modelPinOnMachine(await getSpaceConnection(params.spaceId), params.model) : undefined
     const agent = await createAgent({
+        config,
         name: params.name,
         description: params.description,
         look: params.look,

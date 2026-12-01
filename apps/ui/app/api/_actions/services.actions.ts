@@ -7,6 +7,7 @@ import { getServerSession } from '@/supabase/session/getServerSession'
 import { arePaidAppsOffered } from '@/ee/lib/billing/plans'
 import type { InstallResult, ResetConnectionResult, ServiceAlternative, ServiceChecklistItem, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
 import { failureOf, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
+import { pinnedModelSchema, type PinnedModel } from '@rerun/contracts'
 
 // Install (or configure) a service on an agent. Used by both the chat config form and
 // the Services settings tab — the same compile path either way. Returns needs_config
@@ -114,10 +115,11 @@ export async function uninstallServiceAction(agentId: string, key: string): Prom
 
 // Create the agent and install the services the user picked, all at drop. Services that
 // need secrets come back in the checklist for the user to finish configuring.
-export async function createAgentWithSetupAction(params: { name: string; description?: string; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number }): Promise<{ ok: true; agentId: string; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
+export async function createAgentWithSetupAction(params: { name: string; description?: string; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number; model?: PinnedModel }): Promise<{ ok: true; agentId: string; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
     try {
         const { actor } = await assertSpaceAccess(params.spaceId, 'manage')
-        const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor })
+        const model = params.model ? pinnedModelSchema.parse(params.model) : undefined
+        const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor, model })
         return { ok: true, agentId, active, checklist }
     } catch (err) {
         return failureOf(err, 'createCoworkerFailed')
