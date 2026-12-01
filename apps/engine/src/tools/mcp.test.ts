@@ -11,7 +11,7 @@ process.env.RERUN_HUB_BASE_URL = 'https://hub.example'
 type FakeTransport = { kind: 'stdio' | 'sse' | 'http'; target: string; options: unknown }
 type FakeTool = { name: string; description?: string; inputSchema?: unknown }
 // `pages` maps a cursor ('' for the first call) to the page a paginating server answers.
-type Behaviour = { connectError?: string; connectCode?: number; closeError?: string; hang?: boolean; tools?: FakeTool[]; pages?: Record<string, { tools: FakeTool[]; nextCursor?: string }> }
+type Behaviour = { connectError?: string; connectCode?: number; connectCause?: string; closeError?: string; hang?: boolean; tools?: FakeTool[]; pages?: Record<string, { tools: FakeTool[]; nextCursor?: string }> }
 
 const mcp = vi.hoisted(() => ({
     transports: [] as FakeTransport[],
@@ -51,7 +51,7 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
             this.target = transport.target
             const behaviour = mcp.behaviours.get(this.target)
             if (behaviour?.hang) await new Promise(resolve => setTimeout(resolve, 50))
-            if (behaviour?.connectError) throw Object.assign(new Error(behaviour.connectError), behaviour.connectCode ? { code: behaviour.connectCode } : {})
+            if (behaviour?.connectError) throw Object.assign(new Error(behaviour.connectError), behaviour.connectCode ? { code: behaviour.connectCode } : {}, behaviour.connectCause ? { cause: { code: behaviour.connectCause } } : {})
         }
         async listTools(params?: { cursor?: string }) {
             const behaviour = mcp.behaviours.get(this.target)
@@ -300,6 +300,11 @@ describe('probeMcp', () => {
     it('names the HTTP status the SDK keeps out of its message, so a bare 401 reads as a sign-in', async () => {
         mcp.behaviours.set('https://linear.example/mcp', { connectError: 'Streamable HTTP error: Error POSTing to endpoint: ', connectCode: 401 })
         expect((await probeMcp('mcp-agent', server({ name: 'linear', url: 'https://linear.example/mcp' }), {}, { spawn })).error).toBe('Streamable HTTP error: Error POSTing to endpoint: (HTTP 401)')
+    })
+
+    it('names why fetch failed, which only its cause tells', async () => {
+        mcp.behaviours.set('https://nowhere.example/mcp', { connectError: 'fetch failed', connectCause: 'ENOTFOUND' })
+        expect((await probeMcp('mcp-agent', server({ name: 'nowhere', url: 'https://nowhere.example/mcp' }), {}, { spawn })).error).toBe('fetch failed (ENOTFOUND)')
     })
 
     it('reports a server with nothing to dial', async () => {

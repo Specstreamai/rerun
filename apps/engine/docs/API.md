@@ -2051,6 +2051,13 @@ Store the OAuth token of one of the item's servers (same body as `PUT /agents/:i
 or forget it. A token the server refuses to refresh puts the item back to `needs_auth` and sends
 `box.vault.signed_out` to the app.
 
+### `GET /vault/:id/mcp-servers/status`
+
+Dials the item's remote servers with its own variables, whether a coworker holds it or not: the hub
+calls it right after a key is stored, to refuse one the server turns away. `?name=<server>` narrows it,
+as for an agent. A server the engine would have to start is left out. Same answer as
+`GET /agents/:id/mcp-servers/status`; `404` for an unknown item.
+
 ### `GET /vault/:id/usage`
 
 The coworkers that lose the item if it goes, for the UI to name them before a delete:

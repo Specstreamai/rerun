@@ -176,10 +176,13 @@ async function withDeadline<T extends { client: Client }>(opening: Promise<T>, t
 // The SDK keeps the HTTP status on `code` and only quotes the response body in the message, so a
 // bare 401 (Linear answers one with an empty body) would read as an unexplained failure, never as a
 // sign-in to make.
+// A server nobody answers for fails in fetch as a bare "fetch failed", the reason only on its cause.
 function probeErrorMessage(e: unknown): string {
     const message = (e as Error).message
     const code = (e as { code?: unknown }).code
-    return typeof code === 'number' && code >= 400 && !message.includes(String(code)) ? `${message.trimEnd()} (HTTP ${code})` : message
+    if (typeof code === 'number' && code >= 400 && !message.includes(String(code))) return `${message.trimEnd()} (HTTP ${code})`
+    const causeCode = (e as { cause?: { code?: unknown } }).cause?.code
+    return typeof causeCode === 'string' && !message.includes(causeCode) ? `${message.trimEnd()} (${causeCode})` : message
 }
 
 export async function probeMcp(agentId: string, server: AgentMcpServer, env: Record<string, string>, opts: { spawn: McpSpawn; timeoutMs?: number }): Promise<McpProbe> {

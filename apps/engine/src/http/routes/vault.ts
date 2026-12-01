@@ -19,6 +19,8 @@ import {
 import { clearVaultToken, saveVaultToken } from '../../vault/tokens.js'
 import { applyVaultChange } from '../../vault/apply.js'
 import type { LoadedVaultItem } from '../../vault/types.js'
+import { probeMcpStatuses } from '../../tools/mcp-status.js'
+import { workspaceDir } from '../../config/paths.js'
 
 export const vaultRoutes = new Hono()
 
@@ -109,6 +111,19 @@ vaultRoutes.delete('/:id/tokens/:server', async c => {
     if (!vaultItemExists(id)) return c.json({ error: 'vault item not found' }, 404)
     await clearVaultToken(id, serverParam(c.req.param('server')))
     return c.json({ ok: true })
+})
+
+// Dials the item's remote servers with its own variables, before or without any coworker holding it,
+// so the hub can tell a key that works from one that does not the moment it is typed. A server the
+// engine would have to start is left out: starting it says nothing about the key.
+vaultRoutes.get('/:id/mcp-servers/status', async c => {
+    const id = c.req.param('id')
+    if (!vaultItemExists(id)) return c.json({ error: 'vault item not found' }, 404)
+    const item = await getVaultItem(id)
+    const names = c.req.queries('name')
+    const servers = item.config.mcpServers.filter(server => server.url && (!names || names.includes(server.name))).map(server => ({ ...server, vaultItemId: id }))
+    const holder = (await vaultItemUsage(item))[0] ?? id
+    return c.json({ servers: await probeMcpStatuses(holder, servers, item.env, { cwd: workspaceDir(holder), env: {} }) })
 })
 
 // Who loses the item if it goes, for the UI to name them before the delete.
