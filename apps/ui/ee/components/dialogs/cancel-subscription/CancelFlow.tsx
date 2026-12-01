@@ -276,7 +276,15 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
 
     return (
         <div className={cn('flex min-h-0 flex-col', embedded && 'flex-1')}>
-            {!embedded && <DialogHeaderBar icon={header.icon} title={header.title} description={header.description} />}
+            {!embedded && (
+                <DialogHeaderBar
+                    icon={header.icon}
+                    title={header.title}
+                    description={header.description}
+                    onBack={step === firstStep || step === 'done' ? undefined : goBack}
+                    page={{ key: contentKey, depth: stepper.index - CANCEL_STEPS.indexOf(firstStep) }}
+                />
+            )}
             <div className={cn(!embedded && 'p-4')}>
                 <StepTransition stepKey={contentKey} direction={stepper.direction}>
                     {step === 'goodbye' && (
