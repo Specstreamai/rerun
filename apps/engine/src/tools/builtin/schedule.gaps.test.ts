@@ -48,10 +48,11 @@ describe('schedule_list', () => {
         await writeSchedule(id, { name: 'Call the bank', body: 'call', runAt: '2026-10-02T09:00:00.000Z' })
         await writeSchedule(id, { name: 'Paused sync', body: 'sync', cron: '*/5 * * * *', enabled: false })
         const lines = (await run('schedule_list', {})).split('\n').sort()
+        const machine = `${Intl.DateTimeFormat().resolvedOptions().timeZone} (the machine's zone, as the routine names none)`
         expect(lines).toEqual([
             '- Call the bank (call-the-bank): once 2026-10-02T09:00:00.000Z, next 2026-10-02T09:00:00.000Z',
-            '- Morning digest (morning-digest): cron */15 * * * *, next 2026-09-30T06:15:00.000Z',
-            '- Paused sync (paused-sync): cron */5 * * * *, disabled',
+            `- Morning digest (morning-digest): cron */15 * * * * in ${machine}, next 2026-09-30T06:15:00.000Z`,
+            `- Paused sync (paused-sync): cron */5 * * * * in ${machine}, disabled`,
         ])
     })
 
@@ -79,7 +80,8 @@ describe('schedule_get', () => {
     it('omits the next run of a disabled task and shows a model without a provider', async () => {
         const { id, run } = freshAgent()
         await writeSchedule(id, { name: 'Off', body: 'noop', cron: '0 * * * *', enabled: false, model: 'gpt-5' })
-        expect(await run('schedule_get', { slug: 'off' })).toBe(['Off (off)', 'Cron: 0 * * * *', 'Enabled: false', 'Model: gpt-5', 'noop'].join('\n'))
+        const zone = `Timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone} (the machine's zone, as the routine names none)`
+        expect(await run('schedule_get', { slug: 'off' })).toBe(['Off (off)', 'Cron: 0 * * * *', zone, 'Enabled: false', 'Model: gpt-5', 'noop'].join('\n'))
     })
 })
 

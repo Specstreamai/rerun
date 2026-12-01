@@ -52,6 +52,12 @@ describe('schedule_get', () => {
     it('reports an unknown slug', async () => {
         expect(await run('schedule_get', { slug: 'nope' })).toBe('Schedule not found: nope')
     })
+
+    it("names the machine's zone for a routine that names none", async () => {
+        await writeSchedule(id, { name: 'Existing report', body: 'Report.', cron: '0 9 * * *' })
+        const machine = Intl.DateTimeFormat().resolvedOptions().timeZone
+        expect(await run('schedule_get', { slug: 'existing-report' })).toContain(`Timezone: ${machine} (the machine's zone, as the routine names none)`)
+    })
 })
 
 describe('schedule_edit', () => {
@@ -76,6 +82,26 @@ describe('schedule_edit', () => {
         const res = await run('schedule_edit', { slug, oldString: 'the', newString: 'THE' })
         expect(res).toContain('pass replaceAll or provide a more specific string')
         expect((await readSchedule(id, slug)).body).toBe(BODY)
+    })
+})
+
+describe('the workspace time zone', () => {
+    const zoned = scheduleTools({ ...ctx, agent: { ...ctx.agent, config: { ...ctx.agent.config, timezone: 'Asia/Kolkata' } } })
+    const runZoned = async (args: Record<string, unknown>) => (await (zoned.schedule_create as any).execute(args, {} as any)) as string
+
+    it('is the zone of a new routine created without one', async () => {
+        expect(await runZoned({ name: 'Kolkata brief', description: 'x', body: 'x', cron: '0 9 * * *' })).toBe('Created schedule kolkata-brief')
+        expect((await readSchedule(id, 'kolkata-brief')).timezone).toBe('Asia/Kolkata')
+    })
+
+    it('gives way to the zone the routine names', async () => {
+        await runZoned({ name: 'Tokyo brief', description: 'x', body: 'x', cron: '0 9 * * *', timezone: 'Asia/Tokyo' })
+        expect((await readSchedule(id, 'tokyo-brief')).timezone).toBe('Asia/Tokyo')
+    })
+
+    it('never moves an existing routine written again under its name', async () => {
+        await runZoned({ name: 'Daily research', description: 'x', body: BODY, cron: '0 8 * * *' })
+        expect((await readSchedule(id, slug)).timezone).toBe('Europe/Paris')
     })
 })
 

@@ -661,7 +661,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // replays is then byte for byte the prompt the provider already cached. Only the signature
         // stays out of the row, `signHistoryMessage` puts it back on a shared conversation.
         // A shared conversation already signs each turn with its sender.
-        const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), nowBlock()].filter(Boolean).join('\n\n')
+        const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
         const context = suffix ? [contextTextPart(suffix)] : []
         if (!handover) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()

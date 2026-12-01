@@ -220,6 +220,7 @@ Trimmed to the fields you set most often (`src/agents/types.ts` re-exports the f
   "model": "claude-sonnet-4-6",
   "verbosity": "normal",
   "language": null,
+  "timezone": null,
   "tools": { "filesystem": true, "shell": true, "web": true, "browser": true, "computer": true, "...": true },
   "mcpServers": [],
   "selfImprovement": { "enabled": true, "allowToolInstall": true, "allowSoulEdit": true, "autoMemory": true },
@@ -228,6 +229,7 @@ Trimmed to the fields you set most often (`src/agents/types.ts` re-exports the f
 ```
 
 - `provider` is one of `rerun`, `anthropic`, `claude`, `codex`, `openai`, `google`, `openrouter`, `opencode`, `custom`, `grok` (`providerSchema` in `packages/contracts/src/agent.ts`). The credential lives on the connection the agent points at (`connectionId`), see Connections in `API.md`. `model: null` follows the engine default.
+- `language` and `timezone` come from the workspace (the hub writes them). `timezone` is an IANA zone (`Asia/Kolkata`): the agent gives dates and hours in it, and a routine it creates without a zone runs in it. `null` keeps everything in UTC.
 - `tools` switches whole tool families on or off; every flag defaults to `true`.
 - `selfImprovement` controls the curator and whether the agent may install tools, register MCP servers and rewrite its soul.
 - `enabled: false` switches a coworker off: it keeps everything and stops running (no chat, no schedule, no call).

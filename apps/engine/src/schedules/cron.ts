@@ -60,3 +60,13 @@ export function nextRunAt(schedule: Schedule, now: Date): string | null {
     const next = nextCronRun(schedule, now)
     return next ? next.toISOString() : null
 }
+
+// A routine that names no zone runs in the machine's, which is not the workspace's: the model is told
+// which one, or it reads a routine made before the workspace had a zone as if it ran in that zone.
+export function scheduleZoneText(schedule: Pick<Schedule, 'timezone'>): string {
+    return schedule.timezone ?? `${Intl.DateTimeFormat().resolvedOptions().timeZone} (the machine's zone, as the routine names none)`
+}
+
+export function scheduleTimingText(schedule: Pick<Schedule, 'cron' | 'runAt' | 'timezone'>): string {
+    return schedule.cron ? `cron ${schedule.cron} in ${scheduleZoneText(schedule)}` : `once ${schedule.runAt}`
+}

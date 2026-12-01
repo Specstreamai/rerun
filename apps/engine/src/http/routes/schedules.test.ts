@@ -57,6 +57,36 @@ beforeAll(async () => {
     await writeAgentConfig(id, agentConfigSchema.parse({ name: 'schedules' }))
 })
 
+describe('the zone of a new schedule', () => {
+    it('takes the workspace time zone when none is given, and keeps its own otherwise', async () => {
+        await writeAgentConfig(id, agentConfigSchema.parse({ name: 'schedules', timezone: 'Asia/Kolkata' }))
+        await reloadAgent(id)
+        try {
+            expect((await create({ name: 'Zone default', body: 'Report', cron: '0 9 * * *' })).timezone).toBe('Asia/Kolkata')
+            expect((await create({ name: 'Zone own', body: 'Report', cron: '0 9 * * *', timezone: 'Europe/Paris' })).timezone).toBe('Europe/Paris')
+            expect((await patch('zone-own', { body: 'Report again' })).timezone).toBe('Europe/Paris')
+        } finally {
+            await send('DELETE', '/zone-default')
+            await send('DELETE', '/zone-own')
+            await writeAgentConfig(id, agentConfigSchema.parse({ name: 'schedules' }))
+            await reloadAgent(id)
+        }
+    })
+
+    it('leaves a routine written again under its name in its own zone', async () => {
+        await create({ name: 'Zone kept', body: 'Report', cron: '0 9 * * *' })
+        await writeAgentConfig(id, agentConfigSchema.parse({ name: 'schedules', timezone: 'Asia/Kolkata' }))
+        await reloadAgent(id)
+        try {
+            expect((await create({ name: 'Zone kept', body: 'Report v2', cron: '0 9 * * *' })).timezone).toBeNull()
+        } finally {
+            await send('DELETE', '/zone-kept')
+            await writeAgentConfig(id, agentConfigSchema.parse({ name: 'schedules' }))
+            await reloadAgent(id)
+        }
+    })
+})
+
 describe('creating a schedule', () => {
     it('starts from an empty list', async () => {
         expect(await (await send('GET', '')).json()).toEqual({ schedules: [] })

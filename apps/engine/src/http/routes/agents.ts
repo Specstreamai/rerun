@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { rm, writeFile, readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { Readable } from 'node:stream'
-import { createAgentSchema, duplicateAgentSchema, mcpTokenSchema, updateAgentKeysSchema, updateAgentMcpServersSchema } from '@rerun/contracts'
+import { createAgentSchema, duplicateAgentSchema, mcpTokenSchema, updateAgentKeysSchema, updateAgentMcpServersSchema, validTimeZone } from '@rerun/contracts'
 import { clearToken, saveToken } from '../../tools/mcp-auth.js'
 import { probeMcpStatuses } from '../../tools/mcp-status.js'
 import { agentMcpSpawn } from '../../tools/mcp-pool.js'
@@ -128,6 +128,7 @@ agentRoutes.patch('/:id', async c => {
     // reverted. Keep only the fields the caller actually sent, or a PATCH would reset the rest.
     const validated = agentConfigSchema.partial().parse(body) as Record<string, unknown>
     const patch = Object.fromEntries(Object.entries(validated).filter(([field]) => field in body))
+    if (typeof patch.timezone === 'string' && !validTimeZone(patch.timezone)) return c.json({ error: 'invalid timezone' }, 400)
     const agent = await withAgentLock(id, async () => {
         const current = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
         // An effort was picked for one model: a caller that moves the agent to another one without

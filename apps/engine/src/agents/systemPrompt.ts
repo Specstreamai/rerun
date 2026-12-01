@@ -1,5 +1,5 @@
 import { remoteComputersNote } from './remote-computers-note.js'
-import { FOREMAN_AGENT_ID, contextTexts, type MessageAuthor, type Provider, type Verbosity } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, contextTexts, validTimeZone, type MessageAuthor, type Provider, type Verbosity } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 import { buildSkillIndex } from '../skills/index.js'
 import { buildScheduleIndex } from '../schedules/index.js'
@@ -198,10 +198,22 @@ const joinSections = (parts: string[]) => parts.filter(Boolean).join('\n\n')
 const utcDay = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const utcTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 
+const zoneDay = (timeZone: string) => new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+const zoneTime = (timeZone: string) => new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+
+function zoneOffset(timeZone: string, now: Date): string {
+    return new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset' }).formatToParts(now).find(part => part.type === 'timeZoneName')?.value ?? ''
+}
+
 // Day granularity only: the volatile block is cached as a whole, so an hour in here would invalidate
-// it on every single turn instead of once a day.
-export function currentTimeNote(now: Date = new Date()): string {
-    return `Today is ${utcDay.format(now)} (UTC). Your training data is not a clock, so never state or assume a date from it. Every user message ends with a <now> block carrying the exact UTC timestamp of that turn: read it whenever a date, a duration, or a deadline matters, and if it disagrees with this line the block wins, because a long run can cross midnight. Every other timestamp you read, in a tool result or in these instructions, is UTC too. The user may live in another timezone, so name the timezone you mean when you state a date or a time, or ask which one they are on when the difference changes the answer.`
+// it on every single turn instead of once a day. With the workspace's zone, the day is the one of
+// that zone, so it turns at its midnight.
+export function currentTimeNote(now: Date = new Date(), timezone?: string | null): string {
+    const zone = validTimeZone(timezone)
+    if (!zone) {
+        return `Today is ${utcDay.format(now)} (UTC). Your training data is not a clock, so never state or assume a date from it. Every user message ends with a <now> block carrying the exact UTC timestamp of that turn: read it whenever a date, a duration, or a deadline matters, and if it disagrees with this line the block wins, because a long run can cross midnight. Every other timestamp you read, in a tool result or in these instructions, is UTC too. The user may live in another timezone, so name the timezone you mean when you state a date or a time, or ask which one they are on when the difference changes the answer.`
+    }
+    return `Today is ${zoneDay(zone).format(now)} in ${zone}, the time zone of this workspace. Your training data is not a clock, so never state or assume a date from it. Every user message ends with a <now> block carrying the exact timestamp of that turn, in UTC and in ${zone}: read it whenever a date, a duration, or a deadline matters, and if it disagrees with this line the block wins, because a long run can cross midnight. Every other timestamp you read, in a tool result or in these instructions, is UTC unless it names another zone: convert it before you state it. Give dates and hours in ${zone}, in your messages, reports and alerts alike, unless the user asks for another zone or a routine you run names its own. A routine you create without a timezone runs in ${zone}.`
 }
 
 export function userLanguageBlock(language: string | undefined): string {
@@ -240,8 +252,11 @@ export function calledByBlock(trigger: RunTrigger): string {
     return section('called_by', `${caller} sent this message with call_agent. The user did not write it and is not in this conversation. ${answer}${noCheck}`)
 }
 
-export function nowBlock(now: Date = new Date()): string {
-    return section('now', `${now.toISOString().replace(/\.\d{3}Z$/, 'Z')} (${utcDay.format(now)}, ${utcTime.format(now)} UTC)`)
+export function nowBlock(now: Date = new Date(), timezone?: string | null): string {
+    const iso = now.toISOString().replace(/\.\d{3}Z$/, 'Z')
+    const zone = validTimeZone(timezone)
+    if (!zone) return section('now', `${iso} (${utcDay.format(now)}, ${utcTime.format(now)} UTC)`)
+    return section('now', `${iso} (${zoneDay(zone).format(now)}, ${zoneTime(zone).format(now)} in ${zone}, ${zoneOffset(zone, now)})`)
 }
 
 function askingNote(cfg: LoadedAgent['config']['tools'], computer = false): string {
@@ -415,7 +430,7 @@ async function buildCheckinPrompt(agent: LoadedAgent, provider: Provider): Promi
         own.memory,
         section('member_instructions', checkinMemberInstructionsNote(members)),
         cfg.sharedDb ? section('shared_database', `The workspace has one shared SQL database that every coworker reads and writes. You read it here with shared_db_query and shared_db_schema.${sharedDbSchema ? `\n\n${sharedDbSchema}` : ''}`) : '',
-        section('current_time', currentTimeNote()),
+        section('current_time', currentTimeNote(undefined, agent.config.timezone)),
     ]
     return { stable: joinSections(stable), volatile: joinSections(volatile) }
 }
@@ -469,7 +484,7 @@ async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provi
         cfg.sharedDb ? section('shared_database', `The workspace has one shared SQL database that every coworker reads and writes, through shared_db_query, shared_db_execute and shared_db_schema. Read it freely to answer the user. Write to it only when the user asked for it, and never DROP or ALTER a table, nor DELETE rows, without their approval.${sharedDbSchema ? `\n\n${sharedDbSchema}` : ''}`) : '',
         own.services,
         section('variables', variablesNote(agent)),
-        section('current_time', currentTimeNote()),
+        section('current_time', currentTimeNote(undefined, agent.config.timezone)),
     ]
     return { stable: joinSections(stable), volatile: joinSections(volatile) }
 }
@@ -535,7 +550,7 @@ export async function buildSystemPrompt(
         own.services,
         section('variables', variablesNote(agent)),
         computers ? section('linked_computers', computers) : '',
-        section('current_time', currentTimeNote()),
+        section('current_time', currentTimeNote(undefined, agent.config.timezone)),
     ]
 
     return { stable: joinSections(stable), volatile: joinSections(volatile) }

@@ -58,6 +58,13 @@ describe('PATCH /agents/:id', () => {
         expect((await patchConfig({ connectionId: null, provider: null, model: null })).config.effort).toBeNull()
     })
 
+    it('takes the workspace time zone, clears it with null, and refuses one Intl cannot read', async () => {
+        expect((await patchConfig({ timezone: 'Asia/Kolkata' })).config.timezone).toBe('Asia/Kolkata')
+        expect((await patchConfig({ timezone: null })).config.timezone).toBeNull()
+        const res = await agentRoutes.request(`/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ timezone: 'Mars/Olympus' }) })
+        expect(res.status).toBe(400)
+    })
+
     it('rejects a verbosity level that is not one of the four', async () => {
         const app = createServer()
         const res = await app.request(`/agents/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ verbosity: 'chatty' }) })

@@ -298,6 +298,24 @@ describe('current time', () => {
         expect(nowBlock(new Date('2026-08-16T14:32:07Z'))).toBe('<now>\n2026-08-16T14:32:07Z (Sunday, 16 August 2026, 14:32 UTC)\n</now>')
     })
 
+    it('states the day and the hour in the workspace time zone when there is one', async () => {
+        vi.useFakeTimers()
+        vi.setSystemTime(new Date('2026-08-16T20:32:07Z'))
+        const kolkata = { ...agent, config: agentConfigSchema.parse({ name: 'Prompt test', provider: 'rerun', timezone: 'Asia/Kolkata', tools: { memory: false, db: false, schedule: false } }) }
+        const { volatile } = await buildSystemPromptBlocks(kolkata, { source: 'chat' })
+        expect(volatile).toContain('Today is Monday, 17 August 2026 in Asia/Kolkata, the time zone of this workspace.')
+        expect(volatile).toContain('Give dates and hours in Asia/Kolkata')
+        expect(volatile).toContain('A routine you create without a timezone runs in Asia/Kolkata.')
+        expect(nowBlock(new Date('2026-08-16T20:32:07Z'), 'Asia/Kolkata')).toBe('<now>\n2026-08-16T20:32:07Z (Monday, 17 August 2026, 02:02 in Asia/Kolkata, GMT+5:30)\n</now>')
+    })
+
+    it('keeps the UTC wording for no zone or a zone it cannot read', () => {
+        const now = new Date('2026-08-16T14:32:07Z')
+        expect(currentTimeNote(now, null)).toBe(currentTimeNote(now))
+        expect(currentTimeNote(now, 'Mars/Olympus')).toBe(currentTimeNote(now))
+        expect(nowBlock(now, 'Mars/Olympus')).toBe(nowBlock(now))
+    })
+
     // A routine written in English by a French team still reports in French; without a workspace
     // language the run keeps the language of its instruction, as before.
     it('falls back on the workspace language for a run nobody started', async () => {

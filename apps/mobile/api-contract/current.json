@@ -2465,6 +2465,11 @@
                                                             },
                                                             "type": "object"
                                                         },
+                                                        "timezone": {
+                                                            "default": null,
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
                                                         "tools": {
                                                             "default": {},
                                                             "properties": {

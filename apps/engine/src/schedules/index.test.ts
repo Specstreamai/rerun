@@ -41,8 +41,16 @@ describe('buildScheduleIndex', () => {
         const index = await buildScheduleIndex('routines')
         expect(index.startsWith('These routines run on a schedule.')).toBe(true)
         expect(index).toContain('schedule_get')
-        expect(index.split('\n').filter(l => l.startsWith('- '))).toEqual(['- Daily report (slug: daily-report): cron 0 9 * * *', '- Launch (slug: launch): once 2026-10-01T12:00:00.000Z', '- Stale once (slug: stale-once): once 2026-09-02T12:00:00.000Z'])
+        expect(index.split('\n').filter(l => l.startsWith('- '))).toEqual(['- Daily report (slug: daily-report): cron 0 9 * * * in UTC', '- Launch (slug: launch): once 2026-10-01T12:00:00.000Z', '- Stale once (slug: stale-once): once 2026-09-02T12:00:00.000Z'])
         expect(index).not.toContain(', next ')
         expect(index).not.toContain('Done once')
+    })
+
+    // A routine made before the workspace had a zone runs in the machine's: it says so, or the model
+    // reads it in the workspace's zone.
+    it("names the machine's zone for a routine that names none", async () => {
+        await writeSchedule('nozone', { name: 'Existing report', body: 'Report.', cron: '0 9 * * *' })
+        const machine = Intl.DateTimeFormat().resolvedOptions().timeZone
+        expect(await buildScheduleIndex('nozone')).toContain(`- Existing report (slug: existing-report): cron 0 9 * * * in ${machine} (the machine's zone, as the routine names none)`)
     })
 })

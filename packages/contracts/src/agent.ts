@@ -186,6 +186,10 @@ export const agentConfigSchema = z.object({
     // was not started by a person and nobody has written in the session yet. The hub writes it from
     // `workspaces.locale`; null keeps the language of the run's instruction.
     language: z.string().nullable().default(null),
+    // The IANA time zone of the agent's workspace ("Asia/Kolkata"): the one it gives dates and hours
+    // in, and the one a routine it creates without a zone runs in. The hub writes it from
+    // `workspaces.timezone`; null keeps everything in UTC.
+    timezone: z.string().nullable().default(null),
     tools: toolsSchema.prefault({}),
     mcpServers: z.array(mcpServerSchema).default([]),
     selfImprovement: selfImprovementSchema.prefault({}),

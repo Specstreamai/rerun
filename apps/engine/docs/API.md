@@ -667,7 +667,7 @@ The `resolved*` fields are what the engine would actually run this agent on once
 
 ### `PATCH /agents/:id`
 
-Partially update `config.json` and hot-reload the agent. Body = any subset of `config` fields, plus `soul` and `install`. The nested `tools`, `selfImprovement` and `setup` objects are deep-merged, so you can toggle a single flag without resetting the others. `mcpServers` is refused here (`400`): use `PATCH /agents/:id/mcp-servers`.
+Partially update `config.json` and hot-reload the agent. Body = any subset of `config` fields, plus `soul` and `install`. The nested `tools`, `selfImprovement` and `setup` objects are deep-merged, so you can toggle a single flag without resetting the others. `mcpServers` is refused here (`400`): use `PATCH /agents/:id/mcp-servers`. A `timezone` Intl cannot read is refused (`400`).
 
 ```json
 { "model": "claude-opus-4-8", "tools": { "shell": false } }
@@ -1579,7 +1579,7 @@ One-shot:
 { "name": "Reminder", "body": "Ping me about the meeting.", "runAt": "2026-06-03T15:00:00Z" }
 ```
 
-Returns the created schedule `201`. `400` for an invalid cron, `runAt` or time zone.
+Without `timezone`, a new schedule takes the agent's `config.timezone` (the workspace's time zone), or none (UTC) when it has none; a schedule written again under the same name keeps its own. Returns the created schedule `201`. `400` for an invalid cron, `runAt` or time zone.
 
 A one-shot is disabled when it fires and deleted once its run ends `done`; after a failed or cancelled run, or one that ended on a human-in-the-loop card, it stays, disabled. Its runs stay in the `runs` table either way.
 

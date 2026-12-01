@@ -1,8 +1,8 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { agentScriptInputSchema, providerSchema, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript } from '@rerun/contracts'
+import { agentScriptInputSchema, providerSchema, scriptOfInput, scriptRunsOnRef, validTimeZone, type AgentScriptInput, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
-import { isValidCron, isValidTimezone, nextRunAt } from '../../schedules/cron.js'
+import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleZoneText } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
 import { computerSettingsRefusal, scriptComputer } from '../../schedules/script-remote.js'
 import { remoteComputersEnabled } from '../../config/env.js'
@@ -23,7 +23,7 @@ const createInput = z.object({
     body: z.string().describe('The instruction to run when the task fires, or the shell command of a script'),
     cron: z.string().optional().describe("Cron expression, e.g. '0 8 * * *'"),
     runAt: z.string().optional().describe('ISO 8601 timestamp for a one-shot task'),
-    timezone: z.string().optional().describe("IANA timezone, e.g. 'Europe/Paris'"),
+    timezone: z.string().optional().describe("IANA timezone, e.g. 'Europe/Paris'. Leave it out to use the workspace's time zone."),
     provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
     model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one: left out, the task follows your model."),
     script: agentScriptInputSchema.optional().describe('Run the body as a shell command, with no model. Ignored next to provider, model or checkIn.'),
@@ -75,12 +75,13 @@ async function computerLabel(runsOn: string): Promise<string> {
 export function scheduleTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const foreman = ctx.agent.config.kind === 'foreman'
-    const create = async ({ name, description, body, cron, runAt, timezone, provider, model, checkIn, script }: z.infer<typeof foremanCreateInput>) => {
+    const workspaceTimezone = validTimeZone(ctx.agent.config.timezone)
+    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, provider, model, checkIn, script }: z.infer<typeof foremanCreateInput>) => {
         if (!cron && !runAt) return 'Provide either cron (recurring) or runAt (one-shot).'
         if (cron && runAt) return 'Provide only one of cron or runAt, not both.'
         if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
         if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
-        if (timezone && !isValidTimezone(timezone)) return `Invalid timezone: ${timezone}. Use an IANA name, e.g. 'Europe/Paris' or 'America/New_York'.`
+        if (givenTimezone && !isValidTimezone(givenTimezone)) return `Invalid timezone: ${givenTimezone}. Use an IANA name, e.g. 'Europe/Paris' or 'America/New_York'.`
         const slug = slugify(name)
         // A script never runs a model: a script block next to one is a field the model filled, not a command.
         const namesModel = Boolean(provider || model || checkIn)
@@ -88,6 +89,8 @@ export function scheduleTools(ctx: RunContext): ToolSet {
         // A linked computer is never a default a model fills in: that one was meant to run as a script.
         if (namesModel && script && scriptRunsOnRef(script, null)) return 'A script runs no model, and this one names a computer: leave provider, model and checkIn out to run it there as a script, or leave script out for an instruction. Nothing changed.'
         const existing = scheduleExists(id, slug) ? await readSchedule(id, slug) : null
+        // A routine created again under the same name keeps its zone: only a new one takes the workspace's.
+        const timezone = givenTimezone || (existing ? undefined : workspaceTimezone)
         if (existing && existing.kind !== (scriptInput ? 'script' : 'instruction')) return `A routine called ${name} already exists (${slug}) and ${existing.kind === 'script' ? 'runs a command' : 'is an instruction'}: change it with schedule_update, or pick another name.`
         if (scriptInput) {
             const settled = await settledScript(ctx, body, scriptInput, existing?.script ?? null)
@@ -111,7 +114,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                 const now = new Date()
                 return schedules
                     .map(s => {
-                        const trigger = s.cron ? `cron ${s.cron}` : `once ${s.runAt}`
+                        const trigger = scheduleTimingText(s)
                         const state = s.enabled ? `next ${nextRunAt(s, now) ?? 'never'}` : 'disabled'
                         return `- ${s.name} (${s.slug}): ${s.kind === 'script' ? 'script, ' : ''}${trigger}, ${state}`
                     })
@@ -128,7 +131,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                     `${schedule.name} (${schedule.slug})`,
                     schedule.description ? `Description: ${schedule.description}` : '',
                     schedule.cron ? `Cron: ${schedule.cron}` : `Runs once at: ${schedule.runAt}`,
-                    schedule.timezone ? `Timezone: ${schedule.timezone}` : '',
+                    schedule.cron ? `Timezone: ${scheduleZoneText(schedule)}` : schedule.timezone ? `Timezone: ${schedule.timezone}` : '',
                     `Enabled: ${schedule.enabled}`,
                     schedule.enabled ? `Next run: ${nextRunAt(schedule, new Date()) ?? 'never'}` : '',
                     schedule.lastRunAt ? `Last run: ${schedule.lastRunAt}` : '',
