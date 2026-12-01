@@ -24,7 +24,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 // mobile APIs) never gets here.
 // The start and the callbacks of an app's sign-in check for themselves who they are for: the browser an
 // organization's address sends here has no session on this one.
-const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/managed', '/api/mcp/oauth']
+const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/managed', '/api/mcp/oauth', '/api/mcp/account/oauth']
 const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/creator/join', '/unsubscribe', REFERRAL_PATH]
 
 export function isPublicPath(pathname: string): boolean {

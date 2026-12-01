@@ -1,3 +1,4 @@
+import type { Database } from '@/app/api/database.types'
 import type { AuthenticatedApiKey } from './api-keys'
 
 export const TOOL_GROUPS = ['coworkers', 'conversations', 'memory', 'databases', 'automations', 'vault'] as const
@@ -138,6 +139,19 @@ export function parseToolAccess(value: unknown): ToolAccess | null {
         access[group] = level as ToolLevel
     }
     return access
+}
+
+export type ApiKeyAccess = { type: 'read_only' } | { type: 'full' } | { type: 'custom'; levels: ToolAccess }
+
+// The row the access chosen for a key writes, or null when it cannot be honoured. Read again on the
+// server: the levels come from the client.
+export function scopeOfAccess(access: ApiKeyAccess): Pick<Database['public']['Tables']['api_keys']['Insert'], 'scope' | 'tool_access'> | null {
+    if (access?.type === 'read_only') return { scope: 'read_only', tool_access: null }
+    if (access?.type === 'full') return { scope: 'account', tool_access: null }
+    if (access?.type !== 'custom') return null
+    const levels = parseToolAccess(access.levels)
+    if (!levels || TOOL_GROUPS.every(group => levels[group] === 'none')) return null
+    return { scope: 'custom', tool_access: levels }
 }
 
 function groupLevel(key: KeyReach, group: ToolGroup): ToolLevel {

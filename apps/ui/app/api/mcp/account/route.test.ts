@@ -6,6 +6,7 @@ import { hashApiKey } from '@/lib/mcp/api-keys'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 
+import { POST as POST_KEY_IN_URL } from './[key]/route'
 import { POST } from './route'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
@@ -75,7 +76,7 @@ function resolveRow(table: string, calls: readonly SupabaseCall[]) {
 }
 
 function mcpRequest(token: string | null, body: unknown) {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+    const headers: Record<string, string> = { 'Content-Type': 'application/json', host: 'rerun.test' }
     if (token !== null) headers.authorization = `Bearer ${token}`
     return new Request('https://rerun.test/api/mcp/account', { method: 'POST', headers, body: JSON.stringify(body) })
 }
@@ -103,6 +104,21 @@ describe('POST /api/mcp/account', () => {
         const response = await POST(mcpRequest(null, toolCall('list_agents', {})))
 
         expect(response.status).toBe(401)
+    })
+
+    // Claude and the ChatGPT app take a URL and nothing else: the 401 is where they learn to sign in.
+    it('points a request without a key to the OAuth metadata of the server', async () => {
+        const response = await POST(mcpRequest(null, toolCall('list_agents', {})))
+
+        expect(response.status).toBe(401)
+        expect(response.headers.get('www-authenticate')).toBe('Bearer resource_metadata="https://rerun.test/.well-known/oauth-protected-resource/api/mcp/account"')
+    })
+
+    it('keeps the key-in-the-URL door out of the OAuth sign-in', async () => {
+        const response = await POST_KEY_IN_URL(mcpRequest(null, toolCall('list_agents', {})), { params: Promise.resolve({ key: LIVE_KEY }) })
+
+        expect(response.status).toBe(401)
+        expect(response.headers.get('www-authenticate')).toBeNull()
     })
 
     it('refuses an sk_ key without looking it up', async () => {

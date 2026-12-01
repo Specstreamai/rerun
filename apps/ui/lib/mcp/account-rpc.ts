@@ -10,7 +10,9 @@ import { authenticateApiKey, bindImportKey, type AuthenticatedApiKey } from '@/l
 import { mcpServerName } from '@/lib/mcp/connect'
 import { assertImportCall, importToolDefs, isImportKey } from '@/lib/mcp/import-scope'
 import { scopeRefusal, scopedToolDefs, withoutCredentialUrls } from '@/lib/mcp/key-access'
+import { resourceMetadataChallenge } from '@/lib/mcp/oauth-server'
 import { responseTooLarge, tooLargeMessage } from '@/lib/mcp/truncate'
+import { requestOrigin } from '@/lib/request-host'
 
 // The "Rerun" MCP server: it lets an external AI agent (Claude Code and friends) shape a
 // Rerun account — agents, their prompt, their skills, their scheduled tasks, their
@@ -57,7 +59,10 @@ export function bearerToken(req: Request): string {
 export async function handleAccountMcp(req: Request, token: string, { importOnly = false }: { importOnly?: boolean } = {}): Promise<Response> {
     const key = await authenticateApiKey(token)
     if (!key || (importOnly && !isImportKey(key))) {
-        return new Response('Unauthorized', { status: 401 })
+        // The URL-borne door takes an import key or nothing: sending its clients off to an OAuth
+        // sign-in would only lead them into one this door cannot use.
+        const challenge: HeadersInit = importOnly ? {} : { 'WWW-Authenticate': resourceMetadataChallenge(requestOrigin(req.headers)) }
+        return new Response('Unauthorized', { status: 401, headers: challenge })
     }
 
     let rpc: { jsonrpc?: string; id?: unknown; method?: string; params?: Record<string, unknown> }

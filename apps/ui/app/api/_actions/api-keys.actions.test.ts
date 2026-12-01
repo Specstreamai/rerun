@@ -93,7 +93,7 @@ describe('createApiKeyAction', () => {
         expect(db.writes('api_keys')).toHaveLength(0)
     })
 
-    it('counts only the unrevoked keys of this workspace', async () => {
+    it('counts only the unrevoked lasting keys of this workspace, not one an OAuth client has yet to collect', async () => {
         const db = database(() => ({ count: 3 }))
 
         await createApiKeyAction('CI', READ_ONLY)
@@ -102,6 +102,7 @@ describe('createApiKeyAction', () => {
         expect(count.filter(call => call.method !== 'from' && call.method !== 'select').map(call => [call.method, ...call.args])).toEqual([
             ['eq', 'workspace_id', WORKSPACE_ID],
             ['is', 'revoked_at', null],
+            ['is', 'expires_at', null],
             ['in', 'scope', ['account', 'read_only', 'custom']],
         ])
     })
@@ -113,7 +114,7 @@ describe('createApiKeyAction', () => {
         if (!result.ok) throw new Error(result.error)
 
         const [write] = db.writes('api_keys')
-        expect(write.payload).toEqual({ workspace_id: WORKSPACE_ID, name: 'CI', key_prefix: result.key.slice(0, 12), key_hash: hashApiKey(result.key), created_by: 'me@acme.test', created_by_user_id: 'user-1', scope: 'read_only', tool_access: null })
+        expect(write.payload).toEqual({ id: expect.any(String), workspace_id: WORKSPACE_ID, name: 'CI', key_prefix: result.key.slice(0, 12), key_hash: hashApiKey(result.key), created_by: 'me@acme.test', created_by_user_id: 'user-1', scope: 'read_only', tool_access: null })
         expect(JSON.stringify(write.payload)).not.toContain(result.key)
     })
 

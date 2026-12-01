@@ -6,6 +6,8 @@ import { slugify } from '@/lib/slugify'
 import { isWhiteLabel, type Brand } from '@rerun/contracts'
 
 export const MCP_ACCOUNT_PATH = '/api/mcp/account'
+// Where an MCP client that signs in by OAuth sends the person to allow it (lib/mcp/oauth-server.ts).
+export const MCP_AUTHORIZE_PATH = '/auth/mcp'
 
 // The placeholder a command carries when no key is in hand: the connect panel is readable
 // before a key exists, and the user swaps this for their own.

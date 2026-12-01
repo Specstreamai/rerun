@@ -1,12 +1,11 @@
 'use client'
 
-import type { ApiKeyAccess } from '@/app/api/_actions/api-keys.actions'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { Loader2Icon } from '@/lib/icons'
-import { TOOL_GROUPS, TOOL_LEVELS, type ToolAccess, type ToolLevel } from '@/lib/mcp/key-access'
+import { TOOL_GROUPS, TOOL_LEVELS, type ApiKeyAccess, type ToolAccess, type ToolLevel } from '@/lib/mcp/key-access'
 import { cn } from '@/lib/utils'
 import { BorderBeam } from '@rerun/ui'
 import { ScrollFade } from '@rerun/ui/primitives'

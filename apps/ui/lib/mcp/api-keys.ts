@@ -4,9 +4,10 @@ import type { Database } from '@/app/api/database.types'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { shouldStamp } from '@/lib/server/stamp-memory'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { createHash, randomBytes } from 'node:crypto'
-import { parseToolAccess, type ToolAccess } from './key-access'
+import { AppError } from '@/lib/i18n/action-error'
+import { selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
+import { parseToolAccess, scopeOfAccess, type ApiKeyAccess, type ToolAccess } from './key-access'
 
 const KEY_PREFIX = 'rk_'
 const KEY_BYTES = 30
@@ -104,6 +105,74 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
         boundAgentId: data.bound_agent_id,
         toolAccess,
     }
+}
+
+export const MAX_ACTIVE_KEYS = 20
+export const MAX_KEY_NAME_LENGTH = 60
+
+// The scopes a member creates for good, from the dialog or an OAuth consent, and that count toward
+// MAX_ACTIVE_KEYS. Import keys live a day and stay off the count.
+const LASTING_SCOPES = ['account', 'read_only', 'custom']
+
+// A lasting key issued on behalf of `userId`, whom the caller has already checked is an admin of an
+// entitled workspace. `expiresAt` is for the key an OAuth consent hands over: it lives a few minutes
+// until the client exchanges its code, which makes it lasting. The full key exists here and in the
+// result, never again: the database only keeps its hash.
+export async function issueApiKey(input: {
+    workspaceId: number
+    userId: string | null
+    createdBy: string | null
+    name: string
+    access: ApiKeyAccess
+    expiresAt?: string
+}): Promise<{ key: string; keyId: string }> {
+    const name = input.name.trim()
+    if (!name) throw new AppError('keyNameRequired')
+    if (name.length > MAX_KEY_NAME_LENGTH) throw new AppError('nameTooLongDot', { max: MAX_KEY_NAME_LENGTH })
+    const scope = scopeOfAccess(input.access)
+    if (!scope) throw new AppError('keyNeedsAccess')
+
+    const supabase = createServiceRoleClient()
+    const { data: activeCount } = await selectCount(supabase, 'api_keys', {
+        workspace_id: input.workspaceId,
+        revoked_at: { isNull: true },
+        expires_at: { isNull: true },
+        scope: LASTING_SCOPES,
+    })
+    if ((activeCount ?? 0) >= MAX_ACTIVE_KEYS) throw new AppError('tooManyActiveKeys', { max: MAX_ACTIVE_KEYS })
+
+    const key = generateApiKey()
+    const keyId = randomUUID()
+    const { error } = await supabase
+        .from('api_keys')
+        .insert<Database['public']['Tables']['api_keys']['Insert']>({
+            id: keyId,
+            workspace_id: input.workspaceId,
+            name,
+            key_prefix: apiKeyPrefix(key),
+            key_hash: hashApiKey(key),
+            created_by: input.createdBy,
+            created_by_user_id: input.userId,
+            ...scope,
+            ...(input.expiresAt ? { expires_at: input.expiresAt } : {}),
+        })
+    if (error) throw new Error(error.message)
+    return { key, keyId }
+}
+
+// Makes the key an OAuth consent issued lasting, once: of two exchanges of the same code, only the
+// first finds it still pending.
+export async function settlePendingApiKey(keyId: string): Promise<boolean> {
+    const { data, error } = await createServiceRoleClient()
+        .from('api_keys')
+        .update<Database['public']['Tables']['api_keys']['Update']>({ expires_at: null })
+        .eq('id', keyId)
+        .not('expires_at', 'is', null)
+        .gt('expires_at', new Date().toISOString())
+        .is('revoked_at', null)
+        .select('id')
+    if (error) throw new Error(error.message)
+    return (data ?? []).length > 0
 }
 
 // Conditional on the key still being unbound, so of two create_agent racing on one import key

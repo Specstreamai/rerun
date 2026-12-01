@@ -9,13 +9,13 @@ import { appOriginOf } from '@/lib/app-origin'
 import { getBrand } from '@/lib/brand/server'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
-import { apiKeyPrefix, generateApiKey, hashApiKey } from '@/lib/mcp/api-keys'
+import { apiKeyPrefix, generateApiKey, hashApiKey, issueApiKey } from '@/lib/mcp/api-keys'
 import { mcpAccountUrl } from '@/lib/mcp/connect'
 import { IMPORT_KEY_TTL_MS } from '@/lib/mcp/import-scope'
-import { parseToolAccess, TOOL_GROUPS, type ToolAccess } from '@/lib/mcp/key-access'
+import type { ApiKeyAccess } from '@/lib/mcp/key-access'
 import { buildImportPrompt } from '@/lib/agent-import/prompt'
 import { importSource, isImportSourceId, type ImportSourceId } from '@/lib/agent-import/sources'
-import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { AppError, failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
@@ -26,19 +26,10 @@ import type { ActionResult } from './space.actions'
 
 const API_KEYS_ADMIN_ONLY = 'adminOnlyApiKeys' satisfies ErrorCode
 
-const MAX_ACTIVE_KEYS = 20
-const MAX_NAME_LENGTH = 60
-
 // key_hash stays out: nothing on the client has any use for it.
 const API_KEY_COLUMNS = ['id', 'name', 'key_prefix', 'created_by', 'last_used_at', 'created_at', 'expires_at', 'scope'] as const
 
-// The scopes a member creates from the dialog and that count toward MAX_ACTIVE_KEYS. Import keys
-// are made by the import flow, live a day and stay off the list.
-const LASTING_SCOPES = ['account', 'read_only', 'custom']
-
 export type ApiKeyType = 'read_only' | 'full' | 'custom' | 'import'
-
-export type ApiKeyAccess = { type: 'read_only' } | { type: 'full' } | { type: 'custom'; levels: ToolAccess }
 
 export type ApiKeyView = {
     id: string
@@ -55,17 +46,6 @@ function typeOfScope(scope: string): ApiKeyType {
     if (scope === 'custom') return 'custom'
     if (scope === 'agent_import') return 'import'
     return 'full'
-}
-
-// The row the access chosen in the dialog writes, or null when it cannot be honoured. Read again
-// here: the levels come from the client.
-function scopeOfAccess(access: ApiKeyAccess): Pick<Database['public']['Tables']['api_keys']['Insert'], 'scope' | 'tool_access'> | null {
-    if (access?.type === 'read_only') return { scope: 'read_only', tool_access: null }
-    if (access?.type === 'full') return { scope: 'account', tool_access: null }
-    if (access?.type !== 'custom') return null
-    const levels = parseToolAccess(access.levels)
-    if (!levels || TOOL_GROUPS.every(group => levels[group] === 'none')) return null
-    return { scope: 'custom', tool_access: levels }
 }
 
 // The key id comes from the client, so ownership is proven before anything is written: without
@@ -108,37 +88,19 @@ export async function listApiKeysAction(): Promise<ActionResult<{ keys: ApiKeyVi
     }
 }
 
-// The full key exists here and in the response, never again: the database only keeps its hash.
 export async function createApiKeyAction(rawName: string, access: ApiKeyAccess): Promise<ActionResult<{ key: string }>> {
     try {
         const ctx = await requireAdminContext(API_KEYS_ADMIN_ONLY)
         if (!isWorkspaceApiEntitled(ctx.workspace)) {
             return failure(isManagedWorkspace(ctx.workspace) ? 'managedWorkspacePaused' : 'apiNeedsSubscription')
         }
-
-        const name = rawName.trim()
-        if (!name) return failure('keyNameRequired')
-        if (name.length > MAX_NAME_LENGTH) return failure('nameTooLongDot', { max: MAX_NAME_LENGTH })
-        const scope = scopeOfAccess(access)
-        if (!scope) return failure('keyNeedsAccess')
-
-        const { data: activeCount } = await selectCount(ctx.supabase, 'api_keys', { workspace_id: ctx.workspace.id, revoked_at: { isNull: true }, scope: LASTING_SCOPES })
-        if ((activeCount ?? 0) >= MAX_ACTIVE_KEYS) {
-            return failure('tooManyActiveKeys', { max: MAX_ACTIVE_KEYS })
-        }
-
-        const key = generateApiKey()
-        const { error } = await ctx.supabase.from('api_keys').insert<Database['public']['Tables']['api_keys']['Insert']>({
-            workspace_id: ctx.workspace.id,
-            name,
-            key_prefix: apiKeyPrefix(key),
-            key_hash: hashApiKey(key),
-            created_by: (await brandSignature(ctx))?.name ?? accountLabel(ctx.authUser.email),
-            created_by_user_id: ctx.userId,
-            ...scope,
+        const { key } = await issueApiKey({
+            workspaceId: ctx.workspace.id,
+            userId: ctx.userId,
+            createdBy: (await brandSignature(ctx))?.name ?? accountLabel(ctx.authUser.email),
+            name: rawName,
+            access,
         })
-        if (error) return { ok: false, error: error.message }
-
         return { ok: true, key }
     } catch (err) {
         return failureOf(err, 'createKeyFailed')

@@ -2,7 +2,8 @@
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { useErrorText } from '@/hooks/useErrorText'
-import { createApiKeyAction, listApiKeysAction, revokeApiKeyAction, type ApiKeyAccess, type ApiKeyView } from '@/app/api/_actions/api-keys.actions'
+import { createApiKeyAction, listApiKeysAction, revokeApiKeyAction, type ApiKeyView } from '@/app/api/_actions/api-keys.actions'
+import type { ApiKeyAccess } from '@/lib/mcp/key-access'
 import { ApiKeyList } from '@/components/dialogs/ApiKeyList'
 import { CreatedApiKey } from '@/components/dialogs/CreatedApiKey'
 import { McpSnippets } from '@/components/dialogs/McpSnippets'

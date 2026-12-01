@@ -55,7 +55,11 @@ export async function mintDesktopAuthCode(userId: string, challenge: string): Pr
     return code
 }
 
-function challengeMatches(verifier: string, challenge: string): boolean {
+export function isPkceVerifier(value: unknown): value is string {
+    return typeof value === 'string' && VERIFIER_PATTERN.test(value)
+}
+
+export function challengeMatches(verifier: string, challenge: string): boolean {
     const expected = Buffer.from(challenge)
     const given = Buffer.from(pkceChallenge(verifier))
     return expected.length === given.length && timingSafeEqual(expected, given)
