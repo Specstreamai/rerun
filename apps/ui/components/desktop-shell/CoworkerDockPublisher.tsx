@@ -11,7 +11,7 @@ import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { foremanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { dockNotesOf } from '@/lib/desktop-shell/coworker-dock-notes'
-import { markInboxItemRead, openInboxItem } from '@/lib/notifications/open-inbox-item'
+import { markInboxItemRead, openForemanConversation, openInboxItem } from '@/lib/notifications/open-inbox-item'
 import { sidebarSections } from '@/lib/workspace-view'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
@@ -100,11 +100,19 @@ function Publisher() {
             const item = itemOf(noteId)
             if (item) markInboxItemRead(item)
         })
+        // The conversation a coworker's card of the dock showed, as a note of the inbox opens its own.
+        const stopOpenChat = dock.onOpenChat?.((agentId, sessionId) => {
+            if (agentId === COWORKER_DOCK_FOREMAN_ID) return openForemanConversation(sessionId)
+            const board = useBoardStore.getState()
+            board.focusAgentOnBoard(agentId, 'chat')
+            board.setPendingOpenSession({ agentId, sessionId, runId: null })
+        })
         return () => {
             stopOpen()
             stopCreate()
             stopOpenNote?.()
             stopMarkRead?.()
+            stopOpenChat?.()
         }
     }, [])
 

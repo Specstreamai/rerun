@@ -52,6 +52,7 @@ export const IPC = {
     coworkerDockMarkRead: 'rerun-shell:coworker-dock:mark-read',
     coworkerDockSetRegions: 'rerun-shell:coworker-dock:set-regions',
     coworkerDockSetFocusable: 'rerun-shell:coworker-dock:set-focusable',
+    coworkerDockOpenChat: 'rerun-shell:coworker-dock:open-chat',
 } as const
 
 export const IPC_EVENTS = {
@@ -71,6 +72,7 @@ export const IPC_EVENTS = {
     coworkerDockCreate: 'rerun-shell:event:coworker-dock-create',
     coworkerDockOpenNote: 'rerun-shell:event:coworker-dock-open-note',
     coworkerDockMarkRead: 'rerun-shell:event:coworker-dock-mark-read',
+    coworkerDockOpenChat: 'rerun-shell:event:coworker-dock-open-chat',
 } as const
 
 export type AppBootstrap = {

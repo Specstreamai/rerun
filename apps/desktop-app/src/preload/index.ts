@@ -124,6 +124,8 @@ if (bootstrap?.audience === 'app') {
                     Array.isArray(rects) ? rects.map((rect) => ({ x: Number(rect.x), y: Number(rect.y), width: Number(rect.width), height: Number(rect.height) })) : [],
                 ),
             setFocusable: (focusable) => void ipcRenderer.invoke(IPC.coworkerDockSetFocusable, focusable === true),
+            onOpenChat: (callback) => subscribe<{ agentId: string; sessionId: string }>(IPC_EVENTS.coworkerDockOpenChat, ({ agentId, sessionId }) => callback(agentId, sessionId)),
+            openChat: (agentId, sessionId) => void ipcRenderer.invoke(IPC.coworkerDockOpenChat, String(agentId), String(sessionId)),
         },
         remoteComputer: {
             getState: () => ipcRenderer.invoke(IPC.remoteComputerGetState) as Promise<DesktopRemoteComputerState>,

@@ -14,7 +14,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -342,6 +342,12 @@ export type DesktopShellApi = {
         setInteractiveRegions?(interactive: boolean, rects: CoworkerDockRect[]): void
         // While the card is open the window takes the keys, for its fields, without bringing the app forward.
         setFocusable?(focusable: boolean): void
+        // `coworkerDockChat` capability, from here to the end.
+        // Main window: "Open in Rerun" on the conversation a coworker's card shows, the shell already
+        // brought the window up. `agentId` is the entry of the rail, `chief-of-staff` for the Chief of Staff.
+        onOpenChat?(callback: (agentId: string, sessionId: string) => void): Unsubscribe
+        // Dock window.
+        openChat?(agentId: string, sessionId: string): void
     }
     // Only with the `remoteComputer` capability.
     remoteComputer?: {

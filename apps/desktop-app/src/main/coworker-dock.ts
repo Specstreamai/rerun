@@ -342,6 +342,10 @@ export const coworkerDockHandlers = {
         if (!fromDock(event) || typeof noteId !== 'string' || !noteId) return
         toMainWindow(IPC_EVENTS.coworkerDockOpenNote, noteId.slice(0, 200))
     },
+    openChat: (event: IpcMainInvokeEvent, agentId: unknown, sessionId: unknown) => {
+        if (!fromDock(event) || typeof agentId !== 'string' || !agentId || typeof sessionId !== 'string' || !sessionId) return
+        toMainWindow(IPC_EVENTS.coworkerDockOpenChat, { agentId: agentId.slice(0, 100), sessionId: sessionId.slice(0, 100) })
+    },
     // The main window stays where it is: only its inbox changes.
     markRead: (event: IpcMainInvokeEvent, noteId: unknown) => {
         if (!fromDock(event) || typeof noteId !== 'string' || !noteId) return
