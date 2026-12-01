@@ -502,8 +502,9 @@
             "title": "您的方案",
             "perWorkspace": "每個工作區",
             "perMonth": "／月",
-            "save": "折扣 {percent}",
-            "line": "{count, plural, other {# 個工作區}} × {price}",
+            "save": "優惠 <percent></percent>",
+            "saved": "每月省下 <amount></amount>",
+            "line": "{count, plural, other {<n></n> 個工作區}} × <price></price>",
             "total": "每月總計",
             "terms": "以美元按月計費，不含稅。首月費用今天扣款，可隨時取消。",
             "included": {

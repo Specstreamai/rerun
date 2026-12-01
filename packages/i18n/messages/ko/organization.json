@@ -502,8 +502,9 @@
             "title": "내 요금제",
             "perWorkspace": "워크스페이스당",
             "perMonth": "/ 월",
-            "save": "{percent} 할인",
-            "line": "워크스페이스 {count, plural, other {#개}} × {price}",
+            "save": "<percent></percent> 할인",
+            "saved": "매월 <amount></amount> 절약",
+            "line": "워크스페이스 {count, plural, other {<n></n>개}} × <price></price>",
             "total": "월 합계",
             "terms": "미국 달러로 매월 청구되며 세금은 별도입니다. 첫 달 요금은 오늘 청구되며 언제든지 취소할 수 있습니다.",
             "included": {

@@ -553,8 +553,9 @@
             "title": "Your plan",
             "perWorkspace": "Per workspace",
             "perMonth": "/ month",
-            "save": "{percent} off",
-            "line": "{count, plural, one {# workspace} other {# workspaces}} × {price}",
+            "save": "<percent></percent> off",
+            "saved": "You save <amount></amount> a month",
+            "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
             "total": "Total per month",
             "terms": "Billed monthly in US dollars, taxes excluded. First month charged today, cancel anytime.",
             "included": {

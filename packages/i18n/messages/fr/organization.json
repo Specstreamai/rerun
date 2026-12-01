@@ -502,8 +502,9 @@
             "title": "Votre offre",
             "perWorkspace": "Par workspace",
             "perMonth": "/ mois",
-            "save": "{percent} de réduction",
-            "line": "{count, plural, one {# workspace} other {# workspaces}} × {price}",
+            "save": "<percent></percent> de réduction",
+            "saved": "Vous économisez <amount></amount> par mois",
+            "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
             "total": "Total par mois",
             "terms": "Facturé chaque mois en dollars américains, hors taxes. Premier mois débité aujourd’hui, résiliable à tout moment.",
             "included": {

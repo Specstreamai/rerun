@@ -502,8 +502,9 @@
             "title": "Dein Tarif",
             "perWorkspace": "Pro Workspace",
             "perMonth": "/ Monat",
-            "save": "{percent} Rabatt",
-            "line": "{count, plural, one {# Workspace} other {# Workspaces}} × {price}",
+            "save": "<percent></percent> Rabatt",
+            "saved": "Du sparst <amount></amount> im Monat",
+            "line": "{count, plural, one {<n></n> Workspace} other {<n></n> Workspaces}} × <price></price>",
             "total": "Gesamt pro Monat",
             "terms": "Monatliche Abrechnung in US-Dollar, zzgl. Steuern. Der erste Monat wird heute berechnet, jederzeit kündbar.",
             "included": {

@@ -8,7 +8,13 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn(), replace: vi.fn() }), usePathname: () => '/organization', useSearchParams: () => new URLSearchParams() }))
 
 // NumberFlow draws in a custom element happy-dom cannot run: the figure alone is enough here.
-vi.mock('@number-flow/react', () => ({ default: ({ value }: { value: number }) => <span>{value}</span> }))
+vi.mock('@number-flow/react', () => ({ default: ({ value, format, locales }: { value: number; format?: Intl.NumberFormatOptions; locales?: string }) => <span>{new Intl.NumberFormat(locales, format).format(value)}</span> }))
+
+// Pinned, so the quote shows with or without Rerun Cloud's folder.
+vi.mock('@rerun/cloud/testimonials', () => ({
+    WHITE_LABEL_TESTIMONIAL: { id: 'agency', quote: 'Our clients think we built it.', author: 'Ada Lane', role: 'Founder', company: 'Lane Studio' },
+    testimonialCopy: (testimonial: { quote: string; role: string }) => testimonial,
+}))
 
 const actions = vi.hoisted(() => ({ checkOrganizationSlugAction: vi.fn(), startOrganizationAction: vi.fn(), readOrganizationCheckoutAction: vi.fn() }))
 vi.mock('@/ee/actions/organization-billing.actions', () => actions)
@@ -77,6 +83,19 @@ describe('the white label sign-up', () => {
         expect(slider().getAttribute('aria-valuetext')).toBe('9 workspaces')
         for (let press = 0; press < 3; press++) await act(async () => slider().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })))
         expect(slider().getAttribute('aria-valuetext')).toBe('6 workspaces')
+    })
+
+    it('shows the agency its own brand on the price, and what it saves', async () => {
+        vi.useFakeTimers()
+        await start().rendered
+        expect(text()).toContain('nordlys-studio.rerun.work')
+        expect(text()).toContain('You save $50 a month')
+        expect(text()).toContain('Our clients think we built it.')
+        expect(text()).toContain('Founder · Lane Studio')
+        await act(async () => type(input('white-label-name'), 'Atelier Bleu'))
+        expect(text()).toContain('atelier-bleu.rerun.work')
+        await act(async () => stop(5)!.click())
+        expect(text()).not.toContain('You save')
     })
 
     it('makes the address from the name, checks it, and pays only once everything is right', async () => {

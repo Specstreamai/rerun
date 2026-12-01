@@ -502,8 +502,9 @@
             "title": "התוכנית שלך",
             "perWorkspace": "לכל סביבת עבודה",
             "perMonth": "/ חודש",
-            "save": "{percent} הנחה",
-            "line": "{count, plural, one {# סביבת עבודה} two {# סביבות עבודה} other {# סביבות עבודה}} × {price}",
+            "save": "<percent></percent> הנחה",
+            "saved": "חוסכים <amount></amount> בחודש",
+            "line": "{count, plural, one {<n></n> סביבת עבודה} two {<n></n> סביבות עבודה} other {<n></n> סביבות עבודה}} × <price></price>",
             "total": "סך הכול לחודש",
             "terms": "חיוב חודשי בדולר אמריקאי, לא כולל מסים. החודש הראשון מחויב היום, אפשר לבטל בכל עת.",
             "included": {

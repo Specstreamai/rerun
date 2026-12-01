@@ -4,6 +4,9 @@ export type Testimonial = { id: string; quote: string; author: string; role: str
 // No customer quote ships with the open source build: the billing dialog shows none.
 export const TESTIMONIALS: readonly Testimonial[] = []
 
+// The white label sign-up quotes no agency either.
+export const WHITE_LABEL_TESTIMONIAL: Testimonial | null = null
+
 // Shown with the quotes only.
 export const USER_COUNT = 0
 

@@ -502,8 +502,9 @@
             "title": "خطتك",
             "perWorkspace": "لكل مساحة عمل",
             "perMonth": "/ شهر",
-            "save": "خصم {percent}",
-            "line": "{count, plural, zero {لا مساحات عمل} one {مساحة عمل واحدة} two {مساحتا عمل} few {# مساحات عمل} many {# مساحة عمل} other {# مساحة عمل}} × {price}",
+            "save": "خصم <percent></percent>",
+            "saved": "توفّر <amount></amount> شهريًا",
+            "line": "{count, plural, zero {<n></n> مساحة عمل} one {<n></n> مساحة عمل} two {<n></n> مساحة عمل} few {<n></n> مساحات عمل} many {<n></n> مساحة عمل} other {<n></n> مساحة عمل}} × <price></price>",
             "total": "الإجمالي شهريًا",
             "terms": "تتم الفوترة شهريًا بالدولار الأمريكي، دون احتساب الضرائب. يُخصم الشهر الأول اليوم، ويمكنك الإلغاء في أي وقت.",
             "included": {

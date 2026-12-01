@@ -1,10 +1,10 @@
 'use client'
 
-import { formatAmount, PLAN_CURRENCY, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import NumberFlow from '@number-flow/react'
+import { AMOUNT_LOCALE, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
 import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
-import { formatNumber } from '@rerun/i18n/format'
 import { Logo } from '@rerun/ui/logo'
-import { ScrollFade, Spinner, useScrollFade } from '@rerun/ui/primitives'
+import { Badge, Spinner, useScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
@@ -15,13 +15,16 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { OnboardingPanel } from '@/components/onboarding/panels/OnboardingPanel'
+import { CountFlow, UsdFlow } from '@/ee/components/dialogs/billing/parts'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { suggestSlug } from '@/ee/lib/organizations/slugs'
 import type { SlugAvailability } from '@/ee/services/organization-signup.service'
 import { useErrorText } from '@/hooks/useErrorText'
-import { CheckIcon, GlobeIcon, InfoIcon, LayoutGridIcon, UsersIcon, WalletIcon, XIcon } from '@/lib/icons'
+import { CheckIcon, InfoIcon, XIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
+import { WHITE_LABEL_TESTIMONIAL, testimonialCopy } from '@rerun/cloud/testimonials'
 
 import type { ConsoleResult } from '../types'
 import { WorkspacesPicker } from './WorkspacesPicker'
@@ -62,6 +65,8 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
     const startingNow = useRef(false)
     const slugCheck = useSlugCheck(slug, onCheckSlug)
 
+    const shownSlug = slug || suggestSlug(t('namePlaceholder'))
+    const brand = { name: name.trim(), address: rootDomain ? `${shownSlug}.${rootDomain}` : shownSlug }
     const nameValid = isOrganizationName(name)
     const ready = nameValid && slugCheck === 'available' && accepted
     const reason = !nameValid ? t('missing.name') : slugCheck !== 'available' ? t('missing.slug') : !accepted ? t('missing.terms') : undefined
@@ -102,8 +107,8 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                     </TooltipDisabledReason>
                 </div>
             </header>
-            <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <FadeScroller>
+            <main className="flex min-h-0 flex-1">
+                <FadeScroller className="min-w-0 flex-1">
                     <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-8 sm:py-14">
                         <form id={FORM_ID} onSubmit={submit} className="space-y-6">
                             <div className="space-y-2">
@@ -130,8 +135,9 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                                 }}
                             />
                             <WorkspacesField workspaces={workspaces} onChange={setWorkspaces} />
-                            <div className="lg:hidden">
-                                <Summary workspaces={workspaces} />
+                            <div className="space-y-8 lg:hidden">
+                                <Summary workspaces={workspaces} brand={brand} />
+                                <AgencyQuote />
                             </div>
                             <TermsField accepted={accepted} onChange={setAccepted} />
                             {error && <p className="text-sm text-destructive">{error}</p>}
@@ -151,11 +157,14 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                         )}
                     </div>
                 </FadeScroller>
-                <ScrollFade className="hidden min-h-0 bg-muted/60 lg:block">
-                    <div className="mx-auto w-full max-w-md px-8 py-14">
-                        <Summary workspaces={workspaces} />
-                    </div>
-                </ScrollFade>
+                <OnboardingPanel>
+                    <FadeScroller className="relative h-full">
+                        <div className="my-auto flex w-full flex-col items-center gap-8 px-8 py-10">
+                            <Summary workspaces={workspaces} brand={brand} />
+                            <AgencyQuote />
+                        </div>
+                    </FadeScroller>
+                </OnboardingPanel>
             </main>
         </div>
     )
@@ -251,52 +260,103 @@ function TermsLink({ href, children }: { href: string; children: ReactNode }) {
     )
 }
 
-const INCLUDED = [
-    { id: 'brand', icon: GlobeIcon },
-    { id: 'clients', icon: LayoutGridIcon },
-    { id: 'team', icon: UsersIcon },
-    { id: 'credit', icon: WalletIcon },
-] as const
+const INCLUDED = ['brand', 'clients', 'team', 'credit'] as const
 
-// What the count costs, every workspace at the price the total reaches.
-export function Summary({ workspaces }: { workspaces: number }) {
-    const t = useTranslations('organization.start.summary')
-    const locale = useLocale()
+const BASE_CENTS = WHITE_LABEL_TIERS[0]!.cents
+
+type BrandPreview = { name: string; address: string }
+
+// What the count costs, every workspace at the price the total reaches, under the agency's own brand
+// as it is typed.
+function Summary({ workspaces, brand }: { workspaces: number; brand: BrandPreview }) {
+    const t = useTranslations('organization.start')
     const workspaceCents = whiteLabelWorkspaceCents(workspaces)
     const totalCents = whiteLabelMonthlyCents(workspaces)
-    const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
-    const saving = Math.round((1 - workspaceCents / WHITE_LABEL_TIERS[0]!.cents) * 100)
+    const savedCents = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * (BASE_CENTS - workspaceCents)
+    const saving = 1 - workspaceCents / BASE_CENTS
+    const shownName = brand.name || t('namePlaceholder')
     return (
-        <section aria-label={t('title')} className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-6">
-            <div className="space-y-1">
-                <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t('perWorkspace')}</p>
-                    {saving > 0 && <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{t('save', { percent: formatNumber(saving / 100, locale, { style: 'percent' }) })}</span>}
+        <section aria-label={t('summary.title')} className="w-full max-w-md overflow-hidden rounded-2xl bg-card ring-1 ring-border lg:shadow-2xl">
+            <div className="flex items-center gap-3 border-b border-border p-5 sm:px-6">
+                <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-base font-semibold text-brand-ink">
+                    {shownName.charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0">
+                    <p className={cn('truncate font-medium', !brand.name && 'text-muted-foreground')}>{shownName}</p>
+                    <p className="truncate text-xs text-muted-foreground">{brand.address}</p>
                 </div>
-                <p className="flex items-baseline gap-1.5">
-                    <span className="text-4xl font-medium tracking-tight tabular-nums">{money(workspaceCents)}</span>
-                    <span className="text-sm text-muted-foreground">{t('perMonth')}</span>
-                </p>
             </div>
-            <dl className="space-y-2 border-t border-border pt-4 text-sm">
-                <div className="flex items-center justify-between gap-3">
-                    <dt className="text-muted-foreground">{t('line', { count: workspaces, price: money(workspaceCents) })}</dt>
-                    <dd className="font-medium tabular-nums">{money(totalCents)}</dd>
+            <div className="space-y-5 p-5 sm:p-6">
+                <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-3">
+                        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t('summary.perWorkspace')}</p>
+                        {saving > 0 && (
+                            <Badge size="sm" tone="green">
+                                {t.rich('summary.save', { percent: () => <NumberFlow value={saving} format={{ style: 'percent', maximumFractionDigits: 0 }} locales={AMOUNT_LOCALE} /> })}
+                            </Badge>
+                        )}
+                    </div>
+                    <p className="flex items-baseline gap-1.5">
+                        <span className="text-5xl font-medium tracking-tight tabular-nums">
+                            <UsdFlow cents={workspaceCents} />
+                        </span>
+                        <span className="text-sm text-muted-foreground">{t('summary.perMonth')}</span>
+                    </p>
+                    {savedCents > 0 && <p className="text-sm text-brand-text">{t.rich('summary.saved', { amount: () => <UsdFlow cents={savedCents} /> })}</p>}
                 </div>
-                <div className="flex items-center justify-between gap-3">
-                    <dt className="font-medium">{t('total')}</dt>
-                    <dd className="text-lg font-medium tabular-nums">{money(totalCents)}</dd>
-                </div>
-            </dl>
-            <p className="text-xs text-muted-foreground text-pretty">{t('terms')}</p>
-            <ul className="space-y-3 border-t border-border pt-4">
-                {INCLUDED.map(({ id, icon: Icon }) => (
-                    <li key={id} className="flex items-start gap-3 text-sm">
-                        <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                        <span>{t(`included.${id}`)}</span>
-                    </li>
-                ))}
-            </ul>
+                <dl className="space-y-2 border-t border-border pt-4 text-sm">
+                    <div className="flex items-center justify-between gap-3">
+                        <dt className="text-muted-foreground">{t.rich('summary.line', { count: workspaces, n: () => <CountFlow value={workspaces} />, price: () => <UsdFlow cents={workspaceCents} /> })}</dt>
+                        <dd className="font-medium tabular-nums">
+                            <UsdFlow cents={totalCents} />
+                        </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                        <dt className="font-medium">{t('summary.total')}</dt>
+                        <dd className="text-xl font-medium tabular-nums">
+                            <UsdFlow cents={totalCents} />
+                        </dd>
+                    </div>
+                </dl>
+                <ul className="space-y-2.5 border-t border-border pt-4">
+                    {INCLUDED.map(id => (
+                        <li key={id} className="flex items-start gap-3 text-sm">
+                            <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-text" />
+                            <span>{t(`summary.included.${id}`)}</span>
+                        </li>
+                    ))}
+                </ul>
+                <p className="text-xs text-muted-foreground text-pretty">{t('summary.terms')}</p>
+            </div>
         </section>
+    )
+}
+
+// An agency that already resells, quoted under the price. A build without quotes shows nothing.
+function AgencyQuote() {
+    const t = useTranslations('billing.parts')
+    const locale = useLocale()
+    if (!WHITE_LABEL_TESTIMONIAL) return null
+    const testimonial = WHITE_LABEL_TESTIMONIAL
+    const copy = testimonialCopy(testimonial, locale)
+    return (
+        <figure className="flex w-full max-w-md flex-col gap-4">
+            <blockquote dir="auto" className="text-lg leading-snug font-medium tracking-tight text-pretty">
+                {t('quoted', { quote: copy.quote })}
+            </blockquote>
+            <figcaption className="flex items-center gap-3">
+                <ExpertAvatar initials={initialsFromName(testimonial.author)} src={testimonial.avatar} alt={testimonial.author} rounded="rounded-full" className="size-9 shrink-0 text-[11px]" />
+                <span className="min-w-0">
+                    <span className="block text-sm font-medium">{testimonial.author}</span>
+                    <span className="block truncate text-xs text-muted-foreground">
+                        {copy.role} · {testimonial.company}
+                    </span>
+                </span>
+                {testimonial.companyLogo && (
+                    // eslint-disable-next-line @next/next/no-img-element -- a company mark bundled with the testimonial
+                    <img src={testimonial.companyLogo} alt="" className="ms-auto size-6 object-contain" />
+                )}
+            </figcaption>
+        </figure>
     )
 }

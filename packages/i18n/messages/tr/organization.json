@@ -502,8 +502,9 @@
             "title": "Planınız",
             "perWorkspace": "Çalışma alanı başına",
             "perMonth": "/ ay",
-            "save": "{percent} indirim",
-            "line": "{count, plural, one {# çalışma alanı} other {# çalışma alanı}} × {price}",
+            "save": "<percent></percent> indirim",
+            "saved": "Ayda <amount></amount> tasarruf edersin",
+            "line": "{count, plural, one {<n></n> çalışma alanı} other {<n></n> çalışma alanı}} × <price></price>",
             "total": "Aylık toplam",
             "terms": "ABD doları cinsinden aylık faturalandırılır, vergiler hariç. İlk ay bugün tahsil edilir, istediğin zaman iptal et.",
             "included": {

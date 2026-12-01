@@ -502,8 +502,9 @@
             "title": "Tu plan",
             "perWorkspace": "Por workspace",
             "perMonth": "/ mes",
-            "save": "{percent} de descuento",
-            "line": "{count, plural, one {# workspace} other {# workspaces}} × {price}",
+            "save": "<percent></percent> de descuento",
+            "saved": "Ahorras <amount></amount> al mes",
+            "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
             "total": "Total al mes",
             "terms": "Facturado mensualmente en dólares estadounidenses, impuestos no incluidos. El primer mes se cobra hoy, cancela cuando quieras.",
             "included": {
