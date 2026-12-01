@@ -2,7 +2,7 @@
 
 import type { VaultItemSummary } from '@rerun/contracts'
 
-import { addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultMcpInput, type AddVaultSecretInput, type AddVaultServiceInput, type VaultAddResult, type VaultCatalogApp } from '@/app/api/_services/vault-install.service'
+import { addTestedVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultMcpInput, type AddVaultSecretInput, type AddVaultServiceInput, type VaultAddResult, type VaultCatalogApp } from '@/app/api/_services/vault-install.service'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts, type VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
 import { isAppSlug } from '@/lib/apps/types'
@@ -22,6 +22,7 @@ import {
     type VaultListing,
 } from '@/app/api/_services/vault.service'
 import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
+import type { ConnectionTest } from '@/lib/services/connection-test'
 
 type Result<T> = { ok: true; result: T } | ActionFailure
 
@@ -103,8 +104,8 @@ export async function addVaultSecretAction(input: AddVaultSecretInput): Promise<
     return attempt(() => addVaultSecret(input))
 }
 
-export async function addVaultMcpAction(input: AddVaultMcpInput): Promise<Result<VaultItemSummary>> {
-    return attempt(() => addVaultMcp(input))
+export async function addVaultMcpAction(input: AddVaultMcpInput): Promise<Result<{ item: VaultItemSummary; test: ConnectionTest | null }>> {
+    return attempt(() => addTestedVaultMcp(input))
 }
 
 export async function vaultPaidAccountsAction(): Promise<Result<VaultPaidAccount[]>> {

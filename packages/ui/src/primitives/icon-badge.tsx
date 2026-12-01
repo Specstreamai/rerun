@@ -5,7 +5,7 @@ import type { LucideIcon } from '../icons'
 
 type IconBadgeProps = {
     /** Anneau coloré du BorderBeam. */
-    tone?: 'brand' | 'white' | 'neutral' | 'green' | 'red'
+    tone?: 'brand' | 'white' | 'neutral' | 'green' | 'red' | 'yellow'
     /** Icône centrée (optionnelle — absente pour un état loading). */
     icon?: LucideIcon
     /** Fait tourner l'anneau (loading). Défaut false (statique). */

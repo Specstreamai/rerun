@@ -1,5 +1,6 @@
 'use client'
 
+import { BorderBeam } from '@rerun/ui'
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { CredentialGuide, CredentialHint } from '@/components/services/CredentialGuide'
@@ -49,11 +50,14 @@ type ServiceFieldsProps = {
     inputs: InputDef[]
     values: Record<string, string>
     onChange: (key: string, value: string) => void
+    // The secret fields a failed connection test points at light up.
+    faulty?: 'secret' | null
+    readOnly?: boolean
 }
 
 // Presentational credential inputs shared by the inline ServiceConfigForm (chat + Services tab).
 // Renders a select or input per field based on its type.
-export function ServiceFields({ inputs, values, onChange }: ServiceFieldsProps) {
+export function ServiceFields({ inputs, values, onChange, faulty, readOnly }: ServiceFieldsProps) {
     const t = useTranslations('services.fields')
     return (
         <div className="space-y-2.5">
@@ -79,14 +83,18 @@ export function ServiceFields({ inputs, values, onChange }: ServiceFieldsProps) 
                     ) : field.multiline ? (
                         <MultilineField field={field} value={values[field.key] ?? ''} onChange={v => onChange(field.key, v)} />
                     ) : (
-                        <Input
-                            type={field.secret || field.type === 'password' ? 'password' : field.type === 'url' ? 'url' : 'text'}
-                            value={values[field.key] ?? ''}
-                            placeholder={field.placeholder}
-                            autoComplete="off"
-                            className="h-8 text-sm"
-                            onChange={e => onChange(field.key, e.target.value)}
-                        />
+                        <div className="relative rounded-lg">
+                            <Input
+                                type={field.secret || field.type === 'password' ? 'password' : field.type === 'url' ? 'url' : 'text'}
+                                value={values[field.key] ?? ''}
+                                placeholder={field.placeholder}
+                                autoComplete="off"
+                                readOnly={readOnly}
+                                className="h-8 text-sm"
+                                onChange={e => onChange(field.key, e.target.value)}
+                            />
+                            {faulty === 'secret' && field.secret && <BorderBeam pattern="arcs" tone="red" width={1} outset={1} />}
+                        </div>
                     )}
                     {field.help && <CredentialHint help={field.help} />}
                     {field.guide && <CredentialGuide label={field.label} guide={field.guide} />}

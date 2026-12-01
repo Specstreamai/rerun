@@ -98,6 +98,64 @@
         "noTarget": "이 서비스는 로그인이 필요하지만 연결 대상을 반환하지 않았어요.",
         "missingFields": "아직 입력하지 않은 필수 항목이 있어요."
     },
+    "connectionTest": {
+        "title": {
+            "testing": "테스트 중",
+            "success": "통과",
+            "danger": "실패",
+            "warning": "응답 없음"
+        },
+        "step": {
+            "key": "키",
+            "server": "서버",
+            "tools": "도구"
+        },
+        "running": {
+            "key": "키 확인 중…",
+            "server": "서버 연결 중…",
+            "tools": "도구 목록 가져오는 중…"
+        },
+        "value": {
+            "key": "전체 키"
+        },
+        "problem": {
+            "masked": {
+                "title": "가려진 키 같아요.",
+                "detail": "{name}에서 전체 키를 복사하세요."
+            },
+            "rejected": {
+                "title": "{name}에서 이 키를 거부했어요.",
+                "detail": "올바른 키를 복사했는지 확인하세요."
+            },
+            "forbidden": {
+                "title": "권한 부족.",
+                "detail": "이 키로는 {name} 계정을 읽을 수 없어요."
+            },
+            "unreachable": {
+                "title": "서버에 연결할 수 없음.",
+                "detail": "{host}에서 응답이 없어요."
+            },
+            "outage": {
+                "title": "{name}에서 응답이 없어요.",
+                "detail": "키는 저장해 두었어요. 1분 뒤 다시 시도하세요."
+            },
+            "failed": {
+                "title": "{name} 테스트에 실패했어요.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "연결 테스트를 통과했어요.",
+        "connected": "{name} 연결됨",
+        "tools": "{count, plural, other {도구 #개}}",
+        "badge": {
+            "testing": "테스트 중",
+            "connected": "연결됨",
+            "notTested": "테스트 안 됨",
+            "notConnected": "연결 안 됨"
+        },
+        "close": "닫기",
+        "tryAgain": "다시 시도"
+    },
     "fields": {
         "selectPlaceholder": "선택…",
         "chooseFile": "또는 파일 선택",

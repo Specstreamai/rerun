@@ -9,6 +9,7 @@ import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
 import type { VaultListing } from '@/app/api/_services/vault.service'
 import type { AppSlug } from '@/lib/apps/types'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
+import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceSetupDriverProvider } from '@/components/services/service-setup-driver'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
@@ -21,7 +22,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { ChevronRightIcon, SearchIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { Segmented } from '@/components/ui/segmented'
-import { vaultSetupDriver } from './vault-setup-driver'
+import { vaultSetupDriver, type VaultSetupState } from './vault-setup-driver'
 import { VaultAddMcp, VaultAddSecret } from './VaultAddOther'
 
 export type VaultAddKind = 'app' | 'mcp' | 'secret'
@@ -140,12 +141,18 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
 function VaultAppSetup({ app, listing, onBack, onAdded }: { app: VaultCatalogApp; listing: VaultListing; onBack: () => void; onAdded: (itemId: string) => Promise<void> }) {
     // One driver for the life of the form: it carries the entry the first submit created, which the
     // form then reports as the key it installed.
-    const driver = useMemo(() => vaultSetupDriver({ itemId: null, agentIds: [], onItem: () => {} }, app.name), [app.name])
+    const setup = useMemo<VaultSetupState>(() => ({ itemId: null, agentIds: [], onItem: () => {} }), [])
+    const driver = useMemo(() => vaultSetupDriver(setup, app.name), [setup, app.name])
     const sameApp = listing.entries.filter(entry => entry.slug === app.slug).length
+    const [test, setTest] = useState<ConnectionTestState | null>(null)
+    // An entry the form already stored (kept through an outage) opens on the way back, so it is never added twice.
+    const back = () => (setup.itemId ? void onAdded(setup.itemId) : onBack())
 
     return (
         <div className="flex h-full flex-col">
-            <PanelEditorHeader title={sameApp > 0 && app.multiInstance ? `${app.name} ${sameApp + 1}` : app.name} onBack={onBack} />
+            <PanelEditorHeader title={sameApp > 0 && app.multiInstance ? `${app.name} ${sameApp + 1}` : app.name} onBack={back}>
+                {test && <ConnectionTestBadge state={test} />}
+            </PanelEditorHeader>
             <PanelScroller className="p-4">
                 <ServiceSetupDriverProvider value={driver}>
                     <ServiceConfigForm
@@ -154,6 +161,7 @@ function VaultAppSetup({ app, listing, onBack, onAdded }: { app: VaultCatalogApp
                         slug={app.slug}
                         name={app.name}
                         authMethods={app.authMethods}
+                        onTestChange={setTest}
                         onInstalled={key => void onAdded(key)}
                     />
                 </ServiceSetupDriverProvider>

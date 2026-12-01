@@ -98,6 +98,64 @@
         "noTarget": "Ce service demande une connexion mais n’a renvoyé aucune cible de connexion.",
         "missingFields": "Certains champs obligatoires manquent encore."
     },
+    "connectionTest": {
+        "title": {
+            "testing": "Test en cours",
+            "success": "Réussi",
+            "danger": "Échec",
+            "warning": "Pas de réponse"
+        },
+        "step": {
+            "key": "Clé",
+            "server": "Serveur",
+            "tools": "Outils"
+        },
+        "running": {
+            "key": "Vérification de la clé…",
+            "server": "Connexion au serveur…",
+            "tools": "Liste des outils…"
+        },
+        "value": {
+            "key": "Clé complète"
+        },
+        "problem": {
+            "masked": {
+                "title": "Cette clé semble masquée.",
+                "detail": "Copiez la clé complète depuis {name}."
+            },
+            "rejected": {
+                "title": "{name} a refusé cette clé.",
+                "detail": "Vérifiez que vous avez copié la bonne."
+            },
+            "forbidden": {
+                "title": "Permission manquante.",
+                "detail": "Cette clé ne peut pas lire votre compte {name}."
+            },
+            "unreachable": {
+                "title": "Serveur injoignable.",
+                "detail": "Rien ne répond à l’adresse {host}."
+            },
+            "outage": {
+                "title": "{name} ne répond pas.",
+                "detail": "Clé conservée. Réessayez dans une minute."
+            },
+            "failed": {
+                "title": "{name} n’a pas réussi le test.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Test de connexion réussi.",
+        "connected": "{name} est connecté",
+        "tools": "{count, plural, one {# outil} other {# outils}}",
+        "badge": {
+            "testing": "Test en cours",
+            "connected": "Connecté",
+            "notTested": "Non testé",
+            "notConnected": "Non connecté"
+        },
+        "close": "Fermer",
+        "tryAgain": "Réessayer"
+    },
     "fields": {
         "selectPlaceholder": "Sélectionner…",
         "chooseFile": "ou choisir le fichier",

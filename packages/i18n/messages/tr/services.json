@@ -98,6 +98,64 @@
         "noTarget": "Bu servis oturum açmayı gerektiriyor ama bağlantı hedefi döndürmedi.",
         "missingFields": "Bazı zorunlu alanlar hâlâ eksik."
     },
+    "connectionTest": {
+        "title": {
+            "testing": "Test ediliyor",
+            "success": "Başarılı",
+            "danger": "Başarısız",
+            "warning": "Yanıt yok"
+        },
+        "step": {
+            "key": "Anahtar",
+            "server": "Sunucu",
+            "tools": "Araçlar"
+        },
+        "running": {
+            "key": "Anahtar kontrol ediliyor…",
+            "server": "Sunucuya bağlanılıyor…",
+            "tools": "Araçlar listeleniyor…"
+        },
+        "value": {
+            "key": "Tam anahtar"
+        },
+        "problem": {
+            "masked": {
+                "title": "Bu anahtar maskelenmiş görünüyor.",
+                "detail": "Tam anahtarı {name} üzerinden kopyalayın."
+            },
+            "rejected": {
+                "title": "{name} bu anahtarı reddetti.",
+                "detail": "Doğru anahtarı kopyaladığınızı kontrol edin."
+            },
+            "forbidden": {
+                "title": "Eksik izin.",
+                "detail": "Bu anahtar {name} hesabınızı okuyamıyor."
+            },
+            "unreachable": {
+                "title": "Sunucuya erişilemiyor.",
+                "detail": "{host} adresinden yanıt gelmiyor."
+            },
+            "outage": {
+                "title": "{name} yanıt vermiyor.",
+                "detail": "Anahtar saklandı. Bir dakika sonra tekrar deneyin."
+            },
+            "failed": {
+                "title": "{name} testi geçemedi.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Bağlantı testi başarılı.",
+        "connected": "{name} bağlandı",
+        "tools": "{count, plural, one {# araç} other {# araç}}",
+        "badge": {
+            "testing": "Test ediliyor",
+            "connected": "Bağlı",
+            "notTested": "Test edilmedi",
+            "notConnected": "Bağlı değil"
+        },
+        "close": "Kapat",
+        "tryAgain": "Tekrar dene"
+    },
     "fields": {
         "selectPlaceholder": "Seçin…",
         "chooseFile": "veya dosyayı seçin",

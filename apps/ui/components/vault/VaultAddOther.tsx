@@ -1,16 +1,19 @@
 'use client'
 
-import { useState } from 'react'
+import { BorderBeam } from '@rerun/ui'
+import { useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { addVaultMcpAction, addVaultSecretAction } from '@/app/api/_actions/vault.actions'
 import { McpJsonPasteSlot, McpPastedServers, PASTED_FIELD_TINT, useMcpJsonPaste } from '@/components/agent/McpJsonPaste'
+import { CONNECTION_REVEAL_MS, ConnectionPassed, ConnectionTestSteps, faultyFieldOf, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { packageOf, type ParsedMcpServer } from '@/lib/engine/parse-mcp-config'
+import { looksMasked, problemOfErrorCode } from '@/lib/services/connection-test'
 import { cn } from '@/lib/utils'
 import { VAULT_ENV_KEY_RE } from '@rerun/contracts'
 
@@ -136,7 +139,7 @@ function secretsOf(form: VaultMcpForm): { headers: Pair[]; env: Pair[] } {
 const inputOf = (form: VaultMcpForm) => ({ name: form.name.trim(), ...whereOf(form), ...secretsOf(form) })
 
 // One line per value the server needs, its name next to a value that stays masked.
-function PairRows({ id, pairs, nameLabel, valueLabel, optional, valuePlaceholder, tint, onChange }: { id: string; pairs: Pair[]; nameLabel: string; valueLabel: string; optional?: boolean; valuePlaceholder?: string; tint?: string; onChange: (pairs: Pair[]) => void }) {
+function PairRows({ id, pairs, nameLabel, valueLabel, optional, valuePlaceholder, tint, faulty, onChange }: { id: string; pairs: Pair[]; nameLabel: string; valueLabel: string; optional?: boolean; valuePlaceholder?: string; tint?: string; faulty?: boolean; onChange: (pairs: Pair[]) => void }) {
     const update = (index: number, patch: Partial<Pair>) => onChange(pairs.map((pair, i) => (i === index ? { ...pair, ...patch } : pair)))
     return (
         <div className="space-y-4 sm:space-y-2">
@@ -148,7 +151,10 @@ function PairRows({ id, pairs, nameLabel, valueLabel, optional, valuePlaceholder
                             <Input id={`${id}-name-${index}`} aria-label={first ? undefined : nameLabel} className={cn('font-mono', pair.value && tint)} value={pair.name} title={pair.name} onChange={e => update(index, { name: e.target.value })} />
                         </Field>
                         <Field label={first ? valueLabel : undefined} htmlFor={`${id}-value-${index}`} optional={first && optional}>
-                            <Input id={`${id}-value-${index}`} aria-label={first ? undefined : valueLabel} className={cn(pair.value && tint)} type="password" autoComplete="off" value={pair.value} onChange={e => update(index, { value: e.target.value })} placeholder={valuePlaceholder} />
+                            <div className="relative rounded-lg">
+                                <Input id={`${id}-value-${index}`} aria-label={first ? undefined : valueLabel} className={cn(pair.value && tint)} type="password" autoComplete="off" value={pair.value} onChange={e => update(index, { value: e.target.value })} placeholder={valuePlaceholder} />
+                                {faulty && pair.value && <BorderBeam pattern="arcs" tone="red" width={1} outset={1} />}
+                            </div>
                         </Field>
                     </div>
                 )
@@ -168,6 +174,9 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
     const { form, forms, updateForm } = paste
     const [error, setError] = useState<string | null>(null)
     const [pending, setPending] = useState(false)
+    // The test of a single remote server, drawn under its fields; the entry it kept after an outage.
+    const [test, setTest] = useState<ConnectionTestState | null>(null)
+    const keptAfterOutage = useRef<string | null>(null)
 
     const ready = forms.every(item => item.name.trim() && item.target.trim())
     const kept = keepsPasted(form)
@@ -176,8 +185,53 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
     const keyCount = [...headers, ...env].filter(pair => pair.value).length
     // Secrets typed for another server replace the pasted ones for good.
     const updateSecrets = (patch: Partial<Pick<VaultMcpForm, 'headers' | 'env'>>) => updateForm(kept ? patch : { headers, env, pasted: undefined, ...patch })
+    const tTest = useTranslations('services.connectionTest')
+    const faulty = faultyFieldOf(test)
+    const outage = test?.phase === 'done' && test.problem === 'outage'
+    const passed = test?.phase === 'done' && !test.problem
+    // A field changed after a failed test drops its verdict, so the next try starts clean.
+    const clearVerdict = () => {
+        if (test?.phase === 'done' && test.problem && !outage) setTest(null)
+    }
+    const edit = (patch: Partial<VaultMcpForm>) => {
+        clearVerdict()
+        updateForm(patch)
+    }
+    const editSecrets = (patch: Partial<Pick<VaultMcpForm, 'headers' | 'env'>>) => {
+        clearVerdict()
+        updateSecrets(patch)
+    }
+
+    const testOne = async () => {
+        const input = inputOf(form)
+        const name = input.name
+        setError(null)
+        if (input.headers.some(pair => looksMasked(pair.value))) return setTest({ phase: 'done', problem: 'masked', host: null, toolCount: null, params: { name } })
+        setPending(true)
+        setTest({ phase: 'testing', step: 1 })
+        const res = await addVaultMcpAction(input)
+        setPending(false)
+        if (!res.ok) {
+            const problem = problemOfErrorCode(res.code)
+            if (!problem) {
+                setTest(null)
+                return setError(errorText(res))
+            }
+            return setTest({ phase: 'done', problem, host: res.params?.host ? String(res.params.host) : null, toolCount: null, params: { name, host: String(res.params?.host ?? ''), reason: String(res.params?.reason ?? '') } })
+        }
+        const outcome = res.result.test
+        if (!outcome) return onAdded(res.result.item.id)
+        setTest({ phase: 'done', problem: outcome.outcome === 'outage' ? 'outage' : null, host: outcome.host, toolCount: outcome.outcome === 'passed' ? outcome.toolCount : null, params: { name, host: outcome.host ?? '' } })
+        if (outcome.outcome === 'outage') {
+            keptAfterOutage.current = res.result.item.id
+            // Listed at once, for a way back through the header's arrow rather than Close.
+            return void onChanged()
+        }
+        setTimeout(() => void onAdded(res.result.item.id), CONNECTION_REVEAL_MS)
+    }
 
     const submit = async () => {
+        if (forms.length === 1 && 'url' in whereOf(form)) return testOne()
         setPending(true)
         setError(null)
         const added: string[] = []
@@ -191,7 +245,7 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
                 setError(t('partlyAdded', { count: added.length, reason }))
                 return onChanged()
             }
-            added.push(res.result.id)
+            added.push(res.result.item.id)
         }
         setPending(false)
         await onAdded(added[0])
@@ -205,20 +259,35 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
             </Field>
             <div className="flex flex-col gap-1.5">
                 <Field label={t('target')} htmlFor="vault-mcp-target" helperText={t('targetHint')}>
-                    <Input id="vault-mcp-target" className={cn('font-mono', tint)} value={form.target} onChange={e => updateForm({ target: e.target.value })} onPaste={paste.onFieldPaste} placeholder="https://mcp.example.com/mcp" />
+                    <div className="relative rounded-lg">
+                        <Input id="vault-mcp-target" className={cn('font-mono', tint)} value={form.target} onChange={e => edit({ target: e.target.value })} onPaste={paste.onFieldPaste} placeholder="https://mcp.example.com/mcp" />
+                        {faulty === 'url' && <BorderBeam pattern="arcs" tone="red" width={1} outset={1} />}
+                    </div>
                 </Field>
                 <McpJsonPasteSlot paste={paste} idleLabel={tPaste('linkVault')} />
             </div>
-            <PairRows id="vault-mcp-header" pairs={headers} nameLabel={t('header')} valueLabel={t('headerValue')} optional valuePlaceholder="Bearer …" tint={tint} onChange={next => updateSecrets({ headers: next })} />
-            {env.length > 0 && <PairRows id="vault-mcp-env" pairs={env} nameLabel={t('variable')} valueLabel={t('headerValue')} tint={tint} onChange={next => updateSecrets({ env: next })} />}
+            <PairRows id="vault-mcp-header" pairs={headers} nameLabel={t('header')} valueLabel={t('headerValue')} optional valuePlaceholder="Bearer …" tint={tint} faulty={faulty === 'secret'} onChange={next => editSecrets({ headers: next })} />
+            {env.length > 0 && <PairRows id="vault-mcp-env" pairs={env} nameLabel={t('variable')} valueLabel={t('headerValue')} tint={tint} faulty={faulty === 'secret'} onChange={next => editSecrets({ env: next })} />}
+            {test && <ConnectionTestSteps state={test} />}
+            {test?.phase === 'done' && !test.problem && <ConnectionPassed name={form.name.trim()} toolCount={test.toolCount} />}
             {error && <p className="text-xs text-destructive">{error}</p>}
-            <div className="flex justify-end">
-                <TooltipDisabledReason reason={ready ? undefined : t('incomplete')}>
-                    <Button size="sm" loading={pending} disabled={!ready || pending} onClick={() => void submit()}>
-                        {forms.length > 1 ? t('addServers', { count: forms.length }) : t('add')}
+            {outage ? (
+                <div className="flex justify-end">
+                    <Button size="sm" onClick={() => void onAdded(keptAfterOutage.current ?? '')}>
+                        {tTest('close')}
                     </Button>
-                </TooltipDisabledReason>
-            </div>
+                </div>
+            ) : (
+                !passed && (
+                    <div className="flex justify-end">
+                        <TooltipDisabledReason reason={ready ? undefined : t('incomplete')}>
+                            <Button size="sm" loading={pending && !test} disabled={!ready || pending} onClick={() => void submit()}>
+                                {forms.length > 1 ? t('addServers', { count: forms.length }) : t('add')}
+                            </Button>
+                        </TooltipDisabledReason>
+                    </div>
+                )
+            )}
         </div>
     )
 }

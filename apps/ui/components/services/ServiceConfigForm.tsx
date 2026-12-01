@@ -7,6 +7,8 @@ import { AuthMethodPicker, methodKindKey } from '@/components/services/AuthMetho
 import { ComposioConnect } from '@/components/services/ComposioConnect'
 import { ManagedConnect } from '@/components/services/ManagedConnect'
 import { ServiceFields } from '@/components/services/ServiceFields'
+import { CONNECTION_REVEAL_MS, ConnectionPassed, ConnectionTestSteps, faultyFieldOf, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
+import { looksMasked, problemOfErrorCode } from '@/lib/services/connection-test'
 import { useServiceSetupDriver } from '@/components/services/service-setup-driver'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Button } from '@/components/ui/button'
@@ -41,6 +43,8 @@ type ServiceConfigFormProps = {
     // Set up in the Vault: the driver answers with the entry's id as the key, and a sign-in lands on
     // that entry rather than on a coworker.
     vault?: boolean
+    // Follows the connection test, for the status pill of the header the form sits under.
+    onTestChange?: (state: ConnectionTestState | null) => void
 }
 
 type AuthTarget = NonNullable<ServiceConfigFormProps['initialAuthTarget']>
@@ -74,7 +78,7 @@ export function connectsInOneClick(authMethods: AuthMethodSummary[], initialMeth
 // When a service offers several auth methods, a picker swaps the fields; submitting compiles
 // the selected method into engine primitives. OAuth methods surface an inline sign-in step,
 // so the form handles both credential and browser-sign-in flows end-to-end.
-export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialAuthTarget, onInstalled, autoConnect, vault }: ServiceConfigFormProps) {
+export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange }: ServiceConfigFormProps) {
     const t = useTranslations('services')
     const errorText = useErrorText()
     const driver = useServiceSetupDriver()
@@ -99,6 +103,13 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
     })
     const [signInStart, setSignInStart] = useState<{ popup: Window | null } | null>(() => (autoConnect && hasSignInTarget(initialAuthTarget) ? autoConnect : null))
     const [error, setError] = useState<string | null>(null)
+    const [test, setTestState] = useState<ConnectionTestState | null>(null)
+    const onTestChangeRef = useRef(onTestChange)
+    onTestChangeRef.current = onTestChange
+    const setTest = (state: ConnectionTestState | null) => {
+        setTestState(state)
+        onTestChangeRef.current?.(state)
+    }
 
     // Reset the form to the newly selected method's fields when the method changes. Skipped on
     // the first render, which would otherwise wipe an initialAuthTarget before it ever shows.
@@ -113,6 +124,8 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
         setAppStep(null)
         setSignInStart(null)
         setError(null)
+        setTestState(null)
+        onTestChangeRef.current?.(null)
     }, [method, form])
 
     const isConnect = isConnectKind(method.kind)
@@ -129,8 +142,18 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
         }
     }, [])
 
+    // A key method is tested once installed: the steps show while the hub dials it.
+    const testsKey = method.kind === 'key' && method.inputs.some(input => input.secret)
+
     const install = async (vals: Record<string, string>, popup: Window | null) => {
         setError(null)
+        if (testsKey) {
+            if (method.inputs.some(input => input.secret && looksMasked(vals[input.key] ?? ''))) {
+                setTest({ phase: 'done', problem: 'masked', host: null, toolCount: null, params: { name } })
+                return
+            }
+            setTest({ phase: 'testing', step: 1 })
+        }
         const res = await driver.install(agentId, activeKey ?? slug, vals, method.id, activeKey ? undefined : { newInstance: true })
         const key = res.ok ? res.result.key : (activeKey ?? slug)
         if (res.ok) setActiveKey(key)
@@ -153,9 +176,27 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
         }
         popup?.close()
         if (!res.ok) {
+            const problem = problemOfErrorCode(res.code)
+            if (testsKey && problem) {
+                setTest({ phase: 'done', problem, host: res.params?.host ? String(res.params.host) : null, toolCount: null, params: { name, host: String(res.params?.host ?? ''), reason: String(res.params?.reason ?? '') } })
+                return
+            }
+            setTest(null)
             setError(errorText(res))
             return
         }
+        if (res.result.status === 'installed' && res.result.test) {
+            const outcome = res.result.test
+            setTest({ phase: 'done', problem: outcome.outcome === 'outage' ? 'outage' : null, host: outcome.host, toolCount: outcome.outcome === 'passed' ? outcome.toolCount : null, params: { name, host: outcome.host ?? '' } })
+            if (outcome.outcome === 'outage') return
+            setInstalled(true)
+            // The rows the answer adds come in first, then the surface may move on.
+            setTimeout(() => {
+                if (!unmountedRef.current) onInstalled?.(key, name)
+            }, CONNECTION_REVEAL_MS)
+            return
+        }
+        setTest(null)
         if (res.result.status === 'installed') {
             setInstalled(true)
             onInstalled?.(key, name)
@@ -175,7 +216,18 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
     }, [])
 
     const loading = form.formState.isSubmitting
+    const outage = test?.phase === 'done' && test.problem === 'outage'
     const connectKey = activeKey ?? slug
+
+    if (installed && test?.phase === 'done') {
+        return (
+            <div className="space-y-3">
+                {visibleInputs.length > 0 && <ServiceFields inputs={visibleInputs} values={values} onChange={() => {}} readOnly />}
+                <ConnectionTestSteps state={test} />
+                <ConnectionPassed name={name} toolCount={test.toolCount} />
+            </div>
+        )
+    }
 
     if (installed) {
         return (
@@ -299,7 +351,19 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                         <p className="text-sm font-medium">{t('configForm.authentication')}</p>
                     )}
 
-                    {visibleInputs.length > 0 && <ServiceFields inputs={visibleInputs} values={values} onChange={(key, v) => form.setValue(key, v)} />}
+                    {visibleInputs.length > 0 && (
+                        <ServiceFields
+                            inputs={visibleInputs}
+                            values={values}
+                            onChange={(key, v) => {
+                                form.setValue(key, v)
+                                if (test?.phase === 'done') setTest(null)
+                            }}
+                            faulty={faultyFieldOf(test) === 'secret' ? 'secret' : null}
+                        />
+                    )}
+
+                    {test && <ConnectionTestSteps state={test} />}
 
                     {error && <p className="text-xs text-destructive">{error}</p>}
 
@@ -309,9 +373,15 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                             {loading ? t('configForm.connecting') : t('configForm.connect')}
                         </Button>
                     ) : (
-                        <div className="flex justify-end">
+                        <div className="flex flex-wrap justify-end gap-2">
+                            {/* An outage kept the key: closing leaves the app installed with it. */}
+                            {outage && onInstalled && (
+                                <Button size="sm" variant="ghost" onClick={() => onInstalled(connectKey, name)}>
+                                    {t('connectionTest.close')}
+                                </Button>
+                            )}
                             <Button size="sm" disabled={loading || missingRequired} onClick={submit}>
-                                {loading ? t('configForm.installing') : method.kind === 'app' ? t('configForm.chooseAccount') : t('configForm.install')}
+                                {testsKey ? (outage ? t('connectionTest.tryAgain') : t('configForm.connect')) : loading ? t('configForm.installing') : method.kind === 'app' ? t('configForm.chooseAccount') : t('configForm.install')}
                             </Button>
                         </div>
                     )}

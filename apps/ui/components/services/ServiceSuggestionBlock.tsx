@@ -6,6 +6,7 @@ import { attachVaultEntryAction, coworkerVaultAction } from '@/app/api/_actions/
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { connectsInOneClick, ServiceConfigForm } from '@/components/services/ServiceConfigForm'
+import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { useServiceSetupDriver } from '@/components/services/service-setup-driver'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Button } from '@/components/ui/button'
@@ -203,6 +204,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
         })
 
     const [autoConnect, setAutoConnect] = useState<{ slug: string; popup: Window | null } | null>(null)
+    const [test, setTest] = useState<{ slug: string; state: ConnectionTestState } | null>(null)
     const dropAutoConnect = () => {
         autoConnect?.popup?.close()
         setAutoConnect(null)
@@ -215,6 +217,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
     const status = statuses[s.slug] ?? 'pending'
     const connectable = status === 'pending' && !s.notFound
     const showForm = connectable && openSlugs.has(s.slug)
+    const keptThroughOutage = test?.slug === s.slug && test.state.phase === 'done' && test.state.problem === 'outage'
     const folded = connectable && !showForm
     // An app already on another card would share its status with it, since statuses are keyed by slug.
     const otherSlugs = new Set(resolved.filter(r => r !== s).map(r => r.slug))
@@ -228,6 +231,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
 
     const cancel = () => {
         dropAutoConnect()
+        setTest(null)
         setOpen(s.slug, false)
     }
 
@@ -345,7 +349,9 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                                 </Button>
                             </div>
                         )}
-                        {showForm && (
+                        {showForm && test?.slug === s.slug && <ConnectionTestBadge state={test.state} />}
+                        {/* An outage kept the key: the form's Close leaves the app connected, a cancel would hide it. */}
+                        {showForm && !keptThroughOutage && (
                             <Button size="sm" variant="ghost" disabled={locked} onClick={cancel} className="text-muted-foreground">
                                 {t('suggestion.cancel')}
                             </Button>
@@ -385,6 +391,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                             initialMethodId={s.installedMethodId}
                             initialAuthTarget={authTarget}
                             autoConnect={autoConnect?.slug === s.slug ? autoConnect : undefined}
+                            onTestChange={state => setTest(state ? { slug: s.slug, state } : null)}
                             onInstalled={key => {
                                 setInstalledKeys(keys => ({ ...keys, [s.slug]: key }))
                                 const next = { ...statuses, [s.slug]: 'connected' as CardStatus }

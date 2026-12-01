@@ -98,6 +98,64 @@
         "noTarget": "這個服務需要登入，但沒有傳回連結目標。",
         "missingFields": "仍有必填欄位尚未填寫。"
     },
+    "connectionTest": {
+        "title": {
+            "testing": "測試中",
+            "success": "已通過",
+            "danger": "失敗",
+            "warning": "沒有回應"
+        },
+        "step": {
+            "key": "金鑰",
+            "server": "伺服器",
+            "tools": "工具"
+        },
+        "running": {
+            "key": "正在檢查金鑰…",
+            "server": "正在連線至伺服器…",
+            "tools": "正在取得工具清單…"
+        },
+        "value": {
+            "key": "完整金鑰"
+        },
+        "problem": {
+            "masked": {
+                "title": "這個金鑰似乎被部分隱藏。",
+                "detail": "請從 {name} 複製完整的金鑰。"
+            },
+            "rejected": {
+                "title": "{name} 拒絕了這個金鑰。",
+                "detail": "請確認您複製的是正確的金鑰。"
+            },
+            "forbidden": {
+                "title": "缺少權限。",
+                "detail": "這個金鑰無法讀取您的 {name} 帳號。"
+            },
+            "unreachable": {
+                "title": "無法連線至伺服器。",
+                "detail": "{host} 沒有回應。"
+            },
+            "outage": {
+                "title": "{name} 沒有回應。",
+                "detail": "已保留金鑰，請一分鐘後再試。"
+            },
+            "failed": {
+                "title": "{name} 未通過測試。",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "連線測試已通過。",
+        "connected": "{name} 已連結",
+        "tools": "{count, plural, other {# 個工具}}",
+        "badge": {
+            "testing": "測試中",
+            "connected": "已連結",
+            "notTested": "未測試",
+            "notConnected": "未連結"
+        },
+        "close": "關閉",
+        "tryAgain": "再試一次"
+    },
     "fields": {
         "selectPlaceholder": "請選擇…",
         "chooseFile": "或選擇檔案",

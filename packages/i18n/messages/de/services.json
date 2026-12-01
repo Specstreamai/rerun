@@ -98,6 +98,64 @@
         "noTarget": "Dieser Dienst braucht eine Anmeldung, hat aber kein Verbindungsziel zurückgegeben.",
         "missingFields": "Einige Pflichtfelder fehlen noch."
     },
+    "connectionTest": {
+        "title": {
+            "testing": "Wird getestet",
+            "success": "Bestanden",
+            "danger": "Fehlgeschlagen",
+            "warning": "Keine Antwort"
+        },
+        "step": {
+            "key": "Schlüssel",
+            "server": "Server",
+            "tools": "Tools"
+        },
+        "running": {
+            "key": "Schlüssel wird geprüft…",
+            "server": "Server wird erreicht…",
+            "tools": "Tools werden abgerufen…"
+        },
+        "value": {
+            "key": "Vollständiger Schlüssel"
+        },
+        "problem": {
+            "masked": {
+                "title": "Dieser Schlüssel scheint maskiert.",
+                "detail": "Kopiere den vollständigen Schlüssel aus {name}."
+            },
+            "rejected": {
+                "title": "{name} hat diesen Schlüssel abgelehnt.",
+                "detail": "Prüfe, ob du den richtigen kopiert hast."
+            },
+            "forbidden": {
+                "title": "Fehlende Berechtigung.",
+                "detail": "Dieser Schlüssel kann dein Konto bei {name} nicht lesen."
+            },
+            "unreachable": {
+                "title": "Server nicht erreichbar.",
+                "detail": "Unter {host} antwortet nichts."
+            },
+            "outage": {
+                "title": "{name} antwortet nicht.",
+                "detail": "Schlüssel bleibt gespeichert. Versuche es in einer Minute erneut."
+            },
+            "failed": {
+                "title": "{name} hat den Test nicht bestanden.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Verbindungstest bestanden.",
+        "connected": "{name} ist verbunden",
+        "tools": "{count, plural, one {# Tool} other {# Tools}}",
+        "badge": {
+            "testing": "Wird getestet",
+            "connected": "Verbunden",
+            "notTested": "Nicht getestet",
+            "notConnected": "Nicht verbunden"
+        },
+        "close": "Schließen",
+        "tryAgain": "Erneut versuchen"
+    },
     "fields": {
         "selectPlaceholder": "Auswählen…",
         "chooseFile": "oder die Datei auswählen",

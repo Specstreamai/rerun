@@ -98,6 +98,64 @@
         "noTarget": "此服务需要登录，但未返回连接目标。",
         "missingFields": "仍有必填字段未填写。"
     },
+    "connectionTest": {
+        "title": {
+            "testing": "测试中",
+            "success": "已通过",
+            "danger": "失败",
+            "warning": "无响应"
+        },
+        "step": {
+            "key": "密钥",
+            "server": "服务器",
+            "tools": "工具"
+        },
+        "running": {
+            "key": "正在检查密钥…",
+            "server": "正在连接服务器…",
+            "tools": "正在获取工具列表…"
+        },
+        "value": {
+            "key": "完整密钥"
+        },
+        "problem": {
+            "masked": {
+                "title": "此密钥似乎被部分隐藏。",
+                "detail": "请从 {name} 复制完整密钥。"
+            },
+            "rejected": {
+                "title": "{name} 拒绝了此密钥。",
+                "detail": "请检查是否复制了正确的密钥。"
+            },
+            "forbidden": {
+                "title": "缺少权限。",
+                "detail": "此密钥无法读取您的 {name} 账号。"
+            },
+            "unreachable": {
+                "title": "无法访问服务器。",
+                "detail": "{host} 没有响应。"
+            },
+            "outage": {
+                "title": "{name} 没有响应。",
+                "detail": "密钥已保留，请一分钟后重试。"
+            },
+            "failed": {
+                "title": "{name} 未通过测试。",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "连接测试已通过。",
+        "connected": "{name} 已连接",
+        "tools": "{count, plural, other {# 个工具}}",
+        "badge": {
+            "testing": "测试中",
+            "connected": "已连接",
+            "notTested": "未测试",
+            "notConnected": "未连接"
+        },
+        "close": "关闭",
+        "tryAgain": "重试"
+    },
     "fields": {
         "selectPlaceholder": "请选择…",
         "chooseFile": "或选择文件",

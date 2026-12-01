@@ -15,6 +15,7 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { ComposioConnect } from '@/components/services/ComposioConnect'
 import { ManagedConnect } from '@/components/services/ManagedConnect'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
+import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceSetupDriverProvider } from '@/components/services/service-setup-driver'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -41,6 +42,7 @@ export function VaultEntryDetail({ entry, listing, icon, onBack, onChanged }: Pr
     const errorText = useErrorText()
     const [busy, setBusy] = useState(false)
     const [signIn, setSignIn] = useState<SignInAttempt | null>(null)
+    const [test, setTest] = useState<ConnectionTestState | null>(null)
 
     const run = async (action: () => Promise<{ ok: true } | { ok: false; error: string; code?: string }>) => {
         setBusy(true)
@@ -61,10 +63,10 @@ export function VaultEntryDetail({ entry, listing, icon, onBack, onChanged }: Pr
                 </Button>
                 {icon}
                 {entry.kind === 'service' ? (
-                    <AccountName entry={entry} listing={listing} onChanged={onChanged} />
+                    <AccountName entry={entry} listing={listing} test={test} onChanged={onChanged} />
                 ) : (
                     <div className="flex min-w-0 flex-1 flex-col">
-                        <EntryNameWithStatus entry={entry} />
+                        <EntryNameWithStatus entry={entry} test={test} />
                         {entry.label && <span className="truncate text-[11px] text-muted-foreground">{entry.label}</span>}
                     </div>
                 )}
@@ -72,7 +74,7 @@ export function VaultEntryDetail({ entry, listing, icon, onBack, onChanged }: Pr
             </div>
 
             <PanelScroller className="space-y-6 p-4">
-                <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={setSignIn} onChanged={onChanged} />
+                <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={setSignIn} onChanged={onChanged} onTestChange={setTest} />
 
                 <VaultCoworkersGroup
                     coworkers={listing.coworkers}
@@ -108,18 +110,19 @@ export function VaultEntryDetail({ entry, listing, icon, onBack, onChanged }: Pr
 
 // The status rides on the name's line, so the account under it keeps the width the pencil and Reconnect
 // leave; when a long Reconnect label leaves too little, the status wraps under the name instead of eating it.
-function EntryNameWithStatus({ entry }: { entry: VaultEntryView }) {
+// While the form under it tests a key, the pill follows the test instead of the stored status.
+function EntryNameWithStatus({ entry, test }: { entry: VaultEntryView; test: ConnectionTestState | null }) {
     return (
         <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
             <span className="truncate text-sm font-medium">{entry.name}</span>
-            <VaultStatusBadge entry={entry} />
+            {test ? <ConnectionTestBadge state={test} /> : <VaultStatusBadge entry={entry} />}
         </span>
     )
 }
 
 // The app's name over the account's, and the pencil that renames the account in place. An emptied
 // field gives it back the name its connection reported.
-function AccountName({ entry, listing, onChanged }: { entry: VaultEntryView; listing: VaultListing; onChanged: () => Promise<void> }) {
+function AccountName({ entry, listing, test, onChanged }: { entry: VaultEntryView; listing: VaultListing; test: ConnectionTestState | null; onChanged: () => Promise<void> }) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
     const [editing, setEditing] = useState(false)
@@ -143,7 +146,7 @@ function AccountName({ entry, listing, onChanged }: { entry: VaultEntryView; lis
     return (
         <>
             <div className="flex min-w-0 flex-1 flex-col">
-                <EntryNameWithStatus entry={entry} />
+                <EntryNameWithStatus entry={entry} test={test} />
                 {editing ? (
                     <AccountNameField name={label ?? ''} placeholder={entry.label ?? t('detail.namePlaceholder')} busy={saving} onSubmit={name => void save(name)} onCancel={() => setEditing(false)} />
                 ) : (
@@ -204,9 +207,9 @@ function ReconnectButton({ entry, kind, canAdd, onSignIn }: { entry: VaultEntryV
     )
 }
 
-type SignInSectionProps = { entry: VaultEntryView; kind: SignInKind | null; canAdd: boolean; signIn: SignInAttempt | null; onSignIn: (attempt: SignInAttempt | null) => void; onChanged: () => Promise<void> }
+type SignInSectionProps = { entry: VaultEntryView; kind: SignInKind | null; canAdd: boolean; signIn: SignInAttempt | null; onSignIn: (attempt: SignInAttempt | null) => void; onChanged: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }
 
-function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged }: SignInSectionProps) {
+function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTestChange }: SignInSectionProps) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
 
@@ -235,7 +238,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged }: Sig
             <Alert>
                 <AlertDescription className="space-y-3">
                     <p>{t('detail.notSetUp', { name: entry.name })}</p>
-                    <SetupForm entry={entry} onDone={onChanged} />
+                    <SetupForm entry={entry} onDone={onChanged} onTestChange={onTestChange} />
                 </AlertDescription>
             </Alert>
         )
@@ -288,7 +291,7 @@ function BrokeredSignIn({ entry, popup, onSignIn, onChanged }: { entry: VaultEnt
 }
 
 // The install form of the entry's app, filled in again: its sign-in methods come from the catalog.
-function SetupForm({ entry, onDone }: { entry: VaultEntryView; onDone: () => Promise<void> }) {
+function SetupForm({ entry, onDone, onTestChange }: { entry: VaultEntryView; onDone: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }) {
     const [methods, setMethods] = useState<AuthMethodSummary[] | null>(null)
     const driver = useMemo(() => vaultSetupDriver({ itemId: entry.id, agentIds: [], onItem: () => {} }, entry.name), [entry.id, entry.name])
 
@@ -305,7 +308,7 @@ function SetupForm({ entry, onDone }: { entry: VaultEntryView; onDone: () => Pro
     if (!methods || methods.length === 0) return null
     return (
         <ServiceSetupDriverProvider value={driver}>
-            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} authMethods={methods} initialMethodId={entry.authMethodId} onInstalled={() => void onDone()} />
+            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} authMethods={methods} initialMethodId={entry.authMethodId} onTestChange={onTestChange} onInstalled={() => void onDone()} />
         </ServiceSetupDriverProvider>
     )
 }

@@ -18,6 +18,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { RequestConnectorDialog } from '@/components/services/RequestConnectorDialog'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
+import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceList } from '@/components/services/ServiceList'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
@@ -103,6 +104,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     const [debouncedQuery, setDebouncedQuery] = useState('')
     const [loading, setLoading] = useState(true)
     const [setupTarget, setSetupTarget] = useState<SetupTarget | null>(null)
+    const [setupTest, setSetupTest] = useState<ConnectionTestState | null>(null)
     const [swapping, setSwapping] = useState<string | null>(null)
     const [swapError, setSwapError] = useState<string | null>(null)
     const [error, setError] = useState<string | null>(null)
@@ -433,10 +435,13 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                         title={setupTarget.name}
                         onBack={() => {
                             // A key the app refused leaves the app to configure: the list has changed.
+                            setSetupTest(null)
                             setSetupTarget(null)
                             void load()
                         }}
-                    />
+                    >
+                        {setupTest && <ConnectionTestBadge state={setupTest} />}
+                    </PanelEditorHeader>
                     <PanelEditorBody>
                         <ServiceConfigForm
                             key={setupKey}
@@ -448,7 +453,9 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                             authMethods={setupTarget.authMethods}
                             initialMethodId={setupTarget.initialMethodId}
                             initialAuthTarget={setupTarget.initialAuthTarget}
+                            onTestChange={setSetupTest}
                             onInstalled={async () => {
+                                setSetupTest(null)
                                 setSetupTarget(null)
                                 await load()
                             }}

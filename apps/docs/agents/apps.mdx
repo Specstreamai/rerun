@@ -80,6 +80,18 @@ A service can offer several ways to connect, and you pick one at install time.
 | **Workspace account** | **Workspace account** | Pick an account already connected to the workspace. This is how a [paid app](#paid-apps) is attached |
 | **None** | **Connect** | No credentials required. It works right away |
 
+### The connection test
+
+An app connected with an **API key** whose server is online is tested as soon as you click **Connect**, in its form in a coworker's **Apps** tab, in a setup card of the chat and in the [Vault](/vault). An app with no server, whose key the coworker uses through a skill (Clay, Segment…), has nothing to call: it shows **Connected** once saved. Under the fields, three steps come in one after the other, with a status at the top of the form:
+
+| Step | What Rerun checks |
+| --- | --- |
+| **Key** | The key is whole. A key copied while the page masked it (`••••abcd`, `sk-…xyz`) is refused at once, before anything is sent |
+| **Server** | The app's server answers |
+| **Tools** | The server accepts the key and lists its tools. The form shows how many |
+
+**Connected** shows only once the three steps pass, with the number of tools: the coworker uses them from its next turn. When a step fails, the form stops there, outlines the key and says why: **This key looks masked**, **Buffer refused this key** when the server answers 401, **Missing permission** (403) or any other reason the server gave. Nothing is saved as connected: fix the key, then click **Connect** again. When the app's server does not answer within 15 seconds, or answers that it is down or busy (a 5xx error, 408 or 429), the status reads **Not tested** and the step **No answer**: the key is kept, since it may well be right. Click **Try again** a minute later, or **Close**: the app stays connected with that key.
+
 Shopify connected with a **Client ID and secret** is checked before it is saved, from a coworker's Apps tab as from the [Vault](/vault): Rerun asks your store for a token with them. When your Dev Dashboard app is not installed on that store, when the store is not in the same Shopify organization as the app, when Shopify does not recognize or refuses the Client ID and secret, or when no store answers at that `.myshopify.com` domain, the form says so and nothing is saved. Install the app on the store (**Install app** in the Dev Dashboard), then save again.
 
 ## Statuses

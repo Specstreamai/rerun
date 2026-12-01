@@ -16,7 +16,14 @@
         "categories": "Filter chips over the catalog of apps a coworker can connect: the kind of app.",
         "appAccount.wakeEvents.message_received": "Switch under \"Wake this coworker when\": a LinkedIn or WhatsApp message arrives.",
         "appAccount.wakeEvents.accepted_invitation": "Switch under \"Wake this coworker when\": someone accepts a LinkedIn connection invitation.",
-        "appAccount.wakeEvents.invitation_received": "Switch under \"Wake this coworker when\": a LinkedIn connection invitation is received."
+        "appAccount.wakeEvents.invitation_received": "Switch under \"Wake this coworker when\": a LinkedIn connection invitation is received.",
+        "connectionTest.title.testing": "Header of the list of steps of a connection test, while it runs.",
+        "connectionTest.title.warning": "Header of the connection test when the app did not answer (down or slow). The key was kept.",
+        "connectionTest.value.key": "Shown next to the Key step once it passed: the key pasted is whole, not masked.",
+        "connectionTest.problem.masked.title": "The key pasted holds the dots or ellipsis of a page that hides it.",
+        "connectionTest.problem.failed.detail": "{reason} is the raw error of the server, in English, kept as is.",
+        "connectionTest.problem.unreachable.detail": "{host} is a host name (mcp.example.com), kept as is.",
+        "connectionTest.badge.notTested": "Status pill: the app did not answer the connection test, so it could not be checked."
     },
     "appAccount": {
         "addAccount": "Add account",
@@ -166,5 +173,63 @@
         "dev": "Developer",
         "productivity": "Productivity",
         "other": "Other"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Testing",
+            "success": "Passed",
+            "danger": "Failed",
+            "warning": "No answer"
+        },
+        "step": {
+            "key": "Key",
+            "server": "Server",
+            "tools": "Tools"
+        },
+        "running": {
+            "key": "Checking key…",
+            "server": "Reaching server…",
+            "tools": "Listing tools…"
+        },
+        "value": {
+            "key": "Full key"
+        },
+        "problem": {
+            "masked": {
+                "title": "This key looks masked.",
+                "detail": "Copy the full key from {name}."
+            },
+            "rejected": {
+                "title": "{name} refused this key.",
+                "detail": "Check you copied the right one."
+            },
+            "forbidden": {
+                "title": "Missing permission.",
+                "detail": "This key can't read your {name} account."
+            },
+            "unreachable": {
+                "title": "Server unreachable.",
+                "detail": "Nothing answers at {host}."
+            },
+            "outage": {
+                "title": "{name} isn't answering.",
+                "detail": "Key kept. Try again in a minute."
+            },
+            "failed": {
+                "title": "{name} didn't pass the test.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Connection test passed.",
+        "connected": "{name} is connected",
+        "tools": "{count, plural, one {# tool} other {# tools}}",
+        "badge": {
+            "testing": "Testing",
+            "connected": "Connected",
+            "notTested": "Not tested",
+            "notConnected": "Not connected"
+        },
+        "close": "Close",
+        "tryAgain": "Try again"
     }
 }

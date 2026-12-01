@@ -98,6 +98,64 @@
         "noTarget": "تحتاج هذه الخدمة إلى تسجيل الدخول لكنها لم تُرجع وجهة للاتصال.",
         "missingFields": "لا تزال بعض الحقول المطلوبة ناقصة."
     },
+    "connectionTest": {
+        "title": {
+            "testing": "جارٍ الاختبار",
+            "success": "نجح",
+            "danger": "فشل",
+            "warning": "لا استجابة"
+        },
+        "step": {
+            "key": "المفتاح",
+            "server": "الخادم",
+            "tools": "الأدوات"
+        },
+        "running": {
+            "key": "جارٍ التحقق من المفتاح…",
+            "server": "جارٍ الوصول إلى الخادم…",
+            "tools": "جارٍ جلب الأدوات…"
+        },
+        "value": {
+            "key": "مفتاح كامل"
+        },
+        "problem": {
+            "masked": {
+                "title": "يبدو أن هذا المفتاح مخفي.",
+                "detail": "انسخ المفتاح الكامل من {name}."
+            },
+            "rejected": {
+                "title": "رفض {name} هذا المفتاح.",
+                "detail": "تحقق من أنك نسخت المفتاح الصحيح."
+            },
+            "forbidden": {
+                "title": "صلاحية ناقصة.",
+                "detail": "لا يستطيع هذا المفتاح قراءة حسابك على {name}."
+            },
+            "unreachable": {
+                "title": "تعذّر الوصول إلى الخادم.",
+                "detail": "لا شيء يستجيب على {host}."
+            },
+            "outage": {
+                "title": "{name} لا يستجيب.",
+                "detail": "تم الاحتفاظ بالمفتاح. أعد المحاولة بعد دقيقة."
+            },
+            "failed": {
+                "title": "لم يجتز {name} الاختبار.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "نجح اختبار الاتصال.",
+        "connected": "{name} متصل",
+        "tools": "{count, plural, zero {لا أدوات} one {أداة واحدة} two {أداتان} few {# أدوات} many {# أداة} other {# أداة}}",
+        "badge": {
+            "testing": "جارٍ الاختبار",
+            "connected": "متصل",
+            "notTested": "لم يُختبر",
+            "notConnected": "غير متصل"
+        },
+        "close": "إغلاق",
+        "tryAgain": "إعادة المحاولة"
+    },
     "fields": {
         "selectPlaceholder": "اختر…",
         "chooseFile": "أو اختر الملف",

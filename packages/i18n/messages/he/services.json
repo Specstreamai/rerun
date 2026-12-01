@@ -98,6 +98,64 @@
         "noTarget": "השירות הזה דורש התחברות אבל לא החזיר יעד חיבור.",
         "missingFields": "חלק מהשדות הנדרשים עדיין חסרים."
     },
+    "connectionTest": {
+        "title": {
+            "testing": "בבדיקה",
+            "success": "עבר",
+            "danger": "נכשל",
+            "warning": "אין תשובה"
+        },
+        "step": {
+            "key": "מפתח",
+            "server": "שרת",
+            "tools": "כלים"
+        },
+        "running": {
+            "key": "בודק את המפתח…",
+            "server": "מתחבר לשרת…",
+            "tools": "טוען את הכלים…"
+        },
+        "value": {
+            "key": "מפתח מלא"
+        },
+        "problem": {
+            "masked": {
+                "title": "נראה שהמפתח הזה מוסתר.",
+                "detail": "יש להעתיק את המפתח המלא מ-{name}."
+            },
+            "rejected": {
+                "title": "{name} דחה את המפתח הזה.",
+                "detail": "יש לוודא שהעתקת את המפתח הנכון."
+            },
+            "forbidden": {
+                "title": "חסרה הרשאה.",
+                "detail": "המפתח הזה לא יכול לקרוא את החשבון שלך ב-{name}."
+            },
+            "unreachable": {
+                "title": "השרת לא זמין.",
+                "detail": "אין מענה בכתובת {host}."
+            },
+            "outage": {
+                "title": "{name} לא עונה.",
+                "detail": "המפתח נשמר. אפשר לנסות שוב בעוד דקה."
+            },
+            "failed": {
+                "title": "{name} לא עבר את הבדיקה.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "בדיקת החיבור עברה בהצלחה.",
+        "connected": "{name} מחובר",
+        "tools": "{count, plural, one {כלי אחד} two {# כלים} other {# כלים}}",
+        "badge": {
+            "testing": "בבדיקה",
+            "connected": "מחובר",
+            "notTested": "לא נבדק",
+            "notConnected": "לא מחובר"
+        },
+        "close": "לסגור",
+        "tryAgain": "לנסות שוב"
+    },
     "fields": {
         "selectPlaceholder": "לבחור…",
         "chooseFile": "או בחרו את הקובץ",
