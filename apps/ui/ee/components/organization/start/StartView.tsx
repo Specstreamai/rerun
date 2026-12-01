@@ -10,7 +10,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -95,9 +95,11 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
         <div className="flex h-dvh flex-col bg-card text-foreground">
             <header className="shrink-0 border-b border-border pt-[env(safe-area-inset-top)]">
                 <div className="flex h-14 items-center gap-3 px-3 sm:px-5">
-                    <Link href={closeHref} aria-label={t('close')} className={buttonVariants({ variant: 'ghost', size: 'icon' })}>
-                        <XIcon />
-                    </Link>
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href={closeHref} aria-label={t('close')}>
+                            <XIcon />
+                        </Link>
+                    </Button>
                     <Logo aria-hidden className="size-6 shrink-0" />
                     <p className="min-w-0 flex-1 truncate text-sm font-medium">{t('title')}</p>
                     <TooltipDisabledReason reason={reason} className="max-sm:hidden">

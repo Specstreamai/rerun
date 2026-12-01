@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { BillingNotice } from '@/ee/lib/organizations/billing-notice'
@@ -126,9 +126,11 @@ function Account({ hrefs, backHref, viewer, reserveMicros }: Pick<OrganizationSh
                     {t.rich('nav.reserve', { amount: formatCredits(reserveMicros, locale), hint: chunks => <span className="text-muted-foreground max-sm:hidden">{chunks}</span> })}
                 </Link>
             )}
-            <Link href={CONSOLE_NEW_WORKSPACE} aria-label={t('workspaces.new')} className={buttonVariants({ variant: 'ghost', size: 'icon' })}>
-                <PlusIcon />
-            </Link>
+            <Button variant="ghost" size="icon" asChild>
+                <Link href={CONSOLE_NEW_WORKSPACE} aria-label={t('workspaces.new')}>
+                    <PlusIcon />
+                </Link>
+            </Button>
             <DropdownMenu>
                 <DropdownMenuTrigger aria-label={t('nav.account')} className="ms-1 flex size-9 items-center justify-center rounded-full transition-colors hover:bg-muted">
                     {viewer ? <Face name={name} photo={viewer.photo} className="size-7" /> : <Skeleton className="size-7 rounded-full" />}
@@ -189,9 +191,9 @@ function BillingNoticeBar({ notice, billingHref }: { notice: BillingNotice; bill
                 <AlertDescription>{t(`${notice.status}.description`, { date })}</AlertDescription>
                 {billingHref && (
                     <div className="col-start-2 mt-2">
-                        <Link href={billingHref} className={buttonVariants({ size: 'sm', variant: 'outline' })}>
-                            {t(`${notice.status}.action`)}
-                        </Link>
+                        <Button variant="outline" size="sm" asChild>
+                            <Link href={billingHref}>{t(`${notice.status}.action`)}</Link>
+                        </Button>
                     </div>
                 )}
             </Alert>

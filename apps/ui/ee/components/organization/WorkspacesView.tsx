@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -101,9 +101,9 @@ function NewWorkspaceButton({ reason }: { reason?: string }) {
     )
     if (!reason)
         return (
-            <Link href={CONSOLE_NEW_WORKSPACE} className={buttonVariants()}>
-                {label}
-            </Link>
+            <Button asChild>
+                <Link href={CONSOLE_NEW_WORKSPACE}>{label}</Link>
+            </Button>
         )
     return (
         <TooltipDisabledReason reason={reason}>
@@ -170,9 +170,9 @@ function AlertAction({ alert, href, reason, resending, onAddCredit, onResend }: 
     const t = useTranslations('organization.alerts.actions')
     if (alert.kind === 'disk' || alert.kind === 'machine')
         return (
-            <Link href={href} className={cn('relative', buttonVariants({ variant: 'outline', size: 'sm' }))}>
-                {t('seeMachine')}
-            </Link>
+            <Button variant="outline" size="sm" className="relative" asChild>
+                <Link href={href}>{t('seeMachine')}</Link>
+            </Button>
         )
     const inviting = alert.kind === 'invite'
     return (

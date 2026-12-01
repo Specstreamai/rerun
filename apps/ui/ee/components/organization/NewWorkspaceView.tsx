@@ -9,7 +9,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent 
 
 import { CopyLine } from '@/components/dialogs/CopyLine'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
@@ -107,15 +107,17 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
         <div className="flex h-dvh flex-col bg-card text-foreground">
             <header className="shrink-0 border-b border-border pt-[env(safe-area-inset-top)]">
                 <div className="flex h-14 items-center gap-3 px-3 sm:px-5">
-                    <Link href={CONSOLE_HOME} aria-label={t('close')} className={buttonVariants({ variant: 'ghost', size: 'icon' })}>
-                        <XIcon />
-                    </Link>
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href={CONSOLE_HOME} aria-label={t('close')}>
+                            <XIcon />
+                        </Link>
+                    </Button>
                     <SquareLogo name={brand.name} iconUrl={brand.iconUrl} className="size-6 rounded-md" />
                     <p className="min-w-0 flex-1 truncate text-sm font-medium">{t('title')}</p>
                     {created ? (
-                        <Link href={consoleWorkspacePath(created.workspaceId)} className={buttonVariants()}>
-                            {t('done.open')}
-                        </Link>
+                        <Button asChild>
+                            <Link href={consoleWorkspacePath(created.workspaceId)}>{t('done.open')}</Link>
+                        </Button>
                     ) : (
                         <TooltipDisabledReason reason={reason}>
                             <Button type="submit" form={FORM_ID} loading={creating} disabled={!ready || !!reason}>
@@ -237,9 +239,11 @@ export function NewWorkspaceSkeleton() {
         <div className="flex h-dvh flex-col bg-card text-foreground">
             <header className="shrink-0 border-b border-border pt-[env(safe-area-inset-top)]">
                 <div className="flex h-14 items-center gap-3 px-3 sm:px-5">
-                    <Link href={CONSOLE_HOME} aria-label={t('close')} className={buttonVariants({ variant: 'ghost', size: 'icon' })}>
-                        <XIcon />
-                    </Link>
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href={CONSOLE_HOME} aria-label={t('close')}>
+                            <XIcon />
+                        </Link>
+                    </Button>
                     <Skeleton className="size-6 rounded-md" />
                     <p className="min-w-0 flex-1 truncate text-sm font-medium">{t('title')}</p>
                     <Skeleton className="h-9 w-32 rounded-lg" />

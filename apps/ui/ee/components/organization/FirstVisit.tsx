@@ -4,7 +4,7 @@ import type { Brand } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 
-import { buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import type { ConsoleSetup } from '@/ee/lib/organizations/console.server'
 import { CONSOLE_NEW_WORKSPACE, CONSOLE_SECTIONS } from '@/ee/lib/organizations/console-routes'
 import { ArrowRightIcon, CheckIcon } from '@/lib/icons'
@@ -37,7 +37,13 @@ export function FirstVisit({ brand, setup }: { brand: Brand; setup: ConsoleSetup
                                     <span className="flex w-5 justify-center text-sm text-muted-foreground tabular-nums">{done ? <CheckIcon aria-label={t('done')} className="size-4 text-brand" /> : index + 1}</span>
                                     <span className={cn('min-w-0 flex-1 text-sm', done ? 'text-muted-foreground' : 'font-medium')}>{t(`steps.${id}`)}</span>
                                     {'optional' in step && !done && <span className="shrink-0 text-xs text-muted-foreground">{t('optional')}</span>}
-                                    {index === next ? <span className={buttonVariants({ size: 'sm' })}>{t('start')}</span> : !done && <ArrowRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />}
+                                    {index === next ? (
+                                        <Button size="sm" asChild>
+                                            <span>{t('start')}</span>
+                                        </Button>
+                                    ) : (
+                                        !done && <ArrowRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
+                                    )}
                                 </Link>
                             </li>
                             )

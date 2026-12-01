@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useEffect, useState, type ReactNode } from 'react'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { checkOrganizationSlugAction, readOrganizationCheckoutAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
@@ -40,9 +40,11 @@ function StartFrame({ closeHref, children }: { closeHref: string; children: Reac
         <div className="flex h-dvh flex-col bg-card text-foreground">
             <header className="shrink-0 border-b border-border pt-[env(safe-area-inset-top)]">
                 <div className="flex h-14 items-center gap-3 px-3 sm:px-5">
-                    <Link href={closeHref} aria-label={t('close')} className={buttonVariants({ variant: 'ghost', size: 'icon' })}>
-                        <XIcon />
-                    </Link>
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href={closeHref} aria-label={t('close')}>
+                            <XIcon />
+                        </Link>
+                    </Button>
                     <Logo aria-hidden className="size-6 shrink-0" />
                     <p className="min-w-0 flex-1 truncate text-sm font-medium">{t('title')}</p>
                 </div>
@@ -60,9 +62,9 @@ export function OwnedView({ name, closeHref }: { name: string; closeHref: string
         <StartFrame closeHref={closeHref}>
             <h1 className="text-3xl font-medium tracking-tight text-balance break-words">{t('title', { name })}</h1>
             <p className="text-sm text-muted-foreground text-pretty">{t('description')}</p>
-            <Link href={CONSOLE_HOME} className={buttonVariants()}>
-                {t('open')}
-            </Link>
+            <Button asChild>
+                <Link href={CONSOLE_HOME}>{t('open')}</Link>
+            </Button>
         </StartFrame>
     )
 }
@@ -78,9 +80,9 @@ export function StartDoneView({ state, retryHref, closeHref }: { state: StartDon
             <StartFrame closeHref={closeHref}>
                 <h1 className="text-3xl font-medium tracking-tight text-balance">{t('canceled.title')}</h1>
                 <p className="text-sm text-muted-foreground">{t('canceled.description')}</p>
-                <Link href={retryHref} className={buttonVariants()}>
-                    {t('canceled.back')}
-                </Link>
+                <Button asChild>
+                    <Link href={retryHref}>{t('canceled.back')}</Link>
+                </Button>
             </StartFrame>
         )
     return (
