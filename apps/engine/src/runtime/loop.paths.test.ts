@@ -207,7 +207,7 @@ describe('run loop paths', () => {
 
         it('shows the model who called it, stored with the turn as context', async () => {
             stream.parts = textTurn('Done.')
-            const { sessionId } = await run('Execute row 1', { agentId: quietId, trigger: { source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: false } } })
+            const { sessionId } = await run('Execute row 1', { agentId: quietId, trigger: { source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: false, chain: ['agent-a'], reply: false } } })
 
             expect(lastUserTurn(stream.calls[0])).toContain('<called_by>')
             expect(lastUserTurn(stream.calls[0])).toContain('executive_assistant (id: agent-a)')

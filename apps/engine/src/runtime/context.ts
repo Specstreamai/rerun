@@ -9,8 +9,10 @@ import type { HostBreaker } from '../tools/host-breaker.js'
 import type { ScreenBudget } from './screen-budget.js'
 import type { ScreenshotStore } from './screenshots.js'
 
-// The coworker that started the run with call_agent. `waiting`: it blocks on the answer.
-export type CalledBy = { id: string; name: string; waiting: boolean }
+// The coworker that started the run with call_agent. `waiting`: it blocks on the answer. `chain`: every
+// coworker the calls went through, from the first caller to this one included, so a chain can neither
+// loop nor grow without end. `reply`: the run answers a call of the coworker that started it.
+export type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean }
 
 // `checkin`: the Chief of Staff woke on its own (checkins/run.ts). Its session keeps the `schedule`
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
@@ -68,6 +70,7 @@ export type RunContext = {
     unattended?: boolean
     // Called by another coworker through call_agent, nobody of the workspace behind it.
     called?: boolean
+    calledBy?: CalledBy
     // See `runsReadOnly`.
     readOnly?: boolean
     // See `offersTeamRequests`.

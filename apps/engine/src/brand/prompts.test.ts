@@ -27,7 +27,7 @@ const RUNTIMES = [
 const KINDS = ['coworker', 'foreman', 'ephemeral', 'bare'] as const
 const TRIGGERS = [
     { source: 'chat', teamRequests: true },
-    { source: 'chat', calledBy: { id: 'a', name: 'A', waiting: true } },
+    { source: 'chat', calledBy: { id: 'a', name: 'A', waiting: true, chain: ['a'], reply: false } },
     { source: 'schedule', slug: 's', name: 's' },
     { source: 'trigger', slug: 's', name: 's' },
     { source: 'job', computer: 'c', jobId: 'j' },

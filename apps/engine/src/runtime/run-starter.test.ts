@@ -7,7 +7,7 @@ describe('starterOf', () => {
     })
 
     it('names the calling coworker before the person behind it', () => {
-        expect(starterOf({ source: 'chat', author: { id: 'user-1' }, calledBy: { id: 'agent-2', name: 'Atlas', waiting: true } })).toEqual({ kind: 'coworker', id: 'agent-2' })
+        expect(starterOf({ source: 'chat', author: { id: 'user-1' }, calledBy: { id: 'agent-2', name: 'Atlas', waiting: true, chain: ['agent-2'], reply: false } })).toEqual({ kind: 'coworker', id: 'agent-2' })
     })
 
     it('charges a chat with no author to nobody', () => {

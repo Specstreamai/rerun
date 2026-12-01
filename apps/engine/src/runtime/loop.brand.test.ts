@@ -73,7 +73,7 @@ describe('every way a run starts', () => {
 
     it.each([
         ['a chat', 'branded', { source: 'chat' }],
-        ['a call from another coworker', 'branded', { source: 'chat', calledBy: { id: 'a', name: 'A', waiting: true } }],
+        ['a call from another coworker', 'branded', { source: 'chat', calledBy: { id: 'a', name: 'A', waiting: true, chain: ['a'], reply: false } }],
         ['a routine', 'branded', { source: 'schedule', slug: 's', name: 's' }],
         ['a webhook', 'branded', { source: 'trigger', slug: 's', name: 's' }],
         ['the end of a job', 'branded', { source: 'job', computer: 'pc', jobId: 'j' }],

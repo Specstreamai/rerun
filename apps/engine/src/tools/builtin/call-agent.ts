@@ -36,6 +36,21 @@ export function resolveTargetAgent(ref: string, targets: AgentRow[]): { agent: A
     return { error: `Coworker "${ref}" was not found. Available coworkers: ${allowed}` }
 }
 
+// Counted in runs, the first caller's included: a reply to the caller is one more.
+export const CALL_CHAIN_MAX_COWORKERS = 5
+
+// Coworkers that call each other with nothing to stop them run until the quota is gone (RER-409). A
+// called coworker may answer the one that called it, once: past that, a coworker already in the chain
+// is refused, and so is any call past the length a chain may reach.
+function chainOf(ctx: RunContext, target: AgentRow): { chain: string[]; reply: boolean } | { refusal: string } {
+    const calledBy = ctx.calledBy
+    const chain = [...(calledBy?.chain ?? []), ctx.agent.id]
+    const reply = calledBy?.id === target.id && !calledBy.reply
+    if (chain.includes(target.id) && !reply) return { refusal: `Coworker "${target.name}" is already part of this chain of calls and cannot be called again from it. Finish the work with what you have.` }
+    if (chain.length >= CALL_CHAIN_MAX_COWORKERS) return { refusal: `Coworker "${target.name}" cannot be called: this chain of calls between coworkers already reached ${CALL_CHAIN_MAX_COWORKERS} coworkers. Finish the work with what you have.` }
+    return { chain, reply }
+}
+
 export function callAgentTools(ctx: RunContext): ToolSet {
     const targets = ctx.callTargets ?? []
     const roster = targets.map(t => `${t.name} (id: ${t.id})`).join(', ')
@@ -65,8 +80,12 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                 }
                 emit()
                 if ('error' in resolved) return refuse(resolved.error)
+                const link = chainOf(ctx, resolved.agent)
+                if ('refusal' in link) return refuse(link.refusal)
 
-                const target = await getAgent(resolved.agent.id)
+                // The roster was read when the run started: the coworker may have been deleted since.
+                const target = await getAgent(resolved.agent.id).catch(() => null)
+                if (!target) return refuse(`Coworker "${resolved.agent.name}" no longer exists. Do not call it again.`)
                 if (!target.config.enabled) return refuse(`Coworker "${target.config.name}" is switched off and cannot be called.`)
                 // The Chief of Staff's handle is its fixed id: it is named as the roster names it.
                 const calledAs = target.config.kind === 'foreman' ? resolved.agent.name : target.config.name
@@ -99,6 +118,10 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                     ...(ctx.author?.id ? { metadata: { authorId: ctx.author.id } } : {}),
                 })
 
+                // The round trip to the hub leaves time for a deletion: the coworker called may be gone, and
+                // a run started now on it would bring its folder back.
+                if (!(await getAgent(callee.id).catch(() => null))) return refuse(`Coworker "${calledAs}" no longer exists. Do not call it again.`)
+
                 const prompt = context ? `${context}\n\n---\n\n${message}` : message
 
                 progress.agentName = calledAs
@@ -107,9 +130,11 @@ export function callAgentTools(ctx: RunContext): ToolSet {
 
                 let run: AgentRun
                 try {
+                    // A caller stopped meanwhile (deleted, or Stop) sets nothing off: the run would outlive it.
+                    if (ctx.abortSignal?.aborted) throw new Error('the call was stopped before it started')
                     // `fullStream` tees, so following the run for the caller's progress block and
                     // publishing it to the run hub can happen side by side.
-                    run = await startHeadlessRun(callee, session.id, prompt, undefined, { source: 'chat', callableAgentIds: ctx.callableAgentIds, calledBy: { id: ctx.agent.id, name: ctx.agent.config.name, waiting: wait } })
+                    run = await startHeadlessRun(callee, session.id, prompt, undefined, { source: 'chat', callableAgentIds: ctx.callableAgentIds, calledBy: { id: ctx.agent.id, name: ctx.agent.config.name, waiting: wait, chain: link.chain, reply: link.reply } })
                 } catch (err) {
                     // A run that never started emits no completion event of its own, so the session
                     // just mirrored on the hub would stay `working` forever.

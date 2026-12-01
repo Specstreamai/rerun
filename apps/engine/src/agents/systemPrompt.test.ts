@@ -349,22 +349,28 @@ describe('current time', () => {
     })
 
     it('tells a called coworker who calls it, and that the user did not write the message', () => {
-        const waited = calledByBlock({ source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: true } })
+        const waited = calledByBlock({ source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: true, chain: ['agent-a'], reply: false } })
         expect(waited).toMatch(/^<called_by>\nYour colleague executive_assistant \(id: agent-a\), a coworker of this workspace, sent this message with call_agent/)
         expect(waited).toContain('The user did not write it')
         expect(waited).toContain('your final message is returned to it')
         expect(waited).toContain('Never call it back to check that it sent this')
         expect(waited).not.toContain('only when your instructions ask you to report to it')
 
-        const dispatched = calledByBlock({ source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: false } })
+        const dispatched = calledByBlock({ source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: false, chain: ['agent-a'], reply: false } })
         expect(dispatched).not.toContain('is returned to it')
         expect(dispatched).toContain('not waiting for an answer')
         expect(dispatched).toContain('only when your instructions ask you to report to it')
         expect(dispatched).toContain('Never call it back to check that it sent this')
     })
 
+    it('tells a coworker that a message answering its own call must not be answered back', () => {
+        const reply = calledByBlock({ source: 'chat', calledBy: { id: 'agent-b', name: 'Bob', waiting: false, chain: ['agent-a', 'agent-b'], reply: true } })
+        expect(reply).toContain('answers a call you made to it: do not call it back')
+        expect(reply).not.toContain('only when your instructions ask you to report to it')
+    })
+
     it('calls the Chief of Staff by the name coworkers know it by, and never asks them to call it back', () => {
-        const block = calledByBlock({ source: 'chat', calledBy: { id: 'foreman', name: 'foreman', waiting: false } })
+        const block = calledByBlock({ source: 'chat', calledBy: { id: 'foreman', name: 'foreman', waiting: false, chain: ['foreman'], reply: false } })
         expect(block).toMatch(/^<called_by>\nThe Chief of Staff of the workspace sent this message with call_agent/)
         expect(block).not.toContain('id: foreman')
         expect(block).not.toMatch(/call it back/i)

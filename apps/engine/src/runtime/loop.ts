@@ -582,7 +582,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const [order] = await Promise.all([answeringModel(provider, model).then(answering => turnOrder(provider, answering)), refreshBrand()])
         const callableAgentIds = trigger.source === 'chat' ? trigger.callableAgentIds : undefined
         const effort = runEffort(baseAgent, runOverride, provider, model)
-        const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, hostBreaker: new HostBreaker(), partialResults, skillProposals, unattended: runsUnattended(trigger), readOnly, called: trigger.source === 'chat' && trigger.calledBy !== undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
+        const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, hostBreaker: new HostBreaker(), partialResults, skillProposals, unattended: runsUnattended(trigger), readOnly, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
 
         ctx.runId = run.id
         const triggerSlug = 'slug' in trigger ? trigger.slug : null

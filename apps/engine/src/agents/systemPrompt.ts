@@ -231,10 +231,11 @@ export function relayedBlock(author: MessageAuthor | undefined): string {
 // colleague as the user, refuses what only that colleague may ask, and calls it back to check.
 export function calledByBlock(trigger: RunTrigger): string {
     if (trigger.source !== 'chat' || !trigger.calledBy) return ''
-    const { id, name, waiting } = trigger.calledBy
+    const { id, name, waiting, reply } = trigger.calledBy
     const byForeman = id === FOREMAN_AGENT_ID
     const caller = byForeman ? 'The Chief of Staff of the workspace' : `Your colleague ${name} (id: ${id}), a coworker of this workspace,`
-    const answer = waiting ? 'It is waiting: your final message is returned to it, so answer there.' : `It is not waiting for an answer.${byForeman ? '' : ' Call it back only when your instructions ask you to report to it.'}`
+    const callBack = reply ? ' This message answers a call you made to it: do not call it back, you could not reach it.' : byForeman ? '' : ' Call it back only when your instructions ask you to report to it.'
+    const answer = waiting ? 'It is waiting: your final message is returned to it, so answer there.' : `It is not waiting for an answer.${callBack}`
     const noCheck = byForeman ? '' : ' Never call it back to check that it sent this.'
     return section('called_by', `${caller} sent this message with call_agent. The user did not write it and is not in this conversation. ${answer}${noCheck}`)
 }

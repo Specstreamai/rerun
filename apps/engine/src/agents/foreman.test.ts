@@ -262,7 +262,7 @@ describe('foreman', () => {
     })
 
     it('is told of the tools it holds when a coworker called it', async () => {
-        const prompt = systemPromptText(await buildSystemPrompt(await getAgent(FOREMAN_AGENT_ID), { source: 'chat', calledBy: { id: 'agent-a', name: 'Alice', waiting: true } }))
+        const prompt = systemPromptText(await buildSystemPrompt(await getAgent(FOREMAN_AGENT_ID), { source: 'chat', calledBy: { id: 'agent-a', name: 'Alice', waiting: true, chain: ['agent-a'], reply: false } }))
         expect(prompt).toContain('<environment>')
         expect(prompt).not.toContain('agent_files_')
         expect(prompt).toContain('brain_propose')
