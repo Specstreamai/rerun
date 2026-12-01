@@ -51,7 +51,7 @@
         "trialFinalNoticeNoCard": "ניסיון {brand} שלך מסתיים בעוד שעתיים, כדאי להוסיף כרטיס כדי שהעמיתים ימשיכו לפעול",
         "trialEndedPaymentFailed": "התשלום הראשון שלך ל-{brand} נכשל, סביבת העבודה תושהה בעוד 24 שעות",
         "trialEndedNoCard": "ניסיון {brand} שלך הסתיים, סביבת העבודה תושהה בעוד שעתיים",
-        "paymentFailed": "התשלום נדחה: סביבת העבודה שלך תושהה בעוד 24 שעות",
+        "paymentFailed": "התשלום נדחה: סביבת העבודה שלך תושהה בעוד {days, plural, =1 {יום} =2 {יומיים} other {# ימים}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {מינוי {brand} שלך מסתיים מחר} one {מינוי {brand} שלך מסתיים מחר} two {מינוי {brand} שלך מסתיים בעוד יומיים} other {מינוי {brand} שלך מסתיים בעוד # ימים}}",
         "archiveExpiring": "{kind, select, sandbox {סביבת הניסוי של {brand} שבארכיון תימחק ב-{date}} other {סביבת העבודה המושהית של {brand} תימחק ב-{date}}}",
         "sandboxIdle": "סביבת הניסוי של {brand} תועבר לארכיון ב-{date} אם לא תפתח אותה",

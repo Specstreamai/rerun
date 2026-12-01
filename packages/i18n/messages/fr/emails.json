@@ -51,7 +51,7 @@
         "trialFinalNoticeNoCard": "Votre essai {brand} se termine dans 2 heures, ajoutez une carte pour que vos coworkers continuent",
         "trialEndedPaymentFailed": "Votre premier paiement {brand} a échoué, votre workspace est mis en pause dans 24 heures",
         "trialEndedNoCard": "Votre essai {brand} est terminé, votre workspace est mis en pause dans 2 heures",
-        "paymentFailed": "Paiement refusé : votre workspace est mis en pause dans 24 heures",
+        "paymentFailed": "Paiement refusé : votre workspace est mis en pause dans {days, plural, =1 {un jour} other {# jours}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {Votre abonnement {brand} se termine demain} other {Votre abonnement {brand} se termine dans # jours}}",
         "archiveExpiring": "{kind, select, sandbox {Votre sandbox {brand} archivée sera supprimée le {date}} other {Votre workspace {brand} en pause sera supprimé le {date}}}",
         "sandboxIdle": "Votre sandbox {brand} sera archivée le {date} si vous ne l'ouvrez pas",

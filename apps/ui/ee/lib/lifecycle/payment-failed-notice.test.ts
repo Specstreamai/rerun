@@ -20,7 +20,7 @@ const INVOICE: DeclinedInvoice = { id: 'in_1', amountDueCents: 1762, currency: '
 
 function database(overrides: Tables = {}) {
     const tables: Tables = {
-        workspaces: { data: { id: 1, name: 'Acme', is_sandbox: false, trial_ends_at: '2026-09-01T00:00:00Z' } },
+        workspaces: { data: { id: 1, name: 'Acme', is_sandbox: false, trial_ends_at: '2026-06-30T00:00:00Z', first_paid_at: '2026-07-05T06:10:00.000Z' } },
         workspace_members: { data: [{ user_id: 'owner' }] },
         lifecycle_emails: {},
         agents: { data: [{ id: 'a1', name: 'Lead Scout' }, { id: 'a2', name: 'Inbox Assistant' }] },
@@ -39,13 +39,14 @@ describe('sendPaymentFailedNotice', () => {
     })
 
     it('sends the amount, the invoice link and when the coworkers stop, with no opt-out', async () => {
+        // Paying for three months: five days before the pause.
         const db = database()
 
         await sendPaymentFailedNotice(db.client, 1, INVOICE, NOW)
 
         expect(sendPaymentFailedEmail).toHaveBeenCalledWith(
             { to: 'owner@example.com', unsubscribeUrl: null, locale: 'en', brand: RERUN_BRAND },
-            { workspaceName: 'Acme', amountLabel: '$17.62', pausedLabel: '6 October, 06:10 UTC', firstCharge: false, billingUrl: 'https://pay.stripe.test/in_1', boardUrl: 'https://app.rerun.build/og/board?sig=banner' },
+            { workspaceName: 'Acme', amountLabel: '$17.62', pausedLabel: '10 October, 06:10 UTC', pausedInDays: 5, firstCharge: false, billingUrl: 'https://pay.stripe.test/in_1', boardUrl: 'https://app.rerun.build/og/board?sig=banner' },
         )
         expect(db.writes('lifecycle_emails')[0].payload).toMatchObject({ user_id: 'owner', workspace_id: 1, sequence_key: 'payment_failed', status: 'sent', metadata: { invoice_id: 'in_1' } })
     })
@@ -105,7 +106,7 @@ describe('sendPaymentFailedNotice', () => {
 
         await sendPaymentFailedNotice(db.client, 1, { ...INVOICE, firstCharge: true }, NOW)
 
-        expect(sendPaymentFailedEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ firstCharge: true }))
+        expect(sendPaymentFailedEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ firstCharge: true, pausedLabel: '6 October, 06:10 UTC', pausedInDays: 1 }))
     })
 
     it('falls back to the billing dialog when Stripe gave no hosted page', async () => {

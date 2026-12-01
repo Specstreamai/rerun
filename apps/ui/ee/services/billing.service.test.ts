@@ -259,6 +259,19 @@ describe('applySubscriptionToWorkspace', () => {
         expect(db.updates()[0].max_agents).toBe(5)
     })
 
+    it('dates the decline when the subscription turns past_due before the invoice event lands', async () => {
+        const db = useDb({ row: { current_period_end: iso(PERIOD_END), subscription_status: 'active', payment_failed_at: '2026-09-01T00:00:00.000Z' } })
+        await applySubscriptionToWorkspace(sub({ status: 'past_due' }))
+        expect(db.updates()[0]).toMatchObject({ subscription_status: 'past_due', payment_failed_at: expect.any(String) })
+        expect(db.updates()[0].payment_failed_at).not.toBe('2026-09-01T00:00:00.000Z')
+    })
+
+    it('leaves the decline date alone while the subscription stays past_due', async () => {
+        const db = useDb({ row: { current_period_end: iso(PERIOD_END), subscription_status: 'past_due', payment_failed_at: '2026-11-28T00:00:00.000Z' } })
+        await applySubscriptionToWorkspace(sub({ status: 'past_due' }))
+        expect(db.updates()[0]).not.toHaveProperty('payment_failed_at')
+    })
+
     it('lifts the trial cap when the trial converts', async () => {
         const db = useDb({ row: { current_period_end: iso(PERIOD_END - 86_400), subscription_status: 'trialing', max_agents: TRIAL_ACTIVE_AGENTS, max_seats: 3, rerun_budget_micros: 0 } })
         await applySubscriptionToWorkspace(sub({ status: 'active' }))
@@ -404,14 +417,28 @@ describe('markSubscriptionPastDue', () => {
         expect(m.sendPaymentFailedNotice).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { id: 'in_1', amountDueCents: 4900, currency: 'usd', hostedUrl: 'https://pay.stripe.test/in_1', firstCharge: false })
     })
 
-    it('starts the day of grace on the first attempt, and leaves it alone on a retry', async () => {
-        const first = useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'active', first_paid_at: PAID_AT } })
+    it('starts the grace on the first attempt, and leaves it alone on a retry', async () => {
+        const first = useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'active', first_paid_at: PAID_AT, payment_failed_at: null } })
         await markSubscriptionPastDue(sub(), invoice)
         expect(first.updates()).toEqual([{ subscription_status: 'past_due', payment_failed_at: expect.any(String) }])
 
-        const retry = useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'past_due', first_paid_at: PAID_AT } })
+        const retry = useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'past_due', first_paid_at: PAID_AT, payment_failed_at: '2026-11-28T00:00:00.000Z' } })
         await markSubscriptionPastDue(sub(), { ...invoice, attempt_count: 2 } as Stripe.Invoice)
         expect(retry.updates()).toEqual([{ subscription_status: 'past_due' }])
+    })
+
+    it('starts the grace and tells the owner on a retry that is the first decline it hears of', async () => {
+        const db = useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'active', first_paid_at: PAID_AT, payment_failed_at: '2026-09-01T00:00:00.000Z' } })
+        await markSubscriptionPastDue(sub(), { ...invoice, attempt_count: 2 } as Stripe.Invoice)
+        expect(db.updates()).toEqual([{ subscription_status: 'past_due', payment_failed_at: expect.any(String) }])
+        expect(m.sendPaymentFailedNotice).toHaveBeenCalledWith(db.client, WORKSPACE_ID, expect.objectContaining({ id: 'in_1', firstCharge: false }))
+    })
+
+    it('dates a past_due retry that finds no date, without telling the owner again', async () => {
+        const db = useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'past_due', first_paid_at: PAID_AT, payment_failed_at: null } })
+        await markSubscriptionPastDue(sub(), { ...invoice, attempt_count: 3 } as Stripe.Invoice)
+        expect(db.updates()).toEqual([{ subscription_status: 'past_due', payment_failed_at: expect.any(String) }])
+        expect(m.sendPaymentFailedNotice).not.toHaveBeenCalled()
     })
 
     it('leaves a trial alone while its bank asks for 3-D Secure on the pending change', async () => {
@@ -423,7 +450,7 @@ describe('markSubscriptionPastDue', () => {
     })
 
     it('stays silent when Stripe retries the same invoice', async () => {
-        useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'past_due', first_paid_at: PAID_AT } })
+        useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'past_due', first_paid_at: PAID_AT, payment_failed_at: '2026-11-28T00:00:00.000Z' } })
         await markSubscriptionPastDue(sub(), { ...invoice, attempt_count: 2 } as Stripe.Invoice)
         expect(m.sendPaymentFailedNotice).not.toHaveBeenCalled()
     })

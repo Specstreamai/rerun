@@ -1564,6 +1564,9 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
         stripe_subscription_id: subscription.id,
         stripe_price_id: subscription.items.data.find(item => isBasePriceId(item.price?.id))?.price.id ?? basePriceId(),
         subscription_status: subscription.status,
+        // Stripe sends this and `invoice.payment_failed` in no set order: whichever lands first dates
+        // the decline, so the teardown never reads a past_due without a date, or with an old one.
+        ...(subscription.status === 'past_due' && existing?.subscription_status !== 'past_due' ? { payment_failed_at: new Date().toISOString() } : {}),
         current_period_end: newPeriodEnd,
         // Always written, never spread conditionally: a cancellation withdrawn from the portal has
         // to clear this back to null, and it is the only signal the reminder ladder counts down
@@ -1690,9 +1693,12 @@ function awaitsPendingUpdatePayment(subscription: Stripe.Subscription, invoice: 
 }
 
 // Flag a workspace as past_due after a failed invoice payment. The subscription is kept, so Stripe's
-// retries or a new card bring it back at the same price, and so is the machine for one more day:
-// the teardown counts from `payment_failed_at` (PAYMENT_FAILED_GRACE_MS), and the owner is told
-// here. Both happen on the first attempt only, so a retry neither restarts the day nor writes again.
+// retries or a new card bring it back at the same price, and so is the machine for a few more days:
+// the teardown counts from `payment_failed_at` (paymentFailedPauseAt), also dated by
+// applySubscriptionToWorkspace when its event comes first. The owner is told here, on the first
+// decline heard of: the first attempt, or a retry whose earlier attempts never reached us. A retry
+// neither restarts the countdown nor writes it again, unless the workspace was not past_due yet or
+// has no date: without one, the teardown would have none to wait on.
 export async function markSubscriptionPastDue(subscription: Stripe.Subscription, invoice: Stripe.Invoice): Promise<void> {
     if (isTemplateSubscription(subscription) || isLifetimeAddonsSubscription(subscription)) return
     if (awaitsPendingUpdatePayment(subscription, invoice)) return
@@ -1700,15 +1706,16 @@ export async function markSubscriptionPastDue(subscription: Stripe.Subscription,
     if (!workspaceId) return
     if (!(await ownsWorkspacePlan(workspaceId, subscription))) return
     const supabase = createServiceRoleClient()
-    const { data: existing } = await selectMaybeSingle(supabase, 'workspaces', ['subscription_status', 'first_paid_at'] as const, { id: workspaceId })
+    const { data: existing } = await selectMaybeSingle(supabase, 'workspaces', ['subscription_status', 'first_paid_at', 'payment_failed_at'] as const, { id: workspaceId })
     const firstAttempt = invoice.attempt_count <= 1
+    const startsCountdown = firstAttempt || existing?.subscription_status !== 'past_due' || !existing?.payment_failed_at
     const { error } = await supabase
         .from('workspaces')
-        .update<WorkspaceUpdate>({ subscription_status: 'past_due', ...(firstAttempt ? { payment_failed_at: new Date().toISOString() } : {}) })
+        .update<WorkspaceUpdate>({ subscription_status: 'past_due', ...(startsCountdown ? { payment_failed_at: new Date().toISOString() } : {}) })
         .eq('id', workspaceId)
     if (error) throw error
     if (existing?.subscription_status === 'trialing') await reportTrialPaymentFailed(subscription, workspaceId, invoice)
-    if (firstAttempt) {
+    if (firstAttempt || existing?.subscription_status !== 'past_due') {
         await sendPaymentFailedNotice(supabase, workspaceId, {
             id: invoice.id ?? null,
             amountDueCents: invoice.amount_due,

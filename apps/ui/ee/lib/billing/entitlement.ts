@@ -1,14 +1,14 @@
 // A subscription that is merely late on an invoice is still a subscription: Stripe retries for
 // days before giving up, so `past_due` keeps its plan, its price and its way back through the plan
-// dialog until the subscription is really over. What it loses, a day after the first declined
-// charge, is its machine, see isMachineEntitled.
+// dialog until the subscription is really over. What it loses, a few days after the first declined
+// charge (paymentFailedPauseAt), is its machine, see isMachineEntitled.
 const ENTITLED_STATUSES = new Set(['active', 'trialing', 'past_due'])
 
 export function isSubscriptionEntitled(status: string | null | undefined): boolean {
     return ENTITLED_STATUSES.has(status ?? '')
 }
 
-// Whether the workspace keeps a running machine for good. A declined charge leaves it one more day
+// Whether the workspace keeps a running machine for good. A declined charge leaves it a few more days
 // (decideTeardown), then pauses it: the archive costs the customer nothing but a restore, and paying
 // the open invoice brings it back on the same subscription.
 export function isMachineEntitled(status: string | null | undefined): boolean {

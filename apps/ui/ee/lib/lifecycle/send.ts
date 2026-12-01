@@ -36,7 +36,7 @@ import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { emailTranslator, type EmailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import type { TeamStatus } from '@/lib/og/team-board'
-import { BOX_DELETION_GRACE_MS, PAYMENT_FAILED_GRACE_MS } from '@/ee/lib/billing/grace'
+import { BOX_DELETION_GRACE_MS, paymentFailedPauseAt } from '@/ee/lib/billing/grace'
 import { warmTemplateEmailCards } from '@/lib/templates/email-card'
 import { loadRecommendCandidates, recommendTemplates } from '@/lib/templates/recommend'
 import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
@@ -209,10 +209,10 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const reason = snapshot.trialPaymentFailed ? 'payment_failed' : 'no_card'
             const invoiceUrl = reason === 'payment_failed' ? await openInvoiceUrl(workspace?.stripe_customer_id ?? null) : null
             // Each counted the way the teardown counts it, so the time in the email is the time
-            // that will be honoured: a day from the declined charge, or two hours from this send
-            // and not from the trial's end date, even if this email is going out late.
+            // that will be honoured: a day from the declined charge of a trial that never paid, or two
+            // hours from this send and not from the trial's end date, even if this email is going out late.
             const declinedAt = reason === 'payment_failed' && workspace?.payment_failed_at ? new Date(workspace.payment_failed_at) : null
-            const pausedAt = declinedAt ? new Date(declinedAt.getTime() + PAYMENT_FAILED_GRACE_MS) : new Date(now.getTime() + BOX_DELETION_GRACE_MS)
+            const pausedAt = declinedAt ? paymentFailedPauseAt({ declinedAt, firstPaidAt: null, everPaid: false }) : new Date(now.getTime() + BOX_DELETION_GRACE_MS)
             const boardUrl = await banner('offline')
             return {
                 send: () =>

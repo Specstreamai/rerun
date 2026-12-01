@@ -51,7 +51,7 @@
         "trialFinalNoticeNoCard": "Tu prueba de {brand} termina en 2 horas, añade una tarjeta para que tus coworkers sigan funcionando",
         "trialEndedPaymentFailed": "Tu primer pago de {brand} falló, tu workspace se pausa en 24 horas",
         "trialEndedNoCard": "Tu prueba de {brand} terminó, tu workspace se pausa en 2 horas",
-        "paymentFailed": "Pago rechazado: tu workspace se pausa en 24 horas",
+        "paymentFailed": "Pago rechazado: tu workspace se pausa en {days, plural, =1 {un día} other {# días}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {Tu suscripción de {brand} termina mañana} other {Tu suscripción de {brand} termina en # días}}",
         "archiveExpiring": "{kind, select, sandbox {Tu sandbox de {brand} archivado se elimina el {date}} other {Tu workspace de {brand} en pausa se elimina el {date}}}",
         "sandboxIdle": "Tu sandbox de {brand} se archiva el {date} si no lo abres",

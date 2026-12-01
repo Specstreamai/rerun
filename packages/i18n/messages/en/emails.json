@@ -19,6 +19,7 @@
         "paymentFailed": "{pausedAt} is a day and an hour in UTC (\"25 November, 16:00 UTC\"), {amount} an amount with its currency.",
         "organizationCreditOut.bodyNamed": "To the team of an agency: one of the workspaces it runs for a client has no AI credits left.",
         "organizationBilling": "To the owners of an organization: an agency that resells Rerun to its own clients under its own brand, and pays Rerun a monthly subscription for a number of client workspaces. {organization} is the agency's name, kept as is.",
+        "subjects.paymentFailed": "{days} is how many days the workspace keeps running before it pauses: 1 for a first charge, 3 to 7 for a customer who has paid before.",
         "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\"."
     },
     "common": {
@@ -73,7 +74,7 @@
         "trialFinalNoticeNoCard": "Your {brand} trial ends in 2 hours, add a card to keep your coworkers running",
         "trialEndedPaymentFailed": "Your first {brand} payment failed, your workspace is paused in 24 hours",
         "trialEndedNoCard": "Your {brand} trial has ended, your workspace is paused in 2 hours",
-        "paymentFailed": "Payment declined: your workspace is paused in 24 hours",
+        "paymentFailed": "Payment declined: your workspace pauses in {days, plural, =1 {a day} other {# days}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {Your {brand} subscription ends tomorrow} other {Your {brand} subscription ends in # days}}",
         "archiveExpiring": "{kind, select, sandbox {Your archived {brand} sandbox is deleted on {date}} other {Your paused {brand} workspace is deleted on {date}}}",
         "sandboxIdle": "Your {brand} sandbox is archived on {date} unless you open it",

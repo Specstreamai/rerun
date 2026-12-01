@@ -51,7 +51,7 @@
         "trialFinalNoticeNoCard": "{brand} 체험이 2시간 후에 끝나요. 동료가 계속 일하도록 카드를 등록하세요",
         "trialEndedPaymentFailed": "{brand} 첫 결제에 실패했어요. 24시간 후 워크스페이스가 일시 중지돼요",
         "trialEndedNoCard": "{brand} 체험이 끝났어요. 2시간 후 워크스페이스가 일시 중지돼요",
-        "paymentFailed": "결제 거절: 24시간 후 워크스페이스가 일시 중지돼요",
+        "paymentFailed": "결제 거절: {days, plural, other {#일}} 후 워크스페이스가 일시 중지돼요",
         "subscriptionEnding": "{daysLeft, plural, =1 {{brand} 구독이 내일 끝나요} other {{brand} 구독이 #일 후에 끝나요}}",
         "archiveExpiring": "{kind, select, sandbox {보관된 {brand} 샌드박스가 {date}에 삭제돼요} other {일시 중지된 {brand} 워크스페이스가 {date}에 삭제돼요}}",
         "sandboxIdle": "{brand} 샌드박스를 열지 않으면 {date}에 보관돼요",

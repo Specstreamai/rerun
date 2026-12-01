@@ -51,7 +51,7 @@
         "trialFinalNoticeNoCard": "تنتهي تجربة {brand} خلال ساعتين، أضف بطاقة ليواصل زملاؤك العمل",
         "trialEndedPaymentFailed": "فشلت دفعتك الأولى في {brand}، وستتوقف مساحة العمل خلال 24 ساعة",
         "trialEndedNoCard": "انتهت تجربة {brand}، وستتوقف مساحة العمل خلال ساعتين",
-        "paymentFailed": "رُفضت الدفعة: ستتوقف مساحة العمل خلال 24 ساعة",
+        "paymentFailed": "رُفضت الدفعة: ستتوقف مساحة العمل خلال {days, plural, =1 {يوم واحد} =2 {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {ينتهي اشتراكك في {brand} غدًا} zero {ينتهي اشتراكك في {brand} اليوم} one {ينتهي اشتراكك في {brand} غدًا} two {ينتهي اشتراكك في {brand} خلال يومين} few {ينتهي اشتراكك في {brand} خلال # أيام} many {ينتهي اشتراكك في {brand} خلال # يومًا} other {ينتهي اشتراكك في {brand} خلال # يوم}}",
         "archiveExpiring": "{kind, select, sandbox {تُحذف بيئتك التجريبية المؤرشفة في {brand} في {date}} other {تُحذف مساحة العمل المتوقفة في {brand} في {date}}}",
         "sandboxIdle": "تُؤرشف بيئتك التجريبية في {brand} في {date} ما لم تفتحها",

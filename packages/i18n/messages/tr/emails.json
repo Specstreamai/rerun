@@ -51,7 +51,7 @@
         "trialFinalNoticeNoCard": "{brand} denemeniz 2 saat içinde bitiyor, coworker'larınızın çalışmaya devam etmesi için bir kart ekleyin",
         "trialEndedPaymentFailed": "İlk {brand} ödemeniz başarısız oldu, çalışma alanınız 24 saat içinde duraklatılacak",
         "trialEndedNoCard": "{brand} denemeniz sona erdi, çalışma alanınız 2 saat içinde duraklatılacak",
-        "paymentFailed": "Ödeme reddedildi: çalışma alanınız 24 saat içinde duraklatılacak",
+        "paymentFailed": "Ödeme reddedildi: çalışma alanınız {days, plural, =1 {bir gün} other {# gün}} içinde duraklatılacak",
         "subscriptionEnding": "{daysLeft, plural, =1 {{brand} aboneliğiniz yarın bitiyor} other {{brand} aboneliğiniz # gün içinde bitiyor}}",
         "archiveExpiring": "{kind, select, sandbox {Arşivlenen {brand} sandbox'ınız {date} tarihinde silinecek} other {Duraklatılan {brand} çalışma alanınız {date} tarihinde silinecek}}",
         "sandboxIdle": "{brand} sandbox'ınızı açmazsanız {date} tarihinde arşivlenecek",

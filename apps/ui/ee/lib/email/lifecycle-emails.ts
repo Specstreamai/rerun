@@ -142,9 +142,10 @@ export function sendTrialEndedEmail(
 
 export function sendPaymentFailedEmail(
     recipient: Recipient,
-    input: { workspaceName: string | null; amountLabel?: string; pausedLabel: string; firstCharge?: boolean; billingUrl: string; boardUrl?: string },
+    input: { workspaceName: string | null; amountLabel?: string; pausedLabel: string; pausedInDays: number; firstCharge?: boolean; billingUrl: string; boardUrl?: string },
 ): Promise<SendEmailResult> {
-    return deliver(recipient, 'payment_failed', translatorFor(recipient)('subjects.paymentFailed'), React.createElement(PaymentFailed, { ...input, ...frameOf(recipient) }))
+    const { pausedInDays, ...props } = input
+    return deliver(recipient, 'payment_failed', translatorFor(recipient)('subjects.paymentFailed', { days: pausedInDays }), React.createElement(PaymentFailed, { ...props, ...frameOf(recipient) }))
 }
 
 // One email for the three rungs of the cancellation ladder, so the rung it was sent for has to

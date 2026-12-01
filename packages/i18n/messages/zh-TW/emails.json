@@ -51,7 +51,7 @@
         "trialFinalNoticeNoCard": "您的 {brand} 試用將於 2 小時後結束，請新增信用卡讓同事繼續執行",
         "trialEndedPaymentFailed": "您的首次 {brand} 付款失敗，工作區將於 24 小時後暫停",
         "trialEndedNoCard": "您的 {brand} 試用已結束，工作區將於 2 小時後暫停",
-        "paymentFailed": "付款遭拒：您的工作區將於 24 小時後暫停",
+        "paymentFailed": "付款遭拒：您的工作區將於 {days, plural, other {# 天}}後暫停",
         "subscriptionEnding": "{daysLeft, plural, =1 {您的 {brand} 訂閱將於明天結束} other {您的 {brand} 訂閱將於 # 天後結束}}",
         "archiveExpiring": "{kind, select, sandbox {您已封存的 {brand} 沙盒將於 {date} 刪除} other {您已暫停的 {brand} 工作區將於 {date} 刪除}}",
         "sandboxIdle": "除非您開啟，否則您的 {brand} 沙盒將於 {date} 封存",
