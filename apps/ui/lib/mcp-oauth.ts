@@ -337,6 +337,35 @@ const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
             authorizeParams: { token_access_type: 'offline' },
         },
     },
+    // Xero registers no client on its own, and serves real organisations only to a paid developer plan.
+    // Its access tokens last 30 minutes, and `offline_access` is what hands out a refresh token. The
+    // resource advertises every accounting scope, writes to journals and bank transactions included:
+    // the coworker asks for invoices, contacts and reports only.
+    {
+        mcpOrigin: 'https://api.xero.com',
+        clientIdEnv: 'RERUN_XERO_MCP_CLIENT_ID',
+        clientSecretEnv: 'RERUN_XERO_MCP_CLIENT_SECRET',
+        engineRefreshes: true,
+        signIn: {
+            authorizationEndpoint: 'https://login.xero.com/identity/connect/authorize',
+            tokenEndpoint: 'https://identity.xero.com/connect/token',
+            scopesSupported: [
+                'openid',
+                'profile',
+                'email',
+                'offline_access',
+                'accounting.invoices',
+                'accounting.contacts',
+                'accounting.settings.read',
+                'accounting.payments.read',
+                'accounting.banktransactions.read',
+                'accounting.reports.profitandloss.read',
+                'accounting.reports.balancesheet.read',
+                'accounting.reports.trialbalance.read',
+                'accounting.reports.aged.read',
+            ],
+        },
+    },
 ]
 
 // The endpoints Rerun itself wrote for this MCP origin may sit on another domain than the server,

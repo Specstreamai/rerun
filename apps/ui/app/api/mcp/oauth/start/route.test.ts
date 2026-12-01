@@ -334,6 +334,54 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
         })
     })
 
+    describe('for Xero, whose authorization server registers no client and whose resource advertises every accounting scope', () => {
+        const XERO_MCP = 'https://api.xero.com/mcp/v1'
+
+        beforeEach(() => {
+            vi.mocked(getVaultItem).mockResolvedValue({ ...entry, slug: 'xero', oauth: { serverName: 'xero', url: XERO_MCP } } as never)
+            documents = {
+                'https://api.xero.com/.well-known/oauth-protected-resource/mcp/v1': {
+                    resource: XERO_MCP,
+                    authorization_servers: ['https://identity.xero.com'],
+                    scopes_supported: ['openid', 'offline_access', 'accounting.invoices', 'accounting.manualjournals', 'accounting.banktransactions', 'accounting.payments'],
+                },
+                'https://identity.xero.com/.well-known/oauth-authorization-server': {
+                    issuer: 'https://identity.xero.com',
+                    authorization_endpoint: 'https://login.xero.com/identity/connect/authorize',
+                    token_endpoint: 'https://identity.xero.com/connect/token',
+                    token_endpoint_auth_methods_supported: ['client_secret_basic', 'client_secret_post'],
+                    code_challenge_methods_supported: ['S256'],
+                },
+            }
+        })
+
+        it('has no client to sign in with until Rerun has its own Xero app', async () => {
+            const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'xero' })
+
+            expect(res.status).toBe(400)
+        })
+
+        it("signs in through Rerun's own Xero app, asking for invoices, contacts and reports with offline access", async () => {
+            vi.stubEnv('RERUN_XERO_MCP_CLIENT_ID', 'xero-app')
+            vi.stubEnv('RERUN_XERO_MCP_CLIENT_SECRET', 'xero-secret')
+
+            const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'xero' })
+
+            expect(res.status).toBe(200)
+            const authorize = new URL(((await res.json()) as { authorizationUrl: string }).authorizationUrl)
+            expect(authorize.origin + authorize.pathname).toBe('https://login.xero.com/identity/connect/authorize')
+            expect(authorize.searchParams.get('client_id')).toBe('xero-app')
+            expect(authorize.searchParams.get('resource')).toBe(XERO_MCP)
+            const scopes = authorize.searchParams.get('scope')?.split(' ')
+            expect(scopes).toEqual(expect.arrayContaining(['offline_access', 'accounting.invoices', 'accounting.contacts', 'accounting.reports.profitandloss.read']))
+            expect(scopes).not.toContain('accounting.manualjournals')
+            expect(scopes).not.toContain('accounting.banktransactions')
+            const context = decodeContext(res.cookies.getAll()[0].value)
+            expect(context).toMatchObject({ clientId: 'xero-app', tokenEndpoint: 'https://identity.xero.com/connect/token', mcpUrl: XERO_MCP })
+            expect(context.clientSecret).toBeUndefined()
+        })
+    })
+
     describe('for ThriveDesk, whose registration only accepts the redirect domains on its own list', () => {
         const THRIVEDESK_MCP = 'https://mcp.thrivedesk.com'
         const THRIVEDESK_REGISTER = 'https://mcp.thrivedesk.com/oauth/register'
