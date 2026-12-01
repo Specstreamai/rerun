@@ -1,0 +1,209 @@
+{
+    "appAccount": {
+        "addAccount": "Додати акаунт",
+        "connectTitle": "Підключіть акаунт {provider}",
+        "connectHint": "Підключається один раз для робочого простору, і будь-який колега може ним діяти.",
+        "connect": "Підключити {provider}",
+        "actsAs": "Діє як",
+        "accountName": "Акаунт {provider}",
+        "selected": "Цей колега діє від імені цього акаунта",
+        "lastAccount": "Видаліть {app}, щоб прибрати останній акаунт цього колеги",
+        "appAccount": "Акаунт {app}",
+        "needsAttention": "Потребує уваги в {app}",
+        "wakeWhen": "Будити цього колегу, коли",
+        "wakeWhenAccount": "Будити цього колегу з {account}, коли",
+        "done": "Готово",
+        "timing": {
+            "rightAway": "Одразу",
+            "everyFewHours": "Перевірка кожні кілька годин"
+        },
+        "unavailable": "{app} поки недоступний у цьому робочому просторі.",
+        "wakeEvents": {
+            "message_received": "Надходить повідомлення",
+            "accepted_invitation": "Запрошення прийнято",
+            "invitation_received": "Надходить запрошення"
+        }
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Вхід",
+            "key": "API-ключ",
+            "stdio": "Локально",
+            "app": "Акаунт робочого простору",
+            "other": "Підключити"
+        },
+        "description": {
+            "oauth": "Вхід через захищене спливне вікно.",
+            "key": "Вставте API-ключ сервісу.",
+            "stdio": "Працює локально на вашому engine.",
+            "app": "Виберіть акаунт, підключений до робочого простору.",
+            "other": "Облікові дані не потрібні."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Помилка авторизації",
+        "startFailed": "Не вдалося почати підключення",
+        "startOAuthFailed": "Не вдалося запустити OAuth",
+        "connectedAs": "Підключено як {account}",
+        "connected": "Підключено",
+        "retry": "Повторити",
+        "secureTitle": "Захищене підключення",
+        "secureBody": "Це підключення обслуговує один із наших надійних партнерів.",
+        "waiting": "Очікуємо авторизацію…",
+        "connect": "Підключити"
+    },
+    "credentialGuide": {
+        "title": "Як отримати {label}"
+    },
+    "customMcp": {
+        "custom": "Власний",
+        "connect": "Підключити",
+        "edit": "Змінити {name}",
+        "remove": "Видалити {name}",
+        "removeTitle": "Видалити {name}?",
+        "removeDescription": "Колега втратить усі інструменти цього сервера, а вхід буде скинуто.",
+        "removeConfirm": "Видалити",
+        "status": {
+            "connected": "Підключено · {count, plural, one {# інструмент} few {# інструменти} many {# інструментів} other {# інструмента}}",
+            "needsAuth": "Потрібен вхід",
+            "unreachable": "Недоступний",
+            "noAnswer": "Сервер не відповів."
+        }
+    },
+    "requestApp": {
+        "required": "Опишіть застосунок, який вам потрібен",
+        "sent": "Запит надіслано. Дякуємо, ми його розглянемо.",
+        "title": "Запросити застосунок",
+        "description": "Розкажіть, який застосунок вам потрібен і як ви його використовуватимете. Далі ми візьмемося самі.",
+        "placeholder": "Опишіть потрібний застосунок…",
+        "cancel": "Скасувати",
+        "send": "Надіслати запит"
+    },
+    "alternatives": {
+        "label": "Також працює з"
+    },
+    "configForm": {
+        "configured": "{name} налаштовано",
+        "connectTitle": "Підключити {name}",
+        "signInOAuth": "Увійдіть у {name}, щоб колега міг ним користуватися.",
+        "signInManaged": "Увійдіть через {name}, щоб колега міг ним користуватися. {brand} подбає про підключення.",
+        "setUp": "Налаштувати {name}",
+        "authentication": "Автентифікація",
+        "backToMethods": "Назад до способів",
+        "connecting": "Підключення…",
+        "connect": "Підключити",
+        "installing": "Встановлення…",
+        "chooseAccount": "Виберіть акаунт",
+        "install": "Встановити",
+        "noTarget": "Сервіс потребує входу, але не повернув адреси для підключення.",
+        "missingFields": "Деякі обовʼязкові поля ще не заповнено."
+    },
+    "fields": {
+        "selectPlaceholder": "Виберіть…",
+        "chooseFile": "або виберіть файл",
+        "dropFile": "Перетягніть файл, щоб заповнити поле",
+        "fileTooLarge": "Файл завеликий для облікових даних."
+    },
+    "installed": {
+        "title": "{name} встановлено",
+        "nextTurn": "Доступно з наступного ходу: {tools}"
+    },
+    "list": {
+        "addAccount": "Додати акаунт",
+        "needsSignIn": "Потрібен вхід",
+        "needsSetup": "Потрібне налаштування",
+        "add": "Додати"
+    },
+    "suggestion": {
+        "loading": "Завантаження застосунків…",
+        "loadFailed": "Не вдалося завантажити {name}.",
+        "notFoundSkipped": "Немає в каталозі, пропущено.",
+        "notNow": "Не зараз",
+        "connect": "Підключити",
+        "cancel": "Скасувати",
+        "connected": "{name} підключено",
+        "reconnect": "Перепідключити",
+        "notFound": "Немає в каталозі.",
+        "skipped": "Пропущено.",
+        "skip": "Пропустити",
+        "finish": "Завершити",
+        "nextApp": "Наступний застосунок",
+        "fromVault": "Уже у Vault",
+        "useAccount": "Використати {label}",
+        "connectNew": "Новий акаунт"
+    },
+    "signInPopup": {
+        "connecting": "Підключення до {name}…",
+        "connected": "Підключено. Можете закрити це вікно.",
+        "connectedAs": "Підключено як {account}. Можете закрити це вікно."
+    },
+    "categories": {
+        "payments": "Платежі",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Маркетинг",
+        "seo": "SEO",
+        "analytics": "Аналітика",
+        "dev": "Розробка",
+        "productivity": "Продуктивність",
+        "other": "Інше"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Перевірка",
+            "success": "Пройдено",
+            "danger": "Не пройдено",
+            "warning": "Немає відповіді"
+        },
+        "step": {
+            "key": "Ключ",
+            "server": "Сервер",
+            "tools": "Інструменти"
+        },
+        "running": {
+            "key": "Перевіряємо ключ…",
+            "server": "Звертаємося до сервера…",
+            "tools": "Отримуємо інструменти…"
+        },
+        "value": {
+            "key": "Повний ключ"
+        },
+        "problem": {
+            "masked": {
+                "title": "Схоже, ключ замасковано.",
+                "detail": "Скопіюйте повний ключ із {name}."
+            },
+            "rejected": {
+                "title": "{name} відхилив цей ключ.",
+                "detail": "Перевірте, чи скопіювали правильний."
+            },
+            "forbidden": {
+                "title": "Бракує дозволу.",
+                "detail": "Цей ключ не має доступу до вашого акаунта {name}."
+            },
+            "unreachable": {
+                "title": "Сервер недоступний.",
+                "detail": "За адресою {host} ніхто не відповідає."
+            },
+            "outage": {
+                "title": "{name} не відповідає.",
+                "detail": "Ключ збережено. Спробуйте за хвилину."
+            },
+            "failed": {
+                "title": "{name} не пройшов перевірку.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Перевірку підключення пройдено.",
+        "connected": "{name} підключено",
+        "tools": "{count, plural, one {# інструмент} few {# інструменти} many {# інструментів} other {# інструмента}}",
+        "badge": {
+            "testing": "Перевірка",
+            "connected": "Підключено",
+            "notTested": "Не перевірено",
+            "notConnected": "Не підключено"
+        },
+        "close": "Закрити",
+        "tryAgain": "Спробувати ще раз"
+    }
+}

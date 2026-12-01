@@ -1,0 +1,75 @@
+{
+    "switch": {
+        "label": "Вигляд",
+        "board": "Дошка",
+        "simple": "Класичний"
+    },
+    "list": {
+        "label": "Колеги",
+        "search": "Пошук",
+        "empty": "Колег поки немає",
+        "newBox": "Новий Box",
+        "emptyBox": "Немає колег",
+        "boxMore": "Дії для {name}"
+    },
+    "tile": {
+        "more": "Більше для {name}",
+        "newConversation": "Нова розмова",
+        "allConversations": "Усі розмови",
+        "card": "Картка колеги",
+        "pin": "Закріпити вгорі",
+        "unpin": "Відкріпити"
+    },
+    "chat": {
+        "allConversations": "Усі розмови",
+        "allConversationsRunning": "{count, plural, one {Усі розмови, # активна} few {Усі розмови, # активні} many {Усі розмови, # активних} other {Усі розмови, # активної}}",
+        "pick": "Виберіть колегу ліворуч.",
+        "card": "Картка колеги"
+    },
+    "line": {
+        "paused": "Призупинено",
+        "waiting": "Чекає на вас",
+        "error": "Щось пішло не так",
+        "working": "Працює",
+        "workingOn": "Працює · {detail}",
+        "asleep": "Спить",
+        "asleepAbout": "Спить · {about}",
+        "you": "Ви: {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Запитайте що завгодно",
+        "card": "{named, select, yes {Картка: {name}} other {Картка Chief of Staff}}",
+        "rename": "Назвіть свого Chief of Staff"
+    },
+    "details": {
+        "label": "Картка: {name}"
+    },
+    "phone": {
+        "pinned": "Закріплені",
+        "recent": "Нещодавні",
+        "byBox": "За Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Перевірки",
+        "toggle": "Перевіряти самостійно",
+        "next": "Наступна перевірка {when}",
+        "waiting": "Чекає, поки хтось напише першим",
+        "off": "Вимкнено",
+        "unavailable": "Вимкнено на цьому сервері",
+        "switchedOff": "Спершу ввімкніть перевірки",
+        "recent": "Нещодавні",
+        "runNow": "Перевірити зараз",
+        "started": "Перевірка триває. Напише вам, лише якщо буде що сказати.",
+        "empty": "Перевірок ще не було",
+        "reasons": {
+            "pulse": "Щоденний огляд, нічого нового",
+            "promise": "Повернувся, як обіцяв, нічого нового",
+            "manual": "Перевірено, нічого нового"
+        },
+        "failed": "Перевірку не завершено",
+        "running": "Перевірка",
+        "stopped": "Перевірку зупинено"
+    }
+}

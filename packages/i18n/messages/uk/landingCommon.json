@@ -1,0 +1,511 @@
+{
+    "site": {
+        "title": "Rerun: AI-працівники на вашому плані ChatGPT або Claude",
+        "description": "AI-працівники для продажів, підтримки, маркетингу й адміністрування. На вашому плані ChatGPT чи Claude, кредитах або ключі API. {trialDays} днів безкоштовно."
+    },
+    "nav": {
+        "items": {
+            "features": "Можливості",
+            "useCases": "Сценарії",
+            "industries": "Галузі",
+            "templates": "Шаблони",
+            "whiteLabel": "White label",
+            "pricing": "Ціни",
+            "community": "Спільнота",
+            "resources": "Ресурси"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Колеги",
+                "description": "Дайте завдання, і колега поверне готову роботу."
+            },
+            "coworker-manager": {
+                "label": "Менеджер колег",
+                "description": "Скажіть, що треба, і він передасть потрібному колезі."
+            },
+            "computer-use": {
+                "label": "Робота з комп'ютером",
+                "description": "Працює у ваших застосунках, як людина."
+            },
+            "tools": {
+                "label": "{count}+ інструментів у комплекті",
+                "description": "Gmail, Stripe, HubSpot і будь-який MCP-сервер."
+            },
+            "human-in-the-loop": {
+                "label": "Людина в процесі",
+                "description": "Перед важливими діями вони питають вас."
+            },
+            "runs-24-7": {
+                "label": "Працює 24/7, у Європі",
+                "description": "Ночі, вихідні, ноутбук закрито: робота триває."
+            },
+            "second-brain": {
+                "label": "Другий мозок",
+                "description": "Знає вашу пропозицію, ринок і тон."
+            },
+            "workspaces": {
+                "label": "Робочі простори",
+                "description": "Один акаунт, окремий простір для кожного бізнесу."
+            },
+            "invite-your-team": {
+                "label": "Запросіть усю команду",
+                "description": "Усі на одній дошці, без доплат."
+            },
+            "coworkers-work-together": {
+                "label": "Колеги працюють разом",
+                "description": "Один знаходить ліди, інший їм пише."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Агенція",
+                "description": "Нові клієнти, виконання і звіти для клієнтів."
+            },
+            "freelancers": {
+                "label": "Фриланс",
+                "description": "Бек-офіс, на який ніколи не було часу."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Замовлення, залишки, відгуки й конкуренти."
+            },
+            "real-estate": {
+                "label": "Нерухомість",
+                "description": "Продавці, запити, оголошення й оренда."
+            },
+            "startups": {
+                "label": "Стартап",
+                "description": "Воронка, запуски, метрики й підтримка."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Відтік, відгуки, релізи і вхідні заявки."
+            },
+            "legal": {
+                "label": "Право і комплаєнс",
+                "description": "Договори, зобов'язання, строки й аудити."
+            },
+            "recruiting": {
+                "label": "Рекрутинг і HR",
+                "description": "Відбір, співбесіди й супровід кандидатів."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Шукати ліди",
+                "description": "Вакансії, штат і ваша CRM, зіставлені."
+            },
+            "trackSales": {
+                "label": "Стежити за продажами",
+                "description": "Виручка, воронка й таблиця щоранку."
+            },
+            "runAds": {
+                "label": "Вести рекламу",
+                "description": "Витрати щодня, збиткові кампанії на паузі."
+            },
+            "watchCompetitors": {
+                "label": "Стежити за конкурентами",
+                "description": "Їхні ціни, запуски і ваші прогалини в ключових словах."
+            },
+            "createContent": {
+                "label": "Створювати контент",
+                "description": "Від запиту, що просідає, до оновленого допису."
+            },
+            "postSocial": {
+                "label": "Публікувати в соцмережах",
+                "description": "Допис щоранку, відповіді на коментарі."
+            },
+            "replyCustomers": {
+                "label": "Відповідати клієнтам",
+                "description": "Непрочитане розібрано, відповіді у вашому тоні."
+            },
+            "triageInbox": {
+                "label": "Розбирати пошту",
+                "description": "Мітки, чернетки відповідей, два листи для вас."
+            },
+            "prepareMeetings": {
+                "label": "Готуватися до зустрічей",
+                "description": "Короткий бриф про співрозмовника перед дзвінком."
+            },
+            "trackOrders": {
+                "label": "Стежити за замовленнями",
+                "description": "Затримки помічено, клієнтів попереджено першими."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Експерти",
+                "description": "Перевірені творці колег, яких можна найняти."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Долучайтеся до спільноти й отримуйте допомогу наживо."
+            }
+        },
+        "resources": {
+            "docs": {
+                "label": "Документація",
+                "description": "Створюйте, підключайте й запускайте колег."
+            },
+            "blog": {
+                "label": "Блог",
+                "description": "Новини продукту, посібники й сценарії для колег."
+            }
+        },
+        "faq": "FAQ",
+        "solution": "Рішення",
+        "trialCta": "Спробувати за $0",
+        "openMenu": "Відкрити меню",
+        "closeMenu": "Закрити меню",
+        "menu": "Меню",
+        "main": "Головна",
+        "starOnGithub": "Зірка на GitHub",
+        "login": "Увійти",
+        "download": "Завантажити",
+        "openWebApp": "Відкрити вебзастосунок",
+        "browseAll": {
+            "label": "Усі шаблони",
+            "description": "Уся бібліотека, усі категорії на одній сторінці."
+        },
+        "becomeExpert": "Стати експертом",
+        "startFree": "Почати безкоштовно",
+        "goToApp": "До застосунку",
+        "logo": {
+            "brandKit": "Брендбук",
+            "copy": "Копіювати логотип (SVG)",
+            "download": "Завантажити логотип"
+        },
+        "featureGroups": {
+            "coworkers": "Ваші колеги",
+            "how": "Як вони працюють",
+            "everywhere": "Усюди",
+            "control": "Контроль за вами"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Колеги",
+                "description": "Дайте завдання, і колега поверне готову роботу."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Скажіть, що треба, і він поставить задачу потрібному колезі."
+            },
+            "coworkers-work-together": {
+                "label": "Колеги працюють разом",
+                "description": "Один знаходить ліди, інший їм пише."
+            },
+            "second-brain": {
+                "label": "Другий мозок",
+                "description": "Ваша пропозиція, ринок і тон в одному місці."
+            },
+            "computer-use": {
+                "label": "Робота з комп'ютером",
+                "description": "Працює у ваших застосунках, як людина."
+            },
+            "your-computer": {
+                "label": "Ваш комп'ютер",
+                "description": "Підключіть Mac чи ПК і викликайте його через # у чаті."
+            },
+            "tools": {
+                "label": "{connectors}+ інструментів",
+                "description": "Gmail, Stripe, LinkedIn, WhatsApp і будь-який MCP-сервер."
+            },
+            "lead-data": {
+                "label": "Дані про ліди й SEO",
+                "description": "Email, телефони й позиції на запит."
+            },
+            "desktop-app": {
+                "label": "Десктопний застосунок",
+                "description": "Швидке питання з будь-якого застосунку, колеги в доку."
+            },
+            "mobile-app": {
+                "label": "Мобільний застосунок",
+                "description": "iPhone, iPad і Android, з віджетами."
+            },
+            "runs-24-7": {
+                "label": "Працює 24/7, у Європі",
+                "description": "Рутини й вебхуки, навіть коли ноутбук закрито."
+            },
+            "human-in-the-loop": {
+                "label": "Людина в процесі",
+                "description": "Перед важливими діями вони питають вас."
+            },
+            "bring-your-own-ai": {
+                "label": "Ваш власний AI",
+                "description": "Ваш план Claude чи ChatGPT або власний ключ API."
+            },
+            "security": {
+                "label": "Безпека",
+                "description": "Щонічні зашифровані бекапи, сервери в Європі."
+            },
+            "workspaces": {
+                "label": "Простори й команда",
+                "description": "Простір для кожного бізнесу, уся команда безкоштовно."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Агенція",
+                "description": "Нові клієнти, виконання і звіти для клієнтів."
+            },
+            "freelancers": {
+                "label": "Фриланс",
+                "description": "Бек-офіс, на який ніколи не було часу."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Замовлення, залишки, відгуки й конкуренти."
+            },
+            "real-estate": {
+                "label": "Нерухомість",
+                "description": "Продавці, запити, оголошення й оренда."
+            },
+            "startups": {
+                "label": "Стартап",
+                "description": "Залучення коштів, воронка й запуск."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Відтік, підтримка, онбординг і релізи."
+            },
+            "legal": {
+                "label": "Право і комплаєнс",
+                "description": "Договори, зобов'язання, строки й аудити."
+            },
+            "recruiting": {
+                "label": "Рекрутинг і HR",
+                "description": "Відбір, співбесіди й супровід кандидатів."
+            },
+            "creators": {
+                "label": "Автори й медіа",
+                "description": "Сценарії, монтаж, спонсори і спільнота."
+            },
+            "consulting": {
+                "label": "Консалтинг і коучинг",
+                "description": "Ознайомчі дзвінки, результати й нагадування."
+            },
+            "accounting": {
+                "label": "Бухгалтерія і фінанси",
+                "description": "Дебіторка, кредиторка, закриття й податки."
+            },
+            "marketing": {
+                "label": "Маркетингова команда",
+                "description": "Кампанії, контент, SEO і цифри."
+            },
+            "sales": {
+                "label": "Відділ продажів",
+                "description": "Пошук клієнтів, воронка й ведення акаунтів."
+            },
+            "hospitality": {
+                "label": "Гостинність",
+                "description": "Гості, відгуки, персонал і заходи."
+            },
+            "local-business": {
+                "label": "Місцевий бізнес",
+                "description": "Запити, відгуки, рахунки й облік."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Шукати ліди",
+                "description": "Вакансії, штат і ваша CRM, зіставлені."
+            },
+            "track-sales": {
+                "label": "Стежити за продажами",
+                "description": "Виручка, воронка й таблиця щоранку."
+            },
+            "run-ads": {
+                "label": "Вести рекламу",
+                "description": "Витрати щодня, збиткові кампанії на паузі."
+            },
+            "watch-competitors": {
+                "label": "Стежити за конкурентами",
+                "description": "Їхні ціни, запуски і ваші прогалини в ключових словах."
+            },
+            "create-content": {
+                "label": "Створювати контент",
+                "description": "Від запиту, що просідає, до оновленого допису."
+            },
+            "post-on-social": {
+                "label": "Публікувати в соцмережах",
+                "description": "Допис щоранку, відповіді на коментарі."
+            },
+            "reply-to-customers": {
+                "label": "Відповідати клієнтам",
+                "description": "Непрочитане розібрано, відповіді у вашому тоні."
+            },
+            "triage-inbox": {
+                "label": "Розбирати пошту",
+                "description": "Мітки, чернетки відповідей, два листи для вас."
+            },
+            "prepare-meetings": {
+                "label": "Готуватися до зустрічей",
+                "description": "Короткий бриф про співрозмовника перед дзвінком."
+            },
+            "track-orders": {
+                "label": "Стежити за замовленнями",
+                "description": "Затримки помічено, клієнтів попереджено першими."
+            },
+            "chase-invoices": {
+                "label": "Нагадувати про рахунки",
+                "description": "Прострочені нагадано, оплати зіставлено."
+            },
+            "screen-candidates": {
+                "label": "Відбирати кандидатів",
+                "description": "Резюме прочитано, шортлист з поясненням."
+            }
+        },
+        "breadcrumb": "Навігаційний ланцюжок"
+    },
+    "github": {
+        "star": "Зірка",
+        "ariaStar": "Поставте зірку Rerun на GitHub",
+        "ariaCount": "Rerun на GitHub, зірок: {count}"
+    },
+    "heroCta": "Почати безкоштовно",
+    "finalCta": {
+        "proof": "{count}+ компаній працюють на Rerun",
+        "titleLead": "Наймайте колег на плані <switch></switch>,",
+        "titleTail": "<mark>за який ви вже платите.</mark>",
+        "steps": {
+            "plug": "Підключіть свою підписку",
+            "hire": "Налаштуйте колег",
+            "run": "Ведіть бізнес разом з колегами"
+        },
+        "step": "{rank}. {label}"
+    },
+    "openSource": {
+        "announce": "Rerun тепер з відкритим кодом<wide> за AGPL-3.0</wide>",
+        "cta": "Зірка на GitHub"
+    },
+    "footer": {
+        "ctaTitle": "Ваш перший колега<br></br>за три хвилини",
+        "ctaButton": "Почати безкоштовно",
+        "tagline": "Доручіть роботу колегам. Створюйте їх, дивіться, як вони працюють, і тримайте все під контролем.",
+        "productHuntAlt": "Rerun - AI-колеги з відкритим кодом, які справді виконують роботу | Product Hunt",
+        "columns": {
+            "features": "Можливості",
+            "industries": "Галузі",
+            "solutions": "Рішення",
+            "compare": "Порівняння",
+            "guides": "Посібники",
+            "resources": "Ресурси",
+            "legal": "Право"
+        },
+        "resources": {
+            "about": "Про нас",
+            "docs": "Документація",
+            "github": "GitHub",
+            "pricing": "Ціни",
+            "support": "Підтримка",
+            "templates": "Шаблони",
+            "compare": "Порівняння",
+            "blog": "Блог",
+            "findExpert": "Знайти експерта",
+            "becomeExpert": "Стати експертом",
+            "whatsNew": "Що нового",
+            "brandKit": "Брендбук",
+            "community": "Спільнота",
+            "affiliate": "Партнерська програма",
+            "partnerBadge": "Партнерський бейдж"
+        },
+        "compareLink": "Rerun чи {name}",
+        "guides": {
+            "aiEmployees": "AI-працівники",
+            "smallBusiness": "AI-агенти для малого бізнесу",
+            "cost": "Вартість AI-працівника",
+            "noCode": "No-code конструктори AI-агентів",
+            "n8n": "Альтернативи n8n",
+            "personal": "Персональні AI-агенти",
+            "hermes": "Альтернативи Hermes"
+        },
+        "legal": {
+            "terms": "Умови використання",
+            "refunds": "Повернення коштів",
+            "acceptableUse": "Допустиме використання",
+            "creatorTerms": "Умови для авторів",
+            "privacy": "Політика конфіденційності",
+            "cookies": "Політика щодо cookie",
+            "dpa": "DPA",
+            "partnerTerms": "Умови White Label"
+        },
+        "copyright": "© {year} Rerun від {legalName}. Усі права захищено.",
+        "language": "Мова",
+        "categories": {
+            "agencies": "Агенції",
+            "ecommerce": "E-commerce",
+            "saas": "SaaS",
+            "sales": "Продажі",
+            "recruiting": "Рекрутинг",
+            "real-estate": "Нерухомість",
+            "legal": "Право і комплаєнс",
+            "creators": "Автори",
+            "productivity": "Продуктивність",
+            "other": "Інше"
+        },
+        "cookieSettings": "Налаштування cookie"
+    },
+    "discord": "Приєднатися до Discord",
+    "tabNudge": {
+        "firstCoworker": "3 хв до вашого першого колеги",
+        "allDay": "Колеги, які працюють на вас 24/7",
+        "welcomeGuest": "З поверненням. Ваш перший колега за 3 хвилини.",
+        "welcomeMember": "З поверненням. Ваші колеги працюють у застосунку.",
+        "start": "Почати безкоштовно",
+        "goToApp": "До застосунку",
+        "dismiss": "Закрити"
+    },
+    "notFound": {
+        "homeAria": "Головна Rerun",
+        "title": "Ця сторінка зійшла зі сценарію.",
+        "body": "Сторінки, яку ви шукаєте, немає або її перенесено. Повернімося на правильний шлях.",
+        "back": "На головну"
+    },
+    "crash": {
+        "title": "Щось пішло не так.",
+        "body": "На сторінці сталася неочікувана помилка. Оновіть її, щоб продовжити з того самого місця.",
+        "reload": "Оновити",
+        "back": "На головну"
+    },
+    "og": {
+        "default": {
+            "line1": "Ваші завдання",
+            "line2": "виконує AI",
+            "accent": "Навіть поки ви спите."
+        },
+        "experts": {
+            "line1": "Наймайте найкращих",
+            "accent": "AI-експертів",
+            "cta": "Найняти експерта",
+            "hire": "Найняти",
+            "badges": {
+                "Studio": "Студія",
+                "Freelancer": "Фрилансер",
+                "Expert": "Експерт"
+            }
+        },
+        "compare": {
+            "vs": "Rerun чи",
+            "cta": "Дивитися порівняння"
+        }
+    },
+    "composerPlaceholder": "Напишіть повідомлення...",
+    "dialog": {
+        "close": "Закрити"
+    },
+    "app": {
+        "download": "Завантажити застосунок",
+        "appStore": "Завантажте в App Store",
+        "playStore": "Завантажте з Google Play",
+        "menu": "macOS, Windows і Linux",
+        "desktop": "Десктопний застосунок",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "access": {
+        "boxManage": "Змінити це може лише адміністратор або менеджер цього Box.",
+        "aiProvidersAdminOnly": "Змінювати провайдерів ШІ може лише адміністратор.",
+        "noManagedBox": "Щоб додати колегу, потрібен Box, яким ви керуєте. Створіть його на {host} або зверніться до адміністратора.",
+        "boxesFailed": "Не вдалося завантажити ваші Boxes. Спробуйте ще раз за мить.",
+        "noBoxYet": "У цьому робочому просторі ще немає Box. Створіть його на {host}.",
+        "foremanAdminOnly": "Змінювати Chief of Staff може лише адміністратор."
+    },
+    "page": {
+        "loadFailed": "Не вдалося завантажити. Спробуйте ще раз за мить."
+    },
+    "details": {
+        "back": "Назад",
+        "more": "Більше",
+        "delete": "Видалити колегу",
+        "edit": "Редагувати",
+        "files": "Файли",
+        "apps": "Застосунки",
+        "routines": "Рутини",
+        "computer": "Компʼютер",
+        "notifications": "Сповіщення",
+        "working": "Працює",
+        "idle": "Вільний",
+        "off": "Вимкнено",
+        "none": "Немає",
+        "appsToConnect": "Підключити: {count}",
+        "appsConnected": "Підключено: {count}",
+        "filesCount": "{count}",
+        "filesTruncated": "{count}+",
+        "routinesOn": "Увімкнено: {count}",
+        "renameTitle": "Перейменувати",
+        "save": "Зберегти",
+        "renameFailed": "Не вдалося перейменувати",
+        "deleteTitle": "Видалити {name}?",
+        "deleteMessage": "Колегу та його дані буде видалено назавжди. Цю дію не можна скасувати.",
+        "deleteConfirm": "Видалити",
+        "deleteFailed": "Не вдалося видалити"
+    },
+    "apps": {
+        "title": "Застосунки",
+        "status": {
+            "needsSignIn": "Потрібен вхід",
+            "needsSetup": "Потрібне налаштування",
+            "error": "Помилка"
+        },
+        "connect": "Підключити",
+        "connectNew": "Новий акаунт",
+        "empty": "Застосунків поки немає.",
+        "askInChat": "Попросіть {name} у чаті додати застосунок.",
+        "connectFailed": "Не вдалося підключити {name}"
+    },
+    "files": {
+        "title": "Файли",
+        "media": "Медіа",
+        "docs": "Документи",
+        "earlier": "Раніше",
+        "thisMonth": "Цього місяця",
+        "open": "Відкрити {name}",
+        "fileFallback": "файл",
+        "noMedia": "Немає медіа",
+        "noDocs": "Немає документів",
+        "emptyHint": "Тут зʼявиться те, що створює {name}.",
+        "truncated": "Лише найновіші файли. Усі вони є у вебі."
+    },
+    "routines": {
+        "title": "Рутини",
+        "once": "Один раз, {date}",
+        "webhook": "Webhook",
+        "empty": "Рутин поки немає.",
+        "askInChat": "Попросіть {name} у чаті налаштувати її.",
+        "turnOnFailed": "Не вдалося ввімкнути {name}",
+        "turnOffFailed": "Не вдалося вимкнути {name}"
+    },
+    "create": {
+        "title": "Новий колега",
+        "nameLabel": "Імʼя",
+        "namePlaceholder": "Scout",
+        "descriptionLabel": "Що має робити?",
+        "descriptionPlaceholder": "Знайти маркетингові агенції у Львові й підготувати перший лист кожній",
+        "descriptionHelp": "Його перше завдання. Він одразу візьметься до роботи.",
+        "boxLabel": "Box",
+        "submit": "Створити",
+        "pausedTitle": "Колегу {name} призупинено",
+        "pausedMessage": "У вашому плані немає вільного місця для колеги. Перейдіть на Pro на rerun.build, щоб мати необмежену кількість колег.",
+        "failed": "Не вдалося створити колегу"
+    }
+}

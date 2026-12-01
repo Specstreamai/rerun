@@ -1,0 +1,43 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}",
+        "stepsWithFailures": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}, з помилкою: {failed}",
+        "failed": "З помилкою: {failed}"
+    },
+    "tool": {
+        "input": "Вхідні дані",
+        "error": "Помилка",
+        "output": "Результат",
+        "completedInMs": "Виконано за {ms} мс",
+        "completedInSeconds": "Виконано за {seconds} с"
+    },
+    "reasoning": {
+        "thinking": "Думає...",
+        "thought": "Міркування"
+    },
+    "compaction": {
+        "running": "Стискання контексту…",
+        "failed": "Не вдалося стиснути контекст",
+        "done": "Контекст стиснуто",
+        "summarized": "Підсумовано попередніх повідомлень: {count}",
+        "recovered": "Звільнено ~{count} токенів"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}",
+        "idle": "Без дій {minutes} хв",
+        "stop": "Зупинити це завдання",
+        "failed": "Помилка",
+        "stopped": "Зупинено, частину роботи збережено",
+        "stoppedWithRun": "Зупинено разом із запуском",
+        "earlier": "+{count} раніше",
+        "verbs": {
+            "web_search": "Пошук: {summary}",
+            "web_fetch": "Читання: {summary}",
+            "browser_navigate": "Перегляд: {summary}",
+            "shell_exec": "Виконання: {summary}",
+            "fs_read": "Читання: {summary}",
+            "fs_write": "Запис: {summary}",
+            "fs_edit": "Редагування: {summary}"
+        }
+    }
+}

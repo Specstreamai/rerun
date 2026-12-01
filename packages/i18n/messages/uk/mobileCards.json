@@ -1,0 +1,102 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {{name}: відкрити «Чат»} actions {{name}: відкрити «До розгляду»} services {{name}: відкрити «Застосунки»} mcp {{name}: відкрити MCP} skills {{name}: відкрити «Навички»} data {{name}: відкрити «База даних»} memories {{name}: відкрити «Знання»} files {{name}: відкрити «Файли»} scheduled {{name}: відкрити «Рутини»} triggers {{name}: відкрити «Тригери»} other {{name}}}"
+    },
+    "connect": {
+        "added": "{name}: додано",
+        "connectedNote": "Підключено, колега може цим користуватися",
+        "signInNote": "Увійдіть один раз, щоб колега міг цим користуватися",
+        "connected": "Підключено",
+        "signingIn": "Вхід…",
+        "signIn": "Увійти",
+        "connectNew": "Новий акаунт",
+        "signInNeeded": "Потрібен вхід",
+        "unreachable": "Недоступний",
+        "couldNotConnect": "Не вдалося підключити {name}",
+        "notAdded": "Не додано",
+        "customServer": "Власний MCP-сервер",
+        "customServerAt": "Власний MCP-сервер · {host}",
+        "connecting": "Підключення…",
+        "connect": "Підключити",
+        "installed": "{name}: встановлено",
+        "availableNextTurn": "Доступно з наступного кроку: {tools}"
+    },
+    "event": {
+        "notification": "Надіслав вам сповіщення",
+        "setUp": "{name}: налаштовано",
+        "setupComplete": "Налаштування завершено",
+        "schedules": "{count, plural, one {# розклад увімкнено} few {# розклади увімкнено} many {# розкладів увімкнено} other {# розкладу увімкнено}}",
+        "triggers": "{count, plural, one {# тригер увімкнено} few {# тригери увімкнено} many {# тригерів увімкнено} other {# тригера увімкнено}}",
+        "newBrainPage": "Нова сторінка Brain: {title}",
+        "brainChange": "Зміна в Brain: {title}",
+        "proposedNote": "Запропоновано на розгляд. Нічого не зміниться, поки хтось не прийме.",
+        "undone": "Скасовано: {title}",
+        "undoneNote": "Попередню версію повернуто.",
+        "undo": "Скасувати",
+        "undoFailed": "Не вдалося скасувати цю зміну",
+        "tryAgainShortly": "Спробуйте ще раз за мить."
+    },
+    "brain": {
+        "saved": "Brain оновлено: {title}",
+        "created": "Нова сторінка Brain: {title}",
+        "deleted": "Видалено з Brain: {title}",
+        "accepted": "Зміну прийнято: {title}",
+        "acceptedBy": "Прийнято зміну (автор: {name}): {title}",
+        "dismissed": "Зміну відхилено: {title}",
+        "dismissedBy": "Відхилено зміну (автор: {name}): {title}",
+        "notes": {
+            "saved": "Збережено. Кожен колега читатиме це з наступного запуску.",
+            "deleted": "Жоден колега більше це не читає. Історію збережено.",
+            "accepted": "Збережено. Кожен колега читатиме це з наступного запуску.",
+            "dismissed": "Сторінка не змінилася."
+        }
+    },
+    "file": {
+        "open": "Відкрити {name}",
+        "title": "{count, plural, =0 {Файл} one {Файл} few {# файли} many {# файлів} other {# файлу}}",
+        "size": {
+            "b": "{value} Б",
+            "kb": "{value} КБ",
+            "mb": "{value} МБ"
+        }
+    },
+    "skill": {
+        "remembering": "Запамʼятовування",
+        "remembered": "Запамʼятовано",
+        "failed": "Не вдалося запамʼятати",
+        "retry": "Повторити",
+        "dismiss": "Закрити",
+        "notRemembered": "Не запамʼятовано",
+        "remember": "Запамʼятати",
+        "no": "Ні",
+        "hideDetails": "Сховати деталі",
+        "showDetails": "Показати деталі"
+    },
+    "sources": {
+        "count": "{count, plural, one {# джерело} few {# джерела} many {# джерел} other {# джерела}}"
+    },
+    "table": {
+        "partial": "{shown} з {total}"
+    },
+    "published": {
+        "asksPublic": "{coworker} хоче, щоб посилання міг відкрити будь-хто",
+        "keepPrivate": "Залишити приватним",
+        "makePublic": "Зробити публічним",
+        "madePublicByYou": "Ви зробили публічним",
+        "madePublic": "Зроблено публічним",
+        "keptFor": "Лише для учасників простору {workspace}",
+        "unpublished": "Знято з публікації",
+        "copy": "Копіювати посилання",
+        "copied": "Скопійовано",
+        "open": "Відкрити",
+        "updateFailed": "Не вдалося оновити посилання",
+        "fallbackCoworker": "Ваш колега",
+        "fallbackWorkspace": "Робочий простір",
+        "access": {
+            "public": "Будь-хто з посиланням",
+            "workspace": "Учасники простору {workspace}",
+            "password": "Будь-хто з паролем",
+            "invited": "Лише запрошені вами"
+        }
+    }
+}

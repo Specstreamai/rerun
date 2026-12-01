@@ -1,0 +1,520 @@
+{
+    "close": "Закрити",
+    "chat": {
+        "actionApproval": {
+            "title": "Потрібне схвалення",
+            "previous": "Попереднє схвалення",
+            "next": "Наступне схвалення",
+            "decline": "Не зараз",
+            "explain": "Пояснити",
+            "approve": "Схвалити",
+            "approved": "Схвалено"
+        },
+        "alert": {
+            "title": "Сповіщення",
+            "markAsRead": "Позначити прочитаним"
+        },
+        "approval": {
+            "title": "Потрібне схвалення: {label}",
+            "responded": "Відповідь: <b>{choice}</b>",
+            "choices": {
+                "once": "Дозволити раз",
+                "session": "Цю сесію",
+                "always": "Завжди",
+                "deny": "Відхилити"
+            }
+        },
+        "decline": {
+            "placeholder": "Чому ні? (необовʼязково)",
+            "back": "Назад",
+            "confirm": "Підтвердити"
+        },
+        "question": {
+            "typeAnswer": "Введіть відповідь…",
+            "somethingElse": "Інше",
+            "attachFiles": "Додати файли",
+            "dropFiles": "Перетягніть файли, щоб додати",
+            "record": "Відповісти голосом",
+            "useRecording": "Використати запис",
+            "discardRecording": "Скасувати запис",
+            "selectAll": "Оберіть усі, що підходять",
+            "dismiss": "Закрити запитання",
+            "skip": "Пропустити",
+            "submit": "Надіслати відповіді",
+            "next": "Наступне запитання"
+        },
+        "reasoning": {
+            "thinking": "Думає...",
+            "thoughtFor": "Думав {duration}",
+            "thought": "Подумав"
+        },
+        "secret": {
+            "saveFailed": "Не вдалося зберегти облікові дані",
+            "titleOne": "Потрібні облікові дані",
+            "titleMany": "Потрібні облікові дані",
+            "dismiss": "Відхилити запит даних",
+            "storedAs": "Збережено як {key}",
+            "replacePlaceholder": "Уже збережено. Введіть значення, щоб замінити",
+            "placeholder": "Вставте значення",
+            "whereToFind": "Де його знайти",
+            "storageNote": "Зберігається на вашому engine як змінна колеги. Ніколи не надсилається моделі.",
+            "vaultNote": "Збережено у Vault вашого робочого простору. Ніколи не надсилається моделі.",
+            "skip": "Пропустити",
+            "saving": "Збереження…",
+            "save": "Зберегти"
+        },
+        "skillProposal": {
+            "remembering": "Запамʼятовує",
+            "remembered": "Запамʼятано",
+            "failed": "Не вдалося запамʼятати",
+            "retry": "Повторити",
+            "dismiss": "Закрити",
+            "notRemembered": "Не запамʼятано",
+            "remember": "Запамʼятати",
+            "no": "Ні",
+            "view": "Переглянути",
+            "hideDetails": "Сховати деталі",
+            "showDetails": "Показати деталі"
+        },
+        "steps": {
+            "previous": "Попередній крок",
+            "next": "Наступний крок",
+            "goTo": "Перейти до кроку {step}"
+        },
+        "table": {
+            "boxDatabase": "База даних Box",
+            "coworkerDatabase": "База даних колеги",
+            "rows": "{count, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}",
+            "columnsHidden": "деякі стовпці приховано",
+            "groupedBy": "групування: {column}",
+            "open": "Відкрити базу",
+            "empty": "Рядків ще немає.",
+            "more": "+ ще {count}",
+            "rating": "{value} з 5"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Збільшити",
+        "zoomOut": "Зменшити",
+        "recenter": "По центру",
+        "recenterView": "Центрувати вигляд"
+    },
+    "consent": {
+        "rejectAll": "Відхилити всі",
+        "acceptAll": "Прийняти всі",
+        "region": "Згода на cookie",
+        "title": "Cookie",
+        "short": "Ми використовуємо {ads, select, true {аналітичні й рекламні cookie} other {аналітичні cookie}}. <policy>Політика cookie</policy>",
+        "long": "{ads, select, true {Ми використовуємо аналітичні й рекламні cookie, щоб розуміти, як використовують {brand}, і оцінювати нашу рекламу.} other {Ми використовуємо аналітичні cookie, щоб розуміти, як використовують {brand}.}} Cookie, потрібні для входу, чату підтримки й збереження ваших налаштувань, завжди ввімкнені. <policy>Політика cookie</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Ваш профіль",
+                    "description": "Фото, банер, імʼя і як ви працюєте."
+                },
+                "about": {
+                    "title": "Про вас",
+                    "description": "Де ви і чим займаєтеся."
+                },
+                "pricing": {
+                    "title": "Ставки й доступність",
+                    "description": "Ваша доступність і орієнтовні ставки."
+                },
+                "expertise": {
+                    "title": "Ваша експертиза",
+                    "description": "Навички й мови, з якими ви працюєте. Необовʼязково."
+                },
+                "links": {
+                    "title": "Посилання й публікація",
+                    "description": "Додайте посилання, а потім опублікуйте профіль."
+                }
+            },
+            "name": "Імʼя",
+            "namePlaceholder": "напр. Mira Labs",
+            "email": "Ел. пошта",
+            "emailHelper": "Приватно. Бачить лише команда Rerun.",
+            "type": "Тип",
+            "location": "Розташування",
+            "locationPlaceholder": "напр. Київ",
+            "bio": "Про себе",
+            "bioPlaceholder": "Що ви створюєте і кому допомагаєте.",
+            "availability": "Доступність",
+            "budget": "Бюджет",
+            "budgetPlaceholder": "Оберіть діапазон",
+            "skills": "Навички",
+            "skillsPlaceholder": "Оберіть навички",
+            "languages": "Мови",
+            "languagesPlaceholder": "Оберіть мови",
+            "website": "Вебсайт",
+            "back": "Назад",
+            "continue": "Далі"
+        },
+        "types": {
+            "studio": {
+                "title": "Студія",
+                "description": "Агенція чи команда, що працює для клієнтів"
+            },
+            "freelancer": {
+                "title": "Фрилансер",
+                "description": "Незалежний фахівець, що працює сам"
+            },
+            "expert": {
+                "title": "Експерт",
+                "description": "Фахівець, що консультує і скеровує"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Доступний",
+                "hint": "Беру нові проєкти"
+            },
+            "soon": {
+                "label": "Скоро доступний",
+                "hint": "Невдовзі звільнюся"
+            },
+            "unavailable": {
+                "label": "Недоступний",
+                "hint": "Поки що повністю зайнятий"
+            }
+        },
+        "validation": {
+            "nameRequired": "Імʼя обовʼязкове",
+            "nameTooLong": "Імʼя задовге",
+            "nameInvalid": "Імʼя не може містити < або >",
+            "emailRequired": "Ел. пошта обовʼязкова",
+            "emailInvalid": "Недійсна адреса",
+            "bioTooLong": "Опис задовгий",
+            "budgetInvalid": "Недійсний бюджет",
+            "skillInvalid": "Недійсна навичка",
+            "languageInvalid": "Недійсна мова"
+        },
+        "images": {
+            "title": "Фото й банер",
+            "drop": "Відпустіть",
+            "dropBanner": "Перетягніть банер",
+            "dropPhoto": "Перетягніть фото",
+            "upload": "Завантажити",
+            "uploading": "Завантаження…",
+            "changeBanner": "Змінити банер",
+            "uploadPhoto": "Завантажити фото",
+            "remove": "Видалити",
+            "notAnImage": "Оберіть файл зображення."
+        },
+        "card": {
+            "location": "Розташування",
+            "status": "Статус",
+            "links": "Посилання",
+            "namePlaceholder": "Ваше імʼя",
+            "rolePlaceholder": "Rerun Expert"
+        },
+        "preview": {
+            "hire": "Найняти"
+        },
+        "skills": {
+            "agentDesign": "Проєктування агентів",
+            "workflowAutomation": "Автоматизація процесів",
+            "ragKnowledgeBases": "RAG і бази знань",
+            "integrationsApis": "Інтеграції та API",
+            "mcpServers": "MCP-сервери",
+            "promptEngineering": "Промпт-інжиніринг",
+            "dataPipelines": "Конвеєри даних",
+            "chatbotsSupport": "Чат-боти й підтримка",
+            "voiceAgents": "Голосові агенти",
+            "leadGenOutreach": "Лідогенерація й аутріч",
+            "crmAutomation": "Автоматизація CRM",
+            "webScraping": "Вебскрапінг",
+            "ecommerceAutomation": "Автоматизація e-commerce",
+            "analyticsReporting": "Аналітика й звітність",
+            "fineTuning": "Файнтюнінг",
+            "noCodeAutomation": "No-code автоматизація"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Спитати Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Питайте що завгодно про робочий простір",
+            "description": "Ваш Chief of Staff створює колег і керує ними разом з вами"
+        },
+        "header": {
+            "closeChat": "Закрити чат",
+            "resize": "Змінити розмір чату"
+        },
+        "tabs": {
+            "assistant": "Спитати",
+            "tasks": "Завдання",
+            "routines": "Рутини",
+            "card": "Картка"
+        },
+        "periods": {
+            "running": "Виконуються",
+            "morning": "Цього ранку",
+            "afternoon": "Сьогодні вдень",
+            "tonight": "Сьогодні ввечері",
+            "tomorrow": "Завтра",
+            "week": "Цього тижня",
+            "later": "Пізніше",
+            "paused": "Призупинено"
+        },
+        "routines": {
+            "setupFirst": "Спершу завершіть налаштування",
+            "pause": "Призупинити {name}",
+            "resume": "Відновити {name}",
+            "nameLabel": "Назва рутини",
+            "runningJustNow": "Виконується · <1 хв",
+            "runningMinutes": "Виконується · {minutes} хв",
+            "runningHours": "Виконується · {hours} год",
+            "startsNow": "Починається зараз",
+            "startsInMinutes": "Через {minutes} хв",
+            "startsInHours": "Через {hours} год"
+        },
+        "agentPicker": {
+            "openTab": "Відкрити {tab}: {name}"
+        }
+    },
+    "forms": {
+        "optional": "Необовʼязково",
+        "hidePassword": "Сховати пароль",
+        "showPassword": "Показати пароль",
+        "select": "Оберіть…",
+        "search": "Почніть вводити…",
+        "noResults": "Нічого не знайдено",
+        "dropFile": "Перетягніть файл сюди",
+        "remove": "Прибрати {item}"
+    },
+    "primitives": {
+        "loading": "Завантаження",
+        "scrollLeft": "Прокрутити ліворуч",
+        "scrollRight": "Прокрутити праворуч",
+        "carousel": {
+            "previous": "Попереднє: {label}",
+            "next": "Наступне: {label}",
+            "goTo": "Перейти: {label} {index}"
+        }
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Кількість",
+            "totalTokens": "Усього токенів",
+            "inputTokens": "Вхідні токени",
+            "outputTokens": "Вихідні токени",
+            "cachedInputTokens": "Кешовані токени",
+            "reasoningTokens": "Токени міркувань",
+            "cost": "Вартість",
+            "avgDurationMs": "Сер. тривалість",
+            "errorCount": "Помилки",
+            "errorRate": "Частка помилок"
+        },
+        "live": "Наживо",
+        "runStatus": {
+            "running": "Виконується",
+            "done": "Готово",
+            "error": "Помилка",
+            "cancelled": "Скасовано"
+        },
+        "runs": {
+            "emptyTitle": "Запусків ще немає",
+            "emptyDescription": "Тут записується кожен запуск колеги",
+            "steps": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}",
+            "tokens": "Токенів: {tokens}"
+        },
+        "agentStatus": {
+            "idle": "Неактивний",
+            "working": "Працює",
+            "error": "Помилка",
+            "waiting_human": "Чекає на людину",
+            "offline": "Офлайн",
+            "empty": "Немає колег для показу."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "Запусків: {count}",
+                "runSteps": "Кроків запуску: {count}",
+                "toolCalls": "Викликів інструментів: {count}",
+                "sessions": "Сесій: {count}"
+            },
+            "other": "Інше",
+            "loading": "Завантаження...",
+            "noData": "Немає даних за цей період."
+        },
+        "usage": {
+            "input": "Вхід",
+            "output": "Вихід",
+            "cached": "Кеш",
+            "cost": "Вартість",
+            "tokens": "Токени",
+            "totalCost": "Загальна вартість",
+            "totalTokens": "Усього токенів",
+            "runs": "{count, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}}",
+            "noUsage": "Немає використання за цей період."
+        }
+    },
+    "inbox": {
+        "title": "Сповіщення",
+        "resize": "Змінити розмір сповіщень",
+        "close": "Закрити сповіщення",
+        "preferences": "Налаштування",
+        "preferencesUnavailable": "Налаштування тут недоступні",
+        "markAllRead": "Позначити всі прочитаними",
+        "nothingToMark": "Немає непрочитаних",
+        "markRead": "Позначити прочитаним",
+        "noUpdates": "Немає оновлень",
+        "pillLabel": "Сповіщення: {summary}",
+        "pillLabelEmpty": "Сповіщення: немає оновлень",
+        "needsYouRow": "Чекає на вас",
+        "needsYouCount": "{count, plural, one {# чекає на вас} few {# чекають на вас} many {# чекають на вас} other {# чекають на вас}}",
+        "doneCount": "{count, plural, one {# готово} few {# готово} many {# готово} other {# готово}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> чекає на вас} few {<b>#</b> чекають на вас} many {<b>#</b> чекають на вас} other {<b>#</b> чекають на вас}}",
+        "doneRich": "{count, plural, one {<b>#</b> готово} few {<b>#</b> готово} many {<b>#</b> готово} other {<b>#</b> готово}}",
+        "newUpdates": "{count, plural, one {<b>#</b> нове оновлення} few {<b>#</b> нові оновлення} many {<b>#</b> нових оновлень} other {<b>#</b> нового оновлення}}",
+        "running": "{count, plural, one {<n>#</n> завдання виконується} few {<n>#</n> завдання виконуються} many {<n>#</n> завдань виконуються} other {<n>#</n> завдання виконуються}}",
+        "empty": {
+            "title": "Нічого не потребує уваги",
+            "description": "Коли колега потребує вас або завершує завдання, це зʼявляється тут."
+        },
+        "sections": {
+            "needsYou": "Чекає на вас",
+            "headsUps": "До відома",
+            "errors": "Помилки",
+            "done": "Готово"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} поставив вам запитання",
+            "awaiting_approval": "{agent} чекає вашого схвалення",
+            "awaiting_connector": "{agent} потребує підключення застосунку",
+            "waiting_human": "{agent} чекає на вас",
+            "awaiting_ack": "{agent} позначив дещо для вас",
+            "error": "{agent}: сталася помилка",
+            "done": "{agent} завершив запуск"
+        }
+    },
+    "richText": {
+        "bold": "Жирний",
+        "italic": "Курсив",
+        "heading": "Заголовок",
+        "subheading": "Підзаголовок",
+        "bulletList": "Маркований список",
+        "numberedList": "Нумерований список",
+        "quote": "Цитата",
+        "inlineCode": "Код у рядку",
+        "codeBlock": "Блок коду",
+        "link": "Посилання",
+        "linkPrompt": "URL посилання"
+    },
+    "theme": {
+        "label": "Тема",
+        "options": {
+            "system": "Системна",
+            "light": "Світла",
+            "dark": "Темна"
+        }
+    },
+    "newAgent": {
+        "create": "Створити {name}",
+        "createCoworker": "Створити колегу",
+        "apps": "Застосунки",
+        "pickedApps": "Застосунки: {apps}",
+        "or": "Або",
+        "browseTemplates": "Переглянути шаблони",
+        "job": {
+            "placeholder": "Опишіть роботу так, як пояснили б її колезі по команді.",
+            "label": "Що має робити ваш новий колега?"
+        },
+        "name": {
+            "placeholder": "Назвіть колегу",
+            "label": "Імʼя колеги"
+        },
+        "forYou": {
+            "heading": "Або почніть з підібраного для вас",
+            "closeToIdea": "Схоже на вашу ідею",
+            "otherIdeas": "Інші ідеї"
+        },
+        "appsPicker": {
+            "search": "Пошук застосунків",
+            "all": "Усі",
+            "empty": "Застосунку з такою назвою немає.",
+            "limit": "Для початку до {max} застосунків. Пізніше колега зможе підключити більше.",
+            "categories": {
+                "payments": "Платежі",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Маркетинг",
+                "seo": "SEO",
+                "analytics": "Аналітика",
+                "dev": "Розробка",
+                "productivity": "Продуктивність",
+                "other": "Інше"
+            }
+        },
+        "schedule": {
+            "button": "Розклад",
+            "readFromDescription": "Взято з вашого опису",
+            "onASchedule": "За розкладом",
+            "custom": "Власний",
+            "noSchedule": "Без розкладу",
+            "onDemand": "Лише на мій запит",
+            "timeOfDay": "Час доби",
+            "presets": {
+                "weekday": {
+                    "label": "Щобудня о 9:00",
+                    "detail": "З понеділка по пʼятницю"
+                },
+                "monday": {
+                    "label": "Щопонеділка о 9:00",
+                    "detail": "Раз на тиждень"
+                }
+            },
+            "everyDay": "Щодня о {time}",
+            "everyWeekday": "Щобудня о {time}",
+            "everyDays": "Щотижня: {days} о {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Дошка колег",
+        "addBlock": "Додати блок з цього боку",
+        "status": {
+            "idle": "Неактивний",
+            "working": "Працює",
+            "error": "Помилка",
+            "offline": "Офлайн",
+            "waiting_human": "Чекає на вас",
+            "disabled": "Вимкнено",
+            "paused": "Призупинено",
+            "restoring": "Відновлення"
+        },
+        "countdown": {
+            "seconds": "{count} с",
+            "minutes": "{count} хв",
+            "hours": "{count} год",
+            "days": "{count} д"
+        },
+        "untitledBox": "Box без назви",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} one {, # на опрацювання} few {, # на опрацювання} many {, # на опрацювання} other {, # на опрацювання}}{results, plural, =0 {} one {, # новий результат} few {, # нові результати} many {, # нових результатів} other {, # нового результату}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Виконується",
+            "approval": "Чекає на вас",
+            "success": "Готово",
+            "done": "Готово"
+        },
+        "approve": "Схвалити",
+        "edit": "Змінити"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Маркетинг",
+            "sales": "Продажі",
+            "ops": "Операції"
+        },
+        "roles": {
+            "headOfGrowth": "Head of growth",
+            "accountExecutive": "Менеджер з продажу",
+            "operationsSpecialist": "Операційний фахівець"
+        }
+    }
+}

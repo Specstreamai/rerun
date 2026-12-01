@@ -1,0 +1,219 @@
+{
+    "menu": {
+        "label": "Застосунки"
+    },
+    "linkedToRerun": "{provider} повʼязано з {brand}",
+    "slotPrice": {
+        "monthly": "{price}/міс",
+        "yearly": "{price}/рік"
+    },
+    "blocked": {
+        "notSubscribed": "Спершу оформіть підписку {brand}",
+        "paused": "Ваш робочий простір призупинено",
+        "trialSlot": "Пробний період дає один слот {provider}. Щоб додати більше, змініть план.",
+        "lifetimeTrialSlot": "Пробний період дає один слот {provider}. Більше можна додати після нього.",
+        "adminOnly": "Платними застосунками керує лише адміністратор"
+    },
+    "slots": {
+        "footer": "<b>Використано {used} з {total, plural, one {# слота} few {# слотів} many {# слотів} other {# слота}}</b>, {description}",
+        "subscriberTrial": "перший безкоштовно до {date}, потім {price}",
+        "workspaceTrial": "$0 під час пробного періоду, потім оплата разом із планом",
+        "paid": "{price} за кожен, оплата разом із планом",
+        "lifetime": "{price} за кожен, оплата щомісяця",
+        "lifetimeTrial": "безкоштовно під час пробного періоду, потім {price} за кожен",
+        "lifetimeEnding": "вони закінчуються {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "Безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+            "detail": "Потім {price} за акаунт, оплата разом із планом"
+        },
+        "workspaceTrial": {
+            "headline": "$0 під час пробного періоду",
+            "detail": "Потім {price} за акаунт, оплата разом із планом"
+        },
+        "lifetimeTrial": {
+            "detail": "Потім {price} за акаунт, оплата щомісяця"
+        },
+        "freeSlot": {
+            "headline": "Слот чекає на вас",
+            "detail": "Він уже є у вашому плані",
+            "detailLifetime": "Уже у ваших щомісячних слотах",
+            "detailLifetimeEnding": "Ваші слоти закінчуються {date}"
+        },
+        "buySlot": {
+            "headline": "{price} за акаунт",
+            "detail": "Додається до плану, сьогодні оплата за решту періоду"
+        },
+        "lifetimeSlot": {
+            "detail": "Оплата щомісяця, окремо від довічного плану"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Увійдіть знову як {label}",
+        "subscriberTrial": "Безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}, потім {price}",
+        "workspaceTrial": "$0 під час пробного періоду, потім {price} з планом",
+        "default": "Акаунт, від імені якого діють колеги"
+    },
+    "addSlot": {
+        "title": "Додати слот {provider}?",
+        "description": "{price} додається до вашого плану. Сьогодні з вас стягнуть оплату за решту поточного періоду.",
+        "descriptionLifetime": "{price} додається до ваших щомісячних слотів. Сьогодні з вас стягнуть оплату за решту місяця.",
+        "confirm": "Додати слот",
+        "button": "Додати слот",
+        "startTrial": "Почати пробний період"
+    },
+    "intro": {
+        "connect": "Підключити {provider}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Ваші колеги шукають клієнтів із вашого акаунта LinkedIn. Вони пишуть, додають у контакти й нагадують за вас.",
+            "whatsapp": "Ваші колеги відповідають із вашого номера WhatsApp. Вони читають розмову, відповідають і нагадують за вас."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Повідомлення й запрошення",
+                "text": "Пише потенційним клієнтам і нагадує, у межах денних лімітів LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Пошук і перегляд профілів",
+                "text": "Знаходить потрібних людей і читає їхній профіль, перш ніж писати."
+            },
+            "linkedinReplies": {
+                "title": "Прокидається на відповіді",
+                "text": "Відповідь чи прийняте запрошення одразу запускає колегу."
+            },
+            "whatsappReplies": {
+                "title": "Відповіді й нагадування",
+                "text": "Відповідає тим, хто вам пише, текстом, файлами й голосовими."
+            },
+            "whatsappMessages": {
+                "title": "Прокидається на повідомлення",
+                "text": "Нове повідомлення одразу запускає колегу."
+            },
+            "whatsappCareful": {
+                "title": "Дбайливо з вашим номером",
+                "text": "Тримається денних лімітів WhatsApp і ніколи не пише незнайомцям."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Ваш робочий простір призупинено, тому з його акаунтів {provider} виконано вихід. Відновіть робочий простір, а потім перепідключіть їх.",
+        "freeSlot": "Вільний слот",
+        "freeSlotHint": {
+            "subscriberTrial": "Підключіть акаунт, безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+            "workspaceTrial": "Підключіть акаунт, $0 під час пробного періоду",
+            "default": "Підключіть акаунт {provider}, щоб заповнити його"
+        },
+        "addAnother": "Додати ще акаунт",
+        "addAnotherHint": "Додає до плану слот за {price}",
+        "addAnotherHintLifetime": "Додає слот за {price}",
+        "status": {
+            "connected": "Готово",
+            "needsReconnect": "Увійдіть знову",
+            "paused": "Призупинено",
+            "connecting": "Підключення",
+            "disconnected": "Відключено"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Вихід виконано, поки робочий простір був призупинений",
+            "signedOut": "{provider} вийшов із цього акаунта",
+            "rateLimited": "Відпочиває добу: {provider} попросив зменшити активність",
+            "unpaid": "Його слот не оплачено",
+            "unused": "Жоден колега його ще не використовує. Виберіть його в розділі «Сервіси» колеги.",
+            "usedBy": "Використовують: {names}"
+        },
+        "defaultName": "Акаунт {provider}",
+        "reconnect": "Перепідключити",
+        "resume": "Відновити",
+        "disconnectLabel": "Відключити {name}",
+        "disconnectTitle": "Відключити {name}?",
+        "disconnectDescription": "Його колеги одразу втратять інструменти {provider}. Слот залишиться у вашому плані, доки ви не видалите його в розділі «Оплата».",
+        "disconnectDescriptionLifetime": "Його колеги одразу втратять інструменти {provider}. Слот залишиться вашим, доки ви не повернете його тут.",
+        "disconnect": "Відключити",
+        "disconnectTooltip": "Відключити цей акаунт",
+        "giveBack": "Повернути",
+        "giveBackTitle": "Повернути цей слот {provider}?",
+        "giveBackDescription": "З наступного продовження за нього не стягуватиметься оплата, а до того часу ним можна користуватися."
+    },
+    "success": {
+        "connectedIcon": "{provider} підключено",
+        "title": "{app} увімкнено",
+        "body": "<b>{label}</b> підключено. Виберіть його в розділі «Сервіси» колеги, щоб почати роботу.",
+        "yourAccount": "Ваш акаунт",
+        "done": "Готово"
+    },
+    "linkedin": {
+        "method": {
+            "password": "Email і пароль",
+            "cookie": "Cookie сесії"
+        },
+        "cookieLabel": "Cookie сесії (li_at)",
+        "cookieHelp": "Для акаунта, у який ви входите через Google чи Apple. Скопіюйте cookie li_at сайту linkedin.com зі свого браузера.",
+        "emailLabel": "Email LinkedIn",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "Пароль LinkedIn",
+        "passwordPlaceholder": "Ваш пароль LinkedIn",
+        "signInFrom": "Вхід із країни",
+        "signInFromHelp": "LinkedIn довіряє входу з країни, з якої ви зазвичай працюєте.",
+        "searchCountry": "Пошук країни",
+        "noCountry": "Країну не знайдено",
+        "neverStored": "{brand} ніколи не зберігає ваш пароль чи cookie.",
+        "connect": "Підключити",
+        "approval": {
+            "figureLabel": "Телефон із запитом на вхід, кнопка підтвердження підсвічена",
+            "title": "Підтвердьте на телефоні",
+            "body": "LinkedIn надіслав запит на вхід на ваш телефон. Відкрийте застосунок LinkedIn і натисніть <b>Так</b>.",
+            "approved": "Я підтвердив",
+            "polling": "Очікуємо вашого підтвердження",
+            "slow": "Досі нічого? Перевірте застосунок LinkedIn, потім натисніть нижче."
+        },
+        "code": {
+            "title": "Введіть код",
+            "description": "Код із {length} цифр {where}.",
+            "where": {
+                "authenticator": "із застосунку автентифікації",
+                "sentTo": "надісланий LinkedIn: {sentTo}",
+                "sms": "надісланий LinkedIn в SMS",
+                "email": "надісланий LinkedIn на email"
+            },
+            "resend": "Надіслати новий код",
+            "verify": "Підтвердити"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Номер WhatsApp",
+            "invalidPhone": "Це не схоже на повний номер телефону.",
+            "linkBy": "Спосіб привʼязки",
+            "linkByQr": "Відскануйте телефоном код, показаний тут.",
+            "linkByCode": "Якщо ця сторінка відкрита на тому самому телефоні: введіть код у WhatsApp.",
+            "method": {
+                "qr": "Сканувати QR-код",
+                "code": "Ввести код"
+            },
+            "linkedDevice": "{brand} підключається як повʼязаний пристрій, як WhatsApp Web. Ваш телефон працює як завжди.",
+            "submit": "Отримати код"
+        },
+        "link": {
+            "steps": {
+                "open": "Відкрийте WhatsApp на телефоні",
+                "settings": "Налаштування, потім Повʼязані пристрої, потім Привʼязати пристрій",
+                "pointQr": "Наведіть телефон на цей код",
+                "typeCode": "Натисніть «Привʼязати за номером телефону» і введіть цей код"
+            },
+            "expiredTitle": "Термін дії коду минув",
+            "scanTitle": "Відскануйте у WhatsApp",
+            "typeTitle": "Введіть цей код у WhatsApp",
+            "expiredBody": "Код діє три хвилини. Запросіть новий і одразу привʼяжіть телефон.",
+            "onPhone": "На телефоні <b>{phone}</b>",
+            "waiting": "Очікуємо телефон",
+            "switchToCode": "Ввести код натомість",
+            "switchToQr": "Сканувати QR-код натомість",
+            "newCode": "Новий код",
+            "codeLabel": "Код {code}",
+            "qrAlt": "QR-код для привʼязки WhatsApp"
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "Сьогодні",
+        "yesterday": "Учора",
+        "now": "зараз",
+        "minutesAgo": "{count} хв",
+        "hoursAgo": "{count} год",
+        "daysAgo": "{count} д"
+    },
+    "actions": {
+        "close": "Закрити",
+        "cancel": "Скасувати",
+        "done": "Готово",
+        "share": "Поділитися",
+        "update": "Оновити"
+    },
+    "errors": {
+        "tryAgainShortly": "Спробуйте ще раз за мить.",
+        "generic": "Щось пішло не так. Спробуйте ще раз.",
+        "requestFailed": "Помилка запиту: {status}",
+        "uploadFailed": "Помилка завантаження: {status}"
+    },
+    "unread": "Непрочитані",
+    "viewer": {
+        "shareFailed": "Не вдалося поділитися файлом",
+        "noPreview": "Перегляд недоступний. Поділіться файлом, щоб відкрити в іншому застосунку.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Уже у Vault",
+        "useAccount": "Використати {label}",
+        "manageBox": "Ви не керуєте Box цього колеги",
+        "lendFailed": "Не вдалося використати акаунт"
+    }
+}

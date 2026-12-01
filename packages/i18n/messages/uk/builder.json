@@ -1,0 +1,124 @@
+{
+    "contextMenu": {
+        "newCoworker": "Новий колега",
+        "openChat": "Відкрити чат",
+        "rename": "Перейменувати",
+        "settings": "Налаштування",
+        "share": "Поділитися",
+        "duplicate": "Дублювати",
+        "moveToBox": "Перемістити до Box",
+        "noOtherBox": "Немає інших ваших Box",
+        "delete": "Видалити",
+        "manageAccess": "Керувати доступом",
+        "boxAccessAdminOnly": "Лише адміністратор може змінювати доступ до Box",
+        "manageReason": "Це може зробити лише адміністратор або менеджер цього Box",
+        "untitledBox": "Box без назви",
+        "thisCoworker": "цей колега"
+    },
+    "toolbar": {
+        "placementPrompt": "Розмістіть {name} у Box",
+        "placementPromptDefault": "Розмістіть колегу в Box",
+        "placementProgress": "Колега {current} з {total}",
+        "newCoworker": "Новий колега",
+        "template": "Шаблон",
+        "create": "Створити",
+        "search": "Пошук",
+        "unplaced": "Не розміщено: {count}"
+    },
+    "isoBoard": {
+        "boxCta": "Шаблони для {name}",
+        "boxCtaFallback": "Переглянути шаблони",
+        "recruitFirst": "Натисніть, щоб найняти першого колегу",
+        "createBox": "Натисніть, щоб створити Box",
+        "preparingSandbox": "Готуємо вашу пісочницю…",
+        "settingUpTemplate": "Налаштовуємо {title}…",
+        "settingUpCoworker": "Налаштовуємо вашого колегу…",
+        "installTemplate": "Натисніть, щоб встановити {title}",
+        "addBoxOnSide": "Додати Box з цього боку",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Уся дошка",
+            "noBox": "Немає Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Знайомимося з {name}",
+        "statusDone": "{name} коротко",
+        "found": "Знайдено: {count}",
+        "sources": {
+            "website": "Ваш сайт",
+            "domain": "Ваш домен",
+            "registry": "Публічний реєстр",
+            "web": "Інтернет"
+        },
+        "teasers": {
+            "profile": "Читаємо {domain}…",
+            "stack": "Зазираємо під капот {domain}…",
+            "dns": "Перевіряємо вашу пошту…",
+            "registry": "Шукаємо вас у публічному реєстрі…",
+            "site": "Читаємо всі сторінки {domain}…",
+            "search": "Шукаємо {name} в інтернеті…",
+            "linkedinPerson": "Шукаємо вас у LinkedIn…",
+            "linkedinCompany": "Шукаємо {name} у LinkedIn…",
+            "googleBusiness": "Читаємо ваші відгуки в Google…",
+            "catalog": "Переглядаємо магазин {domain}…",
+            "synthesis": "Складаємо все докупи…"
+        },
+        "cards": {
+            "identity": { "title": "Ми вас знайшли" },
+            "audience": { "title": "Кому ви продаєте" },
+            "tools": { "title": "Помічені інструменти" },
+            "mail": {
+                "title": "Ваша пошта",
+                "runsOn": "Пошта працює на <b>{provider}</b>"
+            },
+            "social": { "title": "Де вас видно" },
+            "brand": { "title": "Ваш бренд" },
+            "registry": {
+                "title": "За документами",
+                "since": "З <b>{year}</b> року",
+                "people": "Працівників: <b>{headcount}</b>"
+            },
+            "person": { "title": "Це ви, {firstName}?" },
+            "linkedin": {
+                "title": "Ваша сторінка в LinkedIn",
+                "followers": "підписників",
+                "team": "у команді"
+            },
+            "reviews": {
+                "title": "Що кажуть клієнти",
+                "count": "Відгуків у Google: <n>{count}</n>"
+            },
+            "products": { "title": "Що ви продаєте" },
+            "competitors": { "title": "Ваші конкуренти" },
+            "customers": { "title": "Хто вже купує" },
+            "brain": {
+                "title": "Company Brain",
+                "pages": "{count, plural, one {# сторінка, яку колеги читають} few {# сторінки, які колеги читають} many {# сторінок, які колеги читають} other {# сторінки, які колеги читають}} перед початком роботи",
+                "productsAndCompetitors": "+ {products, plural, one {# продукт} few {# продукти} many {# продуктів} other {# продукту}}, {competitors, plural, one {# конкурент} few {# конкуренти} many {# конкурентів} other {# конкурента}}",
+                "productsOnly": "+ {products, plural, one {# продукт} few {# продукти} many {# продуктів} other {# продукту}}",
+                "competitorsOnly": "+ {competitors, plural, one {# конкурент} few {# конкуренти} many {# конкурентів} other {# конкурента}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "Колегу «{name}» створено, але він неактивний",
+        "createdInactiveHint": "У вашому плані немає вільного слота для колеги. Активуйте його на панелі колеги.",
+        "addFailed": "Не вдалося додати цього колегу",
+        "lookFailed": "Не вдалося змінити вигляд цього колеги",
+        "duplicateFailed": "Не вдалося дублювати цього колегу",
+        "importFailed": "Не вдалося імпортувати цей шаблон",
+        "importInterrupted": "Імпорт перервано",
+        "importInterruptedHint": "Перевірте свою машину, перш ніж імпортувати знову.",
+        "moveAgentFailed": "Не вдалося перемістити цього колегу",
+        "moveBoxFailed": "Не вдалося перемістити цей Box",
+        "deleteBoxFailed": "Не вдалося видалити цей Box",
+        "checkConnection": "Перевірте підключення й спробуйте ще раз.",
+        "shareLinkGone": "Це посилання більше недоступне",
+        "prepareBoxFailed": "Не вдалося підготувати ваш Box",
+        "startCoworkerFailed": "Не вдалося запустити вашого колегу",
+        "placeOutsideBox": "Торкніться вільного місця всередині Box",
+        "placeOnTakenSpot": "Це місце зайняте. Виберіть вільне.",
+        "placeInBox": "Торкніться вільного місця в {box}"
+    }
+}

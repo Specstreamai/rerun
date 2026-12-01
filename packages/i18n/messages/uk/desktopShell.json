@@ -1,0 +1,111 @@
+{
+    "update": {
+        "ready": "Rerun {version} готовий",
+        "description": "Перезапустіть, щоб оновити застосунок.",
+        "restart": "Перезапустити"
+    },
+    "downloads": {
+        "done": "Завантажено: {filename}",
+        "failed": "Не вдалося завантажити: {filename}",
+        "show": "Показати в папці"
+    },
+    "handoff": {
+        "title": "Вхід у {app}",
+        "body": "Продовжити в {app} як {account}?",
+        "continue": "Продовжити",
+        "switchAccount": "Інший акаунт",
+        "doneTitle": "Назад до {app}",
+        "doneBody": "{app} завершить вхід сам. Цю вкладку можна закрити.",
+        "codeHint": "Якщо {app} не відкрився, вставте в нього цей код:",
+        "copyCode": "Копіювати код",
+        "failed": "Вхід не вдався. Спробуйте ще раз.",
+        "invalidTitle": "Термін дії посилання минув",
+        "invalidBody": "Почніть вхід знову із застосунку для компʼютера."
+    },
+    "signIn": {
+        "waitingTitle": "Продовжте в браузері",
+        "waitingBody": "Увійдіть у вікні браузера, що відкрилося, а потім поверніться сюди.",
+        "reopen": "Відкрити браузер ще раз",
+        "pasteCode": "Вставити код натомість",
+        "codeLabel": "Код із браузера",
+        "submit": "Увійти",
+        "back": "Назад",
+        "errors": {
+            "expired": "Термін дії коду минув. Почніть знову.",
+            "invalid": "Код недійсний. Почніть знову.",
+            "state-mismatch": "Цей вхід почато з іншого вікна. Почніть знову.",
+            "network": "Не вдалося звʼязатися з Rerun. Перевірте підключення.",
+            "cancelled": "Вхід скасовано."
+        }
+    },
+    "settings": {
+        "openAtLogin": "Відкривати під час входу",
+        "openAtLoginMac": "Rerun запускається разом із Mac, у рядку меню.",
+        "openAtLoginOther": "Rerun запускається разом із компʼютером, в області сповіщень.",
+        "closeToTray": "Працювати після закриття",
+        "closeToTrayHint": "Після закриття вікна Rerun залишається в області сповіщень, тож сповіщення й далі надходять.",
+        "updates": "Оновлення",
+        "version": "Rerun {version}",
+        "checking": "Пошук оновлень…",
+        "downloading": "Завантаження оновлення… {percent}%",
+        "updateFailed": "Не вдалося перевірити оновлення.",
+        "check": "Перевірити оновлення",
+        "restart": "Перезапустити й оновити до {version}",
+        "quickAsk": "Швидкий запит",
+        "quickAskHint": "{shortcut} відкриває поле для вашого Chief of Staff з будь-якого застосунку.",
+        "quickAskOn": "Відкриває поле для вашого Chief of Staff з будь-якого застосунку.",
+        "quickAskOff": "Вимкнено. Запишіть поєднання клавіш, щоб увімкнути.",
+        "shortcut": {
+            "record": "Записати поєднання",
+            "typing": "Натисніть клавіші",
+            "tryAnother": "Спробувати інше",
+            "recordingHint": "Esc скасовує, ⌫ вимикає",
+            "change": "Поєднання {keys}, натисніть, щоб змінити",
+            "needsModifier": "Додайте клавішу-модифікатор, як-от {key}",
+            "reserved": "{keys} використовує {owner, select, spotlight {Spotlight} finder {пошук Finder} inputSources {перемикання мов введення} appSwitcher {перемикач застосунків} screenshot {знімки екрана} windowMenu {меню вікна} system {система} other {кожен застосунок}}",
+            "taken": "{keys} використовує інший застосунок"
+        },
+        "quickAskVoice": "Голосовий швидкий запит",
+        "quickAskVoiceOn": "Говоріть із вашим Chief of Staff з будь-якого застосунку.",
+        "coworkerDock": "Панель колег",
+        "coworkerDockHint": "Ваші колеги на краю екрана, над усіма застосунками."
+    },
+    "openInApp": {
+        "title": "Відкрити цю сторінку в {app}?",
+        "open": "Відкрити"
+    },
+    "quickAsk": {
+        "placeholder": "Запитайте вашого Chief of Staff…",
+        "hint": "Enter, щоб надіслати, Esc, щоб закрити",
+        "send": "Надіслати",
+        "holdToTalk": "Утримуйте <key>Space</key>, щоб говорити",
+        "releaseToSend": "Відпустіть, щоб надіслати, Esc, щоб скасувати",
+        "sent": "Надіслано вашому Chief of Staff",
+        "nothingHeard": "Нічого не чути. Утримуйте Space і говоріть.",
+        "transcriptionFailed": "Не вдалося перетворити на текст. Спробуйте ще раз або введіть.",
+        "micDeniedTitle": "Rerun вас не чує",
+        "micDeniedBody": "Дозвольте Rerun доступ до мікрофона в системних налаштуваннях.",
+        "openSettings": "Відкрити налаштування",
+        "typeInstead": "Ввести текстом",
+        "toggleHint": "Enter, щоб надіслати, Esc, щоб скасувати",
+        "cancel": "Скасувати"
+    },
+    "server": {
+        "otherServer": "Інший сервер Rerun"
+    },
+    "coworkerDock": {
+        "newCoworker": "Новий колега",
+        "move": "Перемістити",
+        "show": "Показати колег",
+        "resize": "Змінити розмір",
+        "allNotifications": "Усі сповіщення",
+        "allCoworkers": "Усі колеги",
+        "nothingWaiting": "На вас нічого не чекає.",
+        "openInRerun": "Відкрити в Rerun",
+        "replyTo": "Відповісти: {name}",
+        "send": "Надіслати",
+        "markRead": "Позначити прочитаним",
+        "dismiss": "Закрити",
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {питає} awaiting_approval {чекає вашого дозволу} done {має результат} error {не може продовжити} other {потребує вас}}</verb>"
+    }
+}

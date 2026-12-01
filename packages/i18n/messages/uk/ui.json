@@ -1,0 +1,63 @@
+{
+    "close": "Закрити",
+    "back": "Назад",
+    "moreOptions": "Інші параметри",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Палітра команд",
+        "description": "Знайдіть команду для запуску..."
+    },
+    "combobox": {
+        "placeholder": "Виберіть варіант",
+        "placeholderMultiple": "Виберіть варіанти",
+        "search": "Пошук…",
+        "empty": "Нічого не знайдено",
+        "selected": "Вибрано",
+        "remove": "Прибрати {option}",
+        "reorder": "Змінити порядок: {option}"
+    },
+    "filter": {
+        "search": "Пошук: {label}…",
+        "empty": "Немає збігів",
+        "clear": "Очистити"
+    },
+    "phone": {
+        "code": "Код країни, введіть код або країну",
+        "noCountry": "Країну не знайдено"
+    },
+    "powerBars": "Потужність {filled} з {max}",
+    "markdown": {
+        "openEditor": "Відкрити повний редактор",
+        "done": "Готово"
+    },
+    "upload": {
+        "menu": "Завантажити",
+        "files": "Завантажити файли",
+        "folder": "Завантажити папку",
+        "failed": "Не вдалося завантажити",
+        "finishing": "Завершення",
+        "waiting": "Очікування · {size}",
+        "progress": "Хід завантаження",
+        "uploadingFile": "Завантаження {name}",
+        "totalProgress": "Загальний хід завантаження",
+        "retry": "Повторити",
+        "cancel": "Скасувати",
+        "cancelAll": "Скасувати все",
+        "dismiss": "Закрити",
+        "headingFailed": "Не вдалося завантажити {failed} з {total, plural, one {# файлу} few {# файлів} many {# файлів} other {# файлу}}",
+        "headingDone": "{count, plural, one {# файл завантажено} few {# файли завантажено} many {# файлів завантажено} other {# файлу завантажено}}",
+        "headingUploading": "Завантаження {current} з {total}",
+        "more": "+ ще {count}"
+    },
+    "waveform": {
+        "live": "Звукова хвиля наживо",
+        "processing": "Обробка аудіо",
+        "idle": "Звукова хвиля неактивна"
+    },
+    "colorPicker": {
+        "saturationBrightness": "Насиченість і яскравість",
+        "saturationBrightnessValue": "Насиченість {saturation}%, яскравість {brightness}%",
+        "hue": "Відтінок",
+        "hex": "Колір HEX"
+    }
+}

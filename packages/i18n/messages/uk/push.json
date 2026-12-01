@@ -1,0 +1,13 @@
+{
+    "states": {
+        "done": "Готово",
+        "error": "Помилка",
+        "question": "Запитання",
+        "approval": "Потрібне схвалення",
+        "connector": "Потрібен застосунок",
+        "info": "Оновлення"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "ваш колега"
+}

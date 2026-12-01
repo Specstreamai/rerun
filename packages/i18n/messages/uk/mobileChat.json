@@ -1,0 +1,369 @@
+{
+    "composer": {
+        "attach": "Додати",
+        "camera": "Камера",
+        "coworkers": "Колеги",
+        "discardRecording": "Скасувати запис",
+        "files": "Файли",
+        "modelLabel": "Модель, {model}",
+        "photos": "Фото",
+        "recordVoice": "Записати голосове повідомлення",
+        "removeAttachment": "Прибрати {name}",
+        "retryRecording": "Повторно надіслати запис",
+        "send": "Надіслати",
+        "sendRecording": "Надіслати запис",
+        "sendTo": "Надіслати: {name}",
+        "skills": "Навички",
+        "stop": "Зупинити",
+        "tooLargeBody": "{files}: не більше {megabytes} МБ.",
+        "tooLargeTitle": "{count, plural, one {Файл завеликий} few {Файли завеликі} many {Файли завеликі} other {Файли завеликі}}",
+        "tooManyBody": "Не більше {max}: {files} не додано.",
+        "tooManyTitle": "Забагато файлів",
+        "computers": "Компʼютери",
+        "offline": "офлайн",
+        "placeholder": "@ колега, / навичка, # компʼютер",
+        "placeholderNoSkill": "@ колега, # компʼютер",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Згадати колегу",
+                "description": "Залучити колегу до цієї розмови",
+                "empty": "У цьому робочому просторі ще немає інших колег"
+            },
+            "skill": {
+                "menuLabel": "/ Використати навичку",
+                "description": "Виконати збережену інструкцію, яку знає колега",
+                "empty": "У цього колеги ще немає навичок"
+            },
+            "computer": {
+                "menuLabel": "# Використати компʼютер",
+                "description": "Дозволити колезі працювати на підʼєднаному компʼютері",
+                "empty": "Ще немає підʼєднаних компʼютерів"
+            },
+            "side": {
+                "menuLabel": "/btw Спитати побіжно",
+                "description": "Швидке запитання, колега працює далі"
+            }
+        }
+    },
+    "desktop": {
+        "connecting": "Підключення до екрана…",
+        "dropping": "Зʼєднання з екраном постійно обривається. Спробуйте ще раз за мить.",
+        "handingBack": "Повернення…",
+        "keys": {
+            "delete": "Стерти",
+            "return": "Enter",
+            "tab": "Tab"
+        },
+        "retry": "Повторити",
+        "screen": "Екран",
+        "screenOf": "Екран: {name}",
+        "type": "Ввести",
+        "typePlaceholder": "Введіть текст на екрані",
+        "unreachable": "Не вдалося підключитися до екрана."
+    },
+    "empty": {
+        "asleep": "Спить. Повідомлення його розбудить.",
+        "loading": "Завантаження",
+        "pulseCoworkers": "{count, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}}",
+        "pulseWorking": "Зараз працюють: {count}",
+        "sendToCoworker": "Надішліть повідомлення цьому колезі",
+        "startTitle": "Почніть розмову",
+        "starters": {
+            "capabilities": "З чим ти можеш мені допомогти?",
+            "recentWork": "Підсумуй свою останню роботу",
+            "projectFiles": "Переглянь файли мого проєкту",
+            "tools": "До яких інструментів у тебе є доступ?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Привіт, я {name}} other {Привіт, я ваш Chief of Staff}}",
+            "greetingNamed": "{named, select, yes {Привіт, {firstName}, я {name}} other {Привіт, {firstName}, я ваш Chief of Staff}}",
+            "greetingWithTeam": "{greeting}. Ось ваша команда.",
+            "emptySubtitle": "У вас ще немає колег. Розкажіть, яку роботу ви б доручили, і я створю першого.",
+            "buildPrompt": "Створи мені колегу, який ",
+            "buildFirst": {
+                "title": "Створити першого колегу",
+                "description": "Опишіть роботу одним реченням"
+            },
+            "template": {
+                "title": "Почати з шаблону",
+                "description": "Готові колеги для вашого типу бізнесу",
+                "send": "Покажи шаблони, які підходять моєму бізнесу"
+            },
+            "guide": {
+                "title": "Як це працює?",
+                "description": "Колеги, Boxes, рутини за дві хвилини",
+                "send": "Як працює Rerun?"
+            },
+            "checkWorking": {
+                "title": "Що робить {name}?",
+                "description": "Працює зараз",
+                "send": "Що {mention} робить просто зараз?"
+            },
+            "checkIdle": {
+                "title": "Що {name} зробив сьогодні?",
+                "description": "Останні запуски",
+                "send": "Що {mention} зробив сьогодні?"
+            },
+            "handOff": {
+                "title": "Дати завдання: {name}",
+                "description": "Я поясню й прослідкую до кінця",
+                "prefill": "Попроси {mention} "
+            },
+            "build": {
+                "title": "Створити нового колегу",
+                "description": "Для роботи, якою ще ніхто не займається"
+            }
+        }
+    },
+    "error": {
+        "connectChatGpt": "Підключити ChatGPT",
+        "connectClaude": "Підключити Claude",
+        "creditsBody": "Ви використали кредити Rerun за цей період. Уже платите за Claude чи ChatGPT? Запускайте колег на цьому плані без доплат тут.",
+        "creditsTitle": "Кредити Rerun",
+        "fallbackTitle": "Щось пішло не так",
+        "reconnect": "Перепідключити",
+        "switchModel": "Змінити модель",
+        "tryAgain": "Спробувати ще"
+    },
+    "feedback": {
+        "cancel": "Скасувати",
+        "categories": {
+            "did_not_follow": "Не виконав мій запит",
+            "incomplete": "Неповна відповідь",
+            "memory": "Проблема з памʼяттю",
+            "not_factual": "Фактично неправильно",
+            "other": "Інше",
+            "too_slow": "Занадто повільно",
+            "tool_error": "Помилка інструмента чи зʼєднання",
+            "ui_bug": "Помилка інтерфейсу",
+            "wrong_tool": "Не той інструмент чи застосунок"
+        },
+        "categoryLabel": "Про яку проблему ви хочете повідомити?",
+        "disclaimer": "Надсилаючи цей звіт, ви ділитеся розмовою з командою Rerun, щоб ми могли покращити ваших колег.",
+        "negativePlaceholder": "Що вас не влаштувало в цій відповіді?",
+        "negativeTitle": "Негативний відгук",
+        "positivePlaceholder": "Що вам сподобалося в цій відповіді?",
+        "removeFailed": "Не вдалося видалити відгук",
+        "saveFailed": "Не вдалося зберегти відгук",
+        "skip": "Пропустити",
+        "submit": "Надіслати"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Зараз у цього робочого простору немає машини. Перевірте на {host}.",
+                "title": "Rerun не працює"
+            },
+            "onboarding": {
+                "body": "Завершіть налаштування на {host}.",
+                "title": "Rerun налаштовує ваш робочий простір"
+            }
+        },
+        "retry": "Повторити",
+        "role": "Ваш Chief of Staff",
+        "unreachableBody": "Перевірте підключення і спробуйте ще раз.",
+        "unreachableTitle": "Не вдалося звʼязатися з Rerun"
+    },
+    "header": {
+        "back": "Назад",
+        "closeConversation": "Закрити розмову",
+        "conversationCount": "{count, plural, one {# розмова} few {# розмови} many {# розмов} other {# розмови}}",
+        "conversations": "Розмови",
+        "coworkerDetails": "Про колегу",
+        "earlier": "Раніше",
+        "general": "Загальна",
+        "identityLabel": "{name}, {title}",
+        "newChat": "Новий чат",
+        "newConversation": "Нова розмова",
+        "newThread": "Новий тред",
+        "rename": "Перейменувати",
+        "renameConversation": "Перейменувати розмову",
+        "renameFailed": "Не вдалося перейменувати",
+        "save": "Зберегти",
+        "sections": {
+            "needs-you": "Чекають на вас",
+            "new": "Непрочитані",
+            "running": "Виконуються"
+        },
+        "threadCount": "{count, plural, one {# тред} few {# треди} many {# тредів} other {# треду}}",
+        "threads": "Треди"
+    },
+    "markdown": {
+        "code": "код",
+        "copied": "Скопійовано",
+        "copy": "Копіювати",
+        "draft": "Чернетка",
+        "image": "Зображення"
+    },
+    "messages": {
+        "askRerun": "{named, select, yes {Спитати {name}} other {Спитати Chief of Staff}}",
+        "badResponse": "Погана відповідь",
+        "compacting": "Стискання",
+        "copy": "Копіювати",
+        "goodResponse": "Добра відповідь",
+        "needsYourAnswer": "Чекає на вашу відповідь",
+        "open": "Відкрити {name}",
+        "photo": "Фото",
+        "regenerate": "Згенерувати знову",
+        "replyBelow": "Відповідайте нижче.",
+        "runningTool": "Виконується {tool}",
+        "scrollToLatest": "До останнього повідомлення",
+        "sentBy": "Надіслав {name}",
+        "relayedFor": "{named, select, yes {{name} від імені {person}} other {Chief of Staff від імені {person}}}",
+        "share": "Поділитися",
+        "showLess": "Згорнути",
+        "showMore": "Показати більше",
+        "thinking": "Думає"
+    },
+    "origins": {
+        "copied": "Скопійовано",
+        "copy": "Копіювати",
+        "installComplete": "Встановлення завершено",
+        "installGuideOf": "Посібник зі встановлення: {name}",
+        "installStarted": "Встановлення почалося",
+        "noPayload": "Немає даних",
+        "payload": "Дані запиту",
+        "prompt": "Промпт",
+        "promptOf": "Промпт: {name}",
+        "scheduledRun": "Запланований запуск",
+        "startedBy": "Цю сесію почав <strong>{name}</strong>",
+        "truncated": "скорочено",
+        "viewDetails": "Деталі",
+        "viewGuide": "Переглянути посібник",
+        "viewPayload": "Переглянути дані",
+        "viewPrompt": "Переглянути промпт",
+        "webhookReceived": "Отримано вебхук",
+        "jobEnded": "Завдання завершено на #{computer}",
+        "viewReport": "Переглянути звіт",
+        "reportOf": "Що повідомив #{computer}"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# джерело} few {# джерела} many {# джерел} other {# джерела}}",
+        "emailsVerified": "Перевірено {valid} з {checked, plural, one {# адреси} few {# адрес} many {# адрес} other {# адреси}}",
+        "title": "Джерела"
+    },
+    "pane": {
+        "answerPlaceholder": "Відповісти: {name}",
+        "attachFailed": "Не вдалося додати файли",
+        "defaultModel": "За замовчуванням · {model}",
+        "loadFailed": "Не вдалося завантажити цю розмову.",
+        "loading": "Завантаження розмови",
+        "openBrowser": "Відкрити браузер",
+        "retry": "Повторити",
+        "stopTaskFailed": "Не вдалося зупинити це завдання",
+        "takeControl": "Взяти керування"
+    },
+    "queued": {
+        "attachmentsOnly": "Лише вкладення",
+        "badge": "У черзі",
+        "remove": "Прибрати повідомлення з черги",
+        "sendNow": "Надіслати зараз",
+        "sendNowStops": "Надіслати зараз, поточний запуск зупиниться"
+    },
+    "side": {
+        "strip": "{name} працює далі · не додається до розмови",
+        "exit": "До звичайного повідомлення",
+        "placeholder": "Спитати, не зупиняючи {name}",
+        "badge": "Побіжно",
+        "close": "Закрити",
+        "answering": "{name} відповідає…",
+        "footer": "Не додається до розмови",
+        "errors": {
+            "engineOutdated": "Машина вашого робочого простору ще не вміє відповідати побіжно. Вона оновиться сама, спробуйте пізніше.",
+            "budget": "Кредити {brand} закінчилися, тому {name} не зміг відповісти.",
+            "planLimit": "План цієї моделі досяг ліміту використання. Оберіть іншу модель і спитайте ще раз.",
+            "sessionNotFound": "Цієї розмови більше немає. Відкрийте її знову, щоб спитати побіжно.",
+            "failed": "{name} не зміг відповісти. Спробуйте ще раз."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Думає",
+        "waking": "Прокидається",
+        "working": "Працює"
+    },
+    "resume": {
+        "continue": "<verb>Продовжити</verb> <name>{title}</name>",
+        "dismiss": "Закрити",
+        "untitled": "Нова розмова"
+    },
+    "screen": {
+        "disconnected": "Екран відключився",
+        "error": "Екран недоступний",
+        "handBackFailed": "Не вдалося повернути браузер",
+        "resize": "Змінити розмір екрана"
+    },
+    "skillUpdateFailed": "Не вдалося оновити навичку",
+    "takeover": {
+        "closing": "Закриття…",
+        "done": "Готово",
+        "openAgain": "Відкрити знову",
+        "openBrowser": "Відкрити браузер",
+        "opened": "Браузер відкрито на робочому столі колеги. Поверніться сюди, коли закінчите.",
+        "opensBrowser": "Відкриває браузер колеги, щоб ним керували ви.",
+        "opensSite": "Відкриває {site} у браузері колеги, щоб ним керували ви.",
+        "privacy": "Те, куди ви входите, залишається в браузері цього колеги на вашій машині.",
+        "skip": "Пропустити",
+        "skipTakeover": "Пропустити керування браузером"
+    },
+    "threadBranch": {
+        "needs": "Чекає на вас",
+        "error": "Помилка",
+        "running": "Виконується",
+        "open": "Відкрити тред {title}",
+        "opener": {
+            "schedule": "Запланований запуск · {name}",
+            "trigger": "Вебхук · {name}",
+            "askedBy": "Попросив {name}",
+            "askedByUnknown": "Попросив інший колега",
+            "started": "Почав тред"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Копіювати розшифровку",
+        "hideTranscript": "Сховати розшифровку",
+        "pause": "Пауза",
+        "play": "Відтворити голосове",
+        "recording": "Запис",
+        "seek": "Перемотати",
+        "sendFailed": "Не вдалося надіслати запис.",
+        "sending": "Надсилання запису",
+        "silent": "У цьому записі нічого не чути.",
+        "transcript": "Розшифровка",
+        "waitingForMicrophone": "Очікування мікрофона…"
+    },
+    "browser": {
+        "close": "Закрити",
+        "reload": "Оновити",
+        "pageActions": "Дії для {host}",
+        "share": "Поділитися",
+        "openInBrowser": "Відкрити в браузері",
+        "copyLink": "Копіювати посилання",
+        "backToChat": "Назад до розмови",
+        "brand": "Rerun"
+    },
+    "quote": {
+        "placeholder": "Відповісти на цей фрагмент…",
+        "remove": "Прибрати цитату",
+        "you": "Ви",
+        "showSource": "До цитованого повідомлення"
+    },
+    "messageActions": {
+        "edit": "Змінити",
+        "regenerate": "Згенерувати знову",
+        "copy": "Копіювати",
+        "copyLink": "Копіювати посилання",
+        "delete": "Видалити",
+        "cancel": "Скасувати",
+        "editing": "Редагування повідомлення",
+        "editHint": "Відповіді після нього буде замінено.",
+        "cancelEdit": "Скасувати редагування",
+        "deleteTitle": "Видалити це повідомлення?",
+        "deleteUserDescription": "{name} теж більше його не бачитиме. Відповіді залишаться в розмові.",
+        "deleteReplyDescription": "Воно зникне з розмови, і {name} теж більше його не бачитиме.",
+        "busy": "Дочекайтеся кінця відповіді, перш ніж змінювати повідомлення.",
+        "engineOutdated": "Оновіть машину цього робочого простору, щоб редагувати повідомлення.",
+        "notReady": "Повідомлення ще зберігається. Спробуйте ще раз за мить.",
+        "failed": "Не вдалося змінити повідомлення. Спробуйте ще раз."
+    }
+}

@@ -1,0 +1,100 @@
+{
+    "browser": {
+        "tableNotFound": "Таблицю не знайдено",
+        "deleteRowsFailed": "Не вдалося видалити рядки",
+        "saveRowFailed": "Не вдалося зберегти цей рядок",
+        "deleteTableFailed": "Не вдалося видалити таблицю",
+        "purgeTableFailed": "Не вдалося очистити таблицю",
+        "addViewFailed": "Не вдалося додати це подання",
+        "deleteViewFailed": "Не вдалося видалити це подання",
+        "unavailable": "База даних недоступна",
+        "tryAgain": "Спробувати ще раз",
+        "rowCount": "{count, plural, one {{total} рядок} few {{total} рядки} many {{total} рядків} other {{total} рядка}}",
+        "rowCountFound": "{count, plural, one {Знайдено {total} рядок} few {Знайдено {total} рядки} many {Знайдено {total} рядків} other {Знайдено {total} рядка}}",
+        "noRows": "Немає рядків",
+        "noSearchMatch": "Жоден рядок не відповідає цьому пошуку.",
+        "tableEmpty": "Ця таблиця порожня."
+    },
+    "pagination": {
+        "count": "Кількість <value>{count}</value>",
+        "rowsPerPage": "Рядків на сторінці",
+        "perPage": "{size} на сторінці",
+        "range": "{range} з {total}",
+        "firstPage": "Перша сторінка",
+        "previousPage": "Попередня сторінка",
+        "nextPage": "Наступна сторінка",
+        "lastPage": "Остання сторінка"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {Вибрано #} few {Вибрано #} many {Вибрано #} other {Вибрано #}}",
+        "deleteRowTitle": "Видалити цей рядок?",
+        "deleteRowsTitle": "Видалити {count, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}?",
+        "deleteRowDescription": "Рядок буде остаточно видалено з таблиці. Цю дію не можна скасувати.",
+        "deleteRowsDescription": "Рядки буде остаточно видалено з таблиці. Цю дію не можна скасувати.",
+        "delete": "Видалити",
+        "clearSelection": "Скасувати вибір",
+        "search": "Пошук",
+        "searchRows": "Пошук рядків",
+        "clearSearch": "Очистити пошук",
+        "tableActions": "Дії з таблицею",
+        "export": "Експорт",
+        "purgeTable": "Очистити таблицю",
+        "deleteTable": "Видалити таблицю"
+    },
+    "viewBar": {
+        "allRows": "Усі рядки",
+        "viewOptions": "Параметри: {name}",
+        "editView": "Редагувати подання",
+        "deleteView": "Видалити подання",
+        "addView": "Додати подання",
+        "addNewView": "Додати нове подання",
+        "expand": "Розгорнути",
+        "deleteViewTitle": "Видалити подання «{name}»?",
+        "deleteViewDescription": "Зникне лише подання. Рядки таблиці залишаться без змін."
+    },
+    "layouts": {
+        "table": "Таблиця",
+        "list": "Список",
+        "gallery": "Галерея",
+        "board": "Дошка"
+    },
+    "table": {
+        "selectAllRows": "Вибрати всі рядки на цій сторінці",
+        "selectRow": "Вибрати рядок",
+        "sources": "Джерела"
+    },
+    "cell": {
+        "yes": "Так",
+        "no": "Ні"
+    },
+    "board": {
+        "moveFailed": "Не вдалося перемістити цей рядок",
+        "unavailable": "Дошка недоступна",
+        "showMore": "Показати ще {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Перевірено",
+                "detail": "Поштова скринька існує"
+            },
+            "unconfirmed": {
+                "label": "Не підтверджено",
+                "detail": "Поштову скриньку не підтверджено"
+            },
+            "invalid": {
+                "label": "Недійсна",
+                "detail": "Поштової скриньки не існує"
+            }
+        },
+        "openSource": "Відкрити джерело",
+        "verified": "Перевірено",
+        "row": "Рядок",
+        "cellLabel": "Джерела: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Спільних таблиць поки немає",
+        "emptyDescription": "Кожен колега робочого простору читає й записує цю базу даних. Коли їм потрібен спільний запис (каталог, черга, список, з яким працюють кілька колег), вони створюють тут таблиці, які ви можете переглянути будь-коли.",
+        "unreachable": "Не вдалося звʼязатися з машиною цього робочого простору."
+    }
+}

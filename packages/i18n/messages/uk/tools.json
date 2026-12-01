@@ -1,0 +1,385 @@
+{
+    "labels": {
+        "shell_exec": "Термінал",
+        "fs_read": "Прочитати файл",
+        "fs_write": "Записати файл",
+        "fs_edit": "Змінити файл",
+        "fs_list": "Список файлів",
+        "fs_search": "Пошук файлів",
+        "shared_read": "Прочитати спільний файл",
+        "shared_write": "Записати спільний файл",
+        "shared_edit": "Змінити спільний файл",
+        "shared_list": "Список спільних файлів",
+        "shared_search": "Пошук спільних файлів",
+        "browser_navigate": "Перегляд вебу",
+        "computer": "Використано компʼютер",
+        "computer_open_app": "Відкрито застосунок",
+        "web_fetch": "Отримати сторінку",
+        "web_search": "Пошук в інтернеті",
+        "WebSearch": "Пошук в інтернеті",
+        "leads_people_search": "Знайти людей",
+        "leads_email_find": "Знайти email",
+        "leads_email_verify": "Перевірити email",
+        "leads_phone_find": "Знайти телефон",
+        "google_serp": "Результати Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Платні дані",
+        "paid_data_catalog": "Каталог платних даних",
+        "paid_data_read": "Прочитати платні дані",
+        "tool_result_read": "Прочитати весь результат",
+        "download": "Завантажити",
+        "memory_write": "Зберегти в памʼять",
+        "memory_recall": "Згадати з памʼяті",
+        "brain_search": "Пошук у Brain",
+        "brain_read": "Прочитати Brain",
+        "brain_propose": "Запропонувати до Brain",
+        "brain_write": "Записати в Brain",
+        "brain_delete": "Прибрати з Brain",
+        "brain_proposals": "Переглянути зміни Brain",
+        "brain_decide": "Ухвалити зміну Brain",
+        "vision_analyze": "Аналіз зображення",
+        "delegate_tasks": "Делегувати завдання",
+        "call_agent": "Викликати колегу",
+        "team_status": "Стан команди",
+        "team_list_schedules": "Розклади колеги",
+        "team_list_triggers": "Тригери колеги",
+        "team_list_runs": "Запуски колеги",
+        "team_get_run": "Прочитати запуск колеги",
+        "ai_status": "Перевірити AI-провайдерів",
+        "schedule_list": "Список розкладів",
+        "schedule_create": "Створити розклад",
+        "schedule_update": "Оновити розклад",
+        "schedule_delete": "Видалити розклад",
+        "trigger_list": "Список тригерів",
+        "trigger_create": "Створити тригер",
+        "trigger_get": "Прочитати тригер",
+        "trigger_update": "Оновити тригер",
+        "trigger_rotate_token": "Змінити секрет тригера",
+        "trigger_delete": "Видалити тригер",
+        "skill_list": "Список навичок",
+        "skill_read": "Прочитати навичку",
+        "skill_read_file": "Прочитати файл навички",
+        "skill_write_file": "Записати файл навички",
+        "skill_delete_file": "Видалити файл навички",
+        "skill_create": "Створити навичку",
+        "skill_import": "Імпортувати навичку",
+        "skill_edit": "Змінити навичку",
+        "skill_update": "Оновити навичку",
+        "skill_delete": "Видалити навичку",
+        "skill_propose": "Пропозиція навички",
+        "soul_update": "Оновити характер",
+        "verbosity_set": "Налаштувати довжину відповідей",
+        "tool_install": "Встановити інструмент",
+        "mcp_register": "Підключити інтеграцію",
+        "mcp_login": "Увійти в інтеграцію",
+        "mcp_login_complete": "Завершити вхід",
+        "mcp_status": "Стан інтеграції",
+        "mcp_search": "Знайти інструменти",
+        "card_table": "Показати таблицю",
+        "card_file": "Показати файл",
+        "image_generation": "Створити зображення",
+        "table_view_save": "Зберегти вигляд таблиці",
+        "table_view_delete": "Видалити вигляд таблиці",
+        "rerun_hub_service_search": "Пошук застосунків",
+        "rerun_hub_service_details": "Про застосунок",
+        "rerun_hub_service_install": "Встановити застосунок",
+        "rerun_hub_service_list_installed": "Список застосунків",
+        "rerun_hub_service_uninstall": "Прибрати застосунок",
+        "rerun_hub_publish_file": "Опублікувати файл",
+        "rerun_hub_unpublish_file": "Зняти файл з публікації",
+        "rerun_hub_list_published": "Опубліковані файли",
+        "task_complete": "Завдання виконано",
+        "list_spaces": "Список Boxes",
+        "list_agents": "Список колег",
+        "get_agent": "Прочитати колегу",
+        "create_agent": "Створити колегу",
+        "update_agent": "Оновити колегу",
+        "delete_agent": "Видалити колегу",
+        "list_ai_connections": "Список AI-провайдерів",
+        "set_default_model": "Модель за замовчуванням",
+        "list_skills": "Список навичок",
+        "get_skill": "Прочитати навичку",
+        "upsert_skill": "Записати навичку",
+        "delete_skill": "Видалити навичку",
+        "list_schedules": "Заплановані завдання",
+        "upsert_schedule": "Запланувати завдання",
+        "run_schedule_now": "Запустити завдання зараз",
+        "delete_schedule": "Видалити заплановане завдання",
+        "list_runs": "Список запусків",
+        "get_run": "Прочитати запуск",
+        "search_connectors": "Пошук застосунків",
+        "list_agent_connectors": "Список застосунків",
+        "attach_connector": "Додати застосунок",
+        "detach_connector": "Прибрати застосунок",
+        "list_vault": "Прочитати Vault",
+        "attach_vault_entry": "Позичити з Vault",
+        "detach_vault_entry": "Повернути до Vault",
+        "share_vault_entry": "Поділитися записом Vault",
+        "rename_vault_entry": "Перейменувати запис Vault",
+        "delete_vault_entry": "Видалити запис Vault",
+        "add_vault_entry": "Додати до Vault",
+        "open_vault": "Відкрити Vault",
+        "send_message": "Написати колезі",
+        "list_pending_cards": "Прочитати вхідні",
+        "answer_card": "Відповісти на картку",
+        "create_boxes": "Створити Boxes",
+        "build_team": "Зібрати команду",
+        "write_agent": "Пише SOUL та встановлення",
+        "rename_box": "Перейменувати Box",
+        "delete_box": "Видалити Box",
+        "focus_agent": "Відкрити колегу",
+        "show_agents": "Показати колег",
+        "open_connector_setup": "Налаштувати застосунок",
+        "open_settings": "Відкрити налаштування",
+        "recenter_board": "Відцентрувати дошку",
+        "open_brain_page": "Відкрити Brain",
+        "read_attachment": "Прочитати вкладення",
+        "search_docs": "Пошук у документації",
+        "rerun_hub_search_docs": "Пошук у документації",
+        "analyze_website": "Прочитати вебсайт",
+        "save_company_website": "Зберегти сайт компанії",
+        "save_profile": "Зберегти профіль",
+        "save_needs": "Зберегти потреби",
+        "list_templates": "Переглянути шаблони",
+        "propose_plan": "Скласти план",
+        "install_template": "Встановити шаблон",
+        "install_shared_agent": "Встановити спільного колегу",
+        "open_template_card": "Відкрити шаблон",
+        "start_agent_setup": "Передати налаштування",
+        "open_checkout": "Почати пробний період",
+        "open_template_purchase": "Купити шаблон",
+        "ask_choice": "Запитано користувача",
+        "ask_either": "Запитано користувача",
+        "ask_input": "Запитано користувача",
+        "show_templates": "Показано шаблони",
+        "show_plan": "Показано план",
+        "show_starter_pack": "Показано стартовий набір",
+        "contact_team": "Запропоновано команду",
+        "ask_user": "Запитано користувача",
+        "request_approval": "Запитано схвалення",
+        "suggest_service": "Запропоновано застосунок",
+        "request_secret": "Запитано облікові дані",
+        "request_mcp_sign_in": "Запит на вхід на MCP-сервер",
+        "request_takeover": "Запит на керування браузером",
+        "request_spend": "Запит на витрату кредитів",
+        "notify_user": "Надіслано вам сповіщення",
+        "install_complete": "Налаштування завершено",
+        "remote_computers": "Переглянуто привʼязані компʼютери",
+        "remote_exec": "{program, select, none {Виконано команду} other {Запущено {program}}} на #{computer}",
+        "request_computer_access": "Запит на доступ до #{computer}",
+        "remote_job": "Перевірено завдання на #{computer}",
+        "remote_file_list": "Переглянуто файли на #{computer}",
+        "remote_file_read": "Прочитано файл на #{computer}",
+        "remote_file_write": "Записано файл на #{computer}",
+        "remote_transfer": "Скопійовано файл через #{computer}",
+        "request_feature": "Складено запит для команди {brand}"
+    },
+    "activities": {
+        "shell_exec": "Виконує команду",
+        "fs_read": "Читає файл",
+        "fs_write": "Записує файл",
+        "fs_edit": "Змінює файл",
+        "fs_list": "Переглядає файли",
+        "fs_search": "Шукає у файлах",
+        "shared_read": "Читає спільний файл",
+        "shared_write": "Записує спільний файл",
+        "shared_edit": "Змінює спільний файл",
+        "shared_list": "Переглядає спільні файли",
+        "shared_search": "Шукає у спільних файлах",
+        "browser_navigate": "Переглядає веб",
+        "computer": "Користується компʼютером",
+        "computer_open_app": "Відкриває застосунок",
+        "web_fetch": "Читає сторінку",
+        "web_search": "Шукає в інтернеті",
+        "WebSearch": "Шукає в інтернеті",
+        "leads_people_search": "Шукає людей",
+        "leads_email_find": "Шукає email",
+        "leads_email_verify": "Перевіряє email",
+        "leads_phone_find": "Шукає номер телефону",
+        "google_serp": "Шукає в Google",
+        "google_maps_search": "Шукає в Google Maps",
+        "download": "Завантажує",
+        "memory_write": "Зберігає в памʼять",
+        "memory_recall": "Згадує з памʼяті",
+        "brain_search": "Шукає в Brain",
+        "brain_read": "Читає Brain",
+        "brain_propose": "Пропонує зміну до Brain",
+        "brain_write": "Записує в Brain",
+        "vision_analyze": "Розглядає зображення",
+        "image_generation": "Створює зображення",
+        "delegate_tasks": "Делегує завдання",
+        "call_agent": "Викликає колегу",
+        "team_status": "Перевіряє команду",
+        "team_list_runs": "Читає запуски колеги",
+        "team_get_run": "Читає запуск колеги",
+        "ai_status": "Перевіряє AI-провайдерів",
+        "skill_read": "Читає навичку",
+        "skill_read_file": "Читає навичку",
+        "skill_create": "Створює навичку",
+        "skill_edit": "Змінює навичку",
+        "skill_update": "Оновлює навичку",
+        "mcp_search": "Шукає інструменти",
+        "rerun_hub_service_search": "Шукає застосунки",
+        "rerun_hub_service_install": "Встановлює застосунок",
+        "list_agents": "Переглядає команду",
+        "create_agent": "Створює колегу",
+        "update_agent": "Оновлює колегу",
+        "send_message": "Пише колезі",
+        "list_pending_cards": "Читає ваші вхідні",
+        "answer_card": "Відповідає на картку",
+        "build_team": "Збирає команду",
+        "search_docs": "Шукає в документації",
+        "rerun_hub_search_docs": "Шукає в документації",
+        "analyze_website": "Читає вебсайт",
+        "save_company_website": "Читає сайт компанії",
+        "list_templates": "Переглядає шаблони",
+        "propose_plan": "Складає план",
+        "install_template": "Встановлює шаблон",
+        "remote_computers": "Переглядає привʼязані компʼютери",
+        "remote_exec": "{program, select, none {Виконує команду} other {Запускає {program}}} на #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Шукає людей",
+            "email": {
+                "find": "Шукає email",
+                "verify": "Перевіряє email"
+            },
+            "phone": {
+                "find": "Шукає номери телефонів"
+            },
+            "enrich": "Доповнює дані людей",
+            "identity": {
+                "resolve": "Шукає профілі LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Шукає компанії",
+            "enrich": "Доповнює дані компаній",
+            "similar": "Шукає схожі компанії",
+            "jobs": {
+                "search": "Читає вакансії"
+            },
+            "news": "Читає новини компанії"
+        },
+        "google": {
+            "serp": {
+                "organic": "Читає результати Google",
+                "maps": "Шукає в Google Maps",
+                "local": "Читає локальні рейтинги",
+                "news": "Читає Google News"
+            },
+            "keywords": {
+                "volume": "Перевіряє обсяги пошуку",
+                "ideas": "Шукає ідеї ключових слів",
+                "trends": "Читає Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Читає зворотні посилання",
+                "list": "Перелічує зворотні посилання"
+            },
+            "anchors": {
+                "list": "Читає анкорні тексти"
+            },
+            "url": {
+                "metrics": "Перевіряє авторитет домену"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Читає LinkedIn",
+                "posts": "Читає дописи LinkedIn"
+            },
+            "company": {
+                "profile": "Читає LinkedIn"
+            },
+            "post": {
+                "detail": "Читає дописи LinkedIn",
+                "comments": "Читає коментарі LinkedIn",
+                "reactions": "Читає реакції LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Читає TikTok",
+                "videos": "Читає відео TikTok"
+            },
+            "search": {
+                "users": "Шукає в TikTok",
+                "videos": "Шукає в TikTok"
+            },
+            "video": {
+                "detail": "Читає відео TikTok",
+                "comments": "Читає коментарі TikTok"
+            },
+            "comment": {
+                "replies": "Читає коментарі TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Читає Instagram",
+                "posts": "Читає дописи Instagram",
+                "reels": "Читає Reels в Instagram"
+            },
+            "search": {
+                "users": "Шукає в Instagram",
+                "reels": "Шукає в Instagram"
+            },
+            "hashtag": {
+                "posts": "Читає хештеги Instagram"
+            },
+            "post": {
+                "detail": "Читає дописи Instagram",
+                "comments": "Читає коментарі Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Читає X",
+                "posts": "Читає дописи X"
+            },
+            "search": {
+                "posts": "Шукає в X"
+            },
+            "post": {
+                "comments": "Читає відповіді в X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Читає YouTube",
+                "videos": "Читає відео YouTube"
+            },
+            "search": {
+                "videos": "Шукає в YouTube"
+            },
+            "video": {
+                "detail": "Читає відео YouTube",
+                "comments": "Читає коментарі YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Читає Facebook",
+                "posts": "Читає дописи Facebook"
+            },
+            "post": {
+                "comments": "Читає коментарі Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Читає Reddit"
+            },
+            "post": {
+                "detail": "Читає Reddit"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Інструмент не знайдено"
+    }
+}

@@ -1,0 +1,68 @@
+{
+    "title": "Завантажте десктопний застосунок Rerun",
+    "eyebrow": "Десктопний застосунок",
+    "headline": "Rerun на вашому компʼютері",
+    "description": "Ваші колеги в окремому вікні: зі сповіщеннями, значком у рядку меню чи системному треї та швидким запитом.",
+    "mac": "Завантажити для macOS",
+    "windows": "Завантажити для Windows",
+    "linux": "Завантажити для Linux",
+    "allPlatforms": "Усі платформи",
+    "alternatives": {
+        "macIntel": "Завантажити для Mac з Intel",
+        "macAppleSilicon": "Завантажити для Mac з Apple Silicon",
+        "windowsArm64": "Завантажити для Windows на Arm",
+        "windowsX64": "Завантажити для Windows x64"
+    },
+    "beta": "Бета",
+    "webApp": "Rerun також працює у браузері: <link>відкрити вебзастосунок</link>.",
+    "platforms": {
+        "label": "Завантаження",
+        "title": "macOS, Windows і Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 або новіша, Apple Silicon та Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 або новіша, x64 та Arm.",
+            "warning": "Застосунок для Windows ще не підписано. Якщо Windows покаже «Windows захистила ваш ПК», натисніть «Докладніше», а потім «Усе одно запустити».",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage працює на більшості дистрибутивів і оновлюється сам.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Що додає застосунок",
+        "title": "Увесь Rerun на відстані одного шорткату",
+        "notifications": {
+            "title": "Сповіщення, що повертають вас до справ",
+            "body": "Колеги знайдуть вас, щойно ви перейдете в інший застосунок, а один клік відкриє розмову."
+        },
+        "quickAsk": {
+            "title": "Швидкий запит",
+            "body": "⌘⇧Space на Mac, Ctrl+Shift+Space на Windows і Linux: запитання до Chief of Staff із будь-якого застосунку, а відповідь чекатиме в Rerun."
+        },
+        "always": {
+            "title": "Завжди на звʼязку",
+            "body": "Закрите вікно не вимикає Rerun: він лишається в рядку меню чи системному треї, а на значку видно, скільки всього на вас чекає."
+        }
+    },
+    "section": {
+        "title": "Завантажте Rerun",
+        "lead": "Ваші колеги на компʼютері й у кишені. Підключіть ChatGPT, Claude або OpenCode один раз і стежте за роботою звідусіль.",
+        "macMeta": "macOS 13+ · Apple Silicon та Intel",
+        "windowsMeta": "Windows 10+ · x64 та Arm",
+        "linuxMeta": "x64 · AppImage",
+        "iphone": "iPhone",
+        "android": "Android",
+        "phoneMeta": "Ваші колеги у вашій кишені"
+    }
+}

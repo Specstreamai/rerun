@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Підколега {index}",
+    "untitledAgent": "Колега",
+    "trouble": {
+        "stalled": "без руху: {count}",
+        "failing": "з помилками: {count}"
+    },
+    "progress": {
+        "step": "Крок {steps}",
+        "calls": "{count, plural, =0 {# викликів} one {# виклик} few {# виклики} many {# викликів} other {# виклику}}"
+    },
+    "headline": {
+        "messageSent": "Повідомлення надіслано: {name}",
+        "calling": "Виклик: {name}",
+        "callFailed": "{name}: помилка",
+        "callStopped": "{name}: зупинено",
+        "callAnswered": "{name}: є відповідь",
+        "building": "Створення: {name}",
+        "buildFailed": "Не вдалося створити: {name}",
+        "built": "Створено: {name}",
+        "buildingTeam": "Створюємо вашу команду · {count, plural, =0 {# колег} one {# колега} few {# колеги} many {# колег} other {# колеги}}",
+        "delegating": "Делегування · {count, plural, =0 {# завдань} one {# завдання} few {# завдання} many {# завдань} other {# завдання}}",
+        "doneOfTotal": "Готово {done}/{total}",
+        "coworkersBuilt": "{count, plural, =0 {Створено # колег} one {Створено # колегу} few {Створено # колеги} many {Створено # колег} other {Створено # колеги}}",
+        "openFromBoard": "Відкрийте будь-кого з дошки",
+        "tasksDone": "{count, plural, =0 {Виконано # завдань} one {Виконано # завдання} few {Виконано # завдання} many {Виконано # завдань} other {Виконано # завдання}}",
+        "doneAndFailed": "Готово: {done} · з помилкою: {failed}",
+        "doneAndStopped": "Готово: {done} · зупинено: {stopped}"
+    }
+}
