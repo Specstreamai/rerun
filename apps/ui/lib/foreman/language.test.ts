@@ -9,6 +9,7 @@ describe('shownLanguage', () => {
         expect(shownLanguage(request({ cookie: 'sb-x-auth-token=abc; NEXT_LOCALE=fr; other=1', 'accept-language': 'en-US,en;q=0.9,fr;q=0.8' }))).toBe('French')
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=zh-TW' }))).toBe('Traditional Chinese (Taiwan)')
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=ko' }))).toBe('Korean')
+        expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=ro' }))).toBe('Romanian')
     })
 
     it('falls back on the browser when the device chose nothing it has a pack for', () => {
@@ -41,6 +42,7 @@ describe('preferredLanguage', () => {
         expect(preferredLanguage('zh-CN')).toBe('Simplified Chinese')
         expect(preferredLanguage('it-IT')).toBe('Italian')
         expect(preferredLanguage('ko-KR,ko;q=0.9')).toBe('Korean')
+        expect(preferredLanguage('ro-RO,ro;q=0.9')).toBe('Romanian')
     })
 
     it('skips empty entries', () => {

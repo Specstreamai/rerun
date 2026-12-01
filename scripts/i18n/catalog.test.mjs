@@ -70,6 +70,7 @@ describe('targetLocales', () => {
     it('reads a locale with a region, written as a quoted key', () => {
         expect(targetLocales()).toContain('zh-TW')
         expect(targetLocales()).toContain('ko')
+        expect(targetLocales()).toContain('ro')
         expect(targetLocales()).not.toContain('en')
     })
 })

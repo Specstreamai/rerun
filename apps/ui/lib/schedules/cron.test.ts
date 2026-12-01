@@ -73,6 +73,8 @@ describe('in the reader\'s language', () => {
         expect(humanCron('0 9 * * *', 'he')).not.toBe(humanCron('0 9 * * *', 'en'))
         expect(humanCron('0 9 * * *', 'ko')).toMatch(/09:00/)
         expect(humanCron('0 9 * * *', 'ko')).not.toBe(humanCron('0 9 * * *', 'en'))
+        expect(humanCron('0 9 * * *', 'ro')).toMatch(/09:00/)
+        expect(humanCron('0 9 * * *', 'ro')).not.toBe(humanCron('0 9 * * *', 'en'))
     })
 
     it('keeps cronstrue in English for a language without a pack', () => {

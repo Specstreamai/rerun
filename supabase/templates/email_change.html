@@ -57,6 +57,11 @@
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
     <p>코드는 15분 동안 유효해요. 같은 기기에서 이 링크를 열어도 돼요: <a href="{{ .ConfirmationURL }}">Rerun에 로그인</a>.</p>
     <p style="color: #666; font-size: 13px">요청하지 않았다면 이 이메일은 무시하세요.</p>
+    {{ else if eq .Data.locale "ro" }}
+    <p>Codul dumneavoastră Rerun:</p>
+    <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
+    <p>Este valabil 15 minute. Puteți deschide și acest link pe același dispozitiv: <a href="{{ .ConfirmationURL }}">conectați-vă la Rerun</a>.</p>
+    <p style="color: #666; font-size: 13px">Dacă nu ați solicitat acest cod, ignorați acest e-mail.</p>
     {{ else }}
     <p>Your Rerun code:</p>
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>

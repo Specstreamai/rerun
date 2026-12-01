@@ -1,0 +1,7 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun folosește biblioteca foto pentru a atașa fotografii la un mesaj.",
+        "NSCameraUsageDescription": "Rerun folosește camera pentru a atașa o fotografie la un mesaj.",
+        "NSMicrophoneUsageDescription": "Rerun folosește microfonul pentru a înregistra mesaje vocale."
+    }
+}

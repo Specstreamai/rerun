@@ -32,6 +32,8 @@ describe('resolveLocale', () => {
         expect(matchLocale('ar-SA')).toBe('ar')
         expect(matchLocale('iw-IL')).toBe('he')
         expect(matchLocale('ko-KR')).toBe('ko')
+        expect(matchLocale('ro-RO')).toBe('ro')
+        expect(matchLocale('ro-MD')).toBe('ro')
         expect(parseAcceptLanguage('*, fr;q=0')).toBeNull()
     })
 
@@ -55,12 +57,13 @@ describe('resolveLocale', () => {
         expect(localeNativeName('zh-TW')).toBe('繁體中文 (台灣)')
         expect(localeNativeName('he')).toBe('עברית')
         expect(localeNativeName('ko')).toBe('한국어')
+        expect(localeNativeName('ro')).toBe('Română')
     })
 
     it('reads Arabic and Hebrew right to left, and only them', () => {
         expect(localeDirection('ar')).toBe('rtl')
         expect(localeDirection('he')).toBe('rtl')
-        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'en-XA'].map(localeDirection)).toEqual(Array(10).fill('ltr'))
+        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'en-XA'].map(localeDirection)).toEqual(Array(11).fill('ltr'))
     })
 
     it('names Chinese with its script for a model', () => {
@@ -68,6 +71,7 @@ describe('resolveLocale', () => {
         expect(languageName('zh-TW')).toBe('Traditional Chinese (Taiwan)')
         expect(languageName('ar')).toBe('Arabic')
         expect(languageName('ko')).toBe('Korean')
+        expect(languageName('ro')).toBe('Romanian')
     })
 })
 
