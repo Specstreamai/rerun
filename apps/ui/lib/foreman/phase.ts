@@ -1,9 +1,8 @@
-import { FOREMAN_PHASES, RERUN_BRAND, isMobileClient, type Brand, type ForemanClient, type ForemanPhase, type TemplatePricing } from '@rerun/contracts'
+import { FOREMAN_PHASES, RERUN_BRAND, isMobileClient, type Brand, type ForemanClient, type ForemanPhase } from '@rerun/contracts'
 
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import type { ForemanAgentRow, ForemanSpaceRow } from './board-map'
-import type { KickoffIntent } from './kickoff-marker'
 import type { GettingStartedProgress } from '@/lib/onboarding/getting-started'
 
 // Where the workspace stands, and therefore which foreman it talks to. A first arrival is walked by
@@ -83,8 +82,6 @@ export function foremanUseCases(foreman: ForemanProfile): string[] {
 
 export type ForemanAnswers = OnboardingAnswers & { foreman?: ForemanProfile }
 
-// What the user arrived with is mostly kept out of here: a link says what someone wants, never where
-// their workspace stands. The one exception is `arrivedReadyMade`, which installs it first.
 export type PhaseInput = {
     foreman: ForemanProfile
     onboardingCompletedAt: string | null
@@ -95,15 +92,12 @@ export type PhaseInput = {
     // No machine for this workspace and none left in the pool. Only ever true for a real account
     // that has not got past the funnel, and only read by the loader that asked the pool.
     waitlisted?: boolean
-    // Arrived on a template or a share link the server could still put a name on. Only then is it
-    // installed before the welcome card: a link nobody can read has nothing to install.
-    arrivedReadyMade?: boolean
     // The hub has a key to run the onboarding on. A self-hosted install without one skips it: its
     // foreman runs on the engine, on whatever AI the user connects there.
     hubForeman?: boolean
 }
 
-export function foremanPhase({ foreman, onboardingCompletedAt, entitled, trialing = false, agentCount, waitlisted = false, arrivedReadyMade = false, hubForeman = true }: PhaseInput): ForemanPhase {
+export function foremanPhase({ foreman, onboardingCompletedAt, entitled, trialing = false, agentCount, waitlisted = false, hubForeman = true }: PhaseInput): ForemanPhase {
     if (!hubForeman) return 'companion'
 
     // Being in the funnel is a workspace fact: discovery happened, or a team was agreed. Reading the
@@ -132,10 +126,8 @@ export function foremanPhase({ foreman, onboardingCompletedAt, entitled, trialin
     // stopped before the welcome card, not after the interview.
     if (waitlisted) return 'waitlist'
 
-    // A first arrival starts by getting to know them, with one exception: someone who clicked a
-    // template or a shared coworker came for that, so it is installed first and the welcome card
-    // waits behind the build. The plan is then the link itself, written by the app (scripted.ts).
-    if (!inFunnel) return arrivedReadyMade ? 'plan' : 'discover'
+    // A first arrival starts on the welcome page, which gets to know them.
+    if (!inFunnel) return 'discover'
 
     // No interview: the welcome card settled their industry, and the plan is its starter pack, picked
     // off the cards rather than asked about (scripted.ts).
@@ -145,49 +137,13 @@ export function foremanPhase({ foreman, onboardingCompletedAt, entitled, trialin
     return owesProfile ? 'discover' : 'companion'
 }
 
-// An intent the server has been able to put a name on, so the prompt can say what the user arrived
-// with rather than repeating a slug back at them. `description` is the sentence the model reads;
-// `title` is the short one, for the surfaces that only have a line to say it in.
-// `paid` is the pricing of a template the workspace still has to buy before it can be installed,
-// written out by the card that shows it, in the reader's language.
-// `coworker` is the one coworker a template installs, when it installs exactly one: the name the
-// arrival speaks of, where a template's title reads as a sentence.
-export type ArrivingIntent = KickoffIntent & { description?: string; title?: string; paid?: TemplatePricing; coworker?: string }
-
 // The iOS and Android apps sell nothing: what the foreman says there leaves out every price and payment.
 export function isMobileApp(state: Pick<ForemanState, 'client'>): boolean {
     return isMobileClient(state.client)
 }
 
-export function isReadyMade(intent: KickoffIntent | null): boolean {
-    return intent?.kind === 'template' || intent?.kind === 'share'
-}
-
-/** A ready-made link the server resolved: only those are installed ahead of the welcome card. */
-export function isNamedReadyMade(intent: ArrivingIntent | null): boolean {
-    return isReadyMade(intent) && !!intent?.title
-}
-
-/** What a workspace installed from the link it arrived on, read back from the plan it was written as. */
-export function installedArrival(foreman: ForemanProfile): ForemanArrival | null {
-    if (!foreman.installedFirst) return null
-    const [item] = foreman.plan?.items ?? []
-    if (item?.kind === 'template' && item.title) return { kind: 'template', title: item.title }
-    if (item?.kind === 'share' && item.name) return { kind: 'share', title: item.name }
-    return null
-}
-
-/** What the welcome card names above its first question. Only the arrivals that carry a ready-made thing. */
-// `installed` once it is on the board and the card is the last thing left to answer.
-export type ForemanArrival = { kind: 'template' | 'share'; title: string; installed?: boolean; paid?: TemplatePricing; coworker?: string }
-
-// Which loop serves a conversation: the hub's own for the onboarding, or the foreman agent on the
-// workspace's engine for everything after. Fixed when the conversation starts.
-export type ForemanBackend = 'hub' | 'engine'
-
 export type ForemanState = {
     phase: ForemanPhase
-    intent: ArrivingIntent | null
     answers: ForemanAnswers
     foreman: ForemanProfile
     // Carried rather than dropped after the phase is resolved: a turn that calls save_profile has to

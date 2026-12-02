@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const ctx = { workspace: { id: 7 }, authUser: { is_anonymous: false } }
-const state = { phase: 'discover', firstName: 'Ada', intent: null, foreman: {}, answers: {} }
+const state = { phase: 'discover', firstName: 'Ada', foreman: {}, answers: {} }
 
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn(async () => ctx) }))
 vi.mock('@/lib/foreman/state', () => ({ loadForemanState: vi.fn(async () => state) }))
@@ -20,13 +20,13 @@ describe('GET /api/chat/foreman/state', () => {
     })
 
     it('sends a workspace that still owes the welcome page there, whatever tab it was opened in', async () => {
-        const body = await (await GET(new Request('http://hub/api/chat/foreman/state'))).json()
+        const body = await (await GET()).json()
         expect(body).toMatchObject({ welcome: true, surface: 'onboarding', greet: false })
     })
 
     it('never sends a running workspace to the welcome page', async () => {
         vi.mocked(loadForemanState).mockResolvedValue({ ...state, phase: 'companion' } as never)
-        const body = await (await GET(new Request('http://hub/api/chat/foreman/state'))).json()
+        const body = await (await GET()).json()
         expect(body.welcome).toBeUndefined()
         expect(body.surface).toBe('engine')
         expect(readWelcomeState).not.toHaveBeenCalled()

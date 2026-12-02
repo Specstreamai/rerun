@@ -6,9 +6,7 @@ import { useCallback, useLayoutEffect, useRef, useState, type ReactNode, type Re
 import { mentionMenuBox, useMentionAutocomplete, type MentionMenuBox } from '@/components/chat/MentionAutocomplete'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { ForemanComposer, type ForemanComposerMentionProps, type ForemanComposerProps } from '@/components/foreman/ForemanComposer'
-import { ForemanTrialGate } from '@rerun/cloud/billing.client'
 import { useForemanMentionAgents } from '@/components/foreman/useForemanMentionAgents'
-import type { TrialStep } from '@/lib/foreman/next-steps'
 import { cn } from '@/lib/utils'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
@@ -22,13 +20,7 @@ import { useForemanStore } from '@/stores/foreman.store'
  * Le pied de la colonne. Une question du Foreman attend dans la conversation, comme l'`ask_user`
  * d'un agent dans son panneau : le composer s'efface tant qu'elle est là et revient quand elle est
  * répondue. Il n'y a alors rien d'autre à faire que d'y répondre, et chaque widget porte sa propre
- * sortie (champ libre, Skip, « Not now ») pour que ça reste vrai.
- *
- * Une fois la carte d'essai posée, le composer ne revient plus jusqu'à ce que l'essai tourne : un
- * pied le remplace (`ForemanTrialGate`), sinon le Foreman, gratuit, répondrait à tout ce qui s'écrit.
- *
- * `ownEntry` : le composer reste sous le starter pack, pour qui sait déjà ce qu'il veut. Ce qui s'y
- * écrit répond à la carte (ForemanColumn choisit où ça part).
+ * sortie pour que ça reste vrai.
  */
 
 // Le repli de hauteur de l'agent sheet, au chiffre près : les deux pieds de panneau doivent se lire
@@ -44,8 +36,8 @@ const SLOT_MOTION = {
 type ForemanComposerSlotProps = Omit<ForemanComposerProps, keyof ForemanComposerMentionProps> & {
     /** Une question attend dans la conversation : le pied ne porte plus rien. */
     aside: boolean
-    /** La carte d'essai est posée et l'essai ne tourne pas encore : plus rien ne part. */
-    trialGate: TrialStep | null
+    /** The conversation a side question reads. */
+    sessionId: string
     /** Under a coworker's line and in its column, in the Simple view's middle. */
     framed?: boolean
     /** What waits on the user above the field, as a coworker's chat pins its skill proposals. */
@@ -54,10 +46,9 @@ type ForemanComposerSlotProps = Omit<ForemanComposerProps, keyof ForemanComposer
 }
 
 const NO_SKILLS: ReturnType<typeof useAgentSkillSummaries> = []
-const NO_COMMANDS: ReturnType<typeof useSideQuestionCommands> = []
 
-export function ForemanComposerSlot({ aside, trialGate, framed = false, above, ref, ownEntry = false, ...composer }: ForemanComposerSlotProps) {
-    const bare = aside && !trialGate
+export function ForemanComposerSlot({ aside, sessionId, framed = false, above, ref, ...composer }: ForemanComposerSlotProps) {
+    const bare = aside
 
     const { composerRef } = composer
     const mentionAgents = useForemanMentionAgents()
@@ -70,12 +61,10 @@ export function ForemanComposerSlot({ aside, trialGate, framed = false, above, r
     const mentionComputers = useMentionComputers()
     const tView = useTranslations('workspaceView.foreman')
     const foremanName = tView('name', useForemanName())
-    const side = useSideQuestion({ kind: 'foreman', sessionId: composer.sessionId, pick: () => readAgentModel(FOREMAN_AGENT_ID) }, foremanName)
-    // Only the Chief of Staff of the workspace's machine answers on the side: the onboarding one has none.
-    const sideOffered = composer.backend === 'engine' && !ownEntry
+    const side = useSideQuestion({ kind: 'foreman', sessionId, pick: () => readAgentModel(FOREMAN_AGENT_ID) }, foremanName)
     const sideCommands = useSideQuestionCommands(side)
-    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncComposer, mentionComputers.computers, mentionComputers.refresh, undefined, sideOffered ? sideCommands : NO_COMMANDS)
-    const composerShown = !trialGate && !aside
+    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncComposer, mentionComputers.computers, mentionComputers.refresh, undefined, sideCommands)
+    const composerShown = !aside
 
     // The composer folds inside an `overflow-hidden` box that would clip the menu, so the menu is
     // placed against the slot itself and sits on the field.
@@ -103,21 +92,11 @@ export function ForemanComposerSlot({ aside, trialGate, framed = false, above, r
                 framed ? cn('border-t border-border *:mx-auto *:max-w-[var(--chat-column,none)]', bare ? 'hidden' : 'p-3') : cn('px-3', bare ? 'pb-[env(safe-area-inset-bottom)] md:pb-0' : 'pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-3')
             )}
         >
-            <AnimatePresence initial={false} mode="popLayout">
-                {trialGate ? (
-                    <motion.div key="trial-gate" {...SLOT_MOTION} className="overflow-hidden">
-                        <ForemanTrialGate step={trialGate} />
-                    </motion.div>
-                ) : null}
-            </AnimatePresence>
-            {/* Une seule instance, hors de la bascule ci-dessus : passer de la carte d'accueil au chat
-                ne la remonte pas. Deux composers montés le temps d'une sortie se disputaient la ref du
-                champ, et celui qui partait la remettait à null sous celui qui arrivait. */}
             {composerShown && above}
             <AnimatePresence initial={false} mode="popLayout">
                 {composerShown && (
                     <motion.div key="composer" {...SLOT_MOTION} className="overflow-hidden pb-px">
-                        <ForemanComposer {...composer} ownEntry={ownEntry} textareaRef={inputRef} textareaProps={mentionTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={sideOffered ? side : undefined} />
+                        <ForemanComposer {...composer} textareaRef={inputRef} textareaProps={mentionTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={side} />
                     </motion.div>
                 )}
             </AnimatePresence>

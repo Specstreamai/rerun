@@ -1411,35 +1411,6 @@ export type Database = {
           },
         ]
       }
-      foreman_builds: {
-        Row: {
-          finished_at: string | null
-          result: Json | null
-          started_at: string
-          workspace_id: number
-        }
-        Insert: {
-          finished_at?: string | null
-          result?: Json | null
-          started_at?: string
-          workspace_id: number
-        }
-        Update: {
-          finished_at?: string | null
-          result?: Json | null
-          started_at?: string
-          workspace_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "foreman_builds_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: true
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       invitation_codes: {
         Row: {
           active: boolean

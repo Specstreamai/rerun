@@ -64,7 +64,7 @@ describe('sendForemanTurnAsMember', () => {
     })
 
     it('continues one of their conversations, and refuses one that is not theirs', async () => {
-        mocks.engineSessionOf.mockResolvedValueOnce({ backend: 'engine', engineSessionId: 'engine-1' })
+        mocks.engineSessionOf.mockResolvedValueOnce({ engineSessionId: 'engine-1' })
         await expect(sendForemanTurnAsMember(ADA, 'And Friday?', 'conv-1')).resolves.toMatchObject({ conversationId: 'conv-1' })
         expect(mocks.sendTurn.mock.calls[0][0]).toMatchObject({ conversationId: 'conv-1', engineSessionId: 'engine-1' })
         expect(mocks.resolveForemanSurface).not.toHaveBeenCalled()
@@ -88,13 +88,13 @@ describe('sendForemanTurnAsMember', () => {
     })
 
     it('says the Chief of Staff is still answering rather than queueing behind it', async () => {
-        mocks.engineSessionOf.mockResolvedValue({ backend: 'engine', engineSessionId: 'engine-1' })
+        mocks.engineSessionOf.mockResolvedValue({ engineSessionId: 'engine-1' })
         mocks.sendTurn.mockResolvedValue(Response.json({ error: 'run_in_flight', runId: 'run-0' }, { status: 409 }))
         await expect(sendForemanTurnAsMember(ADA, 'hi', 'conv-1')).rejects.toThrow('still answering')
     })
 
     it('never tails the run in flight, which would hand its answer back as the answer to this message', async () => {
-        mocks.engineSessionOf.mockResolvedValue({ backend: 'engine', engineSessionId: 'engine-1' })
+        mocks.engineSessionOf.mockResolvedValue({ engineSessionId: 'engine-1' })
         await sendForemanTurnAsMember(ADA, 'And Friday?', 'conv-1')
         const busy = (await mocks.sendTurn.mock.calls[0][0].answerBusy({ runId: 'run-0' })) as Response
         expect(busy.status).toBe(409)

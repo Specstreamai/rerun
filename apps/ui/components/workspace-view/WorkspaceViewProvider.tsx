@@ -28,10 +28,9 @@ export function useWorkspaceViewPreference(): WorkspaceView | null {
 export function useWorkspaceView(): { view: WorkspaceView } {
     const preference = useWorkspaceViewPreference()
     const { workspace } = useSession()
-    const guided = useForemanStore(s => s.funnel === 'guided')
     const waitlisted = useForemanStore(s => s.waitlisted)
     const placing = useBoardStore(s => s.placement !== null || s.placingAgentId !== null)
-    const onboarding = guided || (!!workspace && !workspace.onboarded_at && !workspace.is_sandbox)
+    const onboarding = !!workspace && !workspace.onboarded_at && !workspace.is_sandbox
     const view = resolveWorkspaceView({ preference, onboarding, waitlisted, placing })
     return { view }
 }

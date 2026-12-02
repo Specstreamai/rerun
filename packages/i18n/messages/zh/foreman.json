@@ -1,10 +1,5 @@
 {
-    "welcome": {
-        "title": "您好，准备好交出第一项任务了吗？",
-        "preparing": "正在准备您的工作区..."
-    },
     "header": {
-        "closeDisabled": "完成设置后即可关闭聊天",
         "move": "移动",
         "moveChat": "移动聊天",
         "position": {
@@ -26,25 +21,6 @@
         "empty": "还没有对话串。"
     },
     "resize": "调整聊天大小",
-    "modelPill": {
-        "hubReason": "此聊天始终使用 {brand} Balanced 运行"
-    },
-    "nextSteps": {
-        "turnOn": "启动我的同事",
-        "yourInstallStarted": "您的同事已开始安装",
-        "installStarted": "{name} 已开始安装",
-        "startInstallingMine": "开始安装我的同事",
-        "startInstalling": "开始安装 {name}",
-        "startTrial": "开始免费试用",
-        "startPlan": "开通我的套餐",
-        "starting": "正在启动…",
-        "openChat": "打开聊天",
-        "installFailed": "无法开始安装"
-    },
-    "notification": {
-        "title": "{named, select, yes {{name}} other {Chief of Staff}}",
-        "waiting": "{named, select, yes {{name} 正在等您。} other {您的 Chief of Staff 正在等您。}}"
-    },
     "dock": {
         "tooltip": "{named, select, yes {搜索或询问 {name}} other {搜索或询问您的 Chief of Staff}} <key>{shortcut}</key>",
         "failedReply": "这次出了点问题。"
@@ -90,8 +66,6 @@
         "edit": "编辑",
         "runNow": "立即运行"
     },
-    "ownEntry": "我知道自己需要什么",
-    "ownEntryPlaceholder": "我知道自己需要什么…",
     "gettingStarted": {
         "title": "入门指南",
         "hide": "隐藏",
@@ -139,67 +113,6 @@
             "schedule": "为我的一位同事安排一项定期任务"
         }
     },
-    "contact": {
-        "defaultSummary": "我在设置第一个同事时卡住了，需要帮助。",
-        "sentWithEmail": "已发送给 {brand} 团队。他们会在聊天中以及通过 {email} 回复您。",
-        "sent": "已发送给 {brand} 团队。他们会在聊天中回复您。",
-        "openChat": "打开聊天",
-        "stillStuck": "还是卡住了？团队成员可以帮您。",
-        "send": "发送给团队",
-        "title": "联系 {brand} 的工作人员",
-        "description": "此消息会连同您的账号信息发送给团队，他们会在聊天中回复您。",
-        "notNow": "暂不"
-    },
-    "template": {
-        "skipped": "已跳过",
-        "buildingElse": "正在打造其他内容",
-        "installing": "正在安装此模板",
-        "install": "安装此模板",
-        "buildElse": "帮我打造别的",
-        "buildElseDescription": "这些都不合适。根据我告诉您的内容来设计。",
-        "notNow": "暂不",
-        "somethingCustom": "自定义内容",
-        "label": "模板",
-        "agents": "{count, plural, other {# 个智能体}}"
-    },
-    "question": {
-        "fallback": "一个问题",
-        "skipped": "已跳过",
-        "neither": "都不是",
-        "typed": "已在聊天中回答"
-    },
-    "plan": {
-        "defaultTitle": "您的第一个同事",
-        "skipped": "已跳过",
-        "confirmed": "已确认",
-        "askedChanges": "已要求修改",
-        "goesAfter": "<label>目标：</label>{need}",
-        "thisWeek": "本周您将获得",
-        "previousBox": "上一个 Box",
-        "nextBox": "下一个 Box",
-        "build": "打造我的同事",
-        "change": "修改一些内容",
-        "standingBy": "待命中",
-        "lifeWorking": "正在处理",
-        "lifeDelivered": "已交付给您",
-        "scene": {
-            "planned": "{name}，已规划",
-            "plannedBox": "已规划的 Box"
-        }
-    },
-    "starterPack": {
-        "title": "您的入门团队",
-        "subtitle": "最多选择 {max} 个。每个同事来到您的面板后都会与您一起完成设置。",
-        "fullTitle": "您的试用可运行 {max} 个同事",
-        "fullDescription": "移除一个即可换成这个。开通套餐后，其他同事也可以加入。",
-        "pickAtLeastOne": "至少选择一个",
-        "hireOne": "聘用这个",
-        "hireMany": "聘用这 {count} 个",
-        "progress": "已选择 {count} / {max}",
-        "picked": "已选择",
-        "trialFull": "试用名额已满",
-        "pick": "选择"
-    },
     "agentTabs": {
         "chat": "聊天",
         "actions": "待处理",
@@ -218,99 +131,9 @@
         "setup": "安装",
         "settings": "设置"
     },
-    "arrival": {
-        "youPicked": "您选择了",
-        "by": "作者：{name}",
-        "gestures": {
-            "account": "账号",
-            "trial": "免费试用",
-            "template": "模板",
-            "installed": "已安装"
-        },
-        "headings": {
-            "account": {
-                "title": "让 {name} 开始工作",
-                "description": "创建您的账号，{name} 就会为您安装好。无需填写设置表单，也无需先回答问题。"
-            },
-            "phone": {
-                "title": "最后一步",
-                "description": "添加您的手机号码。接下来就是 {name}。"
-            },
-            "trial": {
-                "title": "试用 {name} {days} 天",
-                "description": "试用一开始，{name} 就会立即安装。"
-            },
-            "purchase": {
-                "title": "获取 {name}",
-                "description": "您的试用已开启。此模板单独定价，付款后立即安装。"
-            },
-            "installing": {
-                "title": "正在安装 {name}",
-                "description": "您无需进行任何操作。不到一分钟即可完成。"
-            }
-        }
-    },
     "teamPulse": {
         "coworkers": "{count, plural, other {# 个同事}}",
         "working": "{count} 个正在工作"
-    },
-    "trialGate": {
-        "plan": "开通套餐即可继续。",
-        "trial": "开始免费试用即可继续。",
-        "talk": "联系团队"
-    },
-    "trial": {
-        "badge": {
-            "cardless": "无需银行卡",
-            "card_trial": "{days} 天免费试用",
-            "paid": "已使用过免费试用"
-        },
-        "titleTrial": "开始 {days} 天免费试用",
-        "titlePlan": "开通您的套餐",
-        "pitchPaidInstall": "{subject} 随后立即安装。可随时在工作区中取消。",
-        "pitchPaidTeam": "您的团队随后立即组建。可随时在工作区中取消。",
-        "pitchCardInstall": "需要银行卡，今天 $0。除非您提前取消，否则将于 {date} 扣费 {price}。{subject} 随后立即安装。",
-        "pitchCardTeam": "需要银行卡，今天 $0。除非您提前取消，否则将于 {date} 扣费 {price}。您的团队随后立即组建。",
-        "pitchCardlessInstall": "无需银行卡，今天 $0。在 {date} 前添加银行卡，即可以 {price}/月继续使用。{subject} 随后立即安装。",
-        "pitchCardlessTeam": "无需银行卡，今天 $0。在 {date} 前添加银行卡，即可以 {price}/月继续使用。您的团队随后立即组建。",
-        "includes": "您的试用包含 {agents} 个同事和 {credits, plural, other {# 积分}}。",
-        "thenPay": "之后此模板为 {price}，单独计费。",
-        "dueToday": "今日应付",
-        "withCard": "使用银行卡",
-        "dueOn": "{date}",
-        "then": "之后",
-        "perMonth": "/月",
-        "today": "今天",
-        "todayInstall": "您的试用开始，{subject} 将被安装。",
-        "todayTeam": "您的试用开始，您的团队将被组建。",
-        "reminder": "我们会发邮件提醒您，试用不会突然结束。",
-        "chargeCardless": "添加银行卡即可以 {price}/月继续使用。若不添加，您的同事会停止工作，且不会扣费。",
-        "chargeCard": "将从您添加的银行卡扣费 {price}，之后每月扣费。提前取消则不会扣费。",
-        "startingTrial": "正在开始试用…",
-        "opening": "正在打开…",
-        "startAndInstall": "开始试用并安装",
-        "startTrial": "开始免费试用",
-        "startPlan": "开通我的套餐"
-    },
-    "checkout": {
-        "started": "试用已开始",
-        "cardUsed": "此银行卡已用于试用",
-        "startPlan": "开通我的套餐",
-        "pending": "仍在等待 Stripe",
-        "notStarted": "试用尚未开始。开始之前无法打造任何内容。",
-        "startTrial": "开始免费试用"
-    },
-    "purchase": {
-        "owned": "{title} 已归您所有",
-        "recurring": "按月计费",
-        "oneTime": "一次性购买",
-        "billedTo": "向 {name} 计费，独立于您的 {brand} 套餐。付款成功后立即安装。",
-        "billedToWorkspace": "向您的工作区计费，独立于您的 {brand} 套餐。付款成功后立即安装。",
-        "dueToday": "今日应付",
-        "perMonth": "/月",
-        "opening": "正在打开…",
-        "subscribe": "订阅 {price}",
-        "pay": "支付 {price}"
     },
     "teamEmptyState": {
         "greeting": "{named, select, yes {您好，我是 {name}} other {您好，我是您的 Chief of Staff}}",

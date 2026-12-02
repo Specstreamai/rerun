@@ -1,7 +1,5 @@
 import { HITL_TOOL_NAMES, hitlInputIsUsable, hitlKindOf, stripBridgePrefix } from '@rerun/contracts'
-import { lastAssistantMessageIsCompleteWithToolCalls, type ChatStatus, type UIMessage } from 'ai'
-
-import { isForemanWidgetTool, type ForemanWidgetToolName } from './tool-defs'
+import type { ChatStatus, UIMessage } from 'ai'
 
 // The requests the engine foreman can stop on: every one a coworker can, each answered by a user
 // message rather than a tool result.
@@ -10,62 +8,21 @@ export type EngineHitlToolName = keyof typeof HITL_TOOL_NAMES
 const ENGINE_HITL_TOOLS = new Set<string>(Object.keys(HITL_TOOL_NAMES))
 
 /** `output` is what the engine added to the card it delivered (the computer card reads its rule from it). */
-export type PendingWidget = { toolName: ForemanWidgetToolName | EngineHitlToolName; toolCallId: string; input: unknown; output?: unknown }
+export type PendingWidget = { toolName: EngineHitlToolName; toolCallId: string; input: unknown; output?: unknown }
 
-// An engine question is drawn after the last message, the way an agent's chat draws its own. Every
-// other widget waits where it streamed in, inside the message that called it.
+// An engine question is drawn after the last message, the way an agent's chat draws its own.
 export function isEngineHitl(toolName: string): toolName is EngineHitlToolName {
     return ENGINE_HITL_TOOLS.has(toolName)
 }
 
-// A pending widget is the only thing left to answer, so the composer steps aside for it. Two
-// exceptions. The hand-off to the team and a request drafted for it: someone already stuck is not
-// left with one button between them and the chat. The starter pack: whoever already knows the coworker they want writes it there,
-// and the line answers the pack (ForemanColumn). The trial card is not one: past it the composer is
-// gone for good (`trialStep`).
+// A pending question is the only thing left to answer, so the composer steps aside for it. One
+// exception, a request drafted for the team: someone already stuck is not left with one button
+// between them and the chat.
 export function keepsComposer(pending: PendingWidget): boolean {
-    return pending.toolName === 'contact_team' || pending.toolName === 'request_feature' || pending.toolName === 'show_starter_pack'
+    return pending.toolName === 'request_feature'
 }
 
 type ToolPart = { type: string; toolCallId?: string; toolName?: string; state?: string; input?: unknown; rawInput?: unknown; output?: unknown }
-
-export function widgetName(part: ToolPart): ForemanWidgetToolName | null {
-    if (!part.type.startsWith('tool-')) return null
-    const name = part.type.slice('tool-'.length)
-    return isForemanWidgetTool(name) ? name : null
-}
-
-/**
- * The widget the conversation is stopped on, and for which the composer steps aside.
- * Same reading as the agent chat's pending HITL call: the last message has to be the assistant's,
- * and it has to still carry a widget nothing has answered. A widget is answered through
- * `addToolResult`, so the mark is the tool state, where an agent's question is closed by the user
- * message that follows it.
- */
-export function findPendingWidget(messages: UIMessage[], status: ChatStatus): PendingWidget | null {
-    if (status === 'streaming' || status === 'submitted') return null
-    const last = messages[messages.length - 1]
-    if (!last || last.role !== 'assistant') return null
-
-    for (let index = last.parts.length - 1; index >= 0; index--) {
-        const part = last.parts[index] as ToolPart
-        const toolName = widgetName(part)
-        if (!toolName || part.state !== 'input-available' || !part.toolCallId) continue
-        return { toolName, toolCallId: part.toolCallId, input: part.input }
-    }
-    return null
-}
-
-/**
- * Whether the hub chat sends the conversation back on its own: a widget just answered leaves the
- * turn waiting on it. A build ends on an answered tool call too, and the empty step runScript closes
- * on never reaches the browser's copy of the message (the SDK writes no state on a bare step chunk):
- * sent back, it lands on a hub that is done with the onboarding and answers onboarding_over.
- */
-export function resumesAfterAnswer({ messages }: { messages: UIMessage[] }): boolean {
-    if (messages.at(-1)?.parts.some(part => part.type === 'tool-build_team')) return false
-    return lastAssistantMessageIsCompleteWithToolCalls({ messages })
-}
 
 /**
  * The engine foreman's question, read the way the agent chat reads its pending HITL call: the last

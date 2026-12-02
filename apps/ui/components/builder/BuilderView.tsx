@@ -14,7 +14,6 @@ import { useOnboardingStore } from '@/stores/onboarding.store'
 import { isAgentShareFlowBusy, useAgentShareStore } from '@/stores/agent-share.store'
 import { isTemplateFlowBusy, useTemplateFlowStore } from '@/stores/template-flow.store'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { useForemanStore } from '@/stores/foreman.store'
 import type { SpacePublic } from '@/lib/board/types'
 
 export function BuilderView({ initialSpaces = [] }: { initialSpaces?: SpacePublic[] }) {
@@ -26,12 +25,12 @@ export function BuilderView({ initialSpaces = [] }: { initialSpaces?: SpacePubli
     const [newAgentSpaceId, setNewAgentSpaceId] = useState<string | null>(null)
     const viewerSignals = useLibraryViewerSignals()
 
-    // Recruiting the first agent. A workspace that has never been onboarded is met by the foreman,
-    // which does the whole thing in conversation; everyone else goes straight to the library, on the
-    // industry and the apps the workspace's profile already carries.
+    // Recruiting the first agent. A workspace that has never been onboarded goes through the welcome
+    // page first; everyone else goes straight to the library, on the industry and the apps the
+    // workspace's profile already carries.
     const startRecruiting = useCallback(() => {
         if (!workspace?.onboarded_at) {
-            useForemanStore.getState().openForFunnel()
+            window.location.assign('/welcome')
             return
         }
         setLibraryOpen(true)

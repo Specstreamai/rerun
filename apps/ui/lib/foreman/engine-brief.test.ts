@@ -10,7 +10,6 @@ import type { ForemanState } from './phase'
 
 const state = {
     phase: 'companion',
-    intent: null,
     answers: {},
     foreman: {},
     onboardingCompletedAt: null,

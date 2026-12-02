@@ -14,10 +14,7 @@ import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { openSkillProposal, pendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { cancelRun, getSessionMessages, listRuns, listSkillProposals } from '@/lib/engine/client'
 import type { EngineConnection, EngineSkillProposal } from '@/lib/engine/types'
-import type { ForemanBackend } from './phase'
 import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
-import { dedupeMessagesById } from '@/lib/foreman/dedupe-messages'
-import { isKickoffText } from '@/lib/foreman/kickoff-marker'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createClient } from '@/supabase/server'
@@ -25,11 +22,8 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from './agent-row'
 
-// A conversation with the Chief of Staff on the engine is a `sessions` row of its agent row, owned by
-// the member who holds it: the transcript stays on the engine, the row says whose it is and where to
-// read it. The onboarding's conversations on the hub stay in `foreman_conversations`, rewritten whole
-// at the end of each turn: onFinish hands back the updated UIMessage list, and replacing it is both
-// simpler and more faithful than diffing parts that the SDK may have merged.
+// A conversation with the Chief of Staff is a `sessions` row of its agent row, owned by the member who
+// holds it: the transcript stays on the engine, the row says whose it is and where to read it.
 
 // What only an engine conversation has: its runs live on the engine, so the gauge, the failure of a
 // run that died without answering and the run still in flight are read back with the transcript.
@@ -37,14 +31,12 @@ export type ForemanRunState = { usage: SessionUsageSeed | null; lastError: strin
 
 // `proposals`: the skill proposals still waiting in it, handed over with the transcript so the
 // column does not ask for them in a call of its own.
-export type ForemanConversation = { sessionId: string; title: string | null; backend: ForemanBackend; kind: SessionKind; messages: UIMessage[]; proposals: EngineSkillProposal[] } & ForemanRunState
+export type ForemanConversation = { sessionId: string; title: string | null; kind: SessionKind; messages: UIMessage[]; proposals: EngineSkillProposal[] } & ForemanRunState
 
 const NO_RUN_STATE: ForemanRunState = { usage: null, lastError: null, activeRunId: null }
 
-const HUB_CONVERSATION_COLUMNS = ['id', 'title', 'messages', 'kind'] as const
 const ENGINE_CONVERSATION_COLUMNS = ['id', 'title', 'engine_session_id', 'kind'] as const
 
-type HubConversationRow = Pick<Database['public']['Tables']['foreman_conversations']['Row'], (typeof HUB_CONVERSATION_COLUMNS)[number]>
 type EngineConversationRow = Pick<Database['public']['Tables']['sessions']['Row'], (typeof ENGINE_CONVERSATION_COLUMNS)[number]>
 
 type ConversationUpdate = Database['public']['Tables']['foreman_conversations']['Update']
@@ -97,44 +89,11 @@ export async function copyToShippedForemanRow(sessionId: string): Promise<void> 
     }
 }
 
-function firstUserText(messages: UIMessage[]): string {
-    // The message that starts a guided setup was written by the app, not by the user: naming the
-    // conversation after it would put the marker itself in the sidebar.
-    const first = messages.find(message => message.role === 'user' && !message.parts.some(part => part.type === 'text' && isKickoffText((part as { text: string }).text)))
-    if (!first) return ''
-    // Un vocal porte son audio comme marqueur collé au transcript, et une pièce jointe sa liste de
-    // chemins : la conversation est nommée d'après ce qui a été dit, pas d'après le fichier.
-    return stripVoiceMarker(
-        stripAttachmentsRef(
-            first.parts
-                .filter((part): part is { type: 'text'; text: string } => part.type === 'text')
-                .map(part => part.text)
-                .join(' ')
-                .trim()
-        )
-    )
-}
-
-// Les tours écrits avant que la route ne nomme sa réponse ont été persistés avec un id vide, et
-// deux d'entre eux dans la même conversation se rendent sous la même clé. Comblé à la lecture
-// plutôt que par une migration : l'id ne sert qu'à la pile du navigateur, et sa position dans le
-// transcript en fait une clé stable d'un rechargement à l'autre.
-function withMessageIds(sessionId: string, messages: UIMessage[]): UIMessage[] {
-    return messages.map((message, index) => (message.id ? message : { ...message, id: `${sessionId}-${index}` }))
-}
-
-// The conversation the column opens on. On the engine, this person's General, the one that never
-// closes; on the hub, the onboarding's last, which never comes back once the engine has taken over.
-// A workspace with no conversation yet gets none back: the client opens on an empty column and names
-// the session itself.
-export async function loadForemanConversation(ctx: WorkspaceContext, backend: ForemanBackend): Promise<ForemanConversation | null> {
-    const supabase = createServiceRoleClient()
-    if (backend === 'engine') {
-        const { data } = await selectMaybeSingle(supabase, 'sessions', ENGINE_CONVERSATION_COLUMNS, { ...(await ownedBy(ctx)), kind: 'general' })
-        return data ? readEngineConversation(ctx, data) : null
-    }
-    const { data } = await selectMany(supabase, 'foreman_conversations', HUB_CONVERSATION_COLUMNS, { workspace_id: ctx.workspace.id, user_id: ctx.userId, backend: 'hub' }, { column: 'updated_at', ascending: false }, 1)
-    return data?.[0] ? readHubConversation(data[0]) : null
+// The conversation the column opens on: this person's General, the one that never closes. None
+// before they first spoke in it: the client opens on an empty column and names the session itself.
+export async function loadForemanConversation(ctx: WorkspaceContext): Promise<ForemanConversation | null> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ENGINE_CONVERSATION_COLUMNS, { ...(await ownedBy(ctx)), kind: 'general' })
+    return data ? readEngineConversation(ctx, data) : null
 }
 
 // One conversation of the caller, General or a thread, with what it takes to reopen it. Opening it is
@@ -143,10 +102,7 @@ export async function loadForemanConversationById(ctx: WorkspaceContext, session
     const supabase = createServiceRoleClient()
     const owner = await ownedBy(ctx)
     const { data } = await selectMaybeSingle(supabase, 'sessions', ENGINE_CONVERSATION_COLUMNS, { ...owner, id: sessionId })
-    if (!data) {
-        const { data: hub } = await selectMaybeSingle(supabase, 'foreman_conversations', HUB_CONVERSATION_COLUMNS, { id: sessionId, workspace_id: ctx.workspace.id, user_id: ctx.userId, backend: 'hub' })
-        return hub ? readHubConversation(hub) : null
-    }
+    if (!data) return null
     const { data: read, error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('id', sessionId).eq('owner_user_id', ctx.userId).eq('status', 'awaiting_ack').select('id')
     if (error) console.error('[foreman] failed to mark the thread as read', error)
     else if (read?.length) await copyToShippedForemanRow(sessionId)
@@ -154,7 +110,7 @@ export async function loadForemanConversationById(ctx: WorkspaceContext, session
 }
 
 async function readEngineConversation(ctx: WorkspaceContext, data: EngineConversationRow): Promise<ForemanConversation> {
-    const base = { sessionId: data.id, title: data.kind === 'general' ? null : data.title, backend: 'engine' as const, kind: data.kind }
+    const base = { sessionId: data.id, title: data.kind === 'general' ? null : data.title, kind: data.kind }
     const conn = await getWorkspaceConnection(ctx.workspace.id)
     // Each part fails on its own: a transcript with no gauge beats no transcript at all, and an
     // engine that predates the foreman's run routes, or its skills, answers 403 to the other reads.
@@ -164,10 +120,6 @@ async function readEngineConversation(ctx: WorkspaceContext, data: EngineConvers
         listSkillProposals(conn, FOREMAN_AGENT_ID, data.engine_session_id).catch(() => []),
     ])
     return { ...base, messages, proposals, ...runState }
-}
-
-function readHubConversation(data: HubConversationRow): ForemanConversation {
-    return { sessionId: data.id, title: data.title, backend: 'hub', kind: data.kind, messages: withMessageIds(data.id, dedupeMessagesById((data.messages ?? []) as unknown as UIMessage[])), proposals: [], ...NO_RUN_STATE }
 }
 
 const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at'] as const
@@ -199,7 +151,7 @@ export function foremanConversationOf(row: ListedRow): Conversation {
     }
 }
 
-// General and its threads, the latest first: the onboarding's conversation, on the hub, is not one.
+// General and its threads, the latest first.
 // `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen.
 export async function listForemanConversations(ctx: WorkspaceContext): Promise<Conversation[]> {
     const owner = await ownedBy(ctx)
@@ -227,7 +179,7 @@ async function readRunState(conn: EngineConnection, engineSessionId: string): Pr
 // once a run it was following is over.
 export async function readForemanEngineMessages(ctx: WorkspaceContext, sessionId: string): Promise<UIMessage[]> {
     const session = await engineSessionOf(ctx, sessionId)
-    if (session?.backend !== 'engine' || !session.engineSessionId) return []
+    if (!session?.engineSessionId) return []
     return readEngineTranscript(await getWorkspaceConnection(ctx.workspace.id), session.engineSessionId)
 }
 
@@ -235,21 +187,18 @@ export async function readForemanEngineMessages(ctx: WorkspaceContext, sessionId
 // reload the column no longer holds the id of the run it is looking at.
 export async function cancelForemanSessionRuns(ctx: WorkspaceContext, sessionId: string): Promise<void> {
     const session = await engineSessionOf(ctx, sessionId)
-    if (session?.backend !== 'engine' || !session.engineSessionId) return
+    if (!session?.engineSessionId) return
     const { engineSessionId } = session
     const conn = await getWorkspaceConnection(ctx.workspace.id)
     const runs = await listRuns(conn, FOREMAN_AGENT_ID, { sessionId: engineSessionId, status: 'running', limit: 200 })
     await Promise.all(runs.filter(run => run.sessionId === engineSessionId && run.status === 'running').map(run => cancelRun(conn, FOREMAN_AGENT_ID, run.id).catch(() => {})))
 }
 
-// The engine session a conversation continues, or null for one that has not started yet. A row that
-// exists on the hub side cannot be continued on the engine: it answers 'hub'.
-export async function engineSessionOf(ctx: WorkspaceContext, sessionId: string): Promise<{ backend: ForemanBackend; engineSessionId: string | null } | null> {
-    const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'sessions', ['engine_session_id'] as const, { ...(await ownedBy(ctx)), id: sessionId })
-    if (data) return { backend: 'engine', engineSessionId: data.engine_session_id }
-    const { data: hub } = await selectMaybeSingle(supabase, 'foreman_conversations', ['id'] as const, { id: sessionId, workspace_id: ctx.workspace.id, user_id: ctx.userId, backend: 'hub' })
-    return hub ? { backend: 'hub', engineSessionId: null } : null
+// The engine session a conversation of the caller continues: null for a conversation that is not
+// theirs, `engineSessionId` null for one that has not started yet.
+export async function engineSessionOf(ctx: WorkspaceContext, sessionId: string): Promise<{ engineSessionId: string | null } | null> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['engine_session_id'] as const, { ...(await ownedBy(ctx)), id: sessionId })
+    return data ? { engineSessionId: data.engine_session_id } : null
 }
 
 // This person's General, once they have spoken in it.
@@ -358,44 +307,4 @@ export async function clearForemanSkillProposalAttention(conn: EngineConnection,
 export async function findForemanThreadId(ctx: WorkspaceContext, engineSessionId: string): Promise<string | null> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['id'] as const, { ...(await ownedBy(ctx)), engine_session_id: engineSessionId })
     return data?.id ?? null
-}
-
-export async function saveForemanConversation(ctx: WorkspaceContext, sessionId: string, messages: UIMessage[]): Promise<void> {
-    const supabase = createServiceRoleClient()
-    const { data: existing } = await selectMaybeSingle(supabase, 'foreman_conversations', ['id', 'title'] as const, { id: sessionId, workspace_id: ctx.workspace.id, user_id: ctx.userId })
-
-    const payload = messages as unknown as ConversationUpdate['messages']
-
-    if (!existing) {
-        const { error } = await supabase.from('foreman_conversations').insert<ConversationInsert>({
-            id: sessionId,
-            workspace_id: ctx.workspace.id,
-            user_id: ctx.userId,
-            messages: payload,
-        })
-        // Two requests of the same conversation finishing together both find no row and both insert.
-        // The later one writes over the earlier, scoped to its owner: the id comes from the browser.
-        if (error?.code === UNIQUE_VIOLATION) {
-            const { error: updateError } = await supabase
-                .from('foreman_conversations')
-                .update<ConversationUpdate>({ messages: payload, updated_at: new Date().toISOString() })
-                .eq('id', sessionId)
-                .eq('workspace_id', ctx.workspace.id)
-                .eq('user_id', ctx.userId)
-            if (updateError) throw new Error(updateError.message)
-        } else if (error) throw new Error(error.message)
-    } else {
-        const { error } = await supabase
-            .from('foreman_conversations')
-            .update<ConversationUpdate>({ messages: payload, updated_at: new Date().toISOString() })
-            .eq('id', sessionId)
-        if (error) throw new Error(error.message)
-    }
-
-    if (existing?.title) return
-    const seed = firstUserText(messages)
-    if (!seed) return
-    const title = await generateSessionTitle(seed).catch(() => null)
-    if (!title) return
-    await supabase.from('foreman_conversations').update<ConversationUpdate>({ title }).eq('id', sessionId)
 }

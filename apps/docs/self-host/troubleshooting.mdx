@@ -184,9 +184,7 @@ See [Your Claude, ChatGPT or Grok plan](/self-host/models#your-claude-chatgpt-or
 
 ## The Chief of Staff does not answer
 
-With `OPENROUTER_API_KEY` set, the Chief of Staff walks a new workspace through its onboarding on that key: look for `[llm]` or OpenRouter errors in `docker compose logs app`, an empty balance or a spending limit on the key stops it too.
-
-Without the key, the Chief of Staff skips the onboarding and runs on the AI you connect. If it answers "Set OPENROUTER_API_KEY to run the Rerun models", connect a provider or your Claude, ChatGPT or Grok plan from its model picker and pick it.
+The Chief of Staff runs on the workspace's engine, on the model picked for it like any coworker. If it answers "Set OPENROUTER_API_KEY to run the Rerun models", set the key, or connect a provider or your Claude, ChatGPT or Grok plan from its model picker and pick it. Look for `[llm]` or OpenRouter errors in `docker compose logs app`: an empty balance or a spending limit on the key stops it too.
 
 ## "MOBILE_OAUTH_TICKET_SECRET is not configured on this server."
 

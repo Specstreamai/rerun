@@ -1,11 +1,7 @@
-// The foreman speaks first during onboarding, and a turn only starts from a user message. So the
-// browser sends one the user never wrote: a marker, hidden from the stack the way an attachment
-// marker is, and kept out of the conversation title.
-//
-// The marker is also what carries what the user arrived with. An opened link is not a workspace
-// fact, so writing it to the profile would be the stored state machine this module refuses; the
-// transcript, on the other hand, is already persisted, so every turn re-derives the intent from it
-// exactly as the phase is re-derived from the database.
+// The Chief of Staff speaks first once the welcome page hands over, and a turn only starts from a
+// user message. So the browser sends one the user never wrote: a marker, hidden from the stack the
+// way an attachment marker is, and kept out of the conversation title. The older markers that
+// carried what the user arrived with are still read, for the transcripts that hold them.
 
 import { FOREMAN_KICKOFF_MARKER } from '@rerun/contracts'
 
@@ -29,16 +25,6 @@ const PROMPT_FIELD = ':prompt'
 // the line as the one coworker it builds instead of the cards it would have offered (scripted.ts).
 const OWN_FIELD = ':own'
 
-// The name is free text too, so it rides the head line as a query string, which escapes the brackets,
-// the colons and the newlines a bracketed field cannot hold.
-function promptExtras(intent: PromptIntent): string {
-    const query = new URLSearchParams()
-    if (intent.name) query.set('name', intent.name)
-    if (intent.apps?.length) query.set('apps', intent.apps.join(','))
-    const extras = query.toString()
-    return extras ? `:${extras}` : ''
-}
-
 // Read back through the same bounds as the landing link they came from: the transcript is sent by
 // the browser, so the marker is no more trusted than the URL was.
 function readPromptExtras(field: string): Pick<PromptIntent, 'name' | 'apps'> {
@@ -46,14 +32,6 @@ function readPromptExtras(field: string): Pick<PromptIntent, 'name' | 'apps'> {
     const name = readHeroAgentName(query)
     const apps = readHeroAgentApps(query)
     return { ...(name ? { name } : {}), ...(apps.length ? { apps } : {}) }
-}
-
-// A prompt carries its payload under the marker rather than inside it: what someone types in the
-// landing composer can hold newlines and `]]`, and neither survives a bracketed field.
-export function buildKickoffMarker(intent: KickoffIntent | null): string {
-    if (!intent) return KICKOFF_MARKER
-    if (intent.kind === 'prompt') return `${OPEN}${PROMPT_FIELD}${promptExtras(intent)}${CLOSE}\n${intent.text}`
-    return `${OPEN}:${intent.kind}:${intent.kind === 'template' ? intent.slug : intent.token}${CLOSE}`
 }
 
 // `null` means "not a kickoff at all"; an intent of `null` inside means "a kickoff with nothing
@@ -95,21 +73,4 @@ export function stripKickoff(text: string): string {
     const parsed = parseKickoff(text)
     if (!parsed) return text
     return parsed.intent?.kind === 'prompt' ? parsed.intent.text : (readOwnAsk(text) ?? '')
-}
-
-// The wire form of an intent, for the one place that cannot carry a transcript: the phase probe the
-// column runs before its first message. Same grammar as the marker, so there is one format.
-export function encodeIntent(intent: KickoffIntent): string {
-    return intent.kind === 'prompt' ? 'prompt' : `${intent.kind}:${intent.kind === 'template' ? intent.slug : intent.token}`
-}
-
-export function decodeIntent(value: string | null): KickoffIntent | null {
-    if (!value) return null
-    if (value === 'prompt') return { kind: 'prompt', text: '' }
-    const [kind, ...rest] = value.split(':')
-    const payload = rest.join(':').trim()
-    if (!payload) return null
-    if (kind === 'template') return { kind: 'template', slug: payload }
-    if (kind === 'share') return { kind: 'share', token: payload }
-    return null
 }

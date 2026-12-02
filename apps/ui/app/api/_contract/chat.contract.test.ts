@@ -325,14 +325,6 @@ describe('the Chief of Staff on the engine', () => {
         expect(await expectContract(mobileApi.sendForemanMessage, res, 409)).toEqual({ error: 'run_in_flight', runId: 'run-7', startedAt: '2026-11-19T08:59:30.000Z', heldByTeammate: false })
     })
 
-    it('answers 409 hub_conversation for a conversation the hub kept', async () => {
-        seed({ foreman_conversations: [{ id: 'fm-onboarding', workspace_id: 7, user_id: 'user-ada', backend: 'hub', engine_session_id: null, kind: 'thread', messages: [] }] })
-        const { POST } = await import('@/app/api/chat/foreman/engine/route')
-        const res = await callRoute(POST, mobileApi.sendForemanMessage, { body: { sessionId: 'fm-onboarding', text: 'Hello' } })
-        expect(res.status).toBe(409)
-        expect(await expectContract(mobileApi.sendForemanMessage, res, 409)).toEqual({ error: 'hub_conversation' })
-    })
-
     it('answers 409 foreman_unavailable when the workspace has no machine', async () => {
         seed({ engine_pool: [] })
         const { POST } = await import('@/app/api/chat/foreman/engine/route')

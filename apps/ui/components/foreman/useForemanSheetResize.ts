@@ -7,7 +7,6 @@ import { loadForemanSheetDetent, rememberForemanSheetDetent } from '@/lib/forema
 import { useForemanStore } from '@/stores/foreman.store'
 
 const closeForeman = () => useForemanStore.getState().close()
-const outsideTheFunnel = () => useForemanStore.getState().funnel !== 'guided'
 
 /** Sans cran retenu, la sheet du Foreman est haute comme son contenu (voir `useForemanSheetHeight`). */
 export function useForemanSheetResize({ panelRef }: { panelRef: RefObject<HTMLDivElement | null> }) {
@@ -18,6 +17,5 @@ export function useForemanSheetResize({ panelRef }: { panelRef: RefObject<HTMLDi
         loadDetent: loadForemanSheetDetent,
         rememberDetent: rememberForemanSheetDetent,
         onDismiss: closeForeman,
-        canDismiss: outsideTheFunnel,
     })
 }

@@ -66,8 +66,6 @@ export function ForemanHeader({
     const close = useForemanStore(state => state.close)
     const open = useForemanStore(selectForemanOpen)
     const activity = useForemanStore(state => state.activity)
-    // Repartir de zéro en plein tunnel jette la conversation guidée et ce que le Foreman y a appris.
-    const guided = useForemanStore(state => state.funnel === 'guided')
     const onAssistant = useForemanStore(state => state.tab === 'assistant')
     const choice = positionChoiceOf(placement)
     const ChoiceIcon = POSITION_CHOICES.find(option => option.value === choice)?.icon ?? PanelRightIcon
@@ -78,7 +76,6 @@ export function ForemanHeader({
             orbState={foremanOrbState({ open, activity })}
             orbPaused={!open}
             onClose={close}
-            closeDisabledReason={guided ? t('closeDisabled') : undefined}
             onGutter
             onDragPointerDown={onDragPointerDown}
             onToggleSheetDetent={onToggleSheetDetent}
@@ -104,22 +101,17 @@ export function ForemanHeader({
                         </DropdownMenuContent>
                     </DropdownMenu>
                     {history}
-                    {!guided && (
-                        <Button size="sm" onClick={onNewChat}>
-                            <PlusIcon />
-                            {t('newConversation')}
-                        </Button>
-                    )}
+                    <Button size="sm" onClick={onNewChat}>
+                        <PlusIcon />
+                        {t('newConversation')}
+                    </Button>
                 </>
             }
-            // Le tunnel guidé n'a qu'une conversation, pas de tabs.
             tabs={
-                guided ? undefined : (
-                    <>
-                        <ForemanTabs />
-                        {thread && onAssistant && <ForemanThreadCrumb title={thread.title} status={thread.status} onBack={onBackToGeneral} />}
-                    </>
-                )
+                <>
+                    <ForemanTabs />
+                    {thread && onAssistant && <ForemanThreadCrumb title={thread.title} status={thread.status} onBack={onBackToGeneral} />}
+                </>
             }
         />
     )

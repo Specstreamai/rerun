@@ -42,7 +42,7 @@ Rerun reads its settings from `.env` at the root of your clone. `.env.example` l
 
 | Variable | Required | Default | What it does |
 | --- | --- | --- | --- |
-| `OPENROUTER_API_KEY` | Optional | empty | Runs the Chief of Staff's guided onboarding and the helpers behind it (company research, naming, coworker ideas), the [Rerun models](/self-host/models), the transcription of voice messages and the re-ranking of the services catalog search. Without it, the Chief of Staff skips the guided onboarding, the Chief of Staff and the coworkers run on the AI provider you connect, and voice messages cannot be transcribed. |
+| `OPENROUTER_API_KEY` | Optional | empty | Runs the onboarding of a new workspace and the helpers behind it (company research, naming, coworker ideas), the [Rerun models](/self-host/models), the transcription of voice messages and the re-ranking of the services catalog search. Without it, a new workspace skips the onboarding, the Chief of Staff and the coworkers run on the AI provider you connect, and voice messages cannot be transcribed. |
 | `RERUN_EMBED_API_KEY` | Optional | empty | An OpenRouter key for embeddings. It turns on semantic search of the services catalog and of the coworkers' memories. Without it, both fall back to keyword search. |
 | `RERUN_EMBED_BASE_URL` | Optional | `https://openrouter.ai/api/v1` | Any OpenAI-compatible endpoint for embeddings. |
 | `RERUN_EMBED_MODEL` | Optional | `openai/text-embedding-3-small` | The embedding model. The seeded catalog is embedded with this one, in 1536 dimensions: keep it unless you re-embed the catalog. |
@@ -51,7 +51,6 @@ The models behind the Chief of Staff and its helpers run on `OPENROUTER_API_KEY`
 
 | Variable | Default | What it runs |
 | --- | --- | --- |
-| `RERUN_FOREMAN_MODEL` | `openai/gpt-6-sol` | The Chief of Staff during the onboarding |
 | `RERUN_COMPANY_MODEL` | `google/gemini-2.5-flash-lite` | Reading your company from its website |
 | `RERUN_COMPANY_BRIEF_MODEL` | `anthropic/claude-sonnet-5.5` | Writing the company brief that seeds the Brain |
 | `RERUN_DECISION_MODEL` | `typesafe/jev-1.13` | Guessing your line of business during the onboarding |

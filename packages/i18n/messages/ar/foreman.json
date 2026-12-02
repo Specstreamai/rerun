@@ -1,10 +1,5 @@
 {
-    "welcome": {
-        "title": "مرحبًا، هل أنت مستعد لتسليم مهمتك الأولى؟",
-        "preparing": "جارٍ تجهيز مساحة العمل..."
-    },
     "header": {
-        "closeDisabled": "أكمل الإعداد لإغلاق المحادثة",
         "move": "نقل",
         "moveChat": "نقل المحادثة",
         "position": {
@@ -26,25 +21,6 @@
         "empty": "لا توجد سلاسل بعد."
     },
     "resize": "تغيير حجم المحادثة",
-    "modelPill": {
-        "hubReason": "تعمل هذه المحادثة دائمًا على {brand} Balanced"
-    },
-    "nextSteps": {
-        "turnOn": "تشغيل زميلي",
-        "yourInstallStarted": "بدأ تثبيت زميلك",
-        "installStarted": "بدأ تثبيت {name}",
-        "startInstallingMine": "بدء تثبيت زميلي",
-        "startInstalling": "بدء تثبيت {name}",
-        "startTrial": "بدء الفترة التجريبية المجانية",
-        "startPlan": "بدء خطتي",
-        "starting": "جارٍ البدء…",
-        "openChat": "فتح المحادثة",
-        "installFailed": "تعذّر بدء التثبيت"
-    },
-    "notification": {
-        "title": "{named, select, yes {{name}} other {Chief of Staff}}",
-        "waiting": "{named, select, yes {{name} بانتظارك.} other {Chief of Staff بانتظارك.}}"
-    },
     "dock": {
         "tooltip": "{named, select, yes {ابحث أو اسأل {name}} other {ابحث أو اسأل Chief of Staff}} <key>{shortcut}</key>",
         "failedReply": "حدث خطأ ما في هذا الطلب."
@@ -90,8 +66,6 @@
         "edit": "تعديل",
         "runNow": "تشغيل الآن"
     },
-    "ownEntry": "أعرف ما أحتاجه",
-    "ownEntryPlaceholder": "أعرف ما أحتاجه…",
     "gettingStarted": {
         "title": "البدء",
         "hide": "إخفاء",
@@ -139,67 +113,6 @@
             "schedule": "جدول مهمة متكررة لأحد زملائي"
         }
     },
-    "contact": {
-        "defaultSummary": "أواجه صعوبة في إعداد زميلي الأول وأحتاج إلى مساعدة.",
-        "sentWithEmail": "أُرسل إلى فريق {brand}. سيردون في المحادثة وعلى {email}.",
-        "sent": "أُرسل إلى فريق {brand}. سيردون في المحادثة.",
-        "openChat": "فتح المحادثة",
-        "stillStuck": "لا تزال عالقًا؟ يمكن لأحد أعضاء الفريق مساعدتك.",
-        "send": "إرسال إلى الفريق",
-        "title": "تحدث إلى أحد أعضاء {brand}",
-        "description": "يصل هذا إلى الفريق مع بيانات حسابك، وسيردون عليك في المحادثة.",
-        "notNow": "ليس الآن"
-    },
-    "template": {
-        "skipped": "تم التخطي",
-        "buildingElse": "جارٍ إنشاء شيء آخر",
-        "installing": "جارٍ تثبيت هذا القالب",
-        "install": "تثبيت هذا القالب",
-        "buildElse": "أنشئ لي شيئًا آخر",
-        "buildElseDescription": "لا يناسبني أي منها. ابدأ مما أخبرتك به وصمّمه.",
-        "notNow": "ليس الآن",
-        "somethingCustom": "شيء مخصص",
-        "label": "قالب",
-        "agents": "{count, plural, zero {# زميل} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}"
-    },
-    "question": {
-        "fallback": "سؤال واحد",
-        "skipped": "تم التخطي",
-        "neither": "لا هذا ولا ذاك",
-        "typed": "تمت الإجابة في المحادثة"
-    },
-    "plan": {
-        "defaultTitle": "زميلك الأول",
-        "skipped": "تم التخطي",
-        "confirmed": "تم التأكيد",
-        "askedChanges": "طُلبت تعديلات",
-        "goesAfter": "<label>يستهدف:</label> {need}",
-        "thisWeek": "ما تحصل عليه هذا الأسبوع",
-        "previousBox": "الـ Box السابق",
-        "nextBox": "الـ Box التالي",
-        "build": "أنشئ زميلي",
-        "change": "تغيير شيء ما",
-        "standingBy": "في الانتظار",
-        "lifeWorking": "يعمل عليه",
-        "lifeDelivered": "سُلّم إليك",
-        "scene": {
-            "planned": "{name}، مخطط له",
-            "plannedBox": "Box مخطط له"
-        }
-    },
-    "starterPack": {
-        "title": "فريقك الأول",
-        "subtitle": "اختر حتى {max}. يُعدّ كل واحد نفسه معك بمجرد وصوله إلى لوحتك.",
-        "fullTitle": "تتضمن فترتك التجريبية {max} زملاء",
-        "fullDescription": "أزل واحدًا لتأخذ هذا بدلًا منه. يمكن للآخرين الانضمام بعد اشتراكك في خطة.",
-        "pickAtLeastOne": "اختر واحدًا على الأقل",
-        "hireOne": "وظّف هذا",
-        "hireMany": "وظّف هؤلاء الـ {count}",
-        "progress": "تم اختيار {count} من {max}",
-        "picked": "تم الاختيار",
-        "trialFull": "الفترة التجريبية ممتلئة",
-        "pick": "اختيار"
-    },
     "agentTabs": {
         "chat": "المحادثة",
         "actions": "للمعالجة",
@@ -218,99 +131,9 @@
         "setup": "التثبيت",
         "settings": "الإعدادات"
     },
-    "arrival": {
-        "youPicked": "اخترت",
-        "by": "بواسطة {name}",
-        "gestures": {
-            "account": "الحساب",
-            "trial": "فترة تجريبية مجانية",
-            "template": "القالب",
-            "installed": "مثبّت"
-        },
-        "headings": {
-            "account": {
-                "title": "اجعل {name} يعمل",
-                "description": "أنشئ حسابك وسيُثبَّت {name} لك. دون نموذج إعداد، ودون أسئلة مسبقة."
-            },
-            "phone": {
-                "title": "خطوة أخيرة",
-                "description": "أضف رقم هاتفك. {name} هو التالي."
-            },
-            "trial": {
-                "title": "جرّب {name} لمدة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
-                "description": "يُثبَّت {name} لحظة بدء فترتك التجريبية."
-            },
-            "purchase": {
-                "title": "احصل على {name}",
-                "description": "فترتك التجريبية مفعّلة. لهذا القالب سعر خاص به، ويُثبَّت مباشرة بعد الشراء."
-            },
-            "installing": {
-                "title": "جارٍ تثبيت {name}",
-                "description": "لا شيء عليك فعله هنا. يستغرق ذلك أقل من دقيقة."
-            }
-        }
-    },
     "teamPulse": {
         "coworkers": "{count, plural, zero {# زميل} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}",
         "working": "{count} يعملون الآن"
-    },
-    "trialGate": {
-        "plan": "ابدأ خطتك للمتابعة.",
-        "trial": "ابدأ فترتك التجريبية المجانية للمتابعة.",
-        "talk": "تحدث إلى الفريق"
-    },
-    "trial": {
-        "badge": {
-            "cardless": "لا حاجة إلى بطاقة",
-            "card_trial": "فترة تجريبية مجانية لمدة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
-            "paid": "استُخدمت الفترة التجريبية المجانية من قبل"
-        },
-        "titleTrial": "ابدأ فترتك التجريبية المجانية لمدة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
-        "titlePlan": "ابدأ خطتك",
-        "pitchPaidInstall": "يُثبَّت {subject} مباشرة بعد ذلك. ألغِ في أي وقت من مساحة العمل.",
-        "pitchPaidTeam": "يُبنى فريقك مباشرة بعد ذلك. ألغِ في أي وقت من مساحة العمل.",
-        "pitchCardInstall": "البطاقة مطلوبة، $0 اليوم. يُخصم {price} في {date} ما لم تلغِ قبل ذلك. يُثبَّت {subject} مباشرة بعد ذلك.",
-        "pitchCardTeam": "البطاقة مطلوبة، $0 اليوم. يُخصم {price} في {date} ما لم تلغِ قبل ذلك. يُبنى فريقك مباشرة بعد ذلك.",
-        "pitchCardlessInstall": "لا حاجة إلى بطاقة، $0 اليوم. أضف بطاقة قبل {date} للمتابعة بسعر {price}/شهريًا. يُثبَّت {subject} مباشرة بعد ذلك.",
-        "pitchCardlessTeam": "لا حاجة إلى بطاقة، $0 اليوم. أضف بطاقة قبل {date} للمتابعة بسعر {price}/شهريًا. يُبنى فريقك مباشرة بعد ذلك.",
-        "includes": "تتضمن فترتك التجريبية {agents} زملاء و{credits, plural, zero {# رصيد} one {رصيدًا واحدًا} two {رصيدين} few {# أرصدة} many {# رصيدًا} other {# رصيد}}.",
-        "thenPay": "ثم {price} لهذا القالب، يُفوتر بشكل منفصل.",
-        "dueToday": "المستحق اليوم",
-        "withCard": "مع بطاقة",
-        "dueOn": "في {date}",
-        "then": "ثم",
-        "perMonth": "/شهريًا",
-        "today": "اليوم",
-        "todayInstall": "تبدأ فترتك التجريبية ويُثبَّت {subject}.",
-        "todayTeam": "تبدأ فترتك التجريبية ويُبنى فريقك.",
-        "reminder": "نرسل إليك بريدًا إلكترونيًا، حتى لا تنتهي فجأة.",
-        "chargeCardless": "أضف بطاقة للمتابعة بسعر {price}/شهريًا. دونها، يتوقف زملاؤك ولا يُخصم أي شيء.",
-        "chargeCard": "يُخصم {price} من البطاقة التي أضفتها، ثم كل شهر. ألغِ قبل ذلك ولن يُخصم شيء.",
-        "startingTrial": "جارٍ بدء فترتك التجريبية…",
-        "opening": "جارٍ الفتح…",
-        "startAndInstall": "ابدأ فترتي التجريبية وثبّت",
-        "startTrial": "ابدأ فترتي التجريبية المجانية",
-        "startPlan": "ابدأ خطتي"
-    },
-    "checkout": {
-        "started": "بدأت الفترة التجريبية",
-        "cardUsed": "استُخدمت هذه البطاقة لفترة تجريبية من قبل",
-        "startPlan": "ابدأ خطتي",
-        "pending": "لا يزال بانتظار Stripe",
-        "notStarted": "لم تبدأ الفترة التجريبية. لا يمكن إنشاء شيء قبل بدئها.",
-        "startTrial": "بدء الفترة التجريبية المجانية"
-    },
-    "purchase": {
-        "owned": "{title} أصبح لك",
-        "recurring": "يُفوتر شهريًا",
-        "oneTime": "شراء لمرة واحدة",
-        "billedTo": "يُفوتر على {name}، بمعزل عن خطة {brand}. يُثبَّت لحظة إتمام الدفع.",
-        "billedToWorkspace": "يُفوتر على مساحة العمل، بمعزل عن خطة {brand}. يُثبَّت لحظة إتمام الدفع.",
-        "dueToday": "المستحق اليوم",
-        "perMonth": "/شهريًا",
-        "opening": "جارٍ الفتح…",
-        "subscribe": "اشترك بـ {price}",
-        "pay": "ادفع {price}"
     },
     "teamEmptyState": {
         "greeting": "{named, select, yes {مرحبًا، أنا {name}} other {مرحبًا، أنا Chief of Staff}}",

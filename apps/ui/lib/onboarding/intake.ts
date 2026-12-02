@@ -1,6 +1,5 @@
 import type { TemplateCategory } from '@rerun/contracts'
 
-import type { ShownPlan } from '@/components/foreman/widgets/plan-card'
 import { DEFAULT_BOX_NAMES, divisionExamples } from '@/lib/onboarding/box-name-suggestions'
 
 // What the welcome card asks, and what it draws on the board while it asks it. Pure, so the lab can
@@ -31,27 +30,4 @@ const MAX_BOXES = 5
 /** The divisions drawn on the board the moment the industry is known. Never empty. */
 export function intakeBoxes(industry: string | null | undefined): string[] {
     return (divisionExamples(industry) ?? DEFAULT_BOX_NAMES).slice(0, MAX_BOXES)
-}
-
-/**
- * The same shape the foreman's own plan card hands the board, with no agent in any of it: the Boxes
- * trace themselves, and nothing pretends anyone has been hired yet. The title is dead weight here,
- * since the board no longer draws one, but it is what `ShownPlan` is, so it carries the company name.
- */
-/**
- * The board of someone who arrived on a template or a shared coworker, before anything is built: the
- * default divisions, and what they came for already sitting in the first one.
- */
-export function arrivalPreviewPlan(title: string, localizeBoxName: (name: string) => string = name => name): ShownPlan {
-    return {
-        title: 'Your company',
-        groups: intakeBoxes(null).map(localizeBoxName).map((name, index) => ({ key: `arrival-${index}-${name}`, name, role: '', items: index === 0 ? [{ key: 'arrival', name: title, role: '', when: '' }] : [] })),
-    }
-}
-
-export function intakePreviewPlan(industry: string | null | undefined, companyName?: string | null): ShownPlan {
-    return {
-        title: companyName?.trim() || 'Your company',
-        groups: intakeBoxes(industry).map((name, index) => ({ key: `intake-${index}-${name}`, name, role: '', items: [] })),
-    }
 }

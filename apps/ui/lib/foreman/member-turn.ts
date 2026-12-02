@@ -28,7 +28,6 @@ export async function sendForemanTurnAsMember(actor: UserActor, message: string,
 
     const existing = conversationId ? await engineSessionOf(ctx, conversationId) : null
     if (conversationId && !existing) throw new Error(`No conversation ${conversationId} of yours with the Chief of Staff. list_conversations with agentId "${FOREMAN_AGENT_ID}" gives them.`)
-    if (existing?.backend === 'hub') throw new Error('This conversation with the Chief of Staff predates its move to the machine and is read only. Start a new one: leave sessionId out.')
 
     const state = await loadForemanState(ctx, null)
     if (!existing && (await resolveForemanSurface(ctx.workspace.id, state, { canClaim: true })) !== 'engine') throw new Error('The Chief of Staff of this workspace is not available yet: finish the onboarding in the Rerun app first.')

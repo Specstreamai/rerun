@@ -47,11 +47,6 @@ describe('foremanDockFeed', () => {
         expect(feed.reply).toBeNull()
     })
 
-    it('ignores a widget of the onboarding', () => {
-        const widget = { toolName: 'ask_choice', toolCallId: 'c3', input: {} } as PendingWidget
-        expect(foremanDockFeed({ messages: [user], busy: false, pending: widget, failed: false, copy }).pending).toBeNull()
-    })
-
     it('reports a failed turn instead of the words before it', () => {
         const partial = assistant([{ type: 'text', text: 'Let me check' }])
         expect(foremanDockFeed({ messages: [user, partial], busy: false, pending: null, failed: true, copy })).toEqual({ ...IDLE_DOCK_FEED, failed: true })

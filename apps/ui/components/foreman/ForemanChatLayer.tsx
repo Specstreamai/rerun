@@ -1,7 +1,7 @@
 'use client'
 
 import type { UIMessage } from 'ai'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useScrollFade } from '@rerun/ui/primitives'
@@ -31,8 +31,6 @@ import { FOREMAN_AGENT_ID, runUsesScreen, screenSite, type MessageFeedbackRating
 import type { RawUrlFor } from '@/lib/files/raw-url'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { isEngineHitl, type PendingWidget } from '@/lib/foreman/pending-widget'
-import type { ForemanNextStep } from '@/lib/foreman/next-steps'
-import { isForemanWidgetTool } from '@/lib/foreman/tool-defs'
 import { cn } from '@/lib/utils'
 import { isClaudePlanOffered, isLifetimePlan, isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -41,11 +39,9 @@ import { isKickoffText, stripKickoff } from '@/lib/foreman/kickoff-marker'
 import { useForemanName } from '@/hooks/useForemanName'
 
 import { ForemanTeamEmptyStateSlot } from './empty-state/ForemanTeamEmptyStateSlot'
-import { ForemanNextSteps } from './ForemanNextSteps'
 import { FloatingMessage } from './FloatingMessage'
 import { ForemanActivityIndicator } from './ForemanActivityIndicator'
 import { useForemanMentionAgents } from './useForemanMentionAgents'
-import { ForemanWelcome } from './ForemanWelcome'
 import { EngineRequestBlock } from './widgets/EngineRequestBlock'
 import { FeatureRequestConversationProvider } from '@/components/chat/feature-request/FeatureRequestConversation'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -61,8 +57,6 @@ type ForemanChatLayerProps = {
     streaming?: boolean
     /** A run of its own is still held, whether or not this tab follows its stream yet: a reload reads the run before picking it up. */
     runHeld?: boolean
-    /** Le tunnel d'onboarding, où c'est le Foreman qui parle le premier. */
-    guided?: boolean
     /** La conversation du serveur est arrivée. Avant, une pile vide ne veut encore rien dire. */
     restored: boolean
     error?: { kind: ChatErrorKind; message: string } | null
@@ -78,8 +72,6 @@ type ForemanChatLayerProps = {
     pending?: PendingWidget | null
     /** Where a file joined to an engine question lands. Null when none could reach the foreman. */
     answerAttachments?: { target: UploadTarget; maxFileSize: number } | null
-    // What a finished build leaves to press, drawn after the last message the way an engine question is.
-    nextSteps?: ForemanNextStep[]
     onSuggestion?: (text: string) => void
     /** Writes into the composer without sending, for an empty-state action the user finishes typing. */
     onPrefill?: (text: string) => void
@@ -116,7 +108,7 @@ type ForemanChatLayerProps = {
  * Le défilement est celui du chat d'un agent : `Conversation` colle au bas et rend le même bouton de
  * retour en bas.
  */
-export function ForemanChatLayer({ messages, streaming, runHeld = false, guided, restored, error, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, nextSteps, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, streaming, runHeld = false, restored, error, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined
@@ -155,15 +147,11 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
     // `null` fait disparaître la part, `undefined` la rend à son étape d'outil normale : la question
     // de l'engine se dessine après le dernier message et sort donc de la pile. Le littéral compte :
     // un composant qui rend `null` laisserait, lui, un nœud vide dans la pile.
-    // Un widget du hub garde la même enveloppe qu'il attende ou non : celle qui n'apparaîtrait qu'à
-    // la fin du tour le remonterait, et la carte de plan rejouerait sa scène.
     const renderToolPart = onWidgetAnswer
         ? (part: Parameters<typeof renderForemanWidget>[0]) => {
               if (part.toolCallId === engineHitl?.toolCallId) return null
               if (part.toolName === 'skill_propose' && skillProposals) return skillProposalRow(part.output, skillProposals)
-              const widget = renderForemanWidget(part, onWidgetAnswer, onWidgetDismiss, shortcuts)
-              if (!widget || !isForemanWidgetTool(part.toolName)) return widget
-              return <div ref={part.toolCallId === pending?.toolCallId ? pendingRef : undefined}>{widget}</div>
+              return renderForemanWidget(part, shortcuts)
           }
         : undefined
     // Le message qui lance l'onboarding n'a pas été écrit par l'utilisateur : il ouvre le tour côté
@@ -183,17 +171,12 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
     const threadOwner = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, agentName: tName('name', foremanName) }), [tName, foremanName])
     const threadBranches = (rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />)
 
-    // Une pile vide veut dire deux choses opposées, et elles ne se rendent pas pareil. En tunnel,
-    // elle veut dire que le premier tour n'est pas encore revenu : proposer « What is running in my
-    // workspace? » à quelqu'un qui n'a pas de workspace, et le laisser cliquer par-dessus
-    // l'onboarding en cours, est un faux départ, donc c'est l'orbe qui tient l'écran. Ailleurs elle
-    // veut dire que la conversation du serveur est encore en vol, et ça se dit avec la forme de ce
-    // qui va arriver.
+    // Une pile vide avant que la conversation du serveur ne soit arrivée veut dire qu'elle est encore en
+    // vol : ça se dit avec la forme de ce qui va arriver.
     // A General nobody spoke in yet, whose threads were all opened from « New conversation », shows them.
     const empty = visible.length === 0 && !error && threadRows.leading.length === 0
-    const greeting = empty && guided
-    const restoring = empty && !guided && !restored
-    const activityLoader = streaming || greeting ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
+    const restoring = empty && !restored
+    const activityLoader = streaming ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
 
     let notice: ReactNode = null
     if (error) {
@@ -211,12 +194,6 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>
             <div ref={setRoot} className={cn('pointer-events-auto relative w-full', className)} style={{ contain: 'paint' }}>
-                {/* Posé par-dessus la pile plutôt que dedans : il la trouve vide, et en sortant il se
-                    fond sur le premier message qui arrive au lieu de lui disputer la hauteur. */}
-                <AnimatePresence>
-                    {greeting && <ForemanWelcome key="welcome" thinking={streaming} orbPaused={orbPaused} />}
-                </AnimatePresence>
-
                 <Conversation className="relative z-10 h-full" contextRef={conversationRef}>
                     {/* Le fondu porte sur ce calque et pas sur la `Conversation` : le bouton de retour
                         en bas est son frère, ancré au ras du bord où le fondu est le plus fort, et il
@@ -234,13 +211,13 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
                         <ConversationContent
                             scrollClassName="max-md:flex max-md:flex-col md:[container-type:size]"
                             className={cn(
-                                framed ? 'mx-auto w-full max-w-[var(--chat-column,none)]' : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', guided ? 'pt-12' : underCrumb ? 'pt-[8.5rem]' : 'pt-24'),
-                                greeting ? 'max-md:min-h-72' : 'max-md:min-h-36'
+                                framed ? 'mx-auto w-full max-w-[var(--chat-column,none)]' : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', underCrumb ? 'pt-[8.5rem]' : 'pt-24'),
+                                'max-md:min-h-36'
                             )}
                         >
                             {restoring && <ForemanChatSkeleton still={orbPaused} />}
                             {threadBranches(threadRows.leading)}
-                            {empty && !greeting && !restoring ? (
+                            {empty && !restoring ? (
                                 <ForemanTeamEmptyStateSlot onSend={onSuggestion} onPrefill={onPrefill} orbPaused={orbPaused} />
                             ) : (
                                 visible.flatMap((message, index) => [
@@ -260,7 +237,7 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
                                         onRateMessage={actions?.onRate}
                                         feedbackRating={actions ? actions.ratingOf(message.id) : undefined}
                                         hitlCall={hitlCallBefore(visible, index)}
-                                        showQuickReplies={index === visible.length - 1 && !streaming && !engineHitl && !nextSteps?.length}
+                                        showQuickReplies={index === visible.length - 1 && !streaming && !engineHitl}
                                         onSendMessage={sendQuickReply}
                                         onDraftReply={onPrefill}
                                         onOpenTable={onOpenTable}
@@ -273,14 +250,6 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, guided,
                                     <EngineRequestBlock request={engineHitl} answerAttachments={answerAttachments} onAnswer={text => onWidgetAnswer(engineHitl.toolName, engineHitl.toolCallId, text)} onDismiss={onWidgetDismiss && (() => onWidgetDismiss(engineHitl.toolCallId))} />
                                 </motion.div>
                             )}
-                            {nextSteps && nextSteps.length > 0 && !streaming && (
-                                <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}>
-                                    <ForemanNextSteps steps={nextSteps} />
-                                </motion.div>
-                            )}
-                            {/* Pendant l'accueil, le premier tour n'est souvent pas encore parti (le
-                                workspace se prépare) : le loader se montre quand même, sinon l'écran a
-                                l'air figé jusqu'au premier token. */}
                             {screenShown && onWidgetAnswer ? (
                                 <ChatScreen
                                     agentId={FOREMAN_AGENT_ID}

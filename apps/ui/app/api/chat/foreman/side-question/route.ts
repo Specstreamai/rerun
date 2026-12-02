@@ -27,7 +27,6 @@ export async function POST(request: Request) {
     // Only this member's own conversations are found; one the client made up an id for, before its
     // first message, is answered from nothing.
     const existing = sessionId ? await engineSessionOf(ctx, sessionId) : null
-    if (existing?.backend === 'hub') return sideQuestionError(SIDE_QUESTION_ERRORS.failed, 409)
 
     try {
         const target = await resolveAgentTarget(FOREMAN_AGENT_ID, 'use', actorFromContext(ctx))

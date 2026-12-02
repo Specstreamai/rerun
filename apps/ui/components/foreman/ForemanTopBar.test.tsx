@@ -58,7 +58,7 @@ beforeEach(() => {
     bar.workspaceId = 1
     useForemanStore.getState().reset()
     useForemanStore.getState().setSurface('engine')
-    useForemanStore.getState().setGeneral('general', 'engine')
+    useForemanStore.getState().setGeneral('general')
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)

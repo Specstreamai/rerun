@@ -1,10 +1,5 @@
 {
-    "welcome": {
-        "title": "היי, מוכן להעביר את המשימה הראשונה שלך?",
-        "preparing": "מכינים את סביבת העבודה שלך..."
-    },
     "header": {
-        "closeDisabled": "כדי לסגור את הצ'אט צריך לסיים את ההגדרה",
         "move": "להזיז",
         "moveChat": "להזיז את הצ'אט",
         "position": {
@@ -26,25 +21,6 @@
         "empty": "עדיין אין שרשורים."
     },
     "resize": "לשנות את גודל הצ'אט",
-    "modelPill": {
-        "hubReason": "הצ'אט הזה תמיד פועל על {brand} Balanced"
-    },
-    "nextSteps": {
-        "turnOn": "להפעיל את העמית שלי",
-        "yourInstallStarted": "ההתקנה של העמית שלך התחילה",
-        "installStarted": "ההתקנה של {name} התחילה",
-        "startInstallingMine": "להתחיל להתקין את העמית שלי",
-        "startInstalling": "להתחיל להתקין את {name}",
-        "startTrial": "להתחיל תקופת ניסיון",
-        "startPlan": "להתחיל את התוכנית שלי",
-        "starting": "מתחיל…",
-        "openChat": "לפתוח צ'אט",
-        "installFailed": "לא ניתן להתחיל את ההתקנה"
-    },
-    "notification": {
-        "title": "{named, select, yes {{name}} other {Chief of Staff}}",
-        "waiting": "{named, select, yes {{name} מחכה לך.} other {ה-Chief of Staff שלך מחכה לך.}}"
-    },
     "dock": {
         "tooltip": "{named, select, yes {לחפש או לשאול את {name}} other {לחפש או לשאול את ה-Chief of Staff שלך}} <key>{shortcut}</key>",
         "failedReply": "משהו השתבש בזה."
@@ -90,8 +66,6 @@
         "edit": "לערוך",
         "runNow": "להריץ עכשיו"
     },
-    "ownEntry": "אני יודע מה אני צריך",
-    "ownEntryPlaceholder": "אני יודע מה אני צריך…",
     "gettingStarted": {
         "title": "צעדים ראשונים",
         "hide": "להסתיר",
@@ -139,67 +113,6 @@
             "schedule": "תתזמן משימה חוזרת לאחד העמיתים שלי"
         }
     },
-    "contact": {
-        "defaultSummary": "נתקעתי בהגדרת העמית הראשון שלי ואני צריך עזרה.",
-        "sentWithEmail": "נשלח לצוות {brand}. הם עונים בצ'אט וב-{email}.",
-        "sent": "נשלח לצוות {brand}. הם עונים בצ'אט.",
-        "openChat": "לפתוח את הצ'אט",
-        "stillStuck": "עדיין תקוע? מישהו מהצוות יכול לעזור.",
-        "send": "לשלוח לצוות",
-        "title": "לדבר עם מישהו ב-{brand}",
-        "description": "זה נשלח לצוות יחד עם החשבון שלך, והם עונים לך בצ'אט.",
-        "notNow": "לא עכשיו"
-    },
-    "template": {
-        "skipped": "דולג",
-        "buildingElse": "בונים משהו אחר",
-        "installing": "מתקינים את התבנית הזו",
-        "install": "להתקין את התבנית הזו",
-        "buildElse": "תבנה לי משהו אחר",
-        "buildElseDescription": "אף אחת מאלה לא מתאימה. תתחיל ממה שסיפרתי לך ותעצב את זה.",
-        "notNow": "לא עכשיו",
-        "somethingCustom": "משהו מותאם אישית",
-        "label": "תבנית",
-        "agents": "{count, plural, one {סוכן אחד} two {שני סוכנים} other {# סוכנים}}"
-    },
-    "question": {
-        "fallback": "שאלה אחת",
-        "skipped": "דולג",
-        "neither": "אף אחת",
-        "typed": "נענה בצ'אט"
-    },
-    "plan": {
-        "defaultTitle": "העמית הראשון שלך",
-        "skipped": "דולג",
-        "confirmed": "אושר",
-        "askedChanges": "התבקשו שינויים",
-        "goesAfter": "<label>מכוון אל:</label> {need}",
-        "thisWeek": "מה תקבל השבוע",
-        "previousBox": "ה-Box הקודם",
-        "nextBox": "ה-Box הבא",
-        "build": "לבנות את העמית שלי",
-        "change": "לשנות משהו",
-        "standingBy": "בהמתנה",
-        "lifeWorking": "עובד על זה",
-        "lifeDelivered": "נמסר לך",
-        "scene": {
-            "planned": "{name}, מתוכנן",
-            "plannedBox": "Box מתוכנן"
-        }
-    },
-    "starterPack": {
-        "title": "צוות ההתחלה שלך",
-        "subtitle": "אפשר לבחור עד {max}. כל אחד מגדיר את עצמו איתך ברגע שהוא על הלוח שלך.",
-        "fullTitle": "תקופת הניסיון שלך כוללת {max} עמיתים",
-        "fullDescription": "כדי לקחת את זה במקום, יש להסיר אחד. האחרים יוכלו להצטרף כשתעבור לתוכנית.",
-        "pickAtLeastOne": "יש לבחור לפחות אחד",
-        "hireOne": "לגייס את זה",
-        "hireMany": "לגייס את {count} אלה",
-        "progress": "נבחרו {count} מתוך {max}",
-        "picked": "נבחר",
-        "trialFull": "תקופת הניסיון מלאה",
-        "pick": "לבחור"
-    },
     "agentTabs": {
         "chat": "צ'אט",
         "actions": "לטיפול",
@@ -218,99 +131,9 @@
         "setup": "התקנה",
         "settings": "הגדרות"
     },
-    "arrival": {
-        "youPicked": "בחרת",
-        "by": "מאת {name}",
-        "gestures": {
-            "account": "חשבון",
-            "trial": "תקופת ניסיון",
-            "template": "תבנית",
-            "installed": "הותקן"
-        },
-        "headings": {
-            "account": {
-                "title": "להפעיל את {name}",
-                "description": "יוצרים חשבון ו-{name} מותקן בשבילך. בלי טופס הגדרה, בלי שאלות מראש."
-            },
-            "phone": {
-                "title": "עוד צעד אחרון",
-                "description": "להוסיף את מספר הטלפון שלך. {name} הבא בתור."
-            },
-            "trial": {
-                "title": "לנסות את {name} למשך {days} ימים",
-                "description": "{name} מותקן ברגע שתקופת הניסיון שלך מתחילה."
-            },
-            "purchase": {
-                "title": "לקבל את {name}",
-                "description": "תקופת הניסיון שלך פעילה. לתבנית הזו יש מחיר משלה, והיא מותקנת מיד אחר כך."
-            },
-            "installing": {
-                "title": "מתקינים את {name}",
-                "description": "אין צורך לעשות כלום. זה לוקח פחות מדקה."
-            }
-        }
-    },
     "teamPulse": {
         "coworkers": "{count, plural, one {עמית אחד} two {שני עמיתים} other {# עמיתים}}",
         "working": "{count} עובדים עכשיו"
-    },
-    "trialGate": {
-        "plan": "כדי להמשיך, יש להתחיל את התוכנית שלך.",
-        "trial": "כדי להמשיך, יש להתחיל את תקופת הניסיון החינמית.",
-        "talk": "לדבר עם הצוות"
-    },
-    "trial": {
-        "badge": {
-            "cardless": "ללא צורך בכרטיס",
-            "card_trial": "ניסיון חינם ל-{days} ימים",
-            "paid": "כבר נוצלה תקופת ניסיון"
-        },
-        "titleTrial": "להתחיל ניסיון חינם ל-{days} ימים",
-        "titlePlan": "להתחיל את התוכנית שלך",
-        "pitchPaidInstall": "{subject} מותקן מיד אחר כך. אפשר לבטל בכל עת מסביבת העבודה.",
-        "pitchPaidTeam": "הצוות שלך נבנה מיד אחר כך. אפשר לבטל בכל עת מסביבת העבודה.",
-        "pitchCardInstall": "נדרש כרטיס, $0 היום. {price} יחויבו ב-{date} אלא אם תבטל לפני כן. {subject} מותקן מיד אחר כך.",
-        "pitchCardTeam": "נדרש כרטיס, $0 היום. {price} יחויבו ב-{date} אלא אם תבטל לפני כן. הצוות שלך נבנה מיד אחר כך.",
-        "pitchCardlessInstall": "ללא צורך בכרטיס, $0 היום. כדי להמשיך ב-{price} לחודש, יש להוסיף כרטיס לפני {date}. {subject} מותקן מיד אחר כך.",
-        "pitchCardlessTeam": "ללא צורך בכרטיס, $0 היום. כדי להמשיך ב-{price} לחודש, יש להוסיף כרטיס לפני {date}. הצוות שלך נבנה מיד אחר כך.",
-        "includes": "תקופת הניסיון שלך כוללת {agents} עמיתים ו-{credits, plural, one {קרדיט אחד} two {2 קרדיטים} other {# קרדיטים}}.",
-        "thenPay": "לאחר מכן {price} עבור התבנית הזו, בחיוב נפרד.",
-        "dueToday": "לתשלום היום",
-        "withCard": "עם כרטיס",
-        "dueOn": "ב-{date}",
-        "then": "לאחר מכן",
-        "perMonth": "/חודש",
-        "today": "היום",
-        "todayInstall": "תקופת הניסיון שלך מתחילה ו-{subject} מותקן.",
-        "todayTeam": "תקופת הניסיון שלך מתחילה והצוות שלך נבנה.",
-        "reminder": "נשלח לך מייל, כך שזה לעולם לא יסתיים בהפתעה.",
-        "chargeCardless": "כדי להמשיך ב-{price} לחודש, יש להוסיף כרטיס. בלי כרטיס, העמיתים שלך נעצרים ושום דבר לא מחויב.",
-        "chargeCard": "{price} יחויבו בכרטיס שהוספת, ולאחר מכן מדי חודש. אם תבטל לפני כן, שום דבר לא יחויב.",
-        "startingTrial": "מתחילים את תקופת הניסיון שלך…",
-        "opening": "פותח…",
-        "startAndInstall": "להתחיל את תקופת הניסיון ולהתקין",
-        "startTrial": "להתחיל את תקופת הניסיון החינמית",
-        "startPlan": "להתחיל את התוכנית שלי"
-    },
-    "checkout": {
-        "started": "תקופת הניסיון התחילה",
-        "cardUsed": "הכרטיס הזה כבר שימש לתקופת ניסיון",
-        "startPlan": "להתחיל את התוכנית שלי",
-        "pending": "עדיין מחכים ל-Stripe",
-        "notStarted": "תקופת הניסיון לא התחילה. אי אפשר לבנות דבר עד שהיא תתחיל.",
-        "startTrial": "להתחיל תקופת ניסיון"
-    },
-    "purchase": {
-        "owned": "{title} שלך",
-        "recurring": "בחיוב חודשי",
-        "oneTime": "רכישה חד-פעמית",
-        "billedTo": "בחיוב של {name}, בנפרד מתוכנית ה-{brand} שלך. היא מותקנת ברגע שהתשלום עובר.",
-        "billedToWorkspace": "בחיוב של סביבת העבודה שלך, בנפרד מתוכנית ה-{brand} שלך. היא מותקנת ברגע שהתשלום עובר.",
-        "dueToday": "לתשלום היום",
-        "perMonth": "/חודש",
-        "opening": "פותח…",
-        "subscribe": "להירשם {price}",
-        "pay": "לשלם {price}"
     },
     "teamEmptyState": {
         "greeting": "{named, select, yes {היי, אני {name}} other {היי, אני ה-Chief of Staff שלך}}",

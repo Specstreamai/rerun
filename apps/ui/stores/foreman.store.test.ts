@@ -9,7 +9,7 @@ vi.mock('@/lib/foreman-layout', () => ({ rememberForemanPlacement: vi.fn() }))
 import { rememberForemanPlacement } from '@/lib/foreman-layout'
 import type { ForemanPlacement } from '@/lib/foreman-layout'
 import { rememberForemanOpen } from '@/lib/foreman-open'
-import { foremanOrbState, selectForemanBackend, selectForemanInThread, selectForemanOpen, selectForemanVisible, useForemanStore } from './foreman.store'
+import { foremanOrbState, selectForemanInThread, selectForemanOpen, selectForemanVisible, useForemanStore } from './foreman.store'
 
 const INITIAL = useForemanStore.getState()
 const DOCK: ForemanPlacement = { mode: 'dock', side: 'right', width: 400, height: 600, dockWidth: 400 }
@@ -31,7 +31,7 @@ describe('restoreOpen / restorePlacement', () => {
     })
 
     it('leave a value set by a gesture alone and never remember anything', () => {
-        useForemanStore.getState().openForFunnel()
+        useForemanStore.getState().openInCenter()
         useForemanStore.getState().setPlacement(FLOAT)
         vi.mocked(rememberForemanPlacement).mockClear()
         useForemanStore.getState().restoreOpen(false)
@@ -54,15 +54,10 @@ describe('opening', () => {
         expect(rememberForemanOpen).toHaveBeenLastCalledWith(false)
     })
 
-    it('opens for the funnel without turning it into a preference', () => {
-        useForemanStore.getState().openForFunnel()
+    it('opens in the middle of the Simple view without turning it into a preference', () => {
+        useForemanStore.getState().openInCenter()
         expect(useForemanStore.getState().open).toBe(true)
         expect(rememberForemanOpen).not.toHaveBeenCalled()
-    })
-
-    it('starts the funnel open on the assistant in one go', () => {
-        useForemanStore.getState().startFunnel()
-        expect(useForemanStore.getState()).toMatchObject({ funnel: 'guided', open: true, tab: 'assistant' })
     })
 
     it('opens and parks a prompt when asked from outside the column', () => {
@@ -104,40 +99,20 @@ describe('yielding to a sheet', () => {
     })
 })
 
-describe('backend', () => {
-    it('talks to the hub through the onboarding and to the engine past it', () => {
-        const store = useForemanStore.getState()
-        store.setSurface('onboarding')
-        expect(selectForemanBackend(useForemanStore.getState())).toBe('hub')
-        store.setSurface('engine')
-        expect(selectForemanBackend(useForemanStore.getState())).toBe('engine')
-    })
-
-    // The onboarding's conversation stays on screen once the build moved the workspace to the
-    // engine: it is the next message that opens one there.
-    it('keeps a pinned conversation where it started when the surface moves', () => {
-        const store = useForemanStore.getState()
-        store.setSurface('onboarding')
-        store.pinBackend()
-        store.setSurface('engine')
-        expect(selectForemanBackend(useForemanStore.getState())).toBe('hub')
-        store.newChat()
-        expect(selectForemanBackend(useForemanStore.getState())).toBe('engine')
-    })
-
-    it('hides the foreman only once the server said there is no machine', () => {
+describe('surface', () => {
+    it('hides the Chief of Staff only once the server said it has no engine to run on', () => {
         expect(selectForemanVisible(useForemanStore.getState())).toBe(true)
         useForemanStore.getState().setSurface('none')
         expect(selectForemanVisible(useForemanStore.getState())).toBe(false)
+        useForemanStore.getState().setSurface('onboarding')
+        expect(selectForemanVisible(useForemanStore.getState())).toBe(false)
+        useForemanStore.getState().setSurface('engine')
+        expect(selectForemanVisible(useForemanStore.getState())).toBe(true)
     })
 
-    it('starts a new chat unpinned, on a fresh session, without the previews', () => {
-        const store = useForemanStore.getState()
+    it('starts a new chat on a fresh session', () => {
         const before = useForemanStore.getState().sessionId
-        store.pinBackend()
-        store.setPlanPreview({} as never)
-        store.newChat()
-        expect(useForemanStore.getState()).toMatchObject({ backend: null, planPreview: null, intakePreview: null })
+        useForemanStore.getState().newChat()
         expect(useForemanStore.getState().sessionId).not.toBe(before)
     })
 })
@@ -147,7 +122,7 @@ describe('General and threads', () => {
 
     it('opens « New conversation » as a thread beside General, with nothing to read from the server', () => {
         const store = useForemanStore.getState()
-        store.setGeneral('general', 'engine')
+        store.setGeneral('general')
         store.newChat()
         const state = useForemanStore.getState()
         expect(state.generalId).toBe('general')
@@ -158,18 +133,18 @@ describe('General and threads', () => {
 
     it('slides a thread in on the engine, then brings General back', () => {
         const store = useForemanStore.getState()
-        store.setGeneral('general', 'engine')
+        store.setGeneral('general')
         store.setEngineRunId('run-of-general')
         store.openThread('thread-1')
-        expect(useForemanStore.getState()).toMatchObject({ sessionId: 'thread-1', backend: 'engine', engineRunId: null })
+        expect(useForemanStore.getState()).toMatchObject({ sessionId: 'thread-1', engineRunId: null })
         store.showGeneral()
-        expect(useForemanStore.getState()).toMatchObject({ sessionId: 'general', backend: null })
+        expect(useForemanStore.getState()).toMatchObject({ sessionId: 'general' })
         expect(selectForemanInThread(useForemanStore.getState())).toBe(false)
     })
 
     it('reads a « New conversation » from the server once it has been left, as any other thread', () => {
         const store = useForemanStore.getState()
-        store.setGeneral('general', 'engine')
+        store.setGeneral('general')
         store.newChat()
         const task = useForemanStore.getState().sessionId
         store.showGeneral()
@@ -180,29 +155,13 @@ describe('General and threads', () => {
 
     it('sends what is asked from outside the column to General, whatever thread is on screen', () => {
         const store = useForemanStore.getState()
-        store.setGeneral('general', 'engine')
+        store.setGeneral('general')
         store.openThread('thread-1')
         store.askForeman('Set up my CRM')
         expect(useForemanStore.getState()).toMatchObject({ sessionId: 'general', pendingPrompt: 'Set up my CRM' })
         store.openThread('thread-1')
         store.sendToForeman('From the pill')
         expect(useForemanStore.getState()).toMatchObject({ sessionId: 'general', pendingPrompt: 'From the pill' })
-    })
-
-    it('has no threads beside the onboarding: the conversation on screen stays General', () => {
-        const store = useForemanStore.getState()
-        store.setSurface('onboarding')
-        store.newChat()
-        expect(selectForemanInThread(useForemanStore.getState())).toBe(false)
-    })
-
-    it('hands the engine a General of its own once the onboarding is over under the one on screen', () => {
-        const store = useForemanStore.getState()
-        store.setGeneral('onboarding', 'hub')
-        store.startEngineGeneral()
-        const state = useForemanStore.getState()
-        expect(state.generalId).not.toBe('onboarding')
-        expect(state).toMatchObject({ sessionId: state.generalId, backend: null, draftId: null })
     })
 })
 
@@ -211,7 +170,7 @@ describe('reset', () => {
         const store = useForemanStore.getState()
         store.restoreOpen(true)
         store.restorePlacement(DOCK)
-        store.startFunnel()
+        store.setFunnel('companion')
         store.askForeman('hi')
         store.reset()
         expect(useForemanStore.getState()).toMatchObject({ open: true, placement: DOCK, funnel: 'unknown', pendingPrompt: null, accountSwitches: 1 })

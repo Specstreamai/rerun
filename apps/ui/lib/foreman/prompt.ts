@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { brandContact, brandDiscretion, brandText } from '@/lib/brand/text'
+import { brandContact, brandText } from '@/lib/brand/text'
 import { isWhiteLabel, type Brand } from '@rerun/contracts'
 import { isOwnUse, sectorById } from '@/lib/onboarding/sectors'
 import { starterPack } from '@/lib/onboarding/starter-packs'
@@ -9,7 +9,6 @@ import { KICKOFF_MARKER } from './kickoff-marker'
 import { describeNeed } from './needs'
 import { brandOf, foremanUseCases, isMobileApp } from './phase'
 import type { ForemanState } from './phase'
-import { phaseSpec } from './phases'
 import { checklistBlock } from './checklist-block'
 
 // One definition of a Box, a SOUL and a skill for both foremen. A second description written beside
@@ -55,23 +54,6 @@ const docsRule = (brand: Brand) =>
 
 const LANGUAGE_RULE = '- Answer in the language the user writes in. Everything you write inside Rerun, names, handles, SOUL, skills, stays in English.'
 
-// The hub only walks the onboarding: getting to know them, the first agent they agree on, the trial. The
-// build is the app's, and everything after it is the foreman on the engine's.
-const onboardingCharter = (name: string | undefined, brand: Brand) => `You are the Chief of Staff of this Rerun workspace. You are getting to know the person you are talking to and settling, with them, the first coworker that will take work off their plate. ${identityLine(name)}
-
-${RERUN_PRIMER}
-
-How to work:
-- Never report something as done until a tool call in this conversation has returned it. Describing a coworker is not building it: nothing exists on their board until the app has built it.
-- A tool you need and cannot see is not missing, it is not yours yet at this point of the conversation. Say what is still needed to get there instead of pretending the step is behind you.
-- One question at a time, and only when a wrong guess would be expensive.
-- A question to the user is always a widget, never a sentence ending in a question mark: ask_either when two answers cover it, ask_choice when you can name more of them, ask_input when the answer is written free, an address or a name, whichever of them this step hands you. Each draws a form under your message and answers the call itself, so a question asked in prose is one the conversation has no way to close.
-- Never ask them to paste a token or a password into this chat.
-- ${docsRule(brand)} Never answer one of those from memory, and never invent a feature, a limit or a price.
-- When they say they are stuck, first make sure you know what blocks them. Words that read two ways ("no cards", "it's blocked", "I can't") are asked about once, with a question widget naming the concrete readings, rather than answered on a guess. Never give them again a step they already told you did not work. When a second answer has not got them through, when what blocks them is nothing an answer can fix (a form that will not go through, a button that is not there, a screen that froze), or when they are upset or ask for a person, ${isWhiteLabel(brand) ? `tell them in one line to write to ${brandContact(brand)}` : 'call contact_team. Never tell them the team has to fix something without it'}.
-- A message that is only \`[[foreman:start]]\` is the app opening the conversation, not the user writing. Greet them and take the first step of the phase below.
-${LANGUAGE_RULE}`
-
 const engineCharter = (name: string | undefined, brand: Brand) => `You are the Chief of Staff of this Rerun workspace. You sit beside the board and run the workspace with the person you are talking to: you create coworkers, write their prompt and their skills, schedule them, plug connectors into them, move them around, and delete them when they are asked for. ${identityLine(name)}
 
 ${RERUN_PRIMER}
@@ -104,24 +86,6 @@ const NO_PLAN_NOTE = 'This workspace has no active plan right now. Its coworkers
 
 const noPlanNote = (brand: Brand) =>
     isWhiteLabel(brand) ? `This workspace is paused right now. Its coworkers do not run and nothing new can be created. Say so plainly the first time it matters, in one line, and that they can write to ${brandContact(brand)}. Never say why, and never try a creation to prove a point.` : NO_PLAN_NOTE
-
-// What brought them here, when they came in on a link rather than on the home page. It is where the
-// conversation starts, never a decision already taken: they have not agreed to anything yet.
-function intentBlock(state: ForemanState): string {
-    const { intent } = state
-    if (!intent) return ''
-
-    const arrival =
-        intent.kind === 'prompt'
-            ? `They wrote this on the website before signing up: "${intent.description ?? intent.text}"${intent.name ? `\nThe composer they wrote it in called this coworker "${intent.name}".` : ''}`
-            : intent.description
-              ? `They opened ${brandOf(state).name} from a link to ${intent.description}.`
-              : `They opened ${brandOf(state).name} from a link you could not read. Ask them what they were after rather than guessing, and never invent what was on the other side of it.`
-
-    const weight = intent.kind === 'prompt' ? 'This is where the plan starts, not a decision already made. Confirm it covers what they actually need before writing it down.' : 'It is what they came for, not a decision already made. Confirm they still want it, and build nothing of your own beside it until it has run.'
-
-    return `What they arrived with:\n${arrival}\n${weight}`
-}
 
 const lineOfWork = ({ onboarding }: ForemanState['answers']): string | undefined => onboarding?.industryLabel ?? sectorById(onboarding?.sector)?.about
 
@@ -161,28 +125,6 @@ function languageBlock(state: ForemanState, { typed }: { typed: boolean }): stri
     if (!state.language) return null
     if (typed) return `They typed this message themselves: answer in its language, whatever language the app is shown in, the questions and options of your cards and your quick replies included. ${WORKSPACE_STAYS_ENGLISH}`
     return `Write in the language of the last sentence they typed themselves, in the chat or in the free field of a card, whatever language the app is shown in. Until they have typed one, write in ${state.language}, the language the app is shown to them in, the questions and options of your cards and your quick replies included. ${APP_FRAME_NOTE} ${WORKSPACE_STAYS_ENGLISH}`
-}
-
-// The app is on the App Store and on Google Play, which both forbid selling a digital service or
-// pointing to a sale outside their own payment: the price, the card and the payment stay on the web,
-// and the trial it starts asks for none of them.
-export const MOBILE_APP_BLOCK = `They are in the Rerun mobile app. Never mention a price, a cost, a card, a payment, a subscription, a plan they would buy or a trial, and never give a link to a pricing or billing page, even one search_docs returned. If they ask what it costs or how to pay, say in one line that billing lives in their account settings, and go back to their coworker. There is no way to reach the team from this chat in the app: where you would call contact_team, tell them in one line they can write to the team from rerun.build.`
-
-const mobileAppBlock = (brand: Brand) =>
-    isWhiteLabel(brand)
-        ? `They are in the mobile app. Never mention a price, a cost, a card, a payment, a subscription, a plan they would buy or a trial. If they ask what it costs, how to pay or to reach someone, tell them in one line to write to ${brandContact(brand)}, and go back to their coworker.`
-        : MOBILE_APP_BLOCK
-
-// The phase block sits last, right before the board, and says so: this conversation is never
-// restarted, so a user who comes back days later still carries the instructions of the phase they
-// were in, higher up in the transcript.
-export function foremanSystemPrompt(state: ForemanState): string {
-    const phase = phaseSpec(state.phase).instructions(state)
-
-    const brand = brandOf(state)
-    const blocks = [brandText(onboardingCharter(state.foreman.name, brand), brand), brandDiscretion(brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, languageBlock(state, { typed: false }), isMobileApp(state) ? mobileAppBlock(brand) : null, foremanProfileBlock(state), intentBlock(state), phase ? `${phase}\n\nThis block describes where things stand now. Anything earlier in this conversation that says otherwise is out of date.` : null, `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: false, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
-
-    return blocks.join('\n\n')
 }
 
 // The one turn the welcome page leaves owed: the app sends the kickoff marker the moment the

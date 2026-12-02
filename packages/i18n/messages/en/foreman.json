@@ -1,9 +1,7 @@
 {
     "_context": {
-        "welcome.preparing": "Shimmering line under the welcome title while the first turn of the onboarding starts.",
         "header.newConversation": "Button that starts a new conversation with the Chief of Staff.",
         "header.position.float": "Menu option: the chat floats in a corner of the screen instead of being docked.",
-        "modelPill.hubReason": "Tooltip on the disabled model picker. Rerun Balanced is the name of a model, keep it as is.",
         "dock.tooltip": "Tooltip of the Chief of Staff orb. <key> wraps the keyboard shortcut, {shortcut} is that shortcut (e.g. ⌘F). {named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "nudge.more": "Count of other questions waiting besides the one shown.",
         "nudge.answer": "Button: go and answer the question.",
@@ -12,46 +10,21 @@
         "pill.prompts.lastNight": "Example question typed in the placeholder of the ask field.",
         "routines.options": "Accessible label of the menu button of a routine. {name} is the routine's name.",
         "routines.started": "{name} is the routine's name.",
-        "ownEntry": "The way out of the onboarding cards: the person already knows which coworker they want and writes it themselves.",
         "gettingStarted.pillLabel": "Accessible label of the checklist pill.",
         "gettingStarted.reward.lockedDescription": "{total} is the number of steps of the checklist, {remaining} how many are left.",
-        "contact.defaultSummary": "Message sent to the support team on the person's behalf, written in the first person.",
-        "template.buildElse": "Button: the person wants something else built instead of the template offered.",
-        "plan.goesAfter": "Label before what the coworker targets. <label> wraps the label, {need} is the target.",
-        "plan.previousBox": "A Box is a department of the board (Marketing, Support...). Keep the word Box.",
-        "plan.standingBy": "The coworker is idle, waiting for its next task.",
-        "starterPack.hireMany": "Button that confirms the coworkers picked in the starter pack. {count} is 2 or more.",
-        "starterPack.pick": "Button on a card: add this coworker to the picks.",
-        "arrival.youPicked": "Small uppercase label above the name of the template the person picked.",
-        "arrival.by": "{name} is the author of the template.",
-        "arrival.gestures.installed": "Last step of the progress rail: the template is installed.",
         "teamPulse.working": "{count} coworkers are running right now.",
-        "trial.dueOn": "{date} is the day the trial ends and the first charge happens.",
-        "trial.perMonth": "Shown right after a price.",
-        "trial.includes": "{agents} is a number of coworkers, {credits} a number of credits.",
-        "purchase.billedTo": "{name} is the name of the workspace.",
         "teamEmptyState.buildPrompt": "Prefilled in the composer: the start of the user's own sentence to the assistant, completed by them. Keep the trailing space.",
-        "plan.lifeDelivered": "Caption under a coworker block in an animated preview of its day: it finished and handed the result to the user.",
         "gettingStarted.prompts": "Messages sent to the assistant in the user's name when they click a step of the getting started checklist. First person, the user speaking.",
         "threads.general": "Back button above a thread: the name of the Chief of Staff's main conversation, which every thread hangs from. Keep it short.",
         "threads.back": "Accessible label of the back button above a thread.",
         "threads.untitled": "Title of a thread the person just opened with New conversation, before they wrote anything in it.",
         "header.conversations": "Tooltip and label of the clock button that lists every conversation with the Chief of Staff.",
         "history.title": "Title of the list of every conversation with the Chief of Staff: General and its threads.",
-        "plan.scene.planned": "Screen reader label of a Box or a coworker drawn on the board as part of a plan, not built yet. {name} is its name.",
-        "plan.scene.plannedBox": "Screen reader label of a Box with no name drawn on the board as part of a plan, not built yet.",
-        "notification.title": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
-        "notification.waiting": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "pill.ask": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "teamEmptyState.greeting": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "teamEmptyState.greetingNamed": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used."
     },
-    "welcome": {
-        "title": "Hey, ready to hand off your first task?",
-        "preparing": "Getting your workspace ready..."
-    },
     "header": {
-        "closeDisabled": "Finish the setup to close the chat",
         "move": "Move",
         "moveChat": "Move the chat",
         "position": {
@@ -73,25 +46,6 @@
         "empty": "No thread yet."
     },
     "resize": "Resize chat",
-    "modelPill": {
-        "hubReason": "This chat always runs on {brand} Balanced"
-    },
-    "nextSteps": {
-        "turnOn": "Turn on my coworker",
-        "yourInstallStarted": "Your coworker's install has started",
-        "installStarted": "{name}'s install has started",
-        "startInstallingMine": "Start installing my coworker",
-        "startInstalling": "Start installing {name}",
-        "startTrial": "Start free trial",
-        "startPlan": "Start my plan",
-        "starting": "Starting…",
-        "openChat": "Open chat",
-        "installFailed": "Could not start the installation"
-    },
-    "notification": {
-        "title": "{named, select, yes {{name}} other {Chief of Staff}}",
-        "waiting": "{named, select, yes {{name} is waiting for you.} other {Your Chief of Staff is waiting for you.}}"
-    },
     "dock": {
         "tooltip": "{named, select, yes {Search or ask {name}} other {Search or ask your Chief of Staff}} <key>{shortcut}</key>",
         "failedReply": "Something went wrong on that one."
@@ -137,8 +91,6 @@
         "edit": "Edit",
         "runNow": "Run now"
     },
-    "ownEntry": "I know what I need",
-    "ownEntryPlaceholder": "I know what I need…",
     "gettingStarted": {
         "title": "Getting started",
         "hide": "Hide",
@@ -186,67 +138,6 @@
             "schedule": "Schedule a recurring task for one of my coworkers"
         }
     },
-    "contact": {
-        "defaultSummary": "I am stuck while setting up my first coworker and need a hand.",
-        "sentWithEmail": "Sent to the {brand} team. They answer in the chat and at {email}.",
-        "sent": "Sent to the {brand} team. They answer in the chat.",
-        "openChat": "Open the chat",
-        "stillStuck": "Still stuck? Someone from the team can help.",
-        "send": "Send to the team",
-        "title": "Talk to someone at {brand}",
-        "description": "This goes to the team with your account, and they answer you in the chat.",
-        "notNow": "Not now"
-    },
-    "template": {
-        "skipped": "Skipped",
-        "buildingElse": "Building something else",
-        "installing": "Installing this template",
-        "install": "Install this template",
-        "buildElse": "Build me something else",
-        "buildElseDescription": "None of these fit. Start from what I told you and design it.",
-        "notNow": "Not now",
-        "somethingCustom": "Something custom",
-        "label": "Template",
-        "agents": "{count, plural, one {# agent} other {# agents}}"
-    },
-    "question": {
-        "fallback": "One question",
-        "skipped": "Skipped",
-        "neither": "Neither",
-        "typed": "Answered in chat"
-    },
-    "plan": {
-        "defaultTitle": "Your first coworker",
-        "skipped": "Skipped",
-        "confirmed": "Confirmed",
-        "askedChanges": "Asked for changes",
-        "goesAfter": "<label>Goes after:</label> {need}",
-        "thisWeek": "What you get this week",
-        "previousBox": "Previous Box",
-        "nextBox": "Next Box",
-        "build": "Build my coworker",
-        "change": "Change something",
-        "standingBy": "Standing by",
-        "lifeWorking": "Working on it",
-        "lifeDelivered": "Handed over to you",
-        "scene": {
-            "planned": "{name}, planned",
-            "plannedBox": "Planned Box"
-        }
-    },
-    "starterPack": {
-        "title": "Your starter team",
-        "subtitle": "Pick up to {max}. Each one sets itself up with you once it is on your board.",
-        "fullTitle": "Your trial runs {max} coworkers",
-        "fullDescription": "Drop one to take this one instead. The others can join once you are on a plan.",
-        "pickAtLeastOne": "Pick at least one",
-        "hireOne": "Hire this one",
-        "hireMany": "Hire these {count}",
-        "progress": "{count} of {max} picked",
-        "picked": "Picked",
-        "trialFull": "Trial full",
-        "pick": "Pick"
-    },
     "agentTabs": {
         "chat": "Chat",
         "actions": "To handle",
@@ -265,99 +156,9 @@
         "setup": "Install",
         "settings": "Settings"
     },
-    "arrival": {
-        "youPicked": "You picked",
-        "by": "by {name}",
-        "gestures": {
-            "account": "Account",
-            "trial": "Free trial",
-            "template": "Template",
-            "installed": "Installed"
-        },
-        "headings": {
-            "account": {
-                "title": "Put {name} to work",
-                "description": "Create your account and {name} is installed for you. No setup form, no questions first."
-            },
-            "phone": {
-                "title": "One last step",
-                "description": "Add your phone number. {name} is next."
-            },
-            "trial": {
-                "title": "Try {name} for {days} days",
-                "description": "{name} is installed the second your trial starts."
-            },
-            "purchase": {
-                "title": "Get {name}",
-                "description": "Your trial is on. This template has its own price, and it is installed right after."
-            },
-            "installing": {
-                "title": "Installing {name}",
-                "description": "Nothing to do here. This takes under a minute."
-            }
-        }
-    },
     "teamPulse": {
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
         "working": "{count} working now"
-    },
-    "trialGate": {
-        "plan": "Start your plan to keep going.",
-        "trial": "Start your free trial to keep going.",
-        "talk": "Talk to the team"
-    },
-    "trial": {
-        "badge": {
-            "cardless": "No card needed",
-            "card_trial": "{days}-day free trial",
-            "paid": "Free trial already used"
-        },
-        "titleTrial": "Start your {days}-day free trial",
-        "titlePlan": "Start your plan",
-        "pitchPaidInstall": "{subject} is installed right after. Cancel anytime from the workspace.",
-        "pitchPaidTeam": "Your team is built right after. Cancel anytime from the workspace.",
-        "pitchCardInstall": "Card required, $0 today. {price} charged on {date} unless you cancel before. {subject} is installed right after.",
-        "pitchCardTeam": "Card required, $0 today. {price} charged on {date} unless you cancel before. Your team is built right after.",
-        "pitchCardlessInstall": "No card needed, $0 today. Add one before {date} to keep going at {price}/month. {subject} is installed right after.",
-        "pitchCardlessTeam": "No card needed, $0 today. Add one before {date} to keep going at {price}/month. Your team is built right after.",
-        "includes": "Your trial includes {agents} coworkers and {credits, plural, one {# credit} other {# credits}}.",
-        "thenPay": "Then {price} for this template, billed separately.",
-        "dueToday": "Due today",
-        "withCard": "With a card",
-        "dueOn": "On {date}",
-        "then": "Then",
-        "perMonth": "/month",
-        "today": "Today",
-        "todayInstall": "Your trial starts and {subject} is installed.",
-        "todayTeam": "Your trial starts and your team is built.",
-        "reminder": "We email you, so it never ends by surprise.",
-        "chargeCardless": "Add a card to keep going at {price}/month. Without one, your coworkers stop and nothing is charged.",
-        "chargeCard": "{price} charged to the card you added, then every month. Cancel before and nothing is charged.",
-        "startingTrial": "Starting your trial…",
-        "opening": "Opening…",
-        "startAndInstall": "Start my trial and install",
-        "startTrial": "Start my free trial",
-        "startPlan": "Start my plan"
-    },
-    "checkout": {
-        "started": "Trial started",
-        "cardUsed": "This card has already been used for a trial",
-        "startPlan": "Start my plan",
-        "pending": "Still waiting on Stripe",
-        "notStarted": "Trial not started. Nothing can be built until it is.",
-        "startTrial": "Start free trial"
-    },
-    "purchase": {
-        "owned": "{title} is yours",
-        "recurring": "Billed monthly",
-        "oneTime": "One-time purchase",
-        "billedTo": "Billed to {name}, apart from your {brand} plan. It is installed the moment the payment goes through.",
-        "billedToWorkspace": "Billed to your workspace, apart from your {brand} plan. It is installed the moment the payment goes through.",
-        "dueToday": "Due today",
-        "perMonth": "/month",
-        "opening": "Opening…",
-        "subscribe": "Subscribe {price}",
-        "pay": "Pay {price}"
     },
     "teamEmptyState": {
         "greeting": "{named, select, yes {Hi, I'm {name}} other {Hi, I'm your Chief of Staff}}",

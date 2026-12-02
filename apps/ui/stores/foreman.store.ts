@@ -2,10 +2,8 @@ import type { AgentViewTab } from '@/lib/board/agent-sheet-views'
 import { create } from 'zustand'
 
 import type { OrbActivity } from '@/components/foreman/Orb'
-import type { ShownPlan } from '@/components/foreman/widgets/plan-card'
 import { type ForemanPlacement, rememberForemanPlacement } from '@/lib/foreman-layout'
 import { IDLE_DOCK_FEED, type ForemanDockFeed } from '@/lib/foreman/dock-feed'
-import type { ForemanArrival, ForemanBackend } from '@/lib/foreman/phase'
 import type { ForemanSurface } from '@/lib/foreman/surface'
 import { rememberForemanOpen } from '@/lib/foreman-open'
 import { useBoardStore } from '@/stores/board.store'
@@ -15,11 +13,9 @@ import type { ForemanTab } from '@rerun/ui/foreman'
 export type ForemanCardScreen = AgentViewTab | 'checkins'
 import { randomUuid } from '@/lib/random-uuid'
 
-export type ForemanFunnel = 'unknown' | 'guided' | 'companion'
+export type ForemanFunnel = 'unknown' | 'companion'
 
 export type { ForemanTab }
-
-export type StartedLead = { agentId: string; conversationId: string }
 
 type ForemanState = {
     /** `null` tant que le client n'a pas tranché : le premier rendu suit alors ce que dit le cookie. */
@@ -39,9 +35,8 @@ type ForemanState = {
     /** The screen open on its card, null on the card itself. In the store so a routine picked in a list opens it. */
     cardScreen: ForemanCardScreen | null
     /**
-     * Ce que la colonne est en train de faire. `unknown` tant que la phase n'est pas revenue du
-     * serveur : les fiches de liens profonds l'attendent pour savoir si elles ont le droit de
-     * s'ouvrir, sinon elles se posent par-dessus une conversation qui vient de commencer.
+     * `unknown` tant que la phase n'est pas revenue du serveur : les fiches de liens profonds
+     * l'attendent pour savoir si elles ont le droit de s'ouvrir.
      */
     funnel: ForemanFunnel
     /**
@@ -60,47 +55,22 @@ type ForemanState = {
     sessionId: string
     /**
      * This person's General, the conversation that never closes. A draft id until they first speak in
-     * it, then the server's. On the hub, the onboarding's one conversation.
+     * it, then the server's.
      */
     generalId: string
     /** A thread "New conversation" just opened: the server has nothing of it yet, there is nothing to read. */
     draftId: string | null
     /**
-     * Qui sert la conversation en cours. `null` tant qu'aucun message n'est parti : elle suit alors
-     * `surface`, puis se fige au premier envoi et ne change plus.
-     */
-    backend: ForemanBackend | null
-    /**
-     * Le Foreman auquel parle le workspace : celui du hub pendant l'onboarding, celui de l'engine
-     * dès que le build a réclamé la machine, aucun sans machine. `unknown` tant que la phase n'est
-     * pas revenue du serveur : la colonne se rend alors comme le dit le cookie.
+     * Le Chief of Staff auquel parle le workspace : celui de l'engine dès que la machine est
+     * réclamée, aucun sans machine. `unknown` tant que la phase n'est pas revenue du serveur : la
+     * colonne se rend alors comme le dit le cookie.
      */
     surface: ForemanSurface | 'unknown'
-    /**
-     * L'organisation que le Foreman a posée sur la table, telle que sa carte la lit. C'est le seul
-     * lien entre la colonne, à droite, et le board, à gauche, qui la dessine en aperçu tant qu'aucune
-     * vraie Box n'existe. `null` = rien à dessiner.
-     */
-    planPreview: ShownPlan | null
-    /**
-     * La template ou le coworker partagé sur lequel le visiteur est arrivé. Tant qu'il n'est pas
-     * installé la colonne porte son tunnel (téléphone, trial, install). `null` pour toute autre
-     * arrivée.
-     */
-    arrival: ForemanArrival | null
-    /**
-     * Ce que le board dessine avant que rien ne soit construit (le lien sur lequel ils sont arrivés).
-     * Champ à part de `planPreview` et pas le même : la colonne réécrit `planPreview` à chaque message, `null`
-     * compris, et effacerait cet aperçu-là au premier mot du Foreman.
-     */
-    intakePreview: ShownPlan | null
     /**
      * Un message confié au Foreman depuis l'extérieur de la colonne (une étape de la checklist du
      * board). La colonne l'envoie elle-même, une fois la conversation restaurée et le tour fini.
      */
     pendingPrompt: string | null
-    /** The lead whose install is known to have started, and the conversation it runs in. */
-    startedLead: StartedLead | null
     /**
      * The parked Foreman was called on with the column closed: the conversation is fetched without
      * waiting for the column to open, so what is typed or said in the pill has somewhere to go.
@@ -124,7 +94,6 @@ type ForemanState = {
     close: () => void
     yieldToSheet: () => void
     reclaimFromSheet: () => void
-    openForFunnel: () => void
     openInCenter: () => void
     restoreOpen: (open: boolean) => void
     setPlacement: (placement: ForemanPlacement) => void
@@ -137,9 +106,6 @@ type ForemanState = {
     setWaitlisted: (waitlisted: boolean) => void
     setGreetPending: (pending: boolean) => void
     setName: (name: string | null) => void
-    /** Entrer dans le tunnel : le mode et l'ouverture, d'un seul coup. */
-    startFunnel: () => void
-    setArrival: (arrival: ForemanArrival | null) => void
     /** « New conversation »: a thread of its own beside General, on the engine. */
     newChat: () => void
     /** Brings General back on screen, read again from the server. */
@@ -147,16 +113,10 @@ type ForemanState = {
     /** Slides a thread of General in. */
     openThread: (sessionId: string) => void
     /** General's id, once the server named it: the one it reopened, or the one a send landed in. */
-    setGeneral: (sessionId: string, backend?: ForemanBackend) => void
-    /** The onboarding is over under General: the engine's General takes its place. */
-    startEngineGeneral: () => void
+    setGeneral: (sessionId: string) => void
     setActivity: (activity: OrbActivity) => void
     setEngineRunId: (engineRunId: string | null) => void
     setSurface: (surface: ForemanSurface) => void
-    /** Fige le backend d'une conversation qui n'a encore rien envoyé. */
-    pinBackend: () => void
-    setPlanPreview: (plan: ShownPlan | null) => void
-    setIntakePreview: (plan: ShownPlan | null) => void
     /** Ouvrir la colonne et lui confier un message, comme si on l'avait tapé. */
     askForeman: (text: string) => void
     /** Hand the Foreman a message and leave the column closed: the parked Foreman shows the turn. */
@@ -166,21 +126,20 @@ type ForemanState = {
     setPillAvailable: (available: boolean) => void
     requestComposerFocus: () => void
     clearPendingPrompt: () => void
-    setStartedLead: (lead: StartedLead | null) => void
     setGettingStartedAvailable: (available: boolean) => void
     openGettingStarted: () => void
     /**
-     * Changer de compte sans recharger (un anonyme qui se connecte) : le tunnel, la carte d'accueil
-     * et la conversation étaient ceux du visiteur laissé derrière. L'ouverture et la place restent,
+     * Changer de compte sans recharger (un anonyme qui se connecte) : la conversation était celle du
+     * visiteur laissé derrière. L'ouverture et la place restent,
      * ce sont des préférences d'écran.
      */
     reset: () => void
 }
 
-// What a conversation leaves behind when another one takes the screen: its run, its orb, its plan.
-const CONVERSATION_SWITCH = { tab: 'assistant', backend: null, activity: 'idle', engineRunId: null, planPreview: null, dock: IDLE_DOCK_FEED } as const satisfies Partial<ForemanState>
+// What a conversation leaves behind when another one takes the screen: its run, its orb.
+const CONVERSATION_SWITCH = { tab: 'assistant', activity: 'idle', engineRunId: null, dock: IDLE_DOCK_FEED } as const satisfies Partial<ForemanState>
 
-// Threads only exist beside the engine's foreman: the onboarding's is one conversation from start to end.
+// Threads only exist beside the Chief of Staff of the engine.
 const onEngine = (state: ForemanState) => state.surface === 'engine'
 
 // La conversation, elle, n'est pas persistée : elle vit côté serveur, et la colonne va la rechercher
@@ -201,13 +160,8 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
     activity: 'idle',
     engineRunId: null,
     ...freshGeneral(),
-    backend: null,
     surface: 'unknown',
-    planPreview: null,
-    arrival: null,
-    intakePreview: null,
     pendingPrompt: null,
-    startedLead: null,
     engaged: false,
     dock: IDLE_DOCK_FEED,
     pillAvailable: false,
@@ -233,12 +187,6 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
     reclaimFromSheet: () => {
         if (get().yieldedToSheet) set({ open: true, yieldedToSheet: false })
     },
-    // Le tunnel s'ouvre la colonne tout seul : ce n'est pas un geste, donc ça ne devient pas une
-    // préférence. Une fois onboardé, l'utilisateur retrouve le défaut de son écran.
-    openForFunnel: () => {
-        applyOpen(set, true)
-        set({ tab: 'assistant' })
-    },
     // The Simple view puts it in the middle: no gesture on the board's column, so no preference written.
     openInCenter: () => applyOpen(set, true),
     // Ce que le client a lu au montage. Un kickoff qui a déjà tranché garde la main.
@@ -262,15 +210,9 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
     setWaitlisted: waitlisted => set({ waitlisted }),
     setGreetPending: greetPending => set({ greetPending }),
     setName: name => set({ name }),
-    startFunnel: () => {
-        useBoardStore.getState().selectAgent(null)
-        useBoardStore.getState().selectSpace(null)
-        set({ funnel: 'guided', open: true, yieldedToSheet: false, tab: 'assistant' })
-    },
-    setArrival: arrival => set({ arrival }),
     newChat: () => {
         const sessionId = randomUuid()
-        set({ ...CONVERSATION_SWITCH, sessionId, draftId: sessionId, intakePreview: null })
+        set({ ...CONVERSATION_SWITCH, sessionId, draftId: sessionId })
     },
     // Left, a "New conversation" stops being a draft: written in, it is read from the server when it comes back.
     showGeneral: () => {
@@ -278,23 +220,12 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
     },
     openThread: sessionId => {
         set(state => ({ threadOpenRequest: state.threadOpenRequest + 1 }))
-        if (get().sessionId !== sessionId) set({ ...CONVERSATION_SWITCH, sessionId, backend: 'engine', draftId: null })
+        if (get().sessionId !== sessionId) set({ ...CONVERSATION_SWITCH, sessionId, draftId: null })
     },
-    setGeneral: (sessionId, backend) => set({ generalId: sessionId, sessionId, backend: backend ?? null }),
-    startEngineGeneral: () => {
-        const sessionId = randomUuid()
-        set({ ...CONVERSATION_SWITCH, sessionId, generalId: sessionId })
-    },
+    setGeneral: sessionId => set({ generalId: sessionId, sessionId }),
     setActivity: activity => set({ activity }),
     setEngineRunId: engineRunId => set({ engineRunId }),
     setSurface: surface => set({ surface }),
-    pinBackend: () => {
-        if (get().backend === null) set({ backend: selectForemanBackend(get()) })
-    },
-    setPlanPreview: planPreview => set({ planPreview }),
-    // L'aperçu de la carte survit à sa fermeture : les Box restent dessinées pendant que le Foreman
-    // réfléchit, jusqu'à ce que son propre plan les remplace.
-    setIntakePreview: intakePreview => set({ intakePreview }),
     // Un geste, comme `toggle` : l'ouverture devient la préférence.
     // What is asked from outside the column goes to General, whatever thread is on screen.
     askForeman: text => {
@@ -312,7 +243,6 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
     setPillAvailable: pillAvailable => set({ pillAvailable }),
     requestComposerFocus: () => set(state => ({ composerFocusRequest: state.composerFocusRequest + 1 })),
     clearPendingPrompt: () => set({ pendingPrompt: null }),
-    setStartedLead: startedLead => set({ startedLead }),
     setGettingStartedAvailable: gettingStartedAvailable => set({ gettingStartedAvailable }),
     openGettingStarted: () => set(state => ({ gettingStartedOpenRequest: state.gettingStartedOpenRequest + 1 })),
     reset: () =>
@@ -326,13 +256,8 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
             activity: 'idle',
             engineRunId: null,
             ...freshGeneral(),
-            backend: null,
             surface: 'unknown',
-            planPreview: null,
-            arrival: null,
-            intakePreview: null,
             pendingPrompt: null,
-            startedLead: null,
             engaged: false,
             dock: IDLE_DOCK_FEED,
             gettingStartedAvailable: false,
@@ -352,11 +277,8 @@ function applyOpen(set: (partial: Partial<ForemanState>) => void, open: boolean)
     set({ open, yieldedToSheet: false })
 }
 
-/** Le backend qui sert la conversation affichée, figé ou pas encore. */
-export const selectForemanBackend = (state: ForemanState): ForemanBackend => state.backend ?? (state.surface === 'engine' ? 'engine' : 'hub')
-
-/** Pas de machine hors onboarding : ni colonne ni orbe. */
-export const selectForemanVisible = (state: ForemanState): boolean => state.surface !== 'none'
+/** No Chief of Staff on an engine yet (no machine, or a workspace still owing its onboarding): neither column nor orb. */
+export const selectForemanVisible = (state: ForemanState): boolean => state.surface !== 'none' && state.surface !== 'onboarding'
 
 /** A thread of General is on screen, rather than General itself. */
 export const selectForemanInThread = (state: ForemanState): boolean => onEngine(state) && state.sessionId !== state.generalId

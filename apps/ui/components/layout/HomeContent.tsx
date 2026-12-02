@@ -78,18 +78,10 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     const { user, workspace, loading, phoneStep } = useSession()
     const foremanVisible = useForemanStore(selectForemanVisible)
     const foremanFunnel = useForemanStore(state => state.funnel)
-    const foremanOpen = useForemanStore(state => state.open)
-    const foremanArrival = useForemanStore(state => state.arrival)
     const foremanWaitlisted = useForemanStore(state => state.waitlisted)
     const searchParams = useSearchParams()
     const [postPaymentOpen, setPostPaymentOpen] = useState(false)
-    // Arrivé sur une template ou un partage : la colonne demande elle-même le code du téléphone, avec
-    // ce qu'il a cliqué sous les yeux, et le mur lui cède la place. Le lien parké tient la
-    // supposition le temps que la phase revienne, sinon le mur du téléphone surgit avant la reprise
-    // du tunnel.
-    const readyMadeParked = useOnboardingStore(s => s.pendingTemplateLink !== null || s.pendingShareLink !== null)
-    const arrivalHoldsTheWall = foremanArrival ? foremanFunnel === 'guided' && !foremanArrival.installed && foremanOpen !== false : foremanFunnel === 'unknown' && readyMadeParked && !workspace?.onboarded_at
-    const phoneWallOpen = phoneStep === 'pending' && !arrivalHoldsTheWall
+    const phoneWallOpen = phoneStep === 'pending'
     const templateLinkSlug = useTemplateFlowStore(s => s.linkSlug)
     const shareLinkToken = useAgentShareStore(s => s.token)
     const purchase = useTemplateFlowStore(s => s.purchase)

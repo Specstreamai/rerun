@@ -17,7 +17,7 @@ export type ConversationCopy = {
 // Staff conversation that is not theirs or not on the engine.
 export async function conversationCopy(ctx: WorkspaceContext, scope: ConversationScope, id: string): Promise<ConversationCopy | null> {
     if (scope === 'foreman') {
-        if ((await engineSessionOf(ctx, id))?.backend !== 'engine') return null
+        if (!(await engineSessionOf(ctx, id))) return null
         const transcript = await readForemanEngineMessages(ctx, id).catch(() => [])
         return { keys: { foreman_conversation_id: id }, transcript: jsonbSafe(transcript) }
     }

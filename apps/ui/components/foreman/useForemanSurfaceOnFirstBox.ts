@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-import { refreshForemanSurface } from '@/components/foreman/useForemanKickoff'
+import { refreshForemanSurface } from '@/components/foreman/useForemanSurface'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 

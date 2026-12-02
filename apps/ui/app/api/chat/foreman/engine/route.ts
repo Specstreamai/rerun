@@ -68,7 +68,6 @@ export async function POST(req: Request): Promise<Response> {
     // The zone only helps the Chief of Staff: a request it cannot be read from still sends.
     const timezone = await requestTimeZone().catch(() => undefined)
     let existing = await engineSessionOf(ctx, sessionId)
-    if (existing?.backend === 'hub') return Response.json({ error: 'hub_conversation' }, { status: 409 })
 
     const state = await loadForemanState(ctx, shownLanguage(req.headers))
     if (!existing && (await resolveForemanSurface(ctx.workspace.id, state, { canClaim: true })) !== 'engine') return Response.json({ error: 'foreman_unavailable' }, { status: 409 })
@@ -87,7 +86,7 @@ export async function POST(req: Request): Promise<Response> {
         kind = requestedKind(body.kind) ?? (general ? 'thread' : 'general')
         if (kind === 'general' && general) {
             sessionId = general.id
-            existing = { backend: 'engine', engineSessionId: general.engineSessionId }
+            existing = { engineSessionId: general.engineSessionId }
         }
     }
 
@@ -144,7 +143,7 @@ export async function GET(req: Request): Promise<Response> {
         return Response.json(conversation ?? { messages: [] })
     }
 
-    const conversation = await loadForemanConversation(ctx, 'engine').catch(err => {
+    const conversation = await loadForemanConversation(ctx).catch(err => {
         console.error('[foreman] failed to read the engine conversation:', err)
         return null
     })

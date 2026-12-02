@@ -22,7 +22,6 @@ import { BASE_PLAN_CREDITS, INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, TRIAL_ACTI
 import { TRIAL_ENDING_LEAD_MS } from '@/ee/lib/lifecycle/sequences'
 import { useStartPending } from '@/lib/onboarding/useStartPending'
 import { AGENT_LIMIT_TRIGGER, useBillingStore, type BillingUpgrade } from '@/stores/billing.store'
-import { useForemanStore } from '@/stores/foreman.store'
 import { hasPendingStart, useOnboardingStore } from '@/stores/onboarding.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -134,9 +133,6 @@ export function CheckoutDialog({
         if (outcome === 'trial_started') reportAdConversion({ event: 'StartTrial' })
         await refreshWorkspace()
         onChanged()
-        // Arrived on a template or a shared coworker: the column installs it the moment the plan is
-        // on, so the dialog gets out of the way instead of asking for a click that starts nothing.
-        if (useForemanStore.getState().arrival) return onClose()
         setDone(outcome)
     }
 

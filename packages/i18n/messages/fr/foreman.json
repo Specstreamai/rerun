@@ -1,10 +1,5 @@
 {
-    "welcome": {
-        "title": "Prêt à confier votre première tâche ?",
-        "preparing": "Préparation de votre workspace..."
-    },
     "header": {
-        "closeDisabled": "Terminez la configuration pour fermer le chat",
         "move": "Déplacer",
         "moveChat": "Déplacer le chat",
         "position": {
@@ -26,25 +21,6 @@
         "empty": "Aucun fil pour l’instant."
     },
     "resize": "Redimensionner le chat",
-    "modelPill": {
-        "hubReason": "Ce chat tourne toujours sur {brand} Balanced"
-    },
-    "nextSteps": {
-        "turnOn": "Activer mon coworker",
-        "yourInstallStarted": "L'installation de votre coworker a commencé",
-        "installStarted": "L'installation de {name} a commencé",
-        "startInstallingMine": "Lancer l'installation de mon coworker",
-        "startInstalling": "Lancer l'installation de {name}",
-        "startTrial": "Démarrer l'essai gratuit",
-        "startPlan": "Lancer mon forfait",
-        "starting": "Démarrage…",
-        "openChat": "Ouvrir le chat",
-        "installFailed": "Impossible de lancer l'installation"
-    },
-    "notification": {
-        "title": "{named, select, yes {{name}} other {Chief of Staff}}",
-        "waiting": "{named, select, yes {{name} vous attend.} other {Votre Chief of Staff vous attend.}}"
-    },
     "dock": {
         "tooltip": "{named, select, yes {Rechercher ou demander à {name}} other {Rechercher ou demander à votre Chief of Staff}} <key>{shortcut}</key>",
         "failedReply": "Un problème est survenu sur celle-ci."
@@ -90,8 +66,6 @@
         "edit": "Modifier",
         "runNow": "Lancer maintenant"
     },
-    "ownEntry": "Je sais ce qu'il me faut",
-    "ownEntryPlaceholder": "Je sais ce qu'il me faut…",
     "gettingStarted": {
         "title": "Premiers pas",
         "hide": "Masquer",
@@ -139,67 +113,6 @@
             "schedule": "Planifie une tâche récurrente pour l'un de mes coworkers"
         }
     },
-    "contact": {
-        "defaultSummary": "Je suis bloqué en configurant mon premier coworker et j'ai besoin d'aide.",
-        "sentWithEmail": "Envoyé à l'équipe {brand}. Elle répond dans le chat et à {email}.",
-        "sent": "Envoyé à l'équipe {brand}. Elle répond dans le chat.",
-        "openChat": "Ouvrir le chat",
-        "stillStuck": "Toujours bloqué ? Quelqu'un de l'équipe peut vous aider.",
-        "send": "Envoyer à l'équipe",
-        "title": "Parler à quelqu'un chez {brand}",
-        "description": "Ceci part à l'équipe avec votre compte, et elle vous répond dans le chat.",
-        "notNow": "Pas maintenant"
-    },
-    "template": {
-        "skipped": "Ignoré",
-        "buildingElse": "Autre chose en cours de création",
-        "installing": "Installation de ce template",
-        "install": "Installer ce template",
-        "buildElse": "Crée-moi autre chose",
-        "buildElseDescription": "Aucun ne convient. Pars de ce que je t'ai dit et conçois-le.",
-        "notNow": "Pas maintenant",
-        "somethingCustom": "Quelque chose sur mesure",
-        "label": "Template",
-        "agents": "{count, plural, one {# agent} other {# agents}}"
-    },
-    "question": {
-        "fallback": "Une question",
-        "skipped": "Ignorée",
-        "neither": "Aucune des deux",
-        "typed": "Répondu dans le chat"
-    },
-    "plan": {
-        "defaultTitle": "Votre premier coworker",
-        "skipped": "Ignoré",
-        "confirmed": "Confirmé",
-        "askedChanges": "Modifications demandées",
-        "goesAfter": "<label>Cible :</label> {need}",
-        "thisWeek": "Ce que vous obtenez cette semaine",
-        "previousBox": "Box précédente",
-        "nextBox": "Box suivante",
-        "build": "Créer mon coworker",
-        "change": "Changer quelque chose",
-        "standingBy": "En attente",
-        "lifeWorking": "En cours",
-        "lifeDelivered": "Remis entre vos mains",
-        "scene": {
-            "planned": "{name}, prévu",
-            "plannedBox": "Box prévue"
-        }
-    },
-    "starterPack": {
-        "title": "Votre équipe de départ",
-        "subtitle": "Choisissez-en jusqu'à {max}. Chacun se configure avec vous une fois sur votre board.",
-        "fullTitle": "Votre essai fait tourner {max} coworkers",
-        "fullDescription": "Retirez-en un pour prendre celui-ci. Les autres pourront rejoindre une fois votre plan souscrit.",
-        "pickAtLeastOne": "Choisissez-en au moins un",
-        "hireOne": "Recruter celui-ci",
-        "hireMany": "Recruter ces {count}",
-        "progress": "{count} sur {max} choisis",
-        "picked": "Choisi",
-        "trialFull": "Essai complet",
-        "pick": "Choisir"
-    },
     "agentTabs": {
         "chat": "Chat",
         "actions": "À traiter",
@@ -218,99 +131,9 @@
         "setup": "Installation",
         "settings": "Réglages"
     },
-    "arrival": {
-        "youPicked": "Votre choix",
-        "by": "par {name}",
-        "gestures": {
-            "account": "Compte",
-            "trial": "Essai gratuit",
-            "template": "Template",
-            "installed": "Installé"
-        },
-        "headings": {
-            "account": {
-                "title": "Mettez {name} au travail",
-                "description": "Créez votre compte et {name} est installé pour vous. Pas de formulaire, pas de questions d'abord."
-            },
-            "phone": {
-                "title": "Une dernière étape",
-                "description": "Ajoutez votre numéro de téléphone. {name} arrive juste après."
-            },
-            "trial": {
-                "title": "Essayez {name} pendant {days} jours",
-                "description": "{name} est installé dès le début de votre essai."
-            },
-            "purchase": {
-                "title": "Obtenez {name}",
-                "description": "Votre essai est actif. Ce template a son propre prix, et il est installé juste après."
-            },
-            "installing": {
-                "title": "Installation de {name}",
-                "description": "Rien à faire ici. Cela prend moins d'une minute."
-            }
-        }
-    },
     "teamPulse": {
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
         "working": "{count} au travail"
-    },
-    "trialGate": {
-        "plan": "Souscrivez votre plan pour continuer.",
-        "trial": "Démarrez votre essai gratuit pour continuer.",
-        "talk": "Parler à l'équipe"
-    },
-    "trial": {
-        "badge": {
-            "cardless": "Sans carte",
-            "card_trial": "Essai gratuit de {days} jours",
-            "paid": "Essai gratuit déjà utilisé"
-        },
-        "titleTrial": "Démarrez votre essai gratuit de {days} jours",
-        "titlePlan": "Souscrivez votre plan",
-        "pitchPaidInstall": "{subject} est installé juste après. Résiliable à tout moment depuis le workspace.",
-        "pitchPaidTeam": "Votre équipe est créée juste après. Résiliable à tout moment depuis le workspace.",
-        "pitchCardInstall": "Carte requise, 0 $ aujourd'hui. {price} débités le {date} sauf résiliation avant. {subject} est installé juste après.",
-        "pitchCardTeam": "Carte requise, 0 $ aujourd'hui. {price} débités le {date} sauf résiliation avant. Votre équipe est créée juste après.",
-        "pitchCardlessInstall": "Sans carte, 0 $ aujourd'hui. Ajoutez-en une avant le {date} pour continuer à {price}/mois. {subject} est installé juste après.",
-        "pitchCardlessTeam": "Sans carte, 0 $ aujourd'hui. Ajoutez-en une avant le {date} pour continuer à {price}/mois. Votre équipe est créée juste après.",
-        "includes": "Votre essai comprend {agents} coworkers et {credits, plural, one {# crédit} other {# crédits}}.",
-        "thenPay": "Puis {price} pour ce template, facturé à part.",
-        "dueToday": "À payer aujourd'hui",
-        "withCard": "Avec une carte",
-        "dueOn": "Le {date}",
-        "then": "Ensuite",
-        "perMonth": "/mois",
-        "today": "Aujourd'hui",
-        "todayInstall": "Votre essai démarre et {subject} est installé.",
-        "todayTeam": "Votre essai démarre et votre équipe est créée.",
-        "reminder": "Nous vous écrivons, pour que la fin ne soit jamais une surprise.",
-        "chargeCardless": "Ajoutez une carte pour continuer à {price}/mois. Sans carte, vos coworkers s'arrêtent et rien n'est débité.",
-        "chargeCard": "{price} débités sur la carte ajoutée, puis chaque mois. Résiliez avant et rien n'est débité.",
-        "startingTrial": "Démarrage de votre essai…",
-        "opening": "Ouverture…",
-        "startAndInstall": "Démarrer mon essai et installer",
-        "startTrial": "Démarrer mon essai gratuit",
-        "startPlan": "Souscrire mon plan"
-    },
-    "checkout": {
-        "started": "Essai démarré",
-        "cardUsed": "Cette carte a déjà servi pour un essai",
-        "startPlan": "Souscrire mon plan",
-        "pending": "Toujours en attente de Stripe",
-        "notStarted": "Essai non démarré. Rien ne peut être créé tant qu'il ne l'est pas.",
-        "startTrial": "Démarrer l'essai gratuit"
-    },
-    "purchase": {
-        "owned": "{title} est à vous",
-        "recurring": "Facturé chaque mois",
-        "oneTime": "Achat unique",
-        "billedTo": "Facturé à {name}, en plus de votre plan {brand}. Il est installé dès que le paiement passe.",
-        "billedToWorkspace": "Facturé à votre workspace, en plus de votre plan {brand}. Il est installé dès que le paiement passe.",
-        "dueToday": "À payer aujourd'hui",
-        "perMonth": "/mois",
-        "opening": "Ouverture…",
-        "subscribe": "S'abonner {price}",
-        "pay": "Payer {price}"
     },
     "teamEmptyState": {
         "greeting": "{named, select, yes {Bonjour, je suis {name}} other {Bonjour, je suis votre Chief of Staff}}",

@@ -1,7 +1,7 @@
 import { DEFAULT_ROLES, INTAKE_INDUSTRIES, rolesForIndustry, TEMPLATE_CATEGORIES } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { intakeBoxes, intakePreviewPlan } from './intake'
+import { intakeBoxes } from './intake'
 
 describe('INTAKE_INDUSTRIES', () => {
     it('offers every bucket but the one nobody recognises themselves in', () => {
@@ -31,19 +31,5 @@ describe('rolesForIndustry', () => {
         expect(rolesForIndustry('other')).toEqual(DEFAULT_ROLES)
         expect(rolesForIndustry('bakery')).toEqual(DEFAULT_ROLES)
         expect(rolesForIndustry(null)).toEqual(DEFAULT_ROLES)
-    })
-})
-
-describe('intakePreviewPlan', () => {
-    it('is the plan card shape with nobody hired in it', () => {
-        const plan = intakePreviewPlan('saas', 'Retalk')
-        expect(plan.title).toBe('Retalk')
-        expect(plan.groups.map(group => group.name)).toEqual(intakeBoxes('saas'))
-        expect(plan.groups.every(group => group.items.length === 0)).toBe(true)
-    })
-
-    it('keeps its keys apart so two divisions of the same name never collapse', () => {
-        const keys = intakePreviewPlan('agencies').groups.map(group => group.key)
-        expect(new Set(keys).size).toBe(keys.length)
     })
 })

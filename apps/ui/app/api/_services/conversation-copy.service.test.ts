@@ -28,7 +28,7 @@ beforeEach(() => {
     vi.clearAllMocks()
     mocks.assertSessionInWorkspace.mockResolvedValue({ id: SESSION_ID, agent_id: 'agent-1' })
     mocks.readSessionMessages.mockResolvedValue(PDF_READ)
-    mocks.engineSessionOf.mockResolvedValue({ backend: 'engine', engineSessionId: 'engine-session' })
+    mocks.engineSessionOf.mockResolvedValue({ engineSessionId: 'engine-session' })
     mocks.readForemanEngineMessages.mockResolvedValue(PDF_READ)
 })
 

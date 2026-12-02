@@ -21,8 +21,6 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { BOX_FIRST_INTRO, ClaimSpaceDialog, type ClaimSpaceTarget } from '@/components/dialogs/ClaimSpaceDialog'
 import { CursorOverlay } from '@/components/layout/CursorOverlay'
 import { BoardContextMenu, type BoardContextTarget } from '@/components/builder/BoardContextMenu'
-import { isPlanPreviewId } from '@/lib/foreman/plan-scene'
-import { usePlanPreviewScene } from '@/components/builder/usePlanPreviewScene'
 import { BoardDiscoveries } from '@/components/builder/discoveries/BoardDiscoveries'
 import { useCompanyDiscoveries } from '@/components/builder/discoveries/useCompanyDiscoveries'
 import { useDiscoveriesStore } from '@/stores/discoveries.store'
@@ -147,27 +145,13 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     // Une template parkée (lien partagé) remplace la promesse « recrute ton premier agent » par ce
     // qui va réellement atterrir, à l'attente comme au chargement.
     const parkedTitle = pendingTemplate ? clampLabel(pendingTemplate.title) : null
-    // L'onboarding se joue entièrement dans le Foreman, qui crée la Box lui-même : tant qu'elle n'est
-    // pas là, le plan reste vide plutôt que de porter une promesse que personne ne vient tenir. Les
-    // états qui disent quelque chose de vrai (attribution en cours, template parkée, placement en
-    // cours) gardent leur fantôme, comme le compte déjà onboardé dont la Box a été supprimée : le
-    // placeholder est son seul accès à la library.
-    //
-    // C'est le tunnel qui fait foi, pas `onboarded_at` : le Foreman stampe celui-ci dès
-    // save_profile, donc à la deuxième question, et le fantôme revenait au milieu de la conversation.
-    // Tant que la phase n'est pas revenue du serveur on suit la même supposition que le kickoff,
-    // sinon le fantôme s'affiche le temps d'un aller-retour.
-    const guidedByForeman = foremanFunnel === 'guided' || (foremanFunnel === 'unknown' && !workspace?.onboarded_at)
-    // The welcome card of a workspace that installed first is answered beside a board that is
-    // already built: nothing is left to sketch on it.
-    const installedFirst = useForemanStore(s => s.arrival?.installed === true)
-    const emptyOnboardingBoard = !memberWithoutBox && !isSandbox && guidedByForeman && !startingFirstAgent && !placing && !parkedTitle && !installedFirst
-    // L'organisation que le Foreman vient de proposer, dessinée là où elle atterrira vraiment. Elle
-    // se superpose au board plutôt qu'elle ne le remplace : les Box viennent du même
-    // `findRadialRect` des deux côtés, donc chaque vraie Box se pose exactement sur son fantôme, qui
-    // s'efface. L'aperçu s'en va division par division au lieu de disparaître d'un bloc à la
-    // première, et les autres états du fantôme (sandbox, template parkée, placement) sont déjà
-    // exclus par `emptyOnboardingBoard`.
+    // A workspace not onboarded yet, until the server said where it stands: the welcome page takes it
+    // from there, and the board stays empty rather than offering a ghost nobody comes to fill. The
+    // states that say something true (an attribution running, a parked template, a placement) keep
+    // their ghost, like an onboarded account whose Box was deleted: the placeholder is its only way
+    // to the library.
+    const guidedByForeman = foremanFunnel === 'unknown' && !workspace?.onboarded_at
+    const emptyOnboardingBoard = !memberWithoutBox && !isSandbox && guidedByForeman && !startingFirstAgent && !placing && !parkedTitle
     // Ce que la recherche sur l'entreprise trouve, posé par-dessus le board tant qu'il n'a que
     // l'aperçu à montrer. L'exploration complète ne se relit qu'une fois la carte d'accueil rendue
     // et le compte créé : avant, c'est le flux de la carte qui alimente les mêmes cartes.
@@ -175,9 +159,6 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     const discoveriesDomain = useDiscoveriesStore(s => s.domain)
     useCompanyDiscoveries(emptyOnboardingBoard)
     const showDiscoveries = emptyOnboardingBoard && !!discoveriesDomain && discoveries.entries.length > 0
-    const builtRects = useMemo(() => realSpaces.map(space => ({ col_start: space.col_start, row_start: space.row_start, col_end: space.col_end, row_end: space.row_end })), [realSpaces])
-    const planPreview = usePlanPreviewScene(emptyOnboardingBoard, builtRects)
-    const previewing = !!planPreview
 
     // Une Box sans agent invite à en recruter un : sa pastille ouvre la dialog New agent sur les
     // idées qui lui reviennent. Jamais avant l'hydratation, où toutes les Box paraissent vides, ni
@@ -186,7 +167,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     const agentIdeas = useAgentIdeas()
     const industry = useOnboardingIndustry()
     const tSuggestions = useTranslations('agentSuggestions')
-    const invitesAgents = hydrated && !!workspace && !isSandbox && !needsMachineReason && !guidedByForeman && !startingFirstAgent && !placement && !placingAgentId && !previewing && mode !== 'space'
+    const invitesAgents = hydrated && !!workspace && !isSandbox && !needsMachineReason && !guidedByForeman && !startingFirstAgent && !placement && !placingAgentId && mode !== 'space'
     const boxInvites = useMemo(() => {
         const invites = new Map<string, Pick<Container, 'cta' | 'ctaExamples'>>()
         if (!invitesAgents) return invites
@@ -234,7 +215,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                   }),
         [showPlaceholder, emptyOnboardingBoard, isSandbox, workspaceAccess, startingFirstAgent, placing, parkedTitle, memberWithoutBox, realSpaces, boxInvites, shortcutNumbers, manageableSpaceIds, t, tKit, tErrors]
     )
-    const containers = useMemo(() => (planPreview ? [...boardContainers, ...planPreview.containers] : boardContainers), [planPreview, boardContainers])
+    const containers = boardContainers
 
     const openBilling = useBillingStore(s => s.openBilling)
     const router = useRouter()
@@ -271,8 +252,6 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     const handleSelectSpace = useCallback(
         (id: string | null) => {
             dismissForemanSheet()
-            // Un fantôme de l'aperçu n'a pas de panneau à ouvrir : la Box n'existe pas encore.
-            if (isPlanPreviewId(id)) return
             if (id === PLACEHOLDER_ID) {
                 if (startingFirstAgent || isSandbox) return
                 // Template parkée (le paywall a été fermé) : reprendre la chaîne, sinon le wizard
@@ -442,7 +421,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
             .map(({ position, index }) => ({ id: `__reserved__${index}`, position, span: AGENT_SPAN, style: { ...agentTileStyle('idle', placement.labels[index]), opacity: 0.6 }, selectable: false, draggable: false }))
         return [...placed, ...reserved]
     }, [agents, attentionCounts, justPlacedAgentId, placement, workspaceAccess, nextRuns, resultsByAgent, manageableSpaceIds, tKit])
-    const tiles = useMemo(() => (planPreview ? [...boardTiles, ...planPreview.tiles] : boardTiles), [planPreview, boardTiles])
+    const tiles = boardTiles
     const computedLinks = useMemo(() => linksFromSessions(sessions, liveLinks), [sessions, liveLinks])
     const placingTile = useMemo(() => (placement ? { span: AGENT_SPAN, style: agentTileStyle('idle', placementLabel(placement)) } : undefined), [placement])
 
@@ -478,7 +457,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     // Ajout d'une Box par une face d'une Box existante. Fermé pendant l'onboarding (le placeholder
     // n'est pas une vraie Box), en sandbox (la Box y est posée toute seule) et pendant un
     // placement d'agent, où le board est déjà en train de raconter autre chose.
-    const canAddSpace = !!workspace && !isSandbox && !showPlaceholder && !placing && !previewing
+    const canAddSpace = !!workspace && !isSandbox && !showPlaceholder && !placing
     const handleContainerAdd = useCallback((spaceId: string, side: ContainerSide) => setClaimTarget({ spaceId, side }), [])
     const handleContainerAddPreview = useCallback(
         (spaceId: string, side: ContainerSide) => {
@@ -514,7 +493,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     placingTile={placingTile}
                     placementContainerId={placement?.spaceId ?? (showPlaceholder ? PLACEHOLDER_ID : null)}
                     clampPlacementToContainer={showPlaceholder}
-                    canDraw={!!workspace && !previewing}
+                    canDraw={!!workspace}
                     drawColor={SPACE_COLOR}
                     showViewControls
                     viewControlsPlacement="top-right"
@@ -533,15 +512,15 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     onPlacementRefused={handlePlacementRefused}
                     onTileMove={handleTileMove}
                     onTileMoveRefused={handleTileMoveRefused}
-                    onResizeContainerLocal={previewing ? undefined : _localUpdateSpace}
-                    onResizeContainerCommit={previewing ? undefined : handleResizeCommit}
-                    onResizingContainerChange={previewing ? undefined : _setResizingSpaceId}
-                    onContainerMove={showPlaceholder || previewing ? undefined : handleContainerMove}
+                    onResizeContainerLocal={_localUpdateSpace}
+                    onResizeContainerCommit={handleResizeCommit}
+                    onResizingContainerChange={_setResizingSpaceId}
+                    onContainerMove={showPlaceholder ? undefined : handleContainerMove}
                     onContainerAdd={canAddSpace ? handleContainerAdd : undefined}
                     containerAddPreview={canAddSpace ? handleContainerAddPreview : undefined}
                     containerAddLabel={t('addBoxOnSide')}
                     onTileContextMenu={handleTileContextMenu}
-                    onContainerContextMenu={showPlaceholder || previewing ? undefined : handleContainerContextMenu}
+                    onContainerContextMenu={showPlaceholder ? undefined : handleContainerContextMenu}
                     onPointerWorldMove={onPointerWorldMove}
                     worldOverlay={zoom => <CursorOverlay cursors={cursors} zoom={zoom} />}
                 />

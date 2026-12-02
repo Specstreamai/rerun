@@ -73,7 +73,7 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         store = useForemanStore
         store.getState().reset()
         store.getState().setSurface('engine')
-        store.getState().setGeneral('general', 'engine')
+        store.getState().setGeneral('general')
         const { openThread, showGeneral } = store.getState()
         function Column({ onScreen, threads = [] }: { onScreen: boolean; threads?: ThreadRow[] }) {
             const sessionId = useForemanStore(state => state.sessionId)

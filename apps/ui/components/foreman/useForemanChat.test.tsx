@@ -32,7 +32,7 @@ vi.mock('@/hooks/useRunReconnect', () => ({
 vi.mock('@/hooks/useAgentContext', () => ({ reReadAgentsChangedBy: mocks.reReadAgentsChangedBy }))
 vi.mock('@/hooks/useTranscriptCatchUp', () => ({ useTranscriptCatchUp: () => {} }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ refreshWorkspaceConnections: vi.fn() }))
-vi.mock('@/components/foreman/useForemanKickoff', () => ({ refreshForemanSurface: vi.fn() }))
+vi.mock('@/components/foreman/useForemanSurface', () => ({ refreshForemanSurface: vi.fn() }))
 vi.mock('@/components/foreman/foremanClientTools', () => ({ isForemanClientTool: () => false, runForemanClientTool: vi.fn() }))
 vi.mock('@/app/api/_actions/agent.actions', () => ({ getRunAction: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
