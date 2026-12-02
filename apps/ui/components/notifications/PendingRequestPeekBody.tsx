@@ -154,7 +154,7 @@ export function PeekReceipt({ phase, pending, agentId, agentName }: { phase: Pee
     )
 }
 
-function PeekWidget({ pending, agentId, sessionId, onSubmit, onDismiss }: { pending: PendingRequest; agentId: string; sessionId: string; onSubmit: (text: string) => void; onDismiss: () => void }) {
+export function PeekWidget({ pending, agentId, sessionId, onSubmit, onDismiss }: { pending: PendingRequest; agentId: string; sessionId: string; onSubmit: (text: string) => void; onDismiss: () => void }) {
     if (pending.kind === 'question') return <QuestionForm inline target={{ kind: 'agent', agentId }} questions={pendingQuestions(pending.input)} onSend={onSubmit} />
     if (pending.kind === 'approval') return <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} onSubmit={decisions => onSubmit(serializeApprovalDecisions(decisions))} />
     return <SecretRequestBlock inline agentId={agentId} sessionId={sessionId} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={onSubmit} onSkip={() => onSubmit(HITL_CANCELLED.secret)} onDismiss={onDismiss} />

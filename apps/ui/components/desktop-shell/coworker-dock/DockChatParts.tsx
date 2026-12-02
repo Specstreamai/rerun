@@ -6,7 +6,7 @@ import { Button, useScrollFade } from '@rerun/ui/primitives'
 import { shortRelativeTime } from '@rerun/ui/time'
 import { motion, useReducedMotion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 import type { DockChat } from '@/app/api/_services/dock-chat.service'
 import { MessageResponse } from '@/components/ai-elements/message'
@@ -62,17 +62,18 @@ function TypingDots() {
     )
 }
 
-/** The messages of one conversation, the reply on its way at the bottom; it follows the bottom as it grows. */
-export function ChatMessages({ conversationKey, messages, live, emptyText, className }: { conversationKey: string; messages: DockChatMessage[]; live: DockChatLive | null; emptyText: string; className?: string }) {
+/** The messages of one conversation, the reply on its way at the bottom, then `after` (what the last turn asks); it follows the bottom as it grows. */
+export function ChatMessages({ conversationKey, messages, live, emptyText, after, className }: { conversationKey: string; messages: DockChatMessage[]; live: DockChatLive | null; emptyText: string; after?: ReactNode; className?: string }) {
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
     const scrollerRef = useRef<HTMLDivElement | null>(null)
     const mask = useScrollFade(scroller)
     const tail = live?.step === 'streaming' ? live.text.length : live ? -1 : 0
+    const asking = after != null && after !== false
 
     useLayoutEffect(() => {
         const element = scrollerRef.current
         if (element) element.scrollTop = element.scrollHeight
-    }, [scroller, messages.length, tail, conversationKey])
+    }, [scroller, messages.length, tail, conversationKey, asking])
 
     if (messages.length === 0 && !live) return <p className={cn('px-3 py-8 text-center text-sm text-muted-foreground', className)}>{emptyText}</p>
 
@@ -104,6 +105,7 @@ export function ChatMessages({ conversationKey, messages, live, emptyText, class
                     <MessageResponse>{live.text}</MessageResponse>
                 </div>
             )}
+            {after}
         </div>
     )
 }

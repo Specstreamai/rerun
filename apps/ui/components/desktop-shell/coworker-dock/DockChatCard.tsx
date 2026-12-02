@@ -7,6 +7,8 @@ import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
+import { isAnswerable, PeekWidget } from '@/components/notifications/PendingRequestPeekBody'
+import { chatAgentIdOf } from '@/lib/desktop-shell/dock-chat'
 import { ArrowLeftIcon, BellIcon, ExternalLinkIcon, HistoryIcon, MessagePlusIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -34,7 +36,8 @@ type DockChatCardProps = {
 
 /** A coworker's card on the dock, the Chief of Staff's too: its latest conversation, a field under it, its other conversations and its notes one click away. */
 export function DockChatCard({ coworker, panel, layer, dock, nameOf, onOpenChat, onOpenNote, onMarkRead, onSettled }: DockChatCardProps) {
-    const chat = useDockChat(coworker.id)
+    const revision = [coworker.mood, ...dock.panelNotes.map(item => `${item.id}:${item.status}:${item.updatedAt}`)].join('|')
+    const chat = useDockChat(coworker.id, revision)
     const note = dock.openNote
     const height = Math.min(MAX_HEIGHT, layer.height - MARGIN * 2)
     const anchor = layer.anchors.byId[coworker.id] ?? layer.height / 2
@@ -96,6 +99,7 @@ function ChatView({ coworker, layer, chat, dock, onOpenChat }: { coworker: Cowor
     const tPeek = useTranslations('notifications.inbox.peek')
     const [history, setHistory] = useState(false)
     const title = chat.shown ? chatTitle(chat.shown, t('general')) : t('newChat')
+    const pending = chat.pending && chat.sessionId ? <PendingRequest key={chat.pending.toolCallId} pending={chat.pending} agentId={chatAgentIdOf(coworker.id)} sessionId={chat.sessionId} onSubmit={text => void chat.send(text)} /> : null
     return (
         <>
             <div className="flex shrink-0 items-center gap-2.5 py-2.5 ps-3 pe-2">
@@ -132,7 +136,7 @@ function ChatView({ coworker, layer, chat, dock, onOpenChat }: { coworker: Cowor
                     {chat.loading ? (
                         <ChatSkeleton />
                     ) : (
-                        <ChatMessages conversationKey={chat.sessionId ?? 'new'} messages={chat.messages} live={chat.live} emptyText={t('askAnything', { name: coworker.name })} className="flex-1 border-t" />
+                        <ChatMessages conversationKey={chat.sessionId ?? 'new'} messages={chat.messages} live={chat.live} emptyText={t('askAnything', { name: coworker.name })} after={pending} className="flex-1 border-t" />
                     )}
                     <div className="flex shrink-0 flex-col gap-1.5 p-2 pt-1">
                         {chat.notice && (
@@ -145,6 +149,19 @@ function ChatView({ coworker, layer, chat, dock, onOpenChat }: { coworker: Cowor
                 </>
             )}
         </>
+    )
+}
+
+// What the last turn stopped on, at the bottom of the conversation as in the app: answered on the spot,
+// the reply then streams in the card.
+function PendingRequest({ pending, agentId, sessionId, onSubmit }: { pending: NonNullable<DockChatController['pending']>; agentId: string; sessionId: string; onSubmit: (text: string) => void }) {
+    const tPeek = useTranslations('notifications.inbox.peek')
+    const [dismissed, setDismissed] = useState(false)
+    if (dismissed) return null
+    return (
+        <div data-dock-pending className="shrink-0">
+            {isAnswerable(pending) ? <PeekWidget pending={pending} agentId={agentId} sessionId={sessionId} onSubmit={onSubmit} onDismiss={() => setDismissed(true)} /> : <p className="text-xs text-muted-foreground">{tPeek('openToAnswer')}</p>}
+        </div>
     )
 }
 

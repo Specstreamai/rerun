@@ -18,7 +18,7 @@ vi.mock('@/lib/foreman/conversation', () => ({ listForemanConversations: vi.fn()
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => 'service-client') }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn() }))
 
-const row = (id: string, kind: 'general' | 'thread', last: string | null) => ({ id, title: `Title ${id}`, kind, updated_at: '2026-12-01T09:00:00Z', last_message: last })
+const row = (id: string, kind: 'general' | 'thread', last: string | null) => ({ id, title: `Title ${id}`, kind, status: 'idle', updated_at: '2026-12-01T09:00:00Z', last_message: last })
 
 const conversation = (id: string | null, kind: 'general' | 'thread', firstMessage: string | null = null): Conversation =>
     ({ id, agentId: FOREMAN_AGENT_ID, engineSessionId: `e-${id}`, title: kind === 'general' ? 'General' : `Thread ${id}`, status: 'idle', source: 'dashboard', updatedAt: '2026-12-01T09:00:00Z', originAgentName: null, kind, firstMessage }) as Conversation
@@ -37,8 +37,8 @@ describe('listDockChats', () => {
     it('lists a coworker’s conversations with the person, the latest first, never its routines', async () => {
         coworkerRows([row('s-2', 'thread', 'Sent.'), row('s-1', 'general', null)], [row('s-1', 'general', null)])
         expect(await listDockChats('agent-1')).toEqual([
-            { id: 's-2', title: 'Title s-2', kind: 'thread', updatedAt: '2026-12-01T09:00:00Z', preview: 'Sent.' },
-            { id: 's-1', title: 'Title s-1', kind: 'general', updatedAt: '2026-12-01T09:00:00Z', preview: null },
+            { id: 's-2', title: 'Title s-2', kind: 'thread', status: 'idle', updatedAt: '2026-12-01T09:00:00Z', preview: 'Sent.' },
+            { id: 's-1', title: 'Title s-1', kind: 'general', status: 'idle', updatedAt: '2026-12-01T09:00:00Z', preview: null },
         ])
         expect(assertAgentAccess).toHaveBeenCalledWith('agent-1', 'use')
         expect(selectMany).toHaveBeenCalledWith('service-client', 'sessions', expect.anything(), { agent_id: 'row-1', source: sourcesOf('chats') }, { column: 'updated_at', ascending: false }, DOCK_CHAT_LIMIT)
@@ -65,8 +65,8 @@ describe('listDockChats', () => {
         vi.mocked(listForemanConversations).mockResolvedValue([conversation('f-2', 'thread', 'Plan the week'), conversation('f-1', 'general'), conversation(null, 'thread')])
         vi.mocked(selectMany).mockResolvedValue({ data: [{ id: 'f-1', last_message: 'Nothing waits on you.' }, { id: 'f-2', last_message: null }], error: null } as never)
         expect(await listDockChats(COWORKER_DOCK_FOREMAN_ID)).toEqual([
-            { id: 'f-2', title: 'Thread f-2', kind: 'thread', updatedAt: '2026-12-01T09:00:00Z', preview: 'Plan the week' },
-            { id: 'f-1', title: 'General', kind: 'general', updatedAt: '2026-12-01T09:00:00Z', preview: 'Nothing waits on you.' },
+            { id: 'f-2', title: 'Thread f-2', kind: 'thread', status: 'idle', updatedAt: '2026-12-01T09:00:00Z', preview: 'Plan the week' },
+            { id: 'f-1', title: 'General', kind: 'general', status: 'idle', updatedAt: '2026-12-01T09:00:00Z', preview: 'Nothing waits on you.' },
         ])
         expect(selectMany).toHaveBeenCalledWith('service-client', 'sessions', ['id', 'last_message'], { id: ['f-2', 'f-1'] })
         expect(assertAgentAccess).not.toHaveBeenCalled()

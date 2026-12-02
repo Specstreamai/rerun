@@ -1,4 +1,4 @@
-import { COWORKER_DOCK_FOREMAN_ID, type SessionKind } from '@rerun/contracts'
+import { COWORKER_DOCK_FOREMAN_ID, type SessionKind, type SessionStatus } from '@rerun/contracts'
 
 import { assertAgentAccess } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
@@ -10,12 +10,13 @@ import { selectMany } from '@/supabase/supabase-helpers'
 
 // One conversation of the dock's history: what the person and the coworker said to each other, never a
 // routine's run nor a conversation another coworker opened.
-export type DockChat = { id: string; title: string; kind: SessionKind; updatedAt: string; preview: string | null }
+// `status`: whether the conversation still waits on the person, which decides if the card shows what it asks.
+export type DockChat = { id: string; title: string; kind: SessionKind; status: SessionStatus; updatedAt: string; preview: string | null }
 
 // The dock reopens the latest one and lists a screenful of the others: the whole history is in Rerun.
 export const DOCK_CHAT_LIMIT = 30
 
-const DOCK_CHAT_COLUMNS = ['id', 'title', 'kind', 'updated_at', 'last_message'] as const
+const DOCK_CHAT_COLUMNS = ['id', 'title', 'kind', 'status', 'updated_at', 'last_message'] as const
 
 // General closes the list when it is older than the rest: the card learns from it that a new
 // conversation is a thread, and it stays one click away.
@@ -35,7 +36,7 @@ async function coworkerChats(agentId: string): Promise<DockChat[]> {
     ])
     if (latest.error) throw latest.error
     if (general.error) throw general.error
-    return withGeneral(latest.data ?? [], general.data?.[0]).map(row => ({ id: row.id, title: row.title, kind: row.kind, updatedAt: row.updated_at, preview: row.last_message }))
+    return withGeneral(latest.data ?? [], general.data?.[0]).map(row => ({ id: row.id, title: row.title, kind: row.kind, status: row.status, updatedAt: row.updated_at, preview: row.last_message }))
 }
 
 async function foremanChats(): Promise<DockChat[]> {
@@ -49,7 +50,7 @@ async function foremanChats(): Promise<DockChat[]> {
     const { data } = await selectMany(createServiceRoleClient(), 'sessions', ['id', 'last_message'] as const, { id: ids })
     const previews = new Map((data ?? []).map(row => [row.id, row.last_message]))
     return conversations.flatMap(conversation =>
-        conversation.id ? [{ id: conversation.id, title: conversation.title, kind: conversation.kind ?? 'thread', updatedAt: conversation.updatedAt, preview: previews.get(conversation.id) ?? conversation.firstMessage ?? null }] : []
+        conversation.id ? [{ id: conversation.id, title: conversation.title, kind: conversation.kind ?? 'thread', status: conversation.status, updatedAt: conversation.updatedAt, preview: previews.get(conversation.id) ?? conversation.firstMessage ?? null }] : []
     )
 }
 

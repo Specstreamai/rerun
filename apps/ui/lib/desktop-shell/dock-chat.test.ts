@@ -3,8 +3,10 @@ import type { UIMessage } from 'ai'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { readAgentModel } from '@/hooks/useAgentModel'
+import { transformEngineMessages } from '@/lib/chat/engine-history'
+import type { EngineMessage } from '@/lib/engine/types'
 
-import { chatAgentIdOf, dockModelOf, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, withoutLastTurn } from './dock-chat'
+import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, withoutLastTurn } from './dock-chat'
 
 vi.mock('@/hooks/useAgentModel', () => ({ readAgentModel: vi.fn(() => ({ connectionId: 'picked', model: 'opus' })) }))
 
@@ -106,5 +108,52 @@ describe('dockTextOf', () => {
 
     it('says nothing for a reply made of tool calls only', () => {
         expect(dockTextOf({ id: 'a', role: 'assistant', parts: [{ type: 'step-start' }] })).toBe('')
+    })
+})
+
+// A turn that stopped on a question, as the engine keeps it (RER-638): the call and its result sit in
+// the reply, between the note written before it and the message written after it.
+const QUESTIONS = [
+    { header: 'Sizes', question: 'Which sizes should the pack ship in?', options: ['Small', 'Medium', 'Large'], multiple: true },
+    { header: 'Colors', question: 'Should the dark variants count?', options: ['Yes, they count', 'No', 'Not sure'] },
+]
+
+function engineMessage(role: 'user' | 'assistant', content: unknown[]): EngineMessage {
+    return { id: `${role}-row`, sessionId: 'engine-session', role, contentJson: JSON.stringify(content), toolCallsJson: null, createdAt: '2026-12-02T08:21:04.210Z' } as EngineMessage
+}
+
+const askingTurn = () =>
+    transformEngineMessages([
+        engineMessage('user', [{ type: 'text', text: 'Check the pack against the split' }]),
+        engineMessage('assistant', [
+            { type: 'text', text: 'I will check the pack against that split.' },
+            { type: 'tool-call', toolCallId: 'call-ask', toolName: 'ask_user', input: { questions: QUESTIONS }, providerExecuted: true },
+            { type: 'tool-result', toolCallId: 'call-ask', toolName: 'ask_user', output: { type: 'json', value: { status: 'delivered' } } },
+            { type: 'text', text: 'Two things decide the split, see the card below.' },
+        ]),
+    ]) as unknown as UIMessage[]
+
+describe('dockPendingRequest', () => {
+    it('finds the question a turn stopped on, which the text of the card leaves out', () => {
+        const messages = askingTurn()
+        expect(dockTextOf(messages[1])).not.toContain('Which sizes')
+        expect(dockPendingRequest(messages, false, 'awaiting_question')).toMatchObject({ kind: 'question', toolCallId: 'call-ask', input: { questions: QUESTIONS } })
+    })
+
+    it('shows nothing while a reply is on its way', () => {
+        expect(dockPendingRequest(askingTurn(), true, 'awaiting_question')).toBeNull()
+    })
+
+    it('shows nothing once the person answered', () => {
+        expect(dockPendingRequest([...askingTurn(), message('user', 'Here are my answers')], false, 'working')).toBeNull()
+    })
+
+    it('shows it as long as the conversation is not idle, before the hub hears that the run ended too', () => {
+        expect(dockPendingRequest(askingTurn(), false, 'working')).toMatchObject({ toolCallId: 'call-ask' })
+        expect(dockPendingRequest(askingTurn(), false, null)).toMatchObject({ toolCallId: 'call-ask' })
+    })
+
+    it('shows nothing once the request was closed in the app, which leaves the conversation idle', () => {
+        expect(dockPendingRequest(askingTurn(), false, 'idle')).toBeNull()
     })
 })

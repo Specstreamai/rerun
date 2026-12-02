@@ -1,7 +1,8 @@
-import { COWORKER_DOCK_FOREMAN_ID, FOREMAN_AGENT_ID, parseQuote, stripAttachmentsRef, stripVoiceMarker, type SessionKind } from '@rerun/contracts'
+import { COWORKER_DOCK_FOREMAN_ID, FOREMAN_AGENT_ID, parseQuote, stripAttachmentsRef, stripVoiceMarker, type SessionKind, type SessionStatus } from '@rerun/contracts'
 import { isTextUIPart, type UIMessage } from 'ai'
 
 import { readAgentModel, type ModelSelection } from '@/hooks/useAgentModel'
+import { findPendingHitl, type PendingHitl } from '@/lib/chat-hitl'
 
 // The conversation the dock's card writes in. `id` null: a coworker's new conversation, which gets its
 // id from the answer to its first message.
@@ -74,6 +75,15 @@ export function dockTextOf(message: UIMessage): string {
     const text = texts.join('')
     const unquoted = parseQuote(text)?.text ?? text
     return stripAttachmentsRef(stripVoiceMarker(unquoted)).trim()
+}
+
+/**
+ * The question, approval or key the last turn stopped on, which the text of the card leaves out; none
+ * while a reply is on its way. A request closed in the app leaves its conversation idle, which the app's
+ * chat reads the same way. `status` null: a conversation the list does not hold yet, born in the card.
+ */
+export function dockPendingRequest(messages: UIMessage[], streaming: boolean, status: SessionStatus | null): PendingHitl | null {
+    return streaming || status === 'idle' ? null : findPendingHitl(messages)
 }
 
 /** The conversation as it was before its last message: a send the hub refused leaves nothing behind. */

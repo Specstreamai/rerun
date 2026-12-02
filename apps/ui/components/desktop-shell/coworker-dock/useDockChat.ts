@@ -9,7 +9,7 @@ import type { DockChat } from '@/app/api/_services/dock-chat.service'
 import { useAgentModel } from '@/hooks/useAgentModel'
 import { lastUserText } from '@/lib/chat-payload'
 import { isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
-import { chatAgentIdOf, dockModelOf, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, withoutLastTurn, type DockChatSession } from '@/lib/desktop-shell/dock-chat'
+import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, withoutLastTurn, type DockChatSession } from '@/lib/desktop-shell/dock-chat'
 import { randomUuid } from '@/lib/random-uuid'
 
 export type DockChatMessage = { id: string; role: 'user' | 'assistant'; text: string }
@@ -38,8 +38,12 @@ function beforeRunningReply(messages: UIMessage[]): UIMessage[] {
     return messages.slice(0, end)
 }
 
-/** The conversations of one entry of the dock's rail, the one on screen (its latest when the card opens), and the replies streamed into it. */
-export function useDockChat(entryId: string) {
+/**
+ * The conversations of one entry of the dock's rail, the one on screen (its latest when the card opens), and the replies streamed into it.
+ * `revision` changes when the main window says something new about the entry (its mood, its notes): what the card shows is read again,
+ * so a request answered or raised elsewhere shows as it stands.
+ */
+export function useDockChat(entryId: string, revision: string) {
     const [chats, setChats] = useState<DockChat[] | null>(null)
     // The conversation on screen, kept when the list is read again. `null`: a new one; undefined until the list first comes.
     const [picked, setPicked] = useState<string | null | undefined>(undefined)
@@ -49,6 +53,8 @@ export function useDockChat(entryId: string) {
     const session = useRef<DockChatSession | null>(null)
     const runId = useRef<string | null>(null)
     const opening = useRef(0)
+    // Bumped by a send: a transcript read back meanwhile would wipe the message that just left.
+    const sending = useRef(0)
     const chatsRef = useRef<DockChat[] | null>(null)
     // Settles the send under way once the hub answers it: accepted, or refused before any reply.
     const settleSend = useRef<((accepted: boolean) => void) | null>(null)
@@ -125,29 +131,48 @@ export function useDockChat(entryId: string) {
         },
     })
 
-    // Another conversation was picked: its transcript is read back, and a run still answering in it is
-    // followed again. The one the card itself just started is already on screen.
+    // A conversation's transcript, and a run still answering in it followed again; dropped once another
+    // conversation is opened or a message is sent.
+    const readBack = useCallback(
+        (sessionId: string) => {
+            const ticket = opening.current
+            const sent = sending.current
+            void loadDockChat(entryId, sessionId).then(loaded => {
+                if (opening.current !== ticket || sending.current !== sent) return
+                setLoading(false)
+                setMessages(loaded.activeRunId ? beforeRunningReply(loaded.messages) : loaded.messages)
+                if (!loaded.activeRunId) return
+                runId.current = loaded.activeRunId
+                void resumeStream().catch(() => {})
+            })
+        },
+        [entryId, setMessages, resumeStream]
+    )
+
+    // Another conversation was picked: its transcript is read back. The one the card itself just started is already on screen.
     useEffect(() => {
         if (picked === undefined || (session.current?.id ?? null) === picked) return
-        const ticket = ++opening.current
+        opening.current++
         void stop()
         runId.current = null
         setNotice(null)
         setMessages([])
         session.current = picked === null ? null : { id: picked, kind: chatsRef.current?.find(item => item.id === picked)?.kind ?? 'thread' }
         setLoading(picked !== null)
-        if (picked === null) return
-        void loadDockChat(entryId, picked).then(loaded => {
-            if (opening.current !== ticket) return
-            setLoading(false)
-            setMessages(loaded.activeRunId ? beforeRunningReply(loaded.messages) : loaded.messages)
-            if (!loaded.activeRunId) return
-            runId.current = loaded.activeRunId
-            void resumeStream().catch(() => {})
-        })
-    }, [picked, entryId, setMessages, resumeStream, stop])
+        if (picked !== null) readBack(picked)
+    }, [picked, setMessages, readBack, stop])
 
     const busy = isBusy(status)
+
+    const readRevision = useRef(revision)
+    useEffect(() => {
+        if (readRevision.current === revision) return
+        readRevision.current = revision
+        void refresh()
+        // A reply streaming in the card is already the conversation as it stands.
+        if (!busy && !loading && session.current?.id) readBack(session.current.id)
+    }, [revision, busy, loading, refresh, readBack])
+
     const hasGeneral = chats?.some(item => item.kind === 'general') ?? false
 
     // Resolves once the hub answers the send, not once the reply is over: false when it refused it,
@@ -163,6 +188,7 @@ export function useDockChat(entryId: string) {
                 if (id) setPicked(id)
             }
             const ticket = opening.current
+            sending.current++
             const answered = new Promise<boolean>(resolve => {
                 settleSend.current = resolve
             })
@@ -196,6 +222,8 @@ export function useDockChat(entryId: string) {
         // Nothing goes out before the conversation it would land in is known.
         busy: busy || loading || chats === null,
         notice,
+        // What the last turn stopped on, unless the conversation no longer waits on it.
+        pending: dockPendingRequest(messages, busy || loading, shown?.status ?? null),
         send,
         pick,
     }
