@@ -28,8 +28,8 @@ export const customProbeInputSchema = z.object({
 })
 export type CustomProbeInput = z.infer<typeof customProbeInputSchema>
 
-// `baseUrl` is the address that answered, which is not always the one typed: `localhost` seen from
-// an engine in a container is the container itself, so the probe also tries the Docker host.
+// `baseUrl` is the address that answered, which is not always the one typed: the probe also tries the
+// Docker host for `localhost`, `https` for an `http` address, and `/v1` when it was left out.
 export const customProbeProblemSchema = z.enum(['unreachable', 'unauthorized', 'not_listed', 'model_refused'])
 export type CustomProbeProblem = z.infer<typeof customProbeProblemSchema>
 
@@ -40,3 +40,8 @@ export const customProbeResultSchema = z.object({
     detail: z.string().nullable(),
 })
 export type CustomProbeResult = z.infer<typeof customProbeResultSchema>
+
+// The HTTP status a probe's refusal starts with (`403 Forbidden`), which the messages repeat.
+export function probeRefusalStatus(detail: string | null): string {
+    return /^\d{3}/.exec(detail ?? '')?.[0] ?? '403'
+}

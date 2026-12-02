@@ -191,6 +191,7 @@
     "customUnreachableCloud": "לא ניתן להגיע אל {host}. זו צריכה להיות כתובת ציבורית שעונה.",
     "customUnreachableLocal": "לא ניתן להגיע אל {host}. צריך לבדוק שהשרת פועל ונגיש מהמנוע.",
     "customUnauthorized": "השרת דחה את המפתח הזה. צריך לבדוק שהוא הועתק במלואו.",
+    "customForbiddenNoKey": "השרת דחה את הבקשה בלי מפתח ({status}). מאחורי מנהרה, Ollama צריך את --http-host-header localhost:11434 במנהרה, או להדביק את המפתח שהשרת מצפה לו.",
     "customNotListed": "השרת הזה לא מציג את המודלים שלו. צריך להקליד את המזהה של המודל להרצה.",
     "customModelRefused": "השרת דחה את {model}: {detail}",
     "customModelRefusedPlain": "השרת דחה את {model}.",

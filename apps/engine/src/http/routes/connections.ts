@@ -15,7 +15,7 @@ import { refreshOpencodePlanLimits, refreshStaleOpencodePlanLimits } from '../..
 import { refreshGrokPlanLimits, refreshStaleGrokPlanLimits } from '../../connections/grok-plan-limits.js'
 import { refreshGrokModels, refreshStaleGrokModels } from '../../connections/grok-models.js'
 import { awaitPendingPlanLimits } from '../../connections/plan-limits-pending.js'
-import { probeCustomEndpoint, refreshCustomCatalog, refreshStaleCustomCatalogs } from '../../connections/custom-catalog.js'
+import { probeConnectionBaseUrl, probeCustomEndpoint, refreshCustomCatalog, refreshStaleCustomCatalogs, trimBaseUrl } from '../../connections/custom-catalog.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { sendNotification } from '../../runtime/notify.js'
 import { logger } from '../../lib/logger.js'
@@ -103,6 +103,13 @@ connectionRoutes.patch('/:id', async c => {
     const id = c.req.param('id')
     if (!connectionExists(id)) return c.json({ error: 'connection not found' }, 404)
     const patch = updateConnectionSchema.parse(await c.req.json())
+    const current = await getConnection(id)
+    if (current.config.provider === 'custom' && patch.baseUrl && trimBaseUrl(patch.baseUrl) !== trimBaseUrl(current.config.baseUrl ?? '')) {
+        const { probe, model, keyGiven } = await probeConnectionBaseUrl(current, patch.baseUrl)
+        if (probe.problem) return c.json({ error: 'custom endpoint did not answer', probe, model, keyGiven }, 422)
+        // The form that answered is the one kept (`https`, `/v1`).
+        patch.baseUrl = probe.baseUrl
+    }
     const connection = await patchConnection(id, patch)
     if (patch.baseUrl !== undefined) await refreshCustomCatalog(connection)
     // Switching off the model the box default names would leave every agent that picked nothing

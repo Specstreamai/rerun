@@ -472,6 +472,15 @@ while every run fails.
 wire format, different host); empty falls back to `https://openrouter.ai/api/v1`. `extraModels`
 lists model ids beyond the UI's curated catalog, served through that same connection.
 
+On a `custom` connection, a new `baseUrl` is probed first (`POST /connections/probe`), with the key
+the connection holds and, for a server that does not list its models, its first model. The address
+that answered is the one saved. When none does, nothing is written and the answer is `422` with what
+the probe found:
+
+```json
+{ "error": "custom endpoint did not answer", "probe": { "baseUrl": "https://ollama.example.com/api", "models": [], "problem": "model_refused", "detail": "404 404 page not found" }, "model": "qwen3:4b", "keyGiven": false }
+```
+
 ```json
 { "name": "Team plan", "models": ["sonnet"], "baseUrl": "https://router.example.com/v1", "extraModels": ["acme/router-large"] }
 ```
@@ -570,8 +579,11 @@ install the server sits on the owner's machine or network, which only the engine
 ```
 
 Without `model` it reads `GET /models`; with one it also asks that model for one token, for a
-server that does not list its models. A loopback address that does not answer is tried again as
-`host.docker.internal`, and `baseUrl` in the answer is the address that answered.
+server that does not list its models. Redirects are never followed. When the address as typed does
+not answer for real, its near forms on the same host are tried: `host.docker.internal` for a
+loopback address, `https` for a public `http` address (a tunnel that redirects to `https`), and
+`/v1` added when the path lacks it. `baseUrl` in the answer is the address that answered; when none
+did, the answer is what the address as typed said.
 
 ```json
 { "baseUrl": "http://host.docker.internal:11434/v1", "models": [{ "id": "qwen3:4b", "contextWindow": null }], "problem": null, "detail": null }

@@ -60,13 +60,15 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
     const isCustom = connection.provider === 'custom'
     const catalog = catalogFor(connection.provider)
 
-    const patch = useCallback(
+    const saveProblem = useCallback(
         async (next: UpdateBoxConnectionInput) => {
             const result = await onUpdate(connection.id, next)
-            setError(result.success ? null : errorText(result, t('errors.saveFailed')))
+            return result.success ? null : errorText(result, t('errors.saveFailed'))
         },
         [connection.id, onUpdate, t, errorText]
     )
+
+    const patch = useCallback(async (next: UpdateBoxConnectionInput) => setError(await saveProblem(next)), [saveProblem])
 
     const applyKeys = useCallback(
         async (keys: Record<string, string>) => {
@@ -113,7 +115,7 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 {isOpenRouter && <BaseUrlField baseUrl={connection.baseUrl ?? ''} onCommit={value => void patch({ baseUrl: value })} />}
                 {isOpenRouter && connection.connected && <CustomModelList models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={catalog.models.map(m => m.id)} />}
                 {isCustom && <CustomModelList hint={t.rich('customModels.serverHint', { mono: chunks => <span className="font-mono">{chunks}</span> })} placeholder={t('customModels.idPlaceholder')} models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={[...connection.models, ...(connection.discoveredModels ?? []).map(m => m.id)]} />}
-                {isCustom && <CustomEndpointSettings key={connection.id} connection={connection} onPatch={next => void patch(next)} />}
+                {isCustom && <CustomEndpointSettings key={connection.id} connection={connection} onPatch={next => void patch(next)} onBaseUrl={baseUrl => saveProblem({ baseUrl })} />}
                 </fieldset>
             </PanelScroller>
             {connection.id !== RERUN_CONNECTION_ID && (

@@ -191,6 +191,7 @@
     "customUnreachableCloud": "Nu s-a putut ajunge la {host}. Trebuie să fie o adresă publică ce răspunde.",
     "customUnreachableLocal": "Nu s-a putut ajunge la {host}. Verificați că serverul rulează și că engine-ul îl poate accesa.",
     "customUnauthorized": "Serverul a refuzat această cheie. Verificați că a fost copiată în întregime.",
+    "customForbiddenNoKey": "Serverul a respins cererea fără cheie ({status}). În spatele unui tunel, Ollama are nevoie de --http-host-header localhost:11434 pe tunel, sau lipiți cheia pe care o așteaptă serverul.",
     "customNotListed": "Acest server nu își listează modelele. Introduceți id-ul celui de rulat.",
     "customModelRefused": "Serverul a refuzat {model}: {detail}",
     "customModelRefusedPlain": "Serverul a refuzat {model}.",

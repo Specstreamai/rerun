@@ -58,7 +58,7 @@ Under **Your API keys**, pick **Custom endpoint** to run coworkers on a model yo
 
 A reasoning model's thinking, such as DeepSeek's or Mistral Large's (`mistral-large-latest`), shows in the chat as the coworker's reasoning, apart from its answer.
 
-The engine is the one that calls the server, so the address has to work from the engine, not from your browser. With the Docker Compose setup, `localhost` inside the engine container is the container itself: Rerun tries `host.docker.internal` for you when `localhost` does not answer, and the address that worked is the one saved.
+The engine is the one that calls the server, so the address has to work from the engine, not from your browser. With the Docker Compose setup, `localhost` inside the engine container is the container itself: Rerun tries `host.docker.internal` for you when `localhost` does not answer. It also tries `https` for an `http` address and adds `/v1` when you left it out, and the address that worked is the one saved. A new address typed in the connection later goes through the same check, and is only kept once the server answers there.
 
 <Warning>
   Ollama keeps a 4k-token context by default, and a coworker's instructions and tools alone take about 28k. Start Ollama with `OLLAMA_CONTEXT_LENGTH=32768` (or more) or the model reads a cut prompt without saying so. On Linux, also set `OLLAMA_HOST=0.0.0.0` so the engine's container can reach it.
@@ -72,7 +72,7 @@ In the connection, under **Endpoint**:
 
 Small models are uneven at calling tools, which every coworker does all the time. A model of 30B parameters or more, or a hosted one, gives far better results than a 4B one.
 
-On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach your computer. Expose a local server through a tunnel (Cloudflare Tunnel, ngrok) to use it there.
+On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach your computer. Expose a local server through a tunnel to use it there, as in [Your own Ollama](/agents/configure#your-own-ollama).
 
 ## Your Claude, ChatGPT or Grok plan
 

@@ -47,7 +47,7 @@ describe('AI providers for a member', () => {
         const connection = AI_CONNECTIONS_FULL.connections.find(candidate => candidate.id === 'cnx-openrouter')!
         const onRemove = jest.fn()
         const onRename = jest.fn()
-        await render(<ConnectionDetail connection={connection} view={AI_CONNECTIONS_FULL} error={null} onBack={() => {}} onRename={onRename} onModels={() => {}} onBaseUrl={() => {}} onExtraModels={() => {}} onSignInAgain={() => {}} replacement={{ key: '', onKey: () => {}, busy: false, error: null, onSave: () => {} }} onRemove={onRemove} readOnlyReason={AI_PROVIDERS_ADMIN_ONLY} />)
+        await render(<ConnectionDetail connection={connection} view={AI_CONNECTIONS_FULL} error={null} onBack={() => {}} onRename={onRename} onModels={() => {}} onBaseUrl={async () => {}} onExtraModels={() => {}} onSignInAgain={() => {}} replacement={{ key: '', onKey: () => {}, busy: false, error: null, onSave: () => {} }} onRemove={onRemove} readOnlyReason={AI_PROVIDERS_ADMIN_ONLY} />)
         expect(screen.getByText(ADMIN_ONLY_TEXT)).toBeTruthy()
         await fireEvent.press(screen.getByText(`Remove ${connection.name}`))
         expect(onRemove).not.toHaveBeenCalled()

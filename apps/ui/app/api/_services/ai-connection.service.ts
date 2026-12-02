@@ -35,6 +35,7 @@ import {
 import { type ClaudeOAuthStart, buildClaudeAuthorize, exchangeClaudeCode } from '@/lib/engine/claude-oauth'
 import {
     EngineRequestError,
+    engineErrorBody,
     createConnection as engineCreateConnection,
     deleteConnection as engineDeleteConnection,
     getConnectionUsage as engineGetConnectionUsage,
@@ -60,7 +61,8 @@ import { assertPublicUrl } from '@/lib/net/public-fetch'
 import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customProbeResultSchema, probeRefusalStatus, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { z } from 'zod'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
 // routes. They live at the root of the engine's data dir, never under a Box: the workspace is the
@@ -232,7 +234,21 @@ export async function probeCustomEndpoint(workspaceId: number, input: CustomProb
 
 export async function updateAiConnection(workspaceId: number, id: string, patch: UpdateBoxConnectionInput): Promise<BoxConnection> {
     await assertPublicBaseUrl(patch.baseUrl)
-    return brandConnection(await enginePatchConnection(await getWorkspaceConnection(workspaceId), id, patch), await getBrand())
+    try {
+        return brandConnection(await enginePatchConnection(await getWorkspaceConnection(workspaceId), id, patch), await getBrand())
+    } catch (err) {
+        throw editedAddressRefusal(err) ?? err
+    }
+}
+
+const editedAddressRefusalSchema = z.object({ probe: customProbeResultSchema, model: z.string().optional(), keyGiven: z.boolean().default(true) })
+
+// The engine refuses an edited custom endpoint address with what its probe found there, said here
+// the way the form says it at creation.
+function editedAddressRefusal(err: unknown): ConnectionInputError | null {
+    if (!(err instanceof EngineRequestError) || err.status !== 422) return null
+    const parsed = editedAddressRefusalSchema.safeParse(engineErrorBody(err))
+    return parsed.success ? probeRefusal(parsed.data.probe, parsed.data.model, parsed.data.keyGiven) : null
 }
 
 export async function updateAiConnectionKeys(workspaceId: number, id: string, body: { set?: Record<string, string>; remove?: string[] }, origin: SignInOrigin = {}): Promise<void> {
@@ -387,19 +403,19 @@ export async function addAiConnection(workspaceId: number, provider: AddableProv
 // provider). `model` is the one typed after a server that does not list its models.
 async function probedCustomEndpoint(workspaceId: number, baseUrl: string, apiKey: string | undefined, model: string | undefined): Promise<{ baseUrl: string; models: string[] }> {
     const probed = await probeCustomEndpoint(workspaceId, { baseUrl, apiKey: apiKey || undefined, model })
-    const refusal = probeRefusal(probed, model)
+    const refusal = probeRefusal(probed, model, !!apiKey)
     if (refusal) throw refusal
     return { baseUrl: probed.baseUrl, models: probed.models.slice(0, CUSTOM_MODELS_ON_AT_CONNECT).map(entry => entry.id) }
 }
 
-function probeRefusal(probed: CustomProbeResult, model: string | undefined): ConnectionInputError | null {
+function probeRefusal(probed: CustomProbeResult, model: string | undefined, keyGiven: boolean): ConnectionInputError | null {
     switch (probed.problem) {
         case null:
             return null
         case 'unreachable':
             return new ConnectionInputError(RERUN_CLOUD ? 'customUnreachableCloud' : 'customUnreachableLocal', { host: hostOf(probed.baseUrl) })
         case 'unauthorized':
-            return new ConnectionInputError('customUnauthorized')
+            return keyGiven ? new ConnectionInputError('customUnauthorized') : new ConnectionInputError('customForbiddenNoKey', { status: probeRefusalStatus(probed.detail) })
         case 'not_listed':
             return new ConnectionInputError('customNotListed')
         case 'model_refused':

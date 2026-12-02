@@ -191,6 +191,7 @@
     "customUnreachableCloud": "Impossible de joindre {host}. Il faut une adresse publique qui répond.",
     "customUnreachableLocal": "Impossible de joindre {host}. Vérifiez que le serveur tourne et que l’engine peut le joindre.",
     "customUnauthorized": "Le serveur a refusé cette clé. Vérifiez qu’elle a été copiée en entier.",
+    "customForbiddenNoKey": "Le serveur a refusé la requête sans clé ({status}). Derrière un tunnel, Ollama a besoin de --http-host-header localhost:11434 sur le tunnel, ou collez la clé que le serveur attend.",
     "customNotListed": "Ce serveur ne liste pas ses modèles. Saisissez l’identifiant de celui à utiliser.",
     "customModelRefused": "Le serveur a refusé {model} : {detail}",
     "customModelRefusedPlain": "Le serveur a refusé {model}.",

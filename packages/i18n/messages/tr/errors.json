@@ -191,6 +191,7 @@
     "customUnreachableCloud": "{host} adresine ulaşılamadı. Yanıt veren herkese açık bir adres olmalı.",
     "customUnreachableLocal": "{host} adresine ulaşılamadı. Sunucunun çalıştığını ve motordan erişilebilir olduğunu kontrol edin.",
     "customUnauthorized": "Sunucu bu anahtarı reddetti. Tamamen kopyalandığını kontrol edin.",
+    "customForbiddenNoKey": "Sunucu anahtarsız isteği reddetti ({status}). Bir tünelin arkasında Ollama, tünelde --http-host-header localhost:11434 ister; ya da sunucunun beklediği anahtarı yapıştırın.",
     "customNotListed": "Bu sunucu modellerini listelemiyor. Çalıştırılacak modelin kimliğini yazın.",
     "customModelRefused": "Sunucu {model} modelini reddetti: {detail}",
     "customModelRefusedPlain": "Sunucu {model} modelini reddetti.",

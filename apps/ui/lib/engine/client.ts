@@ -233,17 +233,22 @@ async function fetchEngine(url: string, init: RequestInit): Promise<Response> {
     }
 }
 
-// The `{ error }` an engine answers a refusal it can explain with, out of the message `request` throws.
-export function engineRefusal(err: unknown): string | null {
+// The JSON body an engine answered a refusal with, out of the message `request` throws.
+export function engineErrorBody(err: unknown): unknown {
     const message = err instanceof Error ? err.message : ''
     const body = /failed: \d+ (\{[\s\S]*\})$/.exec(message)?.[1]
     if (!body) return null
     try {
-        const parsed = JSON.parse(body) as { error?: unknown }
-        return typeof parsed.error === 'string' && parsed.error ? parsed.error : null
+        return JSON.parse(body) as unknown
     } catch {
         return null
     }
+}
+
+// The `{ error }` an engine answers a refusal it can explain with.
+export function engineRefusal(err: unknown): string | null {
+    const parsed = engineErrorBody(err) as { error?: unknown } | null
+    return typeof parsed?.error === 'string' && parsed.error ? parsed.error : null
 }
 
 export async function request<T>(conn: EngineConnection, path: string, init: RequestInit, parse: (data: unknown) => T): Promise<T> {
@@ -290,8 +295,10 @@ export async function createConnection(conn: EngineConnection, params: CreateBox
     return request(conn, '/connections', { method: 'POST', body: JSON.stringify(params), signal: AbortSignal.timeout(CONNECTION_WRITE_TIMEOUT_MS) }, d => boxConnectionSchema.parse(d))
 }
 
+// A new address on a custom endpoint is probed by the engine before it is kept.
 export async function patchConnection(conn: EngineConnection, id: string, patch: UpdateBoxConnectionInput): Promise<BoxConnection> {
-    return request(conn, `/connections/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch), signal: AbortSignal.timeout(CONNECTION_WRITE_TIMEOUT_MS) }, d => boxConnectionSchema.parse(d))
+    const timeout = patch.baseUrl ? PROBE_TIMEOUT_MS : CONNECTION_WRITE_TIMEOUT_MS
+    return request(conn, `/connections/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch), signal: AbortSignal.timeout(timeout) }, d => boxConnectionSchema.parse(d))
 }
 
 // The probe tries the address as typed and, for a loopback one, the Docker host after it; asking a

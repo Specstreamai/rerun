@@ -191,6 +191,7 @@
     "customUnreachableCloud": "无法连接到 {host}。它必须是一个可以响应的公网地址。",
     "customUnreachableLocal": "无法连接到 {host}。请检查服务器是否正在运行，且引擎可以访问。",
     "customUnauthorized": "服务器拒绝了此密钥。请检查是否完整复制。",
+    "customForbiddenNoKey": "服务器拒绝了不带密钥的请求（{status}）。在隧道后面，Ollama 需要在隧道上加 --http-host-header localhost:11434，或者粘贴服务器需要的密钥。",
     "customNotListed": "此服务器未列出其模型。请输入要运行的模型 ID。",
     "customModelRefused": "服务器拒绝了 {model}：{detail}",
     "customModelRefusedPlain": "服务器拒绝了 {model}。",

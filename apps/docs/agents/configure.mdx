@@ -86,6 +86,23 @@ The setting exists for every Claude model except Haiku 4.5, through a subscripti
   Connecting your own subscription or API key needs an active plan or a running trial. The picker offers **Start free trial** or **Subscribe** until then.
 </Note>
 
+### Your own Ollama
+
+A model running in Ollama on your own computer can run your coworkers through a **Custom endpoint**. On Rerun Cloud, your coworkers run on a machine of ours, which cannot reach your computer: expose Ollama through a tunnel first.
+
+1. Start Ollama with a context long enough for a coworker: its instructions and tools alone take about 28k tokens, and Ollama keeps 4k by default. Set `OLLAMA_CONTEXT_LENGTH=32768` (or more) before you start it. The **Context window** field of the connection only tells Rerun when to compact a conversation: it does not change Ollama's.
+2. Pick a model that can call tools, which a coworker does all the time. A model without them (`qwen:latest`) fails with "does not support tools". A model of 30B parameters or more gives far better results than a 4B one.
+3. Open the tunnel with Cloudflare's `cloudflared`, and give it `localhost` as the host Ollama sees, or Ollama refuses every request with a 403:
+
+   ```sh
+   cloudflared tunnel --url http://localhost:11434 --http-host-header localhost:11434
+   ```
+
+   A quick tunnel like this one gets a new address each time it starts, and the connection stops answering with "Could not reach" until you type the new one. A named tunnel on your own domain keeps its address.
+4. In **AI providers**, click **Add API key**, pick **Custom endpoint** and paste the tunnel's address followed by `/v1` (`https://your-tunnel.trycloudflare.com/v1`). Leave the key empty and click **Connect**. If you typed `http` or left out `/v1`, Rerun finds the address that answers and saves that one.
+
+Your computer has to stay on, with Ollama and the tunnel running, for your coworkers to work on it.
+
 ### The AI providers dialog
 
 Open the workspace menu and click **AI providers**. Only an admin can change it. The dialog lists:

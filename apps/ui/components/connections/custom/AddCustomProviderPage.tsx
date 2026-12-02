@@ -68,7 +68,7 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
                 setNeedsPlan(probed.reason === 'no_plan')
                 return setError(errorText(probed))
             }
-            const problem = probeProblemMessage(t, probed.result, model, RERUN_CLOUD)
+            const problem = probeProblemMessage(t, probed.result, model, RERUN_CLOUD, !!key)
             if (probed.result.problem === 'not_listed') setAsksModel(true)
             if (problem) return setError(problem)
 

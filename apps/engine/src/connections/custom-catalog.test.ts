@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CUSTOM_DEFAULT_CONTEXT_WINDOW, connectionConfigSchema } from '@rerun/contracts'
 import { candidateBaseUrls, customContextWindow, customDiscoveredModels, parseModelList, probeCustomEndpoint, refreshCustomCatalog, resetCustomCatalogForTests } from './custom-catalog.js'
 import { isConnected, toSummary } from './loader.js'
@@ -66,6 +66,13 @@ describe('candidateBaseUrls', () => {
         expect(candidateBaseUrls('http://127.0.0.1:1234/v1')).toEqual(['http://127.0.0.1:1234/v1', 'http://host.docker.internal:1234/v1'])
         expect(candidateBaseUrls('https://api.groq.com/openai/v1')).toEqual(['https://api.groq.com/openai/v1'])
     })
+
+    it('also tries https for a public http address, and /v1 for an address that lacks it', () => {
+        expect(candidateBaseUrls('http://llm.example.com')).toEqual(['http://llm.example.com', 'https://llm.example.com', 'http://llm.example.com/v1', 'https://llm.example.com/v1'])
+        expect(candidateBaseUrls('http://llm.example.com/v1')).toEqual(['http://llm.example.com/v1', 'https://llm.example.com/v1'])
+        expect(candidateBaseUrls('https://llm.example.com/')).toEqual(['https://llm.example.com', 'https://llm.example.com/v1'])
+        expect(candidateBaseUrls('http://localhost:11434')).toEqual(['http://localhost:11434', 'http://host.docker.internal:11434', 'http://localhost:11434/v1', 'http://host.docker.internal:11434/v1'])
+    })
 })
 
 describe('probeCustomEndpoint', () => {
@@ -113,12 +120,68 @@ describe('probeCustomEndpoint', () => {
         expect(result.detail).toContain('not found')
     })
 
+    it('finds the models under /v1 when the address was typed without it, and keeps that address', async () => {
+        handler = (req, _body, res) => (req.url === '/v1/models' ? json(res, 200, { data: [{ id: 'qwen3.5:4b' }] }) : json(res, 404, {}))
+        const origin = baseUrl.replace(/\/v1$/, '')
+
+        const result = await probeCustomEndpoint({ baseUrl: origin })
+
+        expect(result).toEqual({ baseUrl, models: [{ id: 'qwen3.5:4b', contextWindow: null }], problem: null, detail: null })
+    })
+
+    it('tries a typed model under /v1 when the address was typed without it', async () => {
+        handler = (req, _body, res) => (req.url === '/v1/chat/completions' ? json(res, 200, { choices: [{ message: { content: 'ok' } }] }) : json(res, 404, {}))
+        const origin = baseUrl.replace(/\/v1$/, '')
+
+        const result = await probeCustomEndpoint({ baseUrl: origin, model: 'my-finetune' })
+
+        expect(result).toMatchObject({ baseUrl, problem: null, models: [{ id: 'my-finetune', contextWindow: null }] })
+    })
+
+    it('reports what the typed address answered when no other form of it does better', async () => {
+        handler = (_req, _body, res) => json(res, 404, {})
+        const origin = baseUrl.replace(/\/v1$/, '')
+
+        expect(await probeCustomEndpoint({ baseUrl: origin })).toMatchObject({ baseUrl: origin, problem: 'not_listed' })
+    })
+
     it('calls a closed port unreachable and names why', async () => {
         await new Promise<void>(done => server.close(() => done()))
         const result = await probeCustomEndpoint({ baseUrl })
         expect(result).toMatchObject({ baseUrl, models: [], problem: 'unreachable', detail: 'ECONNREFUSED' })
         server = createServer()
         await new Promise<void>(done => server.listen(0, '127.0.0.1', done))
+    })
+})
+
+describe('probeCustomEndpoint on a host that does not answer every form', () => {
+    const failing = (code: string) => Object.assign(new TypeError('fetch failed'), { cause: { code } })
+
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    it('still tries https when http only timed out', async () => {
+        const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
+            const url = String(input)
+            if (url.startsWith('http://')) throw failing('UND_ERR_CONNECT_TIMEOUT')
+            if (url === 'https://llm.example.com/v1/models') return Response.json({ data: [{ id: 'qwen3:4b' }] })
+            return new Response('not found', { status: 404 })
+        })
+
+        const result = await probeCustomEndpoint({ baseUrl: 'http://llm.example.com' })
+
+        expect(result).toMatchObject({ baseUrl: 'https://llm.example.com/v1', problem: null })
+        expect(fetchMock.mock.calls.map(([input]) => String(input))).not.toContain('http://llm.example.com/v1/models')
+    })
+
+    it('tries no other form of a host that does not exist', async () => {
+        const fetchMock = vi.spyOn(globalThis, 'fetch').mockRejectedValue(failing('ENOTFOUND'))
+
+        const result = await probeCustomEndpoint({ baseUrl: 'http://gone.example.com' })
+
+        expect(result).toMatchObject({ baseUrl: 'http://gone.example.com', problem: 'unreachable', detail: 'ENOTFOUND' })
+        expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 })
 

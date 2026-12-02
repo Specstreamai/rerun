@@ -191,6 +191,7 @@
     "customUnreachableCloud": "تعذّر الوصول إلى {host}. يجب أن يكون عنوانًا عامًا يستجيب.",
     "customUnreachableLocal": "تعذّر الوصول إلى {host}. تحقق من أن الخادم يعمل ويمكن للمحرك الوصول إليه.",
     "customUnauthorized": "رفض الخادم هذا المفتاح. تحقق من نسخه بالكامل.",
+    "customForbiddenNoKey": "رفض الخادم الطلب بدون مفتاح ({status}). خلف نفق، يحتاج Ollama إلى --http-host-header localhost:11434 على النفق، أو الصق المفتاح الذي يتوقعه الخادم.",
     "customNotListed": "لا يدرج هذا الخادم نماذجه. اكتب معرّف النموذج المراد تشغيله.",
     "customModelRefused": "رفض الخادم {model}: {detail}",
     "customModelRefusedPlain": "رفض الخادم {model}.",

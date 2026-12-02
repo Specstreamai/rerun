@@ -27,6 +27,13 @@ describe('probeProblemMessage', () => {
         expect(probeProblemMessage(t, result('model_refused', '404 model "x" not found'), 'x', false)).toBe('The server refused x: 404 model "x" not found')
         expect(probeProblemMessage(t, result(null), undefined, false)).toBeNull()
     })
+
+    it('points at the tunnel, not at a key, when a server refuses a request that carried none', () => {
+        expect(probeProblemMessage(t, result('unauthorized', '403'), undefined, true, false)).toBe(
+            'The server refused the request without a key (403). Behind a tunnel, Ollama needs --http-host-header localhost:11434 on the tunnel, or paste the key the server expects.'
+        )
+        expect(probeProblemMessage(t, result('unauthorized', '401 Invalid API key'), undefined, true, true)).toBe('The server turned this key down. Check it was copied in full.')
+    })
 })
 
 describe('isHttpUrl', () => {

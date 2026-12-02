@@ -65,7 +65,7 @@ function DetailLab({ id, state, readOnlyReason }: { id?: string; state?: string;
             { text: 'Remove', style: 'destructive' },
         ])
     const rename = () => Alert.prompt('Rename', undefined, noop, 'plain-text', connection.name)
-    return <ConnectionDetail connection={connection} view={view} error={null} onBack={back} onRename={rename} onModels={noop} onBaseUrl={noop} onExtraModels={noop} onSignInAgain={noop} replacement={{ key, onKey: setKey, busy: false, error: null, onSave: noop }} onRemove={remove} readOnlyReason={readOnlyReason} />
+    return <ConnectionDetail connection={connection} view={view} error={null} onBack={back} onRename={rename} onModels={noop} onBaseUrl={async () => {}} onExtraModels={noop} onSignInAgain={noop} replacement={{ key, onKey: setKey, busy: false, error: null, onSave: noop }} onRemove={remove} readOnlyReason={readOnlyReason} />
 }
 
 const CLAUDE_MODELS: AgentModels = {

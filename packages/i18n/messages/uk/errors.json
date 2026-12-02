@@ -191,6 +191,7 @@
     "customUnreachableCloud": "Не вдалося зʼєднатися з {host}. Це має бути публічна адреса, яка відповідає.",
     "customUnreachableLocal": "Не вдалося зʼєднатися з {host}. Перевірте, що сервер працює і engine може до нього достукатися.",
     "customUnauthorized": "Сервер відхилив цей ключ. Перевірте, що його скопійовано повністю.",
+    "customForbiddenNoKey": "Сервер відхилив запит без ключа ({status}). За тунелем Ollama потребує --http-host-header localhost:11434 на тунелі, або вставте ключ, який очікує сервер.",
     "customNotListed": "Цей сервер не показує список своїх моделей. Введіть id моделі, яку слід запускати.",
     "customModelRefused": "Сервер відхилив {model}: {detail}",
     "customModelRefusedPlain": "Сервер відхилив {model}.",

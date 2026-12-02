@@ -14,6 +14,8 @@ import { useState } from 'react'
 type CustomEndpointSettingsProps = {
     connection: BoxConnection
     onPatch: (patch: UpdateBoxConnectionInput) => void
+    // Resolves with what went wrong, null once the machine kept the address.
+    onBaseUrl: (baseUrl: string) => Promise<string | null>
 }
 
 function parseWindow(value: string): number | null | undefined {
@@ -24,16 +26,35 @@ function parseWindow(value: string): number | null | undefined {
 }
 
 // What the server does not say about itself. Each field saves on blur, like the rest of the detail;
-// a value that could not be valid yet is an edit in progress, not something to send.
-export function CustomEndpointSettings({ connection, onPatch }: CustomEndpointSettingsProps) {
+// a value that could not be valid yet is an edit in progress, not something to send. A new address
+// is asked to the server first: what it refuses stays in the field with the reason under it, and the
+// form the machine kept (`https`, `/v1`) replaces what was typed.
+export function CustomEndpointSettings({ connection, onPatch, onBaseUrl }: CustomEndpointSettingsProps) {
     const t = useTranslations('connections.custom')
     const locale = useLocale()
-    const [baseUrl, setBaseUrl] = useState(connection.baseUrl ?? '')
+    const storedBaseUrl = connection.baseUrl ?? ''
+    const [baseUrl, setBaseUrl] = useState(storedBaseUrl)
+    // The stored address the field last took on; null makes it take the stored one again, for an
+    // address typed that the machine saved in the form it already had.
+    const [shownStoredBaseUrl, setShownStoredBaseUrl] = useState<string | null>(storedBaseUrl)
+    const [checking, setChecking] = useState(false)
+    const [baseUrlError, setBaseUrlError] = useState<string | null>(null)
     const [contextWindow, setContextWindow] = useState(connection.contextWindow ? String(connection.contextWindow) : '')
 
-    const commitBaseUrl = () => {
+    if (shownStoredBaseUrl !== storedBaseUrl) {
+        setShownStoredBaseUrl(storedBaseUrl)
+        setBaseUrl(storedBaseUrl)
+    }
+
+    const commitBaseUrl = async () => {
         const next = baseUrl.trim()
-        if (isHttpUrl(next) && next !== connection.baseUrl) onPatch({ baseUrl: next })
+        if (next === storedBaseUrl) setBaseUrlError(null)
+        if (!isHttpUrl(next) || next === storedBaseUrl) return
+        setChecking(true)
+        const problem = await onBaseUrl(next)
+        setBaseUrlError(problem)
+        if (!problem) setShownStoredBaseUrl(null)
+        setChecking(false)
     }
 
     const commitWindow = () => {
@@ -44,7 +65,23 @@ export function CustomEndpointSettings({ connection, onPatch }: CustomEndpointSe
     return (
         <DetailBlock title={t('endpoint')}>
             <div className="space-y-3">
-                <Input id={`custom-base-url-${connection.id}`} hideRequired label={t('baseUrl')} value={baseUrl} onChange={e => setBaseUrl(e.target.value)} onBlur={commitBaseUrl} inputMode="url" spellCheck={false} className="h-8 font-mono text-xs" />
+                <div className="space-y-1.5">
+                    <Input
+                        id={`custom-base-url-${connection.id}`}
+                        hideRequired
+                        label={t('baseUrl')}
+                        value={baseUrl}
+                        onChange={e => setBaseUrl(e.target.value)}
+                        onBlur={() => void commitBaseUrl()}
+                        readOnly={checking}
+                        aria-invalid={!!baseUrlError && !checking}
+                        helperText={checking ? t('checkingAddress') : undefined}
+                        inputMode="url"
+                        spellCheck={false}
+                        className="h-8 font-mono text-xs"
+                    />
+                    {baseUrlError && !checking && <p className="text-[11px] break-words text-destructive">{baseUrlError}</p>}
+                </div>
                 <Input
                     id={`custom-context-${connection.id}`}
                     optional

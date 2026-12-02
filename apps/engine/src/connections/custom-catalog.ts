@@ -85,45 +85,88 @@ function networkDetail(err: unknown): string {
 }
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '0.0.0.0'])
+const NO_SUCH_HOST = new Set(['ENOTFOUND', 'EAI_AGAIN', 'EHOSTUNREACH', 'ENETUNREACH'])
+// A timeout only says that one port stays silent: a host that drops `http` may still serve `https`.
+const SILENT_PORT = new Set(['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'timed out'])
 
-// `localhost` seen from an engine in a container is the container itself, and Ollama or LM Studio
-// listen on the machine around it. Docker names that machine `host.docker.internal`.
-export function candidateBaseUrls(baseUrl: string): string[] {
-    const trimmed = trimBaseUrl(baseUrl)
-    const url = new URL(trimmed)
-    if (!LOOPBACK_HOSTS.has(url.hostname)) return [trimmed]
-    url.hostname = 'host.docker.internal'
-    return [trimmed, trimBaseUrl(url.toString())]
+function withUrl(baseUrl: string, change: (url: URL) => void): string {
+    const url = new URL(baseUrl)
+    change(url)
+    return trimBaseUrl(url.toString())
 }
 
-// The address the connection should store is the first one that answered at all: an endpoint that
-// turned the key away is reachable, and saying so beats calling it unreachable.
+// What people type is often a little off from where the server answers, and the probe never follows
+// a redirect (the hub vetted the typed host only), so the near forms of the same address are tried:
+// `localhost` seen from an engine in a container is the container itself, and Docker names the
+// machine around it `host.docker.internal`; a tunnel or a proxy redirects `http` to `https`, which
+// the probe would call unreachable; Ollama, LM Studio and vLLM serve the OpenAI routes under `/v1`.
+export function candidateBaseUrls(baseUrl: string): string[] {
+    const trimmed = trimBaseUrl(baseUrl)
+    const { hostname, protocol, pathname } = new URL(trimmed)
+    const hosts = LOOPBACK_HOSTS.has(hostname)
+        ? [trimmed, withUrl(trimmed, url => (url.hostname = 'host.docker.internal'))]
+        : protocol === 'http:'
+          ? [trimmed, withUrl(trimmed, url => (url.protocol = 'https:'))]
+          : [trimmed]
+    if (pathname.replace(/\/+$/, '').endsWith('/v1')) return hosts
+    return [...hosts, ...hosts.map(candidate => `${candidate}/v1`)]
+}
+
+type Outcome = CustomProbeResult & { settled: boolean }
+
+async function probeOne(baseUrl: string, apiKey: string | undefined, model: string | undefined): Promise<Outcome> {
+    const listed = await listModels(baseUrl, apiKey)
+    if (listed.status === 'unreachable') return { baseUrl, models: [], problem: 'unreachable', detail: listed.detail, settled: false }
+    if (listed.status === 'unauthorized') return { baseUrl, models: [], problem: 'unauthorized', detail: listed.detail, settled: true }
+    if (!model) return listed.status === 'ok' ? { baseUrl, models: listed.models, problem: null, detail: null, settled: true } : { baseUrl, models: [], problem: 'not_listed', detail: listed.detail, settled: false }
+
+    const listedModels = listed.status === 'ok' ? listed.models : []
+    const chat = await askOneToken(baseUrl, apiKey, model)
+    if (chat.status === 'ok') {
+        const typed = listedModels.find(entry => entry.id === model) ?? { id: model, contextWindow: null }
+        return { baseUrl, models: [typed, ...listedModels.filter(entry => entry.id !== model)], problem: null, detail: null, settled: true }
+    }
+    if (chat.status === 'unreachable') return { baseUrl, models: [], problem: 'unreachable', detail: chat.detail, settled: true }
+    // A server that listed its models was found: its refusal of the model is the answer.
+    return { baseUrl, models: listedModels, problem: chat.status, detail: chat.detail, settled: listed.status === 'ok' || chat.status === 'unauthorized' }
+}
+
+// The address the connection should store is the first one that answered for real. When none does,
+// what the typed address answered is said, unless it did not answer at all: an endpoint that turned
+// the key away is reachable, and saying so beats calling it unreachable.
 export async function probeCustomEndpoint(input: CustomProbeInput): Promise<CustomProbeResult> {
     const apiKey = input.apiKey || undefined
+    const typed = trimBaseUrl(input.baseUrl)
+    const dead = new Set<string>()
+    let answered: CustomProbeResult | null = null
     let unreachable: CustomProbeResult | null = null
     for (const baseUrl of candidateBaseUrls(input.baseUrl)) {
-        const listed = await listModels(baseUrl, apiKey)
-        if (listed.status === 'unreachable') {
-            unreachable ??= { baseUrl: trimBaseUrl(input.baseUrl), models: [], problem: 'unreachable', detail: listed.detail }
-            continue
-        }
-        if (listed.status === 'unauthorized') return { baseUrl, models: [], problem: 'unauthorized', detail: listed.detail }
-        if (!input.model) return listed.status === 'ok' ? { baseUrl, models: listed.models, problem: null, detail: null } : { baseUrl, models: [], problem: 'not_listed', detail: listed.detail }
-
-        const listedModels = listed.status === 'ok' ? listed.models : []
-        const chat = await askOneToken(baseUrl, apiKey, input.model)
-        if (chat.status === 'ok') {
-            const typed = listedModels.find(model => model.id === input.model) ?? { id: input.model, contextWindow: null }
-            return { baseUrl, models: [typed, ...listedModels.filter(model => model.id !== input.model)], problem: null, detail: null }
-        }
-        if (chat.status === 'unreachable') return { baseUrl, models: [], problem: 'unreachable', detail: chat.detail }
-        return { baseUrl, models: listedModels, problem: chat.status, detail: chat.detail }
+        const { hostname, origin } = new URL(baseUrl)
+        if (dead.has(hostname) || dead.has(origin)) continue
+        const { settled, ...outcome } = await probeOne(baseUrl, apiKey, input.model)
+        if (settled) return outcome
+        if (outcome.problem === 'unreachable') {
+            if (NO_SUCH_HOST.has(outcome.detail ?? '')) dead.add(hostname)
+            else if (SILENT_PORT.has(outcome.detail ?? '')) dead.add(origin)
+            unreachable ??= { ...outcome, baseUrl: typed }
+        } else answered ??= outcome
     }
-    return unreachable ?? { baseUrl: trimBaseUrl(input.baseUrl), models: [], problem: 'unreachable', detail: null }
+    return answered ?? unreachable ?? { baseUrl: typed, models: [], problem: 'unreachable', detail: null }
 }
 
 function connectionKey(connection: LoadedConnection): string | undefined {
     return connection.env[CONNECTION_TOKEN_KEY.custom] || undefined
+}
+
+// An address edited after the connection exists is asked the same as at creation, with the key the
+// connection already holds, before anything is written: kept unchecked, every run would fail on it.
+export async function probeConnectionBaseUrl(connection: LoadedConnection, baseUrl: string): Promise<{ probe: CustomProbeResult; model?: string; keyGiven: boolean }> {
+    const apiKey = connectionKey(connection)
+    const keyGiven = !!apiKey
+    const probe = await probeCustomEndpoint({ baseUrl, apiKey })
+    const model = connection.config.models[0] ?? connection.config.extraModels[0]
+    if (probe.problem !== 'not_listed' || !model) return { probe, keyGiven }
+    return { probe: await probeCustomEndpoint({ baseUrl, apiKey, model }), model, keyGiven }
 }
 
 // A connection whose endpoint stopped answering keeps its last reading: its models still run the

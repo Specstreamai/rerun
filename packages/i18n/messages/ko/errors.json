@@ -191,6 +191,7 @@
     "customUnreachableCloud": "{host}에 연결할 수 없어요. 응답하는 공개 주소여야 해요.",
     "customUnreachableLocal": "{host}에 연결할 수 없어요. 서버가 실행 중이고 엔진에서 접근할 수 있는지 확인하세요.",
     "customUnauthorized": "서버가 이 키를 거부했어요. 키를 빠짐없이 복사했는지 확인하세요.",
+    "customForbiddenNoKey": "서버가 키 없는 요청을 거부했어요 ({status}). 터널 뒤에서는 Ollama 터널에 --http-host-header localhost:11434가 필요해요. 아니면 서버가 기대하는 키를 붙여 넣으세요.",
     "customNotListed": "이 서버는 모델 목록을 제공하지 않아요. 실행할 모델의 ID를 입력하세요.",
     "customModelRefused": "서버가 거부한 모델: {model}. {detail}",
     "customModelRefusedPlain": "서버가 거부한 모델: {model}",

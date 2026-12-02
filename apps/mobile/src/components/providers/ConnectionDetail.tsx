@@ -25,7 +25,8 @@ type ConnectionDetailProps = {
     onBack: () => void
     onRename: () => void
     onModels: (models: string[]) => void
-    onBaseUrl: (baseUrl: string) => void
+    // The machine checks the address first and may keep another form of it (`https`, `/v1`).
+    onBaseUrl: (baseUrl: string) => Promise<void>
     onExtraModels: (extraModels: string[]) => void
     onSignInAgain: () => void
     replacement: { key: string; onKey: (key: string) => void; busy: boolean; error: string | null; onSave: () => void }
@@ -69,7 +70,7 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
 
             <Models connection={connection} defaultModel={view.default.connectionId === connection.id ? view.default.model : null} readOnly={readOnly} onModels={onModels} />
 
-            {(isOpenRouter || isCustom) && <BaseUrl baseUrl={connection.baseUrl} custom={isCustom} readOnly={readOnly} onCommit={onBaseUrl} />}
+            {(isOpenRouter || isCustom) && <BaseUrl key={connection.baseUrl} baseUrl={connection.baseUrl} custom={isCustom} readOnly={readOnly} onCommit={onBaseUrl} />}
             {((isOpenRouter && connection.credentialOnFile) || isCustom) && <CustomModels connection={connection} readOnly={readOnly} onChange={onExtraModels} />}
 
             {!isRerun && <Button label={t('removeButton', { name: connection.name })} symbol="trash" variant="destructive" disabled={readOnly} onPress={onRemove} />}
@@ -217,16 +218,22 @@ function Models({ connection, defaultModel, readOnly, onModels }: { connection: 
 }
 
 // `custom`: the address of an OpenAI-compatible server, the only one it has; OpenRouter's is optional.
-function BaseUrl({ baseUrl, custom, readOnly, onCommit }: { baseUrl: string; custom: boolean; readOnly: boolean; onCommit: (baseUrl: string) => void }) {
+function BaseUrl({ baseUrl, custom, readOnly, onCommit }: { baseUrl: string; custom: boolean; readOnly: boolean; onCommit: (baseUrl: string) => Promise<void> }) {
     const [value, setValue] = useState(baseUrl)
+    const [saving, setSaving] = useState(false)
     const changed = value.trim() !== baseUrl
     const t = useTranslations('mobileProviders.baseUrl')
+    const save = async () => {
+        setSaving(true)
+        await onCommit(value.trim())
+        setSaving(false)
+    }
     return (
         <View style={{ gap: spacing.sm }}>
-            <TextField id="base-url" label={custom ? t('customLabel') : t('label')} help={custom ? t('customHelp') : t('help')} value={value} onChangeText={setValue} placeholder={custom ? CUSTOM_BASE_URL_PLACEHOLDER : 'https://router.example.com/api/v1'} verbatim disabled={readOnly} />
+            <TextField id="base-url" label={custom ? t('customLabel') : t('label')} help={custom ? t('customHelp') : t('help')} value={value} onChangeText={setValue} placeholder={custom ? CUSTOM_BASE_URL_PLACEHOLDER : 'https://router.example.com/api/v1'} verbatim disabled={readOnly || saving} />
             {changed && (!custom || value.trim()) && (
                 <View style={{ alignSelf: 'flex-start' }}>
-                    <Button label={t('save')} size="sm" onPress={() => onCommit(value.trim())} />
+                    <Button label={t('save')} size="sm" loading={saving} onPress={() => void save()} />
                 </View>
             )}
         </View>

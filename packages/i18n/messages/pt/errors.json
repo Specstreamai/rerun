@@ -191,6 +191,7 @@
     "customUnreachableCloud": "Não foi possível acessar {host}. Precisa ser um endereço público que responda.",
     "customUnreachableLocal": "Não foi possível acessar {host}. Verifique se o servidor está rodando e acessível a partir do engine.",
     "customUnauthorized": "O servidor recusou esta chave. Verifique se ela foi copiada inteira.",
+    "customForbiddenNoKey": "O servidor recusou a solicitação sem chave ({status}). Atrás de um túnel, o Ollama precisa de --http-host-header localhost:11434 no túnel, ou cole a chave que o servidor espera.",
     "customNotListed": "Este servidor não lista seus modelos. Digite o id do modelo a usar.",
     "customModelRefused": "O servidor recusou {model}: {detail}",
     "customModelRefusedPlain": "O servidor recusou {model}.",

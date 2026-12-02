@@ -100,7 +100,7 @@ export function ConnectionDetailScreen({ connectionId }: { connectionId: string 
         } catch (err) {
             setError(messageOf(err, t('saveFailed')))
         }
-        reload()
+        await reload()
     }
 
     const rename = () =>
@@ -162,7 +162,7 @@ export function ConnectionDetailScreen({ connectionId }: { connectionId: string 
             onBack={() => leave()}
             onRename={rename}
             onModels={onModels}
-            onBaseUrl={baseUrl => patch({ baseUrl }, { baseUrl })}
+            onBaseUrl={baseUrl => patch({ baseUrl }, {})}
             onExtraModels={extraModels => patch({ extraModels }, { extraModels })}
             onSignInAgain={() => connection.provider !== 'rerun' && router.push(connectHref(connection.provider, connectionId))}
             replacement={{ key, onKey: setKey, busy: keyBusy, error: keyError, onSave: saveKey }}

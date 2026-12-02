@@ -2,7 +2,8 @@ import { CUSTOM_MODELS_ON_AT_CONNECT, type CustomProbeResult } from '@rerun/cont
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { BoxConnection, EngineConnection } from '@/lib/engine/types'
-import { addAiConnection } from './ai-connection.service'
+import { EngineRequestError } from '@/lib/engine/client'
+import { addAiConnection, updateAiConnection } from './ai-connection.service'
 
 type EngineClient = typeof import('@/lib/engine/client')
 
@@ -76,6 +77,13 @@ describe('a custom endpoint added from the app', () => {
         expect(engine.createConnection).not.toHaveBeenCalled()
     })
 
+    it('points at the tunnel when the server refuses a request that carried no key', async () => {
+        engine.probeCustomEndpoint.mockResolvedValue(probed({ models: [], problem: 'unauthorized', detail: '403' }))
+        await expect(add()).rejects.toMatchObject({ code: 'customForbiddenNoKey', params: { status: '403' } })
+        engine.probeCustomEndpoint.mockResolvedValue(probed({ models: [], problem: 'unauthorized', detail: '401 Invalid API key' }))
+        await expect(add({}, { CUSTOM_API_KEY: 'sk-wrong' })).rejects.toMatchObject({ code: 'customUnauthorized' })
+    })
+
     it('says what the server answered for a model it refused', async () => {
         engine.probeCustomEndpoint.mockResolvedValue(probed({ models: [], problem: 'model_refused', detail: '404 model not found' }))
         await expect(add({ models: ['qwen-3'] })).rejects.toMatchObject({ code: 'customModelRefused', params: { model: 'qwen-3', detail: '404 model not found' } })
@@ -86,5 +94,31 @@ describe('a custom endpoint added from the app', () => {
         await add({ models: ['qwen-3'] })
         expect(engine.probeCustomEndpoint).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ model: 'qwen-3' }))
         expect(engine.createConnection).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ models: ['qwen-3'] }))
+    })
+})
+
+// The engine probes an edited address before it keeps it, and refuses it with what it found there.
+describe('a custom endpoint address edited after it was added', () => {
+    const refusedByEngine = (body: Record<string, unknown>) => new EngineRequestError(`rerun-engine PATCH /connections/conn-custom failed: 422 ${JSON.stringify({ error: 'custom endpoint did not answer', ...body })}`, 422)
+
+    it('says the address answers nothing, the way the form does at creation', async () => {
+        engine.patchConnection.mockRejectedValue(refusedByEngine({ probe: probed({ baseUrl: 'https://gone.example.com', models: [], problem: 'unreachable', detail: 'ENOTFOUND' }) }))
+        await expect(updateAiConnection(7, 'conn-custom', { baseUrl: 'https://gone.example.com' })).rejects.toMatchObject({ code: expect.stringMatching(/^customUnreachable(Cloud|Local)$/), params: { host: 'gone.example.com' } })
+    })
+
+    it('names the model the server refused at the new address', async () => {
+        engine.patchConnection.mockRejectedValue(refusedByEngine({ probe: probed({ models: [], problem: 'model_refused', detail: '404 404 page not found' }), model: 'qwen3.5:4b' }))
+        await expect(updateAiConnection(7, 'conn-custom', { baseUrl: 'https://ollama.example.com/api' })).rejects.toMatchObject({ code: 'customModelRefused', params: { model: 'qwen3.5:4b', detail: '404 404 page not found' } })
+    })
+
+    it('points at the tunnel when the connection holds no key', async () => {
+        engine.patchConnection.mockRejectedValue(refusedByEngine({ probe: probed({ models: [], problem: 'unauthorized', detail: '403' }), keyGiven: false }))
+        await expect(updateAiConnection(7, 'conn-custom', { baseUrl: 'https://ollama.example.com/v1' })).rejects.toMatchObject({ code: 'customForbiddenNoKey' })
+    })
+
+    it('lets any other refusal of the engine through as it is', async () => {
+        const other = new EngineRequestError('rerun-engine PATCH /connections/conn-custom failed: 400 bad', 400)
+        engine.patchConnection.mockRejectedValue(other)
+        await expect(updateAiConnection(7, 'conn-custom', { name: 'Ollama 2' })).rejects.toBe(other)
     })
 })
