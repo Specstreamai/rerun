@@ -312,3 +312,41 @@ describe('messagesForClient', () => {
         expect(messagesForClient(request('ios/1.0.9 (51)'), messages)[0].parts[0]).toMatchObject({ text: expect.stringMatching(/^> \*\*Nova\*\*/) })
     })
 })
+
+// What every build until the one that reads xhigh, max and ultra parses a reasoning effort against.
+const shippedEffortSchema = z.enum(['low', 'medium', 'high']).nullable()
+
+describe('a reasoning effort beyond high', () => {
+    const deep = (effort: 'xhigh' | 'max' | 'ultra' | 'medium') => ({
+        models: { ...models, pinned: { connectionId: 'cnx-claude', model: 'claude-opus-5-5', effort } },
+        view: agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { ...agentView.detail!.config, provider: 'claude', connectionId: 'cnx-claude', model: 'claude-opus-5-5', effort } } }),
+    })
+
+    it('reads as high on a build from before, which it parses', () => {
+        for (const client of [undefined, 'ios/1.2.0 (67)', 'android/1.2.0 (32)']) {
+            for (const effort of ['xhigh', 'max', 'ultra'] as const) {
+                const { models: pinned, view: deepView } = deep(effort)
+                const answeredModels = agentModelsForClient(request(client), pinned)
+                const answeredView = agentViewForClient(request(client), deepView)
+                expect(answeredModels.pinned?.effort).toBe('high')
+                expect(answeredView.detail?.config.effort).toBe('high')
+                expect(shippedEffortSchema.safeParse(answeredModels.pinned?.effort).success).toBe(true)
+            }
+        }
+    })
+
+    it('leaves the three common levels as they are', () => {
+        const { models: pinned, view: mediumView } = deep('medium')
+        expect(agentModelsForClient(request('ios/1.2.0 (67)'), pinned).pinned?.effort).toBe('medium')
+        expect(agentViewForClient(request('ios/1.2.0 (67)'), mediumView).detail?.config.effort).toBe('medium')
+    })
+
+    it('hands it as it is from the build named for its platform', () => {
+        vi.stubEnv('MOBILE_IOS_DEEP_EFFORT_BUILD', '68')
+        vi.stubEnv('MOBILE_ANDROID_DEEP_EFFORT_BUILD', '33')
+        const { models: pinned, view: maxView } = deep('max')
+        expect(agentModelsForClient(request('ios/1.3.0 (68)'), pinned).pinned?.effort).toBe('max')
+        expect(agentViewForClient(request('android/1.3.0 (33)'), maxView).detail?.config.effort).toBe('max')
+        expect(agentModelsForClient(request('ios/1.2.0 (67)'), pinned).pinned?.effort).toBe('high')
+    })
+})

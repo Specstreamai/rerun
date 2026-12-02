@@ -510,7 +510,9 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
     }
     if (provider === 'claude') {
         const capture = claudeContextCapture(agent.resolved.connection?.id, onClaudeCompaction)
-        const claude = claudeProvider(agent, tools, mcpServers, capture, { system, screenshots, claudeTools: agent.config.tools.web ? CLAUDE_RUN_TOOLS : [] }).languageModel(model, effort ? { effort } : undefined)
+        // `ultra` is Codex's alone: `runEffort` never hands it to a Claude model.
+        const claudeEffort = effort === 'ultra' ? null : effort
+        const claude = claudeProvider(agent, tools, mcpServers, capture, { system, screenshots, claudeTools: agent.config.tools.web ? CLAUDE_RUN_TOOLS : [] }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
         return { model: wrapLanguageModel({ model: claude, middleware: [claudeScreenshotMiddleware, replies.middleware, cardTags, guard] }), close: noClose, contextUsage: capture.read, quickReplies: replies.read }
     }
     // OpenCode runs in Rerun's own loop, on the SDK of whichever format the model is served on.

@@ -28,21 +28,30 @@ import { cn } from '@/lib/utils'
 import { useModelPickerStore } from '@/stores/model-picker.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { track } from '@rerun/analytics/client'
-import { acceptsReasoningEffort, REASONING_EFFORT_KEY as EFFORT_KEY, REASONING_EFFORT_LEVELS as EFFORT_LEVELS, RERUN_CONNECTION_ID, type ReasoningEffort } from '@rerun/contracts'
+import { effortFor, REASONING_EFFORT_KEY as EFFORT_KEY, reasoningEffortsOf, RERUN_CONNECTION_ID, type ReasoningEffort } from '@rerun/contracts'
 import { useIsMobile } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'
 import { toast } from 'sonner'
 
-const EFFORT_HINT_KEY = { default: 'effortDefaultHint', low: 'effortLowHint', medium: 'effortMediumHint', high: 'effortHighHint' } as const
+const EFFORT_HINT_KEY = {
+    default: 'effortDefaultHint',
+    low: 'effortLowHint',
+    medium: 'effortMediumHint',
+    high: 'effortHighHint',
+    xhigh: 'effortXhighHint',
+    max: 'effortMaxHint',
+    ultra: 'effortUltraHint',
+} as const
 
 // The submenu lives in a portal, but React still bubbles its events up to the model row beneath it:
 // a click would pick the row without its level, and cmdk would read the arrows and Enter.
 const keepInSubmenu = (e: SyntheticEvent) => e.stopPropagation()
 
 // The settings icon of a model row that takes an effort, and the Reasoning submenu it opens beside
-// the picker (under the row on a phone, where the side has no room). Picking a level picks the row.
-function ReasoningEffortMenu({ modelName, effort, onPick }: { modelName: string; effort: ReasoningEffort | null; onPick: (effort: ReasoningEffort | null) => void }) {
+// the picker (under the row on a phone, where the side has no room). It lists the levels the model
+// takes, Default first. Picking a level picks the row.
+function ReasoningEffortMenu({ modelName, levels, effort, onPick }: { modelName: string; levels: readonly ReasoningEffort[]; effort: ReasoningEffort | null; onPick: (effort: ReasoningEffort | null) => void }) {
     const t = useTranslations('agent.modelSelector')
     const isMobile = useIsMobile()
     const [open, setOpen] = useState(false)
@@ -63,13 +72,14 @@ function ReasoningEffortMenu({ modelName, effort, onPick }: { modelName: string;
                 side={isMobile ? 'bottom' : 'right'}
                 align={isMobile ? 'end' : 'start'}
                 sideOffset={isMobile ? 4 : 12}
-                className="w-60 gap-0 p-1"
+                collisionPadding={8}
+                className="w-64 max-w-[calc(100vw-2rem)] gap-0 p-1"
                 onClick={keepInSubmenu}
                 onPointerMove={keepInSubmenu}
                 onKeyDown={keepInSubmenu}
             >
                 <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{t('reasoning')}</p>
-                {EFFORT_LEVELS.map(level => (
+                {[null, ...levels].map(level => (
                     <button
                         key={level ?? 'default'}
                         type="button"
@@ -79,7 +89,7 @@ function ReasoningEffortMenu({ modelName, effort, onPick }: { modelName: string;
                         }}
                         className="flex w-full items-center gap-3 rounded-sm px-2 py-1.5 text-start text-sm hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
                     >
-                        <span className="flex-1">{t(EFFORT_KEY[level ?? 'default'])}</span>
+                        <span className="flex-1 whitespace-nowrap">{t(EFFORT_KEY[level ?? 'default'])}</span>
                         <span className="text-xs text-muted-foreground">{t(EFFORT_HINT_KEY[level ?? 'default'])}</span>
                         <CheckIcon className={cn('size-3.5 shrink-0', level === effort ? 'opacity-100' : 'opacity-0')} />
                     </button>
@@ -293,12 +303,11 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     }, [loading, active, engineResolvesModel, hasAvailable, hasOwnConnection, connectionId, refusedMessage, onReadyChange, onOwnConnectionChange, onConnectionChange, onRefusedModelChange])
 
     // The level a row shows and keeps when it is picked: the conversation's on the current row, the
-    // coworker's on its default, the provider's everywhere else.
+    // coworker's on its default, the provider's everywhere else, brought within what the model takes.
     const rowEffort = useCallback(
         (group: ConnectionGroup, rowModel: string): ReasoningEffort | null => {
-            if (!acceptsReasoningEffort(group.provider, rowModel)) return null
-            if (active?.connectionId === group.connectionId && model === rowModel) return effort
-            return pinnedConnectionId === group.connectionId && pinnedModel === rowModel ? pinnedEffort : null
+            if (active?.connectionId === group.connectionId && model === rowModel) return effortFor(group.provider, rowModel, effort)
+            return pinnedConnectionId === group.connectionId && pinnedModel === rowModel ? effortFor(group.provider, rowModel, pinnedEffort) : null
         },
         [active, model, effort, pinnedConnectionId, pinnedModel, pinnedEffort]
     )
@@ -467,7 +476,8 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                                     </TooltipDisabledReason>
                                 )
                             }
-                            const effortMenu = acceptsReasoningEffort(group.provider, m.id) ? <ReasoningEffortMenu modelName={m.label} effort={levelOfRow} onPick={level => onPick(group, m.id, level)} /> : null
+                            const levels = reasoningEffortsOf(group.provider, m.id)
+                            const effortMenu = levels.length > 0 ? <ReasoningEffortMenu modelName={m.label} levels={levels} effort={levelOfRow} onPick={level => onPick(group, m.id, level)} /> : null
                             const effortLabel = levelOfRow && <span className="shrink-0 text-[11px] text-muted-foreground">{t(EFFORT_KEY[levelOfRow])}</span>
                             const controls = <ModelRowControls star={renderStar?.(group, m, levelOfRow)} effortMenu={effortMenu} power={m.power} />
                             const itemProps = { className: 'group/model', value: `${group.label} ${m.label} ${m.id}`, 'data-checked': isChecked(group, m.id), onSelect: () => onPick(group, m.id, levelOfRow) }

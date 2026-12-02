@@ -553,6 +553,21 @@ describe('ModelSelector reasoning effort', REIMPORT_TIMEOUT, () => {
         expect(pill()).toContain('Opus 5.5 · High')
     })
 
+    it("lists the model's native levels, and saves the one picked as the coworker's", async () => {
+        await mount('native-levels')
+        await openPicker()
+        await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Reasoning of Opus 5.5"]')!.click())
+        await settle()
+        const menu = [...document.querySelectorAll('p')].find(title => title.textContent === 'Reasoning')!.parentElement!
+        const levels = [...menu.querySelectorAll('button')].map(button => button.querySelector('span')?.textContent)
+        expect(levels).toEqual(['Default', 'Low', 'Medium', 'High', 'Extra high', 'Max'])
+        const max = [...menu.querySelectorAll<HTMLButtonElement>('button')].find(button => button.querySelector('span')?.textContent === 'Max')!
+        await act(async () => max.click())
+        await settle()
+        expect(mocks.updateAgentConfigAction).toHaveBeenCalledWith('native-levels', { connectionId: 'claude-1', model: 'claude-opus-5-5', provider: 'claude', effort: 'max' })
+        expect(pill()).toContain('Opus 5.5 · Max')
+    })
+
     // The level sits by the model's name: in the settings button it widened it out of the column the
     // other rows keep it in.
     it('writes the picked level by the name, not in the settings button', async () => {

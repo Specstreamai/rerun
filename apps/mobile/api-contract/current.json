@@ -2167,7 +2167,10 @@
                                                             "enum": [
                                                                 "low",
                                                                 "medium",
-                                                                "high"
+                                                                "high",
+                                                                "xhigh",
+                                                                "max",
+                                                                "ultra"
                                                             ],
                                                             "nullable": true,
                                                             "type": "string"
@@ -3552,7 +3555,10 @@
                                                 "enum": [
                                                     "low",
                                                     "medium",
-                                                    "high"
+                                                    "high",
+                                                    "xhigh",
+                                                    "max",
+                                                    "ultra"
                                                 ],
                                                 "nullable": true,
                                                 "type": "string"
@@ -3744,7 +3750,10 @@
                                                     "enum": [
                                                         "low",
                                                         "medium",
-                                                        "high"
+                                                        "high",
+                                                        "xhigh",
+                                                        "max",
+                                                        "ultra"
                                                     ],
                                                     "nullable": true,
                                                     "type": "string"

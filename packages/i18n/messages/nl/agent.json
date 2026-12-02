@@ -534,11 +534,17 @@
         "effortLow": "Laag",
         "effortMedium": "Gemiddeld",
         "effortHigh": "Hoog",
+        "effortXhigh": "Extra hoog",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "Keuze van de provider",
         "effortLowHint": "Snelle antwoorden",
         "effortMediumHint": "Gebalanceerd",
         "effortHighHint": "Denkt langer na",
-        "defaultFor": "Standaard voor {name}"
+        "defaultFor": "Standaard voor {name}",
+        "effortXhighHint": "Denkt veel langer na",
+        "effortMaxHint": "Diepste nadenken",
+        "effortUltraHint": "Langste, duurste runs"
     },
     "modelPickerProviders": {
         "pitch": {

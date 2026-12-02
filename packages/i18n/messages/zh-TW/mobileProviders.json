@@ -120,6 +120,9 @@
         "effortLow": "低",
         "effortMedium": "中",
         "effortHigh": "高",
+        "effortXhigh": "極高",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "withEffort": "{description} · {effort}"
     },
     "ending": {

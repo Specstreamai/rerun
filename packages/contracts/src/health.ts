@@ -137,6 +137,10 @@ export const ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS = 'members.instructions'
 // and `DELETE /agents/:id/sessions/:sid` deletes it.
 export const ENGINE_CAPABILITY_SESSION_ARCHIVE = 'sessions.archive'
 
+// An agent's config and a chat turn take an effort past `high` (`xhigh`, `max`, `ultra`). An older box
+// refuses them, so the hub sends it `high` instead.
+export const ENGINE_CAPABILITY_DEEP_EFFORT = 'agents.deep-effort'
+
 // What the last `rerun update` on a box did, as `/health` reports it.
 export const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),

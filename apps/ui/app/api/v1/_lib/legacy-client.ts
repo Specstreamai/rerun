@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -48,9 +48,10 @@ export function aiConnectionsForClient(req: Request, view: AiConnectionsView): A
 }
 
 export function agentModelsForClient(req: Request, models: AgentModels): AgentModels {
+    const leveled = clientReadsDeepEfforts(req) || !models.pinned?.effort ? models : { ...models, pinned: { ...models.pinned, effort: commonReasoningEffort(models.pinned.effort) } }
     const unknownToLegacy = unknownTo(req)
-    if (!unknownToLegacy) return models
-    return { ...models, groups: models.groups.filter(group => !unknownToLegacy(group.provider)) }
+    if (!unknownToLegacy) return leveled
+    return { ...leveled, groups: leveled.groups.filter(group => !unknownToLegacy(group.provider)) }
 }
 
 // Both pairs are nullable already: an old build reads them as "follows the machine" and "not
@@ -58,9 +59,19 @@ export function agentModelsForClient(req: Request, models: AgentModels): AgentMo
 export function agentViewForClient(req: Request, view: AgentView): AgentView {
     const agent = dressedForClient(req)(view.agent)
     const dressed = agent === view.agent ? view : { ...view, agent }
+    const leveled = clientReadsDeepEfforts(req) || !dressed.detail?.config.effort ? dressed : { ...dressed, detail: { ...dressed.detail, config: { ...dressed.detail.config, effort: commonReasoningEffort(dressed.detail.config.effort) } } }
     const unknownToLegacy = unknownTo(req)
-    if (!unknownToLegacy || !dressed.detail) return dressed
-    return providersForLegacy(dressed, unknownToLegacy)
+    if (!unknownToLegacy || !leveled.detail) return leveled
+    return providersForLegacy(leveled, unknownToLegacy)
+}
+
+// A reasoning effort goes beyond high (xhigh, max, ultra) only since the builds these variables name:
+// an older one parses it against low, medium and high, and one it does not know fails the coworker's
+// sheet. It reads high instead, the deepest level it can show. Unset, no build of that platform reads one.
+const FIRST_DEEP_EFFORT_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_DEEP_EFFORT_BUILD', android: 'MOBILE_ANDROID_DEEP_EFFORT_BUILD' }
+
+function clientReadsDeepEfforts(req: Request): boolean {
+    return clientAtOrPast(req, FIRST_DEEP_EFFORT_BUILD_ENV)
 }
 
 function providersForLegacy(view: AgentView, unknownToLegacy: (provider: Provider | null | undefined) => boolean): AgentView {

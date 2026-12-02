@@ -1,8 +1,28 @@
 diff --git a/dist/index.cjs b/dist/index.cjs
-index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b8572554a 100644
+index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd7610af0fc92 100644
 --- a/dist/index.cjs
 +++ b/dist/index.cjs
-@@ -2346,9 +2346,15 @@ function mapTool(item) {
+@@ -226,7 +226,8 @@ var appServerSettingsSchema = zod.z.object({
+   verbose: zod.z.boolean().optional(),
+   logger: zod.z.union([zod.z.literal(false), loggerFunctionSchema]).optional(),
+   personality: zod.z.enum(["none", "friendly", "pragmatic"]).optional(),
+-  effort: zod.z.enum(["none", "minimal", "low", "medium", "high", "xhigh"]).optional(),
++  // rerun patch: the app-server also takes `max` and `ultra` on the models that offer them.
++  effort: zod.z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]).optional(),
+   summary: zod.z.enum(["auto", "concise", "detailed", "none"]).optional(),
+   approvalPolicy: zod.z.union([zod.z.enum(["untrusted", "on-failure", "on-request", "never"]), approvalRejectSchema]).optional(),
+   sandboxPolicy: sandboxPolicySchema.optional(),
+@@ -255,7 +256,8 @@ var appServerProviderOptionsSchema = zod.z.object({
+   threadMode: zod.z.enum(["stateless", "persistent"]).optional(),
+   includeRawChunks: zod.z.boolean().optional(),
+   personality: zod.z.enum(["none", "friendly", "pragmatic"]).optional(),
+-  effort: zod.z.enum(["none", "minimal", "low", "medium", "high", "xhigh"]).optional(),
++  // rerun patch: the app-server also takes `max` and `ultra` on the models that offer them.
++  effort: zod.z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]).optional(),
+   summary: zod.z.enum(["auto", "concise", "detailed", "none"]).optional(),
+   approvalPolicy: zod.z.union([zod.z.enum(["untrusted", "on-failure", "on-request", "never"]), approvalRejectSchema]).optional(),
+   sandboxPolicy: sandboxPolicySchema.optional(),
+@@ -2346,9 +2348,15 @@ function mapTool(item) {
    if (type === "websearch") {
      return { toolName: "web_search", dynamic: true };
    }
@@ -18,7 +38,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
    const handleReasoningDelta = (isSummary) => (params) => {
      if (!context.isSameTurn(params) || typeof params.delta !== "string") return;
      const itemId = typeof params.itemId === "string" ? params.itemId : providerUtils.generateId();
-@@ -2444,17 +2450,34 @@ function createNotificationHandlers(context) {
+@@ -2444,17 +2452,34 @@ function createNotificationHandlers(context) {
        const event = params;
        const last = event.tokenUsage?.last;
        if (!last) return;
@@ -58,7 +78,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
          },
          raw: last ?? void 0
        });
-@@ -4237,20 +4260,35 @@ var contextCompactionItemSchema = zod.z.object({
+@@ -4237,20 +4262,35 @@ var contextCompactionItemSchema = zod.z.object({
    type: zod.z.literal("contextCompaction"),
    id: zod.z.string()
  }).passthrough();
@@ -108,7 +128,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
  ]);
  var codexHttpStatusCodeSchema = zod.z.object({
    httpStatusCode: zod.z.number().nullable()
-@@ -4270,7 +4308,11 @@ var codexErrorInfoSchema = zod.z.union([
+@@ -4270,7 +4310,11 @@ var codexErrorInfoSchema = zod.z.union([
    zod.z.object({ httpConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    zod.z.object({ responseStreamConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    zod.z.object({ responseStreamDisconnected: codexHttpStatusCodeSchema }).passthrough(),
@@ -121,7 +141,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
  ]);
  var turnSchema = zod.z.object({
    id: zod.z.string(),
-@@ -4766,12 +4808,21 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -4766,12 +4810,21 @@ var AppServerRpcClient = class extends events.EventEmitter {
      this.activeRequestContextsByTurn.clear();
      this.completedTurnIds.clear();
      this.serverCapabilities = void 0;
@@ -143,7 +163,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
    }
    async dispose() {
      await this.close();
-@@ -4931,6 +4982,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -4931,6 +4984,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
      this.serverCapabilities = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -151,7 +171,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -4944,6 +4996,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -4944,6 +4998,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
      this.stdoutReader = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -159,7 +179,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -5340,6 +5393,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -5340,6 +5395,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
            `[codex-app-server] Closing idle app-server process after ${idleTimeoutMs}ms inactivity.`
          );
          this.expectedExitSignal = "SIGTERM";
@@ -167,11 +187,57 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..35b097cc8f901f9c2566275ff8ccd15b
          this.child.kill("SIGTERM");
          this.child = void 0;
        }
+diff --git a/dist/index.d.cts b/dist/index.d.cts
+index 14e99bfd22a6aed9be7e952f80d494a371490ecd..c7e5809dc61492d5db11d76dedf85927aaca8256 100644
+--- a/dist/index.d.cts
++++ b/dist/index.d.cts
+@@ -204,7 +204,7 @@ interface TurnStartParams {
+     approvalPolicy?: unknown;
+     sandboxPolicy?: unknown;
+     model?: string | null;
+-    effort?: 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | null;
++    effort?: 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | 'ultra' | null;
+     summary?: 'auto' | 'concise' | 'detailed' | 'none' | null;
+     personality?: 'none' | 'friendly' | 'pragmatic' | null;
+     outputSchema?: unknown;
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index 14e99bfd22a6aed9be7e952f80d494a371490ecd..c7e5809dc61492d5db11d76dedf85927aaca8256 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -204,7 +204,7 @@ interface TurnStartParams {
+     approvalPolicy?: unknown;
+     sandboxPolicy?: unknown;
+     model?: string | null;
+-    effort?: 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | null;
++    effort?: 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | 'ultra' | null;
+     summary?: 'auto' | 'concise' | 'detailed' | 'none' | null;
+     personality?: 'none' | 'friendly' | 'pragmatic' | null;
+     outputSchema?: unknown;
 diff --git a/dist/index.js b/dist/index.js
-index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7557986f8 100644
+index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196934a123a 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -2338,9 +2338,15 @@ function mapTool(item) {
+@@ -218,7 +218,8 @@ var appServerSettingsSchema = z.object({
+   verbose: z.boolean().optional(),
+   logger: z.union([z.literal(false), loggerFunctionSchema]).optional(),
+   personality: z.enum(["none", "friendly", "pragmatic"]).optional(),
+-  effort: z.enum(["none", "minimal", "low", "medium", "high", "xhigh"]).optional(),
++  // rerun patch: the app-server also takes `max` and `ultra` on the models that offer them.
++  effort: z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]).optional(),
+   summary: z.enum(["auto", "concise", "detailed", "none"]).optional(),
+   approvalPolicy: z.union([z.enum(["untrusted", "on-failure", "on-request", "never"]), approvalRejectSchema]).optional(),
+   sandboxPolicy: sandboxPolicySchema.optional(),
+@@ -247,7 +248,8 @@ var appServerProviderOptionsSchema = z.object({
+   threadMode: z.enum(["stateless", "persistent"]).optional(),
+   includeRawChunks: z.boolean().optional(),
+   personality: z.enum(["none", "friendly", "pragmatic"]).optional(),
+-  effort: z.enum(["none", "minimal", "low", "medium", "high", "xhigh"]).optional(),
++  // rerun patch: the app-server also takes `max` and `ultra` on the models that offer them.
++  effort: z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]).optional(),
+   summary: z.enum(["auto", "concise", "detailed", "none"]).optional(),
+   approvalPolicy: z.union([z.enum(["untrusted", "on-failure", "on-request", "never"]), approvalRejectSchema]).optional(),
+   sandboxPolicy: sandboxPolicySchema.optional(),
+@@ -2338,9 +2340,15 @@ function mapTool(item) {
    if (type === "websearch") {
      return { toolName: "web_search", dynamic: true };
    }
@@ -187,7 +253,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7
    const handleReasoningDelta = (isSummary) => (params) => {
      if (!context.isSameTurn(params) || typeof params.delta !== "string") return;
      const itemId = typeof params.itemId === "string" ? params.itemId : generateId();
-@@ -2436,17 +2442,34 @@ function createNotificationHandlers(context) {
+@@ -2436,17 +2444,34 @@ function createNotificationHandlers(context) {
        const event = params;
        const last = event.tokenUsage?.last;
        if (!last) return;
@@ -227,7 +293,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7
          },
          raw: last ?? void 0
        });
-@@ -4229,20 +4252,35 @@ var contextCompactionItemSchema = z.object({
+@@ -4229,20 +4254,35 @@ var contextCompactionItemSchema = z.object({
    type: z.literal("contextCompaction"),
    id: z.string()
  }).passthrough();
@@ -277,7 +343,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7
  ]);
  var codexHttpStatusCodeSchema = z.object({
    httpStatusCode: z.number().nullable()
-@@ -4262,7 +4300,11 @@ var codexErrorInfoSchema = z.union([
+@@ -4262,7 +4302,11 @@ var codexErrorInfoSchema = z.union([
    z.object({ httpConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    z.object({ responseStreamConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    z.object({ responseStreamDisconnected: codexHttpStatusCodeSchema }).passthrough(),
@@ -290,7 +356,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7
  ]);
  var turnSchema = z.object({
    id: z.string(),
-@@ -4758,12 +4800,21 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -4758,12 +4802,21 @@ var AppServerRpcClient = class extends EventEmitter {
      this.activeRequestContextsByTurn.clear();
      this.completedTurnIds.clear();
      this.serverCapabilities = void 0;
@@ -312,7 +378,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7
    }
    async dispose() {
      await this.close();
-@@ -4923,6 +4974,7 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -4923,6 +4976,7 @@ var AppServerRpcClient = class extends EventEmitter {
      this.serverCapabilities = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -320,7 +386,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -4936,6 +4988,7 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -4936,6 +4990,7 @@ var AppServerRpcClient = class extends EventEmitter {
      this.stdoutReader = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -328,7 +394,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..79f8183741d371c69dc362dd4d7e35f7
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -5332,6 +5385,7 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -5332,6 +5387,7 @@ var AppServerRpcClient = class extends EventEmitter {
            `[codex-app-server] Closing idle app-server process after ${idleTimeoutMs}ms inactivity.`
          );
          this.expectedExitSignal = "SIGTERM";

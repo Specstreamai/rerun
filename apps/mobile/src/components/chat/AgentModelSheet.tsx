@@ -1,4 +1,4 @@
-import { acceptsReasoningEffort, REASONING_EFFORT_KEY, REASONING_EFFORT_LEVELS, type AgentModels, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
+import { REASONING_EFFORT_KEY, reasoningEffortsOf, type AgentModels, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { Fragment, useCallback, useState } from 'react'
 import { ScrollView, View } from 'react-native'
@@ -24,8 +24,9 @@ import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
 // The settings icon of a model row that takes an effort, and the Reasoning menu it opens. Picking a
-// level pins the row's model with it, as on the web. The row's own opacity already greys it when locked.
-function ReasoningEffortMenu({ id, modelName, effort, disabled, onPick }: { id: string; modelName: string; effort: ReasoningEffort | null; disabled: boolean; onPick: (effort: ReasoningEffort | null) => void }) {
+// level pins the row's model with it, as on the web. It lists the levels the model takes, Default first.
+// The row's own opacity already greys it when locked.
+function ReasoningEffortMenu({ id, modelName, levels, effort, disabled, onPick }: { id: string; modelName: string; levels: readonly ReasoningEffort[]; effort: ReasoningEffort | null; disabled: boolean; onPick: (effort: ReasoningEffort | null) => void }) {
     const theme = useTheme()
     const t = useTranslations('mobileProviders.modelSheet')
     const icon = (
@@ -37,7 +38,7 @@ function ReasoningEffortMenu({ id, modelName, effort, disabled, onPick }: { id: 
     return (
         <NativeMenu label={t('reasoningOf', { model: modelName })} trigger={icon}>
             <MenuSection title={t('reasoning')}>
-                {REASONING_EFFORT_LEVELS.map(level => (
+                {[null, ...levels].map(level => (
                     <MenuToggle key={level ?? 'default'} label={t(REASONING_EFFORT_KEY[level ?? 'default'])} isOn={level === effort} onChange={() => onPick(level)} />
                 ))}
             </MenuSection>
@@ -147,7 +148,8 @@ export function AgentModelPicker({ models, failed, lock, workspaceAdmin, onPick,
                                 // As on the web, the effort goes only when it changes something: an engine older than
                                 // the setting refuses the field on the Chief of Staff.
                                 const pickLevel = (level: ReasoningEffort | null) => onPick({ connectionId: group.connectionId, model: model.id, ...(level || effort ? { effort: level } : {}) })
-                                const effortMenu = acceptsReasoningEffort(group.provider, model.id) ? <ReasoningEffortMenu id={`model-effort-${group.connectionId}-${model.id}`} modelName={model.label} effort={effort} disabled={lock.locked || !!model.locked} onPick={pickLevel} /> : null
+                                const levels = reasoningEffortsOf(group.provider, model.id)
+                                const effortMenu = levels.length > 0 ? <ReasoningEffortMenu id={`model-effort-${group.connectionId}-${model.id}`} modelName={model.label} levels={levels} effort={effort} disabled={lock.locked || !!model.locked} onPick={pickLevel} /> : null
                                 return (
                                     <Fragment key={model.id}>
                                         {index > 0 && <Separator inset={spacing.lg + 20 + spacing.md} />}

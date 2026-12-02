@@ -534,11 +534,17 @@
         "effortLow": "Scăzut",
         "effortMedium": "Mediu",
         "effortHigh": "Ridicat",
+        "effortXhigh": "Foarte ridicat",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "Alegerea furnizorului",
         "effortLowHint": "Răspunsuri rapide",
         "effortMediumHint": "Echilibrat",
         "effortHighHint": "Gândește mai mult",
-        "defaultFor": "Implicit pentru {name}"
+        "defaultFor": "Implicit pentru {name}",
+        "effortXhighHint": "Gândește mult mai mult",
+        "effortMaxHint": "Cea mai profundă gândire",
+        "effortUltraHint": "Cel mai lung, cel mai costisitor"
     },
     "modelPickerProviders": {
         "pitch": {

@@ -120,6 +120,9 @@
         "effortLow": "Низьке",
         "effortMedium": "Середнє",
         "effortHigh": "Високе",
+        "effortXhigh": "Дуже високе",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "withEffort": "{description} · {effort}"
     },
     "ending": {

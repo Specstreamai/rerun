@@ -534,11 +534,17 @@
         "effortLow": "Düşük",
         "effortMedium": "Orta",
         "effortHigh": "Yüksek",
+        "effortXhigh": "Çok yüksek",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "Sağlayıcının seçimi",
         "effortLowHint": "Hızlı yanıtlar",
         "effortMediumHint": "Dengeli",
         "effortHighHint": "Daha uzun düşünür",
-        "defaultFor": "{name} için varsayılan"
+        "defaultFor": "{name} için varsayılan",
+        "effortXhighHint": "Çok daha uzun düşünür",
+        "effortMaxHint": "En derin düşünme",
+        "effortUltraHint": "En uzun, en maliyetli"
     },
     "modelPickerProviders": {
         "pitch": {

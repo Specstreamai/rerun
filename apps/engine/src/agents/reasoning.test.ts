@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { acceptsReasoningEffort, agentConfigSchema } from '@rerun/contracts'
+import { acceptsReasoningEffort, agentConfigSchema, effortFor, reasoningEffortsOf } from '@rerun/contracts'
 import { applyCaching } from './caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from './reasoning.js'
 
@@ -85,6 +85,63 @@ describe('which models take an effort', () => {
     })
 })
 
+describe('the levels each model takes', () => {
+    const LOW_TO_HIGH = ['low', 'medium', 'high']
+    const LOW_TO_XHIGH = [...LOW_TO_HIGH, 'xhigh']
+    const LOW_TO_MAX = [...LOW_TO_XHIGH, 'max']
+    const LOW_TO_ULTRA = [...LOW_TO_MAX, 'ultra']
+
+    it.each([
+        ['claude-opus-5-5', LOW_TO_MAX],
+        ['claude-fable-5-2', LOW_TO_MAX],
+        ['claude-sonnet-5[1m]', LOW_TO_MAX],
+        ['claude-haiku-5-5', LOW_TO_MAX],
+        ['claude-opus-4-8[1m]', LOW_TO_MAX],
+        ['claude-opus-4-7[1m]', LOW_TO_MAX],
+        ['claude-opus-4-6[1m]', ['low', 'medium', 'high', 'max']],
+        ['claude-sonnet-4-6', ['low', 'medium', 'high', 'max']],
+        ['claude-opus-4-5-20251101', LOW_TO_HIGH],
+        ['claude-haiku-4-5', []],
+        ['claude-haiku-4-5-20251001', []],
+    ])('offers Claude %s its native levels', (model, levels) => {
+        expect(reasoningEffortsOf('claude', model)).toEqual(levels)
+        expect(reasoningEffortsOf('anthropic', model)).toEqual(levels)
+    })
+
+    it.each([
+        ['gpt-6.2-sol', LOW_TO_ULTRA],
+        ['gpt-6.2-astra', LOW_TO_ULTRA],
+        ['gpt-6.1-terra', LOW_TO_ULTRA],
+        ['gpt-6-sol', LOW_TO_ULTRA],
+        ['gpt-5.6-terra', LOW_TO_ULTRA],
+        ['gpt-6-luna', LOW_TO_MAX],
+        ['gpt-5.6-luna', LOW_TO_MAX],
+        ['gpt-5.5', LOW_TO_XHIGH],
+        ['gpt-5.4-mini', LOW_TO_XHIGH],
+        ['codex-auto-review', LOW_TO_XHIGH],
+    ])('offers Codex %s its native levels', (model, levels) => {
+        expect(reasoningEffortsOf('codex', model)).toEqual(levels)
+    })
+
+    it('keeps the three common levels on the other providers', () => {
+        expect(reasoningEffortsOf('openai', 'gpt-6.2-sol')).toEqual(LOW_TO_HIGH)
+        expect(reasoningEffortsOf('google', 'gemini-4-argon')).toEqual(LOW_TO_HIGH)
+        expect(reasoningEffortsOf('grok', 'grok-4.7')).toEqual(LOW_TO_HIGH)
+        expect(reasoningEffortsOf('openrouter', 'anthropic/claude-opus-5.5')).toEqual(LOW_TO_HIGH)
+        expect(reasoningEffortsOf('openrouter', 'anthropic/claude-haiku-4.5')).toEqual([])
+    })
+
+    it('brings a level a model does not take down to the deepest it does', () => {
+        expect(effortFor('codex', 'gpt-6-luna', 'ultra')).toBe('max')
+        expect(effortFor('claude', 'claude-sonnet-4-6', 'xhigh')).toBe('high')
+        expect(effortFor('anthropic', 'claude-opus-5-5', 'ultra')).toBe('max')
+        expect(effortFor('openai', 'gpt-6-sol', 'max')).toBe('high')
+        expect(effortFor('codex', 'gpt-6-sol', 'ultra')).toBe('ultra')
+        expect(effortFor('claude', 'claude-haiku-4-5', 'low')).toBeNull()
+        expect(effortFor('claude', 'claude-opus-5-5', null)).toBeNull()
+    })
+})
+
 describe('the effort of a run', () => {
     const agent = { config: agentConfigSchema.parse({ name: 'ada', provider: 'claude', model: 'claude-opus-5-5', effort: 'high' }) }
 
@@ -100,6 +157,11 @@ describe('the effort of a run', () => {
         expect(runEffort(agent, { model: 'gpt-6-sol' }, 'codex', 'gpt-6-sol')).toBeNull()
     })
 
+    it('asks a model for the deepest level it takes when the pick goes beyond', () => {
+        expect(runEffort(agent, { model: 'claude-sonnet-4-6', effort: 'xhigh' }, 'claude', 'claude-sonnet-4-6')).toBe('high')
+        expect(runEffort(agent, { model: 'gpt-6-luna', effort: 'ultra' }, 'codex', 'gpt-6-luna')).toBe('max')
+    })
+
     it('never sends one to a model that takes none', () => {
         expect(runEffort(agent, { model: 'rerun-fast', effort: 'high' }, 'rerun', 'rerun-fast')).toBeNull()
     })
@@ -111,6 +173,8 @@ describe('effort provider options', () => {
         expect(effortProviderOptions('openai', 'low')).toEqual({ openai: { reasoningEffort: 'low', forceReasoning: true } })
         expect(effortProviderOptions('google', 'medium')).toEqual({ google: { thinkingConfig: { includeThoughts: true, thinkingLevel: 'medium' } } })
         expect(effortProviderOptions('codex', 'high')).toEqual({ 'codex-app-server': { effort: 'high' } })
+        expect(effortProviderOptions('anthropic', 'max')).toEqual({ anthropic: { effort: 'max' } })
+        expect(effortProviderOptions('codex', 'ultra')).toEqual({ 'codex-app-server': { effort: 'ultra' } })
     })
 
     it('adds nothing on Default, so the request stays the one sent before', () => {

@@ -120,6 +120,9 @@
         "effortLow": "Niedrig",
         "effortMedium": "Mittel",
         "effortHigh": "Hoch",
+        "effortXhigh": "Sehr hoch",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "withEffort": "{description} · {effort}"
     },
     "ending": {

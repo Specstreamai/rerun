@@ -534,11 +534,17 @@
         "effortLow": "Baixo",
         "effortMedium": "Médio",
         "effortHigh": "Alto",
+        "effortXhigh": "Muito alto",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "Escolha do provedor",
         "effortLowHint": "Respostas rápidas",
         "effortMediumHint": "Equilibrado",
         "effortHighHint": "Pensa por mais tempo",
-        "defaultFor": "Padrão para {name}"
+        "defaultFor": "Padrão para {name}",
+        "effortXhighHint": "Pensa por muito mais tempo",
+        "effortMaxHint": "Raciocínio mais profundo",
+        "effortUltraHint": "Mais longo e custoso"
     },
     "modelPickerProviders": {
         "pitch": {

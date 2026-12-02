@@ -63,7 +63,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -114,7 +114,8 @@ version the folder is at against the one this build takes it to.
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
   (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
   (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
-  and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)), and `desktop`
+  and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)),
+  `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -715,7 +716,7 @@ A new `name` is rewritten wherever the other agents mention the old one; a new `
 { "connectionId": null, "provider": null, "model": null }
 ```
 
-`effort` is how long the pinned model thinks before it answers: `low`, `medium` or `high`, or `null` for the provider's own default. It belongs to the model it was set with: a `PATCH` that changes `model` or `connectionId` without naming an `effort` puts it back to `null`. A model that takes no effort (the `rerun` tiers, OpenCode, custom endpoints, Haiku 4.5) runs without one whatever the config says.
+`effort` is how long the pinned model thinks before it answers, from the lightest level to the deepest: `low`, `medium`, `high`, `xhigh`, `max` or `ultra`, or `null` for the provider's own default. Each model takes its own slice of these (`reasoningEffortsOf` in `@rerun/contracts`): a level it does not take runs at the deepest one below it that it does, so `xhigh` runs Sonnet 4.6 at `high`, and `ultra` runs a Claude model at `max`. It belongs to the model it was set with: a `PATCH` that changes `model` or `connectionId` without naming an `effort` puts it back to `null`. A model that takes no effort (the `rerun` tiers, OpenCode, custom endpoints, Haiku 4.5) runs without one whatever the config says.
 
 ```json
 { "connectionId": "abc...", "provider": "anthropic", "model": "claude-opus-5-5", "effort": "high" }
@@ -910,9 +911,10 @@ Only `message` is required.
 - `connectionId`, `provider` and `model` override the agent's own for this turn only; omit them to
   run on what `config.json` carries. A connection that cannot serve the model is not silently
   substituted here: that repair only happens for automations.
-- `effort` is the level for this turn: `low`, `medium`, `high`, or `null` for the provider's default.
-  Omitted, the turn runs at the agent's own `effort` when it runs on the agent's own model, and at
-  the provider's default otherwise. A model that takes no effort ignores it.
+- `effort` is the level for this turn: `low`, `medium`, `high`, `xhigh`, `max`, `ultra`, or `null` for
+  the provider's default. Omitted, the turn runs at the agent's own `effort` when it runs on the agent's
+  own model, and at the provider's default otherwise. A level the model does not take runs at the
+  deepest one below it that it does, and a model that takes no effort runs without one.
 - `source` names where the conversation comes from: `dashboard` (default), `builder`, `schedule`,
   `agent`, `delegate`, `api`, `trigger`.
 - `author` is the person who typed, kept on the message (the engine has no users of its own). Every

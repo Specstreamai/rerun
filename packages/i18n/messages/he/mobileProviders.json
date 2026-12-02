@@ -120,6 +120,9 @@
         "effortLow": "נמוכה",
         "effortMedium": "בינונית",
         "effortHigh": "גבוהה",
+        "effortXhigh": "גבוהה מאוד",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "withEffort": "{description} · {effort}"
     },
     "ending": {

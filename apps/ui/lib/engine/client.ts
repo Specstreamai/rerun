@@ -33,6 +33,8 @@ import {
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
     ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS,
+    ENGINE_CAPABILITY_DEEP_EFFORT,
+    commonReasoningEffort,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
     ENGINE_CAPABILITY_VAULT_RENAME,
@@ -330,7 +332,16 @@ export async function deleteConnection(conn: EngineConnection, id: string): Prom
 // so a partial tools / selfImprovement is completed from the engine's own defaults. That is what
 // lets a template say "shell off" without freezing today's value of every other flag.
 export async function createAgent(conn: EngineConnection, params: { config: EngineAgentConfigPatch & { name: string }; soul?: string; install?: string; keys?: Record<string, string> }): Promise<EngineAgentDetail> {
-    return request(conn, '/agents', { method: 'POST', body: JSON.stringify(params) }, d => engineAgentDetailSchema.parse(d))
+    const body = { ...params, config: await withEffortForEngine(conn, params.config) }
+    return request(conn, '/agents', { method: 'POST', body: JSON.stringify(body) }, d => engineAgentDetailSchema.parse(d))
+}
+
+// A box older than ENGINE_CAPABILITY_DEEP_EFFORT refuses an effort past `high`, in an agent's config as
+// on a chat turn: it gets `high`. Only a deep level costs the look at the box's capabilities.
+async function withEffortForEngine<T extends { effort?: ReasoningEffort | null }>(conn: EngineConnection, body: T): Promise<T> {
+    const { effort } = body
+    if (!effort || commonReasoningEffort(effort) === effort) return body
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_DEEP_EFFORT) ? body : { ...body, effort: commonReasoningEffort(effort) }
 }
 
 export async function getAgent(conn: EngineConnection, id: string): Promise<EngineAgentDetail> {
@@ -353,7 +364,7 @@ export async function updateAgentKeys(conn: EngineConnection, id: string, body: 
 }
 
 export async function patchAgent(conn: EngineConnection, id: string, patch: EngineAgentConfigPatch & { soul?: string; install?: string }): Promise<EngineAgentDetail> {
-    return request(conn, `/agents/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch) }, d => engineAgentDetailSchema.parse(d))
+    return request(conn, `/agents/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(await withEffortForEngine(conn, patch)) }, d => engineAgentDetailSchema.parse(d))
 }
 
 // Switches on the schedules and webhooks a captured agent arrived with. The engine does it by
@@ -615,7 +626,7 @@ export async function chat(conn: EngineConnection, agentId: string, params: { se
     return fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/chat`, {
         method: 'POST',
         headers: buildHeaders(conn),
-        body: JSON.stringify(params),
+        body: JSON.stringify(await withEffortForEngine(conn, params)),
         signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
     })
 }

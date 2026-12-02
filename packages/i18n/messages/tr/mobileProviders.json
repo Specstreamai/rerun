@@ -120,6 +120,9 @@
         "effortLow": "Düşük",
         "effortMedium": "Orta",
         "effortHigh": "Yüksek",
+        "effortXhigh": "Çok yüksek",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "withEffort": "{description} · {effort}"
     },
     "ending": {

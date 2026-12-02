@@ -534,11 +534,17 @@
         "effortLow": "低",
         "effortMedium": "中",
         "effortHigh": "高",
+        "effortXhigh": "极高",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "由提供商决定",
         "effortLowHint": "快速回答",
         "effortMediumHint": "均衡",
         "effortHighHint": "思考更久",
-        "defaultFor": "{name} 的默认模型"
+        "defaultFor": "{name} 的默认模型",
+        "effortXhighHint": "思考久得多",
+        "effortMaxHint": "最深入的思考",
+        "effortUltraHint": "最久、最耗费"
     },
     "modelPickerProviders": {
         "pitch": {

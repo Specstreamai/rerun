@@ -66,20 +66,43 @@ Picking a model from the chat changes the model the coworker runs, in every conv
 
 ### Reasoning effort
 
-A model that can think for more or less time has a settings icon on its row. Click it to open **Reasoning** and pick how long the model thinks before it answers:
+A model that can think for more or less time has a settings icon on its row. Click it to open **Reasoning** and pick how long the model thinks before it answers. The menu lists the levels that model takes, so it changes from one model to another:
 
 | Level | What it does |
 | --- | --- |
-| **Default** | The provider's own choice, the level the model runs at when nothing is set |
+| **Default** | The provider's own choice: Rerun sends no level, and the model runs at its own default |
 | **Low** | Quick answers |
 | **Medium** | Balanced |
 | **High** | Thinks longer, which takes more time and more of your plan or credit |
+| **Extra high** | Thinks much longer |
+| **Max** | The deepest thinking the model offers |
+| **Ultra** | Codex only, past **Max**: the longest runs, and the ones that spend the most of your plan |
 
-Picking a level also picks that model, and saves the model with its level as the coworker's, for every conversation. The pill shows the level next to the model's name (**Opus 5.5 · High**), as does the model's row in the picker. Switching the coworker to another model resets its level to **Default**.
+**High** is the top level only on the models that stop there. On the others, **Extra high**, **Max** or **Ultra** go further.
+
+Picking a level also picks that model, and saves the model with its level as the coworker's, for every conversation. The pill shows the level next to the model's name (**Opus 5.5 · Max**), as does the model's row in the picker. Switching the coworker to another model resets its level to **Default**.
 
 In the [iPhone and Android app](/iphone-app), the same settings icon sits on the model's row of the picker. Tapping a model or a level there sets the coworker's model and level for every conversation with it, as on the web: the model pill of the message box says **Default for** and the coworker's name for a few seconds, and the level shows under the model's name.
 
-The setting exists for every Claude model except Haiku 4.5, through a subscription, an Anthropic key or OpenRouter, for the OpenAI models through ChatGPT, an API key or OpenRouter, for the Grok models through a Grok plan, and for the Google models through an API key or OpenRouter. The **Rerun** models, OpenCode and custom endpoints have no settings icon: they run at the level their provider picks.
+#### Levels per model, and what Rerun sends
+
+Each level goes to the provider under the same name, in the field its API or command line reads:
+
+| Connection | Models | Levels | Sent as |
+| --- | --- | --- | --- |
+| Claude subscription, Anthropic key | Opus 4.7 and later, Sonnet 5 and 5.5, Haiku 5.5, Fable | Low, Medium, High, Extra high, Max | `effort` of Claude Code, `effort` of the Anthropic API (`low`, `medium`, `high`, `xhigh`, `max`) |
+| | Opus 4.6, Sonnet 4.6 | Low, Medium, High, Max | the same |
+| | Opus 4.5, Sonnet 4.5 and earlier | Low, Medium, High | the same |
+| | Haiku 4.5 | none | |
+| ChatGPT subscription (Codex) | GPT-6 and GPT-5.6, except Luna | Low, Medium, High, Extra high, Max, Ultra | `effort` of the Codex turn (`low` … `ultra`) |
+| | GPT-6 Luna, GPT-5.6 Luna | Low, Medium, High, Extra high, Max | the same |
+| | GPT-5.5 and earlier | Low, Medium, High, Extra high | the same |
+| OpenAI key | GPT-5 and GPT-6 | Low, Medium, High | `reasoningEffort` of the OpenAI API |
+| Grok plan | every model | Low, Medium, High | `reasoningEffort` of the Responses API |
+| Google key | Gemini | Low, Medium, High | `thinkingLevel` of the Gemini API |
+| OpenRouter | Claude (except Haiku 4.5), OpenAI and Google models | Low, Medium, High | `reasoning.effort` of the OpenRouter request |
+
+The **Rerun** models, OpenCode and custom endpoints have no settings icon: they run at the level their provider picks.
 
 <Note>
   Connecting your own subscription or API key needs an active plan or a running trial. The picker offers **Start free trial** or **Subscribe** until then.

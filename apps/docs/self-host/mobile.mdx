@@ -50,6 +50,7 @@ What **Connect** says when it refuses an address:
 | `MOBILE_IOS_FREE_COLOR_BUILD`, `MOBILE_ANDROID_FREE_COLOR_BUILD` | The first iPhone and Android builds that draw a coworker in the color it was given, any `#rrggbb`. While they are empty, the app shows the closest of the 8 colors coworkers are born with. |
 | `MOBILE_IOS_QUOTE_BUILD`, `MOBILE_ANDROID_QUOTE_BUILD` | The first iPhone and Android builds that show a [reply to a passage](/concepts#reply-to-a-passage) as a quote at the top of the bubble. While they are empty, the app shows the passage as a quoted line before the words of the reply. |
 | `MOBILE_IOS_STICKER_BUILD`, `MOBILE_ANDROID_STICKER_BUILD` | The first iPhone and Android builds that draw a coworker's [sticker](/agents/configure). While they are empty, the app is not sent the sticker and draws the character without it. |
+| `MOBILE_IOS_DEEP_EFFORT_BUILD`, `MOBILE_ANDROID_DEEP_EFFORT_BUILD` | The first iPhone and Android builds that know the [reasoning efforts](/agents/configure#reasoning-effort) past **High** (**Extra high**, **Max**, **Ultra**). While they are empty, the app shows a coworker set to one of them as **High**. |
 
 Before you raise a minimum build, check who still runs an older one: your server counts, in the `app_build_days` table of its database, one row per person, build and day the app called it.
 

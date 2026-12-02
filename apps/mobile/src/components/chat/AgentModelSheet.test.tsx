@@ -80,6 +80,13 @@ describe('the reasoning effort of the model sheet', () => {
         expect(mocks.setAgentModel).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, 'scout', { connectionId: CLAUDE, model: 'claude-opus-5-5', effort: 'high' })
     })
 
+    it("lists the model's native levels, up to Max on Opus 5.5", async () => {
+        await open(null)
+        expect(screen.getAllByText(/^(Default|Low|Medium|High|Extra high|Max|Ultra)$/).map(node => node.props.children)).toEqual(['Default', 'Low', 'Medium', 'High', 'Extra high', 'Max'])
+        await fireEvent.press(screen.getByText('Max'))
+        expect(mocks.setAgentModel.mock.lastCall?.[2]).toEqual({ connectionId: CLAUDE, model: 'claude-opus-5-5', effort: 'max' })
+    })
+
     it('shows the level pinned on its row, and ticks it in the menu', async () => {
         await open({ connectionId: CLAUDE, model: 'claude-opus-5-5', effort: 'high' })
         expect(screen.getByTestId(`model-${CLAUDE}-claude-opus-5-5`)).toHaveTextContent(/High/)

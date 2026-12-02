@@ -534,11 +534,17 @@
         "effortLow": "נמוכה",
         "effortMedium": "בינונית",
         "effortHigh": "גבוהה",
+        "effortXhigh": "גבוהה מאוד",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "לפי בחירת הספק",
         "effortLowHint": "תשובות מהירות",
         "effortMediumHint": "מאוזנת",
         "effortHighHint": "חושב יותר זמן",
-        "defaultFor": "ברירת מחדל עבור {name}"
+        "defaultFor": "ברירת מחדל עבור {name}",
+        "effortXhighHint": "חושב הרבה יותר זמן",
+        "effortMaxHint": "החשיבה העמוקה ביותר",
+        "effortUltraHint": "הארוך והיקר ביותר"
     },
     "modelPickerProviders": {
         "pitch": {

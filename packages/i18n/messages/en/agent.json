@@ -646,11 +646,17 @@
         "effortLow": "Low",
         "effortMedium": "Medium",
         "effortHigh": "High",
+        "effortXhigh": "Extra high",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "Provider's choice",
         "effortLowHint": "Quick answers",
         "effortMediumHint": "Balanced",
         "effortHighHint": "Thinks longer",
-        "defaultFor": "Default for {name}"
+        "defaultFor": "Default for {name}",
+        "effortXhighHint": "Thinks much longer",
+        "effortMaxHint": "Deepest thinking",
+        "effortUltraHint": "Longest, costliest runs"
     },
     "modelPickerProviders": {
         "pitch": {

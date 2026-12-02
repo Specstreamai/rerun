@@ -1,5 +1,5 @@
 import type { streamText } from 'ai'
-import { acceptsReasoningEffort, type Provider, type ReasoningEffort } from '@rerun/contracts'
+import { effortFor, type Provider, type ReasoningEffort } from '@rerun/contracts'
 import { opencodeModel } from '../connections/opencode-catalog.js'
 import { behaviourOf } from './opencode.js'
 import type { ModelOverride } from './providers.js'
@@ -44,10 +44,10 @@ export function mergeProviderOptions(base: ProviderOptions | undefined, extra: P
 
 // The effort a run asks for. The conversation's pick wins; without one, the agent's own effort goes
 // with the model it was picked for, so a backup, a handover or a routine pinned to another model runs
-// on that model's default. A model that takes no effort never gets one.
+// on that model's default. A level the model does not take comes down to the deepest it does.
 export function runEffort(agent: Pick<LoadedAgent, 'config'>, override: ModelOverride | undefined, provider: Provider, model: string): ReasoningEffort | null {
     const effort = override?.effort !== undefined ? override.effort : model === agent.config.model ? agent.config.effort : null
-    return effort && acceptsReasoningEffort(provider, model) ? effort : null
+    return effortFor(provider, model, effort)
 }
 
 // The effort in each API's own words. The CLIs and OpenRouter take theirs elsewhere (see

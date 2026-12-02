@@ -12,7 +12,7 @@ import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { ChevronDownIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { acceptsReasoningEffort, REASONING_EFFORT_KEY, type PinnedModel, type ReasoningEffort } from '@rerun/contracts'
+import { effortFor, REASONING_EFFORT_KEY, type PinnedModel, type ReasoningEffort } from '@rerun/contracts'
 import { useDialogPortalContainer } from '@rerun/ui/forms'
 import { ACTIVE_CHIP } from '@rerun/ui/new-agent'
 import { useTranslations } from 'next-intl'
@@ -45,7 +45,7 @@ export function NewAgentModelPicker({ value, onChange }: { value: PinnedModel | 
     }, [open, refresh])
 
     const isChecked = (group: ConnectionGroup, model: string) => value?.connectionId === group.connectionId && value.model === model
-    const rowEffort = (group: ConnectionGroup, model: string): ReasoningEffort | null => (isChecked(group, model) && acceptsReasoningEffort(group.provider, model) ? (value?.effort ?? null) : null)
+    const rowEffort = (group: ConnectionGroup, model: string): ReasoningEffort | null => (isChecked(group, model) ? effortFor(group.provider, model, value?.effort) : null)
 
     const pick = (next: PinnedModel | null) => {
         onChange(next)
@@ -82,7 +82,10 @@ export function NewAgentModelPicker({ value, onChange }: { value: PinnedModel | 
                     onPickDefault={() => pick(null)}
                     isChecked={isChecked}
                     rowEffort={rowEffort}
-                    onPick={(group, model, effort) => pick({ connectionId: group.connectionId, model, ...(effort && acceptsReasoningEffort(group.provider, model) ? { effort } : {}) })}
+                    onPick={(group, model, effort) => {
+                        const level = effortFor(group.provider, model, effort)
+                        pick({ connectionId: group.connectionId, model, ...(level ? { effort: level } : {}) })
+                    }}
                     renderStar={(group, model) => isChecked(group, model.id) && <CoworkerDefaultStar />}
                     onAddProvider={addProvider}
                     onManage={manage}

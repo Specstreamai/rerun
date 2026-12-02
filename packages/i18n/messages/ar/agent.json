@@ -534,11 +534,17 @@
         "effortLow": "منخفض",
         "effortMedium": "متوسط",
         "effortHigh": "مرتفع",
+        "effortXhigh": "مرتفع جدًا",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "اختيار المزوّد",
         "effortLowHint": "إجابات سريعة",
         "effortMediumHint": "متوازن",
         "effortHighHint": "يفكر لوقت أطول",
-        "defaultFor": "افتراضي لـ {name}"
+        "defaultFor": "افتراضي لـ {name}",
+        "effortXhighHint": "يفكر لوقت أطول بكثير",
+        "effortMaxHint": "أعمق تفكير",
+        "effortUltraHint": "الأطول والأكثر تكلفة"
     },
     "modelPickerProviders": {
         "pitch": {

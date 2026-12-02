@@ -6,7 +6,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-health-'))
 process.env.RERUN_API_KEY = 'secret'
 
 const { describe, expect, it, vi } = await import('vitest')
-const { ENGINE_CAPABILITY_ARTIFACT_UPDATE, ENGINE_CAPABILITY_FILES_STREAM, ENGINE_CAPABILITY_FOREMAN_COWORKER, ENGINE_CAPABILITY_FOREMAN_FILES, ENGINE_CAPABILITY_MCP_FILE_SECRETS, ENGINE_CAPABILITY_MESSAGE_EDIT, ENGINE_CAPABILITY_SCHEDULE_RENAME, ENGINE_CAPABILITY_SCRIPT_ROUTINES, ENGINE_CAPABILITY_SIDE_QUESTION, ENGINE_CAPABILITY_OPENCODE, ENGINE_CAPABILITY_REMOTE_COMPUTERS, ENGINE_CAPABILITY_VAULT_INSTANCE, ENGINE_CAPABILITY_VAULT_RENAME } = await import('@rerun/contracts')
+const { ENGINE_CAPABILITY_ARTIFACT_UPDATE, ENGINE_CAPABILITY_DEEP_EFFORT, ENGINE_CAPABILITY_FILES_STREAM, ENGINE_CAPABILITY_FOREMAN_COWORKER, ENGINE_CAPABILITY_FOREMAN_FILES, ENGINE_CAPABILITY_MCP_FILE_SECRETS, ENGINE_CAPABILITY_MESSAGE_EDIT, ENGINE_CAPABILITY_SCHEDULE_RENAME, ENGINE_CAPABILITY_SCRIPT_ROUTINES, ENGINE_CAPABILITY_SIDE_QUESTION, ENGINE_CAPABILITY_OPENCODE, ENGINE_CAPABILITY_REMOTE_COMPUTERS, ENGINE_CAPABILITY_VAULT_INSTANCE, ENGINE_CAPABILITY_VAULT_RENAME } = await import('@rerun/contracts')
 const { createServer } = await import('../server.js')
 const { claimSession, registerRunAbort, releaseSession, unregisterRunAbort } = await import('../../runtime/run-control.js')
 const { buildCommit, processStartedAt } = await import('../../runtime/build-info.js')
@@ -48,6 +48,7 @@ describe('GET /health', () => {
         expect(body.capabilities).toContain(ENGINE_CAPABILITY_ARTIFACT_UPDATE)
         expect(body.capabilities).toContain(ENGINE_CAPABILITY_MESSAGE_EDIT)
         expect(body.capabilities).toContain(ENGINE_CAPABILITY_MCP_FILE_SECRETS)
+        expect(body.capabilities).toContain(ENGINE_CAPABILITY_DEEP_EFFORT)
         expect(Number.isNaN(Date.parse(body.startedAt))).toBe(false)
     })
 

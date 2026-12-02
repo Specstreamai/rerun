@@ -120,6 +120,9 @@
         "effortLow": "낮음",
         "effortMedium": "보통",
         "effortHigh": "높음",
+        "effortXhigh": "매우 높음",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "withEffort": "{description} · {effort}"
     },
     "ending": {

@@ -534,11 +534,17 @@
         "effortLow": "Низьке",
         "effortMedium": "Середнє",
         "effortHigh": "Високе",
+        "effortXhigh": "Дуже високе",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "На вибір провайдера",
         "effortLowHint": "Швидкі відповіді",
         "effortMediumHint": "Збалансовано",
         "effortHighHint": "Думає довше",
-        "defaultFor": "За замовчуванням для {name}"
+        "defaultFor": "За замовчуванням для {name}",
+        "effortXhighHint": "Думає набагато довше",
+        "effortMaxHint": "Найглибше мислення",
+        "effortUltraHint": "Найдовше й найдорожче"
     },
     "modelPickerProviders": {
         "pitch": {

@@ -534,11 +534,17 @@
         "effortLow": "낮음",
         "effortMedium": "중간",
         "effortHigh": "높음",
+        "effortXhigh": "매우 높음",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
         "effortDefaultHint": "제공자 기본 설정",
         "effortLowHint": "빠른 답변",
         "effortMediumHint": "균형",
         "effortHighHint": "더 오래 생각",
-        "defaultFor": "{name}의 기본 모델"
+        "defaultFor": "{name}의 기본 모델",
+        "effortXhighHint": "훨씬 더 오래 생각",
+        "effortMaxHint": "가장 깊은 사고",
+        "effortUltraHint": "가장 길고 비용이 큼"
     },
     "modelPickerProviders": {
         "pitch": {
