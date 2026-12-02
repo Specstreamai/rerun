@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "Reddit-posts"
                 }
+            },
+            "video": {
+                "generate": "Seconden video",
+                "sound": {
+                    "generate": "Seconden video met geluid"
+                }
+            },
+            "music": {
+                "generate": "Muzieknummers"
+            },
+            "image": {
+                "generate": "Afbeeldingen"
             }
         }
     },

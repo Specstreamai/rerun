@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Leest Reddit"
             }
+        },
+        "video": {
+            "generate": "Maakt een video",
+            "sound": {
+                "generate": "Maakt een video met geluid"
+            }
+        },
+        "music": {
+            "generate": "Maakt muziek"
+        },
+        "image": {
+            "generate": "Maakt een afbeelding"
         }
     },
     "errors": {

@@ -1,4 +1,4 @@
-import { paidDataEntry, paidDataRouteMaxCostUsd, type PaidDataCapability } from '@rerun/contracts'
+import { paidDataEntry, paidDataRouteMaxCostUsd, paidGeneration, type PaidDataCapability } from '@rerun/contracts'
 
 const TREG_BASE_URL = 'https://treg.to'
 // A routed call walks its providers one after the other and polls an async one for up to 60
@@ -125,18 +125,18 @@ function resultOf(capability: PaidDataCapability, body: TregBody, asked: number 
     return { output, verification, advice, ignoredFilters, ...(rows ? { rows } : {}), ...(omittedFields ? { omittedFields } : {}) }
 }
 
+type TregTags = { workspaceId: number; agentId: string | null }
+
+// Set here and never by the model: it is what lets Treg's usage be reconciled per workspace.
+const metaOf = (tags: TregTags): string => [`customer=ws_${tags.workspaceId}`, tags.agentId ? `agent=${tags.agentId.replace(/[^\w-]/g, '_')}` : null].filter(Boolean).join(', ')
+
+const unreachable = (err: unknown) => ({ status: null, outcome: 'error' as const, costMicros: 0, callId: null, error: err instanceof Error ? err.message : 'Treg could not be reached', errorCode: null })
+
 // Returns null when no token is configured: the caller has nothing to call Treg with.
-export async function callTregCapability(
-    capability: PaidDataCapability,
-    params: Record<string, unknown>,
-    tags: { workspaceId: number; agentId: string | null },
-    options: { full?: boolean } = {},
-): Promise<TregCall | null> {
+export async function callTregCapability(capability: PaidDataCapability, params: Record<string, unknown>, tags: TregTags, options: { full?: boolean } = {}): Promise<TregCall | null> {
     const token = process.env.TREG_API_TOKEN
     if (!token) return null
-
-    // Set here and never by the model: it is what lets Treg's usage be reconciled per workspace.
-    const meta = [`customer=ws_${tags.workspaceId}`, tags.agentId ? `agent=${tags.agentId.replace(/[^\w-]/g, '_')}` : null].filter(Boolean).join(', ')
+    const meta = metaOf(tags)
 
     try {
         // The ceiling bounds the whole provider waterfall: a provider past it is refused unbilled.
@@ -157,6 +157,105 @@ export async function callTregCapability(
         const full = options.full && body.output ? { output: body.output, raw: withoutBilling(body.raw ?? null), notes: notesOf(body) } : null
         return { status: res.status, outcome: outcomeOf(capability, body, res.status), costMicros, servedBy, callId, result: resultOf(capability, body, asked, !!full), full, error: null, errorCode: null }
     } catch (err) {
-        return { status: null, outcome: 'error', costMicros: 0, servedBy: null, callId: null, result: null, full: null, error: err instanceof Error ? err.message : 'Treg could not be reached', errorCode: null }
+        return { ...unreachable(err), servedBy: null, result: null, full: null }
+    }
+}
+
+// A generated file: a link to download it before it expires (a day for Replicate), or the file
+// itself when the provider answers with it inline (Lyria's MP3).
+export type TregMedia = { url: string } | { base64: string; mimeType: string }
+
+export type TregGeneration = {
+    status: number | null
+    outcome: TregOutcome
+    // On a task still running: what Treg reserved, charged only if the task succeeds.
+    costMicros: number
+    callId: string | null
+    media: TregMedia | null
+    error: string | null
+    errorCode: string | null
+}
+
+type ReplicatePrediction = { status?: unknown; output?: unknown; error?: unknown }
+type GeminiAnswer = { candidates?: { finishReason?: unknown; content?: { parts?: { inlineData?: { mimeType?: unknown; data?: unknown } }[] } }[] }
+type TregTask = { state?: unknown; result_url?: unknown; error?: unknown }
+
+const FAILED_STATES = new Set(['failed', 'canceled', 'cancelled', 'error', 'expired'])
+
+const firstUrl = (output: unknown): string | null => asText(Array.isArray(output) ? output[0] : output)
+
+function inlineMedia(body: GeminiAnswer): TregMedia | null {
+    const candidate = body.candidates?.[0]
+    const inline = candidate?.content?.parts?.find(part => typeof part.inlineData?.data === 'string')?.inlineData
+    const base64 = asText(inline?.data)
+    return base64 ? { base64, mimeType: asText(inline?.mimeType) ?? 'application/octet-stream' } : null
+}
+
+// Replicate answers with the prediction, usually still running; Gemini answers with the file.
+function readGeneration(body: unknown): Pick<TregGeneration, 'outcome' | 'media' | 'error'> {
+    if (body && typeof body === 'object' && 'candidates' in body) {
+        const media = inlineMedia(body as GeminiAnswer)
+        return media ? { outcome: 'ok', media, error: null } : { outcome: 'miss', media: null, error: null }
+    }
+    const prediction = (body ?? {}) as ReplicatePrediction
+    const status = asText(prediction.status)
+    if (status === 'succeeded') {
+        const url = firstUrl(prediction.output)
+        return url ? { outcome: 'ok', media: { url }, error: null } : { outcome: 'miss', media: null, error: null }
+    }
+    if (status && FAILED_STATES.has(status)) return { outcome: 'error', media: null, error: asText(prediction.error) ?? `The generation ${status}` }
+    return { outcome: 'pending', media: null, error: null }
+}
+
+// Starts a generation on the provider endpoint its catalog entry names. Null without a token.
+export async function startTregGeneration(capability: PaidDataCapability, params: Record<string, unknown>, tags: TregTags): Promise<TregGeneration | null> {
+    const token = process.env.TREG_API_TOKEN
+    const generation = paidGeneration(capability)
+    if (!token || !generation) return null
+
+    try {
+        const query = generation.query ? `?${new URLSearchParams(generation.query)}` : ''
+        const res = await fetch(`${TREG_BASE_URL}/call/${generation.endpoint}${query}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Treg-Token': token,
+                'X-Treg-Meta': metaOf(tags),
+                'X-Treg-Route-Max-Cost': paidDataRouteMaxCostUsd(capability, params).toFixed(4),
+            },
+            body: JSON.stringify(generation.body(params)),
+            signal: AbortSignal.timeout(TIMEOUT_MS),
+        })
+        const body = (await res.json().catch(() => null)) as unknown
+        const costMicros = Number(res.headers.get('x-treg-cost-micro') ?? 0) || 0
+        const callId = res.headers.get('x-treg-call-id')
+        if (!res.ok || !body) return { status: res.status, outcome: 'error', costMicros, callId, media: null, ...errorOf(body as TregBody | null, res.status) }
+        const read = readGeneration(body)
+        if (read.outcome === 'pending' && !callId) return { status: res.status, outcome: 'error', costMicros, callId, media: null, error: 'Treg gave no id to follow the generation by', errorCode: null }
+        return { status: res.status, costMicros, callId, ...read, errorCode: null }
+    } catch (err) {
+        return { ...unreachable(err), media: null }
+    }
+}
+
+// Where a generation started by `startTregGeneration` stands. Polling is free: what the task costs
+// was reserved when it started.
+export async function pollTregGeneration(callId: string): Promise<TregGeneration | null> {
+    const token = process.env.TREG_API_TOKEN
+    if (!token) return null
+
+    try {
+        const res = await fetch(`${TREG_BASE_URL}/tasks/${encodeURIComponent(callId)}`, { headers: { 'X-Treg-Token': token }, signal: AbortSignal.timeout(30_000) })
+        const body = (await res.json().catch(() => null)) as TregTask | null
+        if (!res.ok || !body) return { status: res.status, outcome: 'error', costMicros: 0, callId, media: null, ...errorOf(body as TregBody | null, res.status) }
+        const state = asText(body.state)
+        if (state === 'succeeded') {
+            const url = asText(body.result_url)
+            return { status: res.status, outcome: url ? 'ok' : 'miss', costMicros: 0, callId, media: url ? { url } : null, error: null, errorCode: null }
+        }
+        if ((state && FAILED_STATES.has(state)) || asText(body.error)) return { status: res.status, outcome: 'error', costMicros: 0, callId, media: null, error: asText(body.error) ?? `The generation ${state}`, errorCode: null }
+        return { status: res.status, outcome: 'pending', costMicros: 0, callId, media: null, error: null, errorCode: null }
+    } catch (err) {
+        return { ...unreachable(err), callId, media: null }
     }
 }

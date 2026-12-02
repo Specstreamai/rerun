@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Liest Reddit"
             }
+        },
+        "video": {
+            "generate": "Erstellt ein Video",
+            "sound": {
+                "generate": "Erstellt ein Video mit Ton"
+            }
+        },
+        "music": {
+            "generate": "Erstellt Musik"
+        },
+        "image": {
+            "generate": "Erstellt ein Bild"
         }
     },
     "errors": {

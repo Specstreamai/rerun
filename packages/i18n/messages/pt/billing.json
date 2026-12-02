@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "Posts do Reddit"
                 }
+            },
+            "video": {
+                "generate": "Segundos de vídeo",
+                "sound": {
+                    "generate": "Segundos de vídeo com som"
+                }
+            },
+            "music": {
+                "generate": "Faixas de música"
+            },
+            "image": {
+                "generate": "Imagens"
             }
         }
     },

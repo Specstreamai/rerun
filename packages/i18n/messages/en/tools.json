@@ -2,7 +2,7 @@
     "_context": {
         "labels": "Name of a step in the chat: the tool an AI coworker called. Short, like a menu item. Past-tense ones ('Asked the user') say what the coworker did.",
         "activities": "What an AI coworker is doing right now, shown animated beside it while a step runs.",
-        "paidData": "What an AI coworker is doing while it buys data from a paid source, shown in its steps and under its reply.",
+        "paidData": "What an AI coworker is doing while it buys data from a paid source, or makes a video, a music track or an image, shown in its steps and under its reply.",
         "errors.notFound": "A step failed because the AI called a tool that does not exist.",
         "labels.remote_exec": "A coworker ran a command on a person's own computer linked to Rerun. {program} is the program (ffmpeg) or 'a command'; #{computer} is its handle, e.g. #studio-pc. Keep the # before it."
     },
@@ -386,6 +386,18 @@
             "post": {
                 "detail": "Reading Reddit"
             }
+        },
+        "video": {
+            "generate": "Making a video",
+            "sound": {
+                "generate": "Making a video with sound"
+            }
+        },
+        "music": {
+            "generate": "Making music"
+        },
+        "image": {
+            "generate": "Making an image"
         }
     },
     "errors": {

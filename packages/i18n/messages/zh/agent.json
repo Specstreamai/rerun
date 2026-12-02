@@ -363,9 +363,9 @@
                 "help": "允许同事在成员通过 {brand} 桌面应用关联到工作区的电脑上运行命令、读写文件和启动长时间任务，这些电脑以 # 命名。每条命令以及允许范围之外的每个文件夹，都需要聊天中的相关人员同意，除非电脑的所有者另有设置。"
             },
             "paidData": {
-                "label": "潜在客户、SEO 和社交数据",
+                "label": "潜在客户、数据和媒体",
                 "blurb": "从您的 {brand} 积分中扣费",
-                "help": "允许同事查找潜在客户及其工作邮箱、电话号码和公司数据，查看搜索量、关键词建议和外链，读取 Google 搜索结果和本地商家，并读取 LinkedIn、TikTok、Instagram、X、YouTube、Facebook 和 Reddit 上的公开资料和帖子，无需订阅 Apollo、Semrush 或爬虫服务。每次调用都从您的 {brand} 积分中扣费，同事会先请您批准预估费用。"
+                "help": "允许同事查找潜在客户及其工作邮箱、电话号码和公司数据，查看搜索量、关键词建议和外链，读取 Google 搜索结果和本地商家，并读取 LinkedIn、TikTok、Instagram、X、YouTube、Facebook 和 Reddit 上的公开资料和帖子，无需订阅 Apollo、Semrush 或爬虫服务。它还能按需生成视频、音乐和图片，无需 Pika 或 fal.ai 账号。每次调用都从您的 {brand} 积分中扣费，同事会先请您批准预估费用。"
             },
             "requestSecret": {
                 "label": "索取凭据",

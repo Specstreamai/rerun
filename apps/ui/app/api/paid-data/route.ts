@@ -1,11 +1,11 @@
 import { after } from 'next/server'
 import { z } from 'zod'
-import { isPaidDataCapability, legacyPaidDataCapability, PAID_DATA_FULL_ANSWER_HEADER, PAID_DATA_ROUTE_MAX_COST_ERROR, PAID_DATA_TOOL, parsePaidDataParams } from '@rerun/contracts'
+import { isPaidDataCapability, legacyPaidDataCapability, PAID_DATA_FULL_ANSWER_HEADER, PAID_DATA_ROUTE_MAX_COST_ERROR, PAID_DATA_TOOL, paidGeneration, parsePaidDataParams, type PaidDataCapability } from '@rerun/contracts'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
-import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, RERUN_CREDIT_PAUSED_ERROR, recordPaidDataUsage } from '@/ee/services/rerunBudget.service'
+import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, pendingPaidMicros, remainingMicros, RERUN_CREDIT_PAUSED_ERROR, recordPaidDataUsage, type WorkspaceBudget } from '@/ee/services/rerunBudget.service'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import { billedMicros, paidDataPriceMultiplier } from '@/lib/paid-data/pricing'
-import { callTregCapability, type TregCall, type TregFullAnswer } from '@/lib/paid-data/treg'
+import { callTregCapability, startTregGeneration, type TregCall, type TregFullAnswer } from '@/lib/paid-data/treg'
 
 // The one door a coworker's paid data tools go through. The engine calls it with its RERUN_API_KEY,
 // which names one workspace: the Treg token never leaves the app, and every call is billed on that
@@ -65,6 +65,7 @@ export async function POST(req: Request): Promise<Response> {
 
     const engineAgentId = req.headers.get('x-rerun-agent')
     const startedAt = Date.now()
+    if (paidGeneration(capability)) return generate(capability, params.params, budget, engineAgentId, startedAt)
     const wantsFull = req.headers.get(PAID_DATA_FULL_ANSWER_HEADER) === '1'
     const call = await callTregCapability(capability, params.params, { workspaceId: budget.workspaceId, agentId: engineAgentId }, { full: wantsFull })
     if (!call) return Response.json({ error: 'Paid data is not configured' }, { status: 503 })
@@ -107,8 +108,50 @@ export async function POST(req: Request): Promise<Response> {
     return Response.json({ outcome: call.outcome, result: call.result, costMicros: billed, servedBy: call.servedBy, ...saved })
 }
 
-function isProviderUnavailable(call: TregCall): boolean {
+function isProviderUnavailable(call: Pick<TregCall, 'outcome' | 'status'>): boolean {
     return call.outcome === 'error' && (call.status === null || call.status === 429 || call.status >= 500)
+}
+
+// A video, a track or an image. A task still running is recorded as pending with what Treg reserved
+// for it, billed nothing: /api/paid-data/task, or the sweep when nobody waits for it, bills it once
+// it is made. Only a file made is billed.
+async function generate(capability: PaidDataCapability, params: Record<string, unknown>, budget: WorkspaceBudget, agentId: string | null, startedAt: number): Promise<Response> {
+    if (remainingMicros(budget) - (await pendingPaidMicros(budget.workspaceId)) <= 0) {
+        after(() => notifyBudgetExhausted(budget.workspaceId))
+        return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
+    }
+    const tags = { workspaceId: budget.workspaceId, agentId }
+    const call = await startTregGeneration(capability, params, tags)
+    if (!call) return Response.json({ error: 'Paid data is not configured' }, { status: 503 })
+
+    const servedBy = paidGeneration(capability)?.endpoint ?? null
+    const billed = call.outcome === 'ok' ? billedMicros(call.costMicros) : 0
+    try {
+        await recordPaidDataUsage({
+            workspace_id: tags.workspaceId,
+            engine_agent_id: tags.agentId,
+            tool: PAID_DATA_TOOL,
+            capability: `treg.${capability}`,
+            served_by: servedBy,
+            outcome: call.outcome,
+            provider_cost_micros: call.outcome === 'error' ? 0 : call.costMicros,
+            billed_micros: billed,
+            treg_status: call.status,
+            treg_call_id: call.callId,
+            duration_ms: Date.now() - startedAt,
+        })
+    } catch (err) {
+        console.error('[paid-data] could not record the generation:', call.callId, err instanceof Error ? err.message : err)
+    }
+
+    if (call.status === 402 && call.errorCode !== PAID_DATA_ROUTE_MAX_COST_ERROR) {
+        console.error('[paid-data] the Treg balance is exhausted, every paid data call fails until it is topped up')
+        return Response.json({ error: 'Paid data is temporarily unavailable' }, { status: 503 })
+    }
+    if (isProviderUnavailable(call)) return Response.json({ error: 'Paid data is temporarily unavailable', costMicros: 0 }, { status: 503 })
+    if (call.outcome === 'error') return Response.json({ error: call.error ?? 'The generation failed', costMicros: 0 }, { status: 422 })
+    if (call.outcome === 'pending') return Response.json({ outcome: 'pending', task: call.callId, costMicros: 0, servedBy })
+    return Response.json({ outcome: call.outcome, media: call.media, costMicros: billed, servedBy, callId: call.callId })
 }
 
 function capRaw(full: TregFullAnswer | null): (TregFullAnswer & { rawDropped?: true }) | null {

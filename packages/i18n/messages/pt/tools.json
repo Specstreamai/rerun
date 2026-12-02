@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Lendo o Reddit"
             }
+        },
+        "video": {
+            "generate": "Criando um vídeo",
+            "sound": {
+                "generate": "Criando um vídeo com som"
+            }
+        },
+        "music": {
+            "generate": "Criando música"
+        },
+        "image": {
+            "generate": "Criando uma imagem"
         }
     },
     "errors": {

@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Reddit 읽는 중"
             }
+        },
+        "video": {
+            "generate": "동영상 만드는 중",
+            "sound": {
+                "generate": "소리 있는 동영상 만드는 중"
+            }
+        },
+        "music": {
+            "generate": "음악 만드는 중"
+        },
+        "image": {
+            "generate": "이미지 만드는 중"
         }
     },
     "errors": {

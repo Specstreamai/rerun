@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "Reddit gönderileri"
                 }
+            },
+            "video": {
+                "generate": "Video saniyesi",
+                "sound": {
+                    "generate": "Sesli video saniyesi"
+                }
+            },
+            "music": {
+                "generate": "Müzik parçaları"
+            },
+            "image": {
+                "generate": "Görseller"
             }
         }
     },

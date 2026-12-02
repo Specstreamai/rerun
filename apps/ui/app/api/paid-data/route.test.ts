@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PAID_DATA_FULL_ANSWER_HEADER } from '@rerun/contracts'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
-import { getWorkspaceBudgetByEngineKey, hasRemainingBudget, recordPaidDataUsage } from '@/ee/services/rerunBudget.service'
-import { callTregCapability, type TregCall } from '@/lib/paid-data/treg'
+import { getWorkspaceBudgetByEngineKey, hasRemainingBudget, pendingPaidMicros, recordPaidDataUsage, remainingMicros } from '@/ee/services/rerunBudget.service'
+import { callTregCapability, startTregGeneration, type TregCall } from '@/lib/paid-data/treg'
 import { GET, POST } from './route'
 
 vi.mock('next/server', () => ({ after: (fn: () => void) => fn() }))
@@ -11,10 +11,12 @@ vi.mock('@/ee/services/rerunBudget.service', () => ({
     ensureCurrentPeriod: vi.fn(async (b: unknown) => b),
     getWorkspaceBudgetByEngineKey: vi.fn(),
     hasRemainingBudget: vi.fn(() => true),
+    pendingPaidMicros: vi.fn(async () => 0),
+    remainingMicros: vi.fn(() => 5_000_000),
     recordPaidDataUsage: vi.fn(),
     RERUN_CREDIT_PAUSED_ERROR: 'rerun_credit_paused',
 }))
-vi.mock('@/lib/paid-data/treg', () => ({ callTregCapability: vi.fn() }))
+vi.mock('@/lib/paid-data/treg', () => ({ callTregCapability: vi.fn(), startTregGeneration: vi.fn() }))
 vi.mock('@rerun/cloud/billing', () => ({ get BILLING_ENABLED() { return billing.enabled } }))
 
 const billing = vi.hoisted(() => ({ enabled: true }))
@@ -271,5 +273,71 @@ describe('GET /api/paid-data', () => {
         } finally {
             billing.enabled = true
         }
+    })
+})
+
+describe('POST /api/paid-data, a generation', () => {
+    const video = { capability: 'video.generate', params: { prompt: 'a bottle on a table', duration: 5 } }
+
+    beforeEach(() => {
+        vi.clearAllMocks()
+        delete process.env.PAID_DATA_PRICE_MULTIPLIER
+        vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ workspaceId: WORKSPACE_ID } as Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>)
+        vi.mocked(hasRemainingBudget).mockReturnValue(true)
+        vi.mocked(remainingMicros).mockReturnValue(5_000_000)
+        vi.mocked(pendingPaidMicros).mockResolvedValue(0)
+        vi.mocked(recordPaidDataUsage).mockResolvedValue(undefined)
+    })
+
+    it('starts it on Treg and records it pending with what Treg reserved, billing nothing yet', async () => {
+        vi.mocked(startTregGeneration).mockResolvedValue({ status: 201, outcome: 'pending', costMicros: 180_000, callId: 'treg-call-1', media: null, error: null, errorCode: null })
+
+        const res = await POST(paidRequest({ body: video }))
+
+        expect(callTregCapability).not.toHaveBeenCalled()
+        expect(startTregGeneration).toHaveBeenCalledWith('video.generate', { prompt: 'a bottle on a table', duration: 5, resolution: '720p', aspect_ratio: '16:9' }, { workspaceId: WORKSPACE_ID, agentId: 'prospector' })
+        expect(recordPaidDataUsage).toHaveBeenCalledWith(expect.objectContaining({ capability: 'treg.video.generate', outcome: 'pending', provider_cost_micros: 180_000, billed_micros: 0, treg_call_id: 'treg-call-1', served_by: 'replicate.video-gen.seedance-1-lite' }))
+        expect(await res.json()).toEqual({ outcome: 'pending', task: 'treg-call-1', costMicros: 0, servedBy: 'replicate.video-gen.seedance-1-lite' })
+    })
+
+    it('bills a track made at once and hands the file over', async () => {
+        process.env.PAID_DATA_PRICE_MULTIPLIER = '1.5'
+        vi.mocked(startTregGeneration).mockResolvedValue({ status: 200, outcome: 'ok', costMicros: 40_000, callId: 'treg-call-2', media: { base64: 'SUQz', mimeType: 'audio/mpeg' }, error: null, errorCode: null })
+
+        const res = await POST(paidRequest({ body: { capability: 'music.generate', params: { prompt: 'upbeat' } } }))
+
+        expect(recordPaidDataUsage).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'ok', provider_cost_micros: 40_000, billed_micros: 60_000 }))
+        expect(await res.json()).toMatchObject({ outcome: 'ok', media: { base64: 'SUQz', mimeType: 'audio/mpeg' }, costMicros: 60_000, callId: 'treg-call-2' })
+    })
+
+    it('bills nothing for a track that came back without its file', async () => {
+        vi.mocked(startTregGeneration).mockResolvedValue({ status: 200, outcome: 'miss', costMicros: 40_000, callId: 'treg-call-4', media: null, error: null, errorCode: null })
+
+        const res = await POST(paidRequest({ body: { capability: 'music.generate', params: { prompt: 'upbeat' } } }))
+
+        expect(recordPaidDataUsage).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'miss', provider_cost_micros: 40_000, billed_micros: 0 }))
+        expect(await res.json()).toMatchObject({ outcome: 'miss', costMicros: 0 })
+    })
+
+    it('starts nothing when the generations still being made already take the credit left', async () => {
+        vi.mocked(remainingMicros).mockReturnValue(300_000)
+        vi.mocked(pendingPaidMicros).mockResolvedValue(360_000)
+
+        const res = await POST(paidRequest({ body: video }))
+
+        expect(res.status).toBe(402)
+        expect(await res.json()).toEqual({ error: 'rerun_budget_exhausted' })
+        expect(pendingPaidMicros).toHaveBeenCalledWith(WORKSPACE_ID)
+        expect(startTregGeneration).not.toHaveBeenCalled()
+    })
+
+    it('bills nothing for a generation Treg refused', async () => {
+        vi.mocked(startTregGeneration).mockResolvedValue({ status: 422, outcome: 'error', costMicros: 0, callId: 'treg-call-3', media: null, error: 'prompt refused', errorCode: null })
+
+        const res = await POST(paidRequest({ body: video }))
+
+        expect(res.status).toBe(422)
+        expect(await res.json()).toEqual({ error: 'prompt refused', costMicros: 0 })
+        expect(recordPaidDataUsage).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'error', billed_micros: 0, provider_cost_micros: 0 }))
     })
 })

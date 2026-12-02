@@ -475,9 +475,9 @@
                 "help": "Lets the coworker run commands, read and write files and start long jobs on the computers people linked to the workspace from the {brand} desktop app, named with #. Every command and every folder outside the allowed ones waits for the yes of the person in the chat, unless the computer's owner said otherwise."
             },
             "paidData": {
-                "label": "Leads, SEO & social data",
+                "label": "Leads, data & media",
                 "blurb": "Paid from your {brand} credits",
-                "help": "Lets the coworker find prospects, their work emails and phone numbers and company data, check search volumes, keyword ideas and backlinks, read Google results and local businesses, and read public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit, without an Apollo, Semrush or scraping subscription. Each call is paid from your {brand} credits, and the coworker asks you to approve an estimated cost first."
+                "help": "Lets the coworker find prospects, their work emails and phone numbers and company data, check search volumes, keyword ideas and backlinks, read Google results and local businesses, and read public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit, without an Apollo, Semrush or scraping subscription. It also makes videos, music tracks and images on request, without a Pika or fal.ai account. Each call is paid from your {brand} credits, and the coworker asks you to approve an estimated cost first."
             },
             "requestSecret": {
                 "label": "Ask for a credential",

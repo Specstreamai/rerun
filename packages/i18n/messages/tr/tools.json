@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Reddit okunuyor"
             }
+        },
+        "video": {
+            "generate": "Video oluşturuluyor",
+            "sound": {
+                "generate": "Sesli video oluşturuluyor"
+            }
+        },
+        "music": {
+            "generate": "Müzik oluşturuluyor"
+        },
+        "image": {
+            "generate": "Görsel oluşturuluyor"
         }
     },
     "errors": {

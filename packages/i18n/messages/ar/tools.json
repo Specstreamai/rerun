@@ -379,6 +379,18 @@
             "post": {
                 "detail": "يقرأ Reddit"
             }
+        },
+        "video": {
+            "generate": "ينشئ فيديو",
+            "sound": {
+                "generate": "ينشئ فيديو بصوت"
+            }
+        },
+        "music": {
+            "generate": "ينشئ موسيقى"
+        },
+        "image": {
+            "generate": "ينشئ صورة"
         }
     },
     "errors": {

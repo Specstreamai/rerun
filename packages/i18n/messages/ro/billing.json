@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "Postări Reddit"
                 }
+            },
+            "video": {
+                "generate": "Secunde de video",
+                "sound": {
+                    "generate": "Secunde de video cu sunet"
+                }
+            },
+            "music": {
+                "generate": "Piese muzicale"
+            },
+            "image": {
+                "generate": "Imagini"
             }
         }
     },

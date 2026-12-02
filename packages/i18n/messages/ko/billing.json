@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "Reddit 게시물"
                 }
+            },
+            "video": {
+                "generate": "동영상 초",
+                "sound": {
+                    "generate": "소리 있는 동영상 초"
+                }
+            },
+            "music": {
+                "generate": "음악 트랙"
+            },
+            "image": {
+                "generate": "이미지"
             }
         }
     },

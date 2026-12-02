@@ -363,9 +363,9 @@
                 "help": "Laat de coworker commando's uitvoeren, bestanden lezen en schrijven en lange taken starten op de computers die mensen vanuit de {brand}-desktop-app aan de workspace koppelden, genoemd met #. Elk commando en elke map buiten de toegestane wacht op een ja van de persoon in de chat, tenzij de eigenaar van de computer anders heeft ingesteld."
             },
             "paidData": {
-                "label": "Leads, SEO- & social-data",
+                "label": "Leads, data & media",
                 "blurb": "Betaald met je {brand}-credits",
-                "help": "Laat de coworker prospects vinden, met hun zakelijke e-mailadressen, telefoonnummers en bedrijfsgegevens, zoekvolumes, zoekwoordideeën en backlinks bekijken, Google-resultaten en lokale bedrijven lezen, en openbare profielen en posts lezen op LinkedIn, TikTok, Instagram, X, YouTube, Facebook en Reddit, zonder abonnement op Apollo, Semrush of een scraper. Elke aanroep wordt betaald met je {brand}-credits, en de coworker vraagt je eerst een geschatte prijs goed te keuren."
+                "help": "Laat de coworker prospects vinden, met hun zakelijke e-mailadressen, telefoonnummers en bedrijfsgegevens, zoekvolumes, zoekwoordideeën en backlinks bekijken, Google-resultaten en lokale bedrijven lezen, en openbare profielen en posts lezen op LinkedIn, TikTok, Instagram, X, YouTube, Facebook en Reddit, zonder abonnement op Apollo, Semrush of een scraper. Hij maakt op verzoek ook video's, muzieknummers en afbeeldingen, zonder Pika- of fal.ai-account. Elke aanroep wordt betaald met je {brand}-credits, en de coworker vraagt je eerst een geschatte prijs goed te keuren."
             },
             "requestSecret": {
                 "label": "Om inloggegevens vragen",

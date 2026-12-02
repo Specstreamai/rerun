@@ -379,6 +379,18 @@
             "post": {
                 "detail": "קורא את Reddit"
             }
+        },
+        "video": {
+            "generate": "יוצר סרטון",
+            "sound": {
+                "generate": "יוצר סרטון עם סאונד"
+            }
+        },
+        "music": {
+            "generate": "יוצר מוזיקה"
+        },
+        "image": {
+            "generate": "יוצר תמונה"
         }
     },
     "errors": {

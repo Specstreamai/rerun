@@ -363,9 +363,9 @@
                 "help": "Permite coworkerului să execute comenzi, să citească și să scrie fișiere și să pornească sarcini lungi pe computerele asociate spațiului de lucru din aplicația desktop {brand}, numite cu #. Fiecare comandă și fiecare dosar din afara celor permise așteaptă acordul persoanei din chat, cu excepția cazului în care proprietarul computerului a decis altfel."
             },
             "paidData": {
-                "label": "Date despre lead-uri, SEO și rețele sociale",
+                "label": "Lead-uri, date și media",
                 "blurb": "Plătite din creditele {brand}",
-                "help": "Permite coworkerului să găsească prospecți, adresele lor de e-mail profesionale, numerele de telefon și date despre companii, să verifice volume de căutare, idei de cuvinte cheie și backlink-uri, să citească rezultate Google și afaceri locale, precum și profiluri și postări publice pe LinkedIn, TikTok, Instagram, X, YouTube, Facebook și Reddit, fără abonament Apollo, Semrush sau de scraping. Fiecare apel este plătit din creditele {brand}, iar coworkerul vă cere mai întâi să aprobați un cost estimat."
+                "help": "Permite coworkerului să găsească prospecți, adresele lor de e-mail profesionale, numerele de telefon și date despre companii, să verifice volume de căutare, idei de cuvinte cheie și backlink-uri, să citească rezultate Google și afaceri locale, precum și profiluri și postări publice pe LinkedIn, TikTok, Instagram, X, YouTube, Facebook și Reddit, fără abonament Apollo, Semrush sau de scraping. De asemenea, creează la cerere videoclipuri, piese muzicale și imagini, fără cont Pika sau fal.ai. Fiecare apel este plătit din creditele {brand}, iar coworkerul vă cere mai întâi să aprobați un cost estimat."
             },
             "requestSecret": {
                 "label": "Cerere de date de acces",

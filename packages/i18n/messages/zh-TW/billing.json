@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "Reddit 貼文"
                 }
+            },
+            "video": {
+                "generate": "影片秒數",
+                "sound": {
+                    "generate": "有聲影片秒數"
+                }
+            },
+            "music": {
+                "generate": "音樂曲目"
+            },
+            "image": {
+                "generate": "圖片"
             }
         }
     },

@@ -379,6 +379,18 @@
             "post": {
                 "detail": "正在讀取 Reddit"
             }
+        },
+        "video": {
+            "generate": "正在產生影片",
+            "sound": {
+                "generate": "正在產生有聲影片"
+            }
+        },
+        "music": {
+            "generate": "正在產生音樂"
+        },
+        "image": {
+            "generate": "正在產生圖片"
         }
     },
     "errors": {

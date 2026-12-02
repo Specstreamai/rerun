@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "פוסטים ב-Reddit"
                 }
+            },
+            "video": {
+                "generate": "שניות וידאו",
+                "sound": {
+                    "generate": "שניות וידאו עם סאונד"
+                }
+            },
+            "music": {
+                "generate": "קטעי מוזיקה"
+            },
+            "image": {
+                "generate": "תמונות"
             }
         }
     },

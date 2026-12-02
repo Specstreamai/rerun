@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Citește Reddit"
             }
+        },
+        "video": {
+            "generate": "Creează un videoclip",
+            "sound": {
+                "generate": "Creează un videoclip cu sunet"
+            }
+        },
+        "music": {
+            "generate": "Creează muzică"
+        },
+        "image": {
+            "generate": "Creează o imagine"
         }
     },
     "errors": {

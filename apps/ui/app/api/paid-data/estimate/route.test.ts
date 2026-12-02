@@ -82,4 +82,19 @@ describe('POST /api/paid-data/estimate', () => {
 
         expect((await response.json()).lines).toEqual([{ capability: 'companies.search', count: 2, units: 50, micros: 500_000 }])
     })
+
+    it('prices a video by the second at its resolution, and counts its shots on the card', async () => {
+        const calls = [
+            { capability: 'video.generate', count: 3, seconds: 5, resolution: '1080p' },
+            { capability: 'video.generate', count: 3, seconds: 5 },
+            { capability: 'video.generate', count: 3, seconds: 5, resolution: '480p' },
+        ]
+        const response = await POST(estimateRequest({ body: { calls } }))
+
+        expect((await response.json()).lines).toEqual([
+            { capability: 'video.generate', count: 3, units: 3, micros: 1_080_000 },
+            { capability: 'video.generate', count: 3, units: 3, micros: 540_000 },
+            { capability: 'video.generate', count: 3, units: 3, micros: 270_000 },
+        ])
+    })
 })

@@ -363,9 +363,9 @@
                 "help": "Coworker'ın, kişilerin {brand} masaüstü uygulamasından çalışma alanına bağladığı ve # ile adlandırılan bilgisayarlarda komut çalıştırmasına, dosya okuyup yazmasına ve uzun işler başlatmasına izin verir. Bilgisayarın sahibi aksini belirtmedikçe her komut ve izin verilenlerin dışındaki her klasör, sohbetteki kişinin onayını bekler."
             },
             "paidData": {
-                "label": "Müşteri adayı, SEO, sosyal veri",
+                "label": "Müşteri adayı, veri, medya",
                 "blurb": "{brand} kredilerinizden ödenir",
-                "help": "Coworker'ın Apollo, Semrush veya scraping aboneliği olmadan potansiyel müşteriler, iş e-postaları, telefon numaraları ve şirket verileri bulmasına; arama hacimlerini, anahtar kelime fikirlerini ve backlink'leri kontrol etmesine; Google sonuçlarını ve yerel işletmeleri okumasına; LinkedIn, TikTok, Instagram, X, YouTube, Facebook ve Reddit'teki herkese açık profilleri ve gönderileri okumasına izin verir. Her çağrı {brand} kredilerinizden ödenir ve coworker önce tahmini bir maliyeti onaylamanızı ister."
+                "help": "Coworker'ın Apollo, Semrush veya scraping aboneliği olmadan potansiyel müşteriler, iş e-postaları, telefon numaraları ve şirket verileri bulmasına; arama hacimlerini, anahtar kelime fikirlerini ve backlink'leri kontrol etmesine; Google sonuçlarını ve yerel işletmeleri okumasına; LinkedIn, TikTok, Instagram, X, YouTube, Facebook ve Reddit'teki herkese açık profilleri ve gönderileri okumasına izin verir. İstek üzerine Pika veya fal.ai hesabı olmadan video, müzik parçası ve görsel de oluşturur. Her çağrı {brand} kredilerinizden ödenir ve coworker önce tahmini bir maliyeti onaylamanızı ister."
             },
             "requestSecret": {
                 "label": "Kimlik bilgisi isteme",

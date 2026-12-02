@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { callTregCapability } from './treg'
+import { callTregCapability, pollTregGeneration, startTregGeneration } from './treg'
 
 const originalToken = process.env.TREG_API_TOKEN
 const fetchMock = vi.fn()
@@ -194,5 +194,71 @@ describe('callTregCapability', () => {
         const call = await callTregCapability('people.phone.find', {}, { workspaceId: 1, agentId: null })
 
         expect(call).toMatchObject({ status: null, outcome: 'error', error: 'ECONNRESET' })
+    })
+})
+
+describe('a generation', () => {
+    beforeEach(() => {
+        process.env.TREG_API_TOKEN = 'treg-token'
+        fetchMock.mockReset()
+        vi.stubGlobal('fetch', fetchMock)
+    })
+
+    afterEach(() => {
+        vi.unstubAllGlobals()
+        if (originalToken === undefined) delete process.env.TREG_API_TOKEN
+        else process.env.TREG_API_TOKEN = originalToken
+    })
+
+    const answer = (body: unknown, { status = 201, cost = '72000' }: { status?: number; cost?: string } = {}) =>
+        new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'x-treg-cost-micro': cost, 'x-treg-call-id': 'treg-call-1' } })
+
+    it("starts on the provider endpoint with the provider's own body and a ceiling on the seconds asked at their resolution", async () => {
+        fetchMock.mockResolvedValue(answer({ id: 'prediction-1', status: 'starting', output: null }))
+
+        const call = await startTregGeneration('video.generate', { prompt: 'a bottle', duration: 4, resolution: '480p', aspect_ratio: '16:9' }, { workspaceId: 42, agentId: 'maker' })
+
+        const [url, init] = fetchMock.mock.calls[0]
+        expect(url).toBe('https://treg.to/call/replicate.video-gen.seedance-1-lite')
+        expect(JSON.parse(init.body)).toEqual({ input: { prompt: 'a bottle', duration: 4, resolution: '480p', aspect_ratio: '16:9' } })
+        expect(init.headers).toMatchObject({ 'X-Treg-Token': 'treg-token', 'X-Treg-Meta': 'customer=ws_42, agent=maker', 'X-Treg-Route-Max-Cost': '0.2160' })
+        expect(init.headers).not.toHaveProperty('Idempotency-Key')
+        expect(call).toMatchObject({ outcome: 'pending', callId: 'treg-call-1', costMicros: 72000, media: null })
+    })
+
+    it('reads the inline MP3 of a music track, with the model in the query', async () => {
+        fetchMock.mockResolvedValue(answer({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '<instrumental>' }, { inlineData: { mimeType: 'audio/mpeg', data: 'SUQz' } }] } }] }, { status: 200, cost: '40000' }))
+
+        const call = await startTregGeneration('music.generate', { prompt: 'upbeat' }, { workspaceId: 1, agentId: null })
+
+        expect(fetchMock.mock.calls[0][0]).toBe('https://treg.to/call/google-ai.music-gen.lyria-3-clip?model=lyria-3-clip-preview')
+        expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ contents: [{ parts: [{ text: 'upbeat' }] }] })
+        expect(call).toMatchObject({ outcome: 'ok', costMicros: 40000, media: { base64: 'SUQz', mimeType: 'audio/mpeg' } })
+    })
+
+    it('asks one image in PNG', async () => {
+        fetchMock.mockResolvedValue(answer({ id: 'p', status: 'processing' }, { cost: '3000' }))
+
+        await startTregGeneration('image.generate', { prompt: 'a logo', aspect_ratio: '1:1' }, { workspaceId: 1, agentId: null })
+
+        expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ input: { prompt: 'a logo', aspect_ratio: '1:1', num_outputs: 1, output_format: 'png' } })
+    })
+
+    it('follows a task by its Treg call id until it is made, failed or still running', async () => {
+        fetchMock.mockResolvedValueOnce(answer({ state: 'processing' }, { status: 200 }))
+        fetchMock.mockResolvedValueOnce(answer({ state: 'succeeded', result_url: 'https://replicate.delivery/x/shot.mp4' }, { status: 200 }))
+        fetchMock.mockResolvedValueOnce(answer({ state: 'failed', error: 'flagged as sensitive' }, { status: 200 }))
+
+        expect(await pollTregGeneration('treg-call-1')).toMatchObject({ outcome: 'pending', costMicros: 0 })
+        expect(await pollTregGeneration('treg-call-1')).toMatchObject({ outcome: 'ok', media: { url: 'https://replicate.delivery/x/shot.mp4' } })
+        expect(await pollTregGeneration('treg-call-1')).toMatchObject({ outcome: 'error', error: 'flagged as sensitive' })
+        expect(fetchMock.mock.calls[0][0]).toBe('https://treg.to/tasks/treg-call-1')
+        expect(fetchMock.mock.calls[0][1].headers).toEqual({ 'X-Treg-Token': 'treg-token' })
+    })
+
+    it('is a Treg error on a refusal, with nothing to follow', async () => {
+        fetchMock.mockResolvedValue(answer({ error: 'route_max_cost', message: 'over the ceiling' }, { status: 402, cost: '0' }))
+
+        expect(await startTregGeneration('video.sound.generate', { prompt: 'hello', duration: 8 }, { workspaceId: 1, agentId: null })).toMatchObject({ outcome: 'error', status: 402, errorCode: 'route_max_cost', error: 'over the ceiling' })
     })
 })

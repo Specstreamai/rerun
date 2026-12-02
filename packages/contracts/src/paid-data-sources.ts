@@ -64,6 +64,11 @@ const CAPABILITY_ORIGINS: Partial<Record<PaidDataCapability, Brand>> = {
     'google.serp.maps': { name: 'Google Maps', domain: 'maps.google.com' },
     'google.serp.local': { name: 'Google Maps', domain: 'maps.google.com' },
     'google.serp.news': { name: 'Google News', domain: 'news.google.com' },
+    // A generation is shown under the model that made it.
+    'video.generate': { name: 'Seedance', domain: 'seed.bytedance.com' },
+    'video.sound.generate': { name: 'Veo', domain: 'deepmind.google' },
+    'music.generate': { name: 'Lyria', domain: 'deepmind.google' },
+    'image.generate': { name: 'Flux', domain: 'bfl.ai' },
 }
 
 // Resellers whose whole catalog is read from one platform, whatever group the call belongs to.
@@ -123,6 +128,10 @@ export function paidCallReceipt(capability: PaidDataCapability, params: Record<s
     const servedBy = asText(output.servedBy)
     const verdict = verdictOf(capability, output)
     if (entry.unit === 'call') return { status, servedBy, found: status === 'found' ? 1 : 0, asked: 1, verdict }
+    if (entry.unit === 'second') {
+        const seconds = positiveInt(params?.duration) ?? entry.generate?.defaultSeconds ?? 1
+        return { status, servedBy, found: status === 'found' ? seconds : 0, asked: seconds, verdict }
+    }
 
     const items = output.result?.output?.[entry.missField]
     const found = status === 'found' && Array.isArray(items) ? items.length : 0

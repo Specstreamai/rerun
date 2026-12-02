@@ -1,9 +1,10 @@
 import type { RerunTier } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
+import { billedMicros } from '@/lib/paid-data/pricing'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { emitWebhookEvent, workspaceListensTo } from '@/lib/webhooks/emit'
 
 export type WorkspaceBudget = {
@@ -177,4 +178,58 @@ export async function recordPaidDataUsage(event: Database['public']['Tables']['p
     const supabase = createServiceRoleClient()
     if (event.billed_micros) await supabase.rpc('consume_rerun_credit', { p_workspace_id: event.workspace_id, p_micros: event.billed_micros })
     await supabase.from('paid_data_events').insert<Database['public']['Tables']['paid_data_events']['Insert']>(event)
+}
+
+export type PendingPaidCall = { capability: string; outcome: string; providerCostMicros: number }
+
+const DAY_MS = 24 * 60 * 60_000
+
+// What the generations of a workspace still being made will bill once they are: the credit check
+// counts it, or a batch started side by side would pass on the credit none of them has spent yet.
+// A day back at most: the sweep settles anything older long before.
+export async function pendingPaidMicros(workspaceId: number): Promise<number> {
+    const since = new Date(Date.now() - DAY_MS).toISOString()
+    const { data } = await selectMany(createServiceRoleClient(), 'paid_data_events', ['provider_cost_micros'] as const, { workspace_id: workspaceId, outcome: 'pending', created_at: { gte: since } })
+    return (data ?? []).reduce((sum, row) => sum + billedMicros(row.provider_cost_micros), 0)
+}
+
+export type StalePaidCall = { workspaceId: number; tregCallId: string; providerCostMicros: number }
+
+// The generations nobody is waiting for any more: older than an engine waits, recent enough for
+// Treg to still know them.
+export async function stalePendingPaidCalls(olderThanMs: number, maxAgeMs: number): Promise<StalePaidCall[]> {
+    const now = Date.now()
+    const { data, error } = await selectMany(
+        createServiceRoleClient(),
+        'paid_data_events',
+        ['workspace_id', 'treg_call_id', 'provider_cost_micros'] as const,
+        { outcome: 'pending', treg_call_id: { notNull: true }, created_at: { gte: new Date(now - maxAgeMs).toISOString(), lt: new Date(now - olderThanMs).toISOString() } },
+        { column: 'created_at', ascending: true },
+        500,
+    )
+    if (error) throw new Error(error.message)
+    return (data ?? []).flatMap(row => (row.treg_call_id ? [{ workspaceId: row.workspace_id, tregCallId: row.treg_call_id, providerCostMicros: row.provider_cost_micros }] : []))
+}
+
+// The paid call a generation still running was recorded under, by the id Treg gave it.
+export async function findPaidCall(workspaceId: number, tregCallId: string): Promise<PendingPaidCall | null> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'paid_data_events', ['capability', 'outcome', 'provider_cost_micros'] as const, { workspace_id: workspaceId, treg_call_id: tregCallId })
+    return data ? { capability: data.capability, outcome: data.outcome, providerCostMicros: data.provider_cost_micros } : null
+}
+
+// A generation that finished after the call that started it: only the poll that moves its row out
+// of `pending` bills it, so two polls racing on the same task never bill it twice. True when this one did.
+export async function settlePaidCall(workspaceId: number, tregCallId: string, outcome: 'ok' | 'miss' | 'error', micros: number): Promise<boolean> {
+    const supabase = createServiceRoleClient()
+    const billed = outcome === 'ok' ? micros : 0
+    const { data } = await supabase
+        .from('paid_data_events')
+        .update<Database['public']['Tables']['paid_data_events']['Update']>({ outcome, billed_micros: billed, ...(outcome === 'ok' ? {} : { provider_cost_micros: 0 }) })
+        .eq('workspace_id', workspaceId)
+        .eq('treg_call_id', tregCallId)
+        .eq('outcome', 'pending')
+        .select('id')
+    if (!data?.length) return false
+    if (billed) await supabase.rpc('consume_rerun_credit', { p_workspace_id: workspaceId, p_micros: billed })
+    return true
 }

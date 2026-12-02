@@ -363,9 +363,9 @@
                 "help": "동료가 {brand} 데스크톱 앱으로 워크스페이스에 연결된 컴퓨터(# 이름)에서 명령을 실행하고, 파일을 읽고 쓰고, 긴 작업을 시작할 수 있어요. 허용된 폴더 밖의 모든 명령과 폴더는 컴퓨터 소유자가 따로 정하지 않았다면 대화에서 승인을 기다려요."
             },
             "paidData": {
-                "label": "리드, SEO, 소셜 데이터",
+                "label": "리드, 데이터, 미디어",
                 "blurb": "{brand} 크레딧으로 결제",
-                "help": "동료가 Apollo, Semrush나 스크래핑 구독 없이 잠재 고객과 업무용 이메일, 전화번호, 회사 데이터를 찾고, 검색량, 키워드 아이디어, 백링크를 확인하고, Google 검색 결과와 지역 업체를 읽고, LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit의 공개 프로필과 게시물을 읽을 수 있어요. 호출마다 {brand} 크레딧으로 결제되며, 동료가 먼저 예상 비용 승인을 요청해요."
+                "help": "동료가 Apollo, Semrush나 스크래핑 구독 없이 잠재 고객과 업무용 이메일, 전화번호, 회사 데이터를 찾고, 검색량, 키워드 아이디어, 백링크를 확인하고, Google 검색 결과와 지역 업체를 읽고, LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit의 공개 프로필과 게시물을 읽을 수 있어요. Pika나 fal.ai 계정 없이 요청에 따라 동영상, 음악, 이미지도 만들어요. 호출마다 {brand} 크레딧으로 결제되며, 동료가 먼저 예상 비용 승인을 요청해요."
             },
             "requestSecret": {
                 "label": "인증 정보 요청",

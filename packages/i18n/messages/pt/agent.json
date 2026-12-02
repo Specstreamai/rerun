@@ -363,9 +363,9 @@
                 "help": "Permite que o coworker execute comandos, leia e escreva arquivos e inicie tarefas longas nos computadores que as pessoas vincularam ao workspace pelo app desktop do {brand}, chamados com #. Cada comando e cada pasta fora das permitidas aguarda o sim da pessoa no chat, a menos que o dono do computador tenha decidido o contrário."
             },
             "paidData": {
-                "label": "Leads, SEO e dados sociais",
+                "label": "Leads, dados e mídia",
                 "blurb": "Pago com seus créditos {brand}",
-                "help": "Permite que o coworker encontre prospects, seus e-mails corporativos e telefones e dados de empresas, consulte volumes de busca, ideias de palavras-chave e backlinks, leia resultados do Google e negócios locais, e leia perfis e posts públicos no LinkedIn, TikTok, Instagram, X, YouTube, Facebook e Reddit, sem assinatura de Apollo, Semrush ou scraping. Cada chamada é paga com seus créditos {brand}, e o coworker pede antes que você aprove um custo estimado."
+                "help": "Permite que o coworker encontre prospects, seus e-mails corporativos e telefones e dados de empresas, consulte volumes de busca, ideias de palavras-chave e backlinks, leia resultados do Google e negócios locais, e leia perfis e posts públicos no LinkedIn, TikTok, Instagram, X, YouTube, Facebook e Reddit, sem assinatura de Apollo, Semrush ou scraping. Ele também cria vídeos, faixas de música e imagens sob demanda, sem conta no Pika ou fal.ai. Cada chamada é paga com seus créditos {brand}, e o coworker pede antes que você aprove um custo estimado."
             },
             "requestSecret": {
                 "label": "Pedir uma credencial",

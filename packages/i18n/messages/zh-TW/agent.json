@@ -363,9 +363,9 @@
                 "help": "讓同事在大家透過 {brand} 桌面應用程式連結到工作區的電腦（以 # 命名）上執行指令、讀寫檔案及啟動長時間工作。除非電腦擁有者另有設定，否則每個指令以及允許範圍外的每個資料夾，都需要對話中的人同意。"
             },
             "paidData": {
-                "label": "潛在客戶、SEO 與社群資料",
+                "label": "潛在客戶、資料與媒體",
                 "blurb": "從您的 {brand} 點數支付",
-                "help": "讓同事尋找潛在客戶及其工作電子郵件、電話號碼和公司資料，查看搜尋量、關鍵字建議和反向連結，讀取 Google 搜尋結果和在地商家，並讀取 LinkedIn、TikTok、Instagram、X、YouTube、Facebook 和 Reddit 上的公開個人檔案與貼文，無需訂閱 Apollo、Semrush 或爬蟲服務。每次呼叫都從您的 {brand} 點數支付，同事會先請您核准預估費用。"
+                "help": "讓同事尋找潛在客戶及其工作電子郵件、電話號碼和公司資料，查看搜尋量、關鍵字建議和反向連結，讀取 Google 搜尋結果和在地商家，並讀取 LinkedIn、TikTok、Instagram、X、YouTube、Facebook 和 Reddit 上的公開個人檔案與貼文，無需訂閱 Apollo、Semrush 或爬蟲服務。它也能依需求產生影片、音樂和圖片，無需 Pika 或 fal.ai 帳號。每次呼叫都從您的 {brand} 點數支付，同事會先請您核准預估費用。"
             },
             "requestSecret": {
                 "label": "索取憑證",

@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "منشورات Reddit"
                 }
+            },
+            "video": {
+                "generate": "ثوانٍ من الفيديو",
+                "sound": {
+                    "generate": "ثوانٍ من الفيديو بصوت"
+                }
+            },
+            "music": {
+                "generate": "مقطوعات موسيقية"
+            },
+            "image": {
+                "generate": "صور"
             }
         }
     },

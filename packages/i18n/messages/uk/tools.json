@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Читає Reddit"
             }
+        },
+        "video": {
+            "generate": "Створює відео",
+            "sound": {
+                "generate": "Створює відео зі звуком"
+            }
+        },
+        "music": {
+            "generate": "Створює музику"
+        },
+        "image": {
+            "generate": "Створює зображення"
         }
     },
     "errors": {

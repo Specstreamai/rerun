@@ -974,6 +974,18 @@
                 "post": {
                     "detail": "Reddit posts"
                 }
+            },
+            "video": {
+                "generate": "Seconds of video",
+                "sound": {
+                    "generate": "Seconds of video with sound"
+                }
+            },
+            "music": {
+                "generate": "Music tracks"
+            },
+            "image": {
+                "generate": "Images"
             }
         }
     },

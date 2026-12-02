@@ -7,11 +7,14 @@ import {
     CameraIcon,
     Clapperboard,
     FilmIcon,
+    ImageIcon,
+    ImagesIcon,
     LinkIcon,
     MailCheckIcon,
     MailIcon,
     MapPinIcon,
     MessagesSquare,
+    Music,
     PhoneIcon,
     RankingIcon,
     TrendingUpIcon,
@@ -32,6 +35,7 @@ const GROUP_ICON: Record<PaidDataGroup, LucideIcon> = {
     youtube: FilmIcon,
     facebook: UsersIcon,
     reddit: MessagesSquare,
+    media: ImagesIcon,
 }
 
 const CAPABILITY_ICON: Partial<Record<PaidDataCapability, LucideIcon>> = {
@@ -42,6 +46,10 @@ const CAPABILITY_ICON: Partial<Record<PaidDataCapability, LucideIcon>> = {
     'web.backlinks.summary': LinkIcon,
     'web.backlinks.list': LinkIcon,
     'web.anchors.list': LinkIcon,
+    'video.generate': Clapperboard,
+    'video.sound.generate': Clapperboard,
+    'music.generate': Music,
+    'image.generate': ImageIcon,
 }
 
 export function paidDataIcon(capability: PaidDataCapability): LucideIcon {

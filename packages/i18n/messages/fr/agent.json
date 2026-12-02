@@ -363,9 +363,9 @@
                 "help": "Permet au coworker de lancer des commandes, de lire et d'écrire des fichiers et de démarrer des tâches longues sur les ordinateurs que les membres ont liés au workspace depuis l'app desktop {brand}, désignés avec #. Chaque commande et chaque dossier hors de ceux autorisés attend le oui de la personne dans le chat, sauf si le propriétaire de l'ordinateur en a décidé autrement."
             },
             "paidData": {
-                "label": "Leads, SEO et données sociales",
+                "label": "Leads, données et médias",
                 "blurb": "Payé avec vos crédits {brand}",
-                "help": "Permet au coworker de trouver des prospects, leurs e-mails pro, leurs numéros et des données d'entreprise, de consulter volumes de recherche, idées de mots-clés et backlinks, de lire les résultats Google et les commerces locaux, et de lire profils et publications publics sur LinkedIn, TikTok, Instagram, X, YouTube, Facebook et Reddit, sans abonnement Apollo, Semrush ou de scraping. Chaque appel est payé avec vos crédits {brand}, et le coworker vous demande d'abord de valider un coût estimé."
+                "help": "Permet au coworker de trouver des prospects, leurs e-mails pro, leurs numéros et des données d'entreprise, de consulter volumes de recherche, idées de mots-clés et backlinks, de lire les résultats Google et les commerces locaux, et de lire profils et publications publics sur LinkedIn, TikTok, Instagram, X, YouTube, Facebook et Reddit, sans abonnement Apollo, Semrush ou de scraping. Il crée aussi des vidéos, des musiques et des images à la demande, sans compte Pika ou fal.ai. Chaque appel est payé avec vos crédits {brand}, et le coworker vous demande d'abord de valider un coût estimé."
             },
             "requestSecret": {
                 "label": "Demander un identifiant",

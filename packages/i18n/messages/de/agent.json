@@ -363,9 +363,9 @@
                 "help": "Erlaubt dem Coworker, Befehle auszuführen, Dateien zu lesen und zu schreiben und lange Aufgaben auf den Computern zu starten, die Personen über die {brand}-Desktop-App mit dem Workspace verknüpft haben, benannt mit #. Jeder Befehl und jeder Ordner außerhalb der erlaubten wartet auf das Ja der Person im Chat, es sei denn, der Besitzer des Computers hat es anders festgelegt."
             },
             "paidData": {
-                "label": "Leads-, SEO- & Social-Daten",
+                "label": "Leads, Daten & Medien",
                 "blurb": "Bezahlt aus deinem {brand}-Guthaben",
-                "help": "Erlaubt dem Coworker, Interessenten samt geschäftlicher E-Mail-Adressen, Telefonnummern und Firmendaten zu finden, Suchvolumen, Keyword-Ideen und Backlinks zu prüfen, Google-Ergebnisse und lokale Unternehmen zu lesen sowie öffentliche Profile und Beiträge auf LinkedIn, TikTok, Instagram, X, YouTube, Facebook und Reddit zu lesen, ohne Apollo-, Semrush- oder Scraping-Abo. Jeder Aufruf wird aus deinem {brand}-Guthaben bezahlt, und der Coworker bittet dich vorher, geschätzte Kosten freizugeben."
+                "help": "Erlaubt dem Coworker, Interessenten samt geschäftlicher E-Mail-Adressen, Telefonnummern und Firmendaten zu finden, Suchvolumen, Keyword-Ideen und Backlinks zu prüfen, Google-Ergebnisse und lokale Unternehmen zu lesen sowie öffentliche Profile und Beiträge auf LinkedIn, TikTok, Instagram, X, YouTube, Facebook und Reddit zu lesen, ohne Apollo-, Semrush- oder Scraping-Abo. Er erstellt auf Wunsch auch Videos, Musikstücke und Bilder, ohne Pika- oder fal.ai-Konto. Jeder Aufruf wird aus deinem {brand}-Guthaben bezahlt, und der Coworker bittet dich vorher, geschätzte Kosten freizugeben."
             },
             "requestSecret": {
                 "label": "Nach Zugangsdaten fragen",

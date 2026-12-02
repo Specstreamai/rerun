@@ -379,6 +379,18 @@
             "post": {
                 "detail": "Lecture de Reddit"
             }
+        },
+        "video": {
+            "generate": "Création d'une vidéo",
+            "sound": {
+                "generate": "Création d'une vidéo avec son"
+            }
+        },
+        "music": {
+            "generate": "Création d'une musique"
+        },
+        "image": {
+            "generate": "Création d'une image"
         }
     },
     "errors": {

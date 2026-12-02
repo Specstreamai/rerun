@@ -861,6 +861,18 @@
                 "post": {
                     "detail": "Дописи Reddit"
                 }
+            },
+            "video": {
+                "generate": "Секунди відео",
+                "sound": {
+                    "generate": "Секунди відео зі звуком"
+                }
+            },
+            "music": {
+                "generate": "Музичні треки"
+            },
+            "image": {
+                "generate": "Зображення"
             }
         }
     },
