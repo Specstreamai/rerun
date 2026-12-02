@@ -21,7 +21,9 @@ node dist/cli/bin.js run
 pnpm dev
 ```
 
-The server listens on `RERUN_PORT` (default 3000). Health check:
+The server listens on `127.0.0.1:3000` (`RERUN_HOST`, `RERUN_PORT`). Without `RERUN_API_KEY` it
+answers without a key, so it only starts on this machine (`127.0.0.1`, `localhost` or `::1`): to
+listen on another address, set a key. Health check:
 
 ```bash
 curl localhost:3000/health
@@ -361,12 +363,13 @@ with room (the inotify watches, a full `/tmp`) is left as it was said.
 
 ### Securing a public deployment
 
-- **API key.** Always set `RERUN_API_KEY` (a paired server generates its own): without it the API is open.
+- **API key.** Always set `RERUN_API_KEY` (a paired server generates its own). Without it the API is
+  open, so the engine refuses to start on any address but `127.0.0.1`, `localhost` or `::1`.
 - **TLS.** Don't expose port 3000 in clear. Put a reverse proxy in front for HTTPS (with Caddy, a
   single `reverse_proxy localhost:3000` block with automatic certificates) and keep the port
   reachable from the machine only. Inside Docker, leave `RERUN_HOST` at `0.0.0.0` (a container bound
   to `127.0.0.1` answers nobody) and publish the port on the loopback instead:
-  `-p 127.0.0.1:3000:3000`. Outside Docker, set `RERUN_HOST=127.0.0.1`.
+  `-p 127.0.0.1:3000:3000`. Outside Docker, `RERUN_HOST` is `127.0.0.1` already.
 
 ## Configuration
 
@@ -374,8 +377,8 @@ with room (the inotify watches, a full `/tmp`) is left as it was said.
 | --- | --- | --- |
 | `RERUN_DATA_DIR` | `~/.rerun` (`/data` in the image) | Root of the data-dir |
 | `RERUN_PORT` | `3000` | HTTP port |
-| `RERUN_HOST` | `0.0.0.0` | Bind address |
-| `RERUN_API_KEY` | _unset_ | Bearer token for the API (open if unset); also authenticates the engine to the app (embeddings, notifications, hub tools) |
+| `RERUN_HOST` | `127.0.0.1` (`0.0.0.0` in the image) | Bind address. Any other address than `127.0.0.1`, `localhost` or `::1` needs `RERUN_API_KEY` |
+| `RERUN_API_KEY` | _unset_ | Bearer token for the API (open if unset, on this machine only); also authenticates the engine to the app (embeddings, notifications, hub tools) |
 | `RERUN_HUB_BASE_URL` | _unset_ | Base URL of the app, for embeddings, notifications and the hub tools |
 | `RERUN_LOG_LEVEL` | `info` | pino log level (`fatal`, `error`, `warn`, `info`, `debug`, `trace`) |
 | `RERUN_CODEX_PATH` | _unset_ (`/usr/local/bin/codex` in the image) | Absolute path to the Codex CLI, when it is not on the service user's `PATH` |

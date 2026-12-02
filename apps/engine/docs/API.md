@@ -15,7 +15,8 @@ Authorization: Bearer <RERUN_API_KEY>
 ```
 
 A wrong or missing key answers `401 { "error": "Unauthorized" }`. If `RERUN_API_KEY` is unset, the
-API is open (dev mode). A server paired from the app's Servers page makes up its own key at first
+API is open (dev mode), and the engine refuses to start on any `RERUN_HOST` but `127.0.0.1`,
+`localhost` or `::1`. A server paired from the app's Servers page makes up its own key at first
 start. The desktop WebSocket is the one exception: it takes a signed ticket (see
 [Desktop](#desktop)).
 

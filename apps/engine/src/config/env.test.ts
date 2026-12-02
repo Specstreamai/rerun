@@ -18,14 +18,14 @@ afterEach(() => {
 describe('env', () => {
     it('fills the defaults on an empty environment', async () => {
         const env = await freshEnv()
-        expect(env()).toEqual({ RERUN_DATA_DIR: resolve(homedir(), '.rerun'), RERUN_PORT: 3000, RERUN_HOST: '0.0.0.0', RERUN_LOG_LEVEL: 'info' })
+        expect(env()).toEqual({ RERUN_DATA_DIR: resolve(homedir(), '.rerun'), RERUN_PORT: 3000, RERUN_HOST: '127.0.0.1', RERUN_LOG_LEVEL: 'info' })
     })
 
     it('reads every variable it knows', async () => {
         const env = await freshEnv({
             RERUN_DATA_DIR: '/data',
             RERUN_PORT: '8080',
-            RERUN_HOST: '127.0.0.1',
+            RERUN_HOST: '0.0.0.0',
             RERUN_API_KEY: 'key',
             RERUN_HUB_BASE_URL: 'https://hub.example.com',
             RERUN_LOG_LEVEL: 'debug',
@@ -34,7 +34,7 @@ describe('env', () => {
         expect(env()).toEqual({
             RERUN_DATA_DIR: '/data',
             RERUN_PORT: 8080,
-            RERUN_HOST: '127.0.0.1',
+            RERUN_HOST: '0.0.0.0',
             RERUN_API_KEY: 'key',
             RERUN_HUB_BASE_URL: 'https://hub.example.com',
             RERUN_LOG_LEVEL: 'debug',

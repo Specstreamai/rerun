@@ -227,10 +227,10 @@ An engine started by hand, on a [server](/self-host/servers), reads these. The i
 | `RERUN_HUB_URL` | empty | The address of your app. With a pairing token, the server attaches itself there. |
 | `RERUN_PAIR_TOKEN` | empty | The one-time token from **Servers > Add server**. |
 | `RERUN_PUBLIC_URL` | empty | The address the app reaches this server at. Without it, the app uses the address the pairing request came from, as `http://` on port 3000. |
-| `RERUN_API_KEY` | empty | The engine's key. When empty, a server with a pairing token makes one up and keeps it in `/data/engine.key`. Without a key and without a pairing token, the engine answers every call without asking for one, and logs a warning at start when it listens beyond `127.0.0.1`. |
+| `RERUN_API_KEY` | empty | The engine's key. When empty, a server with a pairing token makes one up and keeps it in `/data/engine.key`. Without a key and without a pairing token, the engine would answer every call without asking for one, so it only starts on `127.0.0.1`, `localhost` or `::1`: on any other `RERUN_HOST`, the image included, it stops at start and says so. |
 | `RERUN_HUB_BASE_URL` | empty | Where the engine calls the app back: notifications, the Rerun models, embeddings, web search and the app's tools. A paired server learns it from the pairing and keeps it in `/data/hub.json`. A server you [enter by hand](/self-host/servers#enter-a-server-by-hand) needs it. |
 | `RERUN_DATA_DIR` | `/data` in the image | Where the engine keeps everything. Mount a volume there. |
-| `RERUN_HOST` | `0.0.0.0` | The interface the engine listens on. |
+| `RERUN_HOST` | `127.0.0.1`, `0.0.0.0` in the image | The interface the engine listens on. Any other address than `127.0.0.1`, `localhost` or `::1` needs `RERUN_API_KEY` or a pairing token. |
 | `RERUN_PORT` | `3000` | The port the engine listens on. |
 | `RERUN_DESKTOP` | on | `off` turns off the desktop screen and the computer tools. |
 | `RERUN_REMOTE_COMPUTERS` | on | `off` refuses the [computers](/computers) people link from the desktop app. |

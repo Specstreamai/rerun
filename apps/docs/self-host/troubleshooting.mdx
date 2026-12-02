@@ -252,6 +252,11 @@ docker compose exec engine node dist/cli/bin.js doctor
 
 `/health` also reports `dataVersion` against `dataVersionTarget`. An engine older than its data-dir leaves the data untouched and boots: update the engine image rather than restoring an older archive.
 
+An engine you started by hand, on a [server](/self-host/servers), may stop at start or go out of reach after an update. `docker compose` is not concerned: it already requires a key.
+
+- Its log says `no RERUN_API_KEY: refusing to answer every call`. An engine without a key and without a pairing token would answer anyone who reaches it, so it only starts on `127.0.0.1`, `localhost` or `::1`. Start it with `-e RERUN_API_KEY=<a long random string>` and enter that key in **Servers**, or pair it again with **Add server**.
+- It runs outside Docker, has a key, and the app no longer reaches it. `RERUN_HOST` now defaults to `127.0.0.1`. Write `RERUN_HOST=0.0.0.0` in its `config.env` (in its data folder) and restart the service, or leave it on `127.0.0.1` behind a reverse proxy on the same machine.
+
 ## Still stuck
 
 Open an issue on [GitHub](https://github.com/rerun-build/rerun/issues) with what you ran, what you expected, and the output of `docker compose logs --since 30m app engine`. Remove keys and tokens first.

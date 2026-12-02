@@ -74,10 +74,23 @@ function refreshPlanLimitsOnBoot(): Promise<void> {
         .catch(err => logger.warn({ err: String(err) }, 'plan limits boot read skipped'))
 }
 
+// Without a key the API and the screen tickets take no credential at all: only this machine may reach
+// such an engine. Refused before the engine prepares its data-dir, calls the app or listens.
+function refuseToAnswerWithoutKeyBeyondThisMachine(): void {
+    const { RERUN_HOST, RERUN_API_KEY } = env()
+    if (!answersWithoutKeyBeyondThisMachine(RERUN_HOST, RERUN_API_KEY)) return
+    logger.fatal(
+        { host: RERUN_HOST },
+        `no RERUN_API_KEY: refusing to answer every call on ${RERUN_HOST} without a key. Set RERUN_API_KEY to a long random string, or RERUN_HOST=127.0.0.1 to keep this engine on this machine.`,
+    )
+    process.exit(1)
+}
+
 export async function runCommand(): Promise<void> {
+    loadPairingIdentity()
+    refuseToAnswerWithoutKeyBeyondThisMachine()
     enableWorkCgroup()
     startResourceMonitor()
-    loadPairingIdentity()
     await fetchDataKeys(BOOT_KEY_TIMEOUT_MS)
     const secrets = secretsHealth()
     if (secrets.state === 'locked') logger.warn({ sealedFiles: secrets.sealedFiles, reason: secrets.reason }, 'credentials sealed and no key yet: serving /health, every route that needs a credential answers 503 until the app hands it')
@@ -120,9 +133,6 @@ export async function runCommand(): Promise<void> {
     const serverOptions = { requestTimeout: 30 * 60 * 1000, headersTimeout: 60_000 }
     const server = serve({ fetch: createServer().fetch, port: RERUN_PORT, hostname: RERUN_HOST, serverOptions }, info => {
         logger.info({ port: info.port, host: RERUN_HOST, authenticated: Boolean(RERUN_API_KEY) }, 'rerun-engine listening')
-        if (answersWithoutKeyBeyondThisMachine(RERUN_HOST, RERUN_API_KEY)) {
-            logger.warn({ port: info.port, host: RERUN_HOST }, `no RERUN_API_KEY: this engine answers every call on ${RERUN_HOST} without a key`)
-        }
         void pairWithHub()
     })
     attachUpgradeRouter(server as Server, {

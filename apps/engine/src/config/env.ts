@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 const schema = z.object({
     RERUN_DATA_DIR: z.string().default(resolve(homedir(), '.rerun')),
     RERUN_PORT: z.coerce.number().int().positive().default(3000),
-    RERUN_HOST: z.string().default('0.0.0.0'),
+    RERUN_HOST: z.string().default('127.0.0.1'),
     RERUN_API_KEY: z.string().optional(),
     RERUN_HUB_BASE_URL: z.preprocess(v => (v === '' ? undefined : v), z.string().url().optional()),
     RERUN_LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),

@@ -10,7 +10,7 @@ const { createServer } = await import('./server.js')
 const { answersWithoutKeyBeyondThisMachine } = await import('./auth.js')
 
 describe('engine without a key', () => {
-    // What docker compose started with an empty RERUN_ENGINE_API_KEY: the reason compose now refuses it.
+    // Why `rerun run` refuses to start without a key beyond this machine, and compose without RERUN_ENGINE_API_KEY.
     it('answers a call that carries no authorization header', async () => {
         expect((await createServer().request('/tools')).status).toBe(200)
     })
