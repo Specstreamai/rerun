@@ -28,8 +28,8 @@ import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
 // Dev only: the Foreman's row on a Home of mock coworkers; a tap opens its chat in the given state.
-//   /lab-foreman?state=conversation   state: loading | empty | conversation | long | running | streaming | question | approval
-export type LabState = 'loading' | 'empty' | 'conversation' | 'long' | 'running' | 'streaming' | 'question' | 'approval'
+//   /lab-foreman?state=conversation   state: loading | empty | conversation | long | running | streaming | question | approval | cards
+export type LabState = 'loading' | 'empty' | 'conversation' | 'long' | 'running' | 'streaming' | 'question' | 'approval' | 'cards'
 
 const noop = () => {}
 const FOREMAN = { id: 'foreman', kind: 'foreman' as const, name: FOREMAN_DISPLAY_NAME, role: 'Your Chief of Staff', status: 'idle' as const }
@@ -58,6 +58,43 @@ const BEFORE_APPROVAL: UIMessage[] = [
     text('p2', 'assistant', 'Here is the draft:\n\n“Pricing should not need a calculator. From today, one plan, every feature, and you only pay for the seats you use.”\n\nIt is ready to go out on the Acme page.'),
 ]
 const APPROVAL = { approvals: [{ action: 'Publish the post on LinkedIn', detail: 'page: Acme\nwhen: today, 9:00' }] }
+// RER-625: what the Chief of Staff shows in its own thread, a board of a shared table and a file it wrote.
+const LAUNCH_PLAN = {
+    kind: 'table',
+    scope: 'shared',
+    table: 'Launch plan',
+    columns: ['task', 'owner', 'stage', 'due'],
+    rows: [
+        { task: 'Book the press call', owner: 'Maya', stage: 'todo', due: '2026-12-12' },
+        { task: 'Record the demo video', owner: 'Leo', stage: 'doing', due: '2026-12-10' },
+        { task: 'Write the launch email', owner: 'Maya', stage: 'done', due: '2026-12-08' },
+    ],
+    total: 3,
+    columnsTruncated: false,
+    layout: 'board',
+    fields: { title: 'task', subtitle: 'owner', badge: 'stage', date: 'due' },
+    tones: { todo: 'neutral', doing: 'yellow', done: 'green' },
+    groupBy: 'stage',
+    groups: [
+        { value: 'todo', total: 1 },
+        { value: 'doing', total: 1 },
+        { value: 'done', total: 1 },
+    ],
+    view: 'By stage',
+}
+const CARDS: UIMessage[] = [
+    text('c1', 'user', 'Where are we on the launch?'),
+    {
+        id: 'c2',
+        role: 'assistant',
+        parts: [
+            { type: 'dynamic-tool', toolName: 'mcp__rerun__card_table', toolCallId: 'ct1', state: 'output-available', input: { scope: 'shared', table: 'Launch plan', view: 'By stage' }, output: LAUNCH_PLAN },
+            { type: 'text', text: 'Here is the launch plan by stage. One task is still to do: the press call.' },
+            { type: 'dynamic-tool', toolName: 'mcp__rerun__card_file', toolCallId: 'cf1', state: 'output-available', input: {}, output: { kind: 'file', files: [{ path: 'launch/launch-brief.pdf', name: 'launch-brief.pdf', size: 184_320, scope: 'agent' }] } },
+            { type: 'text', text: 'And the brief I wrote this morning.' },
+        ],
+    } as UIMessage,
+]
 
 const byId = (id: string) => coworkers.find(coworker => coworker.id === id)!
 const latestOf = (id: string) => sessions.find(session => session.coworkerId === id)
@@ -132,7 +169,7 @@ export function MockPane({ state, topInset = spacing.lg, seeThrough = true, cowo
     const scroll = useRef<ScrollViewInstance>(null)
     const streamed = useStreamedReply(state === 'streaming')
     const loading = state === 'loading'
-    const messages = state === 'empty' || loading ? [] : state === 'approval' ? BEFORE_APPROVAL : state === 'conversation' ? CONVERSATION : state === 'long' ? LONG : state === 'streaming' ? [...RUNNING, ...(streamed.text ? [text('a3', 'assistant', streamed.text)] : [])] : RUNNING
+    const messages = state === 'empty' || loading ? [] : state === 'approval' ? BEFORE_APPROVAL : state === 'cards' ? CARDS : state === 'conversation' ? CONVERSATION : state === 'long' ? LONG : state === 'streaming' ? [...RUNNING, ...(streamed.text ? [text('a3', 'assistant', streamed.text)] : [])] : RUNNING
     const running = state === 'running' || (state === 'streaming' && !streamed.done)
     const blockShown = state === 'question' || state === 'approval'
     const keyboard = useAnimatedKeyboard()

@@ -1,4 +1,4 @@
-import { hitlKindOf, isSubRunLive, pairSubRuns, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, isToolPart, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type TriggerPayload } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, isToolPart, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { memo } from 'react'
 import { View } from 'react-native'
@@ -70,7 +70,8 @@ type MessageViewProps = {
     running: boolean
     // The run that wrote the message is over: nothing it delegated can still be live.
     settled?: boolean
-    // The coworker whose files a card points at; the Foreman's live elsewhere, and its cards stay steps.
+    // The coworker whose files a card points at. None in the Chief of Staff's thread: its cards read its
+    // own files, under the `foreman` id the hub resolves like a coworker's.
     agentId: string | null
     // Where the conversation's uploads sit, a voice message's recording among them.
     fileOwner: FileOwner | null
@@ -234,9 +235,10 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             addBlock({ key: `n${index}`, node: <ConnectCardView card={connect} agentId={agentId} /> }, index)
             return
         }
-        const card = agentId ? cardOf(part) : null
-        if (card && agentId) {
-            addBlock({ key: `c${index}`, node: card.kind === 'table' ? <TableCardView card={card.card} agentId={agentId} /> : <FileCardView card={card.card} agentId={agentId} /> }, index)
+        const card = cardOf(part)
+        if (card) {
+            const filesOf = agentId ?? FOREMAN_AGENT_ID
+            addBlock({ key: `c${index}`, node: card.kind === 'table' ? <TableCardView card={card.card} agentId={filesOf} /> : <FileCardView card={card.card} agentId={filesOf} /> }, index)
             return
         }
         if (!agentId && FOREMAN_SHORTCUTS.has(toolName) && part.state !== 'output-error') {
