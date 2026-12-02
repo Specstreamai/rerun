@@ -564,6 +564,8 @@
     "noOAuthClient": "Kein OAuth-Client für diesen Anbieter verfügbar",
     "signInRedirectNotAllowed": "{server} erlaubt {brand} keine Anmeldung. Ein Coworker kann es trotzdem in seinem Browser nutzen.",
     "clientRegistrationRefused": "{server} hat die Anmeldung abgelehnt: {reason}",
+    "signInHostNotFound": "{host} ist im öffentlichen Internet nicht zu finden. Prüfe die Adresse. Liegt der Server in einem privaten Netzwerk wie Tailscale oder einem VPN, gib ihm eine öffentliche Adresse, zum Beispiel mit Tailscale Funnel oder Cloudflare Tunnel: Die Anmeldung läuft auf unseren Servern.",
+    "signInHostPrivate": "{host} liegt in einem privaten Netzwerk. Die Anmeldung läuft auf unseren Servern, die nur öffentliche Adressen erreichen: Gib dem Server eine öffentliche Adresse, zum Beispiel mit Tailscale Funnel oder Cloudflare Tunnel.",
     "missingUrl": "URL fehlt",
     "discoveryFailed": "Erkennung fehlgeschlagen",
     "unsupportedAudioFormat": "Nicht unterstütztes Audioformat",

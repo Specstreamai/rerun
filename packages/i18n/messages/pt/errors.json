@@ -564,6 +564,8 @@
     "noOAuthClient": "Nenhum cliente OAuth disponível para este provedor",
     "signInRedirectNotAllowed": "{server} não deixa o {brand} fazer login. Um coworker ainda pode usá-lo no navegador dele.",
     "clientRegistrationRefused": "{server} recusou o login: {reason}",
+    "signInHostNotFound": "Não é possível encontrar {host} na internet pública. Confira o endereço. Se o servidor estiver em uma rede privada como o Tailscale ou uma VPN, dê a ele um endereço público, com Tailscale Funnel ou Cloudflare Tunnel, por exemplo: o login roda nos nossos servidores.",
+    "signInHostPrivate": "{host} está em uma rede privada. O login roda nos nossos servidores, que só alcançam endereços públicos: dê ao servidor um endereço público, com Tailscale Funnel ou Cloudflare Tunnel, por exemplo.",
     "missingUrl": "Falta a URL",
     "discoveryFailed": "Falha na descoberta",
     "unsupportedAudioFormat": "Formato de áudio não suportado",

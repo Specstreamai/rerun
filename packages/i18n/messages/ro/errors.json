@@ -564,6 +564,8 @@
     "noOAuthClient": "Niciun client OAuth disponibil pentru acest furnizor",
     "signInRedirectNotAllowed": "{server} nu îi permite lui {brand} să se conecteze. Un coworker îl poate folosi totuși în browserul său.",
     "clientRegistrationRefused": "{server} a refuzat conectarea: {reason}",
+    "signInHostNotFound": "{host} nu poate fi găsit pe internetul public. Verificați adresa. Dacă serverul se află într-o rețea privată precum Tailscale sau un VPN, dați-i o adresă publică, de exemplu cu Tailscale Funnel sau Cloudflare Tunnel: conectarea rulează pe serverele noastre.",
+    "signInHostPrivate": "{host} se află într-o rețea privată. Conectarea rulează pe serverele noastre, care ajung doar la adrese publice: dați serverului o adresă publică, de exemplu cu Tailscale Funnel sau Cloudflare Tunnel.",
     "missingUrl": "Lipsește URL-ul",
     "discoveryFailed": "Detectarea a eșuat",
     "unsupportedAudioFormat": "Format audio neacceptat",

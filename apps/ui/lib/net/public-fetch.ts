@@ -31,15 +31,22 @@ function isPublicAddress(address: string, family: number): boolean {
 }
 
 // The request leaves from our own network, so the host is judged by where it resolves, not by how
-// it is spelled: a public name pointing at 169.254.169.254 is refused like the address itself.
-export async function resolvesToPublicAddresses(hostname: string): Promise<boolean> {
+// it is spelled: a public name pointing at 169.254.169.254 is refused like the address itself. A name
+// only a private DNS answers (a Tailscale MagicDNS name, a VPN's) does not resolve here at all.
+export async function hostReach(hostname: string): Promise<'public' | 'private' | 'unresolved'> {
     const host = hostname.replace(/^\[|\]$/g, '')
+    let addresses: { address: string; family: number }[]
     try {
-        const addresses = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true })
-        return addresses.length > 0 && addresses.every(({ address, family }) => isPublicAddress(address, family))
+        addresses = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true })
     } catch {
-        return false
+        return 'unresolved'
     }
+    if (addresses.length === 0) return 'unresolved'
+    return addresses.every(({ address, family }) => isPublicAddress(address, family)) ? 'public' : 'private'
+}
+
+export async function resolvesToPublicAddresses(hostname: string): Promise<boolean> {
+    return (await hostReach(hostname)) === 'public'
 }
 
 export async function assertPublicUrl(url: string): Promise<URL> {

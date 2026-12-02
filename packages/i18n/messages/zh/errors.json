@@ -564,6 +564,8 @@
     "noOAuthClient": "此提供商没有可用的 OAuth 客户端",
     "signInRedirectNotAllowed": "{server} 不允许 {brand} 登录。同事仍然可以在它的浏览器中使用它。",
     "clientRegistrationRefused": "{server} 拒绝了登录：{reason}",
+    "signInHostNotFound": "在公共互联网上找不到 {host}。请检查地址。如果服务器位于 Tailscale 或 VPN 这类私有网络中，请为它提供公网地址，例如使用 Tailscale Funnel 或 Cloudflare Tunnel：登录在我们的服务器上运行。",
+    "signInHostPrivate": "{host} 位于私有网络中。登录在我们的服务器上运行，而服务器只能访问公网地址：请为服务器提供公网地址，例如使用 Tailscale Funnel 或 Cloudflare Tunnel。",
     "missingUrl": "缺少 URL",
     "discoveryFailed": "发现失败",
     "unsupportedAudioFormat": "不支持的音频格式",

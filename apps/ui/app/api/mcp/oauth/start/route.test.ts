@@ -193,11 +193,14 @@ describe('POST /api/mcp/oauth/start', () => {
         expect(decodeContext(cookie.value)).toMatchObject({ tokenEndpoint: 'https://auth.acme.test/token', clientId: CLIENT_METADATA_DOCUMENT })
     })
 
-    it.each(['http://127.0.0.1:8080/mcp', 'https://metadata.acme.test/mcp'])('bases the context on a server-side discovery that refuses private and loopback hosts (%s)', async mcpUrl => {
+    it.each([
+        ['http://127.0.0.1:8080/mcp', 'signInHostPrivate'],
+        ['https://metadata.acme.test/mcp', 'signInHostNotFound'],
+    ])('bases the context on a server-side discovery that refuses private and loopback hosts (%s)', async (mcpUrl, code) => {
         const res = await start({ mcpUrl })
 
         expect(res.status).toBe(400)
-        expect(((await res.json()) as { error: string }).error).toContain('is not a public host')
+        expect(((await res.json()) as { code?: string }).code).toBe(code)
         expect(res.cookies.getAll()).toEqual([])
         expect(fetchMock).not.toHaveBeenCalled()
     })

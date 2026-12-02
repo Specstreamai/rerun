@@ -564,6 +564,8 @@
     "noOAuthClient": "Geen OAuth-client beschikbaar voor deze provider",
     "signInRedirectNotAllowed": "{server} laat {brand} niet inloggen. Een coworker kan het nog wel in zijn browser gebruiken.",
     "clientRegistrationRefused": "{server} weigerde het inloggen: {reason}",
+    "signInHostNotFound": "{host} is niet te vinden op het openbare internet. Controleer het adres. Staat de server in een privénetwerk zoals Tailscale of een VPN, geef hem dan een openbaar adres, bijvoorbeeld met Tailscale Funnel of Cloudflare Tunnel: het inloggen draait op onze servers.",
+    "signInHostPrivate": "{host} staat in een privénetwerk. Het inloggen draait op onze servers, die alleen openbare adressen bereiken: geef de server een openbaar adres, bijvoorbeeld met Tailscale Funnel of Cloudflare Tunnel.",
     "missingUrl": "URL ontbreekt",
     "discoveryFailed": "Detectie mislukt",
     "unsupportedAudioFormat": "Niet-ondersteund audioformaat",

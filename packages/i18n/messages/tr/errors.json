@@ -564,6 +564,8 @@
     "noOAuthClient": "Bu sağlayıcı için kullanılabilir OAuth istemcisi yok",
     "signInRedirectNotAllowed": "{server}, {brand} ile oturum açılmasına izin vermiyor. Bir coworker yine de onu kendi tarayıcısında kullanabilir.",
     "clientRegistrationRefused": "{server} oturum açmayı reddetti: {reason}",
+    "signInHostNotFound": "{host} herkese açık internette bulunamıyor. Adresi kontrol edin. Sunucu Tailscale ya da VPN gibi özel bir ağdaysa ona herkese açık bir adres verin, örneğin Tailscale Funnel veya Cloudflare Tunnel ile: oturum açma işlemi sunucularımızda çalışır.",
+    "signInHostPrivate": "{host} özel bir ağda. Oturum açma işlemi sunucularımızda çalışır ve yalnızca herkese açık adreslere ulaşabilir: sunucuya herkese açık bir adres verin, örneğin Tailscale Funnel veya Cloudflare Tunnel ile.",
     "missingUrl": "URL eksik",
     "discoveryFailed": "Keşif başarısız oldu",
     "unsupportedAudioFormat": "Desteklenmeyen ses biçimi",

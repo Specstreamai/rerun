@@ -564,6 +564,8 @@
     "noOAuthClient": "لا يتوفر عميل OAuth لهذا المزوّد",
     "signInRedirectNotAllowed": "لا يسمح {server} لـ {brand} بتسجيل الدخول. لا يزال بإمكان أحد الزملاء استخدامه في متصفحه.",
     "clientRegistrationRefused": "رفض {server} تسجيل الدخول: {reason}",
+    "signInHostNotFound": "تعذّر العثور على {host} على الإنترنت العام. تحقّق من العنوان. إذا كان الخادم على شبكة خاصة مثل Tailscale أو VPN، فامنحه عنوانًا عامًا، باستخدام Tailscale Funnel أو Cloudflare Tunnel مثلًا: يعمل تسجيل الدخول على خوادمنا.",
+    "signInHostPrivate": "{host} على شبكة خاصة. يعمل تسجيل الدخول على خوادمنا، وهي لا تصل إلا إلى العناوين العامة: امنح الخادم عنوانًا عامًا، باستخدام Tailscale Funnel أو Cloudflare Tunnel مثلًا.",
     "missingUrl": "عنوان URL مفقود",
     "discoveryFailed": "فشل الاكتشاف",
     "unsupportedAudioFormat": "تنسيق صوت غير مدعوم",

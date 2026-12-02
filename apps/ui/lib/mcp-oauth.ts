@@ -7,12 +7,13 @@
 
 import { AppError } from '@/lib/i18n/action-error'
 import { DEFAULT_PROTOCOL_VERSION } from '@/lib/mcp/hub-rpc'
-import { assertPublicUrl, fetchPublic } from '@/lib/net/public-fetch'
+import { assertPublicUrl, fetchPublic, hostReach } from '@/lib/net/public-fetch'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import type { HostReturn } from '@/lib/oauth/host-sign-in'
 import { requestOrigin } from '@/lib/request-host'
 import { RERUN_BRAND } from '@rerun/contracts'
 import { createHash, randomBytes } from 'node:crypto'
+import { isIP } from 'node:net'
 
 const trimSlash = (s: string) => s.replace(/\/+$/, '')
 
@@ -193,10 +194,21 @@ function coversMcpUrl(resource: string, mcpUrl: URL): boolean {
     return advertised.origin === mcpUrl.origin && withSlash(mcpUrl.pathname).startsWith(withSlash(advertised.pathname))
 }
 
+// The sign-in runs on the hub, which sees only the public internet: a server the workspace's machine
+// reaches over a tailnet or a VPN is out of its sight, and the person is told so rather than "not public".
+// Only an address typed as such is said to be private: a name gets one answer whether the hub's own
+// resolver knows it or not, so the refusal never tells which internal names exist.
+async function assertSignInHost(mcpUrl: string): Promise<URL> {
+    const url = new URL(mcpUrl)
+    if (!/^https?:$/.test(url.protocol)) return assertPublicUrl(mcpUrl)
+    if ((await hostReach(url.hostname)) === 'public') return url
+    throw new AppError(isIP(url.hostname.replace(/^\[|\]$/g, '')) ? 'signInHostPrivate' : 'signInHostNotFound', { host: url.host })
+}
+
 // Protected-resource metadata → authorization-server metadata. Falls back to treating the
 // MCP origin as the authorization server when no protected-resource document is published.
 export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMetadata> {
-    const url = await assertPublicUrl(mcpUrl)
+    const url = await assertSignInHost(mcpUrl)
     const origin = url.origin
     // RFC 9728: the well-known segment is inserted before the resource path, so a server at
     // /mcp publishes at /.well-known/oauth-protected-resource/mcp. Try that first, then root.

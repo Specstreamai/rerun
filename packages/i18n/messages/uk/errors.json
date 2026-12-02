@@ -564,6 +564,8 @@
     "noOAuthClient": "Для цього провайдера немає OAuth-клієнта",
     "signInRedirectNotAllowed": "Сервер {server} не дозволяє {brand} увійти. Колега все одно може користуватися ним у своєму браузері.",
     "clientRegistrationRefused": "Сервер {server} відхилив вхід: {reason}",
+    "signInHostNotFound": "Сервер {host} не знайдено в публічному інтернеті. Перевірте адресу. Якщо сервер у приватній мережі, як-от Tailscale чи VPN, надайте йому публічну адресу, наприклад через Tailscale Funnel або Cloudflare Tunnel: вхід виконується на наших серверах.",
+    "signInHostPrivate": "Сервер {host} перебуває в приватній мережі. Вхід виконується на наших серверах, які мають доступ лише до публічних адрес: надайте серверу публічну адресу, наприклад через Tailscale Funnel або Cloudflare Tunnel.",
     "missingUrl": "Бракує url",
     "discoveryFailed": "Помилка виявлення",
     "unsupportedAudioFormat": "Непідтримуваний аудіоформат",

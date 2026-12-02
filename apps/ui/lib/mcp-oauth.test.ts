@@ -1,7 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { type OAuthContext, asksForSignIn, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, createPkce, decodeContext, discoverAuthServer, encodeContext, engineClientSecret, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
 
-vi.mock('node:dns/promises', () => ({ lookup: async () => [{ address: '93.184.216.34', family: 4 }] }))
+const PUBLIC_ADDRESS = [{ address: '93.184.216.34', family: 4 }]
+const dnsMocks = vi.hoisted(() => ({ lookup: vi.fn() }))
+vi.mock('node:dns/promises', () => ({ lookup: dnsMocks.lookup }))
+
+beforeEach(() => {
+    dnsMocks.lookup.mockImplementation(async () => PUBLIC_ADDRESS)
+})
 
 const AUTH_META = { authorization_endpoint: 'https://auth.example/authorize', token_endpoint: 'https://auth.example/token' }
 // What a server publishes about itself, with no protected-resource document naming another issuer.
@@ -110,9 +116,24 @@ describe('discoverAuthServer', () => {
         expect(new Set(requested.map(url => new URL(url).origin))).toEqual(new Set(['https://acme.com']))
     })
 
-    it('refuses a private MCP URL before fetching anything', async () => {
+    it.each(['http://127.0.0.1:8080/mcp', 'https://100.81.146.3/mcp'])('says %s is on a private network before fetching anything', async mcpUrl => {
         const requested = stubFetch({})
-        await expect(discoverAuthServer('http://127.0.0.1:8080/mcp')).rejects.toThrow('127.0.0.1:8080 is not a public host')
+        await expect(discoverAuthServer(mcpUrl)).rejects.toMatchObject({ code: 'signInHostPrivate', params: { host: new URL(mcpUrl).host } })
+        expect(requested).toEqual([])
+    })
+
+    // RER-437: a MagicDNS name of a tailnet resolves only inside that tailnet, never from the hub.
+    it('says a server whose name does not resolve has no public address, before fetching anything', async () => {
+        dnsMocks.lookup.mockRejectedValue(Object.assign(new Error('getaddrinfo ENOTFOUND notes.tail1a2b3c.ts.net'), { code: 'ENOTFOUND' }))
+        const requested = stubFetch({})
+        await expect(discoverAuthServer('https://notes.tail1a2b3c.ts.net/mcp')).rejects.toMatchObject({ code: 'signInHostNotFound', params: { host: 'notes.tail1a2b3c.ts.net' } })
+        expect(requested).toEqual([])
+    })
+
+    it('answers a name the hub resolves to a private address like one it cannot resolve, so internal names stay unknown', async () => {
+        dnsMocks.lookup.mockResolvedValue([{ address: '10.0.0.7', family: 4 }])
+        const requested = stubFetch({})
+        await expect(discoverAuthServer('https://wiki-internal/mcp')).rejects.toMatchObject({ code: 'signInHostNotFound', params: { host: 'wiki-internal' } })
         expect(requested).toEqual([])
     })
 

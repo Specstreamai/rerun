@@ -564,6 +564,8 @@
     "noOAuthClient": "此供應商沒有可用的 OAuth 用戶端",
     "signInRedirectNotAllowed": "{server} 不允許 {brand} 登入。同事仍然可以在它的瀏覽器中使用它。",
     "clientRegistrationRefused": "{server} 拒絕了登入：{reason}",
+    "signInHostNotFound": "在公開網際網路上找不到 {host}。請檢查位址。如果伺服器位於 Tailscale 或 VPN 這類私人網路中，請為它提供公開位址，例如使用 Tailscale Funnel 或 Cloudflare Tunnel：登入是在我們的伺服器上執行。",
+    "signInHostPrivate": "{host} 位於私人網路中。登入是在我們的伺服器上執行，而伺服器只能連到公開位址：請為伺服器提供公開位址，例如使用 Tailscale Funnel 或 Cloudflare Tunnel。",
     "missingUrl": "缺少網址",
     "discoveryFailed": "探索失敗",
     "unsupportedAudioFormat": "不支援的音訊格式",

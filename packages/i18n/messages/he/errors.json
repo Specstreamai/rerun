@@ -564,6 +564,8 @@
     "noOAuthClient": "אין לקוח OAuth זמין לספק הזה",
     "signInRedirectNotAllowed": "{server} לא מאפשר ל-{brand} להתחבר. עמית עדיין יכול להשתמש בו בדפדפן שלו.",
     "clientRegistrationRefused": "{server} דחה את ההתחברות: {reason}",
+    "signInHostNotFound": "לא ניתן למצוא את {host} באינטרנט הציבורי. יש לבדוק את הכתובת. אם השרת נמצא ברשת פרטית כמו Tailscale או VPN, יש לתת לו כתובת ציבורית, למשל באמצעות Tailscale Funnel או Cloudflare Tunnel: ההתחברות פועלת בשרתים שלנו.",
+    "signInHostPrivate": "{host} נמצא ברשת פרטית. ההתחברות פועלת בשרתים שלנו, שמגיעים רק לכתובות ציבוריות: יש לתת לשרת כתובת ציבורית, למשל באמצעות Tailscale Funnel או Cloudflare Tunnel.",
     "missingUrl": "חסרה כתובת",
     "discoveryFailed": "הגילוי נכשל",
     "unsupportedAudioFormat": "פורמט שמע לא נתמך",

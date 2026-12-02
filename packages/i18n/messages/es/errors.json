@@ -564,6 +564,8 @@
     "noOAuthClient": "No hay ningún cliente OAuth disponible para este proveedor",
     "signInRedirectNotAllowed": "{server} no deja que {brand} inicie sesión. Un coworker puede usarlo igualmente en su navegador.",
     "clientRegistrationRefused": "{server} rechazó el inicio de sesión: {reason}",
+    "signInHostNotFound": "No se encuentra {host} en internet público. Revisa la dirección. Si el servidor está en una red privada como Tailscale o una VPN, dale una dirección pública, por ejemplo con Tailscale Funnel o Cloudflare Tunnel: el inicio de sesión se ejecuta en nuestros servidores.",
+    "signInHostPrivate": "{host} está en una red privada. El inicio de sesión se ejecuta en nuestros servidores, que solo llegan a direcciones públicas: dale al servidor una dirección pública, por ejemplo con Tailscale Funnel o Cloudflare Tunnel.",
     "missingUrl": "Falta la URL",
     "discoveryFailed": "El descubrimiento falló",
     "unsupportedAudioFormat": "Formato de audio no compatible",

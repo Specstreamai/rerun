@@ -2,7 +2,7 @@ import dns, { type LookupAddress } from 'node:dns'
 import { createServer, type Server } from 'node:http'
 import { isIP, type AddressInfo } from 'node:net'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { assertPublicUrl, fetchPublic, publicOnlyLookup, resolvesToPublicAddresses } from './public-fetch'
+import { assertPublicUrl, fetchPublic, hostReach, publicOnlyLookup, resolvesToPublicAddresses } from './public-fetch'
 
 const mocks = vi.hoisted(() => ({ lookup: vi.fn() }))
 vi.mock('node:dns/promises', () => ({ lookup: mocks.lookup }))
@@ -57,6 +57,18 @@ describe('resolvesToPublicAddresses', () => {
 
     it('accepts a name that resolves to a public address', async () => {
         expect(await resolvesToPublicAddresses('public.test')).toBe(true)
+    })
+})
+
+describe('hostReach', () => {
+    it.each([
+        ['public.test', 'public'],
+        ['internal.test', 'private'],
+        ['100.81.146.3', 'private'],
+        ['127.0.0.1', 'private'],
+        ['unknown.test', 'unresolved'],
+    ])('reads %s as %s', async (host, reach) => {
+        expect(await hostReach(host)).toBe(reach)
     })
 })
 

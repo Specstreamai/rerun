@@ -165,6 +165,8 @@ Two ways forward.
 
 **Sign in to a server of your own.** For an OAuth sign-in, the server has to be reachable on the public internet, and its authorization server has to support PKCE and register clients on its own: Dynamic Client Registration, or Client ID Metadata Documents. In Supabase Auth, that is **Allow Dynamic OAuth Apps**.
 
+The sign-in runs on Rerun's servers, not on your workspace's machine. A server reachable only on a private network (a Tailscale tailnet, a VPN, your home network) can't sign in, even when the machine reaches it: **Connect** says the server can't be found on the public internet, or is on a private network. Give the server a public address first, with [Tailscale Funnel](https://tailscale.com/kb/1223/funnel) or [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) for example.
+
 Rerun finds the authorization server in one of three ways, in this order:
 
 - the server publishes its protected-resource document under `/.well-known/oauth-protected-resource`;
