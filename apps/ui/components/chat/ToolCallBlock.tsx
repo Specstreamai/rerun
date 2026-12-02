@@ -6,7 +6,7 @@ import { useToolDisplay } from '@/hooks/useToolDisplay'
 import { agentIdOf, argsOf, toolHeadline } from '@/lib/chat/tool-headline'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
-import { readableToolError } from '@rerun/contracts'
+import { readableToolError, stripUntrusted } from '@rerun/contracts'
 import { ToolCallRow, type ToolCallStatus } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
 
@@ -137,7 +137,7 @@ export function ToolOutput({ output }: { output: unknown }) {
         }
     }
 
-    const text = typeof output === 'string' ? output : JSON.stringify(output, null, 2)
+    const text = typeof output === 'string' ? stripUntrusted(output) : JSON.stringify(output, null, 2)
     const truncated = text.length > 2000
 
     return (

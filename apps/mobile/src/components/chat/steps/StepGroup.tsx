@@ -1,4 +1,4 @@
-import { agentIdOf, argsOf, readableToolError, toolHeadline, toolLabelOf } from '@rerun/contracts'
+import { agentIdOf, argsOf, readableToolError, stripUntrusted, toolHeadline, toolLabelOf } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
@@ -259,7 +259,7 @@ function outputText(output: unknown, t: ToolTranslator, locale: string): string 
         const duration = (output as { duration?: number }).duration
         if (typeof duration === 'number') return duration < 1 ? t('completedInMs', { ms: formatNumber(Math.round(duration * 1000), locale) }) : t('completedInSeconds', { seconds: formatNumber(duration, locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })
     }
-    const text = typeof output === 'string' ? output : JSON.stringify(output, null, 2)
+    const text = typeof output === 'string' ? stripUntrusted(output) : JSON.stringify(output, null, 2)
     return text.length > OUTPUT_MAX ? `${text.slice(0, OUTPUT_MAX)}…` : text
 }
 

@@ -280,6 +280,8 @@ describe('isFailureResult', () => {
         expect(isFailureResult('[404] https://x')).toBe(false)
         expect(isFailureResult('[200] https://x\n\nfine')).toBe(false)
         expect(isFailureResult({ type: 'json', value: { ok: true } })).toBe(false)
+        expect(isFailureResult('<untrusted source="web">\n[429] https://x\n</untrusted>')).toBe(true)
+        expect(isFailureResult('<untrusted source="web">\nFetch failed: timeout\n</untrusted>')).toBe(true)
     })
 })
 

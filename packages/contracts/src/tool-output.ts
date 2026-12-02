@@ -42,6 +42,15 @@ export function parseHubOutput<T = unknown>(output: unknown): T | null {
     return (value ?? null) as T | null
 }
 
+// The engine hands the model what was written outside the workspace (a page, what a service
+// returned) inside an `<untrusted source="...">` block; the person reading the chat needs the text.
+export const UNTRUSTED_TAG = 'untrusted'
+const UNTRUSTED_BLOCK_EDGE = new RegExp(`<${UNTRUSTED_TAG} source="[^"]*">\\n?|\\n?</${UNTRUSTED_TAG}>`, 'g')
+
+export function stripUntrusted(text: string): string {
+    return text.replace(UNTRUSTED_BLOCK_EDGE, '')
+}
+
 const UNKNOWN_TOOL_ERROR = /No such tool available|tried to call unavailable tool/
 const CLI_TOOL_ERROR_TAG = /<\/?tool_use_error>/g
 

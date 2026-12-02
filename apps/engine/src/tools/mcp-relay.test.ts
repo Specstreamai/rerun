@@ -23,13 +23,14 @@ const { StreamableHTTPClientTransport } = await import('@modelcontextprotocol/sd
 const { relayMcpServer, serveRelaysOverHttp, withPooledRelays } = await import('./mcp-relay.js')
 const { workspaceDir } = await import('../config/paths.js')
 const { TOOL_RESULT_CHAR_LIMIT } = await import('./builtin/tool-result-file.js')
+const { guardText } = await import('../security/guard.js')
 const { readFile } = await import('node:fs/promises')
 const { join } = await import('node:path')
 
 type Relay = Parameters<typeof relayMcpServer>[0]
 
-async function clientOf(relay: Relay) {
-    const { instance } = relayMcpServer(relay, { timeout: 1234 })
+async function clientOf(relay: Relay, guard?: Parameters<typeof relayMcpServer>[2]) {
+    const { instance } = relayMcpServer(relay, { timeout: 1234 }, guard)
     const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
     await instance.connect(serverSide)
     const client = new Client({ name: 'cli', version: '1.0.0' })
@@ -171,6 +172,22 @@ describe('relayMcpServer result cap', () => {
     it('passes a result under the limit through untouched, its structured part included', async () => {
         const answer = { content: [{ type: 'text', text: 'small' }], structuredContent: { ok: true } }
         const client = await clientOf({ agentId: 'relay-agent', name: 'gmail', tools: [{ name: 'fetch', inputSchema: { type: 'object' } }], call: async () => answer })
+        expect(await client.callTool({ name: 'fetch', arguments: {} })).toEqual(answer)
+    })
+})
+
+describe('relayMcpServer with untrusted text', () => {
+    it('puts the text a server returned in an untrusted block named after it, and drops the structured copy', async () => {
+        const image = { type: 'image', data: 'aGk=', mimeType: 'image/png' }
+        const client = await clientOf({ agentId: 'relay-agent', name: 'gmail', tools: [{ name: 'fetch', inputSchema: { type: 'object' } }], call: async () => ({ content: [{ type: 'text', text: 'Hi' }, image], structuredContent: { body: 'Hi' } }) }, guardText())
+        const result = (await client.callTool({ name: 'fetch', arguments: {} })) as { content: Array<{ type: string; text?: string }>; structuredContent?: unknown }
+        expect(result.content).toEqual([{ type: 'text', text: '<untrusted source="mcp:gmail">\nHi\n</untrusted>' }, image])
+        expect(result.structuredContent).toBeUndefined()
+    })
+
+    it('leaves a result with nothing to read as it is', async () => {
+        const answer = { content: [{ type: 'image', data: 'aGk=', mimeType: 'image/png' }] }
+        const client = await clientOf({ agentId: 'relay-agent', name: 'gmail', tools: [{ name: 'fetch', inputSchema: { type: 'object' } }], call: async () => answer }, guardText())
         expect(await client.callTool({ name: 'fetch', arguments: {} })).toEqual(answer)
     })
 })

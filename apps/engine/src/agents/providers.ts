@@ -214,7 +214,7 @@ export function claudeMcpConfig(tools?: ToolSet, mcpServers: RunMcpServer[] = []
         allowedTools.push(...names.map(n => `mcp__${BRIDGE_SERVER_NAME}__${n}`))
     }
     for (const server of mcpServers) {
-        const entry = server.relay ? relayMcpServer(server.relay, MCP_TOOL_CALL_OPTIONS) : nativeMcpEntry(server)
+        const entry = server.relay ? relayMcpServer(server.relay, MCP_TOOL_CALL_OPTIONS, server.guard) : nativeMcpEntry(server)
         if (!entry || server.name === BRIDGE_SERVER_NAME) continue
         servers[server.name] = entry
         allowedTools.push(`mcp__${server.name}`)

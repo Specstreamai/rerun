@@ -11,6 +11,9 @@ const { z } = await import('zod')
 const { workspaceDir } = await import('../../config/paths.js')
 const { capToolResult, capToolSet, readToolResult, TOOL_RESULT_CHAR_LIMIT, TOOL_RESULTS_DIR, toolResultReadTool } = await import('./tool-result-file.js')
 
+const { guardText } = await import('../../security/guard.js')
+const { untrustedSourceOf } = await import('../../security/tool-sources.js')
+
 const AGENT = 'cap-agent'
 const options = { toolCallId: 'c1', messages: [] }
 const savedPathOf = (text: string): string => /saved at (\S+\.txt)/.exec(text)![1]!
@@ -115,5 +118,39 @@ describe('capToolSet', () => {
     it('keeps what describes the tool', () => {
         expect(set.gmail_GMAIL_FETCH_EMAILS!.description).toBe('MCP')
         expect(set.gmail_GMAIL_FETCH_EMAILS!.type).toBe('dynamic')
+    })
+})
+
+describe('capToolSet with untrusted text', () => {
+    const untrusted = { sourceOf: untrustedSourceOf(new Map([['gmail_fetch', 'gmail']])), guard: guardText() }
+    const textTool = (text: string) => tool({ description: 'x', inputSchema: z.object({}), execute: async () => text })
+
+    it('puts what a tool brought from outside in an untrusted block, and leaves the rest alone', async () => {
+        const capped = capToolSet({ web_fetch: textTool('[200] https://x.com\n\nPage'), db_query: textTool('rows'), gmail_fetch: textTool('[{"type":"text","text":"mail"}]') }, AGENT, untrusted)
+        expect(await capped.web_fetch!.execute!({}, options)).toBe('<untrusted source="web">\n[200] https://x.com\n\nPage\n</untrusted>')
+        expect(await capped.gmail_fetch!.execute!({}, options)).toBe('<untrusted source="mcp:gmail">\n[{"type":"text","text":"mail"}]\n</untrusted>')
+        expect(await capped.db_query!.execute!({}, options)).toBe('rows')
+    })
+
+    it('closes the block before the note on what was cut, in the engine\'s own words', async () => {
+        const capped = capToolSet({ web_fetch: textTool('p'.repeat(TOOL_RESULT_CHAR_LIMIT + 10)) }, AGENT, untrusted)
+        const text = (await capped.web_fetch!.execute!({}, options)) as string
+        const [block, note] = text.split('\n…\n')
+        expect(block!.startsWith('<untrusted source="web">\n')).toBe(true)
+        expect(block!.endsWith('\n</untrusted>')).toBe(true)
+        expect(note).toContain('Cut at')
+        expect(await readFile(join(workspaceDir(AGENT), savedPathOf(note!)), 'utf8')).toBe('p'.repeat(TOOL_RESULT_CHAR_LIMIT + 10))
+    })
+
+    it('leaves an object result as it is', async () => {
+        const capped = capToolSet({ web_fetch: tool({ description: 'x', inputSchema: z.object({}), execute: async () => ({ status: 200 }) }) }, AGENT, untrusted)
+        expect(await capped.web_fetch!.execute!({}, options)).toEqual({ status: 200 })
+    })
+
+    it('reads a saved page of an outside result back inside a block, the note after it', async () => {
+        const capped = capToolSet({ gmail_fetch: textTool('m'.repeat(TOOL_RESULT_CHAR_LIMIT + 50)) }, AGENT, untrusted)
+        const saved = savedPathOf((await capped.gmail_fetch!.execute!({}, options)) as string)
+        const read = (await toolResultReadTool(AGENT, untrusted).tool_result_read!.execute!({ saved, offset: TOOL_RESULT_CHAR_LIMIT }, options)) as string
+        expect(read).toMatch(/^<untrusted source="mcp:gmail">\nm{50}\n<\/untrusted>\n\[Characters 40000 to 40050 of 40050/)
     })
 })

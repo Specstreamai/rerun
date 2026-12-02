@@ -3,6 +3,7 @@ import { basename, join } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { newId } from '../../lib/ids.js'
+import type { UntrustedGuard } from '../../security/guard.js'
 import { resolveInWorkspace } from '../sandbox.js'
 import { fileSafe, pruneSavedFiles, READ_BUDGET } from './saved-files.js'
 
@@ -33,19 +34,31 @@ async function saveToolResult(agentId: string, toolName: string, text: string): 
     }
 }
 
-export async function capToolResult(agentId: string, toolName: string, text: string): Promise<string> {
-    if (text.length <= TOOL_RESULT_CHAR_LIMIT) return text
-    const head = text.slice(0, TOOL_RESULT_CHAR_LIMIT)
+const SAVED_RESULT_NAME = /^(.+)-\d{4}-\d{2}-\d{2}-[^-]+\.txt$/
+
+// The tool a saved result came from, read off the name saveToolResult gave its file.
+export function savedResultToolName(fileName: string): string | null {
+    return fileName.match(SAVED_RESULT_NAME)?.[1] ?? null
+}
+
+// `guard` turns the part the model reads into what it may read (text written outside the workspace
+// goes in an untrusted block); the note on what was cut comes after it, in the engine's own words.
+export async function capToolResult(agentId: string, toolName: string, text: string, guard?: (text: string) => Promise<string>): Promise<string> {
+    const cut = text.length > TOOL_RESULT_CHAR_LIMIT
+    const head = cut ? text.slice(0, TOOL_RESULT_CHAR_LIMIT) : text
+    const shown = guard ? await guard(head) : head
+    if (!cut) return shown
     const saved = await saveToolResult(agentId, toolName, text)
     const note = saved
         ? `[Cut at ${TOOL_RESULT_CHAR_LIMIT} of ${text.length} characters. The whole result of ${toolName} is saved at ${saved}: read on with ${TOOL_RESULT_READ_TOOL} from offset ${TOOL_RESULT_CHAR_LIMIT}, or grep / jq it through shell_exec. Do not call ${toolName} again for it.]`
         : `[Cut at ${TOOL_RESULT_CHAR_LIMIT} of ${text.length} characters, and the rest could not be saved: ask ${toolName} for less (fewer items, a narrower query) rather than retrying as is.]`
-    return `${head}\n…\n${note}`
+    return `${shown}\n…\n${note}`
 }
 
 // Every tool of the set, wrapped: a result under the limit comes back untouched, objects included,
-// a bigger one as its first characters and where the rest is.
-export function capToolSet(tools: ToolSet, agentId: string): ToolSet {
+// a bigger one as its first characters and where the rest is. A text a tool brought from outside the
+// workspace always goes through `untrusted`.
+export function capToolSet(tools: ToolSet, agentId: string, untrusted?: UntrustedGuard): ToolSet {
     const capped: ToolSet = {}
     for (const [name, t] of Object.entries(tools)) {
         const execute = t.execute
@@ -57,6 +70,8 @@ export function capToolSet(tools: ToolSet, agentId: string): ToolSet {
             ...t,
             execute: async (input: unknown, options: Parameters<typeof execute>[1]) => {
                 const result: unknown = await execute(input as never, options)
+                const source = untrusted && typeof result === 'string' ? untrusted.sourceOf(name, input) : null
+                if (source && untrusted) return capToolResult(agentId, name, result as string, text => untrusted.guard(source, text))
                 const text = toolResultText(result)
                 return text.length <= TOOL_RESULT_CHAR_LIMIT ? result : capToolResult(agentId, name, text)
             },
@@ -82,12 +97,12 @@ export async function readToolResult(agentId: string, saved: string, offset = 0,
 
 // The page goes out as text: inside an object its quotes and line breaks would be escaped again, past
 // the limit. The note comes last, where compaction looks for the path, after anything the page quotes.
-function pageText({ saved, total, offset, text, next }: ToolResultRead): string {
+function pageText({ saved, total, offset, text, next }: ToolResultRead, shown: string): string {
     const following = next === undefined ? 'this is the end' : `read on with ${TOOL_RESULT_READ_TOOL} from offset ${next}`
-    return `${text}\n[Characters ${offset} to ${offset + text.length} of ${total} of the result saved at ${saved}: ${following}.]`
+    return `${shown}\n[Characters ${offset} to ${offset + text.length} of ${total} of the result saved at ${saved}: ${following}.]`
 }
 
-export function toolResultReadTool(agentId: string): ToolSet {
+export function toolResultReadTool(agentId: string, untrusted?: UntrustedGuard): ToolSet {
     return {
         [TOOL_RESULT_READ_TOOL]: tool({
             description: `Read more of a tool result cut at ${TOOL_RESULT_CHAR_LIMIT} characters, from an offset.`,
@@ -96,7 +111,12 @@ export function toolResultReadTool(agentId: string): ToolSet {
                 offset: z.number().int().min(0).optional(),
                 limit: z.number().int().min(1).optional().describe(`At most ${READ_BUDGET}.`),
             }),
-            execute: async ({ saved, offset, limit }) => pageText(await readToolResult(agentId, saved, offset, limit)),
+            execute: async ({ saved, offset, limit }) => {
+                const read = await readToolResult(agentId, saved, offset, limit)
+                const savedBy = savedResultToolName(read.saved.slice(TOOL_RESULTS_DIR.length + 1))
+                const source = untrusted && savedBy ? untrusted.sourceOf(savedBy) : null
+                return pageText(read, source && untrusted ? await untrusted.guard(source, read.text) : read.text)
+            },
         }),
     }
 }

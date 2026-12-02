@@ -1,4 +1,4 @@
-import { PAID_DATA_TOOL, SUB_RUN_STOPPED_BY_USER, SUB_RUN_TOOL_NAMES } from '@rerun/contracts'
+import { PAID_DATA_TOOL, stripUntrusted, SUB_RUN_STOPPED_BY_USER, SUB_RUN_TOOL_NAMES } from '@rerun/contracts'
 import { abortRun } from '../../runtime/run-control.js'
 import type { AgentRun } from '../../runtime/loop.js'
 import { BLOCKED_SOURCE_PREFIX, isFailureStatus } from '../host-breaker.js'
@@ -74,7 +74,7 @@ function resultText(output: unknown): string {
 }
 
 export function isFailureResult(output: unknown): boolean {
-    const text = resultText(output).trimStart()
+    const text = stripUntrusted(resultText(output)).trimStart()
     if (FAILURE_MARKERS.some(marker => text.startsWith(marker))) return true
     const status = STATUS_PREFIX.exec(text)
     return status !== null && isFailureStatus(Number(status[1]))

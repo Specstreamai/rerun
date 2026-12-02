@@ -33,6 +33,9 @@ import { agentFilesTools } from './builtin/agent-files.js'
 import { hasPendingSetup } from '../agents/setup.js'
 import { pooledMcpServers, pooledMcpToolSet } from './mcp-pool.js'
 import { capToolSet, toolResultReadTool } from './builtin/tool-result-file.js'
+import { mcpToolNameFor } from './mcp.js'
+import { guardText, type UntrustedGuard } from '../security/guard.js'
+import { untrustedSourceOf } from '../security/tool-sources.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog, mcpToolsAreDeferred, type McpCatalogEntry } from './mcp-search.js'
 import { mcpCallTool } from './mcp-wire.js'
 import { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup } from './tool-search.js'
@@ -116,7 +119,7 @@ function checkinTools(ctx: RunContext): ToolSet {
 // and `heldBackTools` its own tools of the families that are reached on demand.
 export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
     // Capped like any run: what a result leaves out is kept in its own workspace and read back from there.
-    if (ctx.readOnly) return { tools: ctx.agent.config.kind === 'foreman' ? capToolSet(checkinTools(ctx), ctx.agent.id) : {}, close: async () => closeAgentDb(ctx.agent.id) }
+    if (ctx.readOnly) return { tools: ctx.agent.config.kind === 'foreman' ? capToolSet(checkinTools(ctx), ctx.agent.id, { sourceOf: untrustedSourceOf(), guard: guardText() }) : {}, close: async () => closeAgentDb(ctx.agent.id) }
     const cfg = ctx.agent.config.tools
     const tools: ToolSet = {}
     const bridged = CLI_PROVIDERS.has(ctx.provider)
@@ -126,6 +129,9 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         const description = onDemandFamilyNote(family)
         if (description) onDemand.set(family, { description, names: [...(onDemand.get(family)?.names ?? []), ...Object.keys(built)] })
     }
+    // Filled once the MCP servers answered: each of their tools brings text written outside the workspace.
+    const mcpToolServers = new Map<string, string>()
+    const untrusted: UntrustedGuard = { sourceOf: untrustedSourceOf(mcpToolServers), guard: guardText() }
     const accountTools = ctx.agent.config.kind === 'foreman' ? foremanTools(ctx) : {}
     for (const group of foremanToolGroups(ctx, accountTools)) onDemand.set(group.name, { description: productText(group.description), names: group.tools })
     // Called by a coworker it reaches no other coworker's files: only its own, like a coworker.
@@ -172,7 +178,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // could never legitimately call.
     if (hasPendingSetup(ctx.agent)) Object.assign(tools, installTools(ctx))
     // Any tool's result can be cut and saved, so the way to read the rest is always there.
-    Object.assign(tools, toolResultReadTool(ctx.agent.id))
+    Object.assign(tools, toolResultReadTool(ctx.agent.id, untrusted))
     // The hub names the foreman's account tools apart from the engine's (coworker_db_query beside
     // db_query): one sharing a name would be replaced here without a word.
     for (const name of Object.keys(accountTools)) if (tools[name] !== accountTools[name]) ctx.logger.warn({ tool: name }, 'an engine tool replaced a foreman account tool of the same name')
@@ -188,6 +194,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (!CLI_PROVIDERS.has(ctx.provider) && agentMcpServers(ctx.agent).length > 0) {
         const servers = await pooledMcpServers(ctx.agent)
         const mcpTools = pooledMcpToolSet(servers)
+        for (const server of servers) for (const t of server.tools) mcpToolServers.set(mcpToolNameFor(undefined, server.name, t.name), server.name)
         Object.assign(tools, mcpTools)
         // Too heavy to ride along on every step, or too many for the list a provider takes: the model
         // finds them with a search and runs them through one call, both always in its list.
@@ -204,7 +211,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
 
     const sent = Object.keys(tools).length - heldOwn - (heldBackMcp?.length ?? 0)
     if (!bridged && sent > MAX_SENT_TOOLS) ctx.logger.warn({ agent: ctx.agent.id, sent }, 'more tools sent than a chat completions provider takes')
-    const capped = capToolSet(tools, ctx.agent.id)
+    const capped = capToolSet(tools, ctx.agent.id, untrusted)
     // A CLI runs a tool held back through its bridge, where the call tool runs it itself: the tool it
     // runs is cut already, so the call tool is left uncut, or a long result would be cut twice and lose
     // the path of the whole one.

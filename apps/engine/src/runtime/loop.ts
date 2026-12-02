@@ -51,6 +51,7 @@ import { mcpWire } from '../tools/mcp-wire.js'
 import { heldToolsOf, toolWire } from '../tools/tool-search.js'
 import { prepareMcpServer } from '../tools/mcp.js'
 import { serveRelaysOverHttp, withPooledRelays } from '../tools/mcp-relay.js'
+import { guardText } from '../security/guard.js'
 import { MCP_TOOL_CALL_OPTIONS } from '../tools/mcp-pool.js'
 import { HostBreaker } from '../tools/host-breaker.js'
 import { refreshBrand } from '../brand/brand.js'
@@ -616,7 +617,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // long result (RER-587: Codex dialing them itself never saved one). Claude takes the relay in
         // process, Codex over loopback HTTP, which closes with the run even when it ends before the
         // servers are reached. A call Codex makes on the relay stops with the run.
-        const relayedP = provider === 'claude' || provider === 'codex' ? preparedP.then(servers => withPooledRelays(agent, servers)) : preparedP
+        const relayedP = provider === 'claude' || provider === 'codex' ? preparedP.then(servers => withPooledRelays(agent, servers, guardText())) : preparedP
         const httpRelaysP = provider === 'codex' ? relayedP.then(servers => serveRelaysOverHttp(servers, { ...MCP_TOOL_CALL_OPTIONS, signal: attemptSignal })) : undefined
         if (httpRelaysP) closeRelays = () => httpRelaysP.then(relays => relays.close(), () => {})
         const mcpServersP = httpRelaysP ? httpRelaysP.then(relays => relays.servers) : relayedP
