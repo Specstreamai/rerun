@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, RERUN_CONNECTION_ID, appendAttachmentsRef, authorShortName, prependQuote, threadsByMessage, authorIdOf, queuedPreview, runUsesScreen, scrollCueOf, screenSite, shouldFlush, shouldKeepQueued, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, RERUN_CONNECTION_ID, appendAttachmentsRef, authorShortName, prependQuote, threadsByMessage, authorIdOf, mergeQueued, queuedPreview, runUsesScreen, scrollCueOf, screenSite, shouldFlush, shouldKeepQueue, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, ScrollView, StyleSheet, View, type ScrollViewInstance, type ViewInstance } from 'react-native'
@@ -150,9 +150,22 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // The transcript a conversation opens on is shown already at its end; only what comes after scrolls.
     const shownTranscript = useRef(false)
     const [endpoints] = useState(makeEndpoints)
-    // A message the engine refused while a run held the conversation waits behind it, as on the web.
-    const enqueueRef = useRef<(text: string, behindRunId: string | null) => void>(() => {})
-    const chat = useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt: updatedAt, onScreen, onSessionCreated, onRefused: (text, behindRunId) => enqueueRef.current(text, behindRunId) })
+    // A message the engine refused while a run held the conversation waits behind it, as on the web:
+    // first in line when it came from the queue, behind what already waits when it was typed. And
+    // whatever waits follows each run a send starts.
+    const queueRef = useRef<ReturnType<typeof useQueuedMessage> | null>(null)
+    const queuedSendRef = useRef(false)
+    const chat = useCoworkerChat({
+        endpoints,
+        initialSessionId,
+        knownUpdatedAt: updatedAt,
+        onScreen,
+        onSessionCreated,
+        onRefused: (text, behindRunId) => queueRef.current?.enqueue(text, behindRunId, { front: queuedSendRef.current }),
+        onRunStarted: runId => {
+            if (queueRef.current?.queue.length) queueRef.current.rebind(runId)
+        },
+    })
     const queue = useQueuedMessage(`${coworker.id}-${chat.sessionId ?? 'new'}`)
     const side = useSideQuestion(caller, { kind: coworker.kind, agentId: coworker.id }, chat.sessionId)
     const proposals = useSkillProposals(coworker.kind === 'coworker' ? chat.sessionId : null, chat.busy)
@@ -161,7 +174,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const { proposals: proposalsById, pinned: pinnedProposals, pinnedIds, pendingId: pendingProposalId, decide: decideProposal } = proposals
     const skillProposals = useMemo(() => ({ proposals: proposalsById, pinned: pinnedProposals, pinnedIds, pendingId: pendingProposalId, decide: (proposalId: string, decision: 'accept' | 'dismiss') => decideProposal(proposalId, decision).then(statusChanged) }), [proposalsById, pinnedProposals, pinnedIds, pendingProposalId, decideProposal, statusChanged])
     const feedback = useMessageFeedback(chat.sessionId, coworker.kind === 'foreman' ? 'foreman' : 'agent')
-    enqueueRef.current = queue.enqueue
+    queueRef.current = queue
+    const queued = queue.queue[0] ?? null
     const [stopping, setStopping] = useState(false)
     const [draft, setDraft] = useState('')
     const composer = useRef<ComposerHandle>(null)
@@ -301,6 +315,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             queue.enqueue(text, chat.activeRunId())
             return
         }
+        queuedSendRef.current = false
         return chat.send(text, files)
     }
 
@@ -311,25 +326,41 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         router.push({ pathname: '/desktop', params: { agent: coworker.id } })
     }
 
-    const canFlush = shouldFlush({ queued: queue.queued, busy: chat.busy || stopping, uploading, status: chat.status, hasError: !!chat.error })
+    // A queue found waiting when the conversation opened only keeps waiting while a run still holds
+    // it; otherwise it goes back to the composer as one draft rather than leaving days later on its
+    // own. Judged once, before anything of it may leave: kept, it then leaves one message per run. A
+    // draft already written keeps the queue on screen, for the person to decide.
+    const restoredKey = queue.restoredIds.join(' ')
+    const restoredQueue = queue.queue.some(item => queue.restoredIds.includes(item.id))
+    const restoredJudged = useRef<{ key: string; kept: boolean } | null>(null)
+    useEffect(() => {
+        if (!restoredQueue || restoredJudged.current?.key === restoredKey || !chat.fresh || chat.busy || status === 'working') return
+        if (shouldKeepQueue(queue.queue, chat.activeRunId())) {
+            restoredJudged.current = { key: restoredKey, kept: true }
+            return
+        }
+        if (draft.trim()) return
+        restoredJudged.current = { key: restoredKey, kept: false }
+        setDraft(queuedPreview(mergeQueued(queue.queue)).text)
+        queue.clear()
+    }, [restoredQueue, restoredKey, draft, chat, status, queue])
+
+    const canFlush = shouldFlush({ queued, busy: chat.busy || stopping, uploading, status: chat.status, hasError: !!chat.error })
+    // The message this render already handed over: until the send has turned the status, the next
+    // one in line would otherwise leave right behind it.
     const flushing = useRef<string | null>(null)
     useEffect(() => {
-        if (!canFlush || !queue.queued || flushing.current === queue.queued.id) return
-        flushing.current = queue.queued.id
-        stick(true)
-        chat.send(queue.queued.text, undefined, { queued: true })
-        queue.clear()
-    }, [canFlush, queue, chat])
-
-    // A message found waiting when the conversation opened only keeps waiting while a run still
-    // holds it; otherwise it goes back to the composer rather than leaving days later on its own.
-    const restored = queue.queued && queue.queued.id === queue.restoredId ? queue.queued : null
+        if (chat.status !== 'ready') flushing.current = null
+    }, [chat.status])
     useEffect(() => {
-        if (!restored || !chat.fresh || chat.busy || status === 'working') return
-        if (shouldKeepQueued(restored, chat.activeRunId())) return
-        setDraft(current => current || queuedPreview(restored.text).text)
-        queue.clear()
-    }, [restored, chat, status, queue])
+        if (!canFlush || !queued || flushing.current) return
+        if (restoredQueue && !(restoredJudged.current?.key === restoredKey && restoredJudged.current.kept)) return
+        flushing.current = queued.id
+        stick(true)
+        queuedSendRef.current = true
+        chat.send(queued.text, undefined, { queued: true })
+        queue.remove(queued.id)
+    }, [canFlush, queued, restoredQueue, restoredKey, queue, chat])
 
     // Once the transcript is laid out, the message a mention points to comes under the header, and the
     // thread stops following its end until the person scrolls back down.
@@ -355,7 +386,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         send(initialMessage)
     })
 
-    const sendQueuedNow = async () => {
+    const sendQueuedNow = async (id: string) => {
+        // A queue found at load and not judged yet (another run held the conversation, or a draft
+        // was written) is the person's to send: the tap decides, or the stop would leave nothing behind it.
+        if (restoredQueue) restoredJudged.current = { key: restoredKey, kept: true }
+        queue.promote(id)
         setStopping(true)
         await chat.stop()
         setStopping(false)
@@ -659,15 +694,15 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             </Animated.View>
                         ))}
                         {aboveComposer}
-                        {replies.length > 0 && !draft && !queue.queued && <Suggestions items={replies} onPick={pickReply} />}
+                        {replies.length > 0 && !draft && !queued && <Suggestions items={replies} onPick={pickReply} />}
                         {side.current && (
                             <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
                                 <SideQuestionCard side={side.current} name={coworker.name} onClose={side.close} />
                             </Animated.View>
                         )}
-                        {queue.queued && (
+                        {queued && (
                             <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
-                                <QueuedMessagePill text={queue.queued.text} busy={chat.busy} pending={stopping} onSendNow={sendQueuedNow} onDiscard={queue.clear} />
+                                <QueuedMessagePill items={queue.queue} busy={chat.busy} pending={stopping} onSendNow={sendQueuedNow} onRemove={queue.remove} onClear={queue.clear} />
                             </Animated.View>
                         )}
                         {/* The composer's glass goes blank under a parent below full opacity, and when it is laid while

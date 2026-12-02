@@ -19,18 +19,20 @@ const GRACE_MARGIN_S = 5
 // `initialSessionId` is null for a new conversation, which the first send creates; the page keeps its
 // chat across that birth instead of starting over.
 // `onRefused` gets back a message the engine turned down because a run still held the conversation,
-// so it can wait for that run rather than vanish.
+// so it can wait for that run rather than vanish. `onRunStarted` names the run a send started.
 // `knownUpdatedAt`: the version of the conversation in the list the app holds. A transcript kept at
 // that same version is the hub's own: the conversation opens on it ready to act on.
 // `onScreen`: false for a page kept beside the one shown, which reads its transcript again only once
 // it comes back on screen, when the app left meanwhile or the list names another version than the one read.
-export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = null, onScreen = true, onSessionCreated, onRefused }: { endpoints: ChatEndpoints; initialSessionId: string | null; knownUpdatedAt?: string | null; onScreen?: boolean; onSessionCreated?: (sessionId: string) => void; onRefused?: (text: string, behindRunId: string | null) => void }) {
+export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = null, onScreen = true, onSessionCreated, onRefused, onRunStarted }: { endpoints: ChatEndpoints; initialSessionId: string | null; knownUpdatedAt?: string | null; onScreen?: boolean; onSessionCreated?: (sessionId: string) => void; onRefused?: (text: string, behindRunId: string | null) => void; onRunStarted?: (runId: string) => void }) {
     const { session, me } = useAuth()
     const callerRef = useRef<ChatCaller | null>(null)
     const sessionRef = useRef(initialSessionId)
     const runRef = useRef<string | null>(null)
     const createdRef = useRef(onSessionCreated)
     const refusedRef = useRef(onRefused)
+    const runStartedRef = useRef(onRunStarted)
+    const onRunRef = useRef((runId: string) => runStartedRef.current?.(runId))
     const lastSentRef = useRef<string | null>(null)
     const resumeOntoRef = useRef<string | null>(null)
     const reconnectFailedRef = useRef(false)
@@ -54,7 +56,8 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         callerRef.current = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
         createdRef.current = onSessionCreated
         refusedRef.current = onRefused
-    }, [session, me, onSessionCreated, onRefused])
+        runStartedRef.current = onRunStarted
+    }, [session, me, onSessionCreated, onRefused, onRunStarted])
 
     const onSessionRef = useRef((id: string) => {
         if (sessionRef.current === id) return
@@ -64,7 +67,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     })
     // The refs go to the transport untouched: it reads them when a send leaves, never while rendering.
     // eslint-disable-next-line react-hooks/refs
-    const [transport] = useState(() => createChatTransport({ endpoints, sessionRef, runRef, callerRef, onSessionRef, resumeOntoRef, reconnectFailedRef }))
+    const [transport] = useState(() => createChatTransport({ endpoints, sessionRef, runRef, callerRef, onSessionRef, onRunRef, resumeOntoRef, reconnectFailedRef }))
 
     const chat = useChat({ id: pageId, transport, messages: cached?.messages, experimental_throttle: 80 })
     const { setMessages, resumeStream, status, stop: dropStream, clearError } = chat

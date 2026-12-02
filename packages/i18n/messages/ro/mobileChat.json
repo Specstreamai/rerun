@@ -270,7 +270,11 @@
         "badge": "În așteptare",
         "remove": "Eliminați mesajul din așteptare",
         "sendNow": "Trimiteți acum",
-        "sendNowStops": "Trimiteți acum, oprește rularea curentă"
+        "sendNowStops": "Trimiteți acum, oprește rularea curentă",
+        "badgeCount": "În așteptare · {count}",
+        "order": "Trimise pe rând, în ordine",
+        "clear": "Golește",
+        "clearLabel": "Elimină toate mesajele în așteptare"
     },
     "side": {
         "strip": "{name} continuă să lucreze · nu se adaugă în conversație",

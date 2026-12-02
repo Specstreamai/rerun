@@ -270,7 +270,11 @@
         "badge": "Wartet",
         "remove": "Wartende Nachricht entfernen",
         "sendNow": "Jetzt senden",
-        "sendNowStops": "Jetzt senden, stoppt die laufende Ausführung"
+        "sendNowStops": "Jetzt senden, stoppt die laufende Ausführung",
+        "badgeCount": "Wartet · {count}",
+        "order": "Werden der Reihe nach gesendet",
+        "clear": "Leeren",
+        "clearLabel": "Alle wartenden Nachrichten entfernen"
     },
     "side": {
         "strip": "{name} arbeitet weiter · nicht zur Unterhaltung hinzugefügt",

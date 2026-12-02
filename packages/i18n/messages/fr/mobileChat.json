@@ -270,7 +270,11 @@
         "badge": "En attente",
         "remove": "Retirer le message en attente",
         "sendNow": "Envoyer maintenant",
-        "sendNowStops": "Envoyer maintenant, arrête l'exécution en cours"
+        "sendNowStops": "Envoyer maintenant, arrête l'exécution en cours",
+        "badgeCount": "En attente · {count}",
+        "order": "Envoyés un par un, dans l'ordre",
+        "clear": "Tout retirer",
+        "clearLabel": "Retirer tous les messages en attente"
     },
     "side": {
         "strip": "{name} continue de travailler · pas ajouté à la conversation",

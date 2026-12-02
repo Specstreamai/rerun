@@ -18,6 +18,8 @@ export type ChatLink = {
     runRef: RefObject<string | null>
     callerRef: RefObject<ChatCaller | null>
     onSessionRef: RefObject<(sessionId: string) => void>
+    // Told the run a send started, for what waits behind the run in flight to wait behind this one.
+    onRunRef?: RefObject<(runId: string) => void>
     // The message a stream let go on the way out left on screen, for the next replay to land on.
     resumeOntoRef: RefObject<string | null>
     // Set when the last reconnect could not reach the hub at all, for the hook to fall back on the transcript.
@@ -84,7 +86,10 @@ export function createChatTransport(link: ChatLink) {
         const sessionId = init?.method === 'POST' && !link.sessionRef.current ? link.endpoints.bornSessionOf(response as unknown as Response) : null
         const runId = response.headers.get('X-Run-Id')
         if (sessionId) link.onSessionRef.current(sessionId)
-        if (runId) link.runRef.current = runId
+        if (runId) {
+            link.runRef.current = runId
+            link.onRunRef?.current(runId)
+        }
         return response
     }) as unknown as typeof globalThis.fetch
 

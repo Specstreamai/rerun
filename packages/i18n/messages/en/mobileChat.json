@@ -270,7 +270,11 @@
         "badge": "Queued",
         "remove": "Remove queued message",
         "sendNow": "Send now",
-        "sendNowStops": "Send now, stops the current run"
+        "sendNowStops": "Send now, stops the current run",
+        "badgeCount": "Queued · {count}",
+        "order": "Sent one by one, in order",
+        "clear": "Clear",
+        "clearLabel": "Remove all queued messages"
     },
     "side": {
         "strip": "{name} keeps working · not added to the conversation",

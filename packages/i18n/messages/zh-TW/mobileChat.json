@@ -270,7 +270,11 @@
         "badge": "已排入佇列",
         "remove": "移除佇列中的訊息",
         "sendNow": "立即傳送",
-        "sendNowStops": "立即傳送，會停止目前的執行"
+        "sendNowStops": "立即傳送，會停止目前的執行",
+        "badgeCount": "已排入佇列 · {count}",
+        "order": "依序逐則傳送",
+        "clear": "清除",
+        "clearLabel": "移除所有佇列中的訊息"
     },
     "side": {
         "strip": "{name} 會繼續工作 · 不會加入對話",

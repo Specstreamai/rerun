@@ -270,7 +270,11 @@
         "badge": "대기 중",
         "remove": "대기 중인 메시지 삭제",
         "sendNow": "지금 보내기",
-        "sendNowStops": "지금 보내기, 현재 실행이 중지돼요"
+        "sendNowStops": "지금 보내기, 현재 실행이 중지돼요",
+        "badgeCount": "대기 중 · {count}",
+        "order": "순서대로 하나씩 보냄",
+        "clear": "지우기",
+        "clearLabel": "대기 중인 메시지 모두 삭제"
     },
     "side": {
         "strip": "{name}은(는) 계속 작업합니다 · 대화에 추가되지 않음",

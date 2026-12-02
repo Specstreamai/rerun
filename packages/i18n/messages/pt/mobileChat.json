@@ -270,7 +270,11 @@
         "badge": "Na fila",
         "remove": "Remover mensagem da fila",
         "sendNow": "Enviar agora",
-        "sendNowStops": "Enviar agora, interrompe a execução atual"
+        "sendNowStops": "Enviar agora, interrompe a execução atual",
+        "badgeCount": "Na fila · {count}",
+        "order": "Enviadas uma a uma, por ordem",
+        "clear": "Limpar",
+        "clearLabel": "Remover todas as mensagens na fila"
     },
     "side": {
         "strip": "{name} continua trabalhando · não é adicionado à conversa",

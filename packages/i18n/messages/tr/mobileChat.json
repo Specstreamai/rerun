@@ -270,7 +270,11 @@
         "badge": "Sırada",
         "remove": "Sıradaki mesajı kaldır",
         "sendNow": "Şimdi gönder",
-        "sendNowStops": "Şimdi gönder, mevcut çalıştırmayı durdurur"
+        "sendNowStops": "Şimdi gönder, mevcut çalıştırmayı durdurur",
+        "badgeCount": "Sırada · {count}",
+        "order": "Sırayla, tek tek gönderilir",
+        "clear": "Temizle",
+        "clearLabel": "Sıradaki tüm mesajları kaldır"
     },
     "side": {
         "strip": "{name} çalışmaya devam ediyor · konuşmaya eklenmez",

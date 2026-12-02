@@ -270,7 +270,11 @@
         "badge": "In de wachtrij",
         "remove": "Bericht uit wachtrij halen",
         "sendNow": "Nu versturen",
-        "sendNowStops": "Nu versturen, stopt de huidige run"
+        "sendNowStops": "Nu versturen, stopt de huidige run",
+        "badgeCount": "In de wachtrij · {count}",
+        "order": "Eén voor één verstuurd, op volgorde",
+        "clear": "Alles wissen",
+        "clearLabel": "Alle berichten uit de wachtrij verwijderen"
     },
     "side": {
         "strip": "{name} werkt door · niet toegevoegd aan het gesprek",

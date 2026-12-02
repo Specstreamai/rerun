@@ -270,7 +270,11 @@
         "badge": "排队中",
         "remove": "移除排队消息",
         "sendNow": "立即发送",
-        "sendNowStops": "立即发送，将停止当前运行"
+        "sendNowStops": "立即发送，将停止当前运行",
+        "badgeCount": "排队中 · {count}",
+        "order": "按顺序逐条发送",
+        "clear": "清空",
+        "clearLabel": "移除所有排队的消息"
     },
     "side": {
         "strip": "{name} 继续工作 · 不会加入对话",

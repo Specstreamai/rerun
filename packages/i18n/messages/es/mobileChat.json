@@ -270,7 +270,11 @@
         "badge": "En cola",
         "remove": "Quitar el mensaje en cola",
         "sendNow": "Enviar ahora",
-        "sendNowStops": "Enviar ahora, detiene la ejecución en curso"
+        "sendNowStops": "Enviar ahora, detiene la ejecución en curso",
+        "badgeCount": "En cola · {count}",
+        "order": "Se envían uno a uno, en orden",
+        "clear": "Borrar",
+        "clearLabel": "Quitar todos los mensajes en cola"
     },
     "side": {
         "strip": "{name} sigue trabajando · no se añade a la conversación",

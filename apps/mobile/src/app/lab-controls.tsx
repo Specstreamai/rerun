@@ -20,6 +20,7 @@ import { palette, radius, spacing, type ColorScheme } from '@/theme/tokens'
 //   /lab-controls   /lab-controls?scheme=dark
 
 const noop = () => {}
+const QUEUED = ['And send the recap to the team', 'Use the new pricing deck, not the one from October', 'And CC Marie on the follow-up email', 'Actually, skip Northwind: they signed last week', 'Then book a call with Acme', 'And add the numbers to the board'].map((text, index) => ({ id: `queued-${index}`, text, createdAt: index, behindRunId: null }))
 const APPEARANCES = [
     { value: 'system', label: 'System' },
     { value: 'light', label: 'Light' },
@@ -107,7 +108,9 @@ function Controls() {
                 <View style={{ marginHorizontal: -spacing.lg }}>
                     <Suggestions items={['Show me the leads', 'Make it weekly instead', 'Stop here']} onPick={noop} />
                 </View>
-                <QueuedMessagePill text="And send the recap to the team" busy pending={false} onSendNow={noop} onDiscard={noop} />
+                <QueuedMessagePill items={QUEUED.slice(0, 1)} busy pending={false} onSendNow={noop} onRemove={noop} onClear={noop} />
+                <QueuedMessagePill items={QUEUED.slice(0, 3)} busy pending={false} onSendNow={noop} onRemove={noop} onClear={noop} />
+                <QueuedMessagePill items={QUEUED} busy pending={false} onSendNow={noop} onRemove={noop} onClear={noop} />
                 <View style={{ alignItems: 'center' }}>
                     <PendingHitlPill kind="question" input={{ questions: [{ question: 'Which CV should I send?' }] }} onJump={noop} />
                 </View>
