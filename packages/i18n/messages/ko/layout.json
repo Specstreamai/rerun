@@ -94,7 +94,8 @@
             "apiKeys": "관리자만 API 키를 관리할 수 있어요",
             "settings": "관리자만 워크스페이스 설정을 바꿀 수 있어요",
             "servers": "관리자만 서버를 관리할 수 있어요",
-            "billing": "관리자만 결제를 관리할 수 있어요"
+            "billing": "관리자만 결제를 관리할 수 있어요",
+            "webhooks": "관리자만 웹훅을 관리할 수 있어요"
         },
         "needsPlan": "무료 체험을 시작하면 사용할 수 있어요",
         "apiKeys": "API 키 및 MCP",
@@ -123,7 +124,8 @@
         "adminPanel": "관리자 패널",
         "notifications": "알림",
         "account": "계정",
-        "signOut": "로그아웃"
+        "signOut": "로그아웃",
+        "webhooks": "웹훅"
     },
     "update": {
         "reload": "새로고침",
@@ -215,7 +217,8 @@
             "account": "계정",
             "notifications": "알림",
             "shortcuts": "키보드 단축키",
-            "whats_new": "새로운 기능"
+            "whats_new": "새로운 기능",
+            "webhooks": "웹훅"
         },
         "sources": {
             "all": "전체",

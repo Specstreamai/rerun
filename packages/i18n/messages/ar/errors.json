@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "هذا هو بالفعل عدد مساحات العمل التي تدفع مقابلها.",
     "organizationStillSubscribed": "اشتراكك لا يزال ساريًا.",
     "memberInstructionsTooLong": "تعليماتك طويلة جدًا: اجعلها أقل من {max, number} حرف.",
-    "saveMemberInstructionsFailed": "تعذّر حفظ تعليماتك."
+    "saveMemberInstructionsFailed": "تعذّر حفظ تعليماتك.",
+    "adminOnlyWebhooks": "لا يمكن إدارة خطافات الويب إلا لمشرف",
+    "webhookNotFound": "لم يُعثر على خطاف الويب",
+    "loadWebhooksFailed": "تعذّر تحميل خطافات الويب",
+    "saveWebhookFailed": "تعذّر حفظ خطاف الويب",
+    "deleteWebhookFailed": "تعذّر حذف خطاف الويب",
+    "sendTestWebhookFailed": "تعذّر إرسال الحدث",
+    "webhookNeedsSubscription": "تتطلب خطافات الويب اشتراكًا نشطًا. ابدأ اشتراكك لإنشاء خطاف.",
+    "webhookNameRequired": "أعطِ خطاف الويب اسمًا لتميّزه لاحقًا.",
+    "webhookUrlInvalid": "أدخل عنوان URL يبدأ بـ https:// أو http://.",
+    "webhookUrlNotPublic": "يشير عنوان URL هذا إلى عنوان خاص أو محلي. استخدم عنوان URL عامًا.",
+    "webhookNeedsEvents": "اختر حدثًا واحدًا على الأقل.",
+    "webhookUnknownCoworker": "أحد الزملاء ليس في مساحة العمل هذه.",
+    "tooManyWebhooks": "بلغت مساحة العمل هذه الحد الأقصى من خطافات الويب ({max}). احذف واحدًا لإنشاء آخر."
 }

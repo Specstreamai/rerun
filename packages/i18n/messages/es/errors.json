@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "Ese ya es el número de workspaces que pagas.",
     "organizationStillSubscribed": "Tu suscripción sigue activa.",
     "memberInstructionsTooLong": "Tus instrucciones son demasiado largas: mantenlas por debajo de {max, number} caracteres.",
-    "saveMemberInstructionsFailed": "No se pudieron guardar tus instrucciones."
+    "saveMemberInstructionsFailed": "No se pudieron guardar tus instrucciones.",
+    "adminOnlyWebhooks": "Solo un admin puede gestionar los webhooks",
+    "webhookNotFound": "Webhook no encontrado",
+    "loadWebhooksFailed": "No se pudieron cargar los webhooks",
+    "saveWebhookFailed": "No se pudo guardar el webhook",
+    "deleteWebhookFailed": "No se pudo eliminar el webhook",
+    "sendTestWebhookFailed": "No se pudo enviar el evento",
+    "webhookNeedsSubscription": "Los webhooks necesitan una suscripción activa. Suscríbete para crear uno.",
+    "webhookNameRequired": "Ponle un nombre al webhook para distinguirlo más adelante.",
+    "webhookUrlInvalid": "Introduce una URL que empiece por https:// o http://.",
+    "webhookUrlNotPublic": "Esta URL apunta a una dirección privada o local. Usa una URL pública.",
+    "webhookNeedsEvents": "Elige al menos un evento.",
+    "webhookUnknownCoworker": "Uno de los coworkers no está en este workspace.",
+    "tooManyWebhooks": "Este workspace ya tiene {max} webhooks. Elimina uno para crear otro."
 }

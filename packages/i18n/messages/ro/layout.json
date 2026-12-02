@@ -94,7 +94,8 @@
             "apiKeys": "Doar un administrator poate gestiona cheile API",
             "settings": "Doar un administrator poate modifica setările spațiului de lucru",
             "servers": "Doar un administrator poate gestiona serverele",
-            "billing": "Doar un administrator poate gestiona facturarea"
+            "billing": "Doar un administrator poate gestiona facturarea",
+            "webhooks": "Doar un administrator poate gestiona webhook-urile"
         },
         "needsPlan": "Disponibil după începerea probei gratuite",
         "apiKeys": "Chei API și MCP",
@@ -123,7 +124,8 @@
         "adminPanel": "Panou de administrare",
         "notifications": "Notificări",
         "account": "Cont",
-        "signOut": "Deconectați-vă"
+        "signOut": "Deconectați-vă",
+        "webhooks": "Webhook-uri"
     },
     "update": {
         "reload": "Reîncărcați",
@@ -215,7 +217,8 @@
             "account": "Cont",
             "notifications": "Notificări",
             "shortcuts": "Scurtături de tastatură",
-            "whats_new": "Noutăți"
+            "whats_new": "Noutăți",
+            "webhooks": "Webhook-uri"
         },
         "sources": {
             "all": "Toate",

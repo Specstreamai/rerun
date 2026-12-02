@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "이미 결제 중인 워크스페이스 수예요.",
     "organizationStillSubscribed": "구독이 아직 진행 중이에요.",
     "memberInstructionsTooLong": "지침이 너무 길어요. {max, number}자 이내로 줄여 주세요.",
-    "saveMemberInstructionsFailed": "지침을 저장하지 못했어요."
+    "saveMemberInstructionsFailed": "지침을 저장하지 못했어요.",
+    "adminOnlyWebhooks": "관리자만 웹훅을 관리할 수 있어요",
+    "webhookNotFound": "웹훅을 찾을 수 없어요",
+    "loadWebhooksFailed": "웹훅을 불러오지 못했어요",
+    "saveWebhookFailed": "웹훅을 저장하지 못했어요",
+    "deleteWebhookFailed": "웹훅을 삭제하지 못했어요",
+    "sendTestWebhookFailed": "이벤트를 보내지 못했어요",
+    "webhookNeedsSubscription": "웹훅을 쓰려면 활성 구독이 필요해요. 구독을 시작한 뒤 웹훅을 만드세요.",
+    "webhookNameRequired": "나중에 구분할 수 있도록 웹훅 이름을 정하세요.",
+    "webhookUrlInvalid": "https:// 또는 http://로 시작하는 URL을 입력하세요.",
+    "webhookUrlNotPublic": "이 URL은 비공개 또는 로컬 주소를 가리켜요. 공개 URL을 사용하세요.",
+    "webhookNeedsEvents": "이벤트를 하나 이상 선택하세요.",
+    "webhookUnknownCoworker": "동료 중 한 명이 이 워크스페이스에 없어요.",
+    "tooManyWebhooks": "이 워크스페이스에는 이미 웹훅이 {max}개 있어요. 새로 만들려면 하나를 삭제하세요."
 }

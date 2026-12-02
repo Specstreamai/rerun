@@ -94,7 +94,8 @@
             "apiKeys": "API anahtarlarını yalnızca bir yönetici yönetebilir",
             "settings": "Çalışma alanı ayarlarını yalnızca bir yönetici değiştirebilir",
             "servers": "Sunucuları yalnızca bir yönetici yönetebilir",
-            "billing": "Faturalandırmayı yalnızca bir yönetici yönetebilir"
+            "billing": "Faturalandırmayı yalnızca bir yönetici yönetebilir",
+            "webhooks": "Webhook'ları yalnızca bir yönetici yönetebilir"
         },
         "needsPlan": "Ücretsiz denemeniz başladığında kullanılabilir",
         "apiKeys": "API anahtarları ve MCP",
@@ -123,7 +124,8 @@
         "account": "Hesap",
         "signOut": "Oturumu kapat",
         "inviteFriends": "Arkadaşlarını davet et",
-        "freeMonth": "Ücretsiz ay"
+        "freeMonth": "Ücretsiz ay",
+        "webhooks": "Webhook'lar"
     },
     "update": {
         "reload": "Yeniden yükle",
@@ -215,7 +217,8 @@
             "account": "Hesap",
             "notifications": "Bildirimler",
             "shortcuts": "Klavye kısayolları",
-            "whats_new": "Yenilikler"
+            "whats_new": "Yenilikler",
+            "webhooks": "Webhook'lar"
         },
         "sources": {
             "all": "Tümü",

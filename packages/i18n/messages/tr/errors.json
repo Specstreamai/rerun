@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "Ödediğiniz çalışma alanı sayısı zaten bu.",
     "organizationStillSubscribed": "Aboneliğiniz hâlâ devam ediyor.",
     "memberInstructionsTooLong": "Talimatlarınız çok uzun: karakter sayısını {max, number} altında tutun.",
-    "saveMemberInstructionsFailed": "Talimatlarınız kaydedilemedi."
+    "saveMemberInstructionsFailed": "Talimatlarınız kaydedilemedi.",
+    "adminOnlyWebhooks": "Webhook'ları yalnızca bir yönetici yönetebilir",
+    "webhookNotFound": "Webhook bulunamadı",
+    "loadWebhooksFailed": "Webhook'lar yüklenemedi",
+    "saveWebhookFailed": "Webhook kaydedilemedi",
+    "deleteWebhookFailed": "Webhook silinemedi",
+    "sendTestWebhookFailed": "Olay gönderilemedi",
+    "webhookNeedsSubscription": "Webhook'lar etkin bir abonelik gerektirir. Bir webhook oluşturmak için aboneliğinizi başlatın.",
+    "webhookNameRequired": "Webhook'a bir ad verin, böylece onu daha sonra ayırt edebilirsiniz.",
+    "webhookUrlInvalid": "https:// veya http:// ile başlayan bir URL girin.",
+    "webhookUrlNotPublic": "Bu URL özel veya yerel bir adrese işaret ediyor. Herkese açık bir URL kullanın.",
+    "webhookNeedsEvents": "En az bir olay seçin.",
+    "webhookUnknownCoworker": "Coworker'lardan biri bu çalışma alanında değil.",
+    "tooManyWebhooks": "Bu çalışma alanında zaten {max} webhook var. Yenisini oluşturmak için birini silin."
 }

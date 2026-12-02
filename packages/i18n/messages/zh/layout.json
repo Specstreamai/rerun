@@ -94,7 +94,8 @@
             "apiKeys": "只有管理员可以管理 API 密钥",
             "settings": "只有管理员可以更改工作区设置",
             "servers": "只有管理员可以管理服务器",
-            "billing": "只有管理员可以管理账单"
+            "billing": "只有管理员可以管理账单",
+            "webhooks": "只有管理员可以管理 Webhook"
         },
         "needsPlan": "免费试用开始后可用",
         "apiKeys": "API 密钥和 MCP",
@@ -123,7 +124,8 @@
         "adminPanel": "管理后台",
         "notifications": "通知",
         "account": "账号",
-        "signOut": "退出登录"
+        "signOut": "退出登录",
+        "webhooks": "Webhook"
     },
     "update": {
         "reload": "重新加载",
@@ -215,7 +217,8 @@
             "account": "账号",
             "notifications": "通知",
             "shortcuts": "键盘快捷键",
-            "whats_new": "新功能"
+            "whats_new": "新功能",
+            "webhooks": "Webhook"
         },
         "sources": {
             "all": "全部",

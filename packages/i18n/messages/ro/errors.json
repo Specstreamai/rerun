@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "Acesta este deja numărul de spații de lucru pentru care plătiți.",
     "organizationStillSubscribed": "Abonamentul dumneavoastră este încă activ.",
     "memberInstructionsTooLong": "Instrucțiunile dumneavoastră sunt prea lungi: păstrați-le sub {max, number} de caractere.",
-    "saveMemberInstructionsFailed": "Instrucțiunile dumneavoastră nu au putut fi salvate."
+    "saveMemberInstructionsFailed": "Instrucțiunile dumneavoastră nu au putut fi salvate.",
+    "adminOnlyWebhooks": "Doar un administrator poate gestiona webhook-urile",
+    "webhookNotFound": "Webhook-ul nu a fost găsit",
+    "loadWebhooksFailed": "Webhook-urile nu au putut fi încărcate",
+    "saveWebhookFailed": "Webhook-ul nu a putut fi salvat",
+    "deleteWebhookFailed": "Webhook-ul nu a putut fi șters",
+    "sendTestWebhookFailed": "Evenimentul nu a putut fi trimis",
+    "webhookNeedsSubscription": "Webhook-urile necesită un abonament activ. Porniți abonamentul pentru a crea unul.",
+    "webhookNameRequired": "Dați un nume webhook-ului, ca să îl puteți recunoaște mai târziu.",
+    "webhookUrlInvalid": "Introduceți un URL care începe cu https:// sau http://.",
+    "webhookUrlNotPublic": "Acest URL indică o adresă privată sau locală. Folosiți un URL public.",
+    "webhookNeedsEvents": "Alegeți cel puțin un eveniment.",
+    "webhookUnknownCoworker": "Unul dintre coworkeri nu face parte din acest spațiu de lucru.",
+    "tooManyWebhooks": "Acest spațiu de lucru a atins limita de webhook-uri ({max}). Ștergeți unul pentru a crea altul."
 }

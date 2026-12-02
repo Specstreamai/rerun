@@ -7,6 +7,7 @@ import { enterSandboxAction } from '@/app/api/_actions/workspace.actions'
 import { AccountDialog } from '@/components/dialogs/AccountDialog'
 import { AiProvidersDialog } from '@/components/dialogs/AiProvidersDialog'
 import { ApiKeysDialog } from '@/components/dialogs/ApiKeysDialog'
+import { WebhooksDialog } from '@/components/dialogs/webhooks/WebhooksDialog'
 import { ServersDialog } from '@/components/dialogs/ServersDialog'
 import { ADMIN_URL } from '@rerun/cloud/admin'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
@@ -49,7 +50,7 @@ import { useBrainStore } from '@/stores/brain.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
-import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, ChevronsUpDownIcon, CreditCardIcon, ExternalLinkIcon, FlaskConical, GaugeIcon, GridIcon, IdCardIcon, KeyIcon, LayersIcon, Loader2Icon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PlusIcon, ServerIcon, SettingsIcon, ShieldCheckIcon, UserPlus, UserRoundIcon, UsersIcon } from '@/lib/icons'
+import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, ChevronsUpDownIcon, CreditCardIcon, ExternalLinkIcon, FlaskConical, GaugeIcon, GridIcon, IdCardIcon, KeyIcon, LayersIcon, Loader2Icon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PlusIcon, ServerIcon, SettingsIcon, ShieldCheckIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 import Link from 'next/link'
@@ -196,6 +197,24 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
         </DisabledWithReason>
     )
 
+    const webhooksItem = (
+        <DisabledWithReason allowed={workspaceAdmin && !apiPaused} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.webhooks')}>
+            <DropdownMenuItem
+                disabled={!workspaceAdmin || apiPaused}
+                onSelect={() => (apiEntitled ? openWorkspacePanel('webhooks') : openBilling(undefined, 'webhooks'))}
+                className="w-full gap-2 text-muted-foreground"
+            >
+                <WebhookIcon className="size-4" />
+                {t('webhooks')}
+                {!apiEntitled && !managed && (
+                    <Badge size="xs" tone="brand" glow={false} className="ms-auto font-medium">
+                        PRO
+                    </Badge>
+                )}
+            </DropdownMenuItem>
+        </DisabledWithReason>
+    )
+
     const workspacesSection = (
         <>
             <WorkspaceSwitchItems />
@@ -314,6 +333,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                 </DropdownMenuItem>
             </DisabledWithReason>
             {apiKeysItem}
+            {webhooksItem}
             {SERVERS_ENABLED && (
                 <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.servers')}>
                     <DropdownMenuItem disabled={!workspaceAdmin} onSelect={() => setServersOpen(true)} className="gap-2 text-muted-foreground">
@@ -518,6 +538,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                 }}
             />
             <ApiKeysDialog open={panel === 'api_keys'} onOpenChange={open => setPanel(open ? 'api_keys' : null)} />
+            <WebhooksDialog open={panel === 'webhooks'} onOpenChange={open => setPanel(open ? 'webhooks' : null)} />
             {SERVERS_ENABLED && <ServersDialog open={serversOpen} onOpenChange={setServersOpen} />}
             <AiProvidersDialog open={panel === 'ai_providers'} onOpenChange={open => setPanel(open ? 'ai_providers' : null)} />
             <VaultDialog

@@ -141,12 +141,14 @@
         },
         "adminOnly": {
             "apiKeys": "Only an admin can manage API keys",
+            "webhooks": "Only an admin can manage webhooks",
             "settings": "Only an admin can change the workspace settings",
             "servers": "Only an admin can manage servers",
             "billing": "Only an admin can manage billing"
         },
         "needsPlan": "Available once your free trial starts",
         "apiKeys": "API keys & MCP",
+        "webhooks": "Webhooks",
         "settings": "Settings",
         "members": "Members",
         "brain": "Brain",
@@ -259,6 +261,7 @@
             "billing": "Billing",
             "ai_providers": "AI providers",
             "api_keys": "API keys & MCP",
+            "webhooks": "Webhooks",
             "company_brain": "Company Brain",
             "shared_files": "Shared files",
             "account": "Account",

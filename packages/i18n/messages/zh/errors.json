@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "这已经是您当前付费的工作区数量。",
     "organizationStillSubscribed": "您的订阅仍在生效。",
     "memberInstructionsTooLong": "您的指示太长了：请控制在 {max, number} 个字符以内。",
-    "saveMemberInstructionsFailed": "无法保存您的指示。"
+    "saveMemberInstructionsFailed": "无法保存您的指示。",
+    "adminOnlyWebhooks": "只有管理员可以管理 Webhook",
+    "webhookNotFound": "未找到 Webhook",
+    "loadWebhooksFailed": "无法加载 Webhook",
+    "saveWebhookFailed": "无法保存 Webhook",
+    "deleteWebhookFailed": "无法删除 Webhook",
+    "sendTestWebhookFailed": "无法发送事件",
+    "webhookNeedsSubscription": "Webhook 需要有效的订阅。开始订阅后即可创建。",
+    "webhookNameRequired": "请为 Webhook 命名，方便以后区分。",
+    "webhookUrlInvalid": "请输入以 https:// 或 http:// 开头的 URL。",
+    "webhookUrlNotPublic": "此 URL 指向私有或本地地址。请使用公开 URL。",
+    "webhookNeedsEvents": "请至少选择一个事件。",
+    "webhookUnknownCoworker": "其中一位同事不在此工作区中。",
+    "tooManyWebhooks": "此工作区已有 {max} 个 Webhook。请删除一个后再创建。"
 }

@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "זה כבר מספר סביבות העבודה שאתה משלם עליהן.",
     "organizationStillSubscribed": "המנוי שלך עדיין פעיל.",
     "memberInstructionsTooLong": "ההנחיות שלך ארוכות מדי: יש לשמור אותן מתחת ל-{max, number} תווים.",
-    "saveMemberInstructionsFailed": "לא ניתן היה לשמור את ההנחיות שלך."
+    "saveMemberInstructionsFailed": "לא ניתן היה לשמור את ההנחיות שלך.",
+    "adminOnlyWebhooks": "רק מנהל יכול לנהל וובהוקים",
+    "webhookNotFound": "הוובהוק לא נמצא",
+    "loadWebhooksFailed": "לא ניתן לטעון את הוובהוקים",
+    "saveWebhookFailed": "לא ניתן לשמור את הוובהוק",
+    "deleteWebhookFailed": "לא ניתן למחוק את הוובהוק",
+    "sendTestWebhookFailed": "לא ניתן לשלוח את האירוע",
+    "webhookNeedsSubscription": "וובהוקים דורשים מינוי פעיל. יש להתחיל את המינוי כדי ליצור וובהוק.",
+    "webhookNameRequired": "יש לתת לוובהוק שם, כדי שאפשר יהיה לזהות אותו אחר כך.",
+    "webhookUrlInvalid": "יש להזין URL שמתחיל ב-https:// או ב-http://.",
+    "webhookUrlNotPublic": "ה-URL הזה מפנה לכתובת פרטית או מקומית. יש להשתמש ב-URL ציבורי.",
+    "webhookNeedsEvents": "יש לבחור אירוע אחד לפחות.",
+    "webhookUnknownCoworker": "אחד העמיתים לא נמצא בסביבת העבודה הזו.",
+    "tooManyWebhooks": "בסביבת העבודה הזו כבר יש {max} וובהוקים. יש למחוק אחד כדי ליצור אחר."
 }

@@ -12,7 +12,7 @@ import { buildControlCommands, type ControlCommand, type ControlCommandId } from
 import { useSupport } from '@/components/brand/useSupport'
 import { parseQuery, searchItems } from '@/lib/control-center/search'
 import { MACHINE_SOURCES, SEARCH_FILTERS, splitPath, stillSearching, type SearchFilter, type SearchSource } from '@/lib/control-center/global-search'
-import { BellIcon, BoxIcon, BrainIcon, CirclePlusIcon, CreditCardIcon, FileTextIcon, FocusCenterIcon, FolderIcon, GridIcon, HeadsetIcon, KeyboardIcon, KeyIcon, LayersIcon, LockKeyholeIcon, MegaphoneIcon, MessageCircle, MessageCircleQuestionIcon, MonitorIcon, MoonIcon, SettingsIcon, SunIcon, TableIcon, UserRoundIcon, UsersIcon } from '@/lib/icons'
+import { BellIcon, BoxIcon, BrainIcon, CirclePlusIcon, CreditCardIcon, FileTextIcon, FocusCenterIcon, FolderIcon, GridIcon, HeadsetIcon, KeyboardIcon, KeyIcon, LayersIcon, LockKeyholeIcon, MegaphoneIcon, MessageCircle, MessageCircleQuestionIcon, MonitorIcon, MoonIcon, SettingsIcon, SunIcon, TableIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
 import { useBillingStore } from '@/stores/billing.store'
 import { useBoardStore } from '@/stores/board.store'
@@ -69,6 +69,7 @@ const COMMAND_ICONS: Record<ControlCommandId, ComponentType<{ className?: string
     billing: CreditCardIcon,
     ai_providers: LockKeyholeIcon,
     api_keys: KeyIcon,
+    webhooks: WebhookIcon,
     company_brain: BrainIcon,
     shared_files: FolderIcon,
     account: UserRoundIcon,
@@ -251,6 +252,7 @@ export function ControlCenter() {
         billing: () => useBillingStore.getState().openBilling(undefined, 'control_center'),
         ai_providers: () => useWorkspaceSettingsStore.getState().openWorkspacePanel('ai_providers'),
         api_keys: () => useWorkspaceSettingsStore.getState().openWorkspacePanel('api_keys'),
+        webhooks: () => useWorkspaceSettingsStore.getState().openWorkspacePanel('webhooks'),
         company_brain: () => useWorkspaceSettingsStore.getState().openWorkspacePanel('knowledge_base'),
         shared_files: () => useWorkspaceSettingsStore.getState().openKnowledgeBase('files'),
         account: () => useAccountStore.getState().openAccount(),

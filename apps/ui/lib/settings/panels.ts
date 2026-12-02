@@ -19,9 +19,9 @@ export const SETTINGS_PANEL_LABELS: Record<SettingsPanel, string> = {
 }
 
 // The ones the workspace settings store owns. The others already have a store of their own.
-// The Vault, the Computers and Usage are among them, but stay out of SETTINGS_PANELS: the foreman offers every
+// The Webhooks, the Vault, the Computers and Usage are among them, but stay out of SETTINGS_PANELS: the foreman offers every
 // panel listed there, and none of them is a setting it has a reason to open.
-export type WorkspaceDialogPanel = Extract<SettingsPanel, 'workspace' | 'members' | 'api_keys' | 'ai_providers' | 'knowledge_base'> | 'vault' | 'computers' | 'usage'
+export type WorkspaceDialogPanel = Extract<SettingsPanel, 'workspace' | 'members' | 'api_keys' | 'ai_providers' | 'knowledge_base'> | 'webhooks' | 'vault' | 'computers' | 'usage'
 
 // The tabs of the Brain dialog: the company pages every agent reads, the changes agents propose to
 // them, the links they published, the shared folder and the shared database. The panel id keeps its

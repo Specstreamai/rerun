@@ -94,7 +94,8 @@
             "apiKeys": "Solo un admin puede gestionar las claves API",
             "settings": "Solo un admin puede cambiar los ajustes del workspace",
             "servers": "Solo un admin puede gestionar los servidores",
-            "billing": "Solo un admin puede gestionar la facturación"
+            "billing": "Solo un admin puede gestionar la facturación",
+            "webhooks": "Solo un admin puede gestionar los webhooks"
         },
         "needsPlan": "Disponible en cuanto empiece tu prueba gratuita",
         "apiKeys": "Claves API y MCP",
@@ -123,7 +124,8 @@
         "account": "Cuenta",
         "signOut": "Cerrar sesión",
         "inviteFriends": "Invitar amigos",
-        "freeMonth": "Mes gratis"
+        "freeMonth": "Mes gratis",
+        "webhooks": "Webhooks"
     },
     "update": {
         "reload": "Recargar",
@@ -215,7 +217,8 @@
             "account": "Cuenta",
             "notifications": "Notificaciones",
             "shortcuts": "Atajos de teclado",
-            "whats_new": "Novedades"
+            "whats_new": "Novedades",
+            "webhooks": "Webhooks"
         },
         "sources": {
             "all": "Todo",

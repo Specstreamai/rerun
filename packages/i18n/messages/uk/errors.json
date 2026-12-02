@@ -662,5 +662,18 @@
     "organizationSeatsUnchanged": "Ви вже платите саме за стільки робочих просторів.",
     "organizationStillSubscribed": "Ваша підписка ще діє.",
     "memberInstructionsTooLong": "Ваші інструкції задовгі: не більше {max, number} символів.",
-    "saveMemberInstructionsFailed": "Не вдалося зберегти ваші інструкції."
+    "saveMemberInstructionsFailed": "Не вдалося зберегти ваші інструкції.",
+    "adminOnlyWebhooks": "Лише адміністратор може керувати вебхуками",
+    "webhookNotFound": "Вебхук не знайдено",
+    "loadWebhooksFailed": "Не вдалося завантажити вебхуки",
+    "saveWebhookFailed": "Не вдалося зберегти вебхук",
+    "deleteWebhookFailed": "Не вдалося видалити вебхук",
+    "sendTestWebhookFailed": "Не вдалося надіслати подію",
+    "webhookNeedsSubscription": "Для вебхуків потрібна активна підписка. Оформіть підписку, щоб створити вебхук.",
+    "webhookNameRequired": "Дайте вебхуку назву, щоб потім його розрізняти.",
+    "webhookUrlInvalid": "Введіть URL, що починається з https:// або http://.",
+    "webhookUrlNotPublic": "Цей URL веде на приватну або локальну адресу. Використайте публічний URL.",
+    "webhookNeedsEvents": "Виберіть хоча б одну подію.",
+    "webhookUnknownCoworker": "Одного з колег немає в цьому робочому просторі.",
+    "tooManyWebhooks": "У цьому робочому просторі вже досягнуто ліміту вебхуків ({max}). Видаліть один, щоб створити інший."
 }
