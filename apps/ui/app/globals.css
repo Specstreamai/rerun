@@ -55,10 +55,7 @@
   /* Tokens repris du design Pricing de la landing (cloud/apps/landing) pour BillingDialog */
   --color-charcoal-700: #343434;
   --color-charcoal-900: #202020;
-  --color-brand: var(--brand);
-  --color-brand-text: var(--brand-text);
   --color-brand-ink: var(--brand-ink);
-  --color-brand-tint: var(--brand-tint);
   --color-brand-chart: var(--brand-chart);
   --text-color-brand: var(--brand-mark);
   --color-bubble: var(--bubble);
@@ -162,17 +159,12 @@ html:not(.dark) .progress-fill {
   }
 }
 
-/* Core tokens (background/foreground/card/...) + --radius : @rerun/ui/theme.css.
-   Ici uniquement les tokens sidebar/chart propres à apps/ui. */
+/* Core tokens (background/foreground/card/...), --radius, the status colours and --brand,
+   --brand-text, --brand-tint: @rerun/ui/theme.css. Here only what is specific to apps/ui. */
 :root {
-  --brand: #4d34f7;
-  /* La marque posée en texte ou en point sur le fond : #4d34f7 se perd sur le noir, le thème sombre
-     reprend la lavande du badge brand. */
-  --brand-text: var(--brand);
   /* What `text-brand` draws: Rerun's indigo in both themes, the readable shade of another brand. */
   --brand-mark: var(--brand);
   --brand-ink: #fff;
-  --brand-tint: #b7a8ff;
   --brand-chart: var(--brand);
   --brand-glow: #6850fc;
   /* The user's bubble, and what is written on it. */
@@ -197,11 +189,8 @@ html:not(.dark) .progress-fill {
 }
 
 .dark {
-  --brand: #4d34f7;
-  --brand-text: #b7a8ff;
   --brand-mark: var(--brand);
   --brand-ink: #fff;
-  --brand-tint: #b7a8ff;
   --brand-chart: #7a66ff;
   --brand-glow: #6850fc;
   --bubble: var(--brand);

@@ -19,6 +19,14 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-attention: var(--attention);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-brand-tint: var(--brand-tint);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -53,10 +61,24 @@
   --accent: oklch(0.945 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.905 0 0);
   --input: oklch(0.905 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
+
+  /* What a state means, never a hue picked on the spot: done or saved, a warning or a degraded
+     service, a question or an engine waiting, a coworker waiting for a human. Danger is
+     `--destructive`. Light mode takes the darker shade so a text stays readable on white. */
+  --success: oklch(0.596 0.145 163.225);
+  --warning: oklch(0.666 0.179 58.318);
+  --info: oklch(0.52 0.105 223.128);
+  --attention: oklch(0.705 0.213 47.604);
+
+  /* Rerun's own colours. apps/ui lays an organization's colours over them (lib/brand/css.ts). */
+  --brand: #4d34f7;
+  --brand-text: var(--brand);
+  --brand-tint: #b7a8ff;
 
   /* Famille « relief » : lumière venue d'en haut, donc liseré interne clair sur le haut et
      les deux côtés, voile diffus sous l'arête haute, ombre portée dessous. Tout passe par
@@ -168,9 +190,19 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+
+  --success: oklch(0.765 0.177 163.223);
+  --warning: oklch(0.828 0.189 84.429);
+  --info: oklch(0.789 0.154 211.53);
+  --attention: oklch(0.75 0.183 55.934);
+
+  --brand: #4d34f7;
+  --brand-text: #b7a8ff;
+  --brand-tint: #b7a8ff;
 
   /* Les remplissages pleins sont blancs en sombre : un voile blanc de plus ne rendrait rien.
      Le relief vient donc de l'inverse, un voile sombre sur le bas, qui laisse le haut et
