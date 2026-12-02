@@ -13,6 +13,7 @@ const RUNNERS: Record<string, () => Promise<Runner>> = {
     'suggest-agent-ideas': async () => (await import('@/trigger/suggest-agent-ideas')).suggestAgentIdeasRun,
     'sync-agent-activation': async () => (await import('@/trigger/sync-agent-activation')).syncAgentActivationRun,
     'prefill-expert-application': async () => (await import('@/trigger/prefill-expert-application')).prefillExpertApplicationRun,
+    'deliver-webhook': async () => (await import('@/trigger/webhooks')).deliverWebhookRun,
 }
 
 // A key is remembered for a day after its run started, like Trigger.dev keeps it.
@@ -68,6 +69,7 @@ export async function globalIdempotencyKey(key: string): Promise<string> {
 
 const SCHEDULES: { pattern: string; run: () => Promise<unknown> }[] = [
     { pattern: '40 3 * * *', run: async () => (await import('@/trigger/purge-web-search-cache')).purgeWebSearchCache() },
+    { pattern: '*/15 * * * *', run: async () => (await import('@/trigger/webhooks')).sweepWebhookDeliveries() },
 ]
 
 const started = globalThis as { rerunSchedulesStarted?: boolean }

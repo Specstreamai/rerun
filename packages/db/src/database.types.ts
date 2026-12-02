@@ -3854,6 +3854,161 @@ export type Database = {
           },
         ]
       }
+      webhook_deliveries: {
+        Row: {
+          attempt: number
+          created_at: string
+          duration_ms: number | null
+          endpoint_id: string
+          event_id: string
+          finished_at: string | null
+          id: string
+          next_attempt_at: string | null
+          response_code: number | null
+          signed_at: number | null
+          status: string
+          workspace_id: number
+        }
+        Insert: {
+          attempt?: number
+          created_at?: string
+          duration_ms?: number | null
+          endpoint_id: string
+          event_id: string
+          finished_at?: string | null
+          id: string
+          next_attempt_at?: string | null
+          response_code?: number | null
+          signed_at?: number | null
+          status?: string
+          workspace_id: number
+        }
+        Update: {
+          attempt?: number
+          created_at?: string
+          duration_ms?: number | null
+          endpoint_id?: string
+          event_id?: string
+          finished_at?: string | null
+          id?: string
+          next_attempt_at?: string | null
+          response_code?: number | null
+          signed_at?: number | null
+          status?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webhook_deliveries_endpoint_id_fkey"
+            columns: ["endpoint_id"]
+            isOneToOne: false
+            referencedRelation: "webhook_endpoints"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "webhook_deliveries_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "webhook_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "webhook_deliveries_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      webhook_endpoints: {
+        Row: {
+          agent_ids: string[] | null
+          created_at: string
+          created_by: string | null
+          enabled: boolean
+          events: string[]
+          id: string
+          name: string
+          secret_sealed: string
+          updated_at: string
+          url: string
+          workspace_id: number
+        }
+        Insert: {
+          agent_ids?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          events: string[]
+          id?: string
+          name: string
+          secret_sealed: string
+          updated_at?: string
+          url: string
+          workspace_id: number
+        }
+        Update: {
+          agent_ids?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          events?: string[]
+          id?: string
+          name?: string
+          secret_sealed?: string
+          updated_at?: string
+          url?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webhook_endpoints_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      webhook_events: {
+        Row: {
+          agent_id: string | null
+          created_at: string
+          dedup_key: string
+          id: string
+          payload: Json
+          type: string
+          workspace_id: number
+        }
+        Insert: {
+          agent_id?: string | null
+          created_at?: string
+          dedup_key: string
+          id: string
+          payload: Json
+          type: string
+          workspace_id: number
+        }
+        Update: {
+          agent_id?: string | null
+          created_at?: string
+          dedup_key?: string
+          id?: string
+          payload?: Json
+          type?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webhook_events_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       web_search_cache: {
         Row: {
           fetched_at: string
