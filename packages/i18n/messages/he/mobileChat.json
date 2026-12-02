@@ -171,11 +171,17 @@
         "unreachableTitle": "לא הצלחנו להגיע ל-Rerun"
     },
     "header": {
+        "archiveConversation": "לארכב",
+        "archiveFailed": "לא ניתן לארכב",
         "back": "חזרה",
         "closeConversation": "לסגור את השיחה",
         "conversationCount": "{count, plural, one {שיחה אחת} two {# שיחות} other {# שיחות}}",
         "conversations": "שיחות",
         "coworkerDetails": "פרטי העמית",
+        "deleteConversation": "למחוק",
+        "deleteFailed": "לא ניתן למחוק",
+        "deleteMessage": "ההודעות שלו יימחקו לתמיד. כדי לשמור אותן, אפשר להעביר אותו לארכיון במקום.",
+        "deleteTitle": "למחוק את השרשור הזה?",
         "earlier": "קודם",
         "general": "כללי",
         "identityLabel": "{name}, {title}",

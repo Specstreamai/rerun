@@ -171,11 +171,17 @@
         "unreachableTitle": "No pudimos conectar con Rerun"
     },
     "header": {
+        "archiveConversation": "Archivar",
+        "archiveFailed": "No se pudo archivar",
         "back": "Atrás",
         "closeConversation": "Cerrar conversación",
         "conversationCount": "{count, plural, one {# conversación} other {# conversaciones}}",
         "conversations": "Conversaciones",
         "coworkerDetails": "Detalles del coworker",
+        "deleteConversation": "Eliminar",
+        "deleteFailed": "No se pudo eliminar",
+        "deleteMessage": "Sus mensajes desaparecen para siempre. Archívalo en su lugar para conservarlos.",
+        "deleteTitle": "¿Eliminar este hilo?",
         "earlier": "Anteriores",
         "general": "General",
         "identityLabel": "{name}, {title}",

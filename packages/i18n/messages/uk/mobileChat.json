@@ -171,11 +171,17 @@
         "unreachableTitle": "Не вдалося звʼязатися з Rerun"
     },
     "header": {
+        "archiveConversation": "Архівувати",
+        "archiveFailed": "Не вдалося архівувати",
         "back": "Назад",
         "closeConversation": "Закрити розмову",
         "conversationCount": "{count, plural, one {# розмова} few {# розмови} many {# розмов} other {# розмови}}",
         "conversations": "Розмови",
         "coworkerDetails": "Про колегу",
+        "deleteConversation": "Видалити",
+        "deleteFailed": "Не вдалося видалити",
+        "deleteMessage": "Його повідомлення зникнуть назавжди. Щоб зберегти їх, краще архівуйте його.",
+        "deleteTitle": "Видалити цей тред?",
         "earlier": "Раніше",
         "general": "Загальна",
         "identityLabel": "{name}, {title}",

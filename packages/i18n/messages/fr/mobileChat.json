@@ -171,11 +171,17 @@
         "unreachableTitle": "Impossible de joindre Rerun"
     },
     "header": {
+        "archiveConversation": "Archiver",
+        "archiveFailed": "Impossible d’archiver",
         "back": "Retour",
         "closeConversation": "Fermer la conversation",
         "conversationCount": "{count, plural, one {# conversation} other {# conversations}}",
         "conversations": "Conversations",
         "coworkerDetails": "Détails du coworker",
+        "deleteConversation": "Supprimer",
+        "deleteFailed": "Impossible de supprimer",
+        "deleteMessage": "Ses messages disparaissent pour de bon. Archivez-le plutôt pour les garder.",
+        "deleteTitle": "Supprimer ce fil ?",
         "earlier": "Plus anciennes",
         "general": "Général",
         "identityLabel": "{name}, {title}",

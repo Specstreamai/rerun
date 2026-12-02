@@ -171,11 +171,17 @@
         "unreachableTitle": "無法連線到 Rerun"
     },
     "header": {
+        "archiveConversation": "封存",
+        "archiveFailed": "無法封存",
         "back": "返回",
         "closeConversation": "關閉對話",
         "conversationCount": "{count, plural, other {# 個對話}}",
         "conversations": "對話",
         "coworkerDetails": "同事詳細資料",
+        "deleteConversation": "刪除",
+        "deleteFailed": "無法刪除",
+        "deleteMessage": "其中的訊息將永久刪除。若要保留，請改為封存。",
+        "deleteTitle": "要刪除這個討論串嗎？",
         "earlier": "較早",
         "general": "一般",
         "identityLabel": "{name}，{title}",

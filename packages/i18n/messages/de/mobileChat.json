@@ -171,11 +171,17 @@
         "unreachableTitle": "Rerun ist nicht erreichbar"
     },
     "header": {
+        "archiveConversation": "Archivieren",
+        "archiveFailed": "Archivieren fehlgeschlagen",
         "back": "Zurück",
         "closeConversation": "Unterhaltung schließen",
         "conversationCount": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
         "conversations": "Unterhaltungen",
         "coworkerDetails": "Coworker-Details",
+        "deleteConversation": "Löschen",
+        "deleteFailed": "Löschen fehlgeschlagen",
+        "deleteMessage": "Seine Nachrichten sind dann endgültig weg. Archiviere ihn stattdessen, um sie zu behalten.",
+        "deleteTitle": "Diesen Thread löschen?",
         "earlier": "Früher",
         "general": "Allgemein",
         "identityLabel": "{name}, {title}",

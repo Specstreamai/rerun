@@ -2,6 +2,7 @@
 export const ICON_NAMES = [
     'a-large-small',
     'activity',
+    'archive',
     'arrow-down',
     'arrow-left-right',
     'arrow-up',

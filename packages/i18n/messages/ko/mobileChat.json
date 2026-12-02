@@ -171,11 +171,17 @@
         "unreachableTitle": "Rerun에 연결할 수 없어요"
     },
     "header": {
+        "archiveConversation": "보관",
+        "archiveFailed": "보관하지 못했어요",
         "back": "뒤로",
         "closeConversation": "대화 닫기",
         "conversationCount": "{count, plural, other {대화 #개}}",
         "conversations": "대화",
         "coworkerDetails": "동료 정보",
+        "deleteConversation": "삭제",
+        "deleteFailed": "삭제하지 못했어요",
+        "deleteMessage": "메시지가 영구적으로 사라져요. 메시지를 남기려면 대신 보관하세요.",
+        "deleteTitle": "이 스레드를 삭제할까요?",
         "earlier": "이전",
         "general": "일반",
         "identityLabel": "{name}, {title}",

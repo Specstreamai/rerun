@@ -24,6 +24,7 @@ import { ConversationPager } from './ConversationPager'
 import { ConversationPane, type ChatCoworker } from './ConversationPane'
 import { generalThreadsOf } from './threads/general-threads'
 import type { StartedBy } from './origins/StartedByBanner'
+import { useConversationArchive } from './useConversationArchive'
 import { useConversationRename } from './useConversationRename'
 import { useCoworkerConversations } from './useCoworkerConversations'
 import { ResumeChatPill } from './ResumeChatPill'
@@ -113,6 +114,8 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
         open(closeChat(id) ?? generalId ?? GENERAL_PAGE_ID)
     }
 
+    const threadArchive = useConversationArchive({ onGone: id => open(closeChat(id) ?? generalId ?? GENERAL_PAGE_ID), reload: loadConversations })
+
     const startNew = () => {
         Haptics.selectionAsync()
         showDraft()
@@ -172,7 +175,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
             <ConversationPager pages={pages} activeIndex={activeIndex} progress={progress} onSettle={settleOn} renderPage={(page: ConversationPage, onScreen) => (page.general && !page.sessionId && !conversationsLoaded ? <ConversationPagePlaceholder /> : <ConversationPane coworker={coworker} makeEndpoints={() => coworkerEndpoints(agentId, { general: page.general })} initialSessionId={page.sessionId} onSessionCreated={page.general ? onGeneralCreated : onSessionCreated} models={models} status={(page.sessionId && byId.get(page.sessionId)?.status) || null} updatedAt={conversationsFresh && page.sessionId ? (byId.get(page.sessionId)?.updatedAt ?? null) : null} onStatusChange={loadConversations} webUrl={`${environment.apiUrl}/?agent=${encodeURIComponent(agentId)}`} onScreen={onScreen} startedBy={startedByOf(page.sessionId ? byId.get(page.sessionId) : undefined)} threads={page.general ? generalThreads : undefined} onOpenThread={select} aboveComposer={onScreen ? resumePill : undefined} focusMessageId={page.sessionId && page.sessionId === sessionId ? focusMessageId : undefined} />)} />
-            <ChatHeader coworker={coworker} tabs={tabs} activeId={shownId ?? undefined} progress={progress} allSessions={allTabs} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, byId.get(closableId)?.title ?? null) : undefined} onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name } })} model={shownModel} onOpenModel={() => router.push({ pathname: '/model', params: { agent: agentId } })} />
+            <ChatHeader coworker={coworker} tabs={tabs} activeId={shownId ?? undefined} progress={progress} allSessions={allTabs} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onArchiveSession={closableId ? () => threadArchive.archive(closableId) : undefined} onDeleteSession={closableId ? () => threadArchive.remove(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, byId.get(closableId)?.title ?? null) : undefined} onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name } })} model={shownModel} onOpenModel={() => router.push({ pathname: '/model', params: { agent: agentId } })} />
         </View>
     )
 }

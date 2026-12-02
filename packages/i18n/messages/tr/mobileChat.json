@@ -171,11 +171,17 @@
         "unreachableTitle": "Rerun'a ulaşamadık"
     },
     "header": {
+        "archiveConversation": "Arşivle",
+        "archiveFailed": "Arşivlenemedi",
         "back": "Geri",
         "closeConversation": "Sohbeti kapat",
         "conversationCount": "{count, plural, one {# sohbet} other {# sohbet}}",
         "conversations": "Sohbetler",
         "coworkerDetails": "Coworker ayrıntıları",
+        "deleteConversation": "Sil",
+        "deleteFailed": "Silinemedi",
+        "deleteMessage": "Mesajları kalıcı olarak silinir. Saklamak için bunun yerine arşivleyin.",
+        "deleteTitle": "Bu konu silinsin mi?",
         "earlier": "Daha önce",
         "general": "Genel",
         "identityLabel": "{name}, {title}",

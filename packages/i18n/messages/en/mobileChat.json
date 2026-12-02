@@ -171,11 +171,17 @@
         "unreachableTitle": "We could not reach Rerun"
     },
     "header": {
+        "archiveConversation": "Archive",
+        "archiveFailed": "Could not archive",
         "back": "Back",
         "closeConversation": "Close conversation",
         "conversationCount": "{count, plural, one {# conversation} other {# conversations}}",
         "conversations": "Conversations",
         "coworkerDetails": "Coworker details",
+        "deleteConversation": "Delete",
+        "deleteFailed": "Could not delete",
+        "deleteMessage": "Its messages are gone for good. Archive it instead to keep them.",
+        "deleteTitle": "Delete this thread?",
         "earlier": "Earlier",
         "general": "General",
         "identityLabel": "{name}, {title}",

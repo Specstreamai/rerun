@@ -171,11 +171,17 @@
         "unreachableTitle": "تعذّر علينا الوصول إلى Rerun"
     },
     "header": {
+        "archiveConversation": "أرشفة",
+        "archiveFailed": "تعذّرت الأرشفة",
         "back": "رجوع",
         "closeConversation": "إغلاق المحادثة",
         "conversationCount": "{count, plural, zero {لا محادثات} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}",
         "conversations": "المحادثات",
         "coworkerDetails": "تفاصيل الزميل",
+        "deleteConversation": "حذف",
+        "deleteFailed": "تعذّر الحذف",
+        "deleteMessage": "ستُحذف رسائلها نهائيًا. أرشفها بدلًا من ذلك للاحتفاظ بها.",
+        "deleteTitle": "حذف هذه السلسلة؟",
         "earlier": "سابقًا",
         "general": "عام",
         "identityLabel": "{name}، {title}",

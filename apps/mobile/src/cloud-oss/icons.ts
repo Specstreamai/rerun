@@ -5,6 +5,7 @@ import type { IconSet } from '@/components/ui/icon-glyph'
 export const ICONS: IconSet = {
     'a-large-small': {box:24,stroke:2,shapes:[['path',{d:'m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16'},'s'],['path',{d:'M15.697 14h5.606'},'s2'],['path',{d:'m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16'},'s2'],['path',{d:'M3.304 13h6.392'},'s2']]},
     activity: {box:24,stroke:2,shapes:[['path',{d:'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2'},'s']]},
+    archive: {box:24,stroke:2,shapes:[['rect',{x:2,y:3,width:20,height:5,rx:1},'s'],['path',{d:'M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'},'s2'],['path',{d:'M10 12h4'},'s2']]},
     'arrow-down': {box:24,stroke:2,shapes:[['path',{d:'M12 5v14'},'s'],['path',{d:'m19 12-7 7-7-7'},'s2']]},
     'arrow-left-right': {box:24,stroke:2,shapes:[['path',{d:'M8 3 4 7l4 4'},'s'],['path',{d:'M4 7h16'},'s2'],['path',{d:'m16 21 4-4-4-4'},'s2'],['path',{d:'M20 17H4'},'s2']]},
     'arrow-up': {box:24,stroke:2,shapes:[['path',{d:'m5 12 7-7 7 7'},'s'],['path',{d:'M12 19V5'},'s2']]},

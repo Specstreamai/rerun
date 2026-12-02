@@ -171,11 +171,17 @@
         "unreachableTitle": "Não conseguimos acessar o Rerun"
     },
     "header": {
+        "archiveConversation": "Arquivar",
+        "archiveFailed": "Não foi possível arquivar",
         "back": "Voltar",
         "closeConversation": "Fechar conversa",
         "conversationCount": "{count, plural, one {# conversa} other {# conversas}}",
         "conversations": "Conversas",
         "coworkerDetails": "Detalhes do coworker",
+        "deleteConversation": "Excluir",
+        "deleteFailed": "Não foi possível excluir",
+        "deleteMessage": "As mensagens dele somem para sempre. Arquive-o em vez disso para mantê-las.",
+        "deleteTitle": "Excluir este tópico?",
         "earlier": "Anteriores",
         "general": "Geral",
         "identityLabel": "{name}, {title}",

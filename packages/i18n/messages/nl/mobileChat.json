@@ -171,11 +171,17 @@
         "unreachableTitle": "We konden Rerun niet bereiken"
     },
     "header": {
+        "archiveConversation": "Archiveren",
+        "archiveFailed": "Archiveren mislukt",
         "back": "Terug",
         "closeConversation": "Gesprek sluiten",
         "conversationCount": "{count, plural, one {# gesprek} other {# gesprekken}}",
         "conversations": "Gesprekken",
         "coworkerDetails": "Coworker-details",
+        "deleteConversation": "Verwijderen",
+        "deleteFailed": "Verwijderen mislukt",
+        "deleteMessage": "De berichten zijn dan voorgoed weg. Archiveer hem liever om ze te bewaren.",
+        "deleteTitle": "Deze thread verwijderen?",
         "earlier": "Eerder",
         "general": "Algemeen",
         "identityLabel": "{name}, {title}",

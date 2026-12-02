@@ -171,11 +171,17 @@
         "unreachableTitle": "Nu am putut contacta Rerun"
     },
     "header": {
+        "archiveConversation": "Arhivați",
+        "archiveFailed": "Arhivarea a eșuat",
         "back": "Înapoi",
         "closeConversation": "Închideți conversația",
         "conversationCount": "{count, plural, one {# conversație} few {# conversații} other {# de conversații}}",
         "conversations": "Conversații",
         "coworkerDetails": "Detaliile coworkerului",
+        "deleteConversation": "Ștergeți",
+        "deleteFailed": "Ștergerea a eșuat",
+        "deleteMessage": "Mesajele lui dispar definitiv. Arhivați-l în schimb pentru a le păstra.",
+        "deleteTitle": "Ștergeți acest fir?",
         "earlier": "Mai devreme",
         "general": "General",
         "identityLabel": "{name}, {title}",

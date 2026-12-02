@@ -27,6 +27,7 @@ const SYSTEM_SYMBOLS = {
     'log-out': 'rectangle.portrait.and.arrow.right',
     layers: 'square.stack',
     trash: 'trash',
+    archive: 'archivebox',
     'pin-off': 'pin.slash',
     'arrow-up-down': 'arrow.up.arrow.down',
     images: 'photo.on.rectangle',

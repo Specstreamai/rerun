@@ -171,11 +171,17 @@
         "unreachableTitle": "我们无法连接到 Rerun"
     },
     "header": {
+        "archiveConversation": "归档",
+        "archiveFailed": "无法归档",
         "back": "返回",
         "closeConversation": "关闭对话",
         "conversationCount": "{count, plural, other {# 个对话}}",
         "conversations": "对话",
         "coworkerDetails": "同事详情",
+        "deleteConversation": "删除",
+        "deleteFailed": "无法删除",
+        "deleteMessage": "其中的消息将被永久删除。如需保留，请改为归档。",
+        "deleteTitle": "删除此话题？",
         "earlier": "更早",
         "general": "常规",
         "identityLabel": "{name}，{title}",

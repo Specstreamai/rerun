@@ -188,13 +188,16 @@ type ChatHeaderProps = {
     onCloseSession?: () => void
     // Renames the thread on screen. General and the draft have none.
     onRenameSession?: () => void
+    // Archives or deletes the thread on screen. General and the draft have none.
+    onArchiveSession?: () => void
+    onDeleteSession?: () => void
     onOpenDetails?: () => void
     // Without `onOpenModel` there is no model line, its place stays empty.
     model?: ShownModel
     onOpenModel?: () => void
 }
 
-export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, onBack, onSelect, onNewSession, onCloseSession, onRenameSession, onOpenDetails, model, onOpenModel }: ChatHeaderProps) {
+export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, onBack, onSelect, onNewSession, onCloseSession, onRenameSession, onArchiveSession, onDeleteSession, onOpenDetails, model, onOpenModel }: ChatHeaderProps) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const insets = useSafeAreaInsets()
@@ -275,10 +278,16 @@ export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, on
                         <MenuItem label={untitled} icon="plus" onPress={onNewSession} disabled={!activeId} />
                         {general && <MenuToggle label={t('general')} icon="messages-square" isOn={activeId === general.id} onChange={() => onSelect(general.id)} />}
                         {listed.length > 0 && <ConversationsMenu sessions={listed} activeId={activeId} threaded={Boolean(general)} onSelect={onSelect} />}
-                        {(onRenameSession || onCloseSession) && (
+                        {(onRenameSession || onCloseSession || onArchiveSession) && (
                             <MenuSection>
                                 {onRenameSession && <MenuItem label={t('rename')} icon="pencil" onPress={onRenameSession} />}
                                 {onCloseSession && <MenuItem label={t('closeConversation')} icon="x" onPress={onCloseSession} />}
+                                {onArchiveSession && <MenuItem label={t('archiveConversation')} icon="archive" onPress={onArchiveSession} />}
+                            </MenuSection>
+                        )}
+                        {onDeleteSession && (
+                            <MenuSection>
+                                <MenuItem label={t('deleteConversation')} icon="trash" destructive onPress={onDeleteSession} />
                             </MenuSection>
                         )}
                     </NativeMenu>

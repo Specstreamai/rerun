@@ -38,6 +38,15 @@ export async function renameConversation(caller: Caller, sessionId: string, titl
     await hub(mobileApi.renameConversation, { ...caller, params: { id: sessionId }, body: { title } })
 }
 
+// Out of every list and refused any message until restored, from the web.
+export async function archiveConversation(caller: Caller, sessionId: string): Promise<void> {
+    await hub(mobileApi.archiveConversation, { ...caller, params: { id: sessionId } })
+}
+
+export async function deleteConversation(caller: Caller, sessionId: string): Promise<void> {
+    await hub(mobileApi.deleteConversation, { ...caller, params: { id: sessionId } })
+}
+
 // The notification the conversation waited on was read: it goes back to idle.
 export async function acknowledgeAlert(caller: Caller, sessionId: string): Promise<void> {
     await hub(mobileApi.acknowledgeConversation, { ...caller, params: { id: sessionId } })
