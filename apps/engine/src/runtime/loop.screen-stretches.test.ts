@@ -17,7 +17,8 @@ const { sent, sessions, state } = vi.hoisted(() => ({
 vi.mock('./notify.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./notify.js')>()),
     sendNotification: async (input: Record<string, unknown>) => {
-        sent.push(input)
+        // A run's start is for the outgoing webhooks alone.
+        if (input.event !== 'agent.run.started') sent.push(input)
         return { delivered: true }
     },
 }))

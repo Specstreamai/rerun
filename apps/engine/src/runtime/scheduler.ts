@@ -121,13 +121,29 @@ const SKIP_REASONS: Record<string, string> = {
     subscription_limited: 'subscription limit latched',
 }
 
+// A due schedule that cannot start on credit or on the subscription stays due and is tried again at
+// every tick: the hub hears of it once per occurrence, the occurrence being what it was due after.
+const SKIPS_TOLD = new Set(['budget_latched', 'subscription_limited'])
+const toldSkips = new Map<string, string>()
+
+function tellSkip(agentId: string, schedule: Schedule, code: string): void {
+    if (!SKIPS_TOLD.has(code)) return
+    const occurrence = schedule.runAt ?? schedule.lastRunAt ?? schedule.createdAt ?? ''
+    const key = `${agentId}:${schedule.slug}`
+    if (toldSkips.get(key) === occurrence) return
+    toldSkips.set(key, occurrence)
+    void sendNotification({ event: 'agent.schedule.skipped', kind: 'info', agentId, message: code, title: schedule.name, source: 'schedule', metadata: { scheduleSlug: schedule.slug, reason: code, occurrence } }).catch(() => {})
+}
+
 async function fire(agentId: string, schedule: Schedule): Promise<void> {
     try {
         await fireSchedule(agentId, schedule)
     } catch (err) {
-        const skipReason = err instanceof HttpError && err.code ? SKIP_REASONS[err.code] : undefined
-        if (skipReason) {
+        const code = err instanceof HttpError ? err.code : undefined
+        const skipReason = code ? SKIP_REASONS[code] : undefined
+        if (code && skipReason) {
             logger.debug({ agent: agentId, schedule: schedule.slug }, `scheduled run skipped: ${skipReason}`)
+            tellSkip(agentId, schedule, code)
             return
         }
         logger.error({ agent: agentId, schedule: schedule.slug, err: String(err) }, 'scheduled run failed')

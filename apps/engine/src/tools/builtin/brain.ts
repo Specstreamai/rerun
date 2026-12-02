@@ -7,6 +7,7 @@ import { agentSpaceId } from '../../brain/boxes.js'
 import { acceptProposal, dismissProposal, findProposalByFingerprint, getProposal, insertProposal, listProposals, openProposalFor, proposalFingerprint, replaceOpenProposal } from '../../brain/proposals.js'
 import { HttpError } from '../../lib/errors.js'
 import type { RunContext } from '../../runtime/context.js'
+import { sendNotification } from '../../runtime/notify.js'
 
 const EXCERPT_CHARS = 600
 
@@ -152,6 +153,7 @@ export function brainTools(ctx: RunContext): ToolSet {
                     return proposalResult('updated', open.id, slug, proposal.title, UPDATED)
                 }
                 const row = await insertProposal(proposal)
+                void sendNotification({ event: 'agent.brain.proposed', kind: 'info', agentId: ctx.agent.id, sessionId: ctx.sessionId, runId: ctx.runId ?? null, message: proposal.title, metadata: { proposalId: row.id, slug, mode: proposal.mode, headline: proposal.headline, reason: proposal.reason } }).catch(() => {})
                 return proposalResult('proposed', row.id, slug, row.title, PROPOSED)
             },
         }),

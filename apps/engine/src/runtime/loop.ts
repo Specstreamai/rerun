@@ -295,7 +295,11 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     // tool/MCP setup would otherwise leave it `running` forever with no terminal event for the hub.
     const startedAt = Date.now()
     const run = runId ? { id: runId } : await startRun(baseAgent.id, sessionId)
-    if (!handover) await setRunStarter(baseAgent.id, run.id, starterOf(trigger)).catch(err => logger.warn({ err: String(err) }, 'run starter not recorded'))
+    if (!handover) {
+        const starter = starterOf(trigger)
+        await setRunStarter(baseAgent.id, run.id, starter).catch(err => logger.warn({ err: String(err) }, 'run starter not recorded'))
+        void sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter }, source: trigger.source }).catch(() => {})
+    }
     const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : undefined })
     // Its own signal rather than the run's: a turn handed over to a backup goes on in the same run.
     const attempt = new AbortController()

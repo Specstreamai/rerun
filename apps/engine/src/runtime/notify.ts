@@ -10,7 +10,9 @@ export type NotificationKind = 'info' | 'question' | 'approval' | 'connector' | 
 // getting-started checklist just happened on the box. `box.connection.connected` puts the provider
 // of the account in `message`: the hub releases the conversations a refusal of that provider
 // stopped. `box.vault.signed_out` tells it a Vault item's token can no longer be refreshed, so the
-// Vault shows the item to reconnect.
+// Vault shows the item to reconnect. `agent.run.started`, `agent.schedule.skipped` and
+// `agent.brain.proposed` are news for nobody in the app either: the hub only passes them on to the
+// workspace's outgoing webhooks.
 export type NotificationEvent =
     | 'agent.notification'
     | 'agent.message.completed'
@@ -21,6 +23,9 @@ export type NotificationEvent =
     | 'agent.trigger.created'
     | 'box.connection.connected'
     | 'box.vault.signed_out'
+    | 'agent.run.started'
+    | 'agent.schedule.skipped'
+    | 'agent.brain.proposed'
 
 export type NotificationPayload = {
     event: NotificationEvent

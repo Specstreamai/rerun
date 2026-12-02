@@ -7,8 +7,10 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-settle-'))
 
 // Captured instead of sent: the assertions are about what the hub is told, which is the only thing
 // that moves a conversation off "working".
-const { sent, stream, partial, proposal, prompts, storage, ending } = vi.hoisted(() => ({
+const { sent, started, stream, partial, proposal, prompts, storage, ending } = vi.hoisted(() => ({
     prompts: [] as string[],
+    // What a run's start tells the hub for the outgoing webhooks alone: kept apart, it moves nothing.
+    started: [] as Array<Record<string, unknown>>,
     storage: { delayMs: 0 },
     ending: { fails: false },
     sent: [] as Array<Record<string, unknown>>,
@@ -22,7 +24,8 @@ vi.mock('./notify.js', async importOriginal => {
     return {
         ...actual,
         sendNotification: async (input: Record<string, unknown>) => {
-            sent.push(input)
+            const list = input.event === 'agent.run.started' ? started : sent
+            list.push(input)
             return { delivered: true }
         },
     }
@@ -119,6 +122,7 @@ describe('a run always reaches a terminal state', () => {
 
     afterEach(() => {
         sent.length = 0
+        started.length = 0
         stream.parts = []
         stream.hang = false
         partial.push = false
@@ -235,6 +239,14 @@ describe('a run always reaches a terminal state', () => {
         ])
         expect(sent[1].message).toBe('Wants to save a new skill: Publishing checklist')
         expect(sent[1].metadata).toEqual({ toolName: 'skill_propose', proposalId: 'proposal-1' })
+    })
+
+    it('tells the hub a run started, and who started it', async () => {
+        stream.parts = textTurn({ unified: 'stop' })
+
+        await runToSettlement('hello', { id: 'u1', name: 'Marie' })
+
+        expect(started).toEqual([expect.objectContaining({ event: 'agent.run.started', kind: 'info', message: 'person', source: 'chat', metadata: { starter: { kind: 'person', id: 'u1' } } })])
     })
 
     it('names the member who sent the message on the proposal and on the completion', async () => {

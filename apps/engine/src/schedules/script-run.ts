@@ -10,6 +10,7 @@ import { startScriptRun } from '../db/repos/runs.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
+import { sendNotification } from '../runtime/notify.js'
 import { registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/run-control.js'
 import { assertCommandAllowed } from '../tools/sandbox.js'
 import { deleteFiredOneOff, markFired, type Schedule } from './loader.js'
@@ -127,6 +128,7 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
     const firedAt = nowIso()
     if (stamped) await markFired(agent.id, schedule.slug, firedAt)
     const run = await startScriptRun(agent.id, schedule.slug)
+    void sendNotification({ event: 'agent.run.started', kind: 'info', agentId: agent.id, sessionId: null, runId: run.id, message: 'schedule', metadata: { starter: { kind: 'schedule', id: schedule.slug }, script: true }, source: 'schedule', title: schedule.name }).catch(() => {})
     const { signal } = registerRunAbort(run.id, agent.id, { script: true })
     logger.info({ agent: agent.id, schedule: schedule.slug, runId: run.id, runsOn: script.runsOn ?? 'workspace' }, 'script routine fired')
 
