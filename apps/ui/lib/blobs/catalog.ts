@@ -11,8 +11,13 @@ export type BlobColor =
     | 'pastel'
     | 'iridescent'
     | 'red'
+    | 'indigo'
+    | 'emerald'
+    | 'orange'
+    | 'sky'
+    | 'teal'
 
-export type BlobForm = 'blob' | 'bloom' | 'knot' | 'crystal' | 'vortex' | 'smoke' | 'crumple'
+export type BlobForm = 'blob' | 'bloom' | 'knot' | 'crystal' | 'vortex' | 'smoke' | 'crumple' | 'circle' | 'daisy' | 'diamond' | 'drops'
 
 export type BlobIllustration = {
     file: string
