@@ -171,12 +171,13 @@ export function ScheduledRunDivider({ run, owner }: { run: Pick<ScheduledRun, 'n
 // The coworker installs itself from a guide: the divider flows while it works through it.
 export function InstallDivider({ agentName, guide, installing, owner }: { agentName: string; guide: string; installing: boolean; owner: FileOwner | null }) {
     const t = useTranslations('mobileChat.origins')
+    const theme = useTheme()
     const [open, setOpen] = useState(false)
     return (
         <>
             <ThreadDivider
                 symbol={installing ? 'package' : 'circle-check'}
-                symbolTint={installing ? undefined : '#10b981'}
+                symbolTint={installing ? undefined : theme.success}
                 flowing={installing}
                 pieces={[
                     { kind: 'text', text: installing ? t('installStarted') : t('installComplete') },

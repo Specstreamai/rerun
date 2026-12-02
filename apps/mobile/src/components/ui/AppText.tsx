@@ -23,6 +23,6 @@ type AppTextProps = TextProps & {
 
 export function AppText({ variant = 'body', tone = 'default', medium, style, ...props }: AppTextProps) {
     const theme = useTheme()
-    const color = tone === 'muted' ? theme.mutedForeground : tone === 'waiting' ? theme.waiting : tone === 'destructive' ? theme.destructive : theme.foreground
+    const color = tone === 'muted' ? theme.mutedForeground : tone === 'waiting' ? theme.info : tone === 'destructive' ? theme.destructive : theme.foreground
     return <Text {...props} style={[VARIANTS[variant], { color }, medium && { fontFamily: fonts.medium }, style]} />
 }

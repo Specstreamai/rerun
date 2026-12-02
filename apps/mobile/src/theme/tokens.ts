@@ -1,3 +1,5 @@
+// The web's colours (packages/ui/src/theme.css) in sRGB hex. tokens.test.ts converts the theme and
+// fails when one of them drifts.
 export const palette = {
     light: {
         background: '#f8f8f8',
@@ -11,7 +13,11 @@ export const palette = {
         border: '#e4e4e4',
         input: '#e0e0e0',
         destructive: '#e7000b',
-        waiting: '#0e7490',
+        destructiveForeground: '#fafafa',
+        success: '#009966',
+        warning: '#e17100',
+        info: '#007595',
+        attention: '#ff6900',
         buddyBody: '#4a4e5c',
         buddyAsleep: '#94a3b8',
     },
@@ -27,7 +33,11 @@ export const palette = {
         border: 'rgba(255,255,255,0.10)',
         input: 'rgba(255,255,255,0.15)',
         destructive: '#ff6467',
-        waiting: '#22d3ee',
+        destructiveForeground: '#fafafa',
+        success: '#00d492',
+        warning: '#ffb900',
+        info: '#00d3f2',
+        attention: '#ff8904',
         buddyBody: '#666c7e',
         buddyAsleep: '#646876',
     },

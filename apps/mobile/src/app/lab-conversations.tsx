@@ -33,7 +33,7 @@ function ChipBadge({ count }: { count: number }) {
     const theme = useTheme()
     if (count === 0) return null
     return (
-        <View pointerEvents="none" style={{ position: 'absolute', top: -2, right: -2, minWidth: 18, height: 18, paddingHorizontal: 5, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.waiting, borderWidth: 2, borderColor: theme.background }}>
+        <View pointerEvents="none" style={{ position: 'absolute', top: -2, right: -2, minWidth: 18, height: 18, paddingHorizontal: 5, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.info, borderWidth: 2, borderColor: theme.background }}>
             <AppText variant="caption" medium maxFontSizeMultiplier={1} style={{ color: '#ffffff', fontSize: 10, lineHeight: 12 }}>
                 {count}
             </AppText>

@@ -2,19 +2,18 @@ import { View } from 'react-native'
 
 import { AppText } from '@/components/ui/AppText'
 import { useTheme } from '@/theme/theme'
-import { brand, radius, withAlpha, type ColorScheme } from '@/theme/tokens'
+import { brand, palette, radius, withAlpha, type ColorScheme } from '@/theme/tokens'
 
 export type BadgeTone = 'brand' | 'green' | 'red' | 'orange' | 'yellow' | 'cyan' | 'neutral'
 
-// The web tones (packages/ui/src/styles.css), with darker text in light mode: the web pastels do not
-// read on a white card at phone sizes.
+// The status colours of the theme, the darker shade in light mode so a text reads on a white card.
 export const TONES: Record<string, Record<ColorScheme, string>> = {
     brand: { light: brand.base, dark: brand.soft },
-    green: { light: '#059669', dark: '#34d399' },
-    red: { light: '#dc2626', dark: '#f87171' },
-    orange: { light: '#ea580c', dark: '#f97316' },
-    yellow: { light: '#ca8a04', dark: '#facc15' },
-    cyan: { light: '#0e7490', dark: '#22d3ee' },
+    green: { light: palette.light.success, dark: palette.dark.success },
+    red: { light: palette.light.destructive, dark: palette.dark.destructive },
+    orange: { light: palette.light.attention, dark: palette.dark.attention },
+    yellow: { light: palette.light.warning, dark: palette.dark.warning },
+    cyan: { light: palette.light.info, dark: palette.dark.info },
 }
 
 const SIZES = {

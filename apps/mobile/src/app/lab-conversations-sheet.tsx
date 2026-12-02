@@ -34,7 +34,7 @@ function Leading({ conversation }: { conversation: LabConversation }) {
     const state = stateOf(conversation)
     return (
         <View style={{ width: 20, alignItems: 'center', paddingTop: 3 }}>
-            {state === 'needs-you' && <Icon name={WAITING_GLYPH[conversation.status] ?? 'circle-fill'} size={15} color={conversation.status === 'error' ? theme.destructive : theme.waiting} />}
+            {state === 'needs-you' && <Icon name={WAITING_GLYPH[conversation.status] ?? 'circle-fill'} size={15} color={conversation.status === 'error' ? theme.destructive : theme.info} />}
             {state === 'running' && <ActivityIndicator size="small" color={theme.mutedForeground} style={{ transform: [{ scale: 0.8 }] }} />}
             {state === 'new' && <UnreadDot style={{ marginTop: 4 }} />}
         </View>

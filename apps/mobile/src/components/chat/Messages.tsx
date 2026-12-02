@@ -198,7 +198,7 @@ export function NeedsYouCard({ question }: { question: string }) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.messages')
     return (
-        <View style={{ gap: spacing.xs, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: withAlpha('#06b6d4', 0.35), backgroundColor: withAlpha('#06b6d4', theme.scheme === 'dark' ? 0.1 : 0.06) }}>
+        <View style={{ gap: spacing.xs, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: withAlpha(theme.info, 0.35), backgroundColor: withAlpha(theme.info, theme.scheme === 'dark' ? 0.1 : 0.06) }}>
             <AppText variant="caption" tone="waiting" medium>
                 {t('needsYourAnswer')}
             </AppText>

@@ -35,7 +35,7 @@ function CopyButton({ text, disabled }: { text: string; disabled?: boolean }) {
             hitSlop={8}
             style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.sm, height: 28, opacity: disabled ? 0.4 : pressed ? 0.5 : 1 })}
         >
-            <Icon name={copied ? 'check' : 'copy'} size={13} color={copied ? '#10b981' : theme.mutedForeground} />
+            <Icon name={copied ? 'check' : 'copy'} size={13} color={copied ? theme.success : theme.mutedForeground} />
             <AppText variant="caption" tone="muted">
                 {copied ? t('copied') : t('copy')}
             </AppText>

@@ -54,6 +54,7 @@ export function CoworkerEmptyState({ agentId, mood, asleep, onSend }: { agentId:
 
 function Pulse({ pulse }: { pulse: TeamPulse }) {
     const t = useTranslations('mobileChat.empty')
+    const theme = useTheme()
     const count = pulse.agents.length
     return (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: spacing.sm }}>
@@ -67,7 +68,7 @@ function Pulse({ pulse }: { pulse: TeamPulse }) {
             <AppText variant="footnote" tone="muted">
                 {t('pulseCoworkers', { count })}
                 {pulse.working > 0 ? (
-                    <AppText variant="footnote" style={{ color: '#10b981' }}>
+                    <AppText variant="footnote" style={{ color: theme.success }}>
                         {` · ${t('pulseWorking', { count: pulse.working })}`}
                     </AppText>
                 ) : null}
