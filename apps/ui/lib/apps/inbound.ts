@@ -7,6 +7,7 @@ import { claimQuota, connectionScope, markNeedsReconnect } from '@/lib/apps/conn
 import type { LinkupEnvelope } from '@/lib/apps/linkup/envelope'
 import { DAILY_WAKE_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { appDefinition } from '@/lib/apps/registry'
+import { routedSubscribers, type SenderRouting } from '@/lib/apps/routing'
 import { isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { fireTrigger } from '@/lib/engine/client'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -50,19 +51,32 @@ export async function releaseDelivery(supabase: Client, eventId: string): Promis
     await supabase.from('app_webhook_events').delete().eq('event_id', eventId)
 }
 
+async function senderRoutingOf(supabase: Client, connectionId: string): Promise<SenderRouting> {
+    const [{ data: routes }, { data: connection }] = await Promise.all([
+        selectMany(supabase, 'app_connection_routes', ['sender_number', 'agent_id'] as const, { connection_id: connectionId }),
+        selectMaybeSingle(supabase, 'app_connections', ['unlisted_agent_id', 'ignore_unlisted'] as const, { id: connectionId }),
+    ])
+    return {
+        routes: (routes ?? []).map(route => ({ senderNumber: route.sender_number, agentId: route.agent_id })),
+        unlistedAgentId: connection?.unlisted_agent_id ?? null,
+        ignoreUnlisted: connection?.ignore_unlisted ?? false,
+    }
+}
+
 async function wakeSubscribers(supabase: Client, connection: InboundConnection, event: string, envelope: LinkupEnvelope): Promise<number> {
     const startedAt = Date.now()
     const { data: app } = await selectMaybeSingle(supabase, 'workspace_apps', ['status'] as const, { workspace_id: connection.workspace_id, app_slug: connection.app_slug })
     if (app?.status !== 'active' || connection.status !== 'connected') return 0
 
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['agent_id', 'wake_on_events', 'trigger_slug', 'trigger_token'] as const, { connection_id: connection.id })
-    const subscribers = (bindings ?? []).filter(binding => binding.wake_on_events.includes(event) && binding.trigger_slug && binding.trigger_token)
+    const awake = (bindings ?? []).filter(binding => binding.wake_on_events.includes(event) && binding.trigger_slug && binding.trigger_token)
+    const definition = appDefinition(connection.app_slug)
+    const subscribers = definition.senderNumber && awake.length > 0 ? routedSubscribers(awake, await senderRoutingOf(supabase, connection.id), definition.senderNumber(envelope)) : awake
     if (subscribers.length === 0) return 0
 
     const { data: agents } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'disabled_at'] as const, { id: subscribers.map(binding => binding.agent_id) })
     const agentById = new Map((agents ?? []).map(agent => [agent.id, agent]))
     const conn = await getWorkspaceConnection(connection.workspace_id)
-    const definition = appDefinition(connection.app_slug)
     const attachments = await summarizeAttachments({
         accountId: envelope.account_id,
         connectionId: connection.id,
