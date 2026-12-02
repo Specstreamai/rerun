@@ -67,6 +67,15 @@ describe('the whole catalog', () => {
         expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
     })
 
+    it('lets a coworker add and fix the subtitle tracks of a YouTube video, never delete one', () => {
+        const youtube = catalog.find(manifest => manifest.slug === 'youtube')
+        const allowedTools = youtube?.authMethods[0].composio?.allowedTools ?? []
+        expect(allowedTools).toEqual(expect.arrayContaining(['YOUTUBE_UPLOAD_CAPTION_TRACK', 'YOUTUBE_UPLOAD_CAPTION_MEDIA', 'YOUTUBE_UPDATE_CAPTION']))
+        expect(allowedTools).not.toContain('YOUTUBE_DELETE_CAPTION_TRACK')
+        const namedTools = youtube?.skills.flatMap(skill => skill.body.match(/YOUTUBE_[A-Z0-9_]+/g) ?? []) ?? []
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     const compiled = catalog.filter(usesInstances).flatMap(manifest => manifest.authMethods.map(method => ({ slug: manifest.slug, methodId: method.id, manifest })))
 
     it.each(compiled)('keeps two accounts of $slug ($methodId) apart', ({ manifest, methodId }) => {
