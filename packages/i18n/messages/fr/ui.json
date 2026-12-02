@@ -1,7 +1,6 @@
 {
     "close": "Fermer",
     "back": "Retour",
-    "moreOptions": "Plus d'options",
     "deleteConfirmTitle": "{label} ?",
     "command": {
         "title": "Palette de commandes",

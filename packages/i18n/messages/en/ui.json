@@ -9,7 +9,6 @@
     },
     "close": "Close",
     "back": "Back",
-    "moreOptions": "More options",
     "deleteConfirmTitle": "{label}?",
     "command": {
         "title": "Command Palette",

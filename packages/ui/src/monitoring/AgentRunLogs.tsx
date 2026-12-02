@@ -6,6 +6,7 @@ import type { LucideIcon } from '../icons'
 import { AlertCircleIcon, BanIcon, CheckIcon, ChevronRightIcon, LoaderIcon, ScrollTextIcon } from '../icons'
 import { Icon } from '../primitives/icon'
 import { Badge, type BadgeTone } from '../primitives/badge'
+import { Skeleton } from '../primitives/skeleton'
 import { useKitTranslations, useUiLocale } from '../locale'
 import type { KitTranslator } from '../kit-translator'
 
@@ -35,11 +36,11 @@ function formatUsage(run: Run, locale: string, t: KitTranslator): string {
     return total ? t('monitoring.runs.tokens', { tokens: formatNumber(total, locale) }) : ''
 }
 
-function SkeletonRows({ rows }: { rows: number }) {
+function RunLogSkeleton({ rows }: { rows: number }) {
     return (
         <div className="flex flex-col gap-2">
             {Array.from({ length: rows }, (_, i) => (
-                <div key={i} className="h-8 animate-pulse rounded-md bg-accent/40" />
+                <Skeleton key={i} className="h-8" />
             ))}
         </div>
     )
@@ -56,7 +57,7 @@ export function AgentRunLogs({ runs, loading, onOpenRun }: AgentRunLogsProps) {
     if (loading) {
         return (
             <div className="p-3">
-                <SkeletonRows rows={6} />
+                <RunLogSkeleton rows={6} />
             </div>
         )
     }

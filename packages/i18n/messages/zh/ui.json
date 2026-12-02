@@ -1,7 +1,6 @@
 {
     "close": "关闭",
     "back": "返回",
-    "moreOptions": "更多选项",
     "deleteConfirmTitle": "{label}？",
     "command": {
         "title": "命令面板",

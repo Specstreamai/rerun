@@ -1,7 +1,6 @@
 {
     "close": "닫기",
     "back": "뒤로",
-    "moreOptions": "더 보기",
     "deleteConfirmTitle": "{label}?",
     "command": {
         "title": "명령 팔레트",

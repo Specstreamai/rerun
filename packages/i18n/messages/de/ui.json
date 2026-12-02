@@ -1,7 +1,6 @@
 {
     "close": "Schließen",
     "back": "Zurück",
-    "moreOptions": "Weitere Optionen",
     "deleteConfirmTitle": "{label}?",
     "command": {
         "title": "Befehlspalette",

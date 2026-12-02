@@ -3,6 +3,7 @@
 import { shortRelativeTime } from '@rerun/i18n/format'
 import { agentKindPolicy, coworkerLine } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { StatusDot, type StatusDotTone } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
@@ -70,7 +71,7 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, onOpe
                         </span>
                         <span className="flex items-center gap-2">
                             <span className={cn('min-w-0 flex-1 truncate text-muted-foreground', large ? 'text-[15px] leading-5' : 'text-[13px] leading-[18px]')}>{line.text || '\u00a0'}</span>
-                            <StatusDot status={paused ? 'paused' : agent.status} unseen={unseen} />
+                            <CoworkerStatusDot status={paused ? 'paused' : agent.status} unseen={unseen} />
                         </span>
                     </span>
                 </button>
@@ -82,28 +83,25 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, onOpe
 
 type DotStatus = IsoAgent['status'] | 'paused'
 
-const DOT: Record<DotStatus, { className: string; label: 'line.working' | 'line.waiting' | 'line.error' | 'line.asleep' | 'line.paused' } | null> = {
-    working: { className: 'bg-success', label: 'line.working' },
-    waiting_human: { className: 'bg-attention', label: 'line.waiting' },
-    error: { className: 'bg-destructive', label: 'line.error' },
-    offline: { className: 'bg-muted-foreground/40', label: 'line.asleep' },
-    paused: { className: 'bg-muted-foreground/40', label: 'line.paused' },
+const DOT: Record<DotStatus, { tone: StatusDotTone; label: 'line.working' | 'line.waiting' | 'line.error' | 'line.asleep' | 'line.paused' } | null> = {
+    working: { tone: 'success', label: 'line.working' },
+    waiting_human: { tone: 'attention', label: 'line.waiting' },
+    error: { tone: 'destructive', label: 'line.error' },
+    offline: { tone: 'muted', label: 'line.asleep' },
+    paused: { tone: 'muted', label: 'line.paused' },
     idle: null,
 }
 
 // Where the coworker stands, in a dot. A run nobody has opened yet shows while it does nothing: at
 // rest, and in front of the grey of one asleep or paused.
-function StatusDot({ status, unseen }: { status: DotStatus; unseen: boolean }) {
+function CoworkerStatusDot({ status, unseen }: { status: DotStatus; unseen: boolean }) {
     const t = useTranslations('workspaceView')
     const dot = unseen && (status === 'offline' || status === 'paused') ? null : DOT[status]
-    if (!dot) return unseen ? <span className="size-2 shrink-0 rounded-full bg-brand" /> : null
+    if (!dot) return unseen ? <StatusDot tone="brand" /> : null
     const label = t(dot.label)
     return (
         <TooltipLabeled label={label}>
-            <span role="img" aria-label={label} className="relative flex size-2 shrink-0">
-                {status === 'working' && <span className="absolute inset-0 animate-ping rounded-full bg-success/70" />}
-                <span className={cn('relative size-2 rounded-full', dot.className)} />
-            </span>
+            <StatusDot tone={dot.tone} pulse={status === 'working'} label={label} />
         </TooltipLabeled>
     )
 }

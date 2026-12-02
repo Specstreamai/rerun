@@ -1,1 +1,1 @@
-export { Calendar, calendarLocaleFr, type DateRange } from '@rerun/ui/forms'
+export { Calendar, calendarLocaleFr } from '@rerun/ui/forms'

@@ -1,6 +1,7 @@
 'use client'
 
 import { Icon } from '@/components/ui/icon'
+import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { serviceIconProps } from '@/lib/services/icons'
@@ -26,7 +27,7 @@ export function ServiceIconRow({ slugs, max = MAX_SHOWN, className }: { slugs: s
                 const service = resolved.get(slug)
                 // Waiting draws the boxes at their final size rather than a spinner, so the row does
                 // not jump when the catalog answers.
-                if (!service && loading) return <span key={slug} className="size-5 shrink-0 animate-pulse rounded-md bg-primary/5" />
+                if (!service && loading) return <Skeleton key={slug} className="size-5 shrink-0" />
                 // A slug the catalog does not know keeps its place under the default plug glyph: the
                 // plan named that app, and a row one icon short reads as a team needing one app less.
                 return (

@@ -1,1 +1,1 @@
-export { Icon, iconVariants } from '@rerun/ui/primitives'
+export { Icon } from '@rerun/ui/primitives'

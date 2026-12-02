@@ -1,7 +1,7 @@
 'use client'
 
 import type { CoworkerDockCoworker, CoworkerDockNote } from '@rerun/contracts'
-import { Button } from '@rerun/ui/primitives'
+import { Button, Skeleton } from '@rerun/ui/primitives'
 import { StepTransition } from '@rerun/ui/steps'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
@@ -169,10 +169,10 @@ function PendingRequest({ pending, agentId, sessionId, onSubmit }: { pending: No
 function ChatSkeleton() {
     return (
         <div aria-hidden className="flex flex-1 flex-col gap-3 border-t px-3 py-3">
-            <span className="h-8 w-2/5 animate-pulse self-end rounded-2xl rounded-ee-md bg-muted" />
-            <span className="h-3 w-4/5 animate-pulse rounded-full bg-muted" />
-            <span className="h-3 w-3/5 animate-pulse rounded-full bg-muted" />
-            <span className="h-3 w-2/3 animate-pulse rounded-full bg-muted" />
+            <Skeleton className="h-8 w-2/5 self-end rounded-2xl rounded-ee-md" />
+            <Skeleton className="h-3 w-4/5 rounded-full" />
+            <Skeleton className="h-3 w-3/5 rounded-full" />
+            <Skeleton className="h-3 w-2/3 rounded-full" />
         </div>
     )
 }

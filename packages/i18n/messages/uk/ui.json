@@ -1,7 +1,6 @@
 {
     "close": "Закрити",
     "back": "Назад",
-    "moreOptions": "Інші параметри",
     "deleteConfirmTitle": "{label}?",
     "command": {
         "title": "Палітра команд",

@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { SIMPLE_LIST_WIDTH } from '@/lib/workspace-view'
 import { CardAvatar, Message, MessageContent } from '@rerun/ui/chat'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { StatusDot } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { ATLAS, IRIS, NOVA, PICO, type CastMember } from './cast'
 
@@ -120,21 +121,16 @@ function CoworkerRow({ row: { member, line, status }, selected }: { row: Row; se
                 </span>
                 <span className="flex items-center gap-2">
                     <span className="min-w-0 flex-1 truncate text-[13px] leading-[18px] text-muted-foreground">{t(`lines.${line}`)}</span>
-                    <StatusDot status={status} />
+                    <ClassicStatusDot status={status} />
                 </span>
             </span>
         </div>
     )
 }
 
-function StatusDot({ status }: { status: Status }) {
+function ClassicStatusDot({ status }: { status: Status }) {
     if (status === 'idle') return null
-    return (
-        <span className="relative flex size-2 shrink-0">
-            {status === 'working' && <span className="absolute inset-0 animate-ping rounded-full bg-success/70 motion-reduce:animate-none" />}
-            <span className={cn('relative size-2 rounded-full', status === 'working' ? 'bg-success' : 'bg-attention')} />
-        </span>
-    )
+    return <StatusDot tone={status === 'working' ? 'success' : 'attention'} pulse={status === 'working'} />
 }
 
 function ChatPane() {

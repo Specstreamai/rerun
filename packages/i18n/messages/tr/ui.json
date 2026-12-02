@@ -1,7 +1,6 @@
 {
     "close": "Kapat",
     "back": "Geri",
-    "moreOptions": "Diğer seçenekler",
     "deleteConfirmTitle": "{label}?",
     "command": {
         "title": "Komut paleti",
