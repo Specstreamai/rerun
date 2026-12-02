@@ -223,6 +223,11 @@ export const mobileApi = {
     // 409 on General, which keeps its name.
     renameConversation: hubEndpoint({ method: 'PATCH', path: '/api/v1/conversations/{id}', body: renameConversationSchema, response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     stopConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/stop', response: 'none' }),
+    // Out of every list, its run stopped, and refused any message until restored. 409 on General.
+    archiveConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/archive', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
+    restoreConversation: hubEndpoint({ method: 'DELETE', path: '/api/v1/conversations/{id}/archive', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
+    // For good. 409 on General, and when the machine of the workspace predates it.
+    deleteConversation: hubEndpoint({ method: 'DELETE', path: '/api/v1/conversations/{id}', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     acknowledgeConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/acknowledge', response: 'none' }),
     // A button under a push: 409 once the card it names is no longer the one waiting, or the coworker is still busy.
     replyToConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/reply', body: conversationReplySchema, response: conversationReplyResultSchema, errors: { 409: hubErrorSchema } }),

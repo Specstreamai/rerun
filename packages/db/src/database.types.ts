@@ -3045,6 +3045,7 @@ export type Database = {
       sessions: {
         Row: {
           agent_id: string
+          archived_at: string | null
           automation_name: string | null
           created_at: string
           engine_session_id: string
@@ -3065,6 +3066,7 @@ export type Database = {
         }
         Insert: {
           agent_id: string
+          archived_at?: string | null
           automation_name?: string | null
           created_at?: string
           engine_session_id: string
@@ -3085,6 +3087,7 @@ export type Database = {
         }
         Update: {
           agent_id?: string
+          archived_at?: string | null
           automation_name?: string | null
           created_at?: string
           engine_session_id?: string

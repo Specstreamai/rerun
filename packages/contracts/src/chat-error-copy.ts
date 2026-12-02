@@ -113,7 +113,7 @@ const PLAN_LABELS: Record<'claude' | 'chatgpt' | 'opencode' | 'grok', string> = 
 type TitledKind = Exclude<ChatErrorKind, 'generic' | 'usage_limit'>
 type ExplainedKind = Exclude<TitledKind, 'run_in_flight'>
 
-const EXPLAINED_KINDS: readonly ExplainedKind[] = ['budget', 'unauthorized', 'overloaded', 'context_window', 'provider_error', 'thinking_replay', 'interrupted', 'session_gone', 'machine_memory', 'machine_disk', 'machine_busy', 'machine_starting']
+const EXPLAINED_KINDS: readonly ExplainedKind[] = ['budget', 'unauthorized', 'overloaded', 'context_window', 'provider_error', 'thinking_replay', 'interrupted', 'session_gone', 'session_archived', 'machine_memory', 'machine_disk', 'machine_busy', 'machine_starting']
 
 type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'credits' | 'spend' | 'window' | 'model' | 'claudeSession' | 'usage' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindow' | 'opencode' | 'openaiCredits' | 'anthropicCredits' | 'grokNoSubscription'
 type LimitMessageKey = 'grokNoSubscription' | 'openaiCredits' | 'anthropicCredits' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'

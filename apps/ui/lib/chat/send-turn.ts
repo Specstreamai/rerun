@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { ENGINE_SESSION_NOT_FOUND, MESSAGE_NOT_FOUND, type MessageAuthor } from '@rerun/contracts'
+import { ENGINE_SESSION_NOT_FOUND, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type MessageAuthor } from '@rerun/contracts'
 
 import type { UserActor } from '@/app/api/_auth/access'
 import { GeneralAlreadyOpenError, recordMessageSent, type AgentChatTarget } from '@/app/api/_services/chat.service'
@@ -79,6 +79,7 @@ export async function sendTurn(turn: Turn): Promise<Response> {
         // the duplicate text is dropped on purpose (it would only repeat what the agent is answering).
         if (engineRes.status === 409) {
             const busy = (await engineRes.json().catch(() => null)) as EngineBusy | null
+            if (busy?.code === SESSION_ARCHIVED) return Response.json({ error: SESSION_ARCHIVED }, { status: 409 })
             const answered = await turn.answerBusy?.(busy)
             if (answered) return answered
             console.warn(`[CHAT BUSY] ${turn.log} session=${conversationId ?? '(new)'} run=${busy?.runId ?? '?'} input=${JSON.stringify(text.slice(0, 200))}`)

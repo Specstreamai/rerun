@@ -169,7 +169,7 @@ describe('listPendingCards', () => {
 
         const cards = await listPendingCards(memberActor)
 
-        expect(vi.mocked(selectMany).mock.calls[1][3]).toEqual({ agent_id: ['a'], status: ['awaiting_question', 'awaiting_approval', 'awaiting_connector'] })
+        expect(vi.mocked(selectMany).mock.calls[1][3]).toEqual({ agent_id: ['a'], status: ['awaiting_question', 'awaiting_approval', 'awaiting_connector'], archived_at: { isNull: true } })
         expect(getSessionEngineContext).toHaveBeenCalledWith('s1', memberActor)
         expect(cards).toEqual([{ sessionId: 's1', agentId: 'a', agentName: 'Writer', title: 'Newsletter', status: 'awaiting_question', updatedAt: '2026-11-20T10:00:00Z', peek: expect.objectContaining({ pending: expect.objectContaining({ kind: 'question', toolCallId: 'call-q' }), ask: 'Which tone?' }) }])
     })
@@ -294,7 +294,7 @@ describe('renameSession', () => {
     function sessions(renamed: { id: string }[] = [{ id: 'session-1' }]) {
         const db = fakeSupabase(() => ({ data: renamed }))
         vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
-        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'session-1', agent_id: 'a', engine_session_id: 'engine-1', engine_agent_id: 'engine-agent', updated_at: '2026-11-19T08:00:00Z', owner_user_id: null })
+        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'session-1', agent_id: 'a', engine_session_id: 'engine-1', engine_agent_id: 'engine-agent', updated_at: '2026-11-19T08:00:00Z', owner_user_id: null, archived_at: null })
         return db
     }
 
@@ -514,7 +514,7 @@ describe('searchWorkspaceConversations', () => {
 
         const hits = await searchWorkspaceConversations(ctx, '100%_off')
 
-        expect(vi.mocked(selectMany).mock.calls[1].slice(3)).toEqual([{ agent_id: ['a', 'b'], title: { ilike: '%100  off%' } }, { column: 'updated_at', ascending: false }, 20])
+        expect(vi.mocked(selectMany).mock.calls[1].slice(3)).toEqual([{ agent_id: ['a', 'b'], archived_at: { isNull: true }, title: { ilike: '%100  off%' } }, { column: 'updated_at', ascending: false }, 20])
         expect(hits).toEqual([{ id: 's1', agentId: 'a', title: 's1 title', status: 'idle', updatedAt: '2026-09-18T10:00:00Z' }])
     })
 
@@ -523,7 +523,7 @@ describe('searchWorkspaceConversations', () => {
 
         const hits = await searchWorkspaceConversations(ctx, 'plan')
 
-        expect(vi.mocked(selectMany).mock.calls[2][3]).toEqual({ agent_id: 'cos-1', owner_user_id: ctx.userId, title: { ilike: '%plan%' } })
+        expect(vi.mocked(selectMany).mock.calls[2][3]).toEqual({ agent_id: 'cos-1', owner_user_id: ctx.userId, archived_at: { isNull: true }, title: { ilike: '%plan%' } })
         expect(hits.map(hit => [hit.id, hit.agentId])).toEqual([
             ['s9', 'foreman'],
             ['s1', 'a'],
@@ -535,7 +535,7 @@ describe('searchWorkspaceConversations', () => {
 
         await searchWorkspaceConversations(ctx, '', 'b')
 
-        expect(vi.mocked(selectMany).mock.calls[1].slice(3)).toEqual([{ agent_id: ['b'] }, { column: 'updated_at', ascending: false }, 8])
+        expect(vi.mocked(selectMany).mock.calls[1].slice(3)).toEqual([{ agent_id: ['b'], archived_at: { isNull: true } }, { column: 'updated_at', ascending: false }, 8])
     })
 
     it("finds nothing on a coworker of a Box the member does not reach, without reading its conversations", async () => {
@@ -589,7 +589,7 @@ describe('listAgentSessions', () => {
         const { entries } = await listAgentSessions('a', adminActor)
 
         // The row the access check resolved, which an alias like `foreman` names too.
-        expect(historyCall(f => f.kind === 'thread')?.slice(3)).toEqual([{ agent_id: 'agent-1', kind: 'thread', source: undefined }, { column: 'updated_at', ascending: false }, SESSION_HISTORY_LIMIT])
+        expect(historyCall(f => f.kind === 'thread')?.slice(3)).toEqual([{ agent_id: 'agent-1', kind: 'thread', archived_at: { isNull: true }, source: undefined }, { column: 'updated_at', ascending: false }, SESSION_HISTORY_LIMIT])
         expect(entries.map(e => [e.id, e.kind])).toEqual([
             ['t1', 'thread'],
             ['g', 'general'],
@@ -771,7 +771,7 @@ describe('listAgentThreads', () => {
         const threads = await listAgentThreads('a', adminActor)
 
         expect(assertAgentAccess).toHaveBeenCalledWith('a', 'use', adminActor)
-        expect(vi.mocked(selectMany).mock.calls[0].slice(3)).toEqual([{ agent_id: 'agent-1', kind: 'thread' }, { column: 'created_at', ascending: false }, THREAD_FEED_LIMIT])
+        expect(vi.mocked(selectMany).mock.calls[0].slice(3)).toEqual([{ agent_id: 'agent-1', kind: 'thread', archived_at: { isNull: true } }, { column: 'created_at', ascending: false }, THREAD_FEED_LIMIT])
         expect(vi.mocked(resolveAgentTarget)).not.toHaveBeenCalled()
         expect(threads).toEqual([{ id: 's2', title: 's2 title', status: 'idle', source: 'dashboard', createdAt: '2026-11-08T10:00:00Z', updatedAt: '2026-11-08T10:00:00Z', originAgentId: null, automationName: 'Daily check', outcome: 'done', firstMessage: 'Check the funnel' }])
     })
@@ -782,7 +782,7 @@ describe('listAgentThreads', () => {
         vi.mocked(selectMany).mockReset().mockResolvedValue({ data: [], error: null } as never)
 
         await listAgentThreads('foreman', adminActor)
-        expect(vi.mocked(selectMany).mock.calls[0][3]).toEqual({ agent_id: 'cos-1', kind: 'thread', owner_user_id: adminActor.kind === 'user' ? adminActor.userId : '' })
+        expect(vi.mocked(selectMany).mock.calls[0][3]).toEqual({ agent_id: 'cos-1', kind: 'thread', archived_at: { isNull: true }, owner_user_id: adminActor.kind === 'user' ? adminActor.userId : '' })
 
         vi.mocked(selectMany).mockClear()
         expect(await listAgentThreads('foreman', { kind: 'workspace', workspaceId: 7 })).toEqual([])

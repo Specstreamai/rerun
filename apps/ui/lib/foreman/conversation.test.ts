@@ -6,7 +6,7 @@ vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: vi.fn() }))
 
 const { foremanConversationOf } = await import('./conversation')
 
-const row = { id: 'row-1', kind: 'thread' as const, title: 'Connect Gmail to Nora', status: 'working' as const, first_message: 'Connect Gmail to Nora', engine_session_id: 'engine-1', created_at: '2026-11-13T09:00:00.000Z', updated_at: '2026-11-13T10:00:00.000Z' }
+const row = { id: 'row-1', kind: 'thread' as const, title: 'Connect Gmail to Nora', status: 'working' as const, first_message: 'Connect Gmail to Nora', engine_session_id: 'engine-1', created_at: '2026-11-13T09:00:00.000Z', updated_at: '2026-11-13T10:00:00.000Z', archived_at: null }
 
 describe('foremanConversationOf', () => {
     it('reads a thread the way a coworker conversation reads, placed by when it opened', () => {

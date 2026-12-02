@@ -4,7 +4,7 @@ import { claimWaitingSession, getExistingSession, recordMessageSent, resolveAgen
 import { readSessionTranscript } from '@/app/api/_services/conversation.service'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { ApiError } from '@/lib/api-error'
-import { QUEUED_RETRY_DELAYS_MS, startChat } from '@/lib/chat/start-chat'
+import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { replyTextOf } from '@/lib/chat/reply-text'
 import { refusal } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -23,6 +23,7 @@ export async function replyToConversation(ctx: WorkspaceContext, sessionId: stri
 // name of the member it speaks for, whose author says so (`via`).
 export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId: string, reply: ConversationReply): Promise<ConversationReplyResult> {
     const session = await getExistingSession(sessionId, actor)
+    if (session.archived) throw new ApiError(409, refusal('conversationArchived'))
     // Without an engine session the engine would open a new conversation instead of answering this one.
     if (!session.engineSessionId) throw new ApiError(404, refusal('conversationNotFound'))
     const toolCallId = reply.toolCallId ?? null
@@ -53,8 +54,10 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
         throw error
     })
     if (!response.ok) {
+        const archived = await refusedAsArchived(response)
         const body = await response.text().catch(() => '')
         await giveBack()
+        if (archived) throw new ApiError(409, refusal('conversationArchived'))
         if (response.status === 409) throw toolCallId ? alreadyAnswered() : new ApiError(409, refusal('coworkerStillWorking'))
         if (response.status === 404 && body.includes(ENGINE_SESSION_NOT_FOUND)) throw new ApiError(404, refusal('conversationNotFound'))
         throw new ApiError(502, refusal('boxDidNotAnswer'))

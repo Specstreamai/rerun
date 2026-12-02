@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, parseHitlReply, reasoningEffortSchema, type SessionKind } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, parseHitlReply, reasoningEffortSchema, SESSION_ARCHIVED, type SessionKind } from '@rerun/contracts'
 
 import { actorFromContext, assertRunInReach, runSessionsInReach } from '@/app/api/_auth/access'
 import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/chat.service'
@@ -68,6 +68,7 @@ export async function POST(req: Request): Promise<Response> {
     // The zone only helps the Chief of Staff: a request it cannot be read from still sends.
     const timezone = await requestTimeZone().catch(() => undefined)
     let existing = await engineSessionOf(ctx, sessionId)
+    if (existing?.archived) return Response.json({ error: SESSION_ARCHIVED }, { status: 409 })
 
     const state = await loadForemanState(ctx, shownLanguage(req.headers))
     if (!existing && (await resolveForemanSurface(ctx.workspace.id, state, { canClaim: true })) !== 'engine') return Response.json({ error: 'foreman_unavailable' }, { status: 409 })
@@ -86,7 +87,7 @@ export async function POST(req: Request): Promise<Response> {
         kind = requestedKind(body.kind) ?? (general ? 'thread' : 'general')
         if (kind === 'general' && general) {
             sessionId = general.id
-            existing = { engineSessionId: general.engineSessionId }
+            existing = { engineSessionId: general.engineSessionId, archived: false }
         }
     }
 

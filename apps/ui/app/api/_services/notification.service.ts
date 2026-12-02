@@ -234,7 +234,9 @@ async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: stri
     const agentId = agent?.id
     if (!status || !agentId || !notification.sessionId) return
     try {
-        let query = supabase.from('sessions').update<SessionUpdate>({ status }, { count: 'exact' }).eq('agent_id', agentId).eq('engine_session_id', notification.sessionId)
+        // An archived conversation stays idle: the end of the run its archiving stopped must not bring
+        // it back among what waits on someone.
+        let query = supabase.from('sessions').update<SessionUpdate>({ status }, { count: 'exact' }).eq('agent_id', agentId).eq('engine_session_id', notification.sessionId).is('archived_at', null)
         // The other awaiting_* states hold because the run stopped on them and never emitted its
         // `done`. An `info` notification does not stop the run, so that `done` does arrive, seconds
         // later: without this guard it would clear the acknowledgement the notification just asked for.

@@ -116,7 +116,7 @@ async function readEngineConversation(ctx: WorkspaceContext, data: EngineConvers
     return { ...base, messages, proposals, ...runState }
 }
 
-const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at'] as const
+const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at', 'archived_at'] as const
 
 // As many as a coworker's General shows.
 const CONVERSATION_LIST_LIMIT = 200
@@ -142,13 +142,15 @@ export function foremanConversationOf(row: ListedRow): Conversation {
         kind: row.kind,
         createdAt: row.created_at,
         firstMessage: row.first_message,
+        archivedAt: row.archived_at,
     }
 }
 
 // General and its threads, the latest first.
 // `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen.
-export async function listForemanConversations(ctx: WorkspaceContext): Promise<Conversation[]> {
-    const owner = await ownedBy(ctx)
+// `withArchived` for the web's list, which folds them at its bottom; the app never shows them.
+export async function listForemanConversations(ctx: WorkspaceContext, { withArchived = false }: { withArchived?: boolean } = {}): Promise<Conversation[]> {
+    const owner = { ...(await ownedBy(ctx)), ...(withArchived ? {} : { archived_at: { isNull: true } as const }) }
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
     const [{ data }, unseen] = await Promise.all([
@@ -190,9 +192,10 @@ export async function cancelForemanSessionRuns(ctx: WorkspaceContext, sessionId:
 
 // The engine session a conversation of the caller continues: null for a conversation that is not
 // theirs, `engineSessionId` null for one that has not started yet.
-export async function engineSessionOf(ctx: WorkspaceContext, sessionId: string): Promise<{ engineSessionId: string | null } | null> {
-    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['engine_session_id'] as const, { ...(await ownedBy(ctx)), id: sessionId })
-    return data ? { engineSessionId: data.engine_session_id } : null
+// `archived`: the conversation refuses every turn until it is restored.
+export async function engineSessionOf(ctx: WorkspaceContext, sessionId: string): Promise<{ engineSessionId: string | null; archived: boolean } | null> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['engine_session_id', 'archived_at'] as const, { ...(await ownedBy(ctx)), id: sessionId })
+    return data ? { engineSessionId: data.engine_session_id, archived: !!data.archived_at } : null
 }
 
 // This person's General, once they have spoken in it.

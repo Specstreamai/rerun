@@ -82,8 +82,9 @@ export function keeps(row: Row, { method, args }: SupabaseCall): boolean {
     if (method === 'eq') return cell === value
     if (method === 'neq') return cell !== value
     if (method === 'in') return (value as unknown[]).includes(cell)
-    if (method === 'is') return cell === value
-    if (method === 'not') return cell !== args[2]
+    // A column a row of the test leaves out reads as null, as PostgREST reads one never written.
+    if (method === 'is') return (cell ?? null) === value
+    if (method === 'not') return (cell ?? null) !== args[2]
     if (method === 'gt') return (cell as string | number) > (value as string | number)
     if (method === 'gte') return (cell as string | number) >= (value as string | number)
     if (method === 'lt') return (cell as string | number) < (value as string | number)

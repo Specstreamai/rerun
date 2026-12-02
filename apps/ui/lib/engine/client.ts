@@ -17,6 +17,7 @@ import {
     ENGINE_CAPABILITY_FOREMAN_COWORKER,
     ENGINE_CAPABILITY_FOREMAN_FILES,
     ENGINE_CAPABILITY_MESSAGE_EDIT,
+    ENGINE_CAPABILITY_SESSION_ARCHIVE,
     ENGINE_CAPABILITY_SIDE_QUESTION,
     sideQuestionErrorOf,
     sideQuestionReplySchema,
@@ -595,6 +596,15 @@ export async function deleteSessionMessage(conn: EngineConnection, agentId: stri
     return request(conn, `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages/${encodeURIComponent(messageId)}`, { method: 'DELETE' }, d => engineDeletedMessagesSchema.parse(d).deletedIds)
 }
 
+// An archived session refuses every run until it is restored; archiving stops the one in flight.
+export async function setSessionArchived(conn: EngineConnection, agentId: string, sessionId: string, archived: boolean): Promise<void> {
+    await request(conn, `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}`, { method: 'PATCH', body: JSON.stringify({ archived }) }, () => undefined)
+}
+
+export async function deleteSession(conn: EngineConnection, agentId: string, sessionId: string): Promise<void> {
+    await request(conn, `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}`, { method: 'DELETE' }, () => undefined)
+}
+
 // --- Chat (SSE, AI-SDK UI message stream protocol) ---
 
 // Returns the raw fetch Response so the caller can read the `x-session-id`
@@ -788,6 +798,10 @@ export async function supportsStreamedUploads(conn: EngineConnection): Promise<b
 
 export async function supportsMessageEdit(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MESSAGE_EDIT)
+}
+
+export async function supportsSessionArchive(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SESSION_ARCHIVE)
 }
 
 export async function supportsSideQuestion(conn: EngineConnection): Promise<boolean> {

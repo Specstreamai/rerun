@@ -2,7 +2,7 @@ import { COWORKER_DOCK_FOREMAN_ID, type SessionKind, type SessionStatus } from '
 
 import { assertAgentAccess } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { ownerFilterOf } from '@/app/api/_services/conversation.service'
+import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/conversation.service'
 import { sourcesOf } from '@/lib/chat/history-filter'
 import { listForemanConversations } from '@/lib/foreman/conversation'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -29,7 +29,7 @@ async function coworkerChats(agentId: string): Promise<DockChat[]> {
     const owner = ownerFilterOf(agent, actor)
     if (!owner) return []
     const supabase = createServiceRoleClient()
-    const mine = { agent_id: agent.id, ...owner.filter }
+    const mine = { agent_id: agent.id, ...owner.filter, ...NOT_ARCHIVED }
     const [latest, general] = await Promise.all([
         selectMany(supabase, 'sessions', DOCK_CHAT_COLUMNS, { ...mine, source: sourcesOf('chats') }, { column: 'updated_at', ascending: false }, DOCK_CHAT_LIMIT),
         selectMany(supabase, 'sessions', DOCK_CHAT_COLUMNS, { ...mine, kind: 'general' }, undefined, 1),

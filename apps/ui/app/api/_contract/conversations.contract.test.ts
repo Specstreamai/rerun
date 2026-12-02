@@ -27,6 +27,9 @@ const engine = vi.hoisted(() => ({
     chat: vi.fn<typeof import('@/lib/engine/client').chat>(),
     deleteSessionMessage: vi.fn<typeof import('@/lib/engine/client').deleteSessionMessage>(),
     supportsMessageEdit: vi.fn<typeof import('@/lib/engine/client').supportsMessageEdit>(),
+    supportsSessionArchive: vi.fn<typeof import('@/lib/engine/client').supportsSessionArchive>(),
+    setSessionArchived: vi.fn<typeof import('@/lib/engine/client').setSessionArchived>(),
+    deleteSession: vi.fn<typeof import('@/lib/engine/client').deleteSession>(),
 }))
 
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
@@ -296,7 +299,8 @@ describe('a conversation in the mobile app', () => {
                 { type: 'text', text: 'Boulangerie Saint-Louis is not in your list yet.' },
                 { type: 'tool-suggest_replies', toolCallId: 'call-replies', toolName: 'suggest_replies', state: 'input-available', input: { replies: ['Find 20 more', 'Add it to the sheet'] } },
             ])
-        })
+            // The first test of the file loads the route and every service behind it, cold: ~4.5 s on CI.
+        }, 20_000)
 
         it('answers 404 for a conversation of another workspace', async () => {
             const { GET } = await import('@/app/api/v1/conversations/[id]/messages/route')
@@ -388,7 +392,8 @@ describe('a conversation in the mobile app', () => {
 
         // The update hands back the rows its filters kept, as PostgREST does: none for General.
         beforeEach(() => {
-            const rows = tableResolver({ ...tables, sessions: withGeneral })
+            const doneForBoth: Row<'notifications'> = { id: 'n-pricing-done', agent_id: AGENT, engine_session_id: 'eng-pricing', kind: 'done', message: 'Quote sent.', recipients: { 'user-ada': 'mine', 'user-grace': 'followed' }, created_at: '2026-11-19T08:35:00.000Z' }
+            const rows = tableResolver({ ...tables, sessions: withGeneral, notifications: [...notifications, doneForBoth] })
             const db = fakeSupabase((table, calls) => {
                 if (table === 'sessions' && writeMethodOf(calls) === 'update') return { data: withGeneral.filter(row => calls.every(call => keeps(row, call))).map(row => ({ id: row.id })) }
                 return rows(table, calls)
@@ -419,6 +424,113 @@ describe('a conversation in the mobile app', () => {
             await expectContract(mobileApi.renameConversation, await rename(BAKERIES, '   '), 400)
             await expectContract(mobileApi.renameConversation, await rename(ELSEWHERE, 'Mine now'), 404)
             expect(state.db?.writes('sessions')).toEqual([])
+        })
+    })
+
+    describe('archiving, restoring and deleting it', () => {
+        const GENERAL = '28d746f0-47f9-4a1a-9b3c-d6e7f8091a2c'
+        const withGeneral = [...sessions, { id: GENERAL, agent_id: AGENT, engine_session_id: 'eng-general', title: 'General', status: 'idle', kind: 'general', source: 'dashboard', updated_at: '2026-11-19T05:00:00.000Z', agent: agentInBox }] as const
+
+        beforeEach(() => {
+            const doneForBoth: Row<'notifications'> = { id: 'n-pricing-done', agent_id: AGENT, engine_session_id: 'eng-pricing', kind: 'done', message: 'Quote sent.', recipients: { 'user-ada': 'mine', 'user-grace': 'followed' }, created_at: '2026-11-19T08:35:00.000Z' }
+            const rows = tableResolver({ ...tables, sessions: withGeneral, notifications: [...notifications, doneForBoth] })
+            const db = fakeSupabase((table, calls) => {
+                if (table === 'sessions' && writeMethodOf(calls) === 'update') return { data: withGeneral.filter(row => calls.every(call => keeps(row, call))).map(row => ({ id: row.id })) }
+                if (writeMethodOf(calls) === 'delete') return { data: null }
+                return rows(table, calls)
+            })
+            state.db = db
+            state.ctx = contractContext(db)
+            engine.supportsSessionArchive.mockResolvedValue(true)
+            engine.setSessionArchived.mockResolvedValue()
+            engine.deleteSession.mockResolvedValue()
+        })
+
+        const archive = async (id: string) => {
+            const { POST } = await import('@/app/api/v1/conversations/[id]/archive/route')
+            return callRoute(POST, mobileApi.archiveConversation, { params: { id } })
+        }
+        const restore = async (id: string) => {
+            const { DELETE } = await import('@/app/api/v1/conversations/[id]/archive/route')
+            return callRoute(DELETE, mobileApi.restoreConversation, { params: { id } })
+        }
+        const remove = async (id: string) => {
+            const { DELETE } = await import('@/app/api/v1/conversations/[id]/route')
+            return callRoute(DELETE, mobileApi.deleteConversation, { params: { id } })
+        }
+
+        it('archives a thread: out of the lists, nothing waiting, its run stopped by the machine and its tabs closed', async () => {
+            expect(await expectContract(mobileApi.archiveConversation, await archive(PRICING))).toBeUndefined()
+            const [write] = state.db!.writes('sessions')
+            expect(write).toMatchObject({ method: 'update', payload: { status: 'idle', archived_at: expect.any(String) } })
+            expect(write.filters).toContainEqual({ table: 'sessions', method: 'eq', args: ['kind', 'thread'] })
+            expect(engine.setSessionArchived).toHaveBeenCalledWith(expect.objectContaining({ apiKey: 'key' }), 'scout', 'eng-pricing', true)
+            expect(state.db!.writes('open_chats')).toEqual([{ method: 'delete', payload: undefined, filters: [{ table: 'open_chats', method: 'eq', args: ['session_id', PRICING] }] }])
+        })
+
+        it('marks what it finished read for everyone it was told to, so it leaves every inbox', async () => {
+            await expectContract(mobileApi.archiveConversation, await archive(PRICING))
+            const [read] = state.db!.writes('session_reads')
+            expect(read.method).toBe('upsert')
+            expect((read.payload as { session_id: string; user_id: string }[]).map(row => [row.session_id, row.user_id])).toEqual([
+                [PRICING, 'user-ada'],
+                [PRICING, 'user-grace'],
+            ])
+        })
+
+        it('stops the runs itself on a machine that predates archiving', async () => {
+            engine.supportsSessionArchive.mockResolvedValue(false)
+            engine.listRuns.mockResolvedValue([{ id: 'run-live', sessionId: 'eng-bakeries', status: 'running' } as EngineRun])
+            engine.cancelRun.mockResolvedValue(undefined as never)
+            await expectContract(mobileApi.archiveConversation, await archive(BAKERIES))
+            expect(engine.setSessionArchived).not.toHaveBeenCalled()
+            expect(engine.cancelRun).toHaveBeenCalledWith(expect.anything(), 'scout', 'run-live')
+        })
+
+        it('restores it', async () => {
+            await expectContract(mobileApi.restoreConversation, await restore(PRICING))
+            expect(state.db!.writes('sessions')[0]).toMatchObject({ method: 'update', payload: { archived_at: null } })
+            expect(engine.setSessionArchived).toHaveBeenCalledWith(expect.anything(), 'scout', 'eng-pricing', false)
+        })
+
+        it('keeps it archived when the machine does not restore it, and restores one the machine no longer holds', async () => {
+            engine.setSessionArchived.mockRejectedValueOnce(new EngineRequestError('restarting', 503))
+            const failed = await restore(PRICING)
+            expect(failed.status).toBeGreaterThanOrEqual(500)
+            expect(state.db!.writes('sessions')).toEqual([])
+
+            engine.setSessionArchived.mockRejectedValueOnce(new EngineRequestError('session not found', 404))
+            await expectContract(mobileApi.restoreConversation, await restore(PRICING))
+            expect(state.db!.writes('sessions')[0]).toMatchObject({ method: 'update', payload: { archived_at: null } })
+        })
+
+        it('refuses to restore General, without asking the machine', async () => {
+            expect(await expectContract(mobileApi.restoreConversation, await restore(GENERAL), 409)).toMatchObject({ code: 'conversationNotArchivable' })
+            expect(engine.setSessionArchived).not.toHaveBeenCalled()
+        })
+
+        it('deletes it on the machine, then its row', async () => {
+            await expectContract(mobileApi.deleteConversation, await remove(PRICING))
+            expect(engine.deleteSession).toHaveBeenCalledWith(expect.anything(), 'scout', 'eng-pricing')
+            expect(state.db!.writes('sessions')).toEqual([{ method: 'delete', payload: undefined, filters: [{ table: 'sessions', method: 'eq', args: ['id', PRICING] }] }])
+        })
+
+        it('keeps the thread on a machine that predates deleting', async () => {
+            engine.supportsSessionArchive.mockResolvedValue(false)
+            expect(await expectContract(mobileApi.deleteConversation, await remove(PRICING), 409)).toMatchObject({ code: 'conversationDeleteEngineOutdated' })
+            expect(state.db!.writes('sessions')).toEqual([])
+        })
+
+        it('answers 409 on General and 404 on a conversation of another workspace, without writing', async () => {
+            expect(await expectContract(mobileApi.archiveConversation, await archive(GENERAL), 409)).toMatchObject({ code: 'conversationNotArchivable' })
+            expect(await expectContract(mobileApi.deleteConversation, await remove(GENERAL), 409)).toMatchObject({ code: 'conversationNotArchivable' })
+            await expectContract(mobileApi.archiveConversation, await archive(ELSEWHERE), 404)
+            await expectContract(mobileApi.restoreConversation, await restore(ELSEWHERE), 404)
+            await expectContract(mobileApi.deleteConversation, await remove(ELSEWHERE), 404)
+            // The only write is the archive of General its `kind` filter turned down.
+            expect(state.db!.writes('sessions').map(write => write.method)).toEqual(['update'])
+            expect(engine.setSessionArchived).not.toHaveBeenCalled()
+            expect(engine.deleteSession).not.toHaveBeenCalled()
         })
     })
 

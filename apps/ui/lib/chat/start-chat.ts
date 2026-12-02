@@ -1,3 +1,5 @@
+import { SESSION_ARCHIVED } from '@rerun/contracts'
+
 import { offersTeamRequests } from '@/lib/brand/connection'
 import { chat } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -14,7 +16,7 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
     const params = { ...chatParams, teamRequests: await offersTeamRequests(conn) }
     let res = await chat(conn, engineAgentId, params)
     for (const delay of delays ?? []) {
-        if (res.status !== 409) break
+        if (res.status !== 409 || (await refusedAsArchived(res))) break
         await res.body?.cancel().catch(() => {})
         await new Promise(resolve => setTimeout(resolve, delay))
         res = await chat(conn, engineAgentId, params)
@@ -22,4 +24,11 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
     // Every answer to a card goes through here, from the web, the app and the API alike.
     if (res.ok) void emitReplyWebhook({ workspaceId: conn.workspaceId, engineAgentId, engineSessionId: chatParams.sessionId, text: chatParams.message, author: chatParams.author })
     return res
+}
+
+// An archived conversation the machine refused: waiting does not free it, only restoring it does.
+export async function refusedAsArchived(res: Response): Promise<boolean> {
+    if (res.status !== 409) return false
+    const body = (await res.clone().json().catch(() => null)) as { code?: string } | null
+    return body?.code === SESSION_ARCHIVED
 }

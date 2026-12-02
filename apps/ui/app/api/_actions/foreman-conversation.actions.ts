@@ -15,10 +15,10 @@ export async function findForemanThreadAction(engineSessionId: string): Promise<
     }
 }
 
-/** General and its threads, for the column: the same list the app reads from /api/v1/foreman/conversations. */
+/** General and its threads, for the column: the list the app reads from /api/v1/foreman/conversations, plus the archived ones. */
 export async function listForemanConversationsAction(): Promise<Conversation[]> {
     try {
-        return await listForemanConversations(await requireWorkspaceContext())
+        return await listForemanConversations(await requireWorkspaceContext(), { withArchived: true })
     } catch {
         return []
     }

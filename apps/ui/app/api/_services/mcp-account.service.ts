@@ -2,7 +2,6 @@ import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, s
 import { AccessDeniedError, assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, isAdminActor, keepVisible, manageableSpaceIds, spaceAccessMap, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database, Json } from '@/app/api/database.types'
 import {
-    chat as engineChat,
     createSchedule as engineCreateSchedule,
     createTrigger as engineCreateTrigger,
     deleteSchedule as engineDeleteSchedule,
@@ -38,7 +37,8 @@ import {
     uploadFile as engineUploadFile,
     writeFileText as engineWriteFileText,
 } from '@/lib/engine/client'
-import { connectionBrand, offersTeamRequests } from '@/lib/brand/connection'
+import { connectionBrand } from '@/lib/brand/connection'
+import { refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { brandText } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { brandConnections } from '@/lib/engine/ai-sources'
@@ -374,6 +374,14 @@ function readMemoryEntries(value: unknown): MemoryEntry[] {
 // `actor` is whose access the call runs with: the workspace for an API key, the member a foreman
 // turn speaks for. `actorUserId` is the member recorded as the author of what the call starts (an
 // API key's creator, the foreman's member).
+
+const ARCHIVED_CONVERSATION = 'This conversation is archived: restore it with restore_conversation before sending to it, or start a new one without sessionId.'
+
+// The engine session a key continues, read by its row: a machine that predates archiving would take it.
+async function conversationArchivedOn(agentId: string, engineSessionId: string): Promise<boolean> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['archived_at'] as const, { agent_id: agentId, engine_session_id: engineSessionId })
+    return !!data?.archived_at
+}
 export async function dispatchAccountTool(actor: Actor, name: string, args: Record<string, unknown>, { actorUserId = null }: { actorUserId?: string | null } = {}): Promise<unknown> {
     const workspaceId = actor.workspaceId
     const followerId = actor.kind === 'user' && actor.organizationStaff ? null : actorUserId
@@ -879,7 +887,10 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
             // Its conversations are each member's own: they go through the door that opens one of the member's.
             if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
 
-            const res = await engineChat(conn, engineAgentId, { message: requireString(args.message, 'message'), sessionId: asString(args.sessionId), source: 'api', callableAgentIds, teamRequests: await offersTeamRequests(conn) })
+            const continued = asString(args.sessionId)
+            if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
+            const res = await startChat(conn, engineAgentId, { message: requireString(args.message, 'message'), sessionId: continued, source: 'api', callableAgentIds }, null)
+            if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
             if (!res.ok) throw new Error(`The coworker could not be reached: ${res.status} ${await res.text().catch(() => '')}`.trim())
 
             const runId = res.headers.get('x-run-id')

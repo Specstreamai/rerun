@@ -65,6 +65,9 @@ export const conversationSchema = z.object({
     // Sent by the overview alone, optional for a hub older than it. The last thing said, as one line;
     // `mine` when the caller wrote it. Null in a conversation older than the hub's record of it.
     lastMessage: z.object({ text: z.string(), mine: z.boolean() }).nullable().optional(),
+    // Optional for a hub older than it. When the conversation was archived: the lists the app reads
+    // leave archived ones out, so it is null there.
+    archivedAt: z.string().nullable().optional(),
 })
 export type Conversation = z.infer<typeof conversationSchema>
 

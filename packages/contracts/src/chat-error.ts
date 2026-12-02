@@ -2,7 +2,7 @@ import { ENGINE_SECRETS_LOCKED_CODE } from './engine-data-key.js'
 
 // What the chat can say something useful about. `generic` is the catch-all, and still gets a block
 // of its own rather than the raw provider text.
-export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'machine_starting' | 'generic'
+export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'session_archived' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'machine_starting' | 'generic'
 
 // The AI SDK throws `new Error(await response.text())` on a failed /api/chat request, so
 // what reaches the UI is the raw response body: the `Response.json({ error })` envelope of
@@ -137,6 +137,10 @@ const THINKING_REPLAY_REJECTED = /invalid `?signature`? in `?thinking`? block/i
 export const ENGINE_SESSION_NOT_FOUND = 'session not found for this agent'
 export const SESSION_NOT_FOUND = 'session_not_found'
 
+// The engine's code and the hub's for a turn sent to an archived conversation: it runs again only once
+// it is restored.
+export const SESSION_ARCHIVED = 'session_archived'
+
 // A bare 402 is the Rerun proxy's: the SDK drops its `rerun_budget_exhausted` body for the status
 // text. A custom endpoint's 402 comes under the engine's own sentence: what the server wrote after it
 // can quote a "402" of its own (a team id) and says nothing of the Rerun credit. Neither does a "402"
@@ -160,6 +164,7 @@ export function classifyChatError(message: string): ChatErrorKind {
     if (THINKING_REPLAY_REJECTED.test(m)) return 'thinking_replay'
     if (isRerunCreditRefusal(m)) return 'budget'
     if (m.includes('run_in_flight')) return 'run_in_flight'
+    if (m.includes(SESSION_ARCHIVED)) return 'session_archived'
     if (m.includes(SESSION_NOT_FOUND) || m.includes(ENGINE_SESSION_NOT_FOUND)) return 'session_gone'
     if (SUBSCRIPTION_LIMIT.test(m)) return 'usage_limit'
     if (m.includes('interrupted: engine restarted') || m.includes('interrupted: claude sign-in renewed') || m.includes('ended the turn without a result')) return 'interrupted'

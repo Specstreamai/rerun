@@ -50,7 +50,7 @@ describe('POST /api/chat', () => {
         vi.clearAllMocks()
         vi.useFakeTimers()
         vi.mocked(resolveAgentTarget).mockResolvedValue({ engineAgentId: 'engine-agent', conn: { baseUrl: 'https://engine.test', apiKey: null } })
-        vi.mocked(getExistingSession).mockResolvedValue({ sessionId: SESSION, agentId: 'agent', engineSessionId: 'engine-session' })
+        vi.mocked(getExistingSession).mockResolvedValue({ sessionId: SESSION, agentId: 'agent', engineSessionId: 'engine-session', archived: false })
         vi.mocked(callableEngineAgentIds).mockResolvedValue(undefined)
         vi.mocked(engine.supportsMessageEdit).mockResolvedValue(true)
     })
@@ -126,6 +126,14 @@ describe('POST /api/chat', () => {
         expect(engine.reconnectRun).toHaveBeenCalledOnce()
     })
 
+    it('refuses a message to an archived thread before the engine sees it', async () => {
+        vi.mocked(getExistingSession).mockResolvedValue({ sessionId: SESSION, agentId: 'agent', engineSessionId: 'engine-session', archived: true })
+        const res = await POST(request({}))
+        expect(res.status).toBe(409)
+        expect(await res.json()).toEqual({ error: 'session_archived' })
+        expect(engine.chat).not.toHaveBeenCalled()
+    })
+
     it('hands the engine the coworkers the author reaches', async () => {
         vi.mocked(callableEngineAgentIds).mockResolvedValue(['engine-agent', 'engine-other'])
         vi.mocked(engine.chat).mockImplementation(async () => streaming('run-3'))
@@ -162,7 +170,7 @@ describe('POST /api/chat', () => {
     })
 
     it('refuses a conversation of another coworker without reaching the engine', async () => {
-        vi.mocked(getExistingSession).mockResolvedValue({ sessionId: SESSION, agentId: 'other-agent', engineSessionId: 'other-engine-session' })
+        vi.mocked(getExistingSession).mockResolvedValue({ sessionId: SESSION, agentId: 'other-agent', engineSessionId: 'other-engine-session', archived: false })
 
         const response = await settle(POST(request({})))
 
@@ -257,7 +265,7 @@ describe('POST /api/chat', () => {
 
         it('continues the General another tab already opened rather than creating a second one', async () => {
             vi.mocked(findGeneralSession).mockResolvedValue({ id: 'general-row', engineSessionId: 'engine-general' })
-            vi.mocked(getExistingSession).mockResolvedValue({ sessionId: 'general-row', agentId: 'agent', engineSessionId: 'engine-general' })
+            vi.mocked(getExistingSession).mockResolvedValue({ sessionId: 'general-row', agentId: 'agent', engineSessionId: 'engine-general', archived: false })
             vi.mocked(engine.chat).mockImplementation(async () => streaming('run-4', 'engine-general'))
 
             const response = await settle(POST(request({ sessionId: undefined, kind: 'general' })))

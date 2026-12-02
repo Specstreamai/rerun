@@ -1,6 +1,6 @@
 import { actorFromContext, keepVisible, visibleSpaceIds } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
-import { markSessionsHandled } from '@/app/api/_services/conversation.service'
+import { markSessionsHandled, NOT_ARCHIVED } from '@/app/api/_services/conversation.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
 import type { Database } from '@/app/api/database.types'
 import { getBrand } from '@/lib/brand/server'
@@ -45,11 +45,11 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
     const [attention, chiefAttention, unseen, running, chiefRunning, tErrors] = await Promise.all([
-        agentIds.length ? selectMany(ctx.supabase, 'sessions', ATTENTION_COLUMNS, { agent_id: agentIds, status: [...ATTENTION_STATUSES] }, { column: 'updated_at', ascending: false }, ATTENTION_PAGE) : Promise.resolve(none),
-        chief ? selectMany(ctx.supabase, 'sessions', ATTENTION_COLUMNS, { agent_id: chief.id, owner_user_id: ctx.userId, status: [...ATTENTION_STATUSES] }, { column: 'updated_at', ascending: false }, ATTENTION_PAGE) : Promise.resolve(none),
+        agentIds.length ? selectMany(ctx.supabase, 'sessions', ATTENTION_COLUMNS, { agent_id: agentIds, status: [...ATTENTION_STATUSES], ...NOT_ARCHIVED }, { column: 'updated_at', ascending: false }, ATTENTION_PAGE) : Promise.resolve(none),
+        chief ? selectMany(ctx.supabase, 'sessions', ATTENTION_COLUMNS, { agent_id: chief.id, owner_user_id: ctx.userId, status: [...ATTENTION_STATUSES], ...NOT_ARCHIVED }, { column: 'updated_at', ascending: false }, ATTENTION_PAGE) : Promise.resolve(none),
         asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
-        agentIds.length ? selectCount(ctx.supabase, 'sessions', { agent_id: agentIds, status: 'working' }) : Promise.resolve({ data: 0, error: null }),
-        chief ? selectCount(ctx.supabase, 'sessions', { agent_id: chief.id, owner_user_id: ctx.userId, status: 'working' }) : Promise.resolve({ data: 0, error: null }),
+        agentIds.length ? selectCount(ctx.supabase, 'sessions', { agent_id: agentIds, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
+        chief ? selectCount(ctx.supabase, 'sessions', { agent_id: chief.id, owner_user_id: ctx.userId, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
         Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
     ])
     if (attention.error) throw attention.error

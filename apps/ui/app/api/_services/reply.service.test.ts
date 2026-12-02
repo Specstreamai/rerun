@@ -22,7 +22,11 @@ vi.mock('@/app/api/_services/chat.service', () => ({
 }))
 vi.mock('@/app/api/_services/conversation.service', () => ({ readSessionTranscript: vi.fn(async () => ({ messages: transcript, updatedAt: null })) }))
 // The queue's retries are start-chat's, covered by the tests of /api/chat.
-vi.mock('@/lib/chat/start-chat', () => ({ QUEUED_RETRY_DELAYS_MS: [], startChat: (...args: unknown[]) => engineChat(...args) }))
+vi.mock('@/lib/chat/start-chat', () => ({
+    QUEUED_RETRY_DELAYS_MS: [],
+    startChat: (...args: unknown[]) => engineChat(...args),
+    refusedAsArchived: async (res: Response) => res.status === 409 && ((await res.clone().json().catch(() => null)) as { code?: string } | null)?.code === 'session_archived',
+}))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: async () => ({ data: { status } }) }))
 
@@ -91,6 +95,12 @@ describe('replyToConversation', () => {
     it('says the coworker is still busy once the queue gave up, without recording anything', async () => {
         engineChat.mockImplementation(async () => Response.json({ runId: 'run-1' }, { status: 409 }))
         expect((await refusalOf(replyToConversation(ctx, 'conv-1', { action: 'reply', text: 'Thanks' }))).code).toBe('coworkerStillWorking')
+        expect(recordMessageSent).not.toHaveBeenCalled()
+    })
+
+    it('says the conversation is archived when the hub or the machine refuses it as such', async () => {
+        engineChat.mockImplementation(async () => Response.json({ code: 'session_archived' }, { status: 409 }))
+        expect((await refusalOf(replyToConversation(ctx, 'conv-1', { action: 'reply', text: 'Thanks' }))).code).toBe('conversationArchived')
         expect(recordMessageSent).not.toHaveBeenCalled()
     })
 

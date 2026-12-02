@@ -12,6 +12,7 @@ import { DOCK_CHAT_LIMIT, listDockChats } from './dock-chat.service'
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/conversation.service', () => ({
+    NOT_ARCHIVED: { archived_at: { isNull: true } },
     ownerFilterOf: (agent: { kind: string }, caller: { userId: string }) => (agent.kind === 'personal' ? { filter: { owner_user_id: caller.userId } } : { filter: {} }),
 }))
 vi.mock('@/lib/foreman/conversation', () => ({ listForemanConversations: vi.fn() }))
@@ -41,7 +42,7 @@ describe('listDockChats', () => {
             { id: 's-1', title: 'Title s-1', kind: 'general', status: 'idle', updatedAt: '2026-12-01T09:00:00Z', preview: null },
         ])
         expect(assertAgentAccess).toHaveBeenCalledWith('agent-1', 'use')
-        expect(selectMany).toHaveBeenCalledWith('service-client', 'sessions', expect.anything(), { agent_id: 'row-1', source: sourcesOf('chats') }, { column: 'updated_at', ascending: false }, DOCK_CHAT_LIMIT)
+        expect(selectMany).toHaveBeenCalledWith('service-client', 'sessions', expect.anything(), { agent_id: 'row-1', archived_at: { isNull: true }, source: sourcesOf('chats') }, { column: 'updated_at', ascending: false }, DOCK_CHAT_LIMIT)
     })
 
     it('ends the list on a coworker’s General older than every conversation it holds', async () => {
@@ -51,7 +52,7 @@ describe('listDockChats', () => {
             ['s-2', 'thread'],
             ['s-1', 'general'],
         ])
-        expect(selectMany).toHaveBeenCalledWith('service-client', 'sessions', expect.anything(), { agent_id: 'row-1', kind: 'general' }, undefined, 1)
+        expect(selectMany).toHaveBeenCalledWith('service-client', 'sessions', expect.anything(), { agent_id: 'row-1', archived_at: { isNull: true }, kind: 'general' }, undefined, 1)
     })
 
     it('keeps to the caller’s own conversations with a coworker whose conversations are each member’s', async () => {

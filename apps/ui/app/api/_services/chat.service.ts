@@ -102,9 +102,10 @@ export async function resolveAgentTargetForTrigger(segment: string): Promise<Age
 }
 
 // Resolve an existing Supabase session row to its engine session id.
-export async function getExistingSession(sessionId: string, actor?: Actor): Promise<{ sessionId: string; agentId: string; engineSessionId: string | null }> {
+// `archived`: the conversation refuses every turn until it is restored.
+export async function getExistingSession(sessionId: string, actor?: Actor): Promise<{ sessionId: string; agentId: string; engineSessionId: string | null; archived: boolean }> {
     const session = await assertSessionInWorkspace(sessionId, actor)
-    return { sessionId: session.id, agentId: session.agent_id, engineSessionId: session.engine_session_id || null }
+    return { sessionId: session.id, agentId: session.agent_id, engineSessionId: session.engine_session_id || null, archived: !!session.archived_at }
 }
 
 export const GENERAL_SESSION_TITLE = 'General'

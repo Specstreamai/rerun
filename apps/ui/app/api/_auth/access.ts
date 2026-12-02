@@ -285,7 +285,7 @@ export async function requireAgentWorkspaceId(agentId: string, need: AccessLevel
     return workspaceId
 }
 
-type OwnedSession = { id: string; agent_id: string; engine_session_id: string | null; engine_agent_id: string | null; updated_at: string; owner_user_id: string | null }
+type OwnedSession = { id: string; agent_id: string; engine_session_id: string | null; engine_agent_id: string | null; updated_at: string; owner_user_id: string | null; archived_at: string | null }
 
 // Asserts a session belongs to an agent the caller can use (session -> agent -> Box), mirroring the
 // RLS policy on sessions. The session, its agent and its Box come back in one read. `actor` is
@@ -296,7 +296,7 @@ export async function assertSessionInWorkspace(sessionId: string, actor?: Promis
     // A conversation one member holds is theirs alone, whoever else reaches the coworker.
     if (session.owner_user_id && (callerActor.kind !== 'user' || callerActor.userId !== session.owner_user_id)) throw new AuthorizationError('sessionNotFound')
     if (!hasAccess(await agentAccessFor(callerActor, session.agent), 'use')) throw new AuthorizationError('sessionNotFound')
-    return { id: session.id, agent_id: session.agent_id, engine_session_id: session.engine_session_id, engine_agent_id: session.agent.engine_agent_id, updated_at: session.updated_at, owner_user_id: session.owner_user_id }
+    return { id: session.id, agent_id: session.agent_id, engine_session_id: session.engine_session_id, engine_agent_id: session.agent.engine_agent_id, updated_at: session.updated_at, owner_user_id: session.owner_user_id, archived_at: session.archived_at ?? null }
 }
 
 // Postgres refusing a text that is not a uuid for the id column: no conversation can carry that id.
@@ -308,7 +308,7 @@ async function readSessionWithAgent(sessionId: string) {
     const { data, error } = await selectMaybeSingleWithJoins(
         createServiceRoleClient(),
         'sessions',
-        ['id', 'agent_id', 'engine_session_id', 'updated_at', 'owner_user_id'] as const,
+        ['id', 'agent_id', 'engine_session_id', 'updated_at', 'owner_user_id', 'archived_at'] as const,
         // Named, because origin_agent_id points at agents too.
         { agent: { table: 'agents', foreignKey: 'agents!sessions_agent_id_fkey', columns: ['workspace_id', 'kind', 'space_id', 'engine_agent_id'] } } as const,
         { id: sessionId },

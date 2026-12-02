@@ -1,6 +1,9 @@
 {
     "_context": {
         "conversationNotRenamable": "Refusal to rename General, the conversation every coworker opens on. General is a fixed name.",
+        "conversationArchived": "Refusal to send a message in a conversation the person archived: it runs again only once restored from the Archived section of the list.",
+        "conversationNotArchivable": "Refusal to archive or delete General, the conversation every coworker opens on.",
+        "conversationDeleteEngineOutdated": "The machine of the workspace predates deleting a whole conversation: archiving still works.",
         "generic": "Fallback when an action failed for a reason the screen cannot explain.",
         "whatsappNumberRefused": "{message} is the provider's own explanation, in English.",
         "vaultConflict": "{name} is an environment variable name or an MCP server name, shown as is. {coworker} is a coworker name.",
@@ -121,6 +124,9 @@
     "sessionNotFound": "Session not found",
     "conversationNotFound": "Conversation not found",
     "conversationNotRenamable": "General keeps its name.",
+    "conversationArchived": "This thread is archived. Restore it to continue.",
+    "conversationNotArchivable": "General can't be archived or deleted.",
+    "conversationDeleteEngineOutdated": "Update the machine of this workspace to delete threads. You can archive them meanwhile.",
     "invalidFeatureRequest": "This request is missing a title or is too long.",
     "featureRequestsUnavailable": "Requests to the {brand} team are not available on this install.",
     "requestAlreadyAnswered": "This request was already answered.",

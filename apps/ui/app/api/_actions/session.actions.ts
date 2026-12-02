@@ -7,7 +7,7 @@ import { ApiError } from '@/lib/api-error'
 import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { historyCursorSchema, sessionHistoryFilterSchema, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { adoptEngineSession, cancelSessionRuns, conversationTakesMessageEdits, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, readPendingRequest, readSessionMessages, renameSession, searchWorkspaceConversations, type ConversationHit, type SessionHistoryPage, type ThreadRow } from '@/app/api/_services/conversation.service'
+import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, readSessionMessages, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadRow } from '@/app/api/_services/conversation.service'
 
 export async function finalizeSessionAction(sessionId: string, status: 'idle' | 'error', options?: { onlyWhileWorking?: boolean }): Promise<void> {
     await finalizeSession(sessionId, status, options).catch(() => {})
@@ -36,6 +36,40 @@ export async function searchConversationsAction(query: string, agentId?: string)
 
 export async function adoptEngineSessionAction(agentId: string, engineSessionId: string, title: string): Promise<string> {
     return adoptEngineSession(agentId, engineSessionId, title)
+}
+
+export async function listArchivedAgentSessionsAction(agentId: string): Promise<{ entries: SessionHistoryEntry[]; total: number }> {
+    return listArchivedAgentSessions(agentId).catch(() => ({ entries: [], total: 0 }))
+}
+
+export type ThreadActionResult = { ok: true } | ActionFailure
+
+// False from the service means General, which is never archived nor deleted.
+async function threadAction(act: () => Promise<boolean>): Promise<ThreadActionResult> {
+    try {
+        return (await act()) ? { ok: true } : failure('conversationNotArchivable')
+    } catch (err) {
+        if (err instanceof ApiError && err.code) return failure(err.code)
+        return failureOf(err)
+    }
+}
+
+// Whether the machine of the workspace can delete a whole conversation, for the Delete of the lists.
+export async function conversationsDeletableAction(): Promise<boolean> {
+    const ctx = await requireWorkspaceContext()
+    return conversationsDeletable(ctx.workspace.id)
+}
+
+export async function archiveConversationAction(sessionId: string): Promise<ThreadActionResult> {
+    return threadAction(() => archiveConversation(sessionId))
+}
+
+export async function restoreConversationAction(sessionId: string): Promise<ThreadActionResult> {
+    return threadAction(() => restoreConversation(sessionId))
+}
+
+export async function deleteConversationAction(sessionId: string): Promise<ThreadActionResult> {
+    return threadAction(() => deleteConversation(sessionId))
 }
 
 export async function renameSessionAction(sessionId: string, title: string): Promise<boolean> {

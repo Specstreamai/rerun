@@ -12,7 +12,7 @@ import { listWorkspaceInbox, markInboxRead } from './inbox.service'
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectCount: vi.fn(), selectMaybeSingle: vi.fn(async () => ({ data: null, error: null })) }))
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
-vi.mock('@/app/api/_services/conversation.service', () => ({ markSessionsHandled: vi.fn() }))
+vi.mock('@/app/api/_services/conversation.service', () => ({ markSessionsHandled: vi.fn(), NOT_ARCHIVED: { archived_at: { isNull: true } } }))
 vi.mock('@/app/api/_services/mention.service', () => ({ markMentionsRead: vi.fn() }))
 vi.mock('@/app/api/_auth/access', async importOriginal => {
     const actual = await importOriginal<typeof import('@/app/api/_auth/access')>()
@@ -68,6 +68,19 @@ describe('listWorkspaceInbox', () => {
 
         expect(inbox.items).toEqual([])
         expect(vi.mocked(selectMany).mock.calls[1][3]).toMatchObject({ agent_id: ['a'] })
+    })
+
+    it('leaves an archived conversation out of what waits and of what runs', async () => {
+        callerReturning([])
+        vi.mocked(selectMany)
+            .mockResolvedValueOnce({ data: [{ id: 'a', name: 'Scout' }], error: null } as never)
+            .mockResolvedValueOnce({ data: [], error: null } as never)
+        vi.mocked(selectCount).mockResolvedValueOnce({ data: 0, error: null } as never)
+
+        await listWorkspaceInbox(ctx, { foremanRuns: false })
+
+        expect(vi.mocked(selectMany).mock.calls[1][3]).toMatchObject({ archived_at: { isNull: true } })
+        expect(vi.mocked(selectCount).mock.calls[0][2]).toMatchObject({ archived_at: { isNull: true } })
     })
 
     it("lists a finished run of the Chief of Staff only for a caller that reads its conversations on screen", async () => {
