@@ -159,6 +159,7 @@ rerun mcp login <id> <server>   Sign in to an OAuth MCP server
 rerun mcp status <agentId>      Check MCP server connections
 rerun mcp logout <id> <server>  Clear a stored MCP token
 rerun doctor                    Check the data-dir without changing it
+rerun unseal [--forget]         Put the sealed credentials back in clear (engine stopped)
 rerun update [--no-restart]     Pull, rebuild, migrate and restart the service (git checkout)
 rerun update --artifact <url> --sha256 <hex> --commit <sha>
                                 Install a prebuilt release, migrate and restart the service
@@ -186,11 +187,14 @@ ok   agents-on-disk
 ok   system-db
 ok   connections: 2 connection(s)
 ok   vault: 1 item(s)
+ok   secrets: ready, 14 sealed file(s)
 ok   shared-db: not created yet
 vector support: yes
 ```
 
 A failed check reads `FAIL <name>: <what is wrong>`, for example `FAIL agents-on-disk: folder without an index row: a2`.
+
+`secrets` fails only when the app refuses this engine its key, or hands one that opens none of the sealed files (a data-dir moved to another workspace). Sealed credentials without any key, on a machine the app does not know, pass: the data-dir is intact and opens once its engine is linked again. `rerun unseal` puts every sealed file back in clear with the key the app hands, the engine stopped; `rerun unseal --forget` gives up what no key opens, so those credentials are entered anew.
 
 ---
 
@@ -508,6 +512,7 @@ Combined with the `self` tools (`soul_update`, `verbosity_set`, `tool_install`, 
 - **No cross-database reach:** `ATTACH` is rejected on every SQL path, so an agent cannot open a database file it was not granted through its tools.
 - **Command policy:** `shell_exec` blocks a denylist of destructive commands (e.g. `rm -rf /`, `mkfs`, fork bombs). It is not a jail: the shell runs as the engine's user.
 - **Secrets never leave:** agent, connection and Vault `.env` files are `chmod 600` and never returned by the API; reads answer variable names only.
+- **Sealed at rest:** with an app that holds `ENGINE_DATA_SEAL_KEY`, the credentials can be sealed on disk under a key of the workspace the app hands the engine at start and the engine keeps in memory only (see "Sealed credentials" in the README). It protects a copy of the data-dir, a stolen disk or snapshot and a plain read of the files; not a coworker reading its own environment, nor someone with `sudo` on the machine.
 - **The Chief of Staff's identity is read-only over HTTP:** its name, soul, locked tools and existence cannot be changed. Everything else is open like a coworker's (`src/http/foreman-guard.ts`).
 - **Containment:** self-improvement is powerful by design (real shell, real `npm install`). The intended deployment is the engine **inside its own Docker container**, one per workspace, so the blast radius is that container.
 - **API auth:** set `RERUN_API_KEY` to require a bearer token on every route except `/health`. The desktop WebSocket takes a short-lived signed ticket instead.

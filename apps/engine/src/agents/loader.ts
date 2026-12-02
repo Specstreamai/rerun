@@ -4,6 +4,7 @@ import { agentsDir, configPath, installPath, soulPath } from '../config/paths.js
 import { resolveConfiguredModel } from './availability.js'
 import { agentConfigSchema, type AgentConfig, type LoadedAgent } from './types.js'
 import { readAgentEnv } from './env.js'
+import { assertSecretsOpen } from '../secrets/keyring.js'
 
 export function agentExists(id: string): boolean {
     return existsSync(configPath(id))
@@ -23,6 +24,7 @@ export async function loadAgentView(id: string): Promise<Omit<LoadedAgent, 'env'
 }
 
 export async function loadAgentFromDisk(id: string): Promise<LoadedAgent> {
+    assertSecretsOpen()
     const [view, env] = await Promise.all([loadAgentView(id), readAgentEnv(id)])
     return { ...view, env }
 }

@@ -7,7 +7,8 @@ import { sqliteVersion } from '../db/ladder.js'
 import { SYSTEM_DB_VERSION, systemDbExists } from '../db/systemDb.js'
 import { SHARED_DB_VERSION, sharedDbExists } from '../db/sharedDb.js'
 import { listAgentIdsOnDisk, readAgentConfig } from '../agents/loader.js'
-import { connectionExists, listConnectionIds, loadConnectionFromDisk } from '../connections/loader.js'
+import { connectionExists, listConnectionIds, loadConnectionFromDisk, readConnectionConfig } from '../connections/loader.js'
+import { secretsHealth } from '../secrets/keyring.js'
 import { DATA_DIR_VERSION } from './migrations.js'
 import { readDataVersion } from './version.js'
 import { listVaultItems } from '../vault/store.js'
@@ -45,6 +46,8 @@ async function fileVersion(path: string): Promise<number> {
 export async function runDataDirChecks(): Promise<EngineDoctor> {
     const dataVersion = readDataVersion()
     let agentIds: string[] = []
+    const secrets = secretsHealth()
+    const locked = secrets.state === 'locked'
 
     const checks = [
         await check('data-version', async () => {
@@ -79,13 +82,15 @@ export async function runDataDirChecks(): Promise<EngineDoctor> {
         await check('connections', async () => {
             const ids = await listConnectionIds()
             const unreadable: string[] = []
-            for (const id of ids) await loadConnectionFromDisk(id).catch(() => unreadable.push(id))
+            // Sealed and no key here: what each connection is still reads, its keys wait for the app.
+            for (const id of ids) await (locked ? readConnectionConfig(id) : loadConnectionFromDisk(id)).catch(() => unreadable.push(id))
             failIf([...(connectionExists(RERUN_CONNECTION_ID) ? [] : ['the Rerun connection is missing']), ...(unreadable.length ? [`unreadable: ${unreadable.join(', ')}`] : [])])
             return `${ids.length} connection(s)`
         }),
         // Informative only: a restore is refused on any failed check, and neither a stale id nor a
         // connector waiting for the next boot keeps a coworker from running.
         await check('vault', async () => {
+            if (locked) return 'sealed, read once the app hands the key'
             const items = await listVaultItems()
             const onDisk = new Set(await listAgentIdsOnDisk())
             const stale = [...new Set(items.flatMap(item => item.config.agentIds.filter(id => !onDisk.has(id))))]
@@ -99,6 +104,12 @@ export async function runDataDirChecks(): Promise<EngineDoctor> {
                 }
             }
             return [`${items.length} item(s)`, ...(stale.length ? [`attached to coworkers gone: ${stale.join(', ')}`] : []), ...(waiting.length ? [`not in the Vault yet: ${waiting.join(', ')}`] : [])].join('; ')
+        }),
+        // Sealed credentials without their key are what a box restored away from its workspace (the
+        // weekly restore drill) holds: only a key that the app refuses, or one that opens nothing, fails.
+        await check('secrets', async () => {
+            failIf(secrets.reason === 'refused' || secrets.reason === 'unknown-key' ? [`${secrets.sealedFiles} sealed file(s), ${secrets.reason === 'refused' ? 'the app refused this engine its key' : 'sealed under a key the app does not hand this engine'}`] : [])
+            return `${secrets.state}, ${secrets.sealedFiles} sealed file(s)${secrets.reason ? ` (${secrets.reason})` : ''}`
         }),
         await check('shared-db', async () => {
             if (!sharedDbExists()) return 'not created yet'

@@ -28,6 +28,11 @@ describe('GET /health', () => {
         expect((await app.request('/health')).status).toBe(200)
     })
 
+    it('says whether the credentials of the box are sealed, and never the key', async () => {
+        const body = (await (await app.request('/health')).json()) as { secrets: unknown }
+        expect(body.secrets).toEqual({ state: 'plain', sealedFiles: 0, callerMatches: null, reason: null })
+    })
+
     it('reports its status, build and capabilities', async () => {
         const body = await health()
         expect(body).toMatchObject({ status: 'ok', activeAgents: 0, activeRuns: 0, claimedSessions: 0, commit: buildCommit(), startedAt: processStartedAt() })

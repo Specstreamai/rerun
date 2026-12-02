@@ -36,6 +36,7 @@ import { searchRoutes } from './routes/search.js'
 import { memberRoutes } from './routes/members.js'
 import { VaultConflictError } from '../vault/conflicts.js'
 import { HttpError, notFound } from '../lib/errors.js'
+import { SealedSecretError } from '../secrets/seal.js'
 import { agentExists, listAgentIdsOnDisk } from '../agents/loader.js'
 import { workspaceDir, sharedDir } from '../config/paths.js'
 import { AGENT_HIDDEN_TABLES, getAgentDb } from '../db/agentDb.js'
@@ -110,6 +111,8 @@ export function createServer(): Hono {
     app.onError((err, c) => {
         // A refused attachment names the coworker and the item it clashes with, for the UI to show.
         if (err instanceof VaultConflictError) return c.json({ error: err.message, conflicts: err.conflicts }, 409)
+        // Its code tells the hub the box is up and waits for its key, which a bare 503 would not.
+        if (err instanceof SealedSecretError) return c.json({ error: err.message, code: err.code }, 503)
         if (err instanceof HttpError) return c.json({ error: err.message }, err.status as 400)
         if (err instanceof Error && err.message.startsWith('Path escapes the root')) return c.json({ error: err.message }, 400)
         if (err instanceof ZodError) {

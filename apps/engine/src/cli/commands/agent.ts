@@ -6,6 +6,7 @@ import { listAgentIndex, deleteAgentIndex } from '../../db/repos/agents.js'
 import { agentExists } from '../../agents/loader.js'
 import { agentDir } from '../../config/paths.js'
 import { unloadAgent } from '../../agents/registry.js'
+import { openSecretsForCommand } from '../secrets.js'
 
 function parseFlags(args: string[]): Record<string, string> {
     const out: Record<string, string> = {}
@@ -19,6 +20,7 @@ function parseFlags(args: string[]): Record<string, string> {
 }
 
 export async function agentCommand(args: string[]): Promise<void> {
+    await openSecretsForCommand()
     await prepareDataDir()
     const sub = args[0]
     const flags = parseFlags(args.slice(1))

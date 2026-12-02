@@ -75,9 +75,19 @@ version the folder is at against the one this build takes it to.
     "memory": { "state": "ok", "usedMb": 2310, "limitMb": 6912, "availableMb": 4980, "pressure": 0.4, "oomKills": 0 },
     "cpu": { "state": "tight", "pressure": 67.4 },
     "disk": { "state": "ok", "freeMb": 12100, "totalMb": 19217 }
-  }
+  },
+  "secrets": { "state": "ready", "sealedFiles": 14, "callerMatches": true, "reason": null }
 }
 ```
+
+- `secrets` says whether the credentials of the box are sealed on disk and whether the engine holds
+  their key (never the key itself). `state` is `plain` (no key, nothing sealed), `ready` (the key is
+  in memory) or `locked` (something is sealed and no key opens it). `sealedFiles` counts the sealed
+  credential files, `callerMatches` is what the app last said of the address the engine called from
+  (`null` until it answered), and `reason` says why the engine holds no key: `no-hub`, `no-key`,
+  `unlinked`, `refused`, `unreachable` or `unknown-key` (the app hands a key that opens none of the
+  sealed files). `/health` stays `200` while `locked`: every route that needs a credential answers
+  `503` with `{ "error": "...", "code": "secrets_locked" }` until the app hands the key.
 
 - `resources` is the last sample of the machine, taken every 5 s (absent until the first one, or on a
   machine whose `/proc` the engine cannot read). Each of `memory`, `cpu` and `disk` is `ok`, `tight`

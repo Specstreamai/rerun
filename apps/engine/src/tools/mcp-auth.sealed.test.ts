@@ -31,6 +31,7 @@ describe('the OAuth tokens of a coworker', () => {
     })
 
     it('still read a damaged file in clear as a sign-in to make again, and a missing one as none', async () => {
+        await setDataKeysForTests([key])
         await expect(loadToken('agent1', 'broken')).resolves.toBeNull()
         await expect(loadToken('agent1', 'absent')).resolves.toBeNull()
         await expect(loadToken('agent1', '../x')).resolves.toBeNull()

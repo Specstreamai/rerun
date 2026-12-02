@@ -4,9 +4,11 @@ import { dataDir, dbPath } from '../../config/paths.js'
 import { env } from '../../config/env.js'
 import { embedBaseUrl } from '../../memory/embed.js'
 import { runDataDirChecks } from '../../datadir/checks.js'
+import { openSecretsForCommand } from '../secrets.js'
 
 // Read-only, like GET /doctor: it reports the data-dir as it is and leaves migrating to `rerun migrate`.
 export async function doctorCommand(): Promise<void> {
+    await openSecretsForCommand()
     const lines: string[] = []
     lines.push(`data dir: ${dataDir()} ${existsSync(dataDir()) ? 'ok' : 'missing'}`)
     lines.push(`api key: ${env().RERUN_API_KEY ? 'set' : 'open (no auth)'}`)

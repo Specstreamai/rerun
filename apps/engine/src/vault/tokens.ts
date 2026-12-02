@@ -3,6 +3,7 @@ import { mkdir, readdir, rm } from 'node:fs/promises'
 import { isPathSegment, vaultItemPath, vaultTokenPath, vaultTokensDir } from '../config/paths.js'
 import { readSecretFile, writeSecretFile } from '../secrets/files.js'
 import { SealedSecretError } from '../secrets/seal.js'
+import { assertSecretsOpen } from '../secrets/keyring.js'
 import type { StoredToken } from '../tools/mcp-auth.js'
 import { writeBackAdoptedToken } from './adopted.js'
 
@@ -18,6 +19,7 @@ export async function saveVaultToken(itemId: string, server: string, token: Stor
 
 export async function loadVaultToken(itemId: string, server: string): Promise<StoredToken | null> {
     if (!isPathSegment(server)) return null
+    assertSecretsOpen()
     try {
         const text = await readSecretFile(vaultTokenPath(itemId, server))
         return text === null ? null : (JSON.parse(text) as StoredToken)

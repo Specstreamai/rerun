@@ -3,6 +3,7 @@ import { logger } from '../lib/logger.js'
 import { clearAgentCache } from '../agents/registry.js'
 import { isPathSegment } from '../config/paths.js'
 import { SealedSecretError } from '../secrets/seal.js'
+import { assertSecretsOpen } from '../secrets/keyring.js'
 import { connectionExists, listConnectionIds, loadConnectionFromDisk } from './loader.js'
 import type { LoadedConnection } from './types.js'
 
@@ -14,6 +15,7 @@ import type { LoadedConnection } from './types.js'
 const cache = new Map<string, Promise<LoadedConnection>>()
 
 export async function getConnection(id: string): Promise<LoadedConnection> {
+    assertSecretsOpen()
     const cached = cache.get(id)
     if (cached) return cached
     if (!connectionExists(id)) throw notFound('connection')
@@ -56,6 +58,13 @@ export async function listConnections(): Promise<LoadedConnection[]> {
 
 // Agents hold a reference to the shared instance, so dropping a connection from the cache has to
 // drop them too — otherwise a reloaded connection would leave every agent on the stale object.
+// Once the credentials open: whatever was read before them is read again.
+export function forgetConnectionCache(): void {
+    cache.clear()
+    unreadable.clear()
+    clearAgentCache()
+}
+
 export function unloadConnection(id: string): void {
     cache.delete(id)
     clearAgentCache()

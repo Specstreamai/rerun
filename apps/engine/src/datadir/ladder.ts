@@ -2,6 +2,7 @@ import { latestVersion } from '../db/ladder.js'
 import { ensureAgentsIndex } from '../db/migrate.js'
 import { reconcileConnections } from '../connections/migrate.js'
 import { logger } from '../lib/logger.js'
+import { secretsState } from '../secrets/keyring.js'
 import { DATA_DIR_MIGRATIONS, type DataDirMigration } from './migrations.js'
 import { readDataVersion, writeDataVersion } from './version.js'
 
@@ -23,9 +24,10 @@ export async function migrateDataDir(steps: DataDirMigration[] = DATA_DIR_MIGRAT
 }
 
 // Everything a process does to the data-dir before it can use it: the ladder first, so the
-// reconcilers always see the current layout.
+// reconcilers always see the current layout. With the credentials sealed and no key yet, the
+// connections are brought in line once they open (`run` holds it back until then).
 export async function prepareDataDir(): Promise<void> {
     await migrateDataDir()
     await ensureAgentsIndex()
-    await reconcileConnections()
+    if (secretsState() !== 'locked') await reconcileConnections()
 }

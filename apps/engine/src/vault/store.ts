@@ -20,6 +20,7 @@ import {
 import { vaultDir, vaultItemDir, vaultItemEnvPath, vaultItemPath, vaultMcpCredentialsDir, isPathSegment } from '../config/paths.js'
 import { parseEnvFile, serializeEnv, writeEnvFile } from '../lib/env-file.js'
 import { readSecretFileSync } from '../secrets/files.js'
+import { assertSecretsOpen } from '../secrets/keyring.js'
 import { SealedSecretError } from '../secrets/seal.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { badRequest, notFound } from '../lib/errors.js'
@@ -80,6 +81,7 @@ export async function getVaultItem(id: string): Promise<LoadedVaultItem> {
 // An item the engine cannot read is left out rather than failing the whole list: one hand-edited
 // file must not take every other account of the workspace with it.
 export function listVaultItemsSync(): LoadedVaultItem[] {
+    assertSecretsOpen()
     if (!fullyListed) {
         const root = vaultDir()
         const names = existsSync(root) ? readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : []

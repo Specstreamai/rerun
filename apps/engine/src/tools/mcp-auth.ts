@@ -5,6 +5,7 @@ import { isPathSegment, mcpDir, mcpPendingPath, mcpTokenPath } from '../config/p
 import type { McpServer } from '../agents/types.js'
 import { readSecretFile, writeSecretFile } from '../secrets/files.js'
 import { SealedSecretError } from '../secrets/seal.js'
+import { assertSecretsOpen } from '../secrets/keyring.js'
 import { logger } from '../lib/logger.js'
 import { vaultTokenSlot } from '../vault/token-slot.js'
 
@@ -203,6 +204,7 @@ export async function saveToken(agentId: string, name: string, token: StoredToke
 // answer that instead of throwing, so the agent carrying it keeps running and the name stays removable.
 export async function loadToken(agentId: string, name: string): Promise<StoredToken | null> {
     if (!isPathSegment(name)) return null
+    assertSecretsOpen()
     return readJsonSecret<StoredToken>(mcpTokenPath(agentId, name))
 }
 

@@ -82,6 +82,38 @@ agents/<id>/
 A script reaches the two SQL databases through `RERUN_AGENT_DB` and `RERUN_SHARED_DB`, and the
 workspace through `RERUN_WORKSPACE`.
 
+## Sealed credentials
+
+The credentials the engine reads itself can be sealed on disk (AES-256-GCM): the `.env` of each
+connection, Vault item and coworker, the Vault's `tokens/<server>.json` and the coworkers'
+`mcp/<server>.json`. `listSecretFiles()` (`src/secrets/paths.ts`) is the one list of them. A sealed
+`.env` holds a single line `RERUN_SEALED_V1=<key id>:<payload>`, a sealed JSON file
+`rerun-sealed:v1:<key id>:<payload>`; a file without either is in clear and reads as it always did.
+Not sealed, on purpose: what another program reads (`connections/<id>/.codex/auth.json`, the browser
+profile), the literal values of a `config.json` or an `item.json`, the tokens of triggers, `config.env`
+and `engine.key`.
+
+The key never touches the disk. At start, `rerun run` asks the app once (`GET /api/engines/data-key`,
+10 s at most) with its `RERUN_API_KEY`; the app derives the key of its workspace from
+`ENGINE_DATA_SEAL_KEY`. Then the engine is in one of three states, on `/health` as `secrets`:
+
+- `plain`: no key (no app, an app without `ENGINE_DATA_SEAL_KEY`, a box not linked yet) and nothing
+  sealed. Everything reads and writes in clear. The engine asks again every minute.
+- `ready`: the key is in memory.
+- `locked`: something is sealed and no key opens it. The engine starts anyway and serves `/health`;
+  every route that needs a credential answers `503` with `code: "secrets_locked"`, and
+  `reconcileConnections`, `reconcileVault` and the scheduler wait. It asks again every 5 s, up to every
+  minute; once the key comes, they run and the caches are read again. It never exits for a missing key.
+
+Every read goes through `src/secrets/files.ts`: a sealed file without its key throws
+`SealedSecretError`, never an empty content, so a read-modify-write can never wipe it. This release
+reads sealed files and writes in clear.
+
+`migrate`, `restore-finalize`, `doctor`, `agent` and `mcp` ask the app for the key for 5 s, then go on
+without it. `rerun unseal` (engine stopped) puts every sealed file back in clear, before going back to
+an engine that cannot read them or moving the data-dir to another workspace; `--forget` gives up what
+no key the app hands opens. A data-dir step that reads a credential must expect to run without its key.
+
 ## Data-dir migrations
 
 A data-dir can come back from an archive taken weeks earlier and boot on today's engine, so it carries
@@ -95,6 +127,8 @@ its own version and every change to its layout is a numbered step in a ladder:
   no ladder.
 - Every-boot reconcilers (`ensureAgentsIndex`, `reconcileConnections`, `ensureForeman`,
   `reconcileVault`) are not steps: they bring the folder in line with today's code, whatever its history.
+  With the credentials sealed and no key (see [Sealed credentials](#sealed-credentials)),
+  `reconcileConnections` and `reconcileVault` wait for it.
 
 Rules:
 
@@ -126,6 +160,7 @@ rerun mcp login <id> <server>   Sign in to an OAuth MCP server of an agent
 rerun mcp status <agentId>      Check an agent's MCP server connections
 rerun mcp logout <id> <server>  Clear a stored MCP token
 rerun doctor                    Check the data-dir without changing it (exits 1 on a failure)
+rerun unseal [--forget]         Put the sealed credentials back in clear (engine stopped)
 rerun update [--no-restart]     Pull, rebuild, migrate and restart the service (git checkout)
 rerun update --artifact <url> --sha256 <hex> --commit <sha>
                                 Install a prebuilt release, migrate and restart the service

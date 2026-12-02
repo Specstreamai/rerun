@@ -3,8 +3,10 @@ import { probeMcp } from '../../tools/mcp.js'
 import { agentMcpSpawn } from '../../tools/mcp-pool.js'
 import { clearToken, deviceLogin } from '../../tools/mcp-auth.js'
 import { agentMcpServers } from '../../vault/runtime.js'
+import { openSecretsForCommand } from '../secrets.js'
 
 export async function mcpCommand(args: string[]): Promise<void> {
+    await openSecretsForCommand()
     const sub = args[0]
     if (sub === 'login') {
         const [, agentId, name] = args

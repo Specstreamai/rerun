@@ -10,6 +10,7 @@ import { doctorCommand } from './commands/doctor.js'
 import { installBrowserCommand, installDesktop, installLayoutCommand, installPip, rollbackCommand, updateCliTools, updateCommand } from './commands/update.js'
 import { serviceCommand } from './commands/service.js'
 import { restoreFinalizeCommand } from './commands/restore-finalize.js'
+import { unsealCommand } from './commands/unseal.js'
 
 const HELP = `rerun-engine
 
@@ -26,6 +27,7 @@ Usage:
   rerun mcp status <agentId>      Check MCP server connections
   rerun mcp logout <id> <server>  Clear a stored MCP token
   rerun doctor                    Check the environment
+  rerun unseal [--forget]         Put the sealed credentials back in clear (engine stopped)
   rerun update                    Pull, rebuild, migrate and restart the service (git checkout)
   rerun update --artifact <url> --sha256 <hex> --commit <sha>
                                   Install a prebuilt release, migrate and restart the service
@@ -59,6 +61,8 @@ async function main() {
             return mcpCommand(rest)
         case 'doctor':
             return doctorCommand()
+        case 'unseal':
+            return unsealCommand(rest)
         case 'update':
             return updateCommand(rest)
         case 'rollback':
