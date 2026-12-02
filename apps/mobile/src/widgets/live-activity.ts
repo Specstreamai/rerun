@@ -2,6 +2,7 @@ import { AppState, Platform } from 'react-native'
 
 import { translatorFor } from '@/i18n/translator'
 
+import { clearRoster, finaleOf, readRoster, rosterOf, saveRoster, withDrawnFaces } from './activity-roster'
 import CrewActivity from './CrewActivity'
 import type { CrewWidgetProps } from './crew-props'
 import { LiveUpdate } from './live-update'
@@ -13,7 +14,7 @@ import { LiveUpdate } from './live-update'
 export type ActivityStep = 'start' | 'update' | 'end' | 'none'
 
 export function activityStepOf(props: CrewWidgetProps, running: boolean, foreground: boolean): ActivityStep {
-    const live = props.members.some(member => member.state !== 'error')
+    const live = props.members.some(member => member.state === 'working' || member.state === 'waiting')
     if (!live) return running ? 'end' : 'none'
     if (running) return 'update'
     return foreground ? 'start' : 'none'
@@ -37,7 +38,10 @@ async function syncLiveUpdate(props: CrewWidgetProps): Promise<void> {
 export async function endCrewActivity(): Promise<void> {
     try {
         if (Platform.OS === 'android') await LiveUpdate?.end()
-        if (Platform.OS === 'ios') await Promise.all(CrewActivity.getInstances().map(instance => instance.end('immediate')))
+        if (Platform.OS === 'ios') {
+            await Promise.all(CrewActivity.getInstances().map(instance => instance.end('immediate')))
+            clearRoster()
+        }
     } catch (error) {
         console.warn('[live activity] not ended', error)
     }
@@ -50,9 +54,19 @@ export async function syncCrewActivity(props: CrewWidgetProps): Promise<void> {
         const [current, ...strays] = CrewActivity.getInstances()
         await Promise.all(strays.map(stray => stray.end('immediate')))
         const step = activityStepOf(props, Boolean(current), AppState.currentState === 'active')
-        if (step === 'start') CrewActivity.start(props, 'rerun://')
-        if (step === 'update') await current?.update(props)
-        if (step === 'end') await current?.end('default', props)
+        if (step === 'start') {
+            CrewActivity.start(props, 'rerun://')
+            await saveRoster(rosterOf([], props.members))
+        }
+        if (step === 'update') {
+            await current?.update(props)
+            await saveRoster(rosterOf(await readRoster(), props.members))
+        }
+        // The closing state keeps the crew it showed, each one done or stopped, rather than an empty banner.
+        if (step === 'end') {
+            await current?.end('default', withDrawnFaces(finaleOf(props, await readRoster(), translatorFor('mobileHome'))))
+            clearRoster()
+        }
     } catch (error) {
         // Turned off in Settings, or the system's budget of activities is spent: the widgets still show it.
         console.warn('[live activity] not updated', error)

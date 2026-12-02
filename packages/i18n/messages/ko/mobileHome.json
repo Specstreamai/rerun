@@ -133,7 +133,8 @@
             "both": "{waiting, plural, other {#명 응답 필요}} · {working}명 작업 중",
             "waiting": "{waiting, plural, other {#명 응답 필요}}",
             "working": "{working}명 작업 중",
-            "none": "모두 완료"
+            "none": "모두 완료",
+            "stopped": "{done, plural, =0 {} other {#명 완료 · }}{stopped}명 중지됨"
         },
         "crew": "팀",
         "needsYou": "응답 필요",
@@ -141,6 +142,8 @@
         "allDone": "모두 완료",
         "you": "나",
         "stopped": "중지됨",
+        "done": "완료",
+        "review": "검토",
         "minutes": "{count}분",
         "asks": "{name}의 요청",
         "othersAtWork": "+{count}명 작업 중"

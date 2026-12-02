@@ -133,7 +133,8 @@
             "both": "{waiting, plural, one {# чекає на вас} few {# чекають на вас} many {# чекають на вас} other {# чекає на вас}} · {working} в роботі",
             "waiting": "{waiting, plural, one {# чекає на вас} few {# чекають на вас} many {# чекають на вас} other {# чекає на вас}}",
             "working": "{working} в роботі",
-            "none": "Усе готово"
+            "none": "Усе готово",
+            "stopped": "{done, plural, =0 {} one {# готовий · } few {# готові · } many {# готових · } other {# готові · }}{stopped, plural, one {# зупинено} few {# зупинено} many {# зупинено} other {# зупинено}}"
         },
         "crew": "Команда",
         "needsYou": "Потрібні ви",
@@ -141,6 +142,8 @@
         "allDone": "усе готово",
         "you": "Ви",
         "stopped": "Зупинено",
+        "done": "Готово",
+        "review": "Переглянути",
         "minutes": "{count} хв",
         "asks": "{name} питає",
         "othersAtWork": "+{count} в роботі"

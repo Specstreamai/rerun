@@ -1,7 +1,7 @@
 import type { HomeCoworker } from '@/components/home/board'
 import { translatorFor } from '@/i18n/translator'
 
-import { crewWidgetPropsOf, FACE_SIZE, isStaleFace } from './crew-props'
+import { crewWidgetPropsOf, FACE_SIZE, faceFileName, finishedHeadlineOf, isStaleFace } from './crew-props'
 
 const NOW = Date.parse('2026-11-19T12:00:00Z')
 
@@ -34,18 +34,27 @@ describe('crewWidgetPropsOf', () => {
         expect(props.asksLine).toBe('Closer asks')
         expect(props.othersLine).toBe('+2 at work')
         expect(props.count).toBe(2)
+        expect(props.reviewLabel).toBe('Review')
+        expect(props.logo).toBe('file:///group/widgets/rerun-logo-48.png')
     })
 
     it('opens the conversation each coworker waits or works in, and points at its face for its state', () => {
         const [member] = crewWidgetPropsOf([coworker('closer', 'waiting_human', 'Approve 12 emails', '2026-11-19T11:59:00Z')], t, 'file:///group/widgets', NOW).members
         expect(member.url).toBe('rerun://chat/conv-closer?to=closer')
         expect(member.face).toBe('file:///group/widgets/buddy-closer-waiting-64.png')
+        expect(faceFileName('closer', 'done')).toBe('buddy-closer-done-64.png')
     })
 
     it('says all is done when nobody works nor waits, and draws no face without the shared folder', () => {
         const props = crewWidgetPropsOf([coworker('ledger', 'idle', 'October report', '2026-11-19T10:00:00Z')], t, null, NOW)
         expect(props).toMatchObject({ headline: 'All done', count: 0, countCaption: 'all done', members: [] })
         expect(crewWidgetPropsOf([coworker('scout', 'working', 'Lyon agencies', '2026-11-19T11:47:00Z')], t, null, NOW).members[0].face).toBe('')
+    })
+
+    it('closes on who finished and who stopped', () => {
+        expect(finishedHeadlineOf(3, 0, t)).toBe('All done')
+        expect(finishedHeadlineOf(2, 1, t)).toBe('2 done · 1 stopped')
+        expect(finishedHeadlineOf(0, 2, t)).toBe('2 stopped')
     })
 
     it('counts two coworkers waiting in the plural', () => {

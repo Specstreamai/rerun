@@ -133,7 +133,8 @@
             "both": "{waiting, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}} · {working} lucrează",
             "waiting": "{waiting, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
             "working": "{working} lucrează",
-            "none": "Totul e gata"
+            "none": "Totul e gata",
+            "stopped": "{done, plural, =0 {} one {# gata · } few {# gata · } other {# gata · }}{stopped, plural, one {# oprit} few {# oprite} other {# oprite}}"
         },
         "crew": "Echipa",
         "needsYou": "Vă așteaptă",
@@ -141,6 +142,8 @@
         "allDone": "totul e gata",
         "you": "Dumneavoastră",
         "stopped": "Oprit",
+        "done": "Gata",
+        "review": "Vezi",
         "minutes": "{count} min",
         "asks": "{name} întreabă",
         "othersAtWork": "+{count} lucrează"

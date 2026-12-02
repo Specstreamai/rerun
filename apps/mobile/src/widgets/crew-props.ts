@@ -2,12 +2,16 @@ import { crewSnapshotOf, type CrewMember, type CrewState } from '@rerun/contract
 
 import { minutesSince, type HomeCoworker, type HomeTranslator } from '@/components/home/board'
 
+// `done` is the widget's own: a coworker that finished while the Live Activity ran, kept on its closing state.
+// The crew the hub sends never carries it.
+export type CrewWidgetState = CrewState | 'done'
+
 export type CrewWidgetMember = {
     id: string
     name: string
-    state: CrewState
+    state: CrewWidgetState
     line: string
-    // `You` for whoever waits, `Stopped` after an error, the minutes at work otherwise.
+    // `You` for whoever waits, `Stopped` after an error, `Done` once finished, the minutes at work otherwise.
     badge: string
     // The buddy as a picture in the folder the widgets share with the app; empty before it is drawn.
     face: string
@@ -22,14 +26,17 @@ export type CrewWidgetProps = {
     headline: string
     crewLabel: string
     needsYouLabel: string
+    reviewLabel: string
     count: number
     countCaption: string
     asksLine: string
     othersLine: string
+    // The app's icon in the folder the widgets share with the app, for the Live Activity's header; empty before it is copied.
+    logo: string
     members: CrewWidgetMember[]
 }
 
-export const EMPTY_CREW_WIDGET: CrewWidgetProps = { headline: '', crewLabel: '', needsYouLabel: '', count: 0, countCaption: '', asksLine: '', othersLine: '', members: [] }
+export const EMPTY_CREW_WIDGET: CrewWidgetProps = { headline: '', crewLabel: '', needsYouLabel: '', reviewLabel: '', count: 0, countCaption: '', asksLine: '', othersLine: '', logo: '', members: [] }
 
 // The buddy drawn for the widgets, in points. iOS saves it at the screen's scale: 192 px on a 3x iPhone, the
 // largest seen drawn in the Live Activity (RER-221). At 264, 312 and 720 px it shows a grey block instead, so
@@ -37,7 +44,14 @@ export const EMPTY_CREW_WIDGET: CrewWidgetProps = { headline: '', crewLabel: '',
 export const FACE_SIZE = 64
 
 // The size is in the name so that a face saved at another size is drawn again rather than kept.
-export const faceFileName = (agentId: string, state: CrewState) => `buddy-${agentId.replace(/[^\w-]/g, '')}-${state}-${FACE_SIZE}.png`
+export const faceFileName = (agentId: string, state: CrewWidgetState) => `buddy-${agentId.replace(/[^\w-]/g, '')}-${state}-${FACE_SIZE}.png`
+
+export const facePathOf = (facesDirectory: string | null, agentId: string, state: CrewWidgetState) => (facesDirectory ? `${facesDirectory}/${faceFileName(agentId, state)}` : '')
+
+// The app's icon, copied next to the faces once.
+export const LOGO_FILE_NAME = 'rerun-logo-48.png'
+
+export const logoPathOf = (facesDirectory: string | null) => (facesDirectory ? `${facesDirectory}/${LOGO_FILE_NAME}` : '')
 
 // A face saved by an older version of the app, at another size (or with no size in its name, all at 720 px).
 export const isStaleFace = (fileName: string) => /^buddy-.*\.png$/.test(fileName) && !fileName.endsWith(`-${FACE_SIZE}.png`)
@@ -47,6 +61,11 @@ function headlineOf(waiting: number, working: number, t: HomeTranslator): string
     if (waiting) return t('widgets.headline.waiting', { waiting })
     if (working) return t('widgets.headline.working', { working })
     return t('widgets.headline.none')
+}
+
+// The closing line of a Live Activity: who finished and who stopped.
+export function finishedHeadlineOf(done: number, stopped: number, t: HomeTranslator): string {
+    return stopped ? t('widgets.headline.stopped', { done, stopped }) : t('widgets.headline.none')
 }
 
 function badgeOf(member: CrewMember, now: number, t: HomeTranslator): string {
@@ -65,7 +84,7 @@ export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTra
             state: member.state,
             line: member.line,
             badge: badgeOf(member, now, t),
-            face: facesDirectory ? `${facesDirectory}/${faceFileName(member.id, member.state)}` : '',
+            face: facePathOf(facesDirectory, member.id, member.state),
             url: `rerun://chat/${conversationOf.get(member.id)}?to=${encodeURIComponent(member.id)}`,
             since: member.since,
         })
@@ -76,10 +95,12 @@ export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTra
         headline: headlineOf(snapshot.waiting, snapshot.working, t),
         crewLabel: t('widgets.crew'),
         needsYouLabel: t('widgets.needsYou'),
+        reviewLabel: t('widgets.review'),
         count: snapshot.working,
         countCaption: snapshot.working ? t('widgets.atWork') : t('widgets.allDone'),
         asksLine: first?.state === 'waiting' ? t('widgets.asks', { name: first.name }) : (first?.name ?? ''),
         othersLine: others > 0 ? t('widgets.othersAtWork', { count: others }) : '',
+        logo: logoPathOf(facesDirectory),
         members,
     }
 }

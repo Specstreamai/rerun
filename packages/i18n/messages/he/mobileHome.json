@@ -133,7 +133,8 @@
             "both": "{waiting, plural, one {אחד צריך אותך} two {שניים צריכים אותך} other {# צריכים אותך}} · {working} בעבודה",
             "waiting": "{waiting, plural, one {אחד צריך אותך} two {שניים צריכים אותך} other {# צריכים אותך}}",
             "working": "{working} בעבודה",
-            "none": "הכול הושלם"
+            "none": "הכול הושלם",
+            "stopped": "{done, plural, =0 {} one {אחד הסתיים · } two {שניים הסתיימו · } other {# הסתיימו · }}{stopped, plural, one {אחד נעצר} two {שניים נעצרו} other {# נעצרו}}"
         },
         "crew": "צוות",
         "needsYou": "צריך אותך",
@@ -141,6 +142,8 @@
         "allDone": "הכול הושלם",
         "you": "אתה",
         "stopped": "נעצר",
+        "done": "הסתיים",
+        "review": "לבדיקה",
         "minutes": "{count} ד׳",
         "asks": "{name} שואל",
         "othersAtWork": "+{count} בעבודה"

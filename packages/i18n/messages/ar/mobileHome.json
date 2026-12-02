@@ -133,7 +133,8 @@
             "both": "{waiting, plural, zero {لا أحد يحتاجك} one {واحد يحتاجك} two {اثنان يحتاجانك} few {# يحتاجونك} many {# يحتاجونك} other {# يحتاجونك}} · {working} يعملون",
             "waiting": "{waiting, plural, zero {لا أحد يحتاجك} one {واحد يحتاجك} two {اثنان يحتاجانك} few {# يحتاجونك} many {# يحتاجونك} other {# يحتاجونك}}",
             "working": "{working} يعملون",
-            "none": "انتهى كل شيء"
+            "none": "انتهى كل شيء",
+            "stopped": "{done, plural, =0 {} one {واحد انتهى · } two {اثنان انتهيا · } few {# انتهوا · } many {# انتهوا · } other {# انتهوا · }}{stopped, plural, zero {لا أحد متوقف} one {واحد متوقف} two {اثنان متوقفان} few {# متوقفون} many {# متوقفون} other {# متوقفون}}"
         },
         "crew": "الفريق",
         "needsYou": "يحتاجك",
@@ -141,6 +142,8 @@
         "allDone": "انتهى كل شيء",
         "you": "أنت",
         "stopped": "متوقف",
+        "done": "انتهى",
+        "review": "مراجعة",
         "minutes": "{count} د",
         "asks": "{name} يسأل",
         "othersAtWork": "+{count} يعملون"

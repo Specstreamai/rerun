@@ -1,10 +1,44 @@
-import type { CrewWidgetMember, CrewWidgetProps } from './crew-props'
+import { EMPTY_CREW_WIDGET, type CrewWidgetMember, type CrewWidgetProps } from './crew-props'
 import { activityStepOf, endCrewActivity, syncCrewActivity } from './live-activity'
 
-jest.mock('./CrewActivity', () => ({ __esModule: true, default: {} }))
+const mockInstance = { update: jest.fn(async () => {}), end: jest.fn(async () => {}) }
+const mockInstances: (typeof mockInstance)[] = []
+jest.mock('./CrewActivity', () => ({
+    __esModule: true,
+    default: {
+        start: jest.fn(() => {
+            mockInstances.push(mockInstance)
+            return mockInstance
+        }),
+        getInstances: () => mockInstances,
+    },
+}))
+// The roster file, in memory.
+let mockRoster: string | null = null
+jest.mock('expo-widgets', () => ({ widgetsDirectory: 'file:///group/widgets/' }))
+jest.mock('expo-file-system', () => ({
+    File: class {
+        mockPath: string
+        constructor(...parts: string[]) {
+            this.mockPath = parts.join('')
+        }
+        get exists() {
+            return this.mockPath.endsWith('roster.json') ? mockRoster !== null : true
+        }
+        async text() {
+            return mockRoster ?? ''
+        }
+        async write(content: string) {
+            mockRoster = content
+        }
+        delete() {
+            mockRoster = null
+        }
+    },
+}))
 
-const member = (state: CrewWidgetMember['state']): CrewWidgetMember => ({ id: state, name: state, state, line: '', badge: '', face: '', url: 'rerun://', since: null })
-const crew = (...states: CrewWidgetMember['state'][]): CrewWidgetProps => ({ headline: '', crewLabel: '', needsYouLabel: '', count: 0, countCaption: '', asksLine: '', othersLine: '', members: states.map(member) })
+const member = (state: CrewWidgetMember['state'], id: string = state): CrewWidgetMember => ({ id, name: id, state, line: '', badge: '', face: '', url: 'rerun://', since: null })
+const crew = (...states: CrewWidgetMember['state'][]): CrewWidgetProps => ({ ...EMPTY_CREW_WIDGET, members: states.map(state => member(state)) })
 
 describe('activityStepOf', () => {
     it('starts only with the app in the foreground, when someone works or waits', () => {
@@ -16,10 +50,33 @@ describe('activityStepOf', () => {
         expect(activityStepOf(crew('waiting', 'working'), true, false)).toBe('update')
     })
 
-    it('ends once nobody works nor waits, a coworker stopped on an error included', () => {
+    it('ends once nobody works nor waits, a coworker stopped on an error or done included', () => {
         expect(activityStepOf(crew(), true, false)).toBe('end')
         expect(activityStepOf(crew('error'), true, true)).toBe('end')
+        expect(activityStepOf(crew('error', 'done'), true, true)).toBe('end')
         expect(activityStepOf(crew('error'), false, true)).toBe('none')
+    })
+})
+
+describe('the Live Activity on iOS', () => {
+    const { Platform } = jest.requireActual('react-native') as typeof import('react-native')
+    const onIos = Platform.OS === 'ios' ? it : it.skip
+
+    onIos('closes on the crew it showed, rather than an empty banner', async () => {
+        const { AppState } = jest.requireActual('react-native') as typeof import('react-native')
+        Object.defineProperty(AppState, 'currentState', { value: 'active', configurable: true })
+        await syncCrewActivity({ ...EMPTY_CREW_WIDGET, members: [member('working', 'scout'), member('working', 'closer'), member('working', 'writer')] })
+        await syncCrewActivity({ ...EMPTY_CREW_WIDGET, members: [member('waiting', 'closer'), member('working', 'writer')] })
+        await syncCrewActivity({ ...EMPTY_CREW_WIDGET, members: [{ ...member('error', 'writer'), badge: 'Stopped' }] })
+        const [, finale] = mockInstance.end.mock.calls[0] as unknown as [string, CrewWidgetProps]
+        expect(mockInstance.end).toHaveBeenCalledWith('default', expect.anything())
+        expect(finale.headline).toBe('2 done · 1 stopped')
+        expect(finale.members.map(entry => [entry.id, entry.state])).toEqual([
+            ['writer', 'error'],
+            ['closer', 'done'],
+            ['scout', 'done'],
+        ])
+        expect(mockRoster).toBeNull()
     })
 })
 

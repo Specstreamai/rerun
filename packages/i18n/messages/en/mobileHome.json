@@ -133,7 +133,8 @@
             "both": "{waiting, plural, one {# needs you} other {# need you}} · {working} at work",
             "waiting": "{waiting, plural, one {# needs you} other {# need you}}",
             "working": "{working} at work",
-            "none": "All done"
+            "none": "All done",
+            "stopped": "{done, plural, =0 {} other {# done · }}{stopped} stopped"
         },
         "crew": "Crew",
         "needsYou": "Needs you",
@@ -141,6 +142,8 @@
         "allDone": "all done",
         "you": "You",
         "stopped": "Stopped",
+        "done": "Done",
+        "review": "Review",
         "minutes": "{count}m",
         "asks": "{name} asks",
         "othersAtWork": "+{count} at work"

@@ -133,7 +133,8 @@
             "both": "{waiting, plural, one {# vous attend} other {# vous attendent}} · {working} au travail",
             "waiting": "{waiting, plural, one {# vous attend} other {# vous attendent}}",
             "working": "{working} au travail",
-            "none": "Tout est fait"
+            "none": "Tout est fait",
+            "stopped": "{done, plural, =0 {} one {# terminé · } other {# terminés · }}{stopped, plural, one {# arrêté} other {# arrêtés}}"
         },
         "crew": "Équipe",
         "needsYou": "Vous attend",
@@ -141,6 +142,8 @@
         "allDone": "tout est fait",
         "you": "Vous",
         "stopped": "Arrêté",
+        "done": "Terminé",
+        "review": "Voir",
         "minutes": "{count} min",
         "asks": "{name} demande",
         "othersAtWork": "+{count} au travail"

@@ -5,6 +5,7 @@ import { PixelRatio, Platform } from 'react-native'
 import type { HomeCoworker } from '@/components/home/board'
 
 import { faceFileName } from './crew-props'
+import CrewWidget from './CrewWidget'
 import { WidgetSync } from './WidgetSync'
 
 // The largest face seen drawn in the Live Activity of an iPhone (3x); 264 px and more showed as a grey block
@@ -13,15 +14,17 @@ const MAX_FACE_PIXELS = 192
 const SCREEN_SCALE = 3
 
 const mockDrawnAt: number[] = []
+const mockMoods: string[] = []
 const mockToDataURL = jest.fn((done: (base64: string) => void, _options: { width: number; height: number }) => done('iVBOR'))
 jest.mock('@/components/buddy/AgentBuddy', () => ({
-    AgentBuddy: ({ size, svgRef }: { size: number; svgRef: Ref<unknown> }) => {
+    AgentBuddy: ({ size, mood, svgRef }: { size: number; mood: string; svgRef: Ref<unknown> }) => {
         mockDrawnAt.push(size)
+        mockMoods.push(mood)
         jest.requireActual('react').useImperativeHandle(svgRef, () => ({ toDataURL: mockToDataURL }))
         return null
     },
 }))
-jest.mock('./refresh', () => ({ facesDirectory: 'file:///group/widgets' }))
+jest.mock('expo-widgets', () => ({ widgetsDirectory: 'file:///group/widgets/' }))
 jest.mock('./CrewWidget', () => ({ __esModule: true, default: { updateSnapshot: jest.fn() } }))
 jest.mock('./live-activity', () => ({ syncCrewActivity: jest.fn(async () => {}) }))
 const mockDeleted: string[] = []
@@ -36,6 +39,7 @@ jest.mock('expo-file-system', () => {
             this.name = name
         }
         write = jest.fn(async () => {})
+        copy = jest.fn(async () => {})
         delete() {
             mockDeleted.push(this.name)
         }
@@ -67,6 +71,23 @@ describe('WidgetSync', () => {
         const savedAt = Platform.OS === 'android' ? PixelRatio.getPixelSizeForLayoutSize(drawnAt) : drawnAt
         expect(mockToDataURL).toHaveBeenCalledWith(expect.any(Function), { width: savedAt, height: savedAt })
         expect(drawnAt * SCREEN_SCALE).toBeLessThanOrEqual(MAX_FACE_PIXELS)
+    })
+
+    it('sends the crew once its faces are drawn, then draws ahead the resting face the Live Activity closes on', async () => {
+        mockMoods.length = 0
+        mockToDataURL.mockClear()
+        jest.mocked(CrewWidget.updateSnapshot).mockClear()
+        await render(<WidgetSync coworkers={[closer]} />)
+        await act(async () => {
+            jest.advanceTimersByTime(1000)
+        })
+        expect(mockToDataURL).toHaveBeenCalledTimes(1)
+        expect(CrewWidget.updateSnapshot).toHaveBeenCalledTimes(1)
+        await act(async () => {
+            jest.advanceTimersByTime(1000)
+        })
+        expect([...new Set(mockMoods)]).toEqual(['waiting', 'idle'])
+        expect(CrewWidget.updateSnapshot).toHaveBeenCalledTimes(1)
     })
 
     it('deletes the faces an older version saved at another size, and nothing else', async () => {

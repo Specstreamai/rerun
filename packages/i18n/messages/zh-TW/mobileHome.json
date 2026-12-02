@@ -133,7 +133,8 @@
             "both": "{waiting, plural, other {# 位需要您}} · {working} 位工作中",
             "waiting": "{waiting, plural, other {# 位需要您}}",
             "working": "{working} 位工作中",
-            "none": "全部完成"
+            "none": "全部完成",
+            "stopped": "{done, plural, =0 {} other {# 位已完成 · }}{stopped} 位已停止"
         },
         "crew": "團隊",
         "needsYou": "需要您",
@@ -141,6 +142,8 @@
         "allDone": "全部完成",
         "you": "您",
         "stopped": "已停止",
+        "done": "已完成",
+        "review": "查看",
         "minutes": "{count} 分",
         "asks": "{name} 在問",
         "othersAtWork": "另有 {count} 位工作中"

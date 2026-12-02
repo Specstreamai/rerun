@@ -133,7 +133,8 @@
             "both": "{waiting, plural, other {# sizi bekliyor}} · {working} çalışıyor",
             "waiting": "{waiting, plural, other {# sizi bekliyor}}",
             "working": "{working} çalışıyor",
-            "none": "Hepsi tamam"
+            "none": "Hepsi tamam",
+            "stopped": "{done, plural, =0 {} other {# bitti · }}{stopped} durdu"
         },
         "crew": "Ekip",
         "needsYou": "Sizi bekliyor",
@@ -141,6 +142,8 @@
         "allDone": "hepsi tamam",
         "you": "Siz",
         "stopped": "Durdu",
+        "done": "Bitti",
+        "review": "İncele",
         "minutes": "{count} dk",
         "asks": "{name} soruyor",
         "othersAtWork": "+{count} çalışıyor"

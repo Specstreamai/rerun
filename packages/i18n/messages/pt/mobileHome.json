@@ -133,7 +133,8 @@
             "both": "{waiting, plural, one {# precisa de você} other {# precisam de você}} · {working} trabalhando",
             "waiting": "{waiting, plural, one {# precisa de você} other {# precisam de você}}",
             "working": "{working} trabalhando",
-            "none": "Tudo pronto"
+            "none": "Tudo pronto",
+            "stopped": "{done, plural, =0 {} one {# concluído · } other {# concluídos · }}{stopped, plural, one {# parado} other {# parados}}"
         },
         "crew": "Equipe",
         "needsYou": "Precisa de você",
@@ -141,6 +142,8 @@
         "allDone": "tudo pronto",
         "you": "Você",
         "stopped": "Parado",
+        "done": "Concluído",
+        "review": "Revisar",
         "minutes": "{count} min",
         "asks": "{name} pergunta",
         "othersAtWork": "+{count} trabalhando"

@@ -1,7 +1,6 @@
-import type { CrewState } from '@rerun/contracts'
 import { Directory, File } from 'expo-file-system'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { PixelRatio, Platform, View } from 'react-native'
+import { Image, PixelRatio, Platform, View } from 'react-native'
 import type Svg from 'react-native-svg'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
@@ -9,9 +8,9 @@ import type { HomeCoworker } from '@/components/home/board'
 import { translatorFor } from '@/i18n/translator'
 
 import CrewWidget from './CrewWidget'
-import { crewWidgetPropsOf, FACE_SIZE, faceFileName, isStaleFace, type CrewWidgetProps } from './crew-props'
+import { facesDirectory, withDrawnFaces } from './activity-roster'
+import { crewWidgetPropsOf, FACE_SIZE, faceFileName, isStaleFace, LOGO_FILE_NAME, type CrewWidgetMember, type CrewWidgetProps, type CrewWidgetState } from './crew-props'
 import { syncCrewActivity } from './live-activity'
-import { facesDirectory } from './refresh'
 
 // The buddy grows into place when it mounts: drawn before then, the picture would catch it halfway.
 const FACE_SETTLE_MS = 900
@@ -20,15 +19,36 @@ const FACE_SETTLE_MS = 900
 // drawing into them, so it needs the screen's density to stay sharp.
 const FACE_EXPORT_SIZE = Platform.OS === 'android' ? PixelRatio.getPixelSizeForLayoutSize(FACE_SIZE) : FACE_SIZE
 
-type Face = { id: string; state: CrewState; file: File }
+type Face = { id: string; state: CrewWidgetState; file: File }
 
-// A face that could not be saved is not drawn again until the next launch: the widget goes without it.
-function missingFaces(props: CrewWidgetProps, tried: ReadonlySet<string>): Face[] {
+// A coworker that finished rests: the closing state of the Live Activity draws it idle.
+const MOOD_OF = { waiting: 'waiting', error: 'error', working: 'working', done: 'idle' } as const
+
+// The faces still to draw, for the states `statesOf` picks for each coworker. A face that could not be saved is
+// not drawn again until the next launch: the widget goes without it.
+function missingFaces(props: CrewWidgetProps, tried: ReadonlySet<string>, statesOf: (member: CrewWidgetMember) => CrewWidgetState[]): Face[] {
     if (!facesDirectory) return []
-    return props.members.flatMap(member => {
-        const file = new File(facesDirectory, faceFileName(member.id, member.state))
-        return file.exists || tried.has(file.uri) ? [] : [{ id: member.id, state: member.state, file }]
-    })
+    const directory = facesDirectory
+    return props.members.flatMap(member =>
+        statesOf(member).flatMap(state => {
+            const file = new File(directory, faceFileName(member.id, state))
+            return file.exists || tried.has(file.uri) ? [] : [{ id: member.id, state, file }]
+        })
+    )
+}
+
+const WIDGET_LOGO = require('../../assets/images/widget-logo.png') as number
+
+// The app's icon, for the header of the Live Activity: a widget only shows pictures from the folder it shares
+// with the app. Metro serves it over HTTP in development, the app's bundle holds it in a build.
+async function copyLogo(): Promise<void> {
+    if (Platform.OS !== 'ios' || !facesDirectory) return
+    const target = new File(facesDirectory, LOGO_FILE_NAME)
+    if (target.exists) return
+    const uri = Image.resolveAssetSource(WIDGET_LOGO)?.uri
+    if (!uri) return
+    if (/^https?:/.test(uri)) await File.downloadFileAsync(uri, target)
+    else await new File(uri).copy(target)
 }
 
 // Draws one buddy off screen and keeps it as the picture a widget shows. A widget cannot draw the
@@ -48,7 +68,7 @@ function FacePicture({ face, onDone }: { face: Face; onDone: (uri: string) => vo
         }, FACE_SETTLE_MS)
         return () => clearTimeout(timer)
     }, [face, onDone])
-    return <AgentBuddy agentId={face.id} mood={face.state} size={FACE_SIZE} animated={false} svgRef={svg} />
+    return <AgentBuddy agentId={face.id} mood={MOOD_OF[face.state]} size={FACE_SIZE} animated={false} svgRef={svg} />
 }
 
 function deleteStaleFaces() {
@@ -67,20 +87,33 @@ function deleteStaleFaces() {
 export function WidgetSync({ coworkers }: { coworkers: HomeCoworker[] }) {
     const props = useMemo(() => crewWidgetPropsOf(coworkers, translatorFor('mobileHome'), facesDirectory), [coworkers])
     const [tried, setTried] = useState<ReadonlySet<string>>(() => new Set())
-    const next = useMemo(() => missingFaces(props, tried)[0] ?? null, [props, tried])
+    // The faces of each coworker's state first, sent as soon as they are drawn; then the resting face the Live
+    // Activity closes on, drawn ahead because it can end from a push in the background, where nothing draws.
+    const current = useMemo(() => missingFaces(props, tried, member => [member.state]), [props, tried])
+    const closing = useMemo(() => missingFaces(props, tried, member => (member.state === 'done' ? [] : ['done'])), [props, tried])
+    const next = current[0] ?? closing[0] ?? null
+    const facesReady = current.length === 0
     const pushed = useRef('')
     const drawn = useCallback((uri: string) => setTried(current => new Set(current).add(uri)), [])
+    const [logoTried, setLogoTried] = useState(false)
 
     useEffect(deleteStaleFaces, [])
 
     useEffect(() => {
-        if (next) return
-        const serialized = JSON.stringify(props)
+        copyLogo()
+            .catch(error => console.warn('[widgets] the logo was not copied', error))
+            .finally(() => setLogoTried(true))
+    }, [])
+
+    useEffect(() => {
+        if (!facesReady || !logoTried) return
+        const ready = withDrawnFaces(props)
+        const serialized = JSON.stringify(ready)
         if (serialized === pushed.current) return
         pushed.current = serialized
-        CrewWidget.updateSnapshot(props)
-        void syncCrewActivity(props)
-    }, [next, props])
+        CrewWidget.updateSnapshot(ready)
+        void syncCrewActivity(ready)
+    }, [facesReady, logoTried, props])
 
     if (!next) return null
     return (
