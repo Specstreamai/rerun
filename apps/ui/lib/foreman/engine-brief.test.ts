@@ -4,7 +4,7 @@ import { z } from 'zod'
 
 vi.mock('server-only', () => ({}))
 
-import { accountToolNameOf, foremanCheckinBrief, foremanEngineBrief, FOREMAN_ENGINE_HUB_TOOL_NAMES } from './engine-brief'
+import { accountToolNameOf, foremanCheckinBrief, foremanEngineBrief, FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ON_DEMAND_GROUPS } from './engine-brief'
 import { FOREMAN_VAULT_TOOL_NAMES } from './tool-defs'
 import type { ForemanState } from './phase'
 
@@ -32,6 +32,35 @@ describe('foremanEngineBrief', () => {
     it('is a brief the engine accepts', () => {
         expect(() => foremanBriefSchema.parse(brief)).not.toThrow()
         expect(() => foremanBriefSchema.parse(foremanEngineBrief(state, { vault: true }))).not.toThrow()
+    })
+
+    describe('the tools on demand', () => {
+        const withVault = foremanEngineBrief(state, { vault: true })
+        const onDemand = (withVault.toolsOnDemand ?? []).flatMap(group => group.tools)
+
+        it('names whole groups of hub tools the brief carries, never a board gesture', () => {
+            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'vault'])
+            const kinds = new Map(withVault.tools.map(tool => [tool.name, tool.kind]))
+            for (const name of onDemand) expect(kinds.get(name), name).toBe('hub')
+            expect(new Set(onDemand).size).toBe(onDemand.length)
+            for (const group of FOREMAN_ON_DEMAND_GROUPS) expect(withVault.toolsOnDemand?.find(sent => sent.name === group.name)?.tools, group.name).toEqual(group.tools)
+        })
+
+        it('keeps in the list what most conversations use', () => {
+            const sent = withVault.tools.map(tool => tool.name).filter(name => !onDemand.includes(name))
+            expect(sent).toEqual(expect.arrayContaining(['list_agents', 'create_agent', 'update_agent', 'send_message', 'list_runs', 'list_skills', 'coworker_db_query', 'create_boxes', 'search_docs', 'install_template', 'answer_card', 'open_vault', 'focus_agent']))
+        })
+
+        // With the engine's own families on demand, the list a Chief of Staff is sent stays under the
+        // 128 tools a chat completions provider takes (RER-616).
+        it('leaves fewer than fifty of its tools in the list', () => {
+            expect(withVault.tools.length - onDemand.length).toBeLessThan(50)
+        })
+
+        it('has no vault group for a box without the Vault, and none in a check-in', () => {
+            expect(brief.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares'])
+            expect(foremanCheckinBrief(state, 'pulse', { vault: true }).toolsOnDemand).toBeUndefined()
+        })
     })
 
     // A box that has not been updated refuses every message past 64 tools.

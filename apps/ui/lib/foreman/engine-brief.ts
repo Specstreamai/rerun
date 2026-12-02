@@ -1,4 +1,4 @@
-import { isWhiteLabel, type Brand, type CheckinReason, type ForemanBrief, type ForemanToolSpec } from '@rerun/contracts'
+import { isWhiteLabel, type Brand, type CheckinReason, type ForemanBrief, type ForemanToolGroup, type ForemanToolSpec } from '@rerun/contracts'
 
 import { brandTools } from '@/lib/brand/text'
 
@@ -94,6 +94,47 @@ export const FOREMAN_READ_TOOL_NAMES: ReadonlySet<string> = new Set([
     'list_vault',
 ])
 
+// The hub tools the engine does not send on every step: the Chief of Staff finds them with tool_search
+// and runs them with tool_call. Two kinds of group go here, each one whole:
+// - the twin of an engine family that is itself on demand (its own schedule_, trigger_ and app catalog
+//   tools): left in the list beside a twin the model cannot see, the hub tool gets used in its place,
+//   on the wrong coworker;
+// - a group few conversations need (a month of calls, RER-616: under one run in ten).
+// A board gesture is never here: it only works called right away.
+export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
+    {
+        name: 'coworker_schedules',
+        description: 'The scheduled tasks of any coworker of the workspace, named by its id: list them, create or change one, run one now, delete one. Your own scheduled tasks are the schedule_ tools.',
+        tools: ['list_schedules', 'upsert_schedule', 'run_schedule_now', 'delete_schedule'],
+    },
+    {
+        name: 'coworker_triggers',
+        description: 'The webhook triggers of any coworker of the workspace, named by its id: list them, create or change one, test one, give one a new token, delete one. Your own triggers are the trigger_ tools.',
+        tools: ['list_triggers', 'upsert_trigger', 'test_trigger', 'rotate_trigger_token', 'delete_trigger'],
+    },
+    {
+        name: 'coworker_apps',
+        description: 'The apps of a coworker: search the catalog, list what a coworker has, attach an app to it or detach one. Your own apps are the rerun_hub_service_ tools.',
+        tools: ['search_connectors', 'list_connectors', 'list_agent_connectors', 'attach_connector', 'detach_connector'],
+    },
+    {
+        name: 'shares',
+        description: 'Share a coworker as a template other workspaces install: check what a share would carry, create it, list the shares, revoke one.',
+        tools: ['plan_agent_share', 'create_agent_share', 'list_agent_shares', 'revoke_agent_share'],
+    },
+    {
+        name: 'vault',
+        description: 'The Vault of the workspace, where the apps, keys and MCP servers of the coworkers are kept: list its entries, add one, attach one to a coworker or detach it, share, rename or delete one.',
+        tools: ['list_vault', 'add_vault_entry', 'attach_vault_entry', 'detach_vault_entry', 'share_vault_entry', 'rename_vault_entry', 'delete_vault_entry'],
+    },
+]
+
+// Only the tools this brief carries, and no group left empty: a box without the Vault has no vault group.
+function toolsOnDemand(tools: ForemanToolSpec[]): ForemanToolGroup[] {
+    const held = new Set(tools.filter(tool => tool.kind === 'hub').map(tool => tool.name))
+    return FOREMAN_ON_DEMAND_GROUPS.map(group => ({ ...group, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
+}
+
 // Under the brand of the workspace, whose clients have no bill to open when it is an organization's.
 function spec(declared: ForemanToolDef, kind: ForemanToolSpec['kind'], brand: Brand): ForemanToolSpec {
     const [def] = brandTools([isWhiteLabel(brand) ? withoutBillingPanel(declared) : declared], brand)
@@ -113,8 +154,6 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
 
 export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean } & ForemanBoxFeatures = {}): ForemanBrief {
     const brand = brandOf(state)
-    return {
-        instructions: foremanEngineInstructions(state, options),
-        tools: [...hubToolDefs(options).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))],
-    }
+    const tools = [...hubToolDefs(options).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))]
+    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools) }
 }
