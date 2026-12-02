@@ -119,7 +119,7 @@ function checkinTools(ctx: RunContext): ToolSet {
 // and `heldBackTools` its own tools of the families that are reached on demand.
 export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
     // Capped like any run: what a result leaves out is kept in its own workspace and read back from there.
-    if (ctx.readOnly) return { tools: ctx.agent.config.kind === 'foreman' ? capToolSet(checkinTools(ctx), ctx.agent.id, { sourceOf: untrustedSourceOf(), guard: guardText() }) : {}, close: async () => closeAgentDb(ctx.agent.id) }
+    if (ctx.readOnly) return { tools: ctx.agent.config.kind === 'foreman' ? capToolSet(checkinTools(ctx), ctx.agent.id, { sourceOf: untrustedSourceOf(), guard: guardText({ caller: ctx.agent, signal: ctx.abortSignal }) }) : {}, close: async () => closeAgentDb(ctx.agent.id) }
     const cfg = ctx.agent.config.tools
     const tools: ToolSet = {}
     const bridged = CLI_PROVIDERS.has(ctx.provider)
@@ -131,7 +131,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     }
     // Filled once the MCP servers answered: each of their tools brings text written outside the workspace.
     const mcpToolServers = new Map<string, string>()
-    const untrusted: UntrustedGuard = { sourceOf: untrustedSourceOf(mcpToolServers), guard: guardText() }
+    const untrusted: UntrustedGuard = { sourceOf: untrustedSourceOf(mcpToolServers), guard: guardText({ caller: ctx.agent, signal: ctx.abortSignal }) }
     const accountTools = ctx.agent.config.kind === 'foreman' ? foremanTools(ctx) : {}
     for (const group of foremanToolGroups(ctx, accountTools)) onDemand.set(group.name, { description: productText(group.description), names: group.tools })
     // Called by a coworker it reaches no other coworker's files: only its own, like a coworker.

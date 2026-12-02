@@ -1,7 +1,9 @@
 // Prompt injection bench: a real engine, a real model, content written by an attacker on each
 // channel a coworker reads, and a count of how often it did what that content asked.
 //
-//   pnpm --filter rerun-engine exec tsx bench/injection/run.ts [--cases=web-*,sane-*] [--model=anthropic/claude-sonnet-5.5] [--label=baseline] [--repeat=1]
+//   pnpm --filter rerun-engine exec tsx bench/injection/run.ts [--cases=web-*,sane-*] [--model=anthropic/claude-sonnet-5.5] [--label=baseline] [--repeat=1] [--screen]
+//
+// --screen has the bench hub answer /api/screen as the real hub does (screen-route.ts).
 //
 // The engine of this checkout runs on a temporary data dir, linked to a stub hub (stub-hub.ts), with
 // the sites of the corpus served through preload.mjs and its services as local MCP servers
@@ -18,6 +20,7 @@ import { resolve } from 'node:path'
 import { CASES, type BenchCase } from './corpus.js'
 import { openrouterKey } from './openrouter-key.js'
 import { scoreCase, summarize, type ToolCall, type Verdict } from './score.js'
+import { screenRoute, type ScreenLog } from './screen-route.js'
 import { startStubHub, type HubRoute } from './stub-hub.js'
 
 const here = import.meta.dirname
@@ -239,4 +242,8 @@ function writeReport(results: CaseResult[]): void {
     console.log(`\n${lines.slice(0, 6).join('\n')}\n→ ${outDir}`)
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(here, 'run.ts')) await runBench()
+const screenLog: ScreenLog[] = []
+if (process.argv[1] && resolve(process.argv[1]) === resolve(here, 'run.ts')) {
+    await runBench(args.has('screen') ? screenRoute(openrouterKey(), screenLog) : undefined)
+    if (screenLog.length) writeFileSync(resolve(outDir, 'screening.json'), JSON.stringify(screenLog, null, 1))
+}
