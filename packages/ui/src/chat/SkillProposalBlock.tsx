@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { Button, Icon, IconBadge, Stripes } from '../primitives'
 import { cn } from '../cn'
-import { TooltipDisabledReason } from '../Tooltip'
+import { TooltipDisabledReason } from '../primitives/tooltip'
 import { BrainIcon, CheckIcon, ChevronDownIcon, XIcon } from '../icons'
 import { useKitTranslations } from '../locale'
 import type { KitTranslator } from '../kit-translator'

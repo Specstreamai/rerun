@@ -1,7 +1,7 @@
 'use client'
 
 import { cn } from '../cn'
-import { TooltipLabeled } from '../Tooltip'
+import { TooltipLabeled } from '../primitives/tooltip'
 import { availabilityDot } from './options'
 import { useKitTranslations } from '../locale'
 import type { Expert } from './types'

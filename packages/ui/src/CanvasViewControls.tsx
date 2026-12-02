@@ -1,7 +1,7 @@
 'use client'
 
 import { ChromeBar, ChromeButton, ChromeDivider } from './chrome/ChromeSurface'
-import { TooltipLabeled } from './Tooltip'
+import { TooltipLabeled } from './primitives/tooltip'
 import { cn } from './cn'
 import { FocusCenterIcon, MinusIcon, PlusIcon } from './icons'
 import { useKitTranslations } from './locale'

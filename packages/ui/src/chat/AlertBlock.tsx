@@ -3,7 +3,7 @@
 import { Button, Icon, ScrollFade, Stripes } from '../primitives'
 import { cn } from '../cn'
 import { BellIcon } from '../icons'
-import { TooltipLabeled } from '../Tooltip'
+import { TooltipLabeled } from '../primitives/tooltip'
 import { fullDateTime, shortRelativeTime } from '../time'
 import { useKitTranslations, useUiLocale } from '../locale'
 import type { ReactNode } from 'react'

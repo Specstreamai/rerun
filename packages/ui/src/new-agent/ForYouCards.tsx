@@ -7,7 +7,7 @@ import { useKitTranslations } from '../locale'
 import { RefreshCwIcon } from '../icons'
 import { AgentBuddy } from '../iso-grid/components/buddy/AgentBuddy'
 import { Button } from '../primitives/button'
-import { TooltipLabeled } from '../Tooltip'
+import { TooltipLabeled } from '../primitives/tooltip'
 
 import { AppCoin, appCoins } from './coins'
 import type { AgentSuggestion, CatalogEntry, ConnectorCatalog } from './types'

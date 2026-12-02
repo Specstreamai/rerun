@@ -2,7 +2,7 @@
 
 import type { ComponentProps, ComponentType, ReactNode, SVGProps } from 'react'
 import { BorderBeam } from '../BorderBeam'
-import { TooltipDisabledReason } from '../Tooltip'
+import { TooltipDisabledReason } from '../primitives/tooltip'
 import { cn } from '../cn'
 
 /** `--chrome-size` in px, for the few places that animate to it in JS. */

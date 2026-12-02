@@ -6,7 +6,7 @@ import type { TableCard } from '@rerun/contracts'
 import { cn } from '../../cn'
 import { DatabaseIcon } from '../../icons'
 import { Badge, Button } from '../../primitives'
-import { TooltipDisabledReason } from '../../Tooltip'
+import { TooltipDisabledReason } from '../../primitives/tooltip'
 import { useKitTranslations } from '../../locale'
 
 export type TableCardFrameProps = {
