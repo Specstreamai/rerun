@@ -7,6 +7,7 @@ import { agentConnections, connectionScope, countUsage, pickConnection, updateCo
 import { listedTools, readDirectory, resolveRunTool, takeAccount } from '@/lib/apps/directory'
 import { runAction } from '@/lib/apps/linkup/client'
 import { linkupToolFailure } from '@/lib/apps/linkup/tool-failure'
+import { slackToolFailure } from '@/lib/apps/slack/tool-failure'
 import { appDefinition } from '@/lib/apps/registry'
 import { AppToolRefusal, missingRequired, toolParams } from '@/lib/apps/tools'
 import { isAppSlug } from '@/lib/apps/types'
@@ -120,10 +121,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         const accountId = connection.provider_account_id
         const result = tool.run
             ? await tool.run({ slug, accountId, connectionId: connection.id, engineAgentId, engine: () => getWorkspaceConnection(engine.workspaceId) }, linkupParams)
-            : await runAction(accountId, tool.category, tool.action, linkupParams)
+            : tool.category
+              ? await runAction(accountId, tool.category, tool.action, linkupParams)
+              : null
         return toolResult(id, result, notes)
     } catch (err) {
         if (err instanceof AppToolRefusal) return toolError(id, err.message)
-        return toolError(id, await linkupToolFailure(supabase, err, { slug, toolName: tool.name, connection }))
+        const failure = app.provider === 'linkup' ? await linkupToolFailure(supabase, err, { slug, toolName: tool.name, connection }) : await slackToolFailure(supabase, err, { toolName: tool.name, connection })
+        return toolError(id, failure)
     }
 }

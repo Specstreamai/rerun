@@ -28,14 +28,14 @@ export class AppToolRefusal extends Error {
 // every run.
 export type AppScope = { summary: string; requires?: string }
 
+type AppToolRun = (context: AppToolContext, params: Record<string, unknown>) => Promise<unknown>
+
 export type AppTool<Q extends string = string, S extends string = string> = {
     name: string
     // Without a scope the tool is loaded on every run; with one it is read from the directory.
     scope?: S
     description: string
     inputSchema: JsonSchema
-    category: LinkupCategory
-    action: string
     quota?: { action: Q; amount?: (args: Record<string, unknown>) => number }
     // A second limit the call may count against, which only the account itself can tell: a first
     // message to a WhatsApp number is a new conversation, a reply is not.
@@ -43,9 +43,12 @@ export type AppTool<Q extends string = string, S extends string = string> = {
     // Defaults and caps applied after the agent's arguments, so an agent cannot ask for a page of
     // a thousand profiles in one call.
     clamp?: Record<string, { default: number; max: number }>
-    // A tool that is more than one Linkup action, run by the hub in place of `action`.
-    run?: (context: AppToolContext, params: Record<string, unknown>) => Promise<unknown>
-}
+} & (
+    // One Linkup action, or a tool that is more than one, run by the hub in place of `action`.
+    | { category: LinkupCategory; action: string; run?: AppToolRun }
+    // A tool the hub runs on its own, against a provider other than Linkup.
+    | { category?: undefined; action?: undefined; run: AppToolRun }
+)
 
 // Keeps the declared parameters only, and holds counts inside their caps.
 export function toolParams(tool: AppTool, args: Record<string, unknown>): Record<string, unknown> {
