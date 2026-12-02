@@ -57,6 +57,16 @@ describe('the whole catalog', () => {
         expect(lovable?.authMethods[0].inputs[0].help).toMatch(/Business or Enterprise.*owner or admin.*cannot create a project/)
     })
 
+    // Intuit's own MCP server answers 403 to every client but its partners, Claude's connector among them.
+    it("connects QuickBooks through Composio, never through Intuit's closed MCP server", () => {
+        const quickbooks = catalog.find(manifest => manifest.slug === 'intuit')
+        expect(quickbooks?.authMethods).toMatchObject([{ kind: 'composio', composio: { toolkit: 'quickbooks' }, mcpServers: [{ url: '${RERUN_HUB_BASE_URL}/api/mcp/composio/intuit' }] }])
+        expect(JSON.stringify(catalog)).not.toContain('ai-inc.quickbooks.intuit.com')
+        const allowedTools = quickbooks?.authMethods[0].composio?.allowedTools ?? []
+        const namedTools = quickbooks?.skills.flatMap(skill => skill.body.match(/QUICKBOOKS_[A-Z_]+/g) ?? []) ?? []
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     const compiled = catalog.filter(usesInstances).flatMap(manifest => manifest.authMethods.map(method => ({ slug: manifest.slug, methodId: method.id, manifest })))
 
     it.each(compiled)('keeps two accounts of $slug ($methodId) apart', ({ manifest, methodId }) => {
