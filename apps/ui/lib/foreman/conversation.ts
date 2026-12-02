@@ -51,10 +51,11 @@ async function ownedBy(ctx: WorkspaceContext): Promise<{ agent_id: string; owner
     return { agent_id: await ensureForemanAgentRow(createServiceRoleClient(), ctx.workspace.id), owner_user_id: ctx.userId }
 }
 
-// The builds of the app from before 03/12/2026 listen to `foreman_conversations` to know when to read
-// the list again: every write to a conversation of the Chief of Staff touches its row there, under the
-// same id. Only what that signal needs is written, never a title nor a line of the conversation, which
-// they read from the hub. Never thrown: the conversation lives in `sessions`.
+// The builds of the app published before the one that listens to `sessions` listen to
+// `foreman_conversations` to know when to read the list again: every write to a conversation of the
+// Chief of Staff touches its row there, under the same id. Only what that signal needs is written,
+// never a title nor a line of the conversation, which they read from the hub. Never thrown: the
+// conversation lives in `sessions`.
 export async function copyToShippedForemanRow(sessionId: string): Promise<void> {
     const supabase = createServiceRoleClient()
     try {

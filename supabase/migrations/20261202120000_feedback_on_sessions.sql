@@ -1,7 +1,9 @@
 -- A vote and a feature request keep what points at the conversation, never a copy of it: the
 -- transcript is read on the workspace's engine when the team opens one. Those of the Chief of Staff
 -- were keyed on its copy in foreman_conversations; its conversations are `sessions` rows under the
--- same ids since 23/11/2026, so they move onto `session_id` and its agent row. Re-runnable.
+-- same ids since 23/11/2026, so they move onto `session_id` and its agent row.
+-- Applied once the hub that no longer writes these columns is live: the one before it sends them
+-- with every vote and every request.
 update public.message_feedback f
 set session_id = s.id, agent_id = s.agent_id
 from public.sessions s

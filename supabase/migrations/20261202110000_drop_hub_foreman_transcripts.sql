@@ -1,7 +1,8 @@
 -- The onboarding chat of the hub is gone, and with it the only conversations the hub ever kept
 -- whole: every transcript of the Chief of Staff lives on the workspace's engine. Its rows go, with
 -- the column that held their messages, and the table only holds the copies of engine conversations
--- the app builds from before 23/11/2026 still listen to. Re-runnable.
+-- that the app builds published before the one that listens to `sessions` still follow. Re-runnable.
+-- Applied once the hub without that chat is live: the one before it still writes these rows.
 delete from public.foreman_conversations where backend = 'hub';
 
 alter table public.foreman_conversations drop column if exists messages;

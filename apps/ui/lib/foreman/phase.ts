@@ -5,11 +5,11 @@ import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import type { ForemanAgentRow, ForemanSpaceRow } from './board-map'
 import type { GettingStartedProgress } from '@/lib/onboarding/getting-started'
 
-// Where the workspace stands, and therefore which foreman it talks to. A first arrival is walked by
-// the hub from "who are you" to a built team; after that, `companion`, the hub is done and the
-// foreman is the one on the workspace's engine (surface.ts). The phase decides both the instructions
-// the hub reads and the tools it is handed, so the model cannot skip a step by deciding to: the tools
-// of the next one are simply not there.
+// Where the workspace stands, and therefore whether it has a Chief of Staff to talk to. A workspace
+// that runs is a `companion`: its Chief of Staff is the one on its engine (surface.ts). Any other
+// phase is a workspace that still owes its onboarding, which the welcome page walks, not a chat: the
+// phase follows the rule that sends an admin there (`needsOnboarding`, lib/onboarding/step.ts), so no
+// workspace is left with neither the page nor a Chief of Staff.
 //
 // Nothing here is a stored state machine. The phase is derived from what the workspace already has,
 // so a user who closes the tab for three days, or finishes a step in another surface, comes back
@@ -62,11 +62,6 @@ export type ForemanProfile = {
     plan?: ForemanPlan
     planAt?: string
     firstRunAt?: string
-    // They came in on a link and what it carries was installed before anyone asked who they are.
-    // Written with the plan, and what sends them to the welcome card once the build is done instead
-    // of before it. Its own mark rather than "built with no profile": rows from before it hold that
-    // too, and those are companions.
-    installedFirst?: boolean
     // Where the trial was started. The app starts every trial without a card, whatever the arm of the
     // trial test, so the test's table leaves those workspaces out.
     trialStartedIn?: ForemanClient
@@ -90,7 +85,7 @@ export type PhaseInput = {
     trialing?: boolean
     agentCount: number
     // No machine for this workspace and none left in the pool. Only ever true for a real account
-    // that has not got past the funnel, and only read by the loader that asked the pool.
+    // that still owes its onboarding, and only read by the loader that asked the pool.
     waitlisted?: boolean
     // The hub has a key to run the onboarding on. A self-hosted install without one skips it: its
     // foreman runs on the engine, on whatever AI the user connects there.
@@ -100,41 +95,14 @@ export type PhaseInput = {
 export function foremanPhase({ foreman, onboardingCompletedAt, entitled, trialing = false, agentCount, waitlisted = false, hubForeman = true }: PhaseInput): ForemanPhase {
     if (!hubForeman) return 'companion'
 
-    // Being in the funnel is a workspace fact: discovery happened, or a team was agreed. Reading the
-    // plan here and not just the profile is what keeps a conversation that never got a profile
-    // written inside the funnel past its own checkout: `entitled` flips true there, and the funnel
-    // would otherwise end one step before the build it exists for.
-    const inFunnel = !!foreman.profileAt || !!foreman.plan
+    // A workspace that runs never owes an onboarding: its team was built once (`firstRunAt`, kept so
+    // that deleting the last coworker does not send its owner back), it was onboarded, it holds
+    // coworkers, or it pays. On a self-hosted install every workspace is entitled from its first
+    // minute, which says nothing of whether it is running, and neither does a trial.
+    if (foreman.firstRunAt || onboardingCompletedAt || agentCount > 0 || (RERUN_CLOUD && entitled && !trialing)) return 'companion'
 
-    // Entering the funnel is the one decision that cannot be undone by deriving it again later, so
-    // it is refused to any workspace that is already running: a paying account, one that holds
-    // agents, or one that went through the old survey is talking to a companion, not a guide. On a
-    // self-hosted install every workspace is entitled from its first minute, which says nothing of
-    // whether it is running, and neither does a trial started from a paywall the Foreman never showed.
-    if (!inFunnel && ((RERUN_CLOUD && entitled && !trialing) || agentCount > 0 || onboardingCompletedAt)) return 'companion'
-
-    // What a ready-made arrival still owes once its coworker is on the board: the welcome card it
-    // was let past on the way in.
-    const owesProfile = !!foreman.installedFirst && !foreman.profileAt
-
-    // Once the team is built the funnel is over for good. Without this the owner who deletes their
-    // last agent would be walked through the build phase again.
-    if (foreman.firstRunAt) return owesProfile ? 'discover' : 'companion'
-
-    // The pool is empty: whatever step they stand on, nothing past this point is worth a token
-    // until a machine can be claimed. Before `discover` on purpose, so a brand-new account is
-    // stopped before the welcome card, not after the interview.
-    if (waitlisted) return 'waitlist'
-
-    // A first arrival starts on the welcome page, which gets to know them.
-    if (!inFunnel) return 'discover'
-
-    // No interview: the welcome card settled their industry, and the plan is its starter pack, picked
-    // off the cards rather than asked about (scripted.ts).
-    if (!foreman.plan) return 'plan'
-    if (!entitled) return 'trial'
-    if (agentCount === 0) return 'build'
-    return owesProfile ? 'discover' : 'companion'
+    // The pool is empty: nothing is worth starting until a machine can be claimed.
+    return waitlisted ? 'waitlist' : 'discover'
 }
 
 // The iOS and Android apps sell nothing: what the foreman says there leaves out every price and payment.

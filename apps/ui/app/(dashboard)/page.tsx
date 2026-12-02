@@ -80,9 +80,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
             initialWorkspaceId = workspaceId
 
             // The admin of a workspace that never went through the onboarding goes through it first,
-            // on the welcome page. The workspace this tab opens, which a tab pinned elsewhere or a
-            // link naming another one makes different from `users.workspace_id`: checking only the
-            // latter let those tabs onto the board with no onboarding at all.
+            // on the welcome page. This render only knows the workspace `users.workspace_id` names (or
+            // the one the host opens): a tab pinned on another one, or a link naming it, is sent there
+            // by the column once the board is up (`goToWelcome`, from GET /api/chat/foreman/state).
             const [ctx, { data: spaces }] = await Promise.all([
                 requireWorkspaceContext().catch(() => null),
                 selectMany(supabase, 'spaces', ['id', 'workspace_id', 'name', 'col_start', 'row_start', 'col_end', 'row_end', 'created_at'] as const, { workspace_id: workspaceId }),
