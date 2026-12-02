@@ -9,6 +9,8 @@ import { ChipPage, type ChatTab } from '@/components/chat/ChatHeader'
 import { Composer } from '@/components/chat/Composer'
 import { ConversationSkeleton } from '@/components/chat/ConversationSkeleton'
 import { ModelChip, RoundButton } from '@/components/chat/ComposerControls'
+import { GlassCheck } from '@/components/ui/GlassCheck'
+import { confirmModelChange } from '@/data/model-confirmation'
 import { RunStatus } from '@/components/chat/RunStatus'
 import type { VoiceMessageError, VoiceSender } from '@/components/chat/useVoiceMessage'
 import { VoiceUserMessage } from '@/components/chat/VoiceUserMessage'
@@ -300,6 +302,13 @@ function Pieces({ scheme }: { scheme: ColorScheme }) {
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.lg }}>
                     <ModelChip model={findModel('claude-opus-5-5')} onPress={noop} />
+                </View>
+                {/* RER-624: tap the chip to replay the confirmation of a saved model. */}
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg }}>
+                    <ModelChip model={findModel('claude-opus-5-5')} onPress={() => confirmModelChange('lab-model')} confirmation={{ agentId: 'lab-model', name: 'Ava' }} />
+                    {[15, 24, 48].map(size => (
+                        <GlassCheck key={size} size={size} />
+                    ))}
                 </View>
             </View>
         </ThemeScope>

@@ -48,7 +48,8 @@
         },
         "people": "團隊成員",
         "coworkersAndPeople": "同事與團隊成員",
-        "cantSee": "無法查看 {box}"
+        "cantSee": "無法查看 {box}",
+        "defaultFor": "{name} 的預設模型"
     },
     "desktop": {
         "connecting": "正在連線到螢幕…",

@@ -48,7 +48,8 @@
         },
         "people": "Kişiler",
         "coworkersAndPeople": "Coworker'lar ve kişiler",
-        "cantSee": "Erişimi yok: {box}"
+        "cantSee": "Erişimi yok: {box}",
+        "defaultFor": "{name} için varsayılan"
     },
     "desktop": {
         "connecting": "Ekrana bağlanılıyor…",

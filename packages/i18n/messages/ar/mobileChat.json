@@ -48,7 +48,8 @@
         },
         "people": "أعضاء الفريق",
         "coworkersAndPeople": "الزملاء وأعضاء الفريق",
-        "cantSee": "لا يرى {box}"
+        "cantSee": "لا يرى {box}",
+        "defaultFor": "افتراضي لـ {name}"
     },
     "desktop": {
         "connecting": "جارٍ الاتصال بالشاشة…",

@@ -48,7 +48,8 @@
         },
         "people": "팀원",
         "coworkersAndPeople": "동료와 팀원",
-        "cantSee": "{box} 볼 수 없음"
+        "cantSee": "{box} 볼 수 없음",
+        "defaultFor": "{name}의 기본 모델"
     },
     "desktop": {
         "connecting": "화면에 연결하는 중…",

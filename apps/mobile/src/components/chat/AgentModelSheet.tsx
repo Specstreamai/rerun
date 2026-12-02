@@ -16,6 +16,7 @@ import { Icon } from '@/components/ui/Icon'
 import { ModelRow } from '@/components/ui/ModelRow'
 import { MenuSection, MenuToggle, NativeMenu } from '@/components/ui/NativeMenu'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
+import { confirmModelChange } from '@/data/model-confirmation'
 import { useCoworkerAccess } from '@/data/useCoworkerAccess'
 import { track } from '@/lib/analytics'
 import * as Haptics from '@/lib/haptics'
@@ -76,7 +77,14 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
     const pick = async (choice: SetAgentModelInput) => {
         if (!caller || lock.locked) return
         Haptics.selectionAsync()
-        await setAgentModel(caller, agentId, choice).catch(() => setFailed(true))
+        // A refused save keeps the sheet open on its notice: the chat would read the old model as if
+        // nothing had been asked.
+        const saved = await setAgentModel(caller, agentId, choice).then(
+            () => true,
+            () => false
+        )
+        if (!saved) return setFailed(true)
+        confirmModelChange(agentId)
         router.back()
     }
 

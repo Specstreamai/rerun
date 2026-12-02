@@ -48,7 +48,8 @@
         },
         "people": "אנשי צוות",
         "coworkersAndPeople": "עמיתים ואנשי צוות",
-        "cantSee": "ללא גישה: {box}"
+        "cantSee": "ללא גישה: {box}",
+        "defaultFor": "ברירת מחדל עבור {name}"
     },
     "desktop": {
         "connecting": "מתחבר למסך…",

@@ -1,8 +1,11 @@
 import type { AgentModels } from '@rerun/contracts'
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native'
+import { router } from 'expo-router'
 import type { ReactNode } from 'react'
+import { Text } from 'react-native'
 
 import type { CoworkerAccess } from '@/auth/access'
+import { useModelConfirmation } from '@/data/model-confirmation'
 
 import { AgentModelSheet } from './AgentModelSheet'
 
@@ -110,5 +113,44 @@ describe('the reasoning effort of the model sheet', () => {
         await open(null)
         expect(screen.getByTestId(`model-effort-${CLAUDE}-claude-opus-5-5`).props.accessibilityState).toEqual({ disabled: true })
         expect(screen.queryByText('High')).toBeNull()
+    })
+})
+
+// RER-624: a saved pick tells the chat it goes back to, which says "Default for" the coworker; a refused
+// one keeps the sheet open on its notice.
+describe('the model sheet once a model is picked', () => {
+    beforeEach(() => {
+        mocks.fetchAgentModels.mockReset()
+        mocks.setAgentModel.mockReset().mockResolvedValue(undefined)
+        mocks.access = { access: 'manage', known: true }
+        jest.mocked(router.back).mockClear()
+    })
+
+    it('closes and has the chat confirm once the hub saved it', async () => {
+        function Chat() {
+            return <Text testID="chat">{String(useModelConfirmation('scout', 'composer', 'Default for Scout').shown)}</Text>
+        }
+        mocks.fetchAgentModels.mockResolvedValue(models(null))
+        // One tree: a second render would take the chat off screen.
+        await render(
+            <>
+                <Chat />
+                <AgentModelSheet agentId="scout" />
+            </>
+        )
+        await act(async () => {})
+        await fireEvent.press(screen.getByTestId(`model-${CLAUDE}-claude-opus-5-5`))
+        await act(async () => {})
+        expect(router.back).toHaveBeenCalledTimes(1)
+        expect(screen.getByTestId('chat').props.children).toBe('true')
+    })
+
+    it('stays open on its notice when the hub refuses it', async () => {
+        mocks.setAgentModel.mockRejectedValue(new Error('403'))
+        await open(null)
+        await fireEvent.press(screen.getByTestId(`model-${CLAUDE}-claude-opus-5-5`))
+        await act(async () => {})
+        expect(router.back).not.toHaveBeenCalled()
+        expect(screen.getByText(/not answering/)).toBeTruthy()
     })
 })

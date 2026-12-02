@@ -48,7 +48,8 @@
         },
         "people": "Personnes",
         "coworkersAndPeople": "Coworkers et personnes",
-        "cantSee": "Ne voit pas {box}"
+        "cantSee": "Ne voit pas {box}",
+        "defaultFor": "Par défaut pour {name}"
     },
     "desktop": {
         "connecting": "Connexion à l'écran…",

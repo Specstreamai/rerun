@@ -5,6 +5,7 @@ import Animated, { Extrapolation, FadeIn, interpolate, LayoutAnimationConfig, us
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
+import { ConfirmingModelLabel } from '@/components/chat/ConfirmingModelLabel'
 import { conversationSections, glyphOf, stateOf } from '@/components/chat/conversation-sections'
 import { usePaneInsets, usePaneSize } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
@@ -16,6 +17,7 @@ import { Icon } from '@/components/ui/Icon'
 import { CircleTrigger, MenuItem, MenuSection, MenuToggle, NativeMenu, SubMenu } from '@/components/ui/NativeMenu'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { useModelConfirmation } from '@/data/model-confirmation'
 import type { ShownModel } from '@/data/useAgentModels'
 import { READING_SIGN } from '@/lib/reading-direction'
 import { useMessageTimes } from '@/lib/time'
@@ -142,21 +144,28 @@ function ConversationsMenu({ sessions, activeId, threaded, onSelect }: { session
 }
 
 // The model the coworker runs, under its name: seen and changed before anything is typed. Glass like the
-// pill above it, so a conversation scrolling under the header never runs through its text.
-function ModelLine({ model, maxWidth, onPress }: { model: ShownModel; maxWidth: number; onPress: () => void }) {
+// pill above it, so a conversation scrolling under the header never runs through its text. A pick saved
+// in the model sheet turns it into "Default for Ava" for a moment, when the composer shows no chip.
+function ModelLine({ model, coworker, maxWidth, onPress }: { model: ShownModel; coworker: { id: string; name: string }; maxWidth: number; onPress: () => void }) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const t = useTranslations('mobileChat.composer')
+    const doneLabel = t('defaultFor', { name: coworker.name })
+    const confirming = useModelConfirmation(coworker.id, 'header', doneLabel)
     if (model === undefined) return null
     if (model === null) return <Skeleton style={{ width: 110, height: 12, marginTop: MODEL_LINE_GAP + 5 }} />
     return (
         <Pressable testID="chat-header-model" onPress={onPress} accessibilityRole="button" accessibilityLabel={t('modelLabel', { model: model.label })} hitSlop={{ top: 4, bottom: 8, left: 8, right: 8 }} style={({ pressed }) => ({ marginTop: MODEL_LINE_GAP, maxWidth, opacity: pressed ? 0.6 : 1 })}>
-            <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: MODEL_LINE_HEIGHT, borderRadius: MODEL_LINE_HEIGHT / 2, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.sm }}>
-                <ProviderLogo provider={model.provider} size={12} />
-                <AppText variant="caption" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1 }}>
-                    {model.label}
-                </AppText>
-                <Icon name="chevron-down" size={10} bold color={theme.mutedForeground} />
+            <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: MODEL_LINE_HEIGHT, borderRadius: MODEL_LINE_HEIGHT / 2, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.sm }}>
+                <ConfirmingModelLabel confirmation={confirming} label={doneLabel} variant="caption" style={{ height: MODEL_LINE_HEIGHT }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 }}>
+                        <ProviderLogo provider={model.provider} size={12} />
+                        <AppText variant="caption" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1 }}>
+                            {model.label}
+                        </AppText>
+                        <Icon name="chevron-down" size={10} bold color={theme.mutedForeground} />
+                    </View>
+                </ConfirmingModelLabel>
             </GlassSurface>
         </Pressable>
     )
@@ -259,7 +268,7 @@ export function ChatHeader({ coworker, tabs, activeId, progress, allSessions, on
                             {pill}
                         </View>
                     )}
-                    {onOpenModel && <ModelLine model={model} maxWidth={chipWidth} onPress={onOpenModel} />}
+                    {onOpenModel && <ModelLine model={model} coworker={coworker} maxWidth={chipWidth} onPress={onOpenModel} />}
                 </View>
                 {hasConversations ? (
                     <NativeMenu glass="circle" label={general ? t('threads') : t('conversations')} trigger={<CircleTrigger symbol="messages-square" />}>

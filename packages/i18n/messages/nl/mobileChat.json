@@ -48,7 +48,8 @@
                 "menuLabel": "/btw Tussendoor vragen",
                 "description": "Snelle vraag, je coworker werkt gewoon door"
             }
-        }
+        },
+        "defaultFor": "Standaard voor {name}"
     },
     "desktop": {
         "connecting": "Verbinden met het scherm…",

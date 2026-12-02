@@ -38,6 +38,8 @@ type ComposerProps = {
     // Left out until the conversation can carry them: no model chip, no attachments, no voice messages.
     model?: Model
     onOpenModel?: () => void
+    // The coworker the model chip confirms a saved pick for.
+    modelOf?: { agentId: string; name: string }
     canAttach?: boolean
     voice?: VoiceSender
     target?: { coworker: Coworker; choices: Coworker[]; onPick: (id: string) => void }
@@ -62,7 +64,7 @@ type ComposerProps = {
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, onScreen = true, side, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, onScreen = true, side, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
@@ -218,7 +220,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                             <>
                                 {canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}
                                 <View style={{ flex: 1 }} />
-                                {model && onOpenModel && <ModelChip model={model} onPress={onOpenModel} />}
+                                {model && onOpenModel && <ModelChip model={model} onPress={onOpenModel} confirmation={modelOf} />}
                                 {actions}
                             </>
                         )}

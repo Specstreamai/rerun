@@ -48,7 +48,8 @@
                 "menuLabel": "/btw Întrebați în paralel",
                 "description": "O întrebare rapidă, coworkerul continuă să lucreze"
             }
-        }
+        },
+        "defaultFor": "Implicit pentru {name}"
     },
     "desktop": {
         "connecting": "Se conectează la ecran…",
