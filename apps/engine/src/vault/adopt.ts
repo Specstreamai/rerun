@@ -5,6 +5,8 @@ import { z } from 'zod'
 import { FOREMAN_AGENT_ID, parseServiceRegistryKey, type CreateVaultItemInput, type McpServer } from '@rerun/contracts'
 import { agentEnvPath, mcpTokenPath, workspaceDir } from '../config/paths.js'
 import { readEnvFile } from '../lib/env-file.js'
+import { readSecretFile } from '../secrets/files.js'
+import { SealedSecretError } from '../secrets/seal.js'
 import { logger } from '../lib/logger.js'
 import { listAgentIdsOnDisk, readAgentConfig } from '../agents/loader.js'
 import { readSkill } from '../skills/loader.js'
@@ -103,11 +105,11 @@ async function candidateOf(agentId: string, agentName: string, key: string, entr
     }
     const tokens: Record<string, StoredToken> = {}
     for (const server of entry.mcpServers) {
-        const path = mcpTokenPath(agentId, server)
-        if (!existsSync(path)) continue
         try {
-            tokens[server] = JSON.parse(await readFile(path, 'utf8')) as StoredToken
-        } catch {
+            const text = await readSecretFile(mcpTokenPath(agentId, server))
+            if (text !== null) tokens[server] = JSON.parse(text) as StoredToken
+        } catch (err) {
+            if (err instanceof SealedSecretError) throw err
             // An unreadable token is a sign-in to make again, as it already was for the coworker.
         }
     }
@@ -154,7 +156,10 @@ async function adoptAgent(agentId: string, adopted: Adopted): Promise<number> {
     if (!config || config.kind === 'foreman' || config.ephemeral || agentId === FOREMAN_AGENT_ID) return 0
     const entries = await readOwnRegistryEntries(agentId)
     if (Object.keys(entries).length === 0) return 0
-    const env = await readEnvFile(agentEnvPath(agentId)).catch(() => ({}) as Record<string, string>)
+    const env = await readEnvFile(agentEnvPath(agentId)).catch(err => {
+        if (err instanceof SealedSecretError) throw err
+        return {} as Record<string, string>
+    })
     const done = (adopted.agents[agentId] ??= {})
     let count = 0
 
@@ -217,7 +222,12 @@ export async function takeNewerAdoptedTokens(): Promise<void> {
                 if (!existsSync(path)) continue
                 const current = await loadVaultToken(itemId, server)
                 if (!current) continue
-                const copy = await readFile(path, 'utf8').then(text => JSON.parse(text) as StoredToken).catch(() => null)
+                const copy = await readSecretFile(path)
+                    .then(text => (text === null ? null : (JSON.parse(text) as StoredToken)))
+                    .catch(err => {
+                        if (err instanceof SealedSecretError) throw err
+                        return null
+                    })
                 if (copy && copy.obtainedAt > current.obtainedAt) await saveVaultToken(itemId, server, copy)
             }
         }

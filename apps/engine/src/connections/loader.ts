@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, type ConnectionSummary } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
 import { connectionConfigPath, connectionEnvPath, connectionsDir } from '../config/paths.js'
 import { readEnvFile } from '../lib/env-file.js'
 import { env } from '../config/env.js'
@@ -15,8 +15,13 @@ export function connectionExists(id: string): boolean {
     return existsSync(connectionConfigPath(id))
 }
 
+// What a connection is, without its keys: readable whether or not the keys can be opened.
+export async function readConnectionConfig(id: string): Promise<ConnectionConfig> {
+    return connectionConfigSchema.parse(JSON.parse(await readFile(connectionConfigPath(id), 'utf8')))
+}
+
 export async function loadConnectionFromDisk(id: string): Promise<LoadedConnection> {
-    const config = connectionConfigSchema.parse(JSON.parse(await readFile(connectionConfigPath(id), 'utf8')))
+    const config = await readConnectionConfig(id)
     const connEnv = await readEnvFile(connectionEnvPath(id))
     return { id, config, env: connEnv }
 }

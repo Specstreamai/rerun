@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { z } from 'zod'
 import { mcpTokenPath, vaultDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
+import { writeSecretFile } from '../secrets/files.js'
 import { logger } from '../lib/logger.js'
 import type { StoredToken } from '../tools/mcp-auth.js'
 
@@ -40,6 +41,6 @@ export async function writeBackAdoptedToken(itemId: string, server: string, toke
     for (const agentId of adoptedFrom(itemId)) {
         const path = mcpTokenPath(agentId, server)
         if (!existsSync(path)) continue
-        await writeFileAtomic(path, JSON.stringify(token, null, 4), { mode: 0o600 }).catch(err => logger.warn({ agent: agentId, server, err: String(err) }, 'vault adoption: token copy left stale'))
+        await writeSecretFile(path, JSON.stringify(token, null, 4)).catch(err => logger.warn({ agent: agentId, server, err: String(err) }, 'vault adoption: token copy left stale'))
     }
 }

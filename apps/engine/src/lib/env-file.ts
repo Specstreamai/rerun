@@ -1,6 +1,5 @@
-import { readFile, writeFile, chmod, rename } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
 import { badRequest } from './errors.js'
+import { readSecretFile, writeSecretFile } from '../secrets/files.js'
 
 export function parseEnvFile(text: string): Record<string, string> {
     const out: Record<string, string> = {}
@@ -30,14 +29,11 @@ export function serializeEnv(env: Record<string, string>): string {
         .join('\n')
 }
 
+// A sealed file opens with the keyring, and one it cannot open throws rather than read as no keys.
 export async function readEnvFile(path: string): Promise<Record<string, string>> {
-    if (!existsSync(path)) return {}
-    return parseEnvFile(await readFile(path, 'utf8'))
+    return parseEnvFile((await readSecretFile(path)) ?? '')
 }
 
 export async function writeEnvFile(path: string, env: Record<string, string>): Promise<void> {
-    const tmp = `${path}.tmp`
-    await writeFile(tmp, serializeEnv(env), { encoding: 'utf8', mode: 0o600 })
-    await chmod(tmp, 0o600)
-    await rename(tmp, path)
+    await writeSecretFile(path, serializeEnv(env))
 }

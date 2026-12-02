@@ -19,6 +19,8 @@ import {
 } from '@rerun/contracts'
 import { vaultDir, vaultItemDir, vaultItemEnvPath, vaultItemPath, vaultMcpCredentialsDir, isPathSegment } from '../config/paths.js'
 import { parseEnvFile, serializeEnv, writeEnvFile } from '../lib/env-file.js'
+import { readSecretFileSync } from '../secrets/files.js'
+import { SealedSecretError } from '../secrets/seal.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { badRequest, notFound } from '../lib/errors.js'
 import { newId, nowIso } from '../lib/ids.js'
@@ -58,7 +60,7 @@ export function vaultItemExists(id: string): boolean {
 // cannot wait, and the folder holds a handful of small files read once and then kept in memory.
 function loadFromDisk(id: string): LoadedVaultItem {
     const config = vaultItemConfigSchema.parse(JSON.parse(readFileSync(vaultItemPath(id), 'utf8')))
-    const env = existsSync(vaultItemEnvPath(id)) ? parseEnvFile(readFileSync(vaultItemEnvPath(id), 'utf8')) : {}
+    const env = parseEnvFile(readSecretFileSync(vaultItemEnvPath(id)) ?? '')
     return { id, config, env }
 }
 
@@ -87,6 +89,8 @@ export function listVaultItemsSync(): LoadedVaultItem[] {
             try {
                 reload(name)
             } catch (err) {
+                // Sealed and no key to open it: the whole Vault is closed, never listed without it.
+                if (err instanceof SealedSecretError) throw err
                 logger.warn({ item: name, err: String(err) }, 'vault item left unread')
             }
         }

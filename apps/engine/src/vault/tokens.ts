@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir, rm } from 'node:fs/promises'
+import { mkdir, readdir, rm } from 'node:fs/promises'
 import { isPathSegment, vaultItemPath, vaultTokenPath, vaultTokensDir } from '../config/paths.js'
-import { writeFileAtomic } from '../lib/atomic-write.js'
+import { readSecretFile, writeSecretFile } from '../secrets/files.js'
+import { SealedSecretError } from '../secrets/seal.js'
 import type { StoredToken } from '../tools/mcp-auth.js'
 import { writeBackAdoptedToken } from './adopted.js'
 
@@ -11,17 +12,18 @@ export async function saveVaultToken(itemId: string, server: string, token: Stor
     // A refresh landing after the item was deleted must not bring its folder back with a live token.
     if (!existsSync(vaultItemPath(itemId))) return
     await mkdir(vaultTokensDir(itemId), { recursive: true, mode: 0o700 })
-    await writeFileAtomic(vaultTokenPath(itemId, server), JSON.stringify(token, null, 4), { mode: 0o600 })
+    await writeSecretFile(vaultTokenPath(itemId, server), JSON.stringify(token, null, 4))
     await writeBackAdoptedToken(itemId, server, token)
 }
 
 export async function loadVaultToken(itemId: string, server: string): Promise<StoredToken | null> {
     if (!isPathSegment(server)) return null
-    const path = vaultTokenPath(itemId, server)
-    if (!existsSync(path)) return null
     try {
-        return JSON.parse(await readFile(path, 'utf8')) as StoredToken
-    } catch {
+        const text = await readSecretFile(vaultTokenPath(itemId, server))
+        return text === null ? null : (JSON.parse(text) as StoredToken)
+    } catch (err) {
+        // A token that cannot be opened is not a signed-out account: the sign-in must not be dropped.
+        if (err instanceof SealedSecretError) throw err
         return null
     }
 }
@@ -35,9 +37,9 @@ export async function clearVaultToken(itemId: string, server: string): Promise<v
 export async function copyVaultTokens(itemId: string, servers: Record<string, string>): Promise<void> {
     for (const [from, to] of Object.entries(servers)) {
         if (!isPathSegment(from) || !isPathSegment(to)) continue
-        const source = vaultTokenPath(itemId, from)
-        if (!existsSync(source)) continue
-        await writeFileAtomic(vaultTokenPath(itemId, to), await readFile(source, 'utf8'), { mode: 0o600 })
+        const token = await readSecretFile(vaultTokenPath(itemId, from))
+        if (token === null) continue
+        await writeSecretFile(vaultTokenPath(itemId, to), token)
     }
 }
 

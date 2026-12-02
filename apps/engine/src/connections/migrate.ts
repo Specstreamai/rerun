@@ -10,7 +10,7 @@ import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
 import { logger } from '../lib/logger.js'
 import { nowIso } from '../lib/ids.js'
 import { readBoxDefault, writeBoxDefault } from './default.js'
-import { listConnectionIds, loadConnectionFromDisk } from './loader.js'
+import { listConnectionIds, readConnectionConfig } from './loader.js'
 import { createConnection, ensureRerunConnection, patchConnection } from './store.js'
 import type { LoadedConnection } from './types.js'
 
@@ -87,7 +87,7 @@ async function moveCodexHome(agentId: string, connectionId: string): Promise<voi
 async function renameAliasedModels(): Promise<void> {
     const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((id, i) => id === b[i])
     for (const id of await listConnectionIds()) {
-        const { config } = await loadConnectionFromDisk(id)
+        const config = await readConnectionConfig(id)
         const models = canonicalModelIds(config.models)
         const extraModels = canonicalModelIds(config.extraModels)
         if (sameIds(models, config.models) && sameIds(extraModels, config.extraModels)) continue
@@ -108,7 +108,7 @@ async function renameAliasedModels(): Promise<void> {
 export async function switchOnModels(added: Partial<Record<Provider, string[]>>): Promise<void> {
     for (const id of await listConnectionIds()) {
         try {
-            const { config } = await loadConnectionFromDisk(id)
+            const config = await readConnectionConfig(id)
             const missing = (added[config.provider] ?? []).filter(model => !config.models.includes(model) && !config.extraModels.includes(model))
             if (!missing.length) continue
             await patchConnection(id, { models: [...config.models, ...missing] })

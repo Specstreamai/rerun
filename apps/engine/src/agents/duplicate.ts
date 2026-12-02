@@ -13,6 +13,8 @@ import { ARCHIVE_ROOTS, listPathsUnder } from './archive.js'
 import { rebaselineSchedules, reindexMemories, rotateTriggers } from './import.js'
 import { writeAgentConfig } from './config-write.js'
 import { parseEnvFile, writeAgentEnv } from './env.js'
+import { readSecretFile } from '../secrets/files.js'
+import { SealedSecretError } from '../secrets/seal.js'
 import { loadAgentFromDisk } from './loader.js'
 import { defaultSoul } from './soul.js'
 
@@ -84,10 +86,13 @@ async function readStagedConfig(staging: string, id: string, sourceId: string, i
     return rebindAgentId({ ...parsed, name: input.name, displayName: input.displayName || parsed.displayName, setup: { ...parsed.setup, sessionId: null } }, sourceId, id)
 }
 
+// Opened like the source's own `.env`, since it is a copy of it. A copy whose keys cannot be opened yet
+// fails, rather than make a coworker without them.
 async function readStagedEnv(staging: string): Promise<Record<string, string>> {
     try {
-        return parseEnvFile(await readFile(resolve(staging, '.env'), 'utf8'))
-    } catch {
+        return parseEnvFile((await readSecretFile(resolve(staging, '.env'))) ?? '')
+    } catch (err) {
+        if (err instanceof SealedSecretError) throw err
         return {}
     }
 }

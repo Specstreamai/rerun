@@ -23,6 +23,7 @@ import { ARCHIVE_LIMITS, ARCHIVE_ROOTS, MANIFEST_PATH, mcpAuthServers, registryC
 import { VAULT_SKILLS_MARKER } from '../vault/skills.js'
 import { readRegistry } from '../services/registry.js'
 import { parseEnvFile, writeAgentEnv } from './env.js'
+import { readSecretFile } from '../secrets/files.js'
 import { writeAgentConfig } from './config-write.js'
 import { loadAgentFromDisk } from './loader.js'
 import { defaultSoul } from './soul.js'
@@ -317,7 +318,7 @@ export async function importAgent(input: ImportAgentInput): Promise<AgentImportR
 // that is not a file comes from. A folder there means no keys, not a failed import.
 async function readStagedEnv(staging: string): Promise<Record<string, string>> {
     try {
-        return parseEnvFile(await readFile(resolve(staging, '.env'), 'utf8'))
+        return parseEnvFile((await readSecretFile(resolve(staging, '.env'))) ?? '')
     } catch {
         return {}
     }

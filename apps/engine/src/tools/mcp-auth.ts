@@ -1,9 +1,10 @@
-import { readFile, mkdir, rm } from 'node:fs/promises'
+import { mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { sleep } from '@rerun/contracts'
 import { isPathSegment, mcpDir, mcpPendingPath, mcpTokenPath } from '../config/paths.js'
 import type { McpServer } from '../agents/types.js'
-import { writeFileAtomic } from '../lib/atomic-write.js'
+import { readSecretFile, writeSecretFile } from '../secrets/files.js'
+import { SealedSecretError } from '../secrets/seal.js'
 import { logger } from '../lib/logger.js'
 import { vaultTokenSlot } from '../vault/token-slot.js'
 
@@ -180,23 +181,29 @@ async function refreshToken(auth: DeviceAuth, token: StoredToken): Promise<Refre
     return null
 }
 
+// An unreadable file is a sign-in to make again, but a sealed one that cannot be opened yet is not:
+// read as missing, the token would be dropped and the account asked to sign in for nothing.
+async function readJsonSecret<T>(path: string): Promise<T | null> {
+    try {
+        const text = await readSecretFile(path)
+        return text === null ? null : (JSON.parse(text) as T)
+    } catch (err) {
+        if (err instanceof SealedSecretError) throw err
+        return null
+    }
+}
+
 // Tokens are the agent's credentials: the folder and its files are readable by the engine's uid only.
 export async function saveToken(agentId: string, name: string, token: StoredToken): Promise<void> {
     await mkdir(mcpDir(agentId), { recursive: true, mode: 0o700 })
-    await writeFileAtomic(mcpTokenPath(agentId, name), JSON.stringify(token, null, 4), { mode: 0o600 })
+    await writeSecretFile(mcpTokenPath(agentId, name), JSON.stringify(token, null, 4))
 }
 
 // A legacy server name that could never have been saved under has nothing stored: the read paths
 // answer that instead of throwing, so the agent carrying it keeps running and the name stays removable.
 export async function loadToken(agentId: string, name: string): Promise<StoredToken | null> {
     if (!isPathSegment(name)) return null
-    const path = mcpTokenPath(agentId, name)
-    if (!existsSync(path)) return null
-    try {
-        return JSON.parse(await readFile(path, 'utf8')) as StoredToken
-    } catch {
-        return null
-    }
+    return readJsonSecret<StoredToken>(mcpTokenPath(agentId, name))
 }
 
 export async function clearToken(agentId: string, name: string): Promise<void> {
@@ -207,18 +214,12 @@ export async function clearToken(agentId: string, name: string): Promise<void> {
 
 export async function savePending(agentId: string, name: string, pending: PendingDevice): Promise<void> {
     await mkdir(mcpDir(agentId), { recursive: true, mode: 0o700 })
-    await writeFileAtomic(mcpPendingPath(agentId, name), JSON.stringify(pending, null, 4), { mode: 0o600 })
+    await writeSecretFile(mcpPendingPath(agentId, name), JSON.stringify(pending, null, 4))
 }
 
 export async function loadPending(agentId: string, name: string): Promise<PendingDevice | null> {
     if (!isPathSegment(name)) return null
-    const path = mcpPendingPath(agentId, name)
-    if (!existsSync(path)) return null
-    try {
-        return JSON.parse(await readFile(path, 'utf8')) as PendingDevice
-    } catch {
-        return null
-    }
+    return readJsonSecret<PendingDevice>(mcpPendingPath(agentId, name))
 }
 
 export async function clearPending(agentId: string, name: string): Promise<void> {

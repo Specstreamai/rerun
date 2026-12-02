@@ -2,6 +2,7 @@ import { notFound } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 import { clearAgentCache } from '../agents/registry.js'
 import { isPathSegment } from '../config/paths.js'
+import { SealedSecretError } from '../secrets/seal.js'
 import { connectionExists, listConnectionIds, loadConnectionFromDisk } from './loader.js'
 import type { LoadedConnection } from './types.js'
 
@@ -33,6 +34,9 @@ async function readableConnection(id: string): Promise<LoadedConnection | null> 
     try {
         return await getConnection(id)
     } catch (error) {
+        // Sealed and no key to open it: leaving it out would quietly move every run on it to another
+        // connection, the Rerun credit included.
+        if (error instanceof SealedSecretError) throw error
         if (!unreadable.has(id)) logger.warn({ connection: id, err: error instanceof Error ? error.message : String(error) }, 'connection left out: this engine cannot read it')
         unreadable.add(id)
         return null
