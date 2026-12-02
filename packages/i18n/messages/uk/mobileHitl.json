@@ -155,5 +155,19 @@
         "alwaysFailed": "Не вдалося зберегти правило на компʼютері: дозволено один раз.",
         "inFolder": "У {folder}",
         "folderNote": "«Завжди» дозволяє всі файли в {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Функція",
+            "bug": "Помилка",
+            "improvement": "Покращення"
+        },
+        "today": "<strong>Сьогодні:</strong> {workaround}",
+        "edit": "Редагувати",
+        "done": "Готово",
+        "send": "Надіслати команді",
+        "titleLabel": "Назва",
+        "descriptionLabel": "Опис",
+        "sendFailed": "Не вдалося надіслати запит. Спробуйте ще раз."
     }
 }

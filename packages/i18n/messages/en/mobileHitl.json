@@ -150,7 +150,9 @@
         "spend.approveOnce": "Button: approve this one spend only.",
         "spend.creditsShort": "The workspace lacks credits for this spend. {amount} is what it has left, already formatted. Adding credits happens on the website.",
         "spend.creditsUnit": "The unit after a credit amount, e.g. \"~141 credits\". Credits are the Rerun credit the workspace pays with.",
-        "spend.estimatedTotal": "On the card where the coworker asks to spend Rerun credits on paid data: label next to the estimated total cost."
+        "spend.estimatedTotal": "On the card where the coworker asks to spend Rerun credits on paid data: label next to the estimated total cost.",
+        "feature.today": "What the person can already do today to get close, under a request drafted for the Rerun team. <strong> is bold.",
+        "feature.send": "Button: sends the request the coworker drafted to the Rerun team."
     },
     "spend": {
         "estimatedTotal": "Estimated total",
@@ -172,5 +174,19 @@
         "alwaysFailed": "Could not keep the rule on the computer: allowed this once.",
         "inFolder": "In {folder}",
         "folderNote": "“Always” allows every file in {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Feature",
+            "bug": "Bug",
+            "improvement": "Improvement"
+        },
+        "today": "<strong>Today:</strong> {workaround}",
+        "edit": "Edit",
+        "done": "Done",
+        "send": "Send to the team",
+        "titleLabel": "Title",
+        "descriptionLabel": "Description",
+        "sendFailed": "The request could not be sent. Try again."
     }
 }

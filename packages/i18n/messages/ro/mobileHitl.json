@@ -155,5 +155,19 @@
         "alwaysFailed": "Regula nu a putut fi păstrată pe calculator: permis doar de această dată.",
         "inFolder": "În {folder}",
         "folderNote": "„Mereu” permite toate fișierele din {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Funcționalitate",
+            "bug": "Eroare",
+            "improvement": "Îmbunătățire"
+        },
+        "today": "<strong>Astăzi:</strong> {workaround}",
+        "edit": "Editați",
+        "done": "Gata",
+        "send": "Trimiteți echipei",
+        "titleLabel": "Titlu",
+        "descriptionLabel": "Descriere",
+        "sendFailed": "Cererea nu a putut fi trimisă. Încercați din nou."
     }
 }

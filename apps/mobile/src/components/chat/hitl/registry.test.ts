@@ -31,6 +31,11 @@ describe('replacesComposer', () => {
         expect(replacesComposer(secret({ secrets: [], v: 2 }), { secret: { maxVersion: 1, render: () => null } })).toBe(true)
         expect(replacesComposer(secret({ secrets: [] }), {})).toBe(true)
     })
+
+    it('keeps it under a request to the Rerun team, as the web does', () => {
+        const feature: PendingHitl = { kind: 'feature', toolCallId: 'call-4', input: { title: 'Export to CSV' }, output: { status: 'delivered' } }
+        expect(replacesComposer(feature, { feature: { maxVersion: 1, render: () => null } })).toBe(false)
+    })
 })
 
 describe('what a fallback card reads out', () => {

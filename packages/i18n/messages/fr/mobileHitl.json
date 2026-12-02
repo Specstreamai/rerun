@@ -155,5 +155,19 @@
         "alwaysFailed": "La règle n'a pas pu être enregistrée sur l'ordinateur : autorisé cette fois seulement.",
         "inFolder": "Dans {folder}",
         "folderNote": "« Toujours » autorise tous les fichiers de {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Fonctionnalité",
+            "bug": "Bug",
+            "improvement": "Amélioration"
+        },
+        "today": "<strong>Aujourd'hui :</strong> {workaround}",
+        "edit": "Modifier",
+        "done": "Terminé",
+        "send": "Envoyer à l'équipe",
+        "titleLabel": "Titre",
+        "descriptionLabel": "Description",
+        "sendFailed": "La demande n'a pas pu être envoyée. Réessayez."
     }
 }

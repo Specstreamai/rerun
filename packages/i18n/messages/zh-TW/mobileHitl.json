@@ -155,5 +155,19 @@
         "alwaysFailed": "無法在電腦上保留此規則：僅允許這一次。",
         "inFolder": "位於 {folder}",
         "folderNote": "「一律」會允許 {folder} 中的所有檔案"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "功能",
+            "bug": "錯誤",
+            "improvement": "改善"
+        },
+        "today": "<strong>目前：</strong>{workaround}",
+        "edit": "編輯",
+        "done": "完成",
+        "send": "傳送給團隊",
+        "titleLabel": "標題",
+        "descriptionLabel": "說明",
+        "sendFailed": "無法傳送請求。請再試一次。"
     }
 }

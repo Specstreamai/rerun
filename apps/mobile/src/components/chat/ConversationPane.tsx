@@ -241,6 +241,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const settled = chat.fresh && !chat.busy && !chat.error
     const pending = !settled || status === 'idle' ? null : findPendingHitl(chat.messages, dismissedCallId)
     const composerReplaced = replacesComposer(pending, HITL_WIDGETS)
+    // A request to the Rerun team is sent from its card: the composer under it stays the plain one.
+    const answersBlock = pending !== null && pending.kind !== 'feature'
     // Scrolled up past the whole block: the cue says what waits down the thread, as on the web.
     const blockOutOfSight = pending !== null && blockHeight > 0 && fold.pastBlock
     const [acknowledged, setAcknowledged] = useState<string | null>(null)
@@ -508,7 +510,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         setQuote(null)
     }
     const transcript = { messages: chat.messages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open, focusMessageId, focusRef }
-    const placeholder = pending || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
+    const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 
     return (
         <QuoteReplyContext value={quoteReply}>
@@ -588,6 +590,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         <Animated.View key={pending.toolCallId} entering={FadeInDown.duration(280)} onLayout={event => measureBlock(event.nativeEvent.layout.height)}>
                                             <HitlBlock
                                                 pending={pending}
+                                                conversation={{ sessionId: chat.sessionId, scope: isForeman ? 'foreman' : 'agent' }}
                                                 agentId={coworker.id}
                                                 coworkerName={coworker.name}
                                                 webUrl={webUrl}
@@ -679,7 +682,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         <MentionsReadOnScreen sessionId={chat.sessionId} shown={onScreen && chat.history === 'ready'} />
                         {!composerReplaced && (
                             <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} canAttach={canAttach && !pending} voice={voice} autoFocus={!initialSessionId && onScreen} onScreen={onScreen} side={messageActions.editingId ? undefined : side} />
+                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId && onScreen} onScreen={onScreen} side={messageActions.editingId ? undefined : side} />
                             </Animated.View>
                         )}
                     </View>

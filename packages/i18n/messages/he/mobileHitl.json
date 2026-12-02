@@ -155,5 +155,19 @@
         "alwaysFailed": "לא ניתן היה לשמור את הכלל במחשב: הותר הפעם בלבד.",
         "inFolder": "בתיקייה {folder}",
         "folderNote": "“תמיד” מאפשר כל קובץ בתיקייה {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "פיצ'ר",
+            "bug": "באג",
+            "improvement": "שיפור"
+        },
+        "today": "<strong>היום:</strong> {workaround}",
+        "edit": "לערוך",
+        "done": "סיום",
+        "send": "לשלוח לצוות",
+        "titleLabel": "כותרת",
+        "descriptionLabel": "תיאור",
+        "sendFailed": "לא ניתן היה לשלוח את הבקשה. נסה שוב."
     }
 }

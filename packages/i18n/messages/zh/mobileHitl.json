@@ -155,5 +155,19 @@
         "alwaysFailed": "无法在电脑上保存此规则：仅允许了这一次。",
         "inFolder": "位于 {folder}",
         "folderNote": "“始终”将允许 {folder} 中的所有文件"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "新功能",
+            "bug": "Bug",
+            "improvement": "改进"
+        },
+        "today": "<strong>目前：</strong>{workaround}",
+        "edit": "编辑",
+        "done": "完成",
+        "send": "发送给团队",
+        "titleLabel": "标题",
+        "descriptionLabel": "描述",
+        "sendFailed": "请求无法发送，请重试。"
     }
 }

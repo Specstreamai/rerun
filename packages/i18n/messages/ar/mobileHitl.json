@@ -155,5 +155,19 @@
         "alwaysFailed": "تعذّر حفظ القاعدة على الجهاز: تم السماح لهذه المرة فقط.",
         "inFolder": "في {folder}",
         "folderNote": "«دائمًا» يسمح بكل ملف في {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "ميزة",
+            "bug": "خلل",
+            "improvement": "تحسين"
+        },
+        "today": "<strong>اليوم:</strong> {workaround}",
+        "edit": "تعديل",
+        "done": "تم",
+        "send": "إرسال إلى الفريق",
+        "titleLabel": "العنوان",
+        "descriptionLabel": "الوصف",
+        "sendFailed": "تعذّر إرسال الطلب. حاول مجددًا."
     }
 }

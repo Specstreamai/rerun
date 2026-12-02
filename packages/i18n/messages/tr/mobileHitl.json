@@ -155,5 +155,19 @@
         "alwaysFailed": "Kural bilgisayarda tutulamadı: yalnızca bu seferlik izin verildi.",
         "inFolder": "Klasör: {folder}",
         "folderNote": "“Her zaman”, {folder} içindeki her dosyaya izin verir"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Özellik",
+            "bug": "Hata",
+            "improvement": "İyileştirme"
+        },
+        "today": "<strong>Bugün:</strong> {workaround}",
+        "edit": "Düzenle",
+        "done": "Tamam",
+        "send": "Ekibe gönder",
+        "titleLabel": "Başlık",
+        "descriptionLabel": "Açıklama",
+        "sendFailed": "Talep gönderilemedi. Tekrar deneyin."
     }
 }

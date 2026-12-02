@@ -155,5 +155,19 @@
         "alwaysFailed": "Die Regel konnte nicht auf dem Computer gespeichert werden: nur dieses Mal erlaubt.",
         "inFolder": "In {folder}",
         "folderNote": "„Immer“ erlaubt alle Dateien in {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Funktion",
+            "bug": "Bug",
+            "improvement": "Verbesserung"
+        },
+        "today": "<strong>Heute:</strong> {workaround}",
+        "edit": "Bearbeiten",
+        "done": "Fertig",
+        "send": "An das Team senden",
+        "titleLabel": "Titel",
+        "descriptionLabel": "Beschreibung",
+        "sendFailed": "Die Anfrage konnte nicht gesendet werden. Versuch es noch einmal."
     }
 }

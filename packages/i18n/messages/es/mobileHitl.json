@@ -155,5 +155,19 @@
         "alwaysFailed": "No se pudo guardar la regla en la computadora: permitido solo esta vez.",
         "inFolder": "En {folder}",
         "folderNote": "«Siempre» permite todos los archivos de {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Función",
+            "bug": "Error",
+            "improvement": "Mejora"
+        },
+        "today": "<strong>Hoy:</strong> {workaround}",
+        "edit": "Editar",
+        "done": "Listo",
+        "send": "Enviar al equipo",
+        "titleLabel": "Título",
+        "descriptionLabel": "Descripción",
+        "sendFailed": "No se pudo enviar la solicitud. Inténtalo de nuevo."
     }
 }
