@@ -1,4 +1,5 @@
 import type { NotificationKind } from '@/lib/engine/types'
+import type { WaitingMention } from '@/stores/mentions.store'
 
 /** The session status a notification leaves behind, which is what puts a row in the hub. A `done` leaves none: it is announced to whoever it reached, then gone. */
 export const ANNOUNCED_STATUS: Partial<Record<NotificationKind, string>> = {
@@ -22,6 +23,8 @@ export type AnnouncedNotification = {
     /** The routine a script's run belongs to: it has no conversation, so the notification opens it. */
     scriptSlug?: string | null
     createdAt: string
+    /** A teammate's `@` rather than a coworker's word: it opens on their message. */
+    mention?: WaitingMention
 }
 
 export const FINISHED_STATUS = 'done'

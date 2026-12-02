@@ -15,12 +15,12 @@ import { useTabSignals } from '@/hooks/useTabSignals'
 import { PEEK_STATUSES } from '@/lib/chat/pending-request-peek'
 import type { AnnouncedNotification } from '@/lib/notifications/announcement'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
-import { markInboxItemRead, openForemanConversation, openInboxItem } from '@/lib/notifications/open-inbox-item'
+import { markInboxItemRead, openForemanConversation, openInboxItem, openMention } from '@/lib/notifications/open-inbox-item'
 import { reasonSentence } from '@/lib/notifications/reason-copy'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { firstNameOf, FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 // Declared once, outside the inbox: a component reference the memoised rows can compare, where a render function would hand them a new element on every pass.
 function InboxItemMenu({ item, onOpenChange }: RowMenuProps<InboxItem>) {
@@ -35,6 +35,7 @@ type View = null | 'hub' | { notification: AnnouncedNotification } | { peek: Pee
 export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' }) {
     const t = useTranslations('notifications.inbox')
     const tReasons = useTranslations('notifications.inbox.reasons')
+    const tMentionCopy = useTranslations('notifications.inbox.mention')
     const onEngine = useForemanStore(state => state.surface === 'engine')
     const agents = useBoardStore(s => s.agents)
     const hydrated = useBoardStore(s => s.hydrated)
@@ -83,15 +84,16 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     )
     const entryOf = useCallback(
         (notification: AnnouncedNotification): InboxEntry => ({
+            ...(notification.mention && { actor: { name: notification.mention.authorName, avatarUrl: items.find(item => item.mention?.id === notification.mention?.id)?.actor?.avatarUrl ?? null } }),
             id: notification.id,
             agentId: notification.agentId ?? '',
             agentName: agents.find(a => a.id === notification.agentId)?.name ?? t('unknownCoworker'),
             status: notification.status,
-            title: rowOf(notification)?.title ?? '',
+            title: notification.mention ? tMentionCopy('title', { name: firstNameOf(notification.mention.authorName) }) : (rowOf(notification)?.title ?? ''),
             message: notification.headline,
             updatedAt: notification.createdAt,
         }),
-        [agents, rowOf, t]
+        [agents, rowOf, t, tMentionCopy, items]
     )
 
     const announcement = useMemo<InboxAnnouncement | null>(
@@ -102,6 +104,10 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
         if (!current) return
         const { notification } = current
         if (current.bundled > 1) return show('hub')
+        if (notification.mention) {
+            show(null)
+            return openMention(notification.mention)
+        }
         if (notification.agentId && PEEK_STATUSES.has(notification.status)) {
             return show({ peek: { entry: entryOf(notification), target: { agentId: notification.agentId, sessionId: rowOf(notification)?.id ?? null, engineSessionId: notification.engineSessionId }, engineRunId: notification.engineRunId } })
         }
@@ -130,7 +136,14 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
         useNotificationsStore.getState().openNotifications()
     }, [])
     const [rowMenuOpen, setRowMenuOpen] = useState(false)
-    const rowReason = useCallback((item: InboxItem) => (item.reason && item.reason !== 'legacy' ? reasonSentence(item.reason, item.agentName, tReasons) : null), [tReasons])
+    const rowReason = useCallback(
+        (item: InboxItem) => {
+            if (!item.reason || item.reason === 'legacy') return null
+            const sentence = reasonSentence(item.reason, item.agentName, tReasons)
+            return item.mention?.boxName ? tMentionCopy('reason', { reason: sentence, box: item.mention.boxName }) : sentence
+        },
+        [tReasons, tMentionCopy]
+    )
 
     if (!shown) return null
 

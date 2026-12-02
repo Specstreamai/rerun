@@ -13,6 +13,7 @@ import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
 import { CheckCheckIcon, XIcon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
+import { useMentionsStore } from '@/stores/mentions.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 
 const INFORMATIVE_STATUSES: ReadonlySet<SessionStatus> = new Set([...ATTENTION_STATUSES].filter(status => !needsYou(status)))
@@ -21,9 +22,10 @@ const waitsOnYou = (item: InboxItem) => needsYou(item.status)
 
 function clearItems(items: InboxItem[], statuses?: ReadonlySet<SessionStatus>) {
     useBoardStore.getState().markSessionsHandled(
-        items.filter(item => !item.sessionIds).map(item => item.id),
+        items.filter(item => !item.sessionIds && !item.mention).map(item => item.id),
         statuses
     )
+    useMentionsStore.getState().markRead(items.flatMap(item => (item.mention ? [item.mention.id] : [])))
     void useUnseenRunsStore.getState().markSeen(items.flatMap(item => item.sessionIds ?? []))
 }
 

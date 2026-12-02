@@ -4,6 +4,7 @@ import { refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
 import { requireAdminContext, requireWorkspaceContext, toBoxScope, type BoxScope, type WorkspaceRole } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { INVITATION_COLUMNS, takeInvitation } from '@/app/api/_services/invitation.service'
+import { listMentionMembers } from '@/app/api/_services/mention.service'
 import { changeMemberRole, inviteMember, listMemberProfiles, listMembersAndInvites, removeMember, revokeInvitation, type InviteEntry, type MemberEntry } from '@/app/api/_services/members.service'
 import { ownsEmail } from '@/lib/auth/account-emails'
 import { requestHostScope } from '@/lib/brand/host-scope'
@@ -12,7 +13,7 @@ import { opensOnHost } from '@/lib/workspace/host-workspace'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getAuthUser } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import type { MemberProfile } from '@rerun/contracts'
+import type { MemberProfile, MentionMember } from '@rerun/contracts'
 
 import { failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
@@ -26,6 +27,11 @@ const MEMBERS_ADMIN_ONLY = 'adminOnlyMembers' satisfies ErrorCode
 // no member can read from the browser.
 export async function listMemberProfilesAction(): Promise<MemberProfile[]> {
     return listMemberProfiles(await requireWorkspaceContext())
+}
+
+// The teammates a conversation of this coworker can mention.
+export async function listMentionMembersAction(agentId: string): Promise<MentionMember[]> {
+    return listMentionMembers(await requireWorkspaceContext(), agentId)
 }
 
 export async function listWorkspaceMembersAction(): Promise<ActionResult<{ members: WorkspaceMember[]; invites: WorkspaceInviteRow[]; currentUserId: string; currentRole: WorkspaceRole }>> {

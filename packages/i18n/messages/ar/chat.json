@@ -56,7 +56,9 @@
         "coworker": {
             "action": "اذكر زميلًا",
             "description": "أشرك زميلًا في هذه المحادثة",
-            "empty": "لا يوجد زميل آخر في مساحة العمل هذه بعد"
+            "empty": "لا يوجد زميل آخر في مساحة العمل هذه بعد",
+            "descriptionWithPeople": "أشرك زميلًا أو نبّه أحد أعضاء الفريق",
+            "emptyWithPeople": "لا يوجد زميل أو عضو في الفريق مطابق"
         },
         "skill": {
             "action": "استخدم مهارة",
@@ -67,7 +69,11 @@
             "action": "استخدم جهاز كمبيوتر",
             "description": "دع زميلك يعمل على جهاز كمبيوتر مرتبط",
             "empty": "لا يوجد جهاز كمبيوتر مرتبط بعد"
-        }
+        },
+        "people": "أعضاء الفريق",
+        "coworkersAndPeople": "الزملاء وأعضاء الفريق",
+        "cantSee": "لا يرى {box}",
+        "cantSeeReason": "لا يمكن لـ {name} رؤية Box ‏{box}، لذا لن يصله هذا"
     },
     "paidSources": {
         "count": "{count, plural, zero {لا مصادر} one {مصدر واحد} two {مصدران} few {# مصادر} many {# مصدرًا} other {# مصدر}}",
@@ -148,7 +154,8 @@
         "goodResponse": "رد جيد",
         "badResponse": "رد سيئ",
         "regenerate": "إعادة الإنشاء",
-        "relayedFor": "{named, select, yes {{name} نيابةً عن {person}} other {Chief of Staff نيابةً عن {person}}}"
+        "relayedFor": "{named, select, yes {{name} نيابةً عن {person}} other {Chief of Staff نيابةً عن {person}}}",
+        "notified": "{count, plural, other {تم إشعار {names}}}"
     },
     "installGate": {
         "title": "إعداد {name}",

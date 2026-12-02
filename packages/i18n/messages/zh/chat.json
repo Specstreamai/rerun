@@ -56,7 +56,9 @@
         "coworker": {
             "action": "提及同事",
             "description": "邀请一位同事加入此对话",
-            "empty": "此工作区还没有其他同事"
+            "empty": "此工作区还没有其他同事",
+            "descriptionWithPeople": "邀请一位同事，或通知一位团队成员",
+            "emptyWithPeople": "没有匹配的同事或团队成员"
         },
         "skill": {
             "action": "使用技能",
@@ -67,7 +69,11 @@
             "action": "使用电脑",
             "description": "让您的同事在已关联的电脑上工作",
             "empty": "尚未关联电脑"
-        }
+        },
+        "people": "团队成员",
+        "coworkersAndPeople": "同事和团队成员",
+        "cantSee": "无法查看 {box}",
+        "cantSeeReason": "{name} 无法查看 {box} Box，因此不会收到这条提及"
     },
     "paidSources": {
         "count": "{count, plural, other {# 个来源}}",
@@ -148,7 +154,8 @@
         "goodResponse": "回答很好",
         "badResponse": "回答不好",
         "regenerate": "重新生成",
-        "relayedFor": "{named, select, yes {{name} 代 {person}} other {Chief of Staff 代 {person}}}"
+        "relayedFor": "{named, select, yes {{name} 代 {person}} other {Chief of Staff 代 {person}}}",
+        "notified": "{count, plural, other {已通知 {names}}}"
     },
     "installGate": {
         "title": "设置 {name}",

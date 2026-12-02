@@ -1,8 +1,8 @@
 /** Label shown in place of a URL, mapped back to the full URL when the text leaves the composer. */
 export type ComposerLinks = Map<string, string>
 
-/** An agent, a skill or a linked computer as the mention autocomplete writes it: `@handle`, `/slug` or `#handle`. It stays in the text as typed. */
-export type ComposerMention = { text: string; kind: 'agent' | 'skill' | 'computer' }
+/** An agent, a teammate, a skill or a linked computer as the mention autocomplete writes it: `@handle`, `/slug` or `#handle`. It stays in the text as typed. */
+export type ComposerMention = { text: string; kind: 'agent' | 'member' | 'skill' | 'computer'; name?: string }
 
 export type ComposerSegment = { kind: 'text'; text: string } | { kind: 'link'; text: string; url: string } | { kind: 'mention'; text: string; mention: ComposerMention['kind'] }
 
@@ -120,6 +120,15 @@ export function urlBeforeCaret(text: string, caret: number): (TextRange & { url:
     const url = trimUrl(match[1])
     const start = caret - match[1].length
     return { start, end: start + url.length, url }
+}
+
+/** The names of the teammates a sent message mentions, once each, in the order it names them. */
+export function mentionedMemberNames(text: string, mentions: ComposerMention[]): string[] {
+    const members = mentions.filter(mention => mention.kind === 'member')
+    if (members.length === 0) return []
+    const nameOf = new Map(members.map(mention => [mention.text, mention.name ?? mention.text.slice(1)]))
+    const names = tokenizeComposer(text, new Map(), members).flatMap(segment => (segment.kind === 'mention' ? [nameOf.get(segment.text) as string] : []))
+    return [...new Set(names)]
 }
 
 export function tokenizeComposer(text: string, links: ComposerLinks, mentions: ComposerMention[] = []): ComposerSegment[] {

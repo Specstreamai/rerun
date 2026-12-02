@@ -33,6 +33,7 @@ import { useSessionsRealtime } from '@/hooks/useSessionsRealtime'
 import { useSpaceAccessSync } from '@/hooks/useSpaceAccessSync'
 import { useSpacesRealtime } from '@/hooks/useSpacesRealtime'
 import { useUnseenRunsSync } from '@/hooks/useUnseenRunsSync'
+import { useMentionsSync } from '@/hooks/useMentionsSync'
 import { useAccountStore } from '@/stores/account.store'
 import { useAppBootStore } from '@/stores/app-boot.store'
 import { useBillingStore } from '@/stores/billing.store'
@@ -389,6 +390,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     useSessionsRealtime(hydrated)
     useNotificationsRealtime(hydrated ? workspace?.id : undefined)
     useUnseenRunsSync(hydrated ? workspace?.id : undefined, user?.id)
+    useMentionsSync(hydrated ? workspace?.id : undefined, user?.id)
     useCoworkerPreviewsSync(hydrated ? workspace?.id : undefined)
 
     // The page load names no workspace, so the server prefetched the stored one. A tab pinned

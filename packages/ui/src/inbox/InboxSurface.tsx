@@ -20,6 +20,7 @@ import { TooltipDisabledReason, TooltipLabeled } from '../Tooltip'
 import { CoworkerFace } from './CoworkerFace'
 import { ATTENTION_STATUS_META } from './attention'
 import { AttentionBuddy } from './AttentionBuddy'
+import { MemberAvatar } from './MemberAvatar'
 
 export type InboxEntry = {
     id: string
@@ -32,6 +33,8 @@ export type InboxEntry = {
     updatedAt: string | null
     /** The runs folded into a `done` row, every run of one scheduled task being one row. */
     count?: number
+    /** The teammate a `mentioned` row comes from: their face stands where the coworker's would, `title` says what they did and `message` what they wrote. */
+    actor?: { name: string; avatarUrl: string | null }
 }
 
 export type InboxAnnouncement = {
@@ -46,7 +49,7 @@ export type InboxAnnouncement = {
 type InboxSection = { key: 'needsYou' | 'headsUps' | 'errors' | 'done'; statuses: readonly string[] }
 
 const SECTIONS: InboxSection[] = [
-    { key: 'needsYou', statuses: NEEDS_YOU_STATUSES },
+    { key: 'needsYou', statuses: [...NEEDS_YOU_STATUSES, 'mentioned'] },
     { key: 'headsUps', statuses: ['awaiting_ack'] },
     { key: 'errors', statuses: ['error'] },
     { key: 'done', statuses: ['done'] },
@@ -653,10 +656,10 @@ function AnnouncementLine({ announcement, animated }: { announcement: InboxAnnou
         <>
             {loud && <BorderBeam pattern="arcs" tone={meta.beam} animated={animated} glow width={1} duration={4} />}
             <span className="relative flex min-w-0 items-start gap-2.5 p-2.5">
-                <AttentionBuddy agentId={item.agentId} status={item.status} />
+                {item.actor ? <MemberAvatar name={item.actor.name} photo={item.actor.avatarUrl} size={28} className="mt-0.5" /> : <AttentionBuddy agentId={item.agentId} status={item.status} />}
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-baseline justify-between gap-2">
-                        <span className="truncate text-xs text-muted-foreground">{item.title ? `${item.agentName} · ${item.title}` : item.agentName}</span>
+                        <span className="truncate text-xs text-muted-foreground">{item.actor ? item.title : item.title ? `${item.agentName} · ${item.title}` : item.agentName}</span>
                         {item.updatedAt && <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
                     </span>
                     <span className="truncate text-sm font-medium text-foreground">{item.message ?? statusSentence(item, t)}</span>
@@ -785,20 +788,26 @@ export const InboxRow = memo(function InboxRow({ item, onOpen, onMarkRead, reaso
             className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
             <span aria-hidden className={cn('size-1.5 shrink-0 rounded-full bg-current', meta.color)} />
-            <AttentionBuddy agentId={item.agentId} status={item.status} />
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <div className="flex items-baseline justify-between gap-2">
-                    <span title={item.message ?? undefined} className="truncate text-sm font-medium text-foreground">
-                        {item.message ?? item.title}
-                    </span>
-                    {item.updatedAt && <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
-                </div>
-                <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                    <span className="truncate">{item.message ? `${item.agentName} · ${item.title}` : statusSentence(item, t)}</span>
-                    {(item.count ?? 1) > 1 && <span className="shrink-0 tabular-nums">×{item.count}</span>}
-                </span>
-                {reason && <span className="truncate text-[11px] text-muted-foreground/80">{reason}</span>}
-            </div>
+            {item.actor ? (
+                <MentionRowBody item={item} actor={item.actor} reason={reason} />
+            ) : (
+                <>
+                    <AttentionBuddy agentId={item.agentId} status={item.status} />
+                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <div className="flex items-baseline justify-between gap-2">
+                            <span title={item.message ?? undefined} className="truncate text-sm font-medium text-foreground">
+                                {item.message ?? item.title}
+                            </span>
+                            {item.updatedAt && <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
+                        </div>
+                        <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+                            <span className="truncate">{item.message ? `${item.agentName} · ${item.title}` : statusSentence(item, t)}</span>
+                            {(item.count ?? 1) > 1 && <span className="shrink-0 tabular-nums">×{item.count}</span>}
+                        </span>
+                        {reason && <span className="truncate text-[11px] text-muted-foreground/80">{reason}</span>}
+                    </div>
+                </>
+            )}
             <RevealOnHover>
                 {tooltipArmed ? (
                     <TooltipLabeled label={t('inbox.markRead')}>
@@ -817,6 +826,30 @@ export const InboxRow = memo(function InboxRow({ item, onOpen, onMarkRead, reaso
         </div>
     )
 }) as <T extends InboxEntry>(props: InboxRowProps<T>) => ReactNode
+
+// A teammate's mention: their face, what they did, the start of what they wrote on two lines, and why
+// it reached you.
+function MentionRowBody({ item, actor, reason }: { item: InboxEntry; actor: NonNullable<InboxEntry['actor']>; reason?: ReactNode }) {
+    const locale = useUiLocale()
+    return (
+        <>
+            <MemberAvatar name={actor.name} photo={actor.avatarUrl} size={28} className="self-start mt-0.5" />
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <div className="flex items-baseline justify-between gap-2">
+                    <span className="truncate text-sm font-medium text-foreground">{item.title}</span>
+                    {item.updatedAt && <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
+                </div>
+                {item.message && <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{item.message}</span>}
+                {reason && (
+                    <span className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground/80">
+                        <BellIcon className="size-3 shrink-0" />
+                        <span className="truncate">{reason}</span>
+                    </span>
+                )}
+            </div>
+        </>
+    )
+}
 
 // Spreads what the tooltip trigger slots onto it (ref, data-state, pointer handlers) and keeps its own click.
 function MarkReadButton({ onMarkRead, onClick, onKeyDown, ...props }: { onMarkRead: () => void } & ComponentProps<typeof Button>) {

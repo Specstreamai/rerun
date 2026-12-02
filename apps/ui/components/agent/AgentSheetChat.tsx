@@ -2,11 +2,13 @@
 
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
 import { AgentChat } from '@/components/chat/AgentChat'
-import type { MentionAgent } from '@/components/chat/MentionAutocomplete'
+import type { MentionAgent, MentionPeople } from '@/components/chat/MentionAutocomplete'
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useForemanName } from '@/hooks/useForemanName'
+import { useMentionMembers } from '@/hooks/useMentionMembers'
 import { NEW_THREAD_TITLE } from '@/hooks/useSessionTabs'
 import { useBoardStore } from '@/stores/board.store'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { createClient } from '@/supabase/client'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID } from '@rerun/contracts'
@@ -67,6 +69,16 @@ export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending
 
     const mentionSkills = useAgentSkillSummaries(agentId)
 
+    // The teammates `@` offers under the coworkers, with the Box that decides who can see this chat.
+    const mentionMembers = useMentionMembers(agentId)
+    const boxName = useMemo(() => {
+        const spaceId = boardAgents.find(a => a.id === agentId)?.spaceId
+        return spaces.find(space => space.id === spaceId)?.name ?? ''
+    }, [boardAgents, spaces, agentId])
+    const selfId = useSession().user?.id ?? null
+    // Alone in the workspace, there is nobody to call in: the list stays the coworkers'.
+    const mentionPeople = useMemo<MentionPeople | null>(() => (mentionMembers.some(member => member.id !== selfId) ? { members: mentionMembers, boxName, selfId } : null), [mentionMembers, boxName, selfId])
+
     const [originAgentId, setOriginAgentId] = useState<string | null>(null)
     useEffect(() => {
         setOriginAgentId(null)
@@ -114,6 +126,7 @@ export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending
             focusMessageId={focusMessageId}
             mentionAgents={mentionAgents}
             mentionSkills={mentionSkills}
+            mentionPeople={mentionPeople}
             sessionWorking={sessionWorking}
             sessionIdle={sessionIdle}
             alertPending={alertPending}

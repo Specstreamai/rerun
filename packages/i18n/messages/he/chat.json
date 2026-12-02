@@ -56,7 +56,9 @@
         "coworker": {
             "action": "לאזכר עמית",
             "description": "לצרף עמית לשיחה הזו",
-            "empty": "אין עדיין עמית נוסף בסביבת העבודה הזו"
+            "empty": "אין עדיין עמית נוסף בסביבת העבודה הזו",
+            "descriptionWithPeople": "לצרף עמית או להודיע לאיש צוות",
+            "emptyWithPeople": "אין עמית או איש צוות תואם"
         },
         "skill": {
             "action": "להשתמש במיומנות",
@@ -67,7 +69,11 @@
             "action": "להשתמש במחשב",
             "description": "לאפשר לעמית שלך לעבוד על מחשב מקושר",
             "empty": "אין עדיין מחשב מקושר"
-        }
+        },
+        "people": "אנשי צוות",
+        "coworkersAndPeople": "עמיתים ואנשי צוות",
+        "cantSee": "ללא גישה: {box}",
+        "cantSeeReason": "אין גישה ל-Box ‏{box} עבור {name}, ולכן זה לא יגיע"
     },
     "paidSources": {
         "count": "{count, plural, one {מקור #} two {# מקורות} other {# מקורות}}",
@@ -148,7 +154,8 @@
         "goodResponse": "תשובה טובה",
         "badResponse": "תשובה גרועה",
         "regenerate": "ליצור מחדש",
-        "relayedFor": "{named, select, yes {{name} עבור {person}} other {Chief of Staff עבור {person}}}"
+        "relayedFor": "{named, select, yes {{name} עבור {person}} other {Chief of Staff עבור {person}}}",
+        "notified": "{count, plural, other {נשלחה התראה אל {names}}}"
     },
     "installGate": {
         "title": "להגדיר את {name}",

@@ -56,7 +56,9 @@
         "coworker": {
             "action": "Mentionner un coworker",
             "description": "Faites entrer un coworker dans cette conversation",
-            "empty": "Aucun autre coworker dans ce workspace pour l'instant"
+            "empty": "Aucun autre coworker dans ce workspace pour l'instant",
+            "descriptionWithPeople": "Faites entrer un coworker, ou prévenez un membre de l'équipe",
+            "emptyWithPeople": "Aucun coworker ni membre de l'équipe ne correspond"
         },
         "skill": {
             "action": "Utiliser un skill",
@@ -67,7 +69,11 @@
             "action": "Utiliser un ordinateur",
             "description": "Laissez votre coworker travailler sur un ordinateur lié",
             "empty": "Aucun ordinateur lié pour l'instant"
-        }
+        },
+        "people": "Personnes",
+        "coworkersAndPeople": "Coworkers et personnes",
+        "cantSee": "Ne voit pas {box}",
+        "cantSeeReason": "{name} ne voit pas la Box {box} : la mention ne lui parviendrait pas"
     },
     "paidSources": {
         "count": "{count, plural, one {# source} other {# sources}}",
@@ -148,7 +154,8 @@
         "goodResponse": "Bonne réponse",
         "badResponse": "Mauvaise réponse",
         "regenerate": "Régénérer",
-        "relayedFor": "{named, select, yes {{name} pour {person}} other {Chief of Staff pour {person}}}"
+        "relayedFor": "{named, select, yes {{name} pour {person}} other {Chief of Staff pour {person}}}",
+        "notified": "{count, plural, one {{names} a reçu une notification} other {{names} ont reçu une notification}}"
     },
     "installGate": {
         "title": "Configurer {name}",

@@ -19,6 +19,7 @@ import { JobEndBlock } from '@/components/chat/computer/JobEndBlock'
 import { CompactionStep, type CompactionData } from '@/components/chat/CompactionBlock'
 import { ExpandableMessage } from '@/components/chat/ExpandableMessage'
 import { MessageBubbles } from '@/components/chat/MessageBubbles'
+import { MentionNotifiedLine } from '@/components/chat/MentionNotifiedLine'
 import { MessageTimeTooltip } from '@/components/chat/MessageTimeTooltip'
 import { PaidSourcesPill } from '@/components/chat/PaidSourcesPill'
 import { USER_BUBBLE_INK, USER_BUBBLE_SHAPE } from '@/components/chat/bubble-styles'
@@ -432,6 +433,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
         <Message from={message.role}>
             {attachments && <MessageAttachments agentId={agentId} paths={attachments.paths} rawUrlFor={rawUrlFor} readFile={readFile} />}
             {inkBubble ? <QuotableBubble side="user">{content}</QuotableBubble> : content}
+            {inkBubble && userText && mentions && <MentionNotifiedLine text={userText} mentions={mentions} />}
             {sources.length > 0 && (
                 <Sources>
                     <SourcesTrigger count={sources.length} />

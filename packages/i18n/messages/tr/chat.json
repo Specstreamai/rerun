@@ -56,7 +56,9 @@
         "coworker": {
             "action": "Coworker anın",
             "description": "Bu konuşmaya bir coworker katın",
-            "empty": "Bu çalışma alanında henüz başka coworker yok"
+            "empty": "Bu çalışma alanında henüz başka coworker yok",
+            "descriptionWithPeople": "Bir coworker katın veya bir ekip arkadaşınızı bilgilendirin",
+            "emptyWithPeople": "Eşleşen coworker veya ekip arkadaşı yok"
         },
         "skill": {
             "action": "Skill kullanın",
@@ -67,7 +69,11 @@
             "action": "Bilgisayar kullanın",
             "description": "Coworker'ınızın bağlı bir bilgisayarda çalışmasına izin verin",
             "empty": "Henüz bağlı bilgisayar yok"
-        }
+        },
+        "people": "Kişiler",
+        "coworkersAndPeople": "Coworker'lar ve kişiler",
+        "cantSee": "Erişimi yok: {box}",
+        "cantSeeReason": "{name}, {box} Box'ına erişemiyor; bu bildirim ulaşmaz"
     },
     "paidSources": {
         "count": "{count, plural, one {# kaynak} other {# kaynak}}",
@@ -148,7 +154,8 @@
         "goodResponse": "İyi yanıt",
         "badResponse": "Kötü yanıt",
         "regenerate": "Yeniden oluştur",
-        "relayedFor": "{named, select, yes {{person} adına {name}} other {{person} adına Chief of Staff}}"
+        "relayedFor": "{named, select, yes {{person} adına {name}} other {{person} adına Chief of Staff}}",
+        "notified": "{count, plural, other {Bildirim gönderildi: {names}}}"
     },
     "installGate": {
         "title": "{name} kurulumu",

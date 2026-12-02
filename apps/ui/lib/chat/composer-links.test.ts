@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { collapseLinks, expandLinks, remarkMentions, remarkShortLinks, shortenUrl, tokenizeComposer, tokenRanges, trimUrl, urlBeforeCaret, type ComposerLinks, type ComposerMention } from './composer-links'
+import { collapseLinks, expandLinks, mentionedMemberNames, remarkMentions, remarkShortLinks, shortenUrl, tokenizeComposer, tokenRanges, trimUrl, urlBeforeCaret, type ComposerLinks, type ComposerMention } from './composer-links'
 
 const PR = 'https://github.com/rerun-build/rerun/pull/839/files?diff=split'
 const chip = (label: string) => `  ${label} `
@@ -167,5 +167,18 @@ describe('the #handle of a linked computer', () => {
             { kind: 'text', text: ', then post #marketing' },
         ])
         expect(tokenizeComposer('see #studio-pcs', new Map(), mentions)).toEqual([{ kind: 'text', text: 'see #studio-pcs' }])
+    })
+})
+
+describe('mentionedMemberNames', () => {
+    const mentions = [
+        { text: '@bruno', kind: 'member' as const, name: 'Bruno Lefèvre' },
+        { text: '@chloe', kind: 'member' as const, name: 'Chloé Durand' },
+        { text: '@scout', kind: 'agent' as const },
+    ]
+
+    it('names each teammate a message mentions once, in order, and no coworker', () => {
+        expect(mentionedMemberNames('@chloe and @bruno, @scout found it. @chloe?', mentions)).toEqual(['Chloé Durand', 'Bruno Lefèvre'])
+        expect(mentionedMemberNames('mail@bruno.co', mentions)).toEqual([])
     })
 })

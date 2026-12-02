@@ -1,6 +1,6 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
+import { firstNameOf, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import type { NotificationKind } from '@/lib/engine/types'
@@ -10,12 +10,15 @@ import { ANNOUNCED_STATUS, FINISHED_STATUS } from '@/lib/notifications/announcem
 import { useBrand } from '@/components/brand/BrandProvider'
 import { appIconUrl } from '@/lib/brand/icons'
 import { playNotificationSoundOnce, showBrowserNotification } from '@/lib/notifications/browser'
+import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
+import { openMention } from '@/lib/notifications/open-inbox-item'
 import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
 import { isScheduledSource, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { deliveryFor, recipientReason } from '@/lib/notifications/routing'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
+import { useMentionsStore } from '@/stores/mentions.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -46,16 +49,32 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
     }, [tErrors])
     const t = useTranslations('notifications.toast')
     const tNotices = useTranslations('notifications.notices')
-    const copyRef = useRef({ t, tNotices })
+    const tMention = useTranslations('notifications.inbox.mention')
+    const copyRef = useRef({ t, tNotices, tMention })
     useEffect(() => {
-        copyRef.current = { t, tNotices }
-    }, [t, tNotices])
+        copyRef.current = { t, tNotices, tMention }
+    }, [t, tNotices, tMention])
 
     useRealtimeSubscription('notifications', {
         channelId: `notifications-ws-${workspaceId}`,
         filter: workspaceId ? { column: 'workspace_id', value: workspaceId } : undefined,
         enabled: !!workspaceId,
         onInsert: row => {
+            if (row.event === MEMBER_MENTIONED_EVENT) {
+                // A teammate's `@`: it waits in the inbox of the one it names, and rings like a question.
+                const mention = useMentionsStore.getState().arrive(row)
+                if (!mention) return
+                const delivery = deliveryFor(prefsRef.current, 'mentioned', 'info', mention.agentId)
+                if (delivery === 'none') return
+                const title = copyRef.current.tMention('title', { name: firstNameOf(mention.authorName) })
+                const message = copyRef.current.tMention('body', { agent: mention.agentName, message: mention.message })
+                if (normalizeNotificationPrefs(prefsRef.current).toast) {
+                    useNotificationsStore.getState().announce({ id: row.id, agentId: mention.agentId, status: 'mentioned', headline: message, message, engineSessionId: mention.engineSessionId, engineRunId: null, createdAt: row.created_at, mention })
+                }
+                if (delivery === 'sound') playNotificationSoundOnce(row.id)
+                showBrowserNotification({ title, body: message, tag: row.id, icon: iconUrlRef.current, onClick: () => openMention(mention) })
+                return
+            }
             const kind = row.kind as NotificationKind
             const reason = recipientReason(row.recipients, userIdRef.current)
             if (!reason) return

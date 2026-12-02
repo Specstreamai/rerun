@@ -56,7 +56,9 @@
         "coworker": {
             "action": "동료 언급",
             "description": "이 대화에 동료 초대",
-            "empty": "아직 이 워크스페이스에 다른 동료가 없어요"
+            "empty": "아직 이 워크스페이스에 다른 동료가 없어요",
+            "descriptionWithPeople": "동료를 초대하거나 팀원에게 알리기",
+            "emptyWithPeople": "일치하는 동료나 팀원이 없어요"
         },
         "skill": {
             "action": "스킬 사용",
@@ -67,7 +69,11 @@
             "action": "컴퓨터 사용",
             "description": "연결된 컴퓨터에서 동료가 작업하게 하기",
             "empty": "아직 연결된 컴퓨터가 없어요"
-        }
+        },
+        "people": "팀원",
+        "coworkersAndPeople": "동료와 팀원",
+        "cantSee": "{box} 볼 수 없음",
+        "cantSeeReason": "{name}님은 {box} Box를 볼 수 없어서 이 알림을 받지 못해요"
     },
     "paidSources": {
         "count": "{count, plural, other {출처 #개}}",
@@ -148,7 +154,8 @@
         "goodResponse": "좋은 답변",
         "badResponse": "나쁜 답변",
         "regenerate": "다시 생성",
-        "relayedFor": "{named, select, yes {{person}님 대신 {name}} other {{person}님 대신 Chief of Staff}}"
+        "relayedFor": "{named, select, yes {{person}님 대신 {name}} other {{person}님 대신 Chief of Staff}}",
+        "notified": "{count, plural, other {{names}님에게 알림을 보냈어요}}"
     },
     "installGate": {
         "title": "{name} 설정",

@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "Колеги",
+        "people": "Люди",
+        "coworkersAndPeople": "Колеги та люди",
         "commands": "Команди",
         "skills": "Навички",
         "computers": "Компʼютери",
@@ -56,7 +58,9 @@
         "coworker": {
             "action": "Згадати колегу",
             "description": "Залучіть колегу до цієї розмови",
-            "empty": "У цьому робочому просторі ще немає інших колег"
+            "empty": "У цьому робочому просторі ще немає інших колег",
+            "descriptionWithPeople": "Залучіть колегу або сповістіть учасника команди",
+            "emptyWithPeople": "Немає відповідних колег чи учасників команди"
         },
         "skill": {
             "action": "Використати навичку",
@@ -67,7 +71,9 @@
             "action": "Використати компʼютер",
             "description": "Дозвольте колезі працювати на привʼязаному компʼютері",
             "empty": "Ще немає привʼязаних компʼютерів"
-        }
+        },
+        "cantSee": "Не бачить {box}",
+        "cantSeeReason": "{name} не бачить Box {box}, тож не отримає цю згадку"
     },
     "paidSources": {
         "count": "{count, plural, one {# джерело} few {# джерела} many {# джерел} other {# джерела}}",
@@ -148,7 +154,8 @@
         "goodResponse": "Добра відповідь",
         "badResponse": "Погана відповідь",
         "regenerate": "Згенерувати знову",
-        "relayedFor": "{named, select, yes {{name} від імені: {person}} other {Chief of Staff від імені: {person}}}"
+        "relayedFor": "{named, select, yes {{name} від імені: {person}} other {Chief of Staff від імені: {person}}}",
+        "notified": "{count, plural, one {{names} отримав(-ла) сповіщення} few {{names} отримали сповіщення} many {{names} отримали сповіщення} other {{names} отримали сповіщення}}"
     },
     "installGate": {
         "title": "Налаштувати {name}",

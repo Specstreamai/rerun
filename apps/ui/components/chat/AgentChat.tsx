@@ -25,7 +25,7 @@ import { useConnectorServices } from '@/hooks/useConnectorServices'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import type { CatalogEntry } from '@rerun/ui/new-agent'
 import { ChatComposer, type ChatComposerHandle } from '@/components/chat/ChatComposer'
-import { mentionMenuBox, useMentionAutocomplete, type MentionAgent, type MentionMenuBox, type MentionSlashCommand } from '@/components/chat/MentionAutocomplete'
+import { mentionMenuBox, useMentionAutocomplete, type MentionAgent, type MentionMenuBox, type MentionPeople, type MentionSlashCommand } from '@/components/chat/MentionAutocomplete'
 import { MessageFeedbackDialog } from '@/components/chat/MessageFeedbackDialog'
 import { ChatTranscript } from '@/components/chat/ChatTranscript'
 import { QuoteSelectionPill, useQuoteSelection } from '@/components/chat/quote/QuoteSelectionPill'
@@ -59,6 +59,7 @@ import { useModelPickerStore } from '@/stores/model-picker.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useNotificationsStore } from '@/stores/notifications.store'
+import { useMentionsStore } from '@/stores/mentions.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { stepGroupShowsActivity } from '@/lib/agent-chat-loader'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
@@ -118,6 +119,8 @@ type AgentChatProps = {
     mentionAgents?: MentionAgent[]
     // `null` while the agent's skills are not read yet.
     mentionSkills?: { slug: string; name: string; description?: string }[] | null
+    // The teammates `@` offers under the coworkers; none in a conversation nobody else is in.
+    mentionPeople?: MentionPeople | null
     sessionWorking?: boolean
     sessionIdle?: boolean
     alertPending?: boolean
@@ -144,7 +147,7 @@ type AgentChatProps = {
 
 const NO_SIDE_COMMANDS: MentionSlashCommand[] = []
 
-export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threads, onOpenThread, composerPlaceholder, aboveComposer }: AgentChatProps) {
+export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threads, onOpenThread, composerPlaceholder, aboveComposer }: AgentChatProps) {
     const t = useTranslations('chat.agentChat')
     const tHitlCue = useTranslations('chat.hitlCue')
     const { workspace, user, organizationStaff } = useSession()
@@ -185,7 +188,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // `/btw` only where the composer holds the field: a pending question's answer shares it, with no
     // strip nor card to show for it. Set below, once the pending question is known.
     const [sideOffered, setSideOffered] = useState(true)
-    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncMentionTarget, mentionComputers.computers, mentionComputers.refresh, undefined, sideOffered ? sideCommands : NO_SIDE_COMMANDS)
+    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncMentionTarget, mentionComputers.computers, mentionComputers.refresh, undefined, sideOffered ? sideCommands : NO_SIDE_COMMANDS, mentionPeople)
 
     // The field is the composer in the footer or a pending question's answer in the thread, so the
     // menu is placed against the whole chat and sits on the field wherever it is.
@@ -507,6 +510,12 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         if (!active || !sessionId) return
         return useUnseenRunsStore.getState().view(sessionId)
     }, [active, sessionId])
+
+    // And it reads what a teammate mentioned you for in it, including one landing while it is open.
+    const mentionedHere = useMentionsStore(s => !!sessionId && s.mentions.some(mention => mention.conversationId === sessionId))
+    useEffect(() => {
+        if (active && sessionId && mentionedHere) useMentionsStore.getState().readConversation(sessionId)
+    }, [active, sessionId, mentionedHere])
 
     useEffect(() => {
         if (!active || !sessionId || historyLoadedRef.current === sessionId || messages.length > 0) return

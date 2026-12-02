@@ -3,15 +3,14 @@
 import { agentAddress, modelLabel } from '@rerun/contracts'
 import { formatDate, formatNumber, shortRelativeTime } from '@rerun/i18n/format'
 import { MODEL_ICONS, type ModelLogoSlug } from '@rerun/ui/beams'
-import { CoworkerFace } from '@rerun/ui/inbox'
+import { CoworkerFace, MemberAvatar } from '@rerun/ui/inbox'
 import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { createContext, useContext, useMemo, useState, type ComponentType, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, type ComponentType, type ReactNode } from 'react'
 
 import type { UsageCoworker, UsagePerson } from '@/app/api/_services/usage.service'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { AlertTriangleIcon, BellIcon, CalendarClockIcon, KeyIcon, MonitorIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
-import { initialsOf } from '@/lib/naming/initials'
 import { cn } from '@/lib/utils'
 
 import { NOT_RECORDED, UNKNOWN_MODEL, readableModelId, splitModelKey, type Granularity, type UsageRow } from './usage-model'
@@ -72,11 +71,7 @@ export function ModelLogo({ model, provider, small }: { model: string; provider?
 }
 
 export function PersonAvatar({ name, photo, small }: { name: string; photo?: string | null; small?: boolean }) {
-    const size = small ? 'size-5 text-[9px]' : 'size-7 text-[11px]'
-    const [broken, setBroken] = useState(false)
-    // eslint-disable-next-line @next/next/no-img-element -- a profile photo from any provider of the sign-in, too small to resize
-    if (photo && !broken) return <img src={photo} alt="" loading="lazy" onError={() => setBroken(true)} className={cn('shrink-0 rounded-full object-cover', size)} />
-    return <span className={cn('flex shrink-0 items-center justify-center rounded-full bg-brand/15 font-medium text-brand', size)}>{initialsOf(name.trim()) || '?'}</span>
+    return <MemberAvatar name={name} photo={photo} size={small ? 20 : 28} className="bg-brand/15 text-brand dark:text-brand" />
 }
 
 export function GlyphTile({ icon: Glyph, warn, small }: { icon: ComponentType<{ className?: string }>; warn?: boolean; small?: boolean }) {

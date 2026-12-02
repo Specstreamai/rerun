@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "Coworkeri",
+        "people": "Persoane",
+        "coworkersAndPeople": "Coworkeri și persoane",
         "commands": "Comenzi",
         "skills": "Skill-uri",
         "computers": "Computere",
@@ -56,7 +58,9 @@
         "coworker": {
             "action": "Menționați un coworker",
             "description": "Aduceți un coworker în această conversație",
-            "empty": "Încă niciun alt coworker în acest spațiu de lucru"
+            "empty": "Încă niciun alt coworker în acest spațiu de lucru",
+            "descriptionWithPeople": "Aduceți un coworker sau anunțați un coleg de echipă",
+            "emptyWithPeople": "Niciun coworker sau coleg de echipă nu se potrivește"
         },
         "skill": {
             "action": "Folosiți un skill",
@@ -67,7 +71,9 @@
             "action": "Folosiți un computer",
             "description": "Lăsați coworkerul să lucreze pe un computer conectat",
             "empty": "Încă niciun computer conectat"
-        }
+        },
+        "cantSee": "Nu vede {box}",
+        "cantSeeReason": "{name} nu vede Box-ul {box}, așa că nu ar primi mențiunea"
     },
     "paidSources": {
         "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}",
@@ -148,7 +154,8 @@
         "goodResponse": "Răspuns bun",
         "badResponse": "Răspuns slab",
         "regenerate": "Regenerați",
-        "relayedFor": "{named, select, yes {{name} pentru {person}} other {Chief of Staff pentru {person}}}"
+        "relayedFor": "{named, select, yes {{name} pentru {person}} other {Chief of Staff pentru {person}}}",
+        "notified": "{count, plural, one {{names} a fost anunțat} few {{names} au fost anunțați} other {{names} au fost anunțați}}"
     },
     "installGate": {
         "title": "Configurați {name}",

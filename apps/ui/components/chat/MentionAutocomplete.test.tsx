@@ -2,7 +2,7 @@
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { MentionAgent, MentionTrigger } from './MentionAutocomplete'
+import type { MentionAgent, MentionPeople, MentionTrigger } from './MentionAutocomplete'
 
 // The composer told only its symbols: `@`, `/` and `#` now open a menu that says what each does,
 // and a bare symbol with nothing behind it says so instead of showing nothing.
@@ -20,10 +20,10 @@ let container: HTMLDivElement
 let root: Root
 const written: string[] = []
 
-type HarnessProps = { agents?: MentionAgent[]; skills?: typeof SKILLS | null; computers?: [] | null; triggers?: MentionTrigger[] }
+type HarnessProps = { agents?: MentionAgent[]; skills?: typeof SKILLS | null; computers?: [] | null; triggers?: MentionTrigger[]; people?: MentionPeople | null }
 
-function Harness({ agents = AGENTS, skills = SKILLS, computers = [], triggers }: HarnessProps) {
-    const { menu, inputRef, textareaProps, commands } = useMentionAutocomplete(agents, skills, text => written.push(text), computers, undefined, triggers)
+function Harness({ agents = AGENTS, skills = SKILLS, computers = [], triggers, people = null }: HarnessProps) {
+    const { menu, inputRef, textareaProps, commands } = useMentionAutocomplete(agents, skills, text => written.push(text), computers, undefined, triggers, undefined, people)
     return createElement('div', null, menu, createElement('textarea', { ref: inputRef, ...textareaProps }), createElement('button', { type: 'button', onClick: () => commands.onPick('/') }))
 }
 
@@ -146,5 +146,41 @@ describe('useMentionAutocomplete', () => {
         mount({ agents: [...AGENTS, { id: 'foreman', name: 'Maya', handle: 'foreman', hint: 'Chief of Staff', look: 'orb' }] })
         type('@chief')
         expect([...container.querySelectorAll('[role="option"]')].map(option => option.textContent)).toEqual([expect.stringContaining('Maya')])
+    })
+
+    describe('with teammates to offer', () => {
+        const PEOPLE: MentionPeople = {
+            boxName: 'Sales',
+            selfId: 'u-alice',
+            members: [
+                { id: 'u-alice', name: 'Alice Martin', avatarUrl: null, handle: 'alice', canSee: true },
+                { id: 'u-sam', name: 'Sam Okafor', avatarUrl: null, handle: 'sam', canSee: false },
+                { id: 'u-bruno', name: 'Bruno Lefèvre', avatarUrl: null, handle: 'bruno', canSee: true },
+            ],
+        }
+
+        it('lists the coworkers, then the people, under one header', () => {
+            mount({ people: PEOPLE })
+            type('@')
+            expect(menuText()).toContain('Coworkers and people')
+            expect(menuText()).toContain('Bring in a coworker, or notify a teammate')
+            const text = menuText()
+            expect(text.indexOf('Coworkers', text.indexOf('teammate'))).toBeLessThan(text.indexOf('People'))
+            expect(text.indexOf('Scout')).toBeLessThan(text.indexOf('Sam Okafor'))
+            expect(text).not.toContain('Alice Martin')
+        })
+
+        it('keeps a teammate the Box is closed to, greyed out, and never picks them', () => {
+            mount({ agents: [], people: PEOPLE })
+            type('@')
+            const locked = [...container.querySelectorAll('[role="option"]')].find(option => option.textContent?.includes('Sam Okafor'))
+            expect(locked?.getAttribute('aria-disabled')).toBe('true')
+            expect(locked?.textContent).toContain("Can't see Sales")
+            expect(container.querySelector('[aria-selected="true"]')?.textContent).toContain('Bruno')
+            press('ArrowDown')
+            expect(container.querySelector('[aria-selected="true"]')?.textContent).toContain('Bruno')
+            press('Enter')
+            expect(field().value).toBe('@bruno ')
+        })
     })
 })
