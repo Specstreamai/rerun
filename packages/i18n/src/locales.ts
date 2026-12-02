@@ -16,6 +16,7 @@ export const SUPPORTED_LOCALES = {
     ko: 'stable',
     ro: 'stable',
     uk: 'stable',
+    nl: 'stable',
 } as const satisfies Record<string, LocaleStatus>
 
 export type Locale = keyof typeof SUPPORTED_LOCALES
