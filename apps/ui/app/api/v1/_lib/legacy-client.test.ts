@@ -5,7 +5,7 @@ import { agentViewSchema, boardAgentSchema, COWORKER_COLORS, coworkerLookSchema,
 import { z } from 'zod'
 
 import { shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
-import { agentModelsForClient, agentViewForClient, aiConnectionsForClient, boardAgentsForClient, clientKnowsProvider, clientReadsForemanRuns, emailCodeForClient, messagesForClient } from './legacy-client'
+import { agentModelsForClient, agentViewForClient, aiConnectionsForClient, boardAgentsForClient, clientKnowsProvider, clientReadsForemanRuns, messagesForClient } from './legacy-client'
 
 const request = (client?: string) => new Request('https://app.rerun.build/api/v1/agents/a1', { headers: client ? { 'x-rerun-client': client } : {} })
 
@@ -196,9 +196,9 @@ describe('the first iOS build of OpenCode', () => {
     }
     const iphone = request('ios/1.0.3 (45)')
 
-    it('is the first build whose providers name it', () => {
-        expect(shippedIos(29)).not.toMatch(/"opencode"/)
-        expect(shippedIos(30)).toMatch(/"opencode"/)
+    it('is known by the oldest iPhone build the hub still serves', () => {
+        expect(Number(FIRST_IOS_BUILD)).toBeLessThanOrEqual(37)
+        expect(shippedIos(37)).toMatch(/"opencode"/)
     })
 
     it('hides it from an iPhone while the hub names no first build', () => {
@@ -215,19 +215,6 @@ describe('the first iOS build of OpenCode', () => {
         expect(agentModelsForClient(iphone, models)).toEqual(models)
         expect(agentViewForClient(iphone, agentView)).toEqual(agentView)
         expect(aiConnectionsForClient(request('ios/1.0.0 (29)'), workspace).connections.map(c => c.id)).toEqual(['rerun', 'cnx-codex'])
-    })
-})
-
-describe('emailCodeForClient', () => {
-    it('says no account was created to iOS 18 to 21, which cannot read the answer without it', () => {
-        expect(emailCodeForClient(request('ios/1.0.0 (18)'), { mailed: false })).toEqual({ mailed: false, created: false })
-        expect(emailCodeForClient(request('ios/1.0.1 (21)'), { mailed: true })).toEqual({ mailed: true, created: false })
-        expect(emailCodeForClient(request(), { mailed: false })).toEqual({ mailed: false, created: false })
-    })
-
-    it('leaves it out for the builds that never read it', () => {
-        expect(emailCodeForClient(request('ios/1.0.2 (23)'), { mailed: false })).toEqual({ mailed: false })
-        expect(emailCodeForClient(request('android/1.0.0 (3)'), { mailed: true })).toEqual({ mailed: true })
     })
 })
 

@@ -1,8 +1,7 @@
-import { CONTRACT_WORKSPACE, callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
+import { callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
 import { ENGINE_SESSION_NOT_FOUND, FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
-import { createUIMessageStream, createUIMessageStreamResponse, simulateReadableStream, type UIMessage, type UIMessageChunk } from 'ai'
-import { MockLanguageModelV3 } from 'ai/test'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createUIMessageStream, createUIMessageStreamResponse, type UIMessage, type UIMessageChunk } from 'ai'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
@@ -12,13 +11,11 @@ import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase, type Sup
 
 type Tables = Database['public']['Tables']
 type Row<T extends keyof Tables> = Partial<Tables[T]['Row']>
-type ModelStreamPart = Awaited<ReturnType<MockLanguageModelV3['doStream']>>['stream'] extends ReadableStream<infer Part> ? Part : never
 
-// The chats of the app: a coworker's, the Chief of Staff's on the engine, and the onboarding the hub
-// ran itself for older builds. These routes write their own Response, so nothing checks them at
-// runtime: this file is the only guard. The services run for real on a fake database; the engine,
-// the model and the pool are what is replaced.
-const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, poolHasRoom: true, model: null as MockLanguageModelV3 | null }))
+// The chats of the app: a coworker's and the Chief of Staff's on the engine. These routes write their
+// own Response, so nothing checks them at runtime: this file is the only guard. The services run for
+// real on a fake database; the engine and the pool are what is replaced.
+const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, poolHasRoom: true }))
 
 const engine = vi.hoisted(() => ({
     chat: vi.fn<typeof import('@/lib/engine/client').chat>(),
@@ -66,7 +63,6 @@ vi.mock('@rerun/cloud/engines', () => ({
     poolHasRoom: async () => state.poolHasRoom,
 }))
 vi.mock('@rerun/cloud/billing.server', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/cloud/billing.server')>()), logRerunUsage: async () => {}, meteredFetch: () => fetch }))
-vi.mock('@ai-sdk/openai-compatible', () => ({ createOpenAICompatible: () => () => state.model }))
 
 type AgentRow = Row<'agents'> & { space: Pick<Tables['spaces']['Row'], 'visibility'> }
 type SessionRow = Row<'sessions'> & { agent: Pick<Tables['agents']['Row'], 'workspace_id' | 'space_id' | 'engine_agent_id'> & Partial<Pick<Tables['agents']['Row'], 'kind'>> }
@@ -351,73 +347,5 @@ describe('the Chief of Staff on the engine', () => {
         const { DELETE } = await import('@/app/api/chat/foreman/engine/route')
         await expectContract(mobileApi.stopForeman, await callRoute(DELETE, mobileApi.stopForeman, { query: { sessionId: 'fm-general', runId: 'run-42' } }))
         expect(engine.cancelRun).toHaveBeenCalledWith(expect.anything(), FOREMAN_AGENT_ID, 'run-42')
-    })
-})
-
-// The onboarding the hub runs itself, still opened by iOS builds up to 36 and Android up to 5.
-describe('the onboarding chat of older builds', () => {
-    const onboardingWorkspace = { workspace: { ...CONTRACT_WORKSPACE, onboarded_at: null, subscription_status: null } }
-    const hello: UIMessage = { id: 'user-1', role: 'user', parts: [{ type: 'text', text: 'Hi, I run a bakery in Lyon.' }] }
-
-    beforeEach(() => {
-        vi.stubEnv('OPENROUTER_API_KEY', 'sk-or-test')
-        state.poolHasRoom = true
-        const reply: ModelStreamPart[] = [
-            { type: 'stream-start', warnings: [] },
-            { type: 'text-start', id: 'text-1' },
-            { type: 'text-delta', id: 'text-1', delta: 'Nice to meet you. ' },
-            { type: 'text-delta', id: 'text-1', delta: 'What takes most of your week?' },
-            { type: 'text-end', id: 'text-1' },
-            { type: 'finish', finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 2100, noCache: 2100, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 14, text: 14, reasoning: 0 } } },
-        ]
-        state.model = new MockLanguageModelV3({ provider: 'openrouter', modelId: 'openai/gpt-6-sol', doStream: async () => ({ stream: simulateReadableStream({ chunks: reply }) }) })
-    })
-
-    afterEach(() => {
-        vi.unstubAllEnvs()
-    })
-
-    it('reads the transcript the hub kept', async () => {
-        seed({ foreman_conversations: [{ id: 'fm-onboarding', workspace_id: 7, user_id: 'user-ada', backend: 'hub', engine_session_id: null, kind: 'thread', title: 'Welcome', messages: [hello as never], updated_at: '2026-11-10T09:00:00.000Z' }] }, onboardingWorkspace)
-        const { GET } = await import('@/app/api/chat/foreman/route')
-        expect(await expectContract(mobileApi.getLegacyForemanConversation, await callRoute(GET, mobileApi.getLegacyForemanConversation))).toMatchObject({ sessionId: 'fm-onboarding', backend: 'hub', messages: [hello] })
-    })
-
-    it('answers null before the onboarding started', async () => {
-        seed({ foreman_conversations: [] }, onboardingWorkspace)
-        const { GET } = await import('@/app/api/chat/foreman/route')
-        expect(await expectContract(mobileApi.getLegacyForemanConversation, await callRoute(GET, mobileApi.getLegacyForemanConversation))).toBeNull()
-    })
-
-    it('streams the answer of the model the hub runs', async () => {
-        seed({ agents: [], foreman_conversations: [] }, onboardingWorkspace)
-        const { POST } = await import('@/app/api/chat/foreman/route')
-        const res = await callRoute(POST, mobileApi.sendLegacyForemanMessage, { body: { sessionId: 'fm-onboarding', messages: [hello], client: 'ios' } })
-        expect(answerOf(await expectContract(mobileApi.sendLegacyForemanMessage, res)).text).toBe('Nice to meet you. What takes most of your week?')
-    })
-
-    it('answers 423 engine_waitlist while the pool has no machine', async () => {
-        state.poolHasRoom = false
-        seed({ agents: [], engine_pool: [], foreman_conversations: [] }, onboardingWorkspace)
-        const { POST } = await import('@/app/api/chat/foreman/route')
-        const res = await callRoute(POST, mobileApi.sendLegacyForemanMessage, { body: { sessionId: 'fm-onboarding', messages: [hello], client: 'ios' } })
-        expect(res.status).toBe(423)
-        expect(await expectContract(mobileApi.sendLegacyForemanMessage, res, 423)).toEqual({ error: 'engine_waitlist' })
-    })
-
-    it('answers 409 onboarding_over once the team is built', async () => {
-        seed({ foreman_conversations: [] })
-        const { POST } = await import('@/app/api/chat/foreman/route')
-        const res = await callRoute(POST, mobileApi.sendLegacyForemanMessage, { body: { sessionId: 'fm-onboarding', messages: [hello], client: 'ios' } })
-        expect(res.status).toBe(409)
-        expect(await expectContract(mobileApi.sendLegacyForemanMessage, res, 409)).toEqual({ error: 'onboarding_over' })
-    })
-
-    it('answers 409 engine_conversation for a conversation on the engine', async () => {
-        seed()
-        const { POST } = await import('@/app/api/chat/foreman/route')
-        const res = await callRoute(POST, mobileApi.sendLegacyForemanMessage, { body: { sessionId: 'fm-general', messages: [hello], client: 'ios' } })
-        expect(res.status).toBe(409)
-        expect(await expectContract(mobileApi.sendLegacyForemanMessage, res, 409)).toEqual({ error: 'engine_conversation' })
     })
 })

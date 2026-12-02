@@ -321,14 +321,6 @@ describe('signing in from the mobile app and its account', () => {
             authUsers['user-ada'] = ada
         })
 
-        it('adds the created iOS 18 to 21 require to read the answer, always false', async () => {
-            provider.createUser.mockResolvedValue(userFound(authUser('user-new', 'grace@atelier-nord.fr')))
-            const { POST } = await import('@/app/api/v1/auth/email/code/route')
-            const res = await callRoute(POST, mobileApi.sendEmailCode, { body: { email: 'grace@atelier-nord.fr' }, client: 'ios/1.0.0 (18)' })
-            expect(await res.clone().json()).toEqual({ mailed: false, created: false })
-            await expectContract(mobileApi.sendEmailCode, res)
-        })
-
         it('answers 429 to a network asking too often', async () => {
             state.rpc.claim_email_sign_up = { data: false }
             const { POST } = await import('@/app/api/v1/auth/email/code/route')

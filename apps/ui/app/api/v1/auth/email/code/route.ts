@@ -2,7 +2,6 @@ import { claimEmailCodeAsk, ensureEmailAccount } from '@/app/api/_services/email
 import { resendSignInCodeIfLive } from '@/app/api/_services/sign-in-code.service'
 import { emailRefused, notOnThisHost } from '@/app/api/v1/auth/_lib/refusal'
 import { apiRoute } from '@/app/api/v1/_lib/api-route'
-import { emailCodeForClient } from '@/app/api/v1/_lib/legacy-client'
 import { callerIp } from '@/lib/auth/caller-ip'
 import { requestSite } from '@/lib/brand/request-site'
 import { normalizeEmail } from '@/lib/email'
@@ -25,14 +24,14 @@ export const POST = apiRoute(mobileApi.sendEmailCode, { auth: 'public', invalidB
         if (site.suspended) return emailRefused('unavailable')
         const locale = resolveLocale({ acceptLanguage: req.headers.get('accept-language') })
         const outcome = await askInvitedSignInCode({ organizationId: site.organizationId, brand: site.brand, email, ip, locale })
-        return outcome === 'asked' ? emailCodeForClient(req, { mailed: true }) : emailRefused('too_many_codes')
+        return outcome === 'asked' ? { mailed: true } : emailRefused('too_many_codes')
     }
     if (site.kind !== 'rerun') return notOnThisHost()
 
     if (!(await claimEmailCodeAsk(ip))) return emailRefused('too_many')
-    if (await resendSignInCodeIfLive(email, null)) return emailCodeForClient(req, { mailed: true })
+    if (await resendSignInCodeIfLive(email, null)) return { mailed: true }
 
     const result = await ensureEmailAccount(email, ip)
     if (!result.ok) return emailRefused(result.error)
-    return emailCodeForClient(req, { mailed: false })
+    return { mailed: false }
 })

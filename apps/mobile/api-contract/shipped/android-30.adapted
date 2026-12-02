@@ -1,0 +1,8 @@
+# The onboarding chat of the hub and the onboarding routes of the app's first builds, gone with iOS 36
+# and Android 5. This build runs the onboarding on /api/v1/onboarding and never calls them.
+GET /api/chat/foreman API path removed without deprecation
+POST /api/chat/foreman API path removed without deprecation
+POST /api/v1/foreman/industry API path removed without deprecation
+POST /api/v1/foreman/intake API path removed without deprecation
+POST /api/v1/foreman/lead API path removed without deprecation
+POST /api/v1/foreman/trial API path removed without deprecation

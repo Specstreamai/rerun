@@ -5,7 +5,7 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import type { CompanyProfile } from '@/lib/company/analyze'
 import { forgetMachine } from '@/lib/engine/engine-memory'
-import { engineAgentDetailSchema, type EngineHealth } from '@/lib/engine/types'
+import type { EngineHealth } from '@/lib/engine/types'
 import { AppError } from '@/lib/i18n/action-error'
 import { PHONE_REQUIRED_MESSAGE } from '@/lib/phone/verification'
 import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '@/test/mobile-contract'
@@ -26,8 +26,6 @@ const provider = vi.hoisted(() => ({
     triggerTask: vi.fn<typeof import('@rerun/cloud/tasks').triggerTask>(),
     getEngineHealth: vi.fn<typeof import('@/lib/engine/client').getEngineHealth>(),
     supportsForemanFiles: vi.fn<typeof import('@/lib/engine/client').supportsForemanFiles>(),
-    getAgent: vi.fn<typeof import('@/lib/engine/client').getAgent>(),
-    chat: vi.fn<typeof import('@/lib/engine/client').chat>(),
     scrapeCompanySite: vi.fn<typeof import('@/lib/company/firecrawl').scrapeCompanySite>(),
     analyzeCompany: vi.fn<typeof import('@/lib/company/analyze').analyzeCompany>(),
     startCardlessTrial: vi.fn<typeof import('@/ee/services/billing.service').startCardlessTrial>(),
@@ -68,8 +66,6 @@ vi.mock('@/lib/engine/client', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/engine/client')>()),
     getEngineHealth: provider.getEngineHealth,
     supportsForemanFiles: provider.supportsForemanFiles,
-    getAgent: provider.getAgent,
-    chat: provider.chat,
 }))
 vi.mock('@/lib/company/firecrawl', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/company/firecrawl')>()), scrapeCompanySite: provider.scrapeCompanySite }))
 vi.mock('@/lib/company/analyze', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/company/analyze')>()), analyzeCompany: provider.analyzeCompany }))
@@ -263,82 +259,14 @@ describe('the onboarding of the mobile app', () => {
         })
     })
 
-    // Builds up to iOS 36 and Android 5 ran the onboarding through these, before the welcome page.
-    describe('the foreman onboarding of the older builds', () => {
-        const oldBuild = 'ios/1.0.0 (36)'
-
-        it('saves the welcome card and closes discovery', async () => {
-            const { POST } = await import('@/app/api/v1/foreman/intake/route')
-            const body = intake({ companyUrl: 'https://www.atelier-nord.com', industry: 'agencies', position: 'Founder', firstName: 'Ada' })
-            await expectContract(mobileApi.saveForemanIntake, await callRoute(POST, mobileApi.saveForemanIntake, { body, client: oldBuild }))
-            expect(onboardingWrites()).toEqual([expect.objectContaining({ industry: 'agencies', company_name: 'Atelier Nord', foreman: expect.objectContaining({ profileAt: expect.any(String) }) })])
-            expect(state.db?.writes('workspaces').map(write => Object.keys(write.payload as object))).toContainEqual(['onboarded_at'])
-        })
-
-        it('answers no industry for a social profile, without asking the model', async () => {
-            const { POST } = await import('@/app/api/v1/foreman/industry/route')
-            const res = await callRoute(POST, mobileApi.decideForemanIndustry, { body: { input: 'instagram.com/atelier.nord' }, client: oldBuild })
-            expect(await expectContract(mobileApi.decideForemanIndustry, res)).toEqual({ industry: null })
-            expect(provider.fetch).not.toHaveBeenCalled()
-        })
-
-        it('answers a spent trial as not entitled, which only the web takes further', async () => {
-            provider.startCardlessTrial.mockResolvedValue(false)
-            const { POST } = await import('@/app/api/v1/foreman/trial/route')
-            expect(await expectContract(mobileApi.startForemanTrial, await callRoute(POST, mobileApi.startForemanTrial, { client: oldBuild }))).toEqual({ entitled: false })
-            expect(onboardingWrites()).toEqual([])
-        })
-
-        it.each([
-            ['phoneRequired', PHONE_REQUIRED_MESSAGE],
-            ['engineWaitlist', 'Every machine is taken right now. Your trial can start as soon as one frees up.'],
-        ] as const)('answers 409 on %s to the trial of an older build', async (code, message) => {
-            provider.startCardlessTrial.mockRejectedValue(new AppError(code))
-            const { POST } = await import('@/app/api/v1/foreman/trial/route')
-            const res = await callRoute(POST, mobileApi.startForemanTrial, { client: oldBuild })
-            expect(res.status).toBe(409)
-            expect(await expectContract(mobileApi.startForemanTrial, res, 409)).toMatchObject({ error: message })
-        })
-
-        describe('the lead coworker', () => {
-            const scout: Rows<'agents'>[number] = { id: 'agent-scout', name: 'Scout', kind: 'coworker', workspace_id: 7, space_id: 'space-sales', engine_agent_id: 'scout', disabled_at: null, disabled_reason: null }
-
-            it('starts its install on the engine and answers its conversation', async () => {
-                tables.agents = [scout]
-                tables.engine_pool = claimedEngine
-                provider.getAgent.mockResolvedValue(engineAgentDetailSchema.parse({ id: 'scout', config: { name: 'scout', displayName: 'Scout' }, soul: 'You find leads.' }))
-                provider.chat.mockResolvedValue(new Response('data: {"type":"start"}\n\n', { headers: { 'content-type': 'text/event-stream', 'x-session-id': 'engine-session-9', 'x-run-id': 'run-9' } }))
-                const { POST } = await import('@/app/api/v1/foreman/lead/route')
-                const res = await callRoute(POST, mobileApi.startForemanLead, { body: { agentId: 'agent-scout' }, client: oldBuild })
-                expect(await expectContract(mobileApi.startForemanLead, res)).toEqual({ conversationId: 'session-install', runId: 'run-9' })
-                expect(provider.chat).toHaveBeenCalledWith(expect.objectContaining({ apiKey: 'key' }), 'scout', expect.objectContaining({ source: 'api', install: false }))
-            })
-
-            it('opens the conversation of a lead already started, without a second install', async () => {
-                tables.agents = [scout]
-                tables.sessions = [{ id: 'session-1', agent_id: 'agent-scout', engine_session_id: 'engine-session-1', created_at: '2026-11-18T10:00:00.000Z' }]
-                const { POST } = await import('@/app/api/v1/foreman/lead/route')
-                const res = await callRoute(POST, mobileApi.startForemanLead, { body: { agentId: 'agent-scout' }, client: oldBuild })
-                expect(await expectContract(mobileApi.startForemanLead, res)).toEqual({ conversationId: 'session-1', runId: null })
-                expect(provider.chat).not.toHaveBeenCalled()
-            })
-
-            it('answers 409 for a lead the plan has no slot for', async () => {
-                tables.agents = [{ ...scout, disabled_at: '2026-11-18T10:00:00.000Z', disabled_reason: 'plan_limit' }]
-                const { POST } = await import('@/app/api/v1/foreman/lead/route')
-                const res = await callRoute(POST, mobileApi.startForemanLead, { body: { agentId: 'agent-scout' }, client: oldBuild })
-                expect(res.status).toBe(409)
-                expect(await expectContract(mobileApi.startForemanLead, res, 409)).toMatchObject({ error: 'This coworker has no free slot on your plan.' })
-            })
-        })
-
+    describe("the app's Chief of Staff", () => {
         it('says whether the foreman of the engine takes files', async () => {
             const { GET } = await import('@/app/api/v1/foreman/files/route')
-            expect(await expectContract(mobileApi.getForemanEngineFiles, await callRoute(GET, mobileApi.getForemanEngineFiles, { client: oldBuild }))).toEqual({ supported: false })
+            expect(await expectContract(mobileApi.getForemanEngineFiles, await callRoute(GET, mobileApi.getForemanEngineFiles))).toEqual({ supported: false })
 
             tables.engine_pool = claimedEngine
             provider.supportsForemanFiles.mockResolvedValue(true)
-            expect(await expectContract(mobileApi.getForemanEngineFiles, await callRoute(GET, mobileApi.getForemanEngineFiles, { client: oldBuild }))).toEqual({ supported: true })
+            expect(await expectContract(mobileApi.getForemanEngineFiles, await callRoute(GET, mobileApi.getForemanEngineFiles))).toEqual({ supported: true })
         })
 
         it("lists the caller's engine conversations of the foreman, the latest first", async () => {
@@ -351,7 +279,7 @@ describe('the onboarding of the mobile app', () => {
             tables.foreman_conversations = [{ id: 'fc-hub', workspace_id: 7, user_id: 'user-ada', backend: 'hub', kind: 'thread', title: 'Onboarding', status: 'idle', first_message: null, engine_session_id: null, created_at: '2026-11-17T09:00:00.000Z', updated_at: '2026-11-18T11:00:00.000Z' }]
             tables['rpc:unseen_runs'] = [{ session_id: 'fc-general', agent_id: 'agent-cos', source: 'dashboard', slug: null, title: 'General', message: 'Done.', run_count: 1, last_at: '2026-11-18T10:30:00.000Z', automation_name: null }]
             const { GET } = await import('@/app/api/v1/foreman/conversations/route')
-            const conversations = (await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations, { client: oldBuild }))) as { id: string; title: string; status: string; kind?: string; unseen?: boolean }[]
+            const conversations = (await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations))) as { id: string; title: string; status: string; kind?: string; unseen?: boolean }[]
             expect(conversations.map(({ id, title, status, kind, unseen }) => ({ id, title, status, kind, unseen }))).toEqual([
                 { id: 'fc-thread', title: 'Find me twenty agencies in Lille', status: 'awaiting_approval', kind: 'thread', unseen: false },
                 { id: 'fc-general', title: 'General', status: 'idle', kind: 'general', unseen: true },

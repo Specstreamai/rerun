@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, type EmailCodePrepared, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -70,16 +70,6 @@ function providersForLegacy(view: AgentView, unknownToLegacy: (provider: Provide
     const config = unknownToLegacy(detail.config.provider) ? { ...detail.config, provider: null, model: null } : detail.config
     const resolved = unknownToLegacy(detail.resolvedProvider) ? { resolvedProvider: null, resolvedModel: null } : {}
     return { ...view, detail: { ...detail, config, ...resolved } }
-}
-
-const FIRST_IOS_BUILD_WITHOUT_CREATED = 23
-
-// iOS 18 to 21 read the answer of an email code only with `created` in it, and only for analytics.
-// Always false: said true, it would tell anyone who holds an account. Goes with those builds.
-export function emailCodeForClient(req: Request, answer: EmailCodePrepared): EmailCodePrepared & { created?: false } {
-    const client = clientOf(req)
-    if (client && (client.platform === 'android' || client.build >= FIRST_IOS_BUILD_WITHOUT_CREATED)) return answer
-    return { ...answer, created: false }
 }
 
 // A build marks a conversation of the Chief of Staff read as it shows it only since the one each

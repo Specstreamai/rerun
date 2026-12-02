@@ -30,15 +30,9 @@ into `packages/contracts/node_modules/.cache/mobile-contract`. The tests of the 
 
 ## Which builds are here
 
-iOS 18 to 38 and Android 3 to 7, every build of the production channel the hub still serves.
-
-iOS 18 to 21 (25 to 27 October 2026) need two things:
-
-- the email sign-in: they require `created` in the answer of `POST /api/v1/auth/email/code`. The hub adds
-  it for the builds below 23, always `false`, so that it never tells who holds an account (`.adapted`);
-- the sign-in to Claude and ChatGPT: they send and read `verifier`, `state`, `deviceAuthId` and
-  `userCode`, which a sealed ticket replaced. No answer helps there (`.broken`): once `app_build_days`
-  shows nobody on them, raising `MOBILE_IOS_MIN_BUILD` to 23 sends the last ones to the store.
+iOS 37 and up and Android 6 and up, every build of the production channel the hub still serves: the
+builds below them ran the onboarding chat of the hub, retired on 2 December 2026 with
+`MOBILE_IOS_MIN_BUILD=37` and `MOBILE_ANDROID_MIN_BUILD=6`.
 
 ## Retiring a build
 

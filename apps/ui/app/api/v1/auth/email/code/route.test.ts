@@ -44,12 +44,6 @@ describe('POST /api/v1/auth/email/code', () => {
         expect(await (await ask('ada@example.com')).json()).toEqual({ mailed: false })
     })
 
-    it('tells iOS 18 to 21 no account was created, the field they need to read the answer', async () => {
-        expect(await (await ask('ada@example.com', 'ios/1.0.0 (21)')).json()).toEqual({ mailed: false, created: false })
-        resendSignInCodeIfLive.mockResolvedValue('sent')
-        expect(await (await ask('ada@example.com', 'ios/1.0.0 (18)')).json()).toEqual({ mailed: true, created: false })
-    })
-
     it('answers an address it cannot read with the reason the app shows in its language', async () => {
         const res = await ask('ada at example')
         expect(res.status).toBe(400)

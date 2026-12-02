@@ -37,8 +37,6 @@ import {
     foremanIndustryRequestSchema,
     foremanIndustryResultSchema,
     foremanIntakeSchema,
-    foremanLeadRequestSchema,
-    foremanLeadResultSchema,
     foremanStateSchema,
     foremanTrialResultSchema,
 } from './foreman.js'
@@ -116,12 +114,6 @@ export const foremanConversationQuerySchema = z.object({ sessionId: z.string().o
 export const foremanConversationReplySchema = z.union([foremanEngineConversationSchema, foremanEngineMessagesSchema])
 
 export const foremanStopQuerySchema = z.object({ sessionId: z.string().optional(), runId: z.string().optional() })
-
-// The onboarding the hub ran itself, before the welcome page: builds up to iOS 36 and Android 5 still
-// open it, and send the whole transcript with every turn.
-export const legacyForemanChatRequestSchema = z.looseObject({ sessionId: z.string().min(1), messages: z.array(z.unknown()), client: z.string().optional() })
-
-export const legacyForemanConversationSchema = z.looseObject({ sessionId: z.string().optional(), backend: z.string().optional(), messages: z.array(z.unknown()).optional() }).nullable()
 
 export const agentFileUploadQuerySchema = z.object({ agentId: z.string().optional(), scope: z.literal('shared').optional(), name: z.string(), size: z.string(), dir: z.string().optional() })
 
@@ -275,18 +267,12 @@ export const mobileApi = {
     getOnboardingEngine: hubEndpoint({ method: 'GET', path: '/api/v1/onboarding/engine', response: onboardingEngineSchema }),
     finishOnboarding: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/finish', response: 'none' }),
 
-    saveForemanIntake: hubEndpoint({ method: 'POST', path: '/api/v1/foreman/intake', body: foremanIntakeSchema, response: 'none', status: 200 }),
-    decideForemanIndustry: hubEndpoint({ method: 'POST', path: '/api/v1/foreman/industry', body: foremanIndustryRequestSchema, response: foremanIndustryResultSchema }),
-    startForemanTrial: hubEndpoint({ method: 'POST', path: '/api/v1/foreman/trial', response: foremanTrialResultSchema, errors: { 409: hubErrorSchema } }),
-    startForemanLead: hubEndpoint({ method: 'POST', path: '/api/v1/foreman/lead', body: foremanLeadRequestSchema, response: foremanLeadResultSchema }),
     getForemanEngineFiles: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/files', response: foremanEngineFilesSchema }),
     listForemanConversations: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/conversations', response: z.array(conversationSchema) }),
     getForemanState: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/state', response: foremanStateSchema }),
     getForemanConversation: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/engine', query: foremanConversationQuerySchema, response: foremanConversationReplySchema }),
     sendForemanMessage: hubEndpoint({ method: 'POST', path: '/api/chat/foreman/engine', body: hubForemanChatRequestSchema, response: 'ui-message-stream', headers: CHAT_HEADERS, errors: { 409: hubErrorSchema } }),
     stopForeman: hubEndpoint({ method: 'DELETE', path: '/api/chat/foreman/engine', query: foremanStopQuerySchema, response: 'none', status: 200 }),
-    getLegacyForemanConversation: hubEndpoint({ method: 'GET', path: '/api/chat/foreman', response: legacyForemanConversationSchema }),
-    sendLegacyForemanMessage: hubEndpoint({ method: 'POST', path: '/api/chat/foreman', body: legacyForemanChatRequestSchema, response: 'ui-message-stream', errors: { 409: hubErrorSchema, 423: hubErrorSchema } }),
 
     sendChatMessage: hubEndpoint({ method: 'POST', path: '/api/chat', body: hubChatRequestSchema, response: 'ui-message-stream', headers: CHAT_HEADERS, errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     resumeChat: hubEndpoint({ method: 'GET', path: '/api/chat/resume', query: chatResumeQuerySchema, response: 'ui-message-stream', emptyStatus: 204 }),

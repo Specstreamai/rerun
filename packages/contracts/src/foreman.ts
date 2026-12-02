@@ -142,8 +142,8 @@ export const foremanEngineMessagesSchema = z.object({ messages: z.array(foremanM
 
 const templateCategorySchema = z.enum(TEMPLATE_CATEGORIES)
 
-// POST /api/v1/foreman/intake: the welcome card's answers, the same four the web card hands over.
-// `decidedIndustry` is what POST /api/v1/foreman/industry made of the site while they kept answering.
+// POST /api/v1/onboarding/intake: the welcome card's answers, the same four the web card hands over.
+// `decidedIndustry` is what POST /api/v1/onboarding/industry made of the site while they kept answering.
 export const foremanIntakeSchema = z.object({
     companyUrl: z.string().trim().max(500).nullable(),
     industry: templateCategorySchema.nullable(),
@@ -157,7 +157,7 @@ export const foremanIndustryRequestSchema = z.object({ input: z.string().trim().
 // The industry the profile was written with, or the fast guess for a site: null when nothing could be told.
 export const foremanIndustryResultSchema = z.object({ industry: templateCategorySchema.nullable() })
 
-// POST /api/v1/foreman/trial: false when the workspace cannot start one from the app (a trial already spent).
+// POST /api/v1/onboarding/trial: false when the workspace cannot start one from the app (a trial already spent).
 export const foremanTrialResultSchema = z.object({ entitled: z.boolean() })
 export type ForemanTrialResult = z.infer<typeof foremanTrialResultSchema>
 
@@ -166,7 +166,3 @@ export type ForemanTrialResult = z.infer<typeof foremanTrialResultSchema>
 export const foremanEngineFilesSchema = z.object({ supported: z.boolean() })
 export type ForemanEngineFiles = z.infer<typeof foremanEngineFilesSchema>
 
-// POST /api/v1/foreman/lead: the install of the coworker the build put first, or the conversation of
-// the one already started.
-export const foremanLeadRequestSchema = z.object({ agentId: z.string().min(1) })
-export const foremanLeadResultSchema = z.object({ conversationId: z.string(), runId: z.string().nullable() })
