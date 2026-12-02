@@ -1,0 +1,232 @@
+---
+title: "Outgoing webhooks"
+description: "Have Rerun POST run, approval and workspace events to your own URL, signed, retried and logged."
+---
+
+An outgoing webhook sends what happens in your workspace to a URL of yours: a run that ends or fails, a coworker waiting for an approval, an answer, a login it needs, a new member. Point it at your server, at Slack or Discord through a small relay, at [ntfy](https://ntfy.sh) for your phone, or at n8n, Zapier or Make.
+
+It is the other direction of a [webhook trigger](/api/webhooks), which starts a coworker run from outside.
+
+## Create a webhook
+
+Open the workspace menu, then **Webhooks**, and press **New webhook**:
+
+- **Name**: how you tell it apart in the list.
+- **URL**: where Rerun sends the events. It must answer `2xx`.
+- **Coworkers**: **All coworkers**, the ones you create later included, or the ones you pick. Workspace events (members, credit, machine) are sent whatever you pick. A deleted coworker leaves the list; a webhook whose last picked coworker is deleted is paused, back on **All coworkers**.
+- **Events**: the events of the [catalog](#events) to send, at least one.
+
+Only an admin of the workspace sees and manages webhooks. On Rerun Cloud, they come with an active subscription, like [API keys](/api/authentication).
+
+A workspace holds up to 20 webhooks. The switch of each row pauses it: a paused webhook receives no new event.
+
+## What Rerun sends
+
+Each event is one `POST` with a JSON body:
+
+```json
+{
+  "id": "evt_Qm3Jt0wVb9cK2nRf",
+  "type": "run.failed",
+  "created_at": "2026-12-02T09:41:07.000Z",
+  "workspace": { "id": "4211", "name": "Acme" },
+  "coworker": { "id": "6f1c…", "name": "Basile" },
+  "run": {
+    "id": "run_9d0e",
+    "status": "failed",
+    "source": "schedule",
+    "conversation_id": "s_42ab",
+    "answer": null,
+    "error": "Stripe API returned 401",
+    "error_code": "provider_error",
+    "steps": 7,
+    "model": "claude-sonnet-5-5",
+    "url": "https://app.rerun.build/?agent=6f1c…&session=s_42ab"
+  }
+}
+```
+
+- `id` names the event. The same event sent again (a retry, or **Send again**) keeps its `id`, so your server can ignore what it already handled.
+- `coworker` is `null` on a workspace event.
+- One object named after the family carries the details: `run`, `conversation`, `message`, `mention`, `request` (what a coworker asks for), `answer` (what someone answered), `connection`, `credit`, `skill_proposal`, `brain_proposal`, `published`, `schedule`, `trigger`, `change` (with `coworker.*`), `member` or `machine`.
+- `url` opens the conversation or the coworker in the app, when there is one.
+- A run answer or error longer than 16,000 characters is cut, the link gives the rest.
+
+The request carries these headers:
+
+| Header | Value |
+| --- | --- |
+| `Content-Type` | `application/json` |
+| `User-Agent` | `Rerun-Webhooks/1.0` |
+| `Rerun-Event` | The event type, as in `type`. |
+| `Rerun-Delivery` | The id of this delivery. |
+| `Rerun-Signature` | `t=<unix seconds>,v1=<signature>`. See [Check the signature](#check-the-signature). |
+
+## Check the signature
+
+Every webhook has a signing secret, starting with `whsec_`. Find it on the page of the webhook, under **Signing secret**.
+
+`v1` is the hexadecimal HMAC-SHA256 of `<t>.<raw body>` under that secret, the way Stripe signs. Compute it on the raw body, before any JSON parsing, compare it in constant time, and refuse a `t` older than five minutes to stop a replay.
+
+<CodeGroup>
+
+```js Node
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+export function isFromRerun(rawBody, header, secret, toleranceSeconds = 300) {
+    const parts = Object.fromEntries(header.split(',').map(part => part.split('=')))
+    const timestamp = Number(parts.t)
+    if (!timestamp || Math.abs(Date.now() / 1000 - timestamp) > toleranceSeconds) return false
+    const expected = createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest('hex')
+    const given = Buffer.from(parts.v1 ?? '', 'hex')
+    return given.length === expected.length / 2 && timingSafeEqual(given, Buffer.from(expected, 'hex'))
+}
+```
+
+```python Python
+import hashlib, hmac, time
+
+def is_from_rerun(raw_body: bytes, header: str, secret: str, tolerance_seconds: int = 300) -> bool:
+    parts = dict(part.split("=", 1) for part in header.split(","))
+    timestamp = int(parts.get("t", "0"))
+    if not timestamp or abs(time.time() - timestamp) > tolerance_seconds:
+        return False
+    expected = hmac.new(secret.encode(), f"{timestamp}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, parts.get("v1", ""))
+```
+
+</CodeGroup>
+
+**Rotate** gives the webhook a new secret. The old one stops working at once: update your server right after.
+
+## Retries and the delivery log
+
+A delivery succeeds on any `2xx` answer within 10 seconds. Anything else, a `3xx` included (redirects are not followed), counts as a failure, and Rerun tries again after 1, 5, 30 then 90 minutes: 5 attempts over about two hours. Then the delivery is marked failed.
+
+The page of a webhook lists its last 20 deliveries: the answer code (or **Timed out**), the attempt, how long your server took, the headers and the body sent. Open a row to read them.
+
+- **Send a test** sends a `webhook.test` event, whatever the webhook listens to, paused or not.
+- **Send again** delivers the same event once more, with the same `id`.
+
+Each row of the list shows how the webhook is doing: **Healthy** when its last delivery went through, **Failing** when it failed or waits for its next attempt, **No deliveries yet**, or **Paused**.
+
+Rerun keeps events and their deliveries for 30 days.
+
+## Addresses Rerun refuses
+
+The URL must start with `https://` or `http://` and reach a public address: Rerun refuses a URL that resolves to a private, local or link-local address (`localhost`, `10.x`, `192.168.x`, `169.254.x`…), when you save it and again at every delivery.
+
+A self-hosted install can allow them with `RERUN_WEBHOOKS_PRIVATE_URLS=on`, to post to ntfy or n8n on its own network. See [Configuration](/self-host/configuration#tuning).
+
+## Events
+
+### Runs
+
+| Event | Occurs when |
+| --- | --- |
+| `run.started` | A coworker starts a run, from a person, a schedule, a trigger, the API or another coworker. |
+| `run.completed` | A run ends with its answer. |
+| `run.failed` | A run stops on an error. |
+| `run.cancelled` | Someone stops a run before its end. |
+| `run.skipped` | A scheduled run does not start, the workspace being out of credit or over its subscription limit. |
+
+### Messages
+
+| Event | Occurs when |
+| --- | --- |
+| `conversation.created` | A new conversation opens with a coworker. |
+| `message.created` | A coworker posts a message in a conversation. |
+| `mention.created` | A coworker or a teammate mentions a member. |
+
+### Approvals
+
+| Event | Occurs when |
+| --- | --- |
+| `approval.requested` | A coworker waits for a go before it acts. |
+| `approval.approved` | Someone approves the request. |
+| `approval.refused` | Someone refuses the request. |
+
+### Questions
+
+| Event | Occurs when |
+| --- | --- |
+| `question.asked` | A coworker asks a person something before it goes on. |
+| `question.answered` | Someone answers the question. |
+
+### Logins and connections
+
+| Event | Occurs when |
+| --- | --- |
+| `credential.requested` | A coworker needs a login or a key to go on. |
+| `credential.provided` | Someone gives the login or the key. |
+| `connection.requested` | A coworker asks to connect an app or an MCP server. |
+| `connection.connected` | An app or an MCP server is connected. |
+| `connection.expired` | A connection stops working and needs a new sign in. |
+
+### Spending
+
+| Event | Occurs when |
+| --- | --- |
+| `spend.requested` | A coworker asks to spend money or paid credit. |
+| `spend.answered` | Someone allows or refuses the spend. |
+| `credit.low` | The workspace credit falls under a fifth of the month. |
+| `credit.exhausted` | The workspace credit runs out and runs pause. |
+
+### Computer
+
+| Event | Occurs when |
+| --- | --- |
+| `takeover.requested` | A coworker asks a person to take over its computer. |
+| `takeover.ended` | The person hands the computer back. |
+
+### Skills
+
+| Event | Occurs when |
+| --- | --- |
+| `skill_proposal.created` | A coworker proposes a new skill or a change to one. |
+| `skill_proposal.accepted` | Someone accepts the proposal and the skill is applied. |
+| `skill_proposal.dismissed` | Someone dismisses the proposal. |
+
+### Brain
+
+| Event | Occurs when |
+| --- | --- |
+| `brain_proposal.created` | A coworker proposes to add or edit a Brain page. |
+| `brain_proposal.accepted` | Someone accepts the change. |
+| `brain_proposal.dismissed` | Someone dismisses the change. |
+| `published.created` | A coworker publishes a page or a file at a public link. |
+
+### Schedules and triggers
+
+| Event | Occurs when |
+| --- | --- |
+| `schedule.fired` | A schedule comes due and wakes its coworker. |
+| `trigger.received` | An incoming webhook reaches a trigger. |
+
+### Coworkers
+
+| Event | Occurs when |
+| --- | --- |
+| `coworker.created` | A coworker joins the workspace, built or installed from a template. |
+| `coworker.updated` | Its name, model, soul or Box changes. |
+| `coworker.paused` | A coworker is turned off. |
+| `coworker.resumed` | A coworker is turned back on. |
+| `coworker.deleted` | A coworker is removed. |
+
+### Workspace
+
+| Event | Occurs when |
+| --- | --- |
+| `member.joined` | Someone joins the workspace. |
+| `member.removed` | A member leaves or is removed. |
+| `machine.alert` | The machine disk fills past 80 % or 95 %. |
+| `machine.recovered` | The machine disk is back under its alert. |
+
+### Good to know
+
+- `run.started`, `run.skipped` and `brain_proposal.created` come from the machine of the workspace: they start once it runs a version of Rerun that sends them.
+- `run.skipped` is sent once per occurrence of a schedule that cannot start for lack of credit or over the subscription limit. A coworker that is switched off sends `coworker.paused` instead.
+- `machine.alert` and `machine.recovered` watch the disk of the machine, at 80 % and 95 %. They are sent where Rerun measures the disk, on Rerun Cloud.
+- `credit.*` concern the Rerun credit, on Rerun Cloud.
+- The Chief of Staff sends no events: webhooks follow the coworkers.
+- A request (`approval.requested`, `question.asked`…) carries the id of the tool call in `request.id`. The answer that closes it (`approval.approved`, `question.answered`…) carries the conversation in `answer.conversation_id`.

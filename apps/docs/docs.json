@@ -135,7 +135,7 @@
           },
           {
             "group": "HTTP",
-            "pages": ["api/webhooks", "api/limits"]
+            "pages": ["api/webhooks", "api/outgoing-webhooks", "api/limits"]
           }
         ]
       }

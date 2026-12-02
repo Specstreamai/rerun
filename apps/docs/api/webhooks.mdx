@@ -11,6 +11,8 @@ https://app.rerun.build/api/t/{agentId}/{slug}/{token}
 
 Create a trigger in the app under the coworker **Triggers** tab, or with [`upsert_trigger`](/api/tools/triggers#upsert_trigger). Both give you the full URL.
 
+To hear back from Rerun when a run ends or a coworker needs someone, use an [outgoing webhook](/api/outgoing-webhooks).
+
 ## The URL is the credential
 
 There is no signature, no secret header and no allowlist. Whoever holds the URL can fire the coworker, as many times as they want.

@@ -82,6 +82,7 @@ Keep every secret stable once set: changing one invalidates what it already sign
 | `MOBILE_OAUTH_TICKET_SECRET` | Generated | empty | Signs the short-lived context of every OAuth sign-in to an app (catalog apps, MCP servers, Composio, managed sign-in), from the browser, the desktop app or the mobile app, the Claude and ChatGPT sign-ins started from the mobile app, and the Grok sign-in wherever it is started, the browser included. It also signs the registration of Claude Desktop, claude.ai, the ChatGPT app or any client that connects to the API by OAuth: changing it makes those clients register and sign in again. Without it, those sign-ins fail with "MOBILE_OAUTH_TICKET_SECRET is not configured on this server.", and the OAuth registration of the API answers `503`. |
 | `UNSUBSCRIBE_SECRET` | Generated | empty | Signs the unsubscribe link of notification emails. See [Email](#email). |
 | `TWO_STEP_SEAL_KEY` | Generated | empty | Seals the secret Rerun finishes a sign-in with after a backup code, a passkey or the desktop app's hand-off, on accounts with [two-step verification](/account-security). One key or several, comma separated: the first seals, every one opens. See [Sign-in](#sign-in). |
+| `WEBHOOK_SEAL_KEY` | Generated | empty | Seals the signing secret of every [outgoing webhook](/api/outgoing-webhooks). One key or several, comma separated: the first seals, every one opens. Without it, `SUPABASE_SECRET_KEY` seals them. |
 | `PUBLISHED_ACCESS_SECRET` | With `PUBLISH_HOST` | empty | Signs access to published pages. See [Published files and pages](#published-files-and-pages). |
 
 To set one by hand instead, generate it with Node, for example:
@@ -192,6 +193,7 @@ See [Mobile app](/self-host/mobile).
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `ENGINE_CHAT_TIMEOUT_MS` | `3600000` (one hour) | How long the app waits on one chat call to an engine before giving up. |
+| `RERUN_WEBHOOKS_PRIVATE_URLS` | empty | `on` lets an [outgoing webhook](/api/outgoing-webhooks) post to a private or local address, such as ntfy or n8n on your network. Empty refuses them, as Rerun Cloud does: leave it empty when people you do not trust are admins of a workspace. |
 
 ## Set by docker compose
 
