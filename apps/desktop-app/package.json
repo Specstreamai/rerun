@@ -3,7 +3,7 @@
     "productName": "Rerun",
     "description": "Rerun for macOS, Windows and Linux",
     "license": "AGPL-3.0-only",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "private": true,
     "type": "module",
     "author": {
