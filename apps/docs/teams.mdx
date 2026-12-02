@@ -99,6 +99,26 @@ Open the workspace pill, then **Settings**, and turn on **Reduce motion**. It ap
 
 Two-step verification (an authenticator app, passkeys and backup codes) and the list of where you are signed in live in the **Security** tab of **Account**. See [Account security](/account-security).
 
+## Delete a workspace
+
+To delete one workspace and keep your account and your other workspaces, open that workspace, then the workspace pill, then **Settings**. **Delete this workspace** is the last row. You type the name of the workspace to confirm (or click it to copy it, then paste it), and Rerun opens another workspace of yours.
+
+Deleting a workspace:
+
+- Erases its coworkers, its Boxes, its files and its conversations, and deletes its machine. Its [backups](/concepts#backups) cannot be deleted early: they expire on their own, within 30 days.
+- Takes away the access of everyone in it. A member with no other workspace gets a new, empty one.
+- Ends its plan. A lifetime plan goes with the workspace: it cannot move to another one.
+
+On a self-hosted Rerun, the server stays: Rerun erases the workspace's coworkers from it and detaches it, so you can pair it with another workspace (see [Remove or replace a server](/self-host/servers#remove-or-replace-a-server)). The shared folder stays on the server, and a server that does not answer at that moment keeps its coworkers' folders too.
+
+It cannot be undone. The row stays greyed out, and says why, when:
+
+- the workspace is your only one: [delete your account](#delete-your-account) instead;
+- you are not an admin of it;
+- its subscription still renews: **Open billing** takes you to cancel it first;
+- one of its coworkers is still running, or its machine is being archived or restored;
+- an organization runs it: the organization deletes it from its console.
+
 ## Delete your account
 
 Open the workspace pill in the top left corner, then **Account**, then the **Delete account** tab. You type `DELETE` to confirm (or click it to copy it, then paste it), and you are signed out.

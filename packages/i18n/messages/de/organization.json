@@ -177,7 +177,6 @@
         "deleteConfirm": {
             "title": "Diesen Workspace löschen?",
             "description": "Coworker, Dateien und Unterhaltungen werden endgültig gelöscht. Das Guthaben, das du vergeben hast und das nicht verbraucht wurde, geht zurück in deine Reserve.",
-            "type": "Gib zur Bestätigung <strong></strong> ein.",
             "confirm": "Löschen"
         },
         "busy": "Warte, bis es fertig ist",

@@ -21,7 +21,21 @@
         "pickIllustration": "Of kies een illustratie",
         "showLess": "Minder tonen",
         "showAll": "Alle {count} tonen",
-        "illustrationOption": "Illustratie {number}"
+        "illustrationOption": "Illustratie {number}",
+        "delete": {
+            "title": "Deze workspace verwijderen",
+            "description": "Je account en je andere workspaces blijven bestaan.",
+            "button": "Workspace verwijderen",
+            "buttonShort": "Verwijderen",
+            "openBilling": "Facturatie openen",
+            "blocked": {
+                "organization": "Je organisatie beheert deze workspace.",
+                "member": "Alleen een admin van deze workspace kan hem verwijderen.",
+                "only": "Je enige workspace. Verwijder in plaats daarvan je account.",
+                "renews": "Het abonnement wordt nog verlengd. Zeg het eerst op.",
+                "busy": "Er draait nog een coworker. Probeer het opnieuw zodra die klaar is."
+            }
+        }
     },
     "access": {
         "paused": "Neem eerst een abonnement om je workspace te herstellen",

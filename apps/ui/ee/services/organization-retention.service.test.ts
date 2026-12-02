@@ -18,12 +18,12 @@ vi.mock('@/lib/email/recipient', async () => {
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: async () => 'en' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({
-    destroyOrganizationMachine: mocks.destroy,
     archiveOrganizationMachine: vi.fn(async () => {}),
     restoreOrganizationMachine: vi.fn(async () => {}),
     readOrganizationMachine: vi.fn(async () => null),
     readOrganizationMachines: vi.fn(async () => new Map()),
 }))
+vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: mocks.destroy, subscriptionStillCharges: async () => false }))
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: mocks.stopBilling }))
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn(async () => {}) }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn(async () => {}) }))

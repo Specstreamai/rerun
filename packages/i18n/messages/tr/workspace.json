@@ -21,7 +21,21 @@
         "pickIllustration": "Veya bir illüstrasyon seçin",
         "showLess": "Daha az göster",
         "showAll": "Tümünü göster ({count})",
-        "illustrationOption": "İllüstrasyon {number}"
+        "illustrationOption": "İllüstrasyon {number}",
+        "delete": {
+            "title": "Bu çalışma alanını sil",
+            "description": "Hesabınız ve diğer çalışma alanlarınız kalır.",
+            "button": "Çalışma alanını sil",
+            "buttonShort": "Sil",
+            "openBilling": "Faturalandırmayı aç",
+            "blocked": {
+                "organization": "Bu çalışma alanını kuruluşunuz yönetiyor.",
+                "member": "Bu çalışma alanını yalnızca bir yöneticisi silebilir.",
+                "only": "Tek çalışma alanınız. Bunun yerine hesabınızı silin.",
+                "renews": "Aboneliği hâlâ yenileniyor. Önce iptal edin.",
+                "busy": "Bir coworker hâlâ çalışıyor. Durduğunda tekrar deneyin."
+            }
+        }
     },
     "access": {
         "paused": "Önce çalışma alanınızı geri yüklemek için abone olun",

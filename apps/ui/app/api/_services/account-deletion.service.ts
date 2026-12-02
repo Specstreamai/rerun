@@ -48,11 +48,17 @@ async function workspacesOf(admin: Client, userId: string): Promise<OwnWorkspace
     }))
 }
 
-// The workspaces only this user is left in, whose subscription has to be cancelled through the
-// billing flow before the account can go. Shared workspaces carry on with their other members.
+// A subscription that has to be cancelled through the billing flow before its workspace can go.
+export async function stillCharges(workspace: { stripeSubscriptionId: string | null; subscriptionStatus: string | null }): Promise<boolean> {
+    if (!workspace.stripeSubscriptionId || !LIVE_SUBSCRIPTION_STATUSES.has(workspace.subscriptionStatus ?? '')) return false
+    return subscriptionStillCharges(workspace.stripeSubscriptionId)
+}
+
+// The workspaces only this user is left in that still charge. Shared workspaces carry on with their
+// other members.
 async function blockersAmong(workspaces: OwnWorkspace[]): Promise<AccountDeletionBlocker[]> {
-    const candidates = workspaces.filter(workspace => !workspace.shared && workspace.stripeSubscriptionId && LIVE_SUBSCRIPTION_STATUSES.has(workspace.subscriptionStatus ?? ''))
-    const charging = await Promise.all(candidates.map(workspace => subscriptionStillCharges(workspace.stripeSubscriptionId!)))
+    const candidates = workspaces.filter(workspace => !workspace.shared)
+    const charging = await Promise.all(candidates.map(stillCharges))
     return candidates.filter((_, index) => charging[index]).map(workspace => ({ workspaceId: workspace.id, name: workspace.name }))
 }
 

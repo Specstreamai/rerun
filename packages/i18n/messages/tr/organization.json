@@ -177,7 +177,6 @@
         "deleteConfirm": {
             "title": "Bu çalışma alanı silinsin mi?",
             "description": "Coworker'ları, dosyaları ve konuşmaları kalıcı olarak silinir. Verdiğiniz ve harcanmamış kredi rezervinize döner.",
-            "type": "Onaylamak için <strong></strong> yazın.",
             "confirm": "Sil"
         },
         "busy": "İşlem bitene kadar bekleyin",

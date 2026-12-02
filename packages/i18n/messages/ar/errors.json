@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "يشير عنوان URL هذا إلى عنوان خاص أو محلي. استخدم عنوان URL عامًا.",
     "webhookNeedsEvents": "اختر حدثًا واحدًا على الأقل.",
     "webhookUnknownCoworker": "أحد الزملاء ليس في مساحة العمل هذه.",
-    "tooManyWebhooks": "بلغت مساحة العمل هذه الحد الأقصى من خطافات الويب ({max}). احذف واحدًا لإنشاء آخر."
+    "tooManyWebhooks": "بلغت مساحة العمل هذه الحد الأقصى من خطافات الويب ({max}). احذف واحدًا لإنشاء آخر.",
+    "workspaceDeletionOrganization": "تدير مؤسستك مساحة العمل هذه.",
+    "workspaceDeletionOnly": "هذه مساحة عملك الوحيدة. احذف حسابك بدلًا من ذلك.",
+    "workspaceDeletionRenews": "لا يزال اشتراكها يتجدد. ألغه أولًا.",
+    "workspaceDeletionBusy": "لا يزال أحد الزملاء يعمل. حاول مجددًا بعد أن يتوقف."
 }

@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "이 URL은 비공개 또는 로컬 주소를 가리켜요. 공개 URL을 사용하세요.",
     "webhookNeedsEvents": "이벤트를 하나 이상 선택하세요.",
     "webhookUnknownCoworker": "동료 중 한 명이 이 워크스페이스에 없어요.",
-    "tooManyWebhooks": "이 워크스페이스에는 이미 웹훅이 {max}개 있어요. 새로 만들려면 하나를 삭제하세요."
+    "tooManyWebhooks": "이 워크스페이스에는 이미 웹훅이 {max}개 있어요. 새로 만들려면 하나를 삭제하세요.",
+    "workspaceDeletionOrganization": "조직에서 관리하는 워크스페이스예요.",
+    "workspaceDeletionOnly": "유일한 워크스페이스예요. 대신 계정을 삭제하세요.",
+    "workspaceDeletionRenews": "구독이 아직 갱신돼요. 먼저 해지하세요.",
+    "workspaceDeletionBusy": "동료가 아직 실행 중이에요. 멈춘 뒤 다시 시도하세요."
 }

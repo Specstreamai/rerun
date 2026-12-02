@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "Retour",
         "backTo": "Retour à {page}"
+    },
+    "deleteWorkspace": {
+        "title": "Supprimer {name} ?",
+        "description": "Cette action est irréversible.",
+        "consequences": {
+            "erased": "Ses coworkers, fichiers et conversations sont effacés.",
+            "members": "Ses membres perdent leur accès.",
+            "stays": "Votre compte et vos autres workspaces sont conservés."
+        },
+        "lifetime": "Son plan à vie part avec lui. Il ne peut pas être transféré sur un autre workspace.",
+        "type": "Tapez <strong></strong> pour confirmer.",
+        "confirm": "Supprimer le workspace"
     }
 }

@@ -24,9 +24,10 @@ import { applyCoworkerLanguage } from '@/app/api/_services/coworker-language.ser
 import { applyAgentTimezone } from '@/app/api/_services/agent-timezone.service'
 import { validTimeZone } from '@rerun/contracts'
 import { isStableLocale } from '@rerun/i18n'
-import { failure } from '@/lib/i18n/action-error'
+import { AppError, failure, failureOf } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
+import { deletePersonalWorkspace, workspaceDeletionStatus, type WorkspaceDeletionStatus } from '@/app/api/_services/workspace-deletion.service'
 
 async function requireUserId(): Promise<string> {
     const { user } = await getServerSession()
@@ -163,4 +164,28 @@ export async function enterSandboxAction(): Promise<ActionResult<{ workspaceId: 
 export async function ensureSandboxSpaceAction(): Promise<ActionResult | { ok: false; error: string; locked: true }> {
     const workspaceId = await requireSandboxWorkspaceId()
     return (await ensureSandboxSpace(workspaceId)) ?? { ok: true }
+}
+
+// Why the open workspace cannot be deleted from its settings, if it cannot.
+export async function getWorkspaceDeletionStatusAction(): Promise<ActionResult<WorkspaceDeletionStatus>> {
+    try {
+        const { supabase, userId, role, workspace } = await requireWorkspaceContext()
+        return { ok: true, ...(await workspaceDeletionStatus({ supabase, userId, role, workspaceId: workspace.id })) }
+    } catch (err) {
+        return failureOf(err, 'generic')
+    }
+}
+
+// Deletes the open workspace once its name was typed. The caller already points at another one of
+// theirs when this answers: the tab only has to follow.
+export async function deleteWorkspaceAction(params: { confirmation: string }): Promise<ActionResult> {
+    try {
+        const { supabase, userId, role, workspace } = await requireWorkspaceContext()
+        await deletePersonalWorkspace({ supabase, userId, role, workspaceId: workspace.id }, params.confirmation)
+        return { ok: true }
+    } catch (err) {
+        if (err instanceof AppError) return failure(err.code, err.params)
+        console.error('[workspace] deletion failed', err)
+        return failure('deleteWorkspaceFailed')
+    }
 }

@@ -177,7 +177,6 @@
         "deleteConfirm": {
             "title": "Deze workspace verwijderen?",
             "description": "De coworkers, bestanden en gesprekken worden definitief gewist. Tegoed dat je hebt gegeven en dat nog niet is uitgegeven, gaat terug naar je reserve.",
-            "type": "Typ <strong></strong> om te bevestigen.",
             "confirm": "Verwijderen"
         },
         "busy": "Wacht tot het klaar is",

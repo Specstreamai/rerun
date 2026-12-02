@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "ה-URL הזה מפנה לכתובת פרטית או מקומית. יש להשתמש ב-URL ציבורי.",
     "webhookNeedsEvents": "יש לבחור אירוע אחד לפחות.",
     "webhookUnknownCoworker": "אחד העמיתים לא נמצא בסביבת העבודה הזו.",
-    "tooManyWebhooks": "בסביבת העבודה הזו כבר יש {max} וובהוקים. יש למחוק אחד כדי ליצור אחר."
+    "tooManyWebhooks": "בסביבת העבודה הזו כבר יש {max} וובהוקים. יש למחוק אחד כדי ליצור אחר.",
+    "workspaceDeletionOrganization": "הארגון שלך מנהל את סביבת העבודה הזו.",
+    "workspaceDeletionOnly": "זו סביבת העבודה היחידה שלך. במקום זאת יש למחוק את החשבון.",
+    "workspaceDeletionRenews": "המינוי שלה עדיין מתחדש. יש לבטל אותו קודם.",
+    "workspaceDeletionBusy": "עמית עדיין פועל. אפשר לנסות שוב כשיסיים."
 }

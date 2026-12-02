@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "Înapoi",
         "backTo": "Înapoi la {page}"
+    },
+    "deleteWorkspace": {
+        "title": "Ștergeți {name}?",
+        "description": "Acțiunea nu poate fi anulată.",
+        "consequences": {
+            "erased": "Coworkerii, fișierele și conversațiile lui sunt șterse.",
+            "members": "Membrii lui pierd accesul.",
+            "stays": "Contul dumneavoastră și celelalte spații de lucru rămân."
+        },
+        "lifetime": "Planul pe viață dispare odată cu el. Nu poate fi mutat în alt spațiu de lucru.",
+        "type": "Tastați <strong></strong> pentru confirmare.",
+        "confirm": "Ștergeți spațiul de lucru"
     }
 }

@@ -87,7 +87,9 @@
         "mcpConnect.hints.codexCliOnly": "Under the ChatGPT command: it works in the Codex CLI, not in the ChatGPT app.",
         "shortcuts.actions.askRerun": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "shortcuts.actions.holdToTalk": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
-        "headerBar.backTo": "Accessible label of the back button in a dialog header. {page} is the name of the page it goes back to, like Billing."
+        "headerBar.backTo": "Accessible label of the back button in a dialog header. {page} is the name of the page it goes back to, like Billing.",
+        "deleteWorkspace.title": "{name} is the name of the workspace about to be deleted, like Acme.",
+        "deleteWorkspace.type": "<strong></strong> is replaced by the workspace name in a copyable chip. The user must type that name."
     },
     "account": {
         "emailChangeNeedsCurrentAddress": "This change still has to be confirmed from your current address.",
@@ -977,5 +979,17 @@
     "headerBar": {
         "back": "Back",
         "backTo": "Back to {page}"
+    },
+    "deleteWorkspace": {
+        "title": "Delete {name}?",
+        "description": "This cannot be undone.",
+        "consequences": {
+            "erased": "Its coworkers, files and conversations are erased.",
+            "members": "Its members lose access.",
+            "stays": "Your account and your other workspaces stay."
+        },
+        "lifetime": "Its lifetime plan goes with it. It cannot move to another workspace.",
+        "type": "Type <strong></strong> to confirm.",
+        "confirm": "Delete workspace"
     }
 }

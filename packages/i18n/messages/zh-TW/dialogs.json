@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "返回",
         "backTo": "返回 {page}"
+    },
+    "deleteWorkspace": {
+        "title": "要刪除 {name} 嗎？",
+        "description": "此動作無法復原。",
+        "consequences": {
+            "erased": "它的同事、檔案和對話都會被清除。",
+            "members": "它的成員會失去存取權。",
+            "stays": "您的帳號和其他工作區會保留。"
+        },
+        "lifetime": "它的終身方案會一併刪除，無法轉移到其他工作區。",
+        "type": "輸入 <strong></strong> 以確認。",
+        "confirm": "刪除工作區"
     }
 }

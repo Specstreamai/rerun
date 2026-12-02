@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "Voltar",
         "backTo": "Voltar para {page}"
+    },
+    "deleteWorkspace": {
+        "title": "Excluir {name}?",
+        "description": "Isso não pode ser desfeito.",
+        "consequences": {
+            "erased": "Os coworkers, arquivos e conversas dele são apagados.",
+            "members": "Os membros dele perdem o acesso.",
+            "stays": "Sua conta e seus outros workspaces continuam."
+        },
+        "lifetime": "O plano vitalício vai junto. Ele não pode passar para outro workspace.",
+        "type": "Digite <strong></strong> para confirmar.",
+        "confirm": "Excluir workspace"
     }
 }

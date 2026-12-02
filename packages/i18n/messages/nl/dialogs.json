@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "Terug",
         "backTo": "Terug naar {page}"
+    },
+    "deleteWorkspace": {
+        "title": "{name} verwijderen?",
+        "description": "Dit kan niet ongedaan worden gemaakt.",
+        "consequences": {
+            "erased": "De coworkers, bestanden en gesprekken worden gewist.",
+            "members": "De leden verliezen de toegang.",
+            "stays": "Je account en je andere workspaces blijven bestaan."
+        },
+        "lifetime": "Het lifetime-abonnement verdwijnt mee. Het kan niet naar een andere workspace.",
+        "type": "Typ <strong></strong> om te bevestigen.",
+        "confirm": "Workspace verwijderen"
     }
 }

@@ -21,7 +21,21 @@
         "pickIllustration": "或選擇一張插圖",
         "showLess": "顯示較少",
         "showAll": "顯示全部 {count} 張",
-        "illustrationOption": "插圖 {number}"
+        "illustrationOption": "插圖 {number}",
+        "delete": {
+            "title": "刪除這個工作區",
+            "description": "您的帳號和其他工作區會保留。",
+            "button": "刪除工作區",
+            "buttonShort": "刪除",
+            "openBilling": "開啟帳單",
+            "blocked": {
+                "organization": "這個工作區由您的組織管理。",
+                "member": "只有這個工作區的管理員可以刪除它。",
+                "only": "這是您唯一的工作區。請改為刪除您的帳號。",
+                "renews": "它的訂閱仍會續訂。請先取消。",
+                "busy": "仍有同事在執行中。請在停止後再試一次。"
+            }
+        }
     },
     "access": {
         "paused": "請先訂閱以恢復您的工作區",

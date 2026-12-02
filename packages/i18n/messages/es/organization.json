@@ -177,7 +177,6 @@
         "deleteConfirm": {
             "title": "¿Eliminar este workspace?",
             "description": "Sus coworkers, archivos y conversaciones se borran para siempre. El crédito que le diste y que no ha gastado vuelve a tu reserva.",
-            "type": "Escribe <strong></strong> para confirmar.",
             "confirm": "Eliminar"
         },
         "busy": "Espera a que termine",

@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "Atrás",
         "backTo": "Volver a {page}"
+    },
+    "deleteWorkspace": {
+        "title": "¿Eliminar {name}?",
+        "description": "No se puede deshacer.",
+        "consequences": {
+            "erased": "Se borran sus coworkers, archivos y conversaciones.",
+            "members": "Sus miembros pierden el acceso.",
+            "stays": "Tu cuenta y tus otros workspaces se conservan."
+        },
+        "lifetime": "Su plan vitalicio se va con él. No puede pasar a otro workspace.",
+        "type": "Escribe <strong></strong> para confirmar.",
+        "confirm": "Eliminar workspace"
     }
 }

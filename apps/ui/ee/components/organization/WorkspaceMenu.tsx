@@ -4,12 +4,11 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
+import { DeleteWorkspaceDialog } from '@/components/dialogs/DeleteWorkspaceDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ArchiveIcon, ArrowLeftIcon, EllipsisIcon, RotateCwIcon, Trash2Icon, type LucideIcon } from '@/lib/icons'
-
-import { DeleteWorkspaceDialog } from './DeleteWorkspaceDialog'
 
 export type LifecycleAction = 'archive' | 'restore' | 'delete'
 
@@ -49,7 +48,18 @@ export function WorkspaceMenu({ name, archived, busy, reasons, onRestart, onTake
             </DropdownMenu>
             <ConfirmDialog open={confirming === 'restart'} onOpenChange={close} title={t('machine.restartConfirm.title')} description={t('machine.restartConfirm.description')} confirmLabel={t('machine.restartConfirm.confirm')} confirmVariant="default" onConfirm={onRestart} />
             <ConfirmDialog open={confirming === 'archive'} onOpenChange={close} title={t('danger.archiveConfirm.title', { name })} description={t('danger.archiveConfirm.description')} confirmLabel={t('danger.archiveConfirm.confirm')} onConfirm={onArchive} />
-            <DeleteWorkspaceDialog open={confirming === 'delete'} onOpenChange={close} name={name} onConfirm={onDelete} />
+            <DeleteWorkspaceDialog
+                open={confirming === 'delete'}
+                onOpenChange={close}
+                name={name}
+                title={t('danger.deleteConfirm.title')}
+                description={t('danger.deleteConfirm.description')}
+                confirmLabel={t('danger.deleteConfirm.confirm')}
+                onConfirm={() => {
+                    setConfirming(null)
+                    onDelete()
+                }}
+            />
         </>
     )
 }

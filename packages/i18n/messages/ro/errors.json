@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "Acest URL indică o adresă privată sau locală. Folosiți un URL public.",
     "webhookNeedsEvents": "Alegeți cel puțin un eveniment.",
     "webhookUnknownCoworker": "Unul dintre coworkeri nu face parte din acest spațiu de lucru.",
-    "tooManyWebhooks": "Acest spațiu de lucru a atins limita de webhook-uri ({max}). Ștergeți unul pentru a crea altul."
+    "tooManyWebhooks": "Acest spațiu de lucru a atins limita de webhook-uri ({max}). Ștergeți unul pentru a crea altul.",
+    "workspaceDeletionOrganization": "Organizația dumneavoastră gestionează acest spațiu de lucru.",
+    "workspaceDeletionOnly": "Este singurul dumneavoastră spațiu de lucru. Ștergeți mai bine contul.",
+    "workspaceDeletionRenews": "Abonamentul lui încă se reînnoiește. Anulați-l mai întâi.",
+    "workspaceDeletionBusy": "Un coworker încă rulează. Încercați din nou după ce se oprește."
 }

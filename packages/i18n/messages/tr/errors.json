@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "Bu URL özel veya yerel bir adrese işaret ediyor. Herkese açık bir URL kullanın.",
     "webhookNeedsEvents": "En az bir olay seçin.",
     "webhookUnknownCoworker": "Coworker'lardan biri bu çalışma alanında değil.",
-    "tooManyWebhooks": "Bu çalışma alanında zaten {max} webhook var. Yenisini oluşturmak için birini silin."
+    "tooManyWebhooks": "Bu çalışma alanında zaten {max} webhook var. Yenisini oluşturmak için birini silin.",
+    "workspaceDeletionOrganization": "Bu çalışma alanını kuruluşunuz yönetiyor.",
+    "workspaceDeletionOnly": "Bu, tek çalışma alanınız. Bunun yerine hesabınızı silin.",
+    "workspaceDeletionRenews": "Aboneliği hâlâ yenileniyor. Önce iptal edin.",
+    "workspaceDeletionBusy": "Bir coworker hâlâ çalışıyor. Durduğunda tekrar deneyin."
 }

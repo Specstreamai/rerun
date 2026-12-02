@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "Deze URL wijst naar een privé- of lokaal adres. Gebruik een openbare URL.",
     "webhookNeedsEvents": "Kies minstens één gebeurtenis.",
     "webhookUnknownCoworker": "Een van de coworkers hoort niet bij deze workspace.",
-    "tooManyWebhooks": "Deze workspace heeft al {max} webhooks. Verwijder er een om een nieuwe aan te maken."
+    "tooManyWebhooks": "Deze workspace heeft al {max} webhooks. Verwijder er een om een nieuwe aan te maken.",
+    "workspaceDeletionOrganization": "Je organisatie beheert deze workspace.",
+    "workspaceDeletionOnly": "Dit is je enige workspace. Verwijder in plaats daarvan je account.",
+    "workspaceDeletionRenews": "Het abonnement wordt nog verlengd. Zeg het eerst op.",
+    "workspaceDeletionBusy": "Er draait nog een coworker. Probeer het opnieuw zodra die klaar is."
 }

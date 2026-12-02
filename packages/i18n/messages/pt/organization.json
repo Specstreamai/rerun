@@ -177,7 +177,6 @@
         "deleteConfirm": {
             "title": "Excluir este workspace?",
             "description": "Os coworkers, arquivos e conversas são apagados de vez. O crédito que você deu e que não foi gasto volta para a sua reserva.",
-            "type": "Digite <strong></strong> para confirmar.",
             "confirm": "Excluir"
         },
         "busy": "Espere terminar",

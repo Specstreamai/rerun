@@ -25,10 +25,10 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     archiveOrganizationMachine: mocks.archive,
     restoreOrganizationMachine: mocks.restore,
     restartOrganizationMachine: mocks.restart,
-    destroyOrganizationMachine: mocks.destroy,
     readOrganizationMachine: mocks.read,
     readOrganizationMachines: mocks.readMany,
 }))
+vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: mocks.destroy, subscriptionStillCharges: async () => false }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true, sendWorkspaceInviteEmail: mocks.sendWorkspaceInviteEmail, BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.test/og') }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))

@@ -7,7 +7,9 @@
         "settings.showAll": "Button expanding the grid of illustrations. {count} is how many there are.",
         "access.paused": "Tooltip of a disabled control while the workspace is paused (its plan ended and its machine was archived).",
         "access.sandboxNone": "Why a settings command is disabled in an expert's sandbox workspace: it has no settings, members or billing of its own.",
-        "settings.illustrationOption": "Screen reader label of one tile in a grid of abstract illustrations to pick as the workspace icon. {number} is its position in the grid."
+        "settings.illustrationOption": "Screen reader label of one tile in a grid of abstract illustrations to pick as the workspace icon. {number} is its position in the grid.",
+        "settings.delete.buttonShort": "The same button as \"Delete workspace\", on a phone screen where the full label does not fit. Keep it one short word.",
+        "settings.delete.blocked.only": "Why the button is disabled: this is the last workspace of the account, so the user should delete the whole account instead."
     },
     "settings": {
         "coworkersLanguage": "Coworkers' language",
@@ -31,7 +33,21 @@
         "pickIllustration": "Or pick an illustration",
         "showLess": "Show less",
         "showAll": "Show all {count}",
-        "illustrationOption": "Illustration {number}"
+        "illustrationOption": "Illustration {number}",
+        "delete": {
+            "title": "Delete this workspace",
+            "description": "Your account and your other workspaces stay.",
+            "button": "Delete workspace",
+            "buttonShort": "Delete",
+            "openBilling": "Open billing",
+            "blocked": {
+                "organization": "Your organization manages this workspace.",
+                "member": "Only an admin of this workspace can delete it.",
+                "only": "Your only workspace. Delete your account instead.",
+                "renews": "Its subscription still renews. Cancel it first.",
+                "busy": "A coworker is still running. Try again once it stops."
+            }
+        }
     },
     "access": {
         "paused": "Subscribe to restore your workspace first",

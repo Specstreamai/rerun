@@ -21,7 +21,21 @@
         "pickIllustration": "또는 일러스트 선택",
         "showLess": "간단히 보기",
         "showAll": "{count}개 모두 보기",
-        "illustrationOption": "일러스트 {number}"
+        "illustrationOption": "일러스트 {number}",
+        "delete": {
+            "title": "이 워크스페이스 삭제",
+            "description": "계정과 다른 워크스페이스는 그대로 남아요.",
+            "button": "워크스페이스 삭제",
+            "buttonShort": "삭제",
+            "openBilling": "결제 열기",
+            "blocked": {
+                "organization": "조직에서 관리하는 워크스페이스예요.",
+                "member": "이 워크스페이스의 관리자만 삭제할 수 있어요.",
+                "only": "유일한 워크스페이스예요. 대신 계정을 삭제하세요.",
+                "renews": "구독이 아직 갱신돼요. 먼저 해지하세요.",
+                "busy": "동료가 아직 실행 중이에요. 멈춘 뒤 다시 시도하세요."
+            }
+        }
     },
     "access": {
         "paused": "먼저 구독해서 워크스페이스를 복원하세요",

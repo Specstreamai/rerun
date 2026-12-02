@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "Esta URL apunta a una dirección privada o local. Usa una URL pública.",
     "webhookNeedsEvents": "Elige al menos un evento.",
     "webhookUnknownCoworker": "Uno de los coworkers no está en este workspace.",
-    "tooManyWebhooks": "Este workspace ya tiene {max} webhooks. Elimina uno para crear otro."
+    "tooManyWebhooks": "Este workspace ya tiene {max} webhooks. Elimina uno para crear otro.",
+    "workspaceDeletionOrganization": "Tu organización gestiona este workspace.",
+    "workspaceDeletionOnly": "Es tu único workspace. Mejor elimina tu cuenta.",
+    "workspaceDeletionRenews": "Su suscripción aún se renueva. Cancélala primero.",
+    "workspaceDeletionBusy": "Un coworker sigue en ejecución. Vuelve a intentarlo cuando termine."
 }

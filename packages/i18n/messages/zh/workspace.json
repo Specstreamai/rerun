@@ -21,7 +21,21 @@
         "pickIllustration": "或选择一张插图",
         "showLess": "收起",
         "showAll": "显示全部 {count} 个",
-        "illustrationOption": "插图 {number}"
+        "illustrationOption": "插图 {number}",
+        "delete": {
+            "title": "删除此工作区",
+            "description": "您的账号和其他工作区会保留。",
+            "button": "删除工作区",
+            "buttonShort": "删除",
+            "openBilling": "打开账单",
+            "blocked": {
+                "organization": "此工作区由您的组织管理。",
+                "member": "只有此工作区的管理员可以删除它。",
+                "only": "这是您唯一的工作区。请改为删除您的账号。",
+                "renews": "它的订阅仍会续订。请先取消。",
+                "busy": "仍有同事在运行。请在其停止后重试。"
+            }
+        }
     },
     "access": {
         "paused": "请先订阅以恢复您的工作区",

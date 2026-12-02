@@ -676,5 +676,9 @@
     "webhookUrlNotPublic": "此 URL 指向私有或本地地址。请使用公开 URL。",
     "webhookNeedsEvents": "请至少选择一个事件。",
     "webhookUnknownCoworker": "其中一位同事不在此工作区中。",
-    "tooManyWebhooks": "此工作区已有 {max} 个 Webhook。请删除一个后再创建。"
+    "tooManyWebhooks": "此工作区已有 {max} 个 Webhook。请删除一个后再创建。",
+    "workspaceDeletionOrganization": "此工作区由您的组织管理。",
+    "workspaceDeletionOnly": "这是您唯一的工作区。请改为删除您的账号。",
+    "workspaceDeletionRenews": "它的订阅仍会续订。请先取消。",
+    "workspaceDeletionBusy": "仍有同事在运行。请在其停止后重试。"
 }

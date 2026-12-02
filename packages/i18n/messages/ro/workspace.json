@@ -21,7 +21,21 @@
         "pickIllustration": "Sau alegeți o ilustrație",
         "showLess": "Afișați mai puțin",
         "showAll": "Afișați toate cele {count}",
-        "illustrationOption": "Ilustrația {number}"
+        "illustrationOption": "Ilustrația {number}",
+        "delete": {
+            "title": "Ștergeți acest spațiu de lucru",
+            "description": "Contul dumneavoastră și celelalte spații de lucru rămân.",
+            "button": "Ștergeți spațiul de lucru",
+            "buttonShort": "Ștergeți",
+            "openBilling": "Deschideți facturarea",
+            "blocked": {
+                "organization": "Organizația dumneavoastră gestionează acest spațiu de lucru.",
+                "member": "Doar un administrator al acestui spațiu de lucru îl poate șterge.",
+                "only": "Singurul dumneavoastră spațiu de lucru. Ștergeți mai bine contul.",
+                "renews": "Abonamentul lui încă se reînnoiește. Anulați-l mai întâi.",
+                "busy": "Un coworker încă rulează. Încercați din nou după ce se oprește."
+            }
+        }
     },
     "access": {
         "paused": "Abonați-vă mai întâi pentru a restabili spațiul de lucru",

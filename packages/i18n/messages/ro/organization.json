@@ -177,7 +177,6 @@
         "deleteConfirm": {
             "title": "Ștergeți acest spațiu de lucru?",
             "description": "Coworkerii, fișierele și conversațiile lui sunt șterse definitiv. Creditul acordat și necheltuit revine în rezerva dumneavoastră.",
-            "type": "Tastați <strong></strong> pentru confirmare.",
             "confirm": "Ștergeți"
         },
         "busy": "Așteptați să se termine",

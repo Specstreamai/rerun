@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "Geri",
         "backTo": "Geri dön: {page}"
+    },
+    "deleteWorkspace": {
+        "title": "{name} silinsin mi?",
+        "description": "Bu işlem geri alınamaz.",
+        "consequences": {
+            "erased": "Coworker'ları, dosyaları ve sohbetleri silinir.",
+            "members": "Üyeleri erişimini kaybeder.",
+            "stays": "Hesabınız ve diğer çalışma alanlarınız kalır."
+        },
+        "lifetime": "Ömür boyu planı da onunla gider. Başka bir çalışma alanına taşınamaz.",
+        "type": "Onaylamak için <strong></strong> yazın.",
+        "confirm": "Çalışma alanını sil"
     }
 }

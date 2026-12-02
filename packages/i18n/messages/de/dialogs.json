@@ -887,5 +887,17 @@
     "headerBar": {
         "back": "Zurück",
         "backTo": "Zurück zu {page}"
+    },
+    "deleteWorkspace": {
+        "title": "{name} löschen?",
+        "description": "Das kann nicht rückgängig gemacht werden.",
+        "consequences": {
+            "erased": "Seine Coworker, Dateien und Unterhaltungen werden gelöscht.",
+            "members": "Seine Mitglieder verlieren den Zugriff.",
+            "stays": "Dein Konto und deine anderen Workspaces bleiben erhalten."
+        },
+        "lifetime": "Sein Lifetime-Plan geht mit ihm. Er kann nicht auf einen anderen Workspace übertragen werden.",
+        "type": "Gib zur Bestätigung <strong></strong> ein.",
+        "confirm": "Workspace löschen"
     }
 }

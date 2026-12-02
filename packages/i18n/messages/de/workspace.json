@@ -21,7 +21,21 @@
         "pickIllustration": "Oder wähle eine Illustration",
         "showLess": "Weniger anzeigen",
         "showAll": "Alle {count} anzeigen",
-        "illustrationOption": "Illustration {number}"
+        "illustrationOption": "Illustration {number}",
+        "delete": {
+            "title": "Diesen Workspace löschen",
+            "description": "Dein Konto und deine anderen Workspaces bleiben erhalten.",
+            "button": "Workspace löschen",
+            "buttonShort": "Löschen",
+            "openBilling": "Abrechnung öffnen",
+            "blocked": {
+                "organization": "Deine Organisation verwaltet diesen Workspace.",
+                "member": "Nur ein Admin dieses Workspace kann ihn löschen.",
+                "only": "Dein einziger Workspace. Lösche stattdessen dein Konto.",
+                "renews": "Sein Abo verlängert sich noch. Kündige es zuerst.",
+                "busy": "Ein Coworker läuft noch. Versuch es erneut, sobald er fertig ist."
+            }
+        }
     },
     "access": {
         "paused": "Schließe zuerst ein Abo ab, um ihn wiederherzustellen",

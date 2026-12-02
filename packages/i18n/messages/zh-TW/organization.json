@@ -177,7 +177,6 @@
         "deleteConfirm": {
             "title": "要刪除這個工作區嗎？",
             "description": "其同事、檔案和對話將永久清除。您分配給它但尚未使用的點數會退回您的儲備。",
-            "type": "輸入 <strong></strong> 以確認。",
             "confirm": "刪除"
         },
         "busy": "請等候作業完成",

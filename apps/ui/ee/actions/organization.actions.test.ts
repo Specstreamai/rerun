@@ -14,10 +14,10 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     archiveOrganizationMachine: mocks.machine,
     restoreOrganizationMachine: mocks.machine,
     restartOrganizationMachine: mocks.machine,
-    destroyOrganizationMachine: mocks.machine,
     readOrganizationMachine: async () => null,
     readOrganizationMachines: async () => new Map(),
 }))
+vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: mocks.machine, subscriptionStillCharges: async () => false }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: false, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.test/og') }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))

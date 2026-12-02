@@ -36,10 +36,10 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     announceNewOrganization: vi.fn(async () => {}),
     archiveOrganizationMachine: mocks.archive,
     restoreOrganizationMachine: mocks.restore,
-    destroyOrganizationMachine: vi.fn(async () => {}),
     readOrganizationMachine: vi.fn(async () => null),
     readOrganizationMachines: vi.fn(async () => new Map()),
 }))
+vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: vi.fn(async () => {}), subscriptionStillCharges: async () => false }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: mocks.sync }))
 
 const billing = await import('./organization-billing.service')

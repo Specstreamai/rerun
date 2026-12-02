@@ -2,21 +2,19 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { reconcileAgentActivation, wakePlanLimitedAgents } from '@/app/api/_services/agent-activation.service'
-import { moveToOtherWorkspace } from '@/app/api/_services/default-workspace.service'
 import { inviteMember, isEmailAddress } from '@/app/api/_services/members.service'
+import { assertMachineIdle, removeWorkspaceRows, shutDownWorkspace } from '@/app/api/_services/workspace-deletion.service'
 import type { Database } from '@/app/api/database.types'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { spentPerDay } from '@/ee/lib/billing/credit-usage'
 import { addOneMonth } from '@/ee/lib/billing/cancel-flow'
 import { ORGANIZATION_PLAN_SLUG, organizationLimitsToColumns } from '@/ee/lib/billing/plans'
-import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { organizationMachineState, organizationWorkspaceStatus, type OrganizationMachineState, type OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
 import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { pendingInvitationUrl } from '@/ee/services/organization-members.service'
 import { remainingMicros } from '@/ee/services/rerunBudget.service'
-import { syncWorkspaceAppsSafely } from '@/lib/apps/lifecycle'
 import { randomBlob } from '@/lib/blobs/catalog'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { AppError } from '@/lib/i18n/action-error'
@@ -24,15 +22,13 @@ import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
 import { selectAll, selectCount, selectMany } from '@/supabase/supabase-helpers'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
-import { archiveOrganizationMachine, destroyOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
+import { archiveOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
 import { parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
 import { isStableLocale } from '@rerun/i18n'
 
 type Client = SupabaseClient<Database>
 type WorkspaceInsert = Database['public']['Tables']['workspaces']['Insert']
 type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
-
-const IN_FLIGHT_STATUSES = ['archiving', 'restoring'] as const
 
 export type OrganizationWorkspaceSummary = {
     id: number
@@ -284,12 +280,6 @@ export async function startRunning(workspace: Pick<OrganizationWorkspaceRow, 'id
     await restoreOrganizationMachine(workspace.id)
 }
 
-export async function assertMachineIdle(supabase: Client, workspaceId: number): Promise<void> {
-    const { data, error } = await selectCount(supabase, 'workspace_archives', { workspace_id: workspaceId, status: [...IN_FLIGHT_STATUSES] })
-    if (error) throw new Error(error.message)
-    if (data) throw new AppError('workspaceMachineBusy')
-}
-
 export async function restartOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<void> {
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
     if (organizationWorkspaceStatus(workspace) !== 'active' || workspace.boxes_archived_at) throw new AppError('workspaceArchived')
@@ -306,38 +296,10 @@ export async function deleteOrganizationWorkspace(ctx: OrganizationContext, work
     await assertMachineIdle(supabase, workspaceId)
     await updateWorkspace(supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: workspace.organization_archived_at ?? new Date().toISOString() })
 
-    const billingError = await stopBilling(workspace.stripe_customer_id)
-    if (billingError) throw new Error(billingError)
-    await syncWorkspaceAppsSafely(supabase, workspaceId, { uninstall: true })
-    await destroyOrganizationMachine(workspaceId)
+    await shutDownWorkspace(supabase, workspace)
     // After the machine, which could still have spent some.
     await returnAllocatedCredit(ctx, workspace)
-
-    await removeEveryone(supabase, workspaceId)
-    for (const table of ['agents', 'spaces'] as const) {
-        const { error } = await supabase.from(table).delete().eq('workspace_id', workspaceId)
-        if (error) throw new Error(error.message)
-    }
-    // Someone whose acceptance was already under way when the doors closed.
-    await moveEveryoneOut(supabase, workspaceId)
-    const { error } = await supabase.from('workspaces').delete().eq('id', workspaceId).eq('organization_id', ctx.organization.id)
-    if (error) throw new Error(error.message)
-}
-
-// The accounts pointing at the workspace would go with it. Its doors are closed first, so that nobody
-// opens it, or joins it, after the last of them was moved.
-async function removeEveryone(supabase: Client, workspaceId: number): Promise<void> {
-    const { error: inviteError } = await supabase.from('workspace_invitations').delete().eq('workspace_id', workspaceId)
-    if (inviteError) throw new Error(inviteError.message)
-    const { error: memberError } = await supabase.from('workspace_members').delete().eq('workspace_id', workspaceId)
-    if (memberError) throw new Error(memberError.message)
-    await moveEveryoneOut(supabase, workspaceId)
-}
-
-async function moveEveryoneOut(supabase: Client, workspaceId: number): Promise<void> {
-    const { data: users, error } = await selectAll(supabase, 'users', ['id'] as const, { workspace_id: workspaceId })
-    if (error) throw new Error(error.message)
-    for (const user of users) await moveToOtherWorkspace(supabase, user.id, workspaceId, { openOne: true })
+    await removeWorkspaceRows(supabase, workspaceId, ctx.organization.id)
 }
 
 // Suspending an organization cuts every workspace off; resuming gives back the ones its team had not

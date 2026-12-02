@@ -231,7 +231,6 @@
         "deleteConfirm": {
             "title": "Delete this workspace?",
             "description": "Its coworkers, files and conversations are erased for good. Credit you gave it and it has not spent goes back to your reserve.",
-            "type": "Type <strong></strong> to confirm.",
             "confirm": "Delete"
         },
         "busy": "Wait until it is done",
