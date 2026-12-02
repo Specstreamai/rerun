@@ -8,16 +8,15 @@ import { AppActionError, allowanceOf, assertCanConnect, claimLoginAttempt, claim
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { syncAppConnector, unbindConnection } from '@/lib/apps/bindings'
 import { updateConnection } from '@/lib/apps/connections'
-import { SlackApiError, createApp, exchangeOAuthCode, revokeToken, updateApp } from '@/lib/apps/slack/client'
+import { SlackApiError, createApp, exchangeOAuthCode, revokeToken } from '@/lib/apps/slack/client'
 import { SLACK_APP_SLUG, SlackConfigTokenMissing, adoptConfigToken, freshConfigToken } from '@/lib/apps/slack/config-token'
 import { openAppSecrets, removeSlackApp, sealAppSecrets } from '@/lib/apps/slack/connections'
-import { coworkerManifest, slackPaths } from '@/lib/apps/slack/manifest'
 import { requestSlackIcon } from '@/lib/apps/slack/icon-request'
+import { coworkerManifest, hubPublicUrl, slackPaths } from '@/lib/apps/slack/manifest'
 import { openOAuthState, sealOAuthState } from '@/lib/apps/slack/oauth-state'
 import { addTrialSlot } from '@/lib/apps/stripe-slots'
 import { resumeLifetimeAddons } from '@/ee/services/lifetime-addons.service'
 import { workspaceBrand } from '@/lib/brand/workspace'
-import { site } from '@/lib/site'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { installService } from './services.service'
@@ -29,11 +28,6 @@ type BindingInsert = Database['public']['Tables']['app_connection_agents']['Inse
 
 const SLUG = 'slack' as const
 const SERVICE_SLUG = 'slack-pro'
-
-// Where Slack posts a coworker's events and sends its OAuth answer: the hub as the internet sees it.
-export function hubPublicUrl(): string {
-    return (process.env.NEXT_PUBLIC_APP_URL ?? site.url).replace(/\/$/, '')
-}
 
 // --- The customer's Slack ---
 
@@ -279,16 +273,3 @@ export async function removeCoworkerFromSlack(connectionId: string): Promise<voi
     await removeSlackApp(supabase, row).catch(err => console.warn('[apps:slack] the app stays in Slack until the daily task', err instanceof Error ? err.message : err))
 }
 
-// The coworker's name or description changed: its app follows. Best effort without a token, the
-// next change or a new token brings it in line.
-export async function syncSlackProfile(supabase: Client, agentId: string): Promise<void> {
-    const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agentId, app_slug: SLUG })
-    if (!bindings?.length) return
-    const { data: rows } = await selectMany(supabase, 'app_connections', ['id', 'workspace_id', 'provider_account_id'] as const, { id: bindings.map(binding => binding.connection_id), status: { neq: 'deleted' } })
-    const coworker = await coworkerOf(supabase, agentId)
-    for (const row of rows ?? []) {
-        if (!row.provider_account_id) continue
-        await updateApp(await freshConfigToken(supabase, row.workspace_id), row.provider_account_id, await manifestFor(row.workspace_id, row.id, coworker))
-        await updateConnection(supabase, row.id, { label: coworker.name })
-    }
-}

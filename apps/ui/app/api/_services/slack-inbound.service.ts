@@ -13,6 +13,9 @@ import { claimQuota, connectionScope, markNeedsReconnect } from '@/lib/apps/conn
 import { DAILY_WAKE_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { slackApi } from '@/lib/apps/slack/client'
 import { answeredCard, decodeCardAction } from '@/lib/apps/slack/cards'
+import { homeView } from '@/lib/apps/slack/home'
+import { brandAppUrl } from '@/lib/brand/urls'
+import { workspaceBrand } from '@/lib/brand/workspace'
 import { openAppSecrets } from '@/lib/apps/slack/connections'
 import {
     RERUN_METADATA_TYPE,
@@ -160,6 +163,11 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
         return
     }
 
+    if (event.type === 'app_home_opened') {
+        if (event.tab === 'home' && event.user && connection.status !== 'needs_reconnect') await publishSlackHome(supabase, connection, event.user)
+        return
+    }
+
     const botToken = openAppSecrets(connection.provider_credentials)?.botToken
     const teamId = envelope.team_id
     if (!botToken || !teamId || !event.channel || !event.ts) return
@@ -276,4 +284,21 @@ export async function handleSlackInteraction(supabase: Client, connection: Slack
         throw err
     }
     await slackApi('chat.update', botToken, { channel, ts, text: 'Answered', blocks: answeredCard(payload.message ?? {}, action, `<@${clicker}>`) }).catch(() => {})
+}
+
+// --- The Home tab ---
+
+// Drawn again each time someone opens it, so it always shows the coworker as it is now.
+async function publishSlackHome(supabase: Client, connection: SlackConnection, viewer: string): Promise<void> {
+    const botToken = openAppSecrets(connection.provider_credentials)?.botToken
+    if (!botToken) return
+    const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id'] as const, { connection_id: connection.id })
+    if (!binding) return
+    const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['id', 'name', 'description'] as const, { id: binding.agent_id })
+    if (!agent) return
+    const { data: recent } = await selectMany(supabase, 'sessions', ['title', 'updated_at'] as const, { agent_id: agent.id, channel: { ilike: 'slack:%' } }, { column: 'updated_at', ascending: false }, 5)
+    const brand = await workspaceBrand(connection.workspace_id)
+    const coworkerUrl = `${brandAppUrl(brand).replace(/\/$/, '')}/?${new URLSearchParams({ agent: agent.id })}`
+    const view = homeView({ name: agent.name, role: agent.description, botUserId: connection.provider_member_id, brandName: brand.name, recent: (recent ?? []).map(row => ({ title: row.title, updatedAt: row.updated_at })), coworkerUrl })
+    await slackApi('views.publish', botToken, { user_id: viewer, view })
 }

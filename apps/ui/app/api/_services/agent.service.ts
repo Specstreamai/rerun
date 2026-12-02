@@ -11,6 +11,7 @@ import {
     updateSchedule,
 } from '@/lib/engine/client'
 import { removeCoworkerSlackApps } from '@/lib/apps/slack/connections'
+import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
 import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
 import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
@@ -426,14 +427,17 @@ export async function renameAgent(id: string, newName: string) {
     const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ name: newName, handle }).eq('id', id)
     if (error) throw new Error(`Failed to rename agent: ${error.message}`)
     void emitCoworkerChange(id, 'coworker.updated', { fields: handle !== agent.handle ? ['name', 'handle'] : ['name'], handle })
+    await followCoworkerInSlack(supabase, id, { profile: true }).catch(err => console.warn('[apps:slack] the Slack app keeps the old name for now', err instanceof Error ? err.message : err))
 
     return { name: newName, handle, handleChanged: handle !== agent.handle }
 }
 
 // Null gives the buddy back the look hashed from its id.
 export async function setAgentLook(id: string, look: CoworkerLook | null) {
-    const { error } = await createServiceRoleClient().from('agents').update<Database['public']['Tables']['agents']['Update']>({ look }).eq('id', id)
+    const supabase = createServiceRoleClient()
+    const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ look }).eq('id', id)
     if (error) throw new Error(`Failed to set the look of agent: ${error.message}`)
+    await followCoworkerInSlack(supabase, id, { look: true }).catch(err => console.warn('[apps:slack] the Slack icon keeps the old look for now', err instanceof Error ? err.message : err))
 }
 
 export async function readAgentLook(id: string): Promise<CoworkerLook | null> {

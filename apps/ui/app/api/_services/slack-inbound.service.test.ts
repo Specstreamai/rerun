@@ -19,6 +19,7 @@ vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: vi.fn(async () => true), connectionScope: (id: string) => `connection:${id}`, markNeedsReconnect: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), slackApi: vi.fn() }))
 vi.mock('@/lib/chat/start-chat', () => ({ QUEUED_RETRY_DELAYS_MS: [], startChat: vi.fn() }))
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.test' })) }))
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
 vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(async (workspaceId: number, userId: string) => ({ kind: 'user', userId, workspaceId, role: 'admin', boxScope: 'all' })) }))
 
@@ -126,6 +127,15 @@ describe('handleSlackEvent', () => {
     it('signs the coworker out when Slack uninstalls its app', async () => {
         await handleSlackEvent(database(), connection(), { team_id: 'T1', event_id: 'Ev2', event: { type: 'app_uninstalled' } })
         expect(markNeedsReconnect).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: 'c1' }), 'slack', 'uninstalled')
+    })
+
+    it('draws its Home tab for whoever opens it', async () => {
+        tables.agents[0].description = 'Sales assistant.'
+        await handleSlackEvent(database(), connection(), { team_id: 'T1', event_id: 'Ev3', event: { type: 'app_home_opened', user: 'U_PAUL', tab: 'home' } })
+        const published = calls('views.publish')[0]
+        expect(published.user_id).toBe('U_PAUL')
+        expect(JSON.stringify(published.view)).toContain('Sales assistant.')
+        expect(startChat).not.toHaveBeenCalled()
     })
 
     it('ignores what is not meant for it', async () => {

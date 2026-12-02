@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { finishSlackAuthorization, hubPublicUrl } from '@/app/api/_services/slack-apps.service'
+import { finishSlackAuthorization } from '@/app/api/_services/slack-apps.service'
+import { hubPublicUrl } from '@/lib/apps/slack/manifest'
 import { PAID_APP_PARAM, SLACK_COWORKER_PARAM, SLACK_RESULT_PARAM } from '@/lib/apps/types'
 
 export const dynamic = 'force-dynamic'
