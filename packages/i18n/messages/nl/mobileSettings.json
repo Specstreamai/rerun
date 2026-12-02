@@ -1,0 +1,143 @@
+{
+    "preferences": {
+        "title": "Voorkeuren",
+        "close": "Sluiten",
+        "yourAccount": "Je account",
+        "workspace": "Workspace",
+        "aiProviders": "AI-providers",
+        "appearance": "Weergave",
+        "appearanceSystem": "Systeem",
+        "appearanceLight": "Licht",
+        "appearanceDark": "Donker",
+        "coworkers": "Coworkers",
+        "groupRecent": "Recent",
+        "groupByBox": "Per Box",
+        "openLinksIn": "Links openen in",
+        "linksBrowser": "Browser",
+        "linksRerun": "Rerun",
+        "language": "Taal",
+        "notifications": "Meldingen",
+        "pushOff": "Push uit",
+        "support": "Support",
+        "contactSupport": "Contact met support",
+        "privacy": "Privacybeleid",
+        "terms": "Gebruiksvoorwaarden",
+        "about": "Over",
+        "version": "Versie",
+        "environment": "Omgeving",
+        "signOut": "Uitloggen",
+        "deleteAccount": "Account verwijderen",
+        "server": "Server"
+    },
+    "notifications": {
+        "title": "Meldingen",
+        "saveFailed": "Opslaan mislukt",
+        "tryAgainShortly": "Probeer het zo opnieuw.",
+        "loadFailed": "Kan je instellingen niet laden. Probeer het zo opnieuw.",
+        "push": {
+            "label": "Pushmeldingen",
+            "off": "Uit",
+            "turnOn": "Aanzetten",
+            "openSettings": "{platform, select, android {Android-instellingen openen} other {iOS-instellingen openen}}",
+            "footnote": "{platform, select, android {Niets hieronder bereikt deze telefoon zolang push uit staat.} other {Niets hieronder bereikt deze iPhone zolang push uit staat.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Berichten van coworkers",
+                "description": "Als een coworker je nodig heeft of iets te zeggen heeft."
+            },
+            "silent": {
+                "name": "Afgeronde taken",
+                "description": "Als een coworker een taak afrondt, zonder geluid."
+            },
+            "crew": {
+                "name": "Team aan het werk",
+                "description": "Wie aan het werk is en wie je nodig heeft, bovenaan zolang het duurt."
+            }
+        },
+        "scopeTitle": "Stuur me meldingen over",
+        "recommended": "Aanbevolen",
+        "scopes": {
+            "everything": {
+                "label": "Alles",
+                "detail": "Elke run in de workspace, wie hem ook startte."
+            },
+            "mine": {
+                "label": "Mijn runs en wat ik volg",
+                "detail": "Runs die ik start, gesprekken waar ik in zit, coworkers die ik volg."
+            },
+            "needed": {
+                "label": "Alleen als ik nodig ben",
+                "detail": "Vragen, goedkeuringen en fouten in mijn runs. Een afgeronde run blijft stil."
+            },
+            "nothing": {
+                "label": "Niets",
+                "detail": "Ik kijk zelf in de inbox."
+            }
+        },
+        "email": {
+            "label": "E-mail",
+            "footnote": "Als je nodig bent terwijl je weg bent. Eén e-mail per incident, nooit meer dan 3 per dag."
+        },
+        "perCoworker": {
+            "title": "Per coworker",
+            "add": "Coworker toevoegen",
+            "pickTitle": "Elke run van deze coworker bereikt je",
+            "cancel": "Annuleren",
+            "empty": "Elke coworker volgt de regel hierboven.",
+            "detail": "Ook in te stellen bij elke coworker.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Volgt taken",
+            "yourSetting": "Jouw instelling"
+        },
+        "accountEmails": {
+            "title": "Account-e-mails",
+            "billing": "Proefperiode en facturatie",
+            "product": "Productupdates"
+        },
+        "modes": {
+            "default": {
+                "label": "Standaard",
+                "hint": "Volgt jouw instelling."
+            },
+            "everything": {
+                "label": "Alle activiteit",
+                "hint": "Elke run, wie hem ook startte."
+            },
+            "muted": {
+                "label": "Gedempt",
+                "hint": "Niets. Het bord toont het nog wel."
+            }
+        },
+        "coworker": {
+            "title": "Stuur me meldingen over {name}",
+            "yourSetting": "Jouw instelling",
+            "quotedScope": "“{scope}”",
+            "follow": "Geplande taken volgen",
+            "nothingScheduled": "Nog niets gepland.",
+            "scheduled": "{count} gepland, ze bereiken je net als je eigen runs.",
+            "reachYou": "Ze bereiken je net als je eigen runs.",
+            "tasksTitle": "Geplande taken",
+            "tasksFailed": "Kan de taken niet laden. Probeer het zo opnieuw.",
+            "taskSwitch": "Stuur me meldingen over {name}",
+            "muted": "{name} is gedempt."
+        },
+        "actions": {
+            "approve": "Goedkeuren",
+            "deny": "Weigeren",
+            "answer": "Antwoorden",
+            "reply": "Reageren",
+            "open": "Openen",
+            "replyPlaceholder": "Je antwoord",
+            "send": "Versturen"
+        },
+        "receipts": {
+            "approve": "Goedgekeurd. {agent} is ermee bezig.",
+            "deny": "Geweigerd. {agent} doet het niet.",
+            "reply": "Verstuurd. {agent} is ermee bezig.",
+            "failed": "Niet verstuurd: {reason}",
+            "signedOut": "Open Rerun om opnieuw in te loggen.",
+            "fallbackAgent": "Je coworker"
+        }
+    }
+}

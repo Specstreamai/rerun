@@ -1,0 +1,45 @@
+{
+    "metadata": {
+        "title": "Bannertexturen",
+        "description": "Gratis bannertexturen voor je Rerun-expertprofiel: download een kant-en-klare achtergrond en zet hem in een minuut op je openbare expertpagina."
+    },
+    "banners": {
+        "eyebrow": "Voor experts",
+        "title": "Bannertexturen",
+        "description": "Een set fluid-glass-texturen die we gebruiken voor Rerun-expertprofielen. Gratis te downloaden en te gebruiken zoals jij wilt.",
+        "download": "Downloaden",
+        "downloadFile": "{file} downloaden",
+        "alts": {
+            "lime-glass-crumple": "Felgroen limoenglas, verfrommelde gevouwen vellen",
+            "pastel-holographic-knot": "Holografische geknoopte glazen linten in pastel",
+            "blue-glass-crystal": "Elektrisch blauw gefacetteerd kristalglas",
+            "violet-lime-swirl": "Glaswervel in paars en limoengroen",
+            "crimson-fluid-blob": "Glanzende vloeibare klodder in karmijn en magenta",
+            "amber-droplet-blob": "Amberoranje glasdruppels, glanzende bollingen",
+            "amber-chrome-swirl": "Chroomwervels in oranje en zwart",
+            "dark-lime-crumple": "Verfrommeld zwart glas met zuurgroene aders",
+            "pastel-iridescent-bloom": "Holografische iriserende glasbloem in pastel",
+            "violet-lime-vortex": "Glazen draaikolktunnels in paars en limoengroen",
+            "lavender-glass-vortex": "Wervelende glazen draaikolk in lavendel",
+            "violet-lime-crystal": "Kristallijne glasbrokken in paars en groen",
+            "pink-swirl-vortex": "Glaswervel in felroze en rood",
+            "violet-lime-knot": "Geknoopte toruslussen in paars en limoengroen",
+            "lavender-glass-crystal": "Gefacetteerd kristalglas in lavendel",
+            "blue-chrome-knot": "Geknoopte toruslussen van blauw chroom",
+            "blue-plasma-smoke": "Elektrisch blauwe plasmarook boven glas",
+            "violet-iridescent-vortex": "Iriserende paarse draaikolk",
+            "dark-lime-knot": "Zwarte glasknopen met een zuurgroene gloed",
+            "pastel-holographic-vortex": "Holografische draaikolk in pastel",
+            "blue-liquid-ripple": "Iriserend blauw gerimpeld vloeibaar glas",
+            "blue-glass-bloom": "Glasbloem van kobaltblauwe geplooide blaadjes",
+            "blue-chrome-vortex": "Wervelende glazen draaikolk van blauw chroom",
+            "pastel-holographic-smoke": "Holografisch ijl rookglas in pastel",
+            "crimson-swirl-vortex": "Draaikolk in dieprood en magenta",
+            "amethyst-crystal-facets": "Kristallijne facetten in amethistpaars",
+            "violet-iridescent-crumple": "Iriserende verfrommelde paarse kristalbrokken",
+            "violet-glossy-bloom": "Glanzende bloem van paarse glasblaadjes",
+            "violet-lime-fluid-blob": "Glanzende vloeibare klodders in paars en zuurgroen",
+            "dark-green-swirl-vortex": "Glanzende draaikolk in donkergroen en zwart"
+        }
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "metaTitle": "Over Rerun: het bedrijf achter je AI-coworkers",
+    "metaDescription": "Rerun bouwt AI-coworkers die draaien op je ChatGPT- of Claude-abonnement. Open source, zelf te hosten, beheerd door Reunit SA in Luxemburg.",
+    "eyebrow": "Over ons",
+    "headline": "We bouwen de coworkers die we zelf wilden aannemen.",
+    "lede": "Rerun geeft een team AI-coworkers voor sales, support, marketing en administratie. Ze werken in je eigen apps, op je ChatGPT- of Claude-abonnement, met inbegrepen credits of je eigen API-sleutel.",
+    "mission": {
+        "label": "Waarom Rerun",
+        "title": "Draag het werk over, geen workflow.",
+        "first": "De meeste AI-tools laten je een stroomschema tekenen of in een chat zitten. Een coworker neemt in plaats daarvan een taak op zich: hij leest wat je team heeft vastgelegd, opent je apps op zijn eigen scherm, werkt volgens planning en vraagt eerst voordat hij iets belangrijks doet.",
+        "second": "Een klein team moet die hulp in een paar minuten kunnen aannemen, iedereen zonder extra kosten kunnen uitnodigen en hem laten doorwerken terwijl de laptop dicht is."
+    },
+    "principles": {
+        "label": "Hoe het gebouwd is",
+        "title": "Drie keuzes waar we aan vasthouden.",
+        "items": {
+            "machine": {
+                "title": "Een machine per workspace",
+                "body": "Elke workspace krijgt een eigen machine, gehost in Europa. Je coworkers draaien daar dag en nacht, los van elke andere klant."
+            },
+            "openSource": {
+                "title": "Open source",
+                "body": "Rerun is open source onder de AGPL-3.0-licentie. Lees de code, volg elke wijziging of host het op je eigen server."
+            },
+            "yourModel": {
+                "title": "Jouw model, jouw abonnement",
+                "body": "Coworkers draaien op het ChatGPT- of Claude-abonnement waar je al voor betaalt, op de credits die bij een abonnement horen, of op je eigen API-sleutel."
+            }
+        }
+    },
+    "company": {
+        "label": "Het bedrijf",
+        "title": "Gevestigd in Luxemburg.",
+        "body": "Rerun wordt gebouwd en beheerd door Reunit SA, een société anonyme ingeschreven in Luxemburg, op 177 Rue de Luxembourg, L-8077 Bertrange.",
+        "founder": "Opgericht door <link>Clément Janssens</link>."
+    },
+    "contact": {
+        "label": "Neem contact op",
+        "title": "Praat met ons.",
+        "email": "Vragen, pers of partnerships: <link>help@rerun.build</link>.",
+        "links": {
+            "docs": "Documentatie",
+            "brandKit": "Brand kit",
+            "github": "GitHub",
+            "x": "X",
+            "linkedin": "LinkedIn",
+            "discord": "Discord"
+        }
+    }
+}

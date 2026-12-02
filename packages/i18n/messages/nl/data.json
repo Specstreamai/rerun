@@ -1,0 +1,100 @@
+{
+    "browser": {
+        "tableNotFound": "Tabel niet gevonden",
+        "deleteRowsFailed": "Rijen verwijderen mislukt",
+        "saveRowFailed": "Kan deze rij niet opslaan",
+        "deleteTableFailed": "Tabel verwijderen mislukt",
+        "purgeTableFailed": "Tabel leegmaken mislukt",
+        "addViewFailed": "Kan deze weergave niet toevoegen",
+        "deleteViewFailed": "Kan deze weergave niet verwijderen",
+        "unavailable": "Database niet beschikbaar",
+        "tryAgain": "Opnieuw proberen",
+        "rowCount": "{count, plural, one {{total} rij} other {{total} rijen}}",
+        "rowCountFound": "{count, plural, one {{total} rij gevonden} other {{total} rijen gevonden}}",
+        "noRows": "Geen rijen",
+        "noSearchMatch": "Geen rij past bij deze zoekopdracht.",
+        "tableEmpty": "Deze tabel is leeg."
+    },
+    "pagination": {
+        "count": "Aantal <value>{count}</value>",
+        "rowsPerPage": "Rijen per pagina",
+        "perPage": "{size} per pagina",
+        "range": "{range} van {total}",
+        "firstPage": "Eerste pagina",
+        "previousPage": "Vorige pagina",
+        "nextPage": "Volgende pagina",
+        "lastPage": "Laatste pagina"
+    },
+    "toolbar": {
+        "selected": "{count, plural, other {# geselecteerd}}",
+        "deleteRowTitle": "Deze rij verwijderen?",
+        "deleteRowsTitle": "{count} rijen verwijderen?",
+        "deleteRowDescription": "De rij wordt definitief uit de tabel verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "deleteRowsDescription": "De rijen worden definitief uit de tabel verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "delete": "Verwijderen",
+        "clearSelection": "Selectie wissen",
+        "search": "Zoeken",
+        "searchRows": "Rijen doorzoeken",
+        "clearSearch": "Zoekopdracht wissen",
+        "tableActions": "Tabelacties",
+        "export": "Exporteren",
+        "purgeTable": "Tabel leegmaken",
+        "deleteTable": "Tabel verwijderen"
+    },
+    "viewBar": {
+        "allRows": "Alle rijen",
+        "viewOptions": "Opties van {name}",
+        "editView": "Weergave bewerken",
+        "deleteView": "Weergave verwijderen",
+        "addView": "Weergave toevoegen",
+        "addNewView": "Nieuwe weergave toevoegen",
+        "expand": "Vergroten",
+        "deleteViewTitle": "De weergave \"{name}\" verwijderen?",
+        "deleteViewDescription": "Alleen de weergave verdwijnt. De rijen van de tabel blijven ongemoeid."
+    },
+    "layouts": {
+        "table": "Tabel",
+        "list": "Lijst",
+        "gallery": "Galerij",
+        "board": "Bord"
+    },
+    "table": {
+        "selectAllRows": "Alle rijen op deze pagina selecteren",
+        "selectRow": "Rij selecteren",
+        "sources": "Bronnen"
+    },
+    "cell": {
+        "yes": "Ja",
+        "no": "Nee"
+    },
+    "board": {
+        "moveFailed": "Kan deze rij niet verplaatsen",
+        "unavailable": "Bord niet beschikbaar",
+        "showMore": "Nog {count} tonen"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Geverifieerd",
+                "detail": "Mailbox bestaat"
+            },
+            "unconfirmed": {
+                "label": "Niet bevestigd",
+                "detail": "Mailbox niet bevestigd"
+            },
+            "invalid": {
+                "label": "Ongeldig",
+                "detail": "Mailbox bestaat niet"
+            }
+        },
+        "openSource": "Bron openen",
+        "verified": "Geverifieerd",
+        "row": "Rij",
+        "cellLabel": "Bronnen: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Nog geen gedeelde tabellen",
+        "emptyDescription": "Elke coworker van de workspace leest en schrijft in deze database. Als ze een gemeenschappelijk overzicht nodig hebben (een catalogus, een wachtrij, een lijst die meerdere coworkers afwerken), maken ze hier tabellen aan die jij altijd kunt bekijken.",
+        "unreachable": "Kan de machine van deze workspace niet bereiken."
+    }
+}

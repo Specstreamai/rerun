@@ -1,0 +1,88 @@
+{
+    "generic": "Er ging iets mis. Probeer je bericht opnieuw te versturen.",
+    "modelAtCapacity": {
+        "title": "Model zit vol",
+        "message": "Dit model heeft nu geen ruimte. Probeer het zo opnieuw of kies een ander model."
+    },
+    "opencodePrivacy": {
+        "title": "Geblokkeerd door je OpenCode-instellingen",
+        "region": "Je OpenCode-account staat alleen modellen toe die in Europa en de Verenigde Staten worden gehost. Kies Global onder Privacy in de OpenCode-console, of kies een ander model.",
+        "training": "Je OpenCode-account weigert modellen die trainen op wat ze ontvangen. Sta ze toe onder Privacy in de OpenCode-console, of kies een ander model."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Anthropic-sleutel niet aan een workspace gekoppeld",
+        "message": "Deze sleutel werkt in elke workspace van zijn Anthropic-organisatie. Maak een sleutel aan binnen één workspace in de Anthropic Console en verbind daarna opnieuw."
+    },
+    "titles": {
+        "budget": "{brand}-tegoed op",
+        "unauthorized": "Verbinding afgemeld",
+        "overloaded": "Provider overbelast",
+        "context_window": "Gesprek te lang",
+        "provider_error": "Het model kon niet antwoorden",
+        "thinking_replay": "De run kon niet verder",
+        "interrupted": "Run onderbroken",
+        "run_in_flight": "Dit gesprek is nog bezig",
+        "session_gone": "Gesprek niet beschikbaar",
+        "machine_memory": "Geheugen van de machine vol",
+        "machine_disk": "Schijf van de machine vol",
+        "machine_busy": "Machine te druk"
+    },
+    "messages": {
+        "budget": "Je {brand}-tegoed is op voor deze periode. Voeg credits toe of wacht op de maandelijkse reset.",
+        "unauthorized": "Je moet opnieuw inloggen bij deze verbinding voordat de coworker kan werken.",
+        "overloaded": "De provider is nu overbelast. Probeer het zo opnieuw.",
+        "context_window": "Dit gesprek past niet meer in het model, en opnieuw versturen loopt tegen dezelfde muur aan. Stap over op een model met een groter contextvenster, of begin een nieuw gesprek.",
+        "provider_error": "De modelprovider heeft dit verzoek geweigerd, en opnieuw versturen geeft hetzelfde antwoord. Stap over op een ander model om verder te gaan.",
+        "thinking_replay": "De engine heeft deze beurt opnieuw afgespeeld op een manier die de modelprovider weigert. Dit is een bug in de engine, niet in het model: een ander model kiezen helpt niet. Probeer het opnieuw en werk de engine bij als het blijft gebeuren.",
+        "interrupted": "De run werd afgebroken voordat hij klaar was.",
+        "session_gone": "Deze coworker kan dit gesprek niet meer bereiken, dus het bericht is niet verstuurd. Begin een nieuw gesprek om verder te gaan.",
+        "machine_memory": "Het geheugen van je machine liep vol en een opdracht is gestopt. Sluit de browsers die de coworkers niet meer nodig hebben, geef ze kleinere stappen, of stap over op een grotere machine.",
+        "machine_disk": "De schijf van je machine is vol, dus er kan niets meer worden opgeslagen. Verwijder bestanden die de coworkers niet meer nodig hebben, of voeg opslag toe.",
+        "machine_busy": "Je machine had het te druk om op tijd te antwoorden: er draait te veel tegelijk op. Probeer het zo opnieuw, of stap over op een grotere machine."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "Gebruikslimiet bereikt",
+            "modelUnavailable": "{model} niet beschikbaar",
+            "anyModelUnavailable": "Model niet beschikbaar",
+            "modelNotInPlan": "{model} zit niet in je {plan}-abonnement",
+            "anyModelNotInPlan": "Model zit niet in je {plan}-abonnement",
+            "credits": "{plan}-gebruikstegoed op",
+            "spend": "{plan}-uitgavenlimiet bereikt",
+            "window": "{plan}: {window, select, weekly {weeklimiet} other {maandlimiet}} bereikt",
+            "model": "{plan}-limiet voor {model} bereikt",
+            "claudeSession": "{plan}-sessielimiet bereikt",
+            "usage": "{plan}-gebruikslimiet bereikt",
+            "opencodeCredits": "OpenCode-tegoed op",
+            "opencodeNoGo": "Geen OpenCode Go-abonnement",
+            "opencodeWindow": "OpenCode Go: {window, select, weekly {weeklimiet} other {maandlimiet}} bereikt",
+            "opencode": "OpenCode Go-limiet bereikt",
+            "openaiCredits": "OpenAI API-tegoed op",
+            "anthropicCredits": "Anthropic API-tegoed op",
+            "grokNoSubscription": "Geen Grok-abonnement"
+        },
+        "messages": {
+            "openaiCredits": "Je OpenAI API-account heeft geen tegoed meer. Voeg credits toe op platform.openai.com, of zet deze coworker op een ander model.",
+            "anthropicCredits": "Je Anthropic API-account heeft geen tegoed meer. Voeg credits toe in de Anthropic Console onder Billing, of zet deze coworker op een ander model.",
+            "grokNoSubscription": "Dit xAI-account heeft geen Grok-abonnement met Grok Build. Neem een abonnement op grok.com, of zet deze coworker op een andere provider.",
+            "chatgptCredits": "Je ChatGPT-workspace heeft geen tegoed meer. Voeg credits toe in ChatGPT of vraag de eigenaar dat te doen, of zet deze coworker op een ander model.",
+            "chatgptSpend": "Je ChatGPT-workspace heeft zijn uitgavenlimiet bereikt. De eigenaar kan die verhogen; zet deze coworker in de tussentijd op een ander model.",
+            "opencodeCredits": "Geen Console-tegoed meer. Voeg credits toe op opencode.ai, of kies een Go-model om verder te gaan.",
+            "opencodeNoGo": "Deze OpenCode-sleutel heeft geen actief Go-abonnement, dus elk Go-model wordt geweigerd, ook de gratis modellen. Neem OpenCode Go, of kies een Console-model of een andere provider.",
+            "opencodeWindowResets": "Je OpenCode Go-abonnement heeft zijn {window, select, weekly {weeklimiet} monthly {maandlimiet} other {limiet van 5 uur}} bereikt. Die wordt gereset op {resetsAt}; stap tot dan over op een Console-model of een andere provider.",
+            "opencodeWindow": "Je OpenCode Go-abonnement heeft zijn {window, select, weekly {weeklimiet} monthly {maandlimiet} other {limiet van 5 uur}} bereikt. Stap over op een Console-model of een andere provider tot die wordt gereset.",
+            "modelUnavailable": "Deze verbinding kan {model} niet draaien. Kies een ander model om verder te gaan.",
+            "anyModelUnavailable": "Deze verbinding kan dit model niet draaien. Kies een ander model om verder te gaan.",
+            "modelNotInPlan": "Je {plan}-abonnement bevat {model} niet. Kies een ander model om verder te gaan.",
+            "anyModelNotInPlan": "Je {plan}-abonnement bevat dit model niet. Kies een ander model om verder te gaan.",
+            "usageLimit": "Dit abonnement heeft zijn gebruikslimiet bereikt. Stap over op een ander model, of wacht tot de limiet wordt gereset.",
+            "credits": "Je {plan}-abonnement heeft zijn gebruikstegoed opgemaakt. Kies een model dat in je abonnement zit om verder te gaan.",
+            "spend": "Je organisatie heeft haar maandelijkse {plan}-uitgavenlimiet bereikt. Een beheerder kan die verhogen; zet deze coworker in de tussentijd op een ander model.",
+            "weeklyResets": "Je {plan}-abonnement heeft zijn weeklimiet bereikt. Die wordt gereset op {resetsAt}; zet deze coworker tot dan op een ander model.",
+            "weekly": "Je {plan}-abonnement heeft zijn weeklimiet bereikt. Zet deze coworker op een ander model tot de nieuwe week begint.",
+            "model": "Je {plan}-abonnement heeft zijn limiet voor {model} bereikt. De andere {plan}-modellen werken nog: stap over op een daarvan.",
+            "sessionResets": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich weer om {resetsAt}; zet deze coworker in de tussentijd op een ander model.",
+            "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model."
+        }
+    }
+}

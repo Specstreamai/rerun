@@ -1,0 +1,43 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# stap} other {# stappen}}",
+        "stepsWithFailures": "{count, plural, one {# stap} other {# stappen}}, {failed} mislukt",
+        "failed": "{failed} mislukt"
+    },
+    "tool": {
+        "input": "Invoer",
+        "error": "Fout",
+        "output": "Uitvoer",
+        "completedInMs": "Klaar in {ms}ms",
+        "completedInSeconds": "Klaar in {seconds}s"
+    },
+    "reasoning": {
+        "thinking": "Aan het nadenken...",
+        "thought": "Nagedacht"
+    },
+    "compaction": {
+        "running": "Context comprimeren…",
+        "failed": "Context comprimeren mislukt",
+        "done": "Context gecomprimeerd",
+        "summarized": "{count} eerdere berichten samengevat",
+        "recovered": "~{count} tokens vrijgemaakt"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# fout} other {# fouten}}",
+        "idle": "{minutes} min inactief",
+        "stop": "Deze taak stoppen",
+        "failed": "Mislukt",
+        "stopped": "Gestopt, gedeeltelijk werk bewaard",
+        "stoppedWithRun": "Gestopt met de run",
+        "earlier": "+{count} eerder",
+        "verbs": {
+            "web_search": "Zoekt {summary}",
+            "web_fetch": "Leest {summary}",
+            "browser_navigate": "Bezoekt {summary}",
+            "shell_exec": "Voert {summary} uit",
+            "fs_read": "Leest {summary}",
+            "fs_write": "Schrijft {summary}",
+            "fs_edit": "Bewerkt {summary}"
+        }
+    }
+}

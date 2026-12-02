@@ -1,0 +1,25 @@
+{
+    "price": {
+        "free": "Gratis",
+        "monthly": "{amount}/mnd",
+        "useForFree": "Gratis gebruiken",
+        "hire": "{count, plural, one {Deze coworker aannemen · {price}} other {Deze # coworkers aannemen · {price}}}",
+        "hireCard": "Aannemen · {price}"
+    },
+    "categories": {
+        "agencies": "Bureaus",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Sales",
+        "recruiting": "Recruitment",
+        "real-estate": "Vastgoed",
+        "legal": "Juridisch & compliance",
+        "creators": "Creators",
+        "productivity": "Productiviteit",
+        "other": "Overig"
+    },
+    "connectors": {
+        "none": "Geen apps nodig",
+        "label": "Apps: {apps}"
+    }
+}

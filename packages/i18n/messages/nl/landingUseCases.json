@@ -1,0 +1,889 @@
+{
+    "hub": {
+        "crumb": "Use cases",
+        "title": "Het werk dat Coworkers elke dag doen.",
+        "lede": "Kies het werk dat je aan een nieuwe collega zou geven. Elke pagina toont één run van de taak, de apps die hij gebruikt en wat hij je vraagt voordat hij iets doet.",
+        "metaTitle": "Use cases van AI-coworkers: hun dagelijkse werk",
+        "metaDescription": "Leads, sales, ads, content, social media, klantvragen, de inbox, meetings, orders, facturen en werving: één run van elke taak, stap voor stap.",
+        "allTitle": "Alle use cases",
+        "allLead": "Eerst wat het werk binnenbrengt, dan wat de zaak draaiende houdt.",
+        "faq": {
+            "1": {
+                "question": "Kan één Coworker meerdere van deze taken doen?",
+                "answer": "Ja, maar één taak per Coworker werkt het best: elk houdt zijn eigen geheugen, skills en routines. Coworkers geven werk aan elkaar door, dus wie de leads vindt, kan ze doorgeven aan wie ze aanschrijft."
+            },
+            "2": {
+                "question": "En als mijn taak niet in deze lijst staat?",
+                "answer": "Beschrijf hem in gewone woorden aan de Chief of Staff. Die stelt er een Coworker voor voor en bouwt hem met de apps, skills en routines die de taak nodig heeft."
+            },
+            "3": {
+                "question": "Draait hij ook als mijn computer uit staat?",
+                "answer": "Ja. Elke workspace heeft zijn eigen machine in de cloud, dus routines en triggers draaien 's nachts en in het weekend, met je laptop dicht."
+            },
+            "4": {
+                "question": "Doet hij dingen zonder het mij te vragen?",
+                "answer": "Niet als het ertoe doet. Een Coworker vraagt het voordat hij iets verstuurt, betaalt, verwijdert of credits uitgeeft, en jij antwoordt via het web, de desktop-app of je telefoon."
+            }
+        }
+    },
+    "page": {
+        "crumbRoot": "Use cases",
+        "howItRunsTitle": "Zo draait het",
+        "howItRunsLead": "Eén run van de taak, zoals hij in je chat verschijnt.",
+        "appsTitle": "De apps waarin hij werkt",
+        "appsLead": "Eén keer gekoppeld met je eigen accounts. Hij logt in en werkt er zelfstandig in.",
+        "templatesLead": "Kant-en-klare Coworkers uit de bibliotheek die deze taak al doen.",
+        "templatesLink": "Bibliotheek bekijken",
+        "featuresTitle": "De functies erachter",
+        "industriesTitle": "Waar het veel voorkomt",
+        "industriesLink": "Alle use cases",
+        "thread": {
+            "scheduledRun": "Geplande run",
+            "webhookReceived": "Webhook ontvangen",
+            "approvalTitle": "Goedkeuring",
+            "approved": "Goedgekeurd"
+        }
+    },
+    "items": {
+        "find-leads": {
+            "crumb": "Leads vinden",
+            "title": "Je Coworker vindt leads terwijl jij slaapt.",
+            "lede": "Hij leest elke week vacatures, LinkedIn en je CRM, houdt de bedrijven die op je beste klanten lijken en geeft je de lijst met de reden bij elk.",
+            "metaTitle": "Een AI-coworker die B2B-leads vindt",
+            "metaDescription": "Een Rerun-coworker leest vacatures, LinkedIn en je CRM, houdt de bedrijven die bij je aanbod passen en vraagt het voor hij credits uitgeeft of mailt.",
+            "coworker": {
+                "name": "Sales rep",
+                "job": "Vindt elke maandag passende bedrijven"
+            },
+            "thread": {
+                "trigger": "Elke maandag om 8:00",
+                "work": "120 vacatures op LinkedIn gelezen, de 14 bedrijven die al in HubSpot staan geschrapt en de 26 gehouden die op je beste klanten lijken.",
+                "deliverable": {
+                    "title": "Leads voor maandag",
+                    "rows": {
+                        "1": "Forma · Head of Sales · zoekt 2 account executives",
+                        "2": "Northstar · Sales Director · nieuw team in Parijs",
+                        "3": "Arc Labs · VP Sales · zoekt 3 SDR's",
+                        "4": "Kerio Supply · COO · haalde in januari €4M op"
+                    }
+                },
+                "approval": {
+                    "ask": "De zakelijke e-mailadressen van de 26 beslissers vinden kost ongeveer 80 credits. Zal ik doorgaan?",
+                    "approve": "80 credits uitgeven",
+                    "done": "23 zakelijke e-mailadressen gevonden, geen enkele gegokt. De 26 leads staan in HubSpot, eigenaar: jij."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke maandag om 8:00",
+                    "body": "Een routine maakt hem wakker op zijn eigen machine, laptop dicht of niet. Hij houdt elke naam bij in een tabel, dus volgende week komen er alleen nieuwe."
+                },
+                "2": {
+                    "title": "LinkedIn, je CRM, een sheet",
+                    "body": "Hij leest vacatures en profielen, schrapt de bedrijven waarmee je al praat in HubSpot of Pipedrive en vult de sheet."
+                },
+                "3": {
+                    "title": "Een gerangschikte lijst met het waarom",
+                    "body": "Bij elk bedrijf staat de persoon om te mailen en het signaal erachter: een vacature, een nieuw kantoor, een investeringsronde."
+                },
+                "4": {
+                    "title": "Jij keurt de uitgave goed",
+                    "body": "Zakelijke e-mailadressen en telefoonnummers zijn betaalde data. Hij toont eerst de geschatte credits en geeft niets uit tot jij ja zegt."
+                }
+            },
+            "templatesTitle": "Templates die je volgende klanten vinden",
+            "faq": {
+                "1": {
+                    "question": "Waar vindt hij de leads?",
+                    "answer": "In vacatures, bedrijfspagina's, Google-resultaten en LinkedIn, en daarna checkt hij ze tegen je eigen CRM. Je beschrijft je beste klanten één keer, of laat hem je gewonnen deals lezen, en hij bewaart dat profiel in zijn geheugen."
+                },
+                "2": {
+                    "question": "Kost het vinden van e-mailadressen en telefoonnummers extra?",
+                    "answer": "Ja. Zakelijke e-mailadressen, telefoonnummers en bedrijfsgegevens zijn betaalde data, afgerekend in Rerun-credits ({creditsPerUsd} credits voor $1). Voordat hij iets uitgeeft, toont de Coworker het geschatte totaal en wacht hij op je ja, tenzij je Uitgeven zonder te vragen aanzet."
+                },
+                "3": {
+                    "question": "Heb ik LinkedIn Pro nodig?",
+                    "answer": "Nee, hij vindt ook zonder leads. Met LinkedIn Pro, een betaalde add-on van {linkedinPrice}/mnd per account, zoekt en leest hij LinkedIn vanuit je account zonder credits uit te geven, verstuurt hij uitnodigingen en berichten in een veilig dagtempo en wordt hij wakker als iemand antwoordt."
+                },
+                "4": {
+                    "question": "Schrijft hij de leads zelf aan?",
+                    "answer": "Niet zonder jou. Hij schrijft voor elke lead een eerste bericht en vraagt het voordat hij een e-mail of LinkedIn-uitnodiging verstuurt. Een andere Coworker kan de lijst daarna overnemen en de follow-ups doen."
+                },
+                "5": {
+                    "question": "Slaat hij mensen over die we al kennen?",
+                    "answer": "Ja. Hij checkt HubSpot, Pipedrive of je sheet voordat hij iemand toevoegt, en bewaart elk bedrijf dat hij vond in zijn database, zodat een naam nooit twee keer terugkomt."
+                }
+            }
+        },
+        "track-sales": {
+            "crumb": "Sales volgen",
+            "title": "Je Coworker volgt elke ochtend je sales.",
+            "lede": "Hij telt de omzet in Stripe op, leest elke open deal in je CRM, werkt de omzetsheet bij en meldt zich alleen als er iets verandert.",
+            "metaTitle": "Een AI-coworker die omzet en pipeline volgt",
+            "metaDescription": "Een Rerun-coworker leest elke werkdag Stripe en je CRM, werkt de omzetsheet bij en meldt welke deals zijn weggezakt, voordat hij iets naar het team post.",
+            "coworker": {
+                "name": "Omzetanalist",
+                "job": "Leest elke werkdag omzet en pipeline"
+            },
+            "thread": {
+                "trigger": "Elke werkdag om 8:00",
+                "work": "30 dagen in Stripe opgeteld: $482k, 11% meer dan vorige maand. 54 open deals in HubSpot gelezen en 3 tabbladen van de omzetsheet bijgewerkt.",
+                "deliverable": {
+                    "title": "Wat er sinds vrijdag veranderde",
+                    "rows": {
+                        "1": "Halden Group · $84.000 · terug naar Proposal",
+                        "2": "Vessel · $61.500 · van Closing naar Negotiation",
+                        "3": "Petra · $38.000 · van Proposal naar Closing",
+                        "4": "Churn · 2 accounts opgezegd, $1.240 MRR"
+                    }
+                },
+                "approval": {
+                    "ask": "Twee van je vijf grootste deals zijn weggezakt. Zal ik ze in #sales posten met een volgende stap voor elke eigenaar?",
+                    "approve": "Posten in #sales",
+                    "done": "Gepost. Ik meld Halden donderdag opnieuw als de sluitdatum dan niet is verschoven."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke werkdag om 8:00",
+                    "body": "Een routine draait voordat jij je laptop openklapt. Hij bewaart de cijfers van elke dag in zijn database, zodat hij ziet wat er veranderde."
+                },
+                "2": {
+                    "title": "Stripe, je CRM, de sheet",
+                    "body": "Hij leest betalingen en abonnementen in Stripe, deals in HubSpot of Pipedrive, en schrijft de totalen naar Sheets of Airtable."
+                },
+                "3": {
+                    "title": "Alleen wat veranderde",
+                    "body": "Omzet tegenover vorige maand, deals die wegzakten of een fase opschoven, accounts die opzegden. Een rustige dag blijft een kort bericht."
+                },
+                "4": {
+                    "title": "Jij bepaalt wie het hoort",
+                    "body": "Hij vraagt het voordat hij in het teamkanaal post, een verkoper mailt of een deal aanpast, en jij kiest wat eruit gaat."
+                }
+            },
+            "templatesTitle": "Templates die je omzet in de gaten houden",
+            "faq": {
+                "1": {
+                    "question": "Welke tools kan hij lezen?",
+                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable en de rest van {connectors}+ apps. Een tool zonder app maar met een MCP-server werkt ook, en een tool met geen van beide opent hij in de browser van zijn eigen computer."
+                },
+                "2": {
+                    "question": "Verandert hij iets in mijn CRM?",
+                    "answer": "Alleen als je het vraagt. Standaard leest hij alleen. Wil je dat hij een fase verschuift of een sluitdatum corrigeert, dan zet hij de wijzigingen in een goedkeuringskaart en schrijft hij niets tot jij goedkeurt."
+                },
+                "3": {
+                    "question": "En als een cijfer niet klopt?",
+                    "answer": "Bij elk cijfer staat waar het vandaan komt: de Stripe-betalingen of de deals die hij telde. Corrigeer het één keer, bijvoorbeeld om terugbetalingen weg te laten, en hij onthoudt de regel voor de volgende runs."
+                },
+                "4": {
+                    "question": "Draait hij ook 's nachts en in het weekend?",
+                    "answer": "Ja. Hij draait op zijn eigen machine in Europa, dus een routine start op tijd met je laptop dicht. Je stelt het schema in gewone woorden in, zoals elke maandag om 7 uur."
+                },
+                "5": {
+                    "question": "Wat kost een dagelijkse run?",
+                    "answer": "Hij draait op de AI die jij kiest. Op je Claude- of ChatGPT-abonnement of je eigen API-sleutel kost een run aan de kant van Rerun niets. Op de Rerun-modellen gaat het van je tegoed af: Pro bevat {monthlyCredits} per maand."
+                }
+            }
+        },
+        "run-ads": {
+            "crumb": "Je ads beheren",
+            "title": "Je Coworker checkt elke ochtend je ads.",
+            "lede": "Hij leest de uitgaven en resultaten van gisteren in Meta Ads, zet ze naast je echte verkopen en stelt voor wat je pauzeert en waar het budget heen gaat.",
+            "metaTitle": "Een AI-coworker die je advertentiebudget beheert",
+            "metaDescription": "Een Rerun-coworker leest elke ochtend je ad-uitgaven, zet ze naast je echte verkopen en stelt voor wat je pauzeert of opschaalt. Niets wijzigt zonder jou.",
+            "coworker": {
+                "name": "Ads-manager",
+                "job": "Leest dagelijks de uitgaven, meldt wat geld kost"
+            },
+            "thread": {
+                "trigger": "Elke dag om 7:00",
+                "work": "38 advertentiesets in Meta Ads en 142 Shopify-orders gelezen. Gisteren $1.920 uitgegeven voor een rendement van 2,4x. Vier advertentiesets verloren drie dagen op rij geld.",
+                "deliverable": {
+                    "title": "Ads om vandaag aan te pakken",
+                    "rows": {
+                        "1": "Pauzeren · Voorjaarsactie, breed · $312 uitgegeven, 0 verkopen",
+                        "2": "Pauzeren · Retargeting 30 dagen · rendement 0,6x",
+                        "3": "Opschalen · UGC-video, lookalike · rendement 4,1x",
+                        "4": "Testen · 3 nieuwe hooks geschreven voor de winnaar"
+                    }
+                },
+                "approval": {
+                    "ask": "De 4 verliezende sets pauzeren en $150 per dag naar de UGC-video?",
+                    "approve": "4 pauzeren, $150 verschuiven",
+                    "done": "Gedaan in Meta Ads. Ik lees morgen om 7:00 de nieuwe verdeling en vertel je hoe het ging."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke dag om 7:00",
+                    "body": "Een routine leest gisteren nog voor je eerste koffie, ook in het weekend, en bewaart elke dag in een tabel om langzame dalingen te zien."
+                },
+                "2": {
+                    "title": "Meta Ads, je winkel, een sheet",
+                    "body": "Hij leest campagnes via de Meta Ads-app en orders in Shopify of Stripe. Andere advertentieplatforms opent hij in zijn eigen browser."
+                },
+                "3": {
+                    "title": "Pauzeren, opschalen of testen",
+                    "body": "Elke advertentieset krijgt een oordeel met de cijfers erachter, en de winnaars krijgen nieuwe hooks en briefings voor de volgende creatives."
+                },
+                "4": {
+                    "title": "Jij keurt elke wijziging goed",
+                    "body": "Een advertentie pauzeren of budget verschuiven is jouw beslissing. Hij zet elke wijziging op een rij met het bedrag en wacht op je ja."
+                }
+            },
+            "templatesTitle": "Templates die je betaalde acquisitie draaien",
+            "faq": {
+                "1": {
+                    "question": "Op welke advertentieplatforms werkt hij?",
+                    "answer": "Meta Ads via de app, voor je Facebook- en Instagram-campagnes. Voor ads op Google, LinkedIn of TikTok gebruikt hij de browser van zijn eigen computer: je logt één keer in als hij erom vraagt, en hij werkt in de ads manager zoals een mens dat zou doen."
+                },
+                "2": {
+                    "question": "Kan hij mijn budgetten aanpassen zonder te vragen?",
+                    "answer": "Nee. Hij leest en doet voorstellen. Een advertentieset pauzeren, een budget aanpassen of een advertentie lanceren komt bij jou in een goedkeuringskaart, met de bedragen, en er verandert niets tot je op Goedkeuren klikt."
+                },
+                "3": {
+                    "question": "Hoe weet hij of een advertentie echt geld oplevert?",
+                    "answer": "Hij leest je orders in Shopify of Stripe naast de cijfers van het platform zelf, zodat je ziet wat je uitgaf tegenover wat er binnenkwam, niet alleen wat de ads manager telt."
+                },
+                "4": {
+                    "question": "Kan hij de volgende ads schrijven?",
+                    "answer": "Ja. Hij schrijft hooks, teksten en briefings voor de volgende creatives op basis van wat al werkt, in de toon uit je Brain. Elk concept wacht op je akkoord voordat het ergens heen gaat."
+                },
+                "5": {
+                    "question": "Kan hij de ads van mijn concurrenten bekijken?",
+                    "answer": "Koppel een research-app zoals Brandsearch of TrendTrack en hij leest de ads die je concurrenten op Meta en TikTok draaien, en brengt je de invalshoeken die het testen waard zijn."
+                }
+            }
+        },
+        "watch-competitors": {
+            "crumb": "Concurrenten volgen",
+            "title": "Je Coworker houdt elke dag je concurrenten in de gaten.",
+            "lede": "Hij checkt opnieuw hun prijspagina's, lanceringen, posts en rankings, en vertelt je op de dag dat er iets verandert dat voor jouw bedrijf telt.",
+            "metaTitle": "Een AI-coworker die je concurrenten volgt",
+            "metaDescription": "Een Rerun-coworker checkt elke dag de prijzen, lanceringen, posts en rankings van concurrenten en meldt zich alleen als er iets belangrijks verandert.",
+            "coworker": {
+                "name": "Marktanalist",
+                "job": "Volgt 3 concurrenten, meldt alleen wijzigingen"
+            },
+            "thread": {
+                "trigger": "Elke dag om 8:00",
+                "work": "3 prijspagina's opnieuw gecheckt, 18 nieuwe posts op LinkedIn en X gelezen en 212 keyword-gaten vergeleken. Eén wijziging is je tijd waard.",
+                "deliverable": {
+                    "title": "Concurrenten deze week",
+                    "rows": {
+                        "1": "Northstar · instapabonnement van $79 naar $59, gratis versie toegevoegd",
+                        "2": "Cobalt · lanceerde een overzicht van integraties",
+                        "3": "Tenley · niets veranderd, prijzen ongewijzigd",
+                        "4": "Gat · 14 keywords waarop zij ranken en jij niet"
+                    }
+                },
+                "approval": {
+                    "ask": "Northstar is nu $20 goedkoper dan jij. Zal ik een antwoord voor je prijspagina en een notitie voor sales schrijven?",
+                    "approve": "Beide schrijven",
+                    "done": "Beide concepten staan in Notion om te lezen. Ik blijf Northstar elke dag checken."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke dag om 8:00",
+                    "body": "Een routine checkt elke concurrent opnieuw en vergelijkt wat hij ziet met wat hij de vorige keer bewaarde, zodat alleen wijzigingen bij jou komen."
+                },
+                "2": {
+                    "title": "Hun site, socials, zoekresultaten",
+                    "body": "Hij leest hun pagina's op het web, hun posts op LinkedIn en X, en hun rankings via SEO-data of een app als Semrush."
+                },
+                "3": {
+                    "title": "Alleen echte wijzigingen",
+                    "body": "Prijswijzigingen, lanceringen, nieuwe pagina's en de keywords die ze winnen, elk met de link en de datum waarop hij het zag."
+                },
+                "4": {
+                    "title": "Jij kiest de reactie",
+                    "body": "Hij stelt het antwoord voor, een pagina om bij te werken of een notitie voor sales, en vraagt het voordat hij iets post of wijzigt."
+                }
+            },
+            "templatesTitle": "Templates die je markt in de gaten houden",
+            "faq": {
+                "1": {
+                    "question": "Wat kan hij volgen?",
+                    "answer": "Hun openbare pagina's (prijzen, product, changelog, vacatures), hun posts op LinkedIn, X, Instagram of YouTube, hun reviews en waar ze op Google ranken. Je noemt ze één keer en hij bewaart de lijst in zijn geheugen."
+                },
+                "2": {
+                    "question": "Hoe weet hij wat er veranderde?",
+                    "answer": "Hij bewaart wat hij bij elke check zag in zijn database en vergelijkt de volgende check daarmee. Elke geplande run begint opnieuw, dus met die tabel onthoudt hij het."
+                },
+                "3": {
+                    "question": "Gebruikt hij betaalde data?",
+                    "answer": "Rankings, zoekvolumes, backlinks en openbare socialmediaprofielen zijn betaalde data, afgerekend in Rerun-credits, en hij toont de geschatte kosten voordat hij iets uitgeeft. Hun website lezen vraagt geen betaalde data."
+                },
+                "4": {
+                    "question": "Hoor ik het meteen als een prijs verandert?",
+                    "answer": "Ja. Laat hem prijspagina's elk uur checken en de rest één keer per week, elk met een eigen routine. Hij stuurt je alleen een melding of een Slack-bericht als een run een wijziging vindt."
+                },
+                "5": {
+                    "question": "En sites die bots blokkeren?",
+                    "answer": "Hij heeft een eigen computer, met een browser, dus hij opent een pagina zoals een mens dat doet. Vraagt een pagina om in te loggen of om een captcha, dan geeft hij je zijn browser voor die stap."
+                }
+            }
+        },
+        "create-content": {
+            "crumb": "Content maken",
+            "title": "Je Coworker schrijft dinsdag je volgende artikel.",
+            "lede": "Hij leest je Search Console, vindt de zoekterm die je bijna wint, bestudeert de pagina's die ranken en schrijft de post in jouw toon.",
+            "metaTitle": "Een AI-coworker die SEO-content schrijft",
+            "metaDescription": "Een Rerun-coworker vindt de zoekterm die je bijna wint, bestudeert de pagina's die ranken en schrijft het artikel in jouw toon. Publiceren na je akkoord.",
+            "coworker": {
+                "name": "Contentmarketeer",
+                "job": "Schrijft elke week een artikel uit je zoekdata"
+            },
+            "thread": {
+                "trigger": "Elke dinsdag om 10:00",
+                "work": "1.204 zoektermen in Search Console gelezen en de top 3 resultaten voor de dichtstbijzijnde. De bestaande post herschreven in plaats van een nieuwe te beginnen die erachter rankt.",
+                "deliverable": {
+                    "title": "Het artikel van deze week",
+                    "rows": {
+                        "1": "Keyword · agent orchestration · positie 11",
+                        "2": "Volume · 2.400 zoekopdrachten per maand",
+                        "3": "Concept · 1.850 woorden over 3 vragen die pagina één beantwoordt",
+                        "4": "Links · 4 interne links, 2 bronnen vermeld"
+                    }
+                },
+                "approval": {
+                    "ask": "De herschreven versie staat als concept in WordPress. Nu publiceren op dezelfde URL?",
+                    "approve": "Herschreven versie publiceren",
+                    "done": "Gepubliceerd. Volgende dinsdag check ik de positie voordat ik het volgende keyword kies."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke dinsdag om 10:00",
+                    "body": "Een routine kiest het onderwerp van de week uit je zoekdata, niet op de gok. Of vraag in de chat om een stuk over je eigen onderwerp."
+                },
+                "2": {
+                    "title": "Zoekdata, docs, je CMS",
+                    "body": "Hij leest Google Search Console, opent de pagina's die ranken, gebruikt je notities in Notion of Drive en schrijft het concept in WordPress."
+                },
+                "3": {
+                    "title": "Een concept in jouw stem",
+                    "body": "Je aanbod en je toon staan in het Brain, dus het concept klinkt als jij, met bronnen en interne links."
+                },
+                "4": {
+                    "title": "Jij publiceert het",
+                    "body": "Het concept wacht in je CMS. Hij publiceert een nieuwe post, of werkt een live post bij, pas als jij goedkeurt."
+                }
+            },
+            "templatesTitle": "Templates die je content schrijven en plannen",
+            "faq": {
+                "1": {
+                    "question": "Waar haalt hij de onderwerpen vandaan?",
+                    "answer": "Uit je zoektermen in Google Search Console, keyworddata en wat je concurrenten publiceren, of uit het onderwerp dat jij hem geeft. Standaard gaat hij voor de zoekterm die je bijna wint."
+                },
+                "2": {
+                    "question": "Klinkt hij als wij?",
+                    "answer": "Hij schrijft vanuit je Brain: je aanbod, je markt en je toon, één keer opgeschreven en gedeeld door elke Coworker. Corrigeer een concept en hij onthoudt de correctie, of stelt voor er een skill van te maken."
+                },
+                "3": {
+                    "question": "Naar welk CMS kan hij publiceren?",
+                    "answer": "WordPress, Webflow, Contentful, Sanity, Strapi en Notion via hun apps. Voor een site zonder app werkt hij in je editor vanuit de browser van zijn eigen computer."
+                },
+                "4": {
+                    "question": "Kost keyworddata credits?",
+                    "answer": "Je eigen Search Console-data kost niets zodra die gekoppeld is. Zoekvolumes, keywordideeën en backlinks zijn betaalde data, afgerekend in Rerun-credits, en hij vraagt het voordat hij iets uitgeeft."
+                },
+                "5": {
+                    "question": "Kan hij van het artikel posts maken?",
+                    "answer": "Ja. Hij geeft het artikel aan je social media-Coworker, die er een LinkedIn-post en een Instagram-carrousel van maakt, die elk op je akkoord wachten."
+                }
+            }
+        },
+        "post-on-social": {
+            "crumb": "Posten op social",
+            "title": "Je Coworker post elke ochtend op social.",
+            "lede": "Hij maakt van je artikelen, lanceringen en nieuws een post per netwerk, publiceert na je akkoord en beantwoordt de reacties die binnenkomen.",
+            "metaTitle": "Een AI-coworker die op social media post",
+            "metaDescription": "Een Rerun-coworker schrijft een post per netwerk uit je artikelen, publiceert na je akkoord op LinkedIn, Instagram en Facebook en beantwoordt reacties.",
+            "coworker": {
+                "name": "Communitymanager",
+                "job": "Post elke werkdag, beantwoordt reacties"
+            },
+            "thread": {
+                "trigger": "Elke werkdag om 9:00",
+                "work": "Het artikel van deze week en 41 nieuwe reacties gelezen. Een LinkedIn-post, een Instagram-carrousel van 5 slides en antwoorden op 12 reacties geschreven.",
+                "deliverable": {
+                    "title": "De posts van vandaag",
+                    "rows": {
+                        "1": "LinkedIn · 9:30 · opent met de 20 tickets die iedereen herhaalt",
+                        "2": "Instagram · 12:00 · 5 slides, één idee per slide",
+                        "3": "Facebook · 17:00 · de korte versie, met de link",
+                        "4": "Reacties · 12 antwoorden geschreven, 2 voor jou bewaard"
+                    }
+                },
+                "approval": {
+                    "ask": "De 3 posts op die tijden publiceren en de 12 antwoorden versturen?",
+                    "approve": "Publiceren en antwoorden",
+                    "done": "Helemaal klaar. Morgenochtend lees ik de reacties en vertel ik je welke post het goed deed."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke werkdag om 9:00",
+                    "body": "Een routine bereidt de posts van de dag voor. Hij start ook als een andere Coworker hem een nieuw artikel geeft om te delen."
+                },
+                "2": {
+                    "title": "LinkedIn, Instagram, Facebook",
+                    "body": "Hij publiceert en beantwoordt reacties via de app van elk netwerk, en plant via Buffer voor de andere."
+                },
+                "3": {
+                    "title": "Een post per netwerk",
+                    "body": "Eén idee op maat van elk publiek: een post, een carrousel, een korte versie, in de toon uit je Brain."
+                },
+                "4": {
+                    "title": "Jij zegt ja",
+                    "body": "Er gaat niets de deur uit voordat jij het goedkeurt, met tekst, beeld en tijdstip. Antwoorden op reacties wachten ook op jou."
+                }
+            },
+            "templatesTitle": "Templates die je social media draaien",
+            "faq": {
+                "1": {
+                    "question": "Op welke netwerken kan hij posten?",
+                    "answer": "LinkedIn, Instagram, Facebook-pagina's en YouTube via hun apps, en de andere via een planner als Buffer. Hij leest ook X en het nieuws om te vinden waar een post over waard is."
+                },
+                "2": {
+                    "question": "Post hij zonder mij?",
+                    "answer": "Niet tenzij je dat zegt. Elke post wacht in een goedkeuringskaart met tekst, beeld en tijdstip. Je kunt zeggen welke antwoorden hij zelf mag sturen, en hij onthoudt die regel."
+                },
+                "3": {
+                    "question": "Kan hij reacties en DM's beantwoorden?",
+                    "answer": "Ja: reacties op LinkedIn, Facebook en Instagram, en Instagram-DM's. Hij schrijft in jouw toon en laat de gevoelige aan jou over."
+                },
+                "4": {
+                    "question": "Waar komen de ideeën vandaan?",
+                    "answer": "Uit je artikelen, lanceringen en klantverhalen, het Brain en waar je publiek eerder op reageerde. Je content-Coworker kan hem elk nieuw artikel geven zodra het live staat."
+                },
+                "5": {
+                    "question": "Heb ik LinkedIn Pro nodig om te posten?",
+                    "answer": "Nee. Posten en reageren gaan via de LinkedIn-app, zonder extra kosten. LinkedIn Pro, een betaalde add-on van {linkedinPrice}/mnd per account, is voor prospectie: profielen zoeken, uitnodigingen en berichten sturen."
+                }
+            }
+        },
+        "reply-to-customers": {
+            "crumb": "Klanten antwoorden",
+            "title": "Je Coworker antwoordt klanten binnen enkele minuten.",
+            "lede": "Er komt een WhatsApp-bericht of e-mail binnen: hij leest de order, checkt je voorwaarden en antwoordt in jouw toon. De lastige komen bij jou.",
+            "metaTitle": "Een AI-coworker die je klanten antwoordt",
+            "metaDescription": "Een Rerun-coworker antwoordt klanten op WhatsApp en e-mail vanuit je orders en helpdocs, in jouw toon, en vraagt het voor hij terugbetaalt of iets belooft.",
+            "coworker": {
+                "name": "Klantenservice",
+                "job": "Beantwoordt WhatsApp en e-mail vanuit je docs"
+            },
+            "thread": {
+                "trigger": "Er komt een WhatsApp-bericht binnen",
+                "work": "Het bericht van Clara gelezen, order #1042 in Shopify en het retourbeleid in Notion gevonden. Het is dag 12 van 30, dus retourneren mag.",
+                "deliverable": {
+                    "title": "Antwoord geschreven",
+                    "rows": {
+                        "1": "Clara Mendes · order #1042 · wil een jas retourneren",
+                        "2": "Beleid · 30 dagen, ongedragen, gratis retourlabel",
+                        "3": "Antwoord · retour geaccepteerd, label bijgevoegd",
+                        "4": "Terugbetaling · $129 zodra het pakket is gescand"
+                    }
+                },
+                "approval": {
+                    "ask": "Clara het antwoord met het retourlabel sturen, en de retour bij de order in Shopify noteren?",
+                    "approve": "Antwoord versturen",
+                    "done": "Verstuurd via WhatsApp. Ik laat Clara weten wanneer haar terugbetaling de deur uit gaat."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Een bericht maakt hem wakker",
+                    "body": "Met WhatsApp Pro start een nieuw bericht meteen een run. Voor e-mail loopt een routine de support-inbox door, zo vaak als jij instelt."
+                },
+                "2": {
+                    "title": "Je inbox, orders, docs",
+                    "body": "Hij leest het gesprek, vindt de order in Shopify of de klant in Stripe en checkt je helpdocs in Notion."
+                },
+                "3": {
+                    "title": "Een antwoord in jouw toon",
+                    "body": "Opgebouwd uit je voorwaarden en de antwoorden die je eerder stuurde, met wat hij checkte onder het concept."
+                },
+                "4": {
+                    "title": "Jij keurt goed wat eruit gaat",
+                    "body": "Hij vraagt het voordat hij iets verstuurt, terugbetaalt of belooft. Een geschil of juridische vraag blijft bij jou."
+                }
+            },
+            "templatesTitle": "Templates die voor je klanten zorgen",
+            "faq": {
+                "1": {
+                    "question": "Kan hij op WhatsApp antwoorden?",
+                    "answer": "Ja, met WhatsApp Pro, een betaalde add-on van {whatsappPrice}/mnd per nummer. Hij koppelt zich als gekoppeld apparaat aan je nummer, zoals WhatsApp Web, antwoordt met tekst, bestanden en spraakberichten, en schrijft nooit onbekenden aan."
+                },
+                "2": {
+                    "question": "Werkt hij met mijn supporttools?",
+                    "answer": "Hij antwoordt vanuit Gmail of Outlook en vanuit WhatsApp, en leest je gesprekken in Intercom of Freshdesk via hun apps. Orders komen uit Shopify, klanten en betalingen uit Stripe."
+                },
+                "3": {
+                    "question": "Verzint hij dingen?",
+                    "answer": "Hij antwoordt vanuit je helpdocs, je voorwaarden en wat je eerder antwoordde, en laat zien wat hij checkte. Staat het antwoord er niet, dan vraagt hij het jou in plaats van te gokken."
+                },
+                "4": {
+                    "question": "Kan hij een klant terugbetalen?",
+                    "answer": "Hij kan een terugbetaling in Stripe of Shopify klaarzetten, maar geld dat je rekening verlaat is jouw beslissing: hij vraagt het eerst, met het bedrag en de order, en doet niets tot jij goedkeurt."
+                },
+                "5": {
+                    "question": "Antwoordt hij ook 's nachts?",
+                    "answer": "Ja. Hij draait op zijn eigen machine, dus een WhatsApp-bericht om 2 uur 's nachts krijgt om 2 uur een run. Een antwoord dat jouw ja nodig heeft, wacht in je inbox en op je telefoon."
+                }
+            }
+        },
+        "triage-inbox": {
+            "crumb": "Je inbox sorteren",
+            "title": "Je Coworker ruimt je inbox op voordat je wakker wordt.",
+            "lede": "Hij leest de e-mail van de nacht, labelt elke thread, schrijft de antwoorden die hij kan en laat jou de paar over die jouw oordeel nodig hebben.",
+            "metaTitle": "Een AI-coworker die je inbox sorteert",
+            "metaDescription": "Een Rerun-coworker leest elke ochtend je Gmail of Outlook, labelt elke thread, archiveert facturen en schrijft antwoorden. Niets gaat weg zonder jou.",
+            "coworker": {
+                "name": "Directieassistent",
+                "job": "Sorteert elke ochtend je inbox"
+            },
+            "thread": {
+                "trigger": "Elke werkdag om 7:00",
+                "work": "86 nieuwe e-mails gelezen. 61 nieuwsbrieven en bonnetjes gelabeld, 9 facturen in Drive gezet en 14 antwoorden geschreven op basis van wat je eerder zei.",
+                "deliverable": {
+                    "title": "Je inbox vanochtend",
+                    "rows": {
+                        "1": "Antwoorden · 14 geschreven, klaar om te versturen",
+                        "2": "Facturen · 9 opgeslagen in Drive, Facturen 2026",
+                        "3": "Meeting · Lena Haas vraagt donderdag 3:00, vrij",
+                        "4": "Voor jou · contractvraag van Halden Group"
+                    }
+                },
+                "approval": {
+                    "ask": "De 14 geschreven antwoorden versturen en de meeting met Lena donderdag om 3:00 accepteren?",
+                    "approve": "14 versturen, 1 accepteren",
+                    "done": "Verstuurd en ingepland. De contractvraag van Halden staat bovenaan voor je klaar."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke werkdag om 7:00",
+                    "body": "Een routine leest wat er 's nachts binnenkwam. Voeg na de lunch een tweede run toe als je inbox dat nodig heeft."
+                },
+                "2": {
+                    "title": "Gmail, Calendar, Drive",
+                    "body": "Hij werkt in Gmail of Outlook, checkt je agenda voordat hij een tijd voorstelt en zet bijlagen in Drive."
+                },
+                "3": {
+                    "title": "Gelabeld, geschreven, opgeborgen",
+                    "body": "Elke thread krijgt een label, antwoorden worden geschreven op basis van je eerdere antwoorden, en bonnetjes gaan waar jij ze bewaart."
+                },
+                "4": {
+                    "title": "Jij verstuurt, of slaat over",
+                    "body": "Concepten blijven concepten tot jij ze goedkeurt. Wat jouw oordeel nodig heeft, komt als korte lijst, het dringendste eerst."
+                }
+            },
+            "templatesTitle": "Templates die je e-mail afhandelen",
+            "faq": {
+                "1": {
+                    "question": "Werkt hij met Gmail en Outlook?",
+                    "answer": "Met allebei, via hun apps, en met elke andere mailbox via IMAP en SMTP. Hij kan meerdere accounts beheren, elk met een eigen label, en zegt altijd vanuit welk account hij werkt."
+                },
+                "2": {
+                    "question": "Verstuurt hij zelf e-mails?",
+                    "answer": "Nee. Hij schrijft concepten. Versturen, een meeting accepteren of een thread verwijderen komt bij jou in één goedkeuringskaart, met elke e-mail apart, en je keurt ze een voor een of allemaal tegelijk goed."
+                },
+                "3": {
+                    "question": "Hoe leert hij mijn regels?",
+                    "answer": "Zeg het één keer, zoals ‘bonnetjes naar Drive, nieuwsbrieven archiveren’, en hij onthoudt de regel. Een werkwijze die je herhaalt, kan een skill worden die hij elke ochtend volgt."
+                },
+                "4": {
+                    "question": "Wie leest mijn e-mail?",
+                    "answer": "Je Coworker, op de eigen machine van je workspace, waar de inloggegevens van je mailbox blijven. De tekst gaat naar de AI die jij kiest: je Claude- of ChatGPT-abonnement, je eigen sleutel of de Rerun-modellen."
+                },
+                "5": {
+                    "question": "Kan dat ook vanaf mijn telefoon?",
+                    "answer": "Ja. De goedkeuringskaart komt in je inbox in de iPhone- en Android-apps, en daar keur je hem met één tik goed of sla je hem over."
+                }
+            }
+        },
+        "prepare-meetings": {
+            "crumb": "Meetings voorbereiden",
+            "title": "Je Coworker brieft je voor elke meeting.",
+            "lede": "Elke ochtend leest hij je agenda, zoekt op met wie je afspreekt, hun bedrijf en je laatste e-mails, en schrijft je per gesprek een korte briefing.",
+            "metaTitle": "Een AI-coworker die je meetings voorbereidt",
+            "metaDescription": "Een Rerun-coworker leest elke ochtend je agenda en schrijft een briefing per persoon die je spreekt: wie het is, wat je laatst zei, waar de deal staat.",
+            "coworker": {
+                "name": "Salesassistent",
+                "job": "Schrijft een briefing voor elk gesprek van de dag"
+            },
+            "thread": {
+                "trigger": "Elke werkdag om 7:30",
+                "work": "Vandaag 4 externe meetings gevonden. 23 eerdere e-mails gelezen, de 2 open deals in HubSpot en de LinkedIn-profielen van 6 deelnemers.",
+                "deliverable": {
+                    "title": "Briefing · Halden Group, 2:00",
+                    "rows": {
+                        "1": "Anna Berg · Head of Ops · sinds maart in dienst",
+                        "2": "Deal · $84.000 · vrijdag terug naar Proposal",
+                        "3": "Laatste e-mail · vroeg om een SLA op maat",
+                        "4": "Vraag · wie moet het budget nog meer goedkeuren?"
+                    }
+                },
+                "approval": {
+                    "ask": "Anna voor het gesprek de agenda en het SLA-concept sturen?",
+                    "approve": "Agenda versturen",
+                    "done": "Verstuurd. Vertel me na het gesprek hoe het ging, dan werk ik de deal in HubSpot bij."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke werkdag om 7:30",
+                    "body": "Een routine leest de agenda van de dag. Voor een gesprek dat een uur geleden is ingepland, vraag je de briefing gewoon in de chat."
+                },
+                "2": {
+                    "title": "Agenda, e-mail, CRM, LinkedIn",
+                    "body": "Hij leest je agenda, eerdere e-mails met elke deelnemer, de deal in je CRM en hun openbare profiel."
+                },
+                "3": {
+                    "title": "Eén korte briefing per gesprek",
+                    "body": "Wie ze zijn, wat je laatst zei, hoe de deal ervoor staat, en de twee vragen die het stellen waard zijn."
+                },
+                "4": {
+                    "title": "Jij keurt goed wat eruit gaat",
+                    "body": "Een agenda, een follow-up of een CRM-update na het gesprek: hij schrijft ze en vraagt het voordat hij iets verstuurt of opslaat."
+                }
+            },
+            "templatesTitle": "Templates die je gesprekken voorbereiden",
+            "faq": {
+                "1": {
+                    "question": "Waar vindt hij informatie over mensen?",
+                    "answer": "In je e-mail, je agenda en je CRM, en daarna in openbare bronnen: de website van het bedrijf, het nieuws en LinkedIn. LinkedIn-profielen komen uit betaalde data, of uit je eigen account met LinkedIn Pro."
+                },
+                "2": {
+                    "question": "Kan hij mijn meetingnotities lezen?",
+                    "answer": "Ja. Koppel Granola, Fathom of Fireflies en hij leest de notities van het laatste gesprek, en schrijft na het volgende de follow-up en de CRM-update."
+                },
+                "3": {
+                    "question": "Met welke agenda's werkt hij?",
+                    "answer": "Google Calendar en Outlook via hun apps, en Calendly of Cal.com om te zien wat er is geboekt en wat de persoon bij het boeken schreef."
+                },
+                "4": {
+                    "question": "Kan ik de briefing op mijn telefoon lezen?",
+                    "answer": "Ja. De briefing komt in de thread van de Coworker, die je onderweg naar de meeting opent in de iPhone- of Android-app. Hij kan hem ook in Slack posten."
+                },
+                "5": {
+                    "question": "Kost een briefing credits?",
+                    "answer": "Je eigen apps lezen gebruikt geen betaalde data. Een persoon of bedrijf opzoeken in betaalde data wordt afgerekend in Rerun-credits, en hij toont de geschatte kosten voordat hij iets uitgeeft."
+                }
+            }
+        },
+        "track-orders": {
+            "crumb": "Orders volgen",
+            "title": "Je Coworker ziet late orders eerder dan je klanten.",
+            "lede": "Elke ochtend loopt hij je open orders en hun tracking door, vindt de vastgelopen orders en informeert je klanten voordat ze erom vragen.",
+            "metaTitle": "Een AI-coworker die je Shopify-orders volgt",
+            "metaDescription": "Een Rerun-coworker checkt elke ochtend elke open Shopify-order, ziet late pakketten en foute adressen, en schrijft per klant een bericht voor jouw akkoord.",
+            "coworker": {
+                "name": "Orderbeheerder",
+                "job": "Checkt elke ochtend elke open order"
+            },
+            "thread": {
+                "trigger": "Elke dag om 8:00",
+                "work": "312 open orders in Shopify en hun tracking gecheckt. 9 zijn te laat, 3 hebben een fout adres en 2 orders onder rembours zijn niet bevestigd.",
+                "deliverable": {
+                    "title": "Orders die actie vragen",
+                    "rows": {
+                        "1": "#4821 · Lyon · 6 dagen onderweg, pakket vast",
+                        "2": "#4830 · Berlijn · huisnummer ontbreekt",
+                        "3": "#4836 · Madrid · rembours, niet bevestigd",
+                        "4": "Nog 8 te laat · voor elk een bericht geschreven"
+                    }
+                },
+                "approval": {
+                    "ask": "De 9 klanten met een late order een korte update sturen met hun nieuwe leverdatum?",
+                    "approve": "9 updates versturen",
+                    "done": "Verstuurd. Ik check die 9 morgen opnieuw en vertel je welke nog niet zijn verschoven."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Elke dag om 8:00",
+                    "body": "Een routine loopt elke open order door. Laat een Shopify-webhook naar hem wijzen en hij checkt ook elke nieuwe order zodra die binnenkomt."
+                },
+                "2": {
+                    "title": "Shopify, e-mail, WhatsApp",
+                    "body": "Hij leest orders en klanten in Shopify, opent trackingpagina's in zijn eigen browser en schrijft vanuit Gmail of WhatsApp."
+                },
+                "3": {
+                    "title": "De orders die jou nodig hebben",
+                    "body": "Te laat, vastgelopen, fout adres, niet bevestigd: elke order met de volgende stap en het bericht aan de klant klaar."
+                },
+                "4": {
+                    "title": "Jij keurt de berichten goed",
+                    "body": "Hij verstuurt updates, annuleert of betaalt terug pas als jij ja zegt, met elke order op de kaart."
+                }
+            },
+            "templatesTitle": "Templates die orders in beweging houden",
+            "faq": {
+                "1": {
+                    "question": "Met welke webshops werkt hij?",
+                    "answer": "Shopify via de app, en ook Wix of Square. Voor een andere backoffice logt hij één keer in via de browser van zijn eigen computer en werkt hij daar zoals een mens dat zou doen."
+                },
+                "2": {
+                    "question": "Hoe ziet hij waar een pakket is?",
+                    "answer": "Via de trackingnummers op je orders: hij opent de trackingpagina van de vervoerder in zijn eigen browser en noteert de laatste scan in zijn database, zodat de run van morgen weet wat er veranderde."
+                },
+                "3": {
+                    "question": "Kan hij klanten via WhatsApp berichten sturen?",
+                    "answer": "Ja, met WhatsApp Pro, een betaalde add-on van {whatsappPrice}/mnd per nummer. Hij schrijft vanaf je nummer met tekst, bestanden en spraakberichten, en een antwoord van een klant maakt hem wakker. E-mail werkt ook zonder."
+                },
+                "4": {
+                    "question": "Kan hij orders checken zodra ze binnenkomen?",
+                    "answer": "Ja. Voeg een webhook-trigger toe aan de Coworker en plak de URL in de webhookinstellingen van Shopify: elke nieuwe order of verzendupdate start een run met de order erbij."
+                },
+                "5": {
+                    "question": "Annuleert of betaalt hij orders terug?",
+                    "answer": "Pas na je akkoord. Hij zet de annulering of terugbetaling klaar met het bedrag en de reden, en er verandert niets in Shopify tot je op Goedkeuren klikt."
+                }
+            }
+        },
+        "chase-invoices": {
+            "crumb": "Facturen nabellen",
+            "title": "Je Coworker zit achter facturen aan zodra ze te laat zijn.",
+            "lede": "Als een factuur over de vervaldatum gaat, schrijft hij een vriendelijke herinnering, volgt hij op in het ritme dat jij instelt en koppelt hij elke binnenkomende betaling.",
+            "metaTitle": "Een AI-coworker die achterstallige facturen najaagt",
+            "metaDescription": "Een Rerun-coworker volgt elke achterstallige factuur op in jouw toon en ritme, en koppelt binnenkomende betalingen. Elke herinnering wacht op jouw ja.",
+            "coworker": {
+                "name": "Factuurnajager",
+                "job": "Volgt late facturen op, koppelt betalingen"
+            },
+            "thread": {
+                "trigger": "Factuur te laat in Stripe",
+                "work": "Factuur #1057 aan Northwind, $2.400, is 7 dagen te laat. Geen betaling in Stripe en geen antwoord op de eerste herinnering in Gmail.",
+                "deliverable": {
+                    "title": "Te laat deze week",
+                    "rows": {
+                        "1": "Northwind · #1057 · $2.400 · 7 dagen te laat",
+                        "2": "Acme · #1042 · $1.150 · kaart verlopen",
+                        "3": "Halden Group · #1061 · $120 te weinig, bankkosten",
+                        "4": "Petra · #1066 · vandaag betaald, bon verstuurd"
+                    }
+                },
+                "approval": {
+                    "ask": "Northwind een tweede herinnering sturen met de betaallink, met hun financiële afdeling in de cc?",
+                    "approve": "Herinnering versturen",
+                    "done": "Verstuurd. Komt er tot dinsdag niets binnen, dan bereid ik de derde voor."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "De dag dat een factuur te laat is",
+                    "body": "Een Stripe-webhook maakt hem wakker als een factuur over de vervaldatum gaat. Voor QuickBooks of een sheet checkt een routine elke ochtend."
+                },
+                "2": {
+                    "title": "Stripe, je boekhouding, e-mail",
+                    "body": "Hij leest facturen in Stripe of QuickBooks, betalingen in je bankapp en de thread met elke klant in Gmail."
+                },
+                "3": {
+                    "title": "Een herinnering per factuur",
+                    "body": "Eerst vriendelijk, later steviger, met het bedrag, de vervaldatum en de betaallink. Binnengekomen betalingen worden gekoppeld."
+                },
+                "4": {
+                    "title": "Jij keurt elke herinnering goed",
+                    "body": "Er gaat niets naar een klant zonder jouw ja. Een geschil of een deelbetaling komt bij jou, met de feiten."
+                }
+            },
+            "templatesTitle": "Templates die je facturen innen",
+            "faq": {
+                "1": {
+                    "question": "Met welke factuurtools werkt hij?",
+                    "answer": "Stripe, QuickBooks en PayPal via hun apps, of een sheet of Airtable als je facturen daar staan. Betalingen worden gekoppeld via Stripe, Mercury, GoCardless of een bankexport."
+                },
+                "2": {
+                    "question": "Hoe weet hij dat een factuur te laat is?",
+                    "answer": "Plak de webhook-URL van de Coworker in Stripe en een achterstallige factuur start meteen een run, met de factuur erbij. Zonder webhook checkt een routine elke ochtend je facturen."
+                },
+                "3": {
+                    "question": "Gaat hij mijn klanten irriteren?",
+                    "answer": "Hij volgt het ritme dat jij instelt, bijvoorbeeld 3, 10 en 20 dagen na de vervaldatum, in jouw toon. Elke herinnering wacht op je akkoord, en een klant die betaalt of antwoordt valt uit de reeks."
+                },
+                "4": {
+                    "question": "Kan hij betalingen aan facturen koppelen?",
+                    "answer": "Ja. Hij leest binnenkomende betalingen, koppelt ze op bedrag en kenmerk aan open facturen en markeert wat niet klopt, zoals een overboeking van $120 te weinig. Hij zet een factuur op betaald na je akkoord."
+                },
+                "5": {
+                    "question": "Waar houdt hij dit allemaal bij?",
+                    "answer": "In zijn eigen database, op de machine van je workspace: elke factuur, elke verstuurde herinnering, elke gekoppelde betaling. Exporteer elke tabel als CSV of JSON wanneer je wilt."
+                }
+            }
+        },
+        "screen-candidates": {
+            "crumb": "Kandidaten screenen",
+            "title": "Je Coworker screent sollicitanten terwijl jij werkt.",
+            "lede": "Hij leest elke sollicitatie naast de criteria van de functie, geeft elke kandidaat een score en geeft je een shortlist met de reden bij elke naam.",
+            "metaTitle": "Een AI-coworker die sollicitanten screent",
+            "metaDescription": "Een Rerun-coworker leest elke sollicitatie naast je criteria, scoort elk cv met bewijs en geeft je een shortlist. Jij beslist wie doorgaat.",
+            "coworker": {
+                "name": "Recruiter",
+                "job": "Leest sollicitaties, maakt de shortlist"
+            },
+            "thread": {
+                "trigger": "Shortlist voor de Account Executive-rol",
+                "work": "64 sollicitaties en hun cv's in Gmail en Drive gelezen, en elk gescoord op je 5 harde eisen. 9 voldoen aan alle vijf, 3 springen eruit.",
+                "deliverable": {
+                    "title": "Shortlist · Account Executive",
+                    "rows": {
+                        "1": "Maya Okafor · 5/5 · 4 jaar SaaS-verkoop aan mkb",
+                        "2": "Tom Riedel · 5/5 · 6 kwartalen op rij boven target",
+                        "3": "Inès Garnier · 5/5 · verkoopt in het Frans en Duits",
+                        "4": "61 anderen · gescoord, met de reden bij elk"
+                    }
+                },
+                "approval": {
+                    "ask": "De top 3 deze week uitnodigen voor een eerste gesprek, in je vrije plekken in de agenda?",
+                    "approve": "De 3 uitnodigen",
+                    "done": "Uitnodigingen verstuurd. Elk gesprek komt in je agenda zodra ze een tijd kiezen."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Als je een vacature opent",
+                    "body": "Vraag het in de chat, of stel een routine in voor elke vrijdag met de sollicitaties van de week. De webhook van een formulier kan hem per sollicitatie starten."
+                },
+                "2": {
+                    "title": "Je inbox, bestanden, agenda",
+                    "body": "Hij leest sollicitaties in Gmail of je formulier, cv's in Drive, en je agenda om tijden voor gesprekken voor te stellen."
+                },
+                "3": {
+                    "title": "Een shortlist met het waarom",
+                    "body": "Elke kandidaat krijgt een score op de criteria die jij instelt, met het bewijs uit het cv, zodat je de rangschikking kunt checken."
+                },
+                "4": {
+                    "title": "Jij beslist wie doorgaat",
+                    "body": "Hij schrijft uitnodigingen en afwijzingen en verstuurt niets tot jij goedkeurt. De eindbeslissing blijft bij jou."
+                }
+            },
+            "templatesTitle": "Templates die je helpen werven",
+            "faq": {
+                "1": {
+                    "question": "Waar leest hij de sollicitaties?",
+                    "answer": "In Gmail of Outlook, in een formulier als Typeform, Tally of Jotform, of in de bestanden die je in zijn map of in Drive zet. Laat de webhook van een formulier naar de Coworker wijzen en elke nieuwe sollicitatie start een run."
+                },
+                "2": {
+                    "question": "Beslist hij wie er wordt aangenomen?",
+                    "answer": "Nee. Hij scoort elke sollicitatie op de criteria die jij opschreef en laat het bewijs zien. Uitnodigingen, afwijzingen en de eindbeslissing wachten allemaal op je akkoord."
+                },
+                "3": {
+                    "question": "Hoe houd ik de screening eerlijk?",
+                    "answer": "Schrijf de criteria van de functie als skill: wat vereist is, wat een pluspunt is, wat genegeerd moet worden. Hij past dezelfde regels toe op elke sollicitatie en legt de reden voor elke score vast."
+                },
+                "4": {
+                    "question": "Kan hij ook kandidaten vinden?",
+                    "answer": "Ja. Met LinkedIn Pro, een betaalde add-on van {linkedinPrice}/mnd per account, zoekt hij profielen en schrijft hij mensen aan vanuit je account, in een veilig dagtempo. Zakelijke e-mailadressen komen uit betaalde data, in Rerun-credits, na je ja."
+                },
+                "5": {
+                    "question": "Waar worden kandidaatgegevens bewaard?",
+                    "answer": "In de eigen database en map van de Coworker, op de machine van je workspace in Europa. Verwijder de rijen of de hele tabel als de vacature sluit."
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "contact": "Contact opnemen met {manager}",
+    "contactShort": "Contact",
+    "pay": "Betalen",
+    "removeAsk": "Vraag {manager} om iemand te verwijderen",
+    "templateUnavailable": "Niet beschikbaar in deze workspace",
+    "paused": {
+        "title": "Deze workspace is gepauzeerd.",
+        "body": "Vraag {manager} om hem weer aan te zetten.",
+        "reason": "Deze workspace is gepauzeerd. Neem contact op met {manager}.",
+        "coworker": "Neem contact op met {manager} en {name} gaat precies verder waar hij stopte."
+    },
+    "restoring": {
+        "waiting": "Deze workspace is als eerste aan de beurt.",
+        "failed": "We zijn gewaarschuwd en zetten hem handmatig terug."
+    },
+    "credit": {
+        "title": "Credits",
+        "providedBy": "Aangeboden door {manager}",
+        "outTitle": "Geen tegoed meer",
+        "out": "Neem contact op met {manager} voor meer.",
+        "outOwnPlan": "Neem contact op met {manager} voor meer, of draai op je {plan}-abonnement, dat al gekoppeld is.",
+        "outOwnAi": "Neem contact op met {manager} voor meer, of laat je coworkers op je eigen AI draaien.",
+        "usedUp": "Tegoed op. Neem contact op met {manager}.",
+        "usage": "{percent}% van het tegoed gebruikt",
+        "detailUsedUp": "Coworkers die op dit tegoed draaien, zijn gepauzeerd. Neem contact op met {manager} voor meer, of kies een ander standaardmodel zodat ze door kunnen.",
+        "detailIncluded": "Aangeboden door {manager}. Geen sleutel, niets in te stellen.",
+        "defaultPick": "Het tegoed is op, dus coworkers zonder eigen model zijn gepauzeerd. Neem contact op met {manager}, of kies een ander model zodat ze door kunnen.",
+        "defaultAdd": "Het tegoed is op, dus coworkers zonder eigen model zijn gepauzeerd. Neem contact op met {manager}, of voeg een abonnement of API-sleutel toe zodat ze door kunnen.",
+        "noneTitle": "Geen credits inbegrepen",
+        "noneBody": "Je coworkers draaien op de AI die je hebt gekoppeld. Vraag {manager} als je credits wilt.",
+        "notGiven": "{manager} heeft deze workspace geen credits gegeven. Laat je coworkers op je eigen AI draaien."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Je hebt geen toegang",
+            "body": "{email} heeft hier geen workspace. Vraag {brand} om een uitnodiging.",
+            "bodyUnnamed": "Dit account heeft hier geen workspace. Vraag {brand} om een uitnodiging."
+        },
+        "unavailable": {
+            "title": "{brand} is niet beschikbaar",
+            "body": "Kom later terug."
+        }
+    }
+}

@@ -1,0 +1,208 @@
+{
+    "metaTitle": "White label AI-Coworkers voor bureaus",
+    "metaDescription": "Verkoop AI-Coworkers onder je eigen merk: jouw URL, jouw kleuren en jouw logo. Eén keer bouwen, elke klant vanaf één plek beheren.",
+    "hero": {
+        "lead": "Verkoop <keep>AI-<chip>Coworkers</chip></keep>",
+        "tail": "Onder je eigen merk.",
+        "first": "Een plug-and-play AI-app voor je klanten, met jouw URL, kleuren en logo.",
+        "second": "Beheer elke klant vanaf één plek, op het web en mobiel.",
+        "sound": "Kijk met geluid",
+        "mute": "Geluid uit",
+        "productHuntAlt": "Rerun White Label - Verkoop AI-coworkers aan je klanten, onder je eigen merk | Product Hunt"
+    },
+    "partner": "Word partner",
+    "perks": {
+        "title": "Plug-and-play. <fade>Kant-en-klaar geserveerd.</fade>",
+        "lead": "Geef je klanten een eenvoudige AI-app die vanaf dag één werkt, en beheer ze allemaal vanaf één plek, onder jouw merk.",
+        "items": {
+            "plug": {
+                "title": "Plug-and-play",
+                "line": "Je klanten loggen in en hun Coworkers staan al klaar. Niets te installeren, niets in te stellen."
+            },
+            "onePlace": {
+                "title": "Elke klant op één plek",
+                "line": "Ga van de ene klant naar de volgende en zie wie op wie wacht, vanuit één account."
+            },
+            "brand": {
+                "title": "Jouw merk, niet het onze",
+                "line": "Jouw URL, jouw kleuren en jouw logo. Je klanten zien Rerun nooit."
+            },
+            "mobile": {
+                "title": "Een mobiele app op jouw naam",
+                "line": "Je klanten volgen hun Coworkers en antwoorden ze vanaf hun telefoon, in jouw app."
+            },
+            "library": {
+                "title": "Jouw bibliotheek, slepen en neerzetten",
+                "line": "Bouw een Coworker één keer en zet hem bij elke klant neer die om hetzelfde werk vraagt."
+            },
+            "simple": {
+                "title": "Eenvoudig voor je klanten",
+                "line": "Een chat en een bord. Zij vragen, hun Coworkers doen het werk, geen training nodig."
+            }
+        }
+    },
+    "compare": {
+        "before": {
+            "title": "Vroeger",
+            "agents": "Eigen agents op Hermes, voor elke klant opnieuw gebouwd",
+            "servers": "Scripts, servers en sleutels om te onderhouden",
+            "unused": "Een tool die je klanten nooit openen"
+        },
+        "after": {
+            "title": "Met Rerun white label",
+            "library": "Eén bibliotheek met Coworkers, bij elke klant neer te zetten",
+            "cloud": "Niets te hosten: het draait in de cloud, 24/7",
+            "app": "Een eenvoudige app die je klanten gebruiken, op het web en op hun telefoon"
+        }
+    },
+    "jobs": {
+        "title": "Bouw één keer een <chip>Coworker</chip>-<end>bibliotheek.</end>",
+        "lead": "Je klanten vragen steeds om hetzelfde werk. Bouw elke Coworker één keer en sleep hem naar elke klant."
+    },
+    "clients": {
+        "title": "Elke <chip>Coworker</chip> werkt voor één klant.",
+        "items": {
+            "workspace": {
+                "title": "Een eigen workspace",
+                "line": "Een eigen bord, bestanden en data, gescheiden van elke andere klant."
+            },
+            "memory": {
+                "title": "Een eigen geheugen",
+                "line": "Elke Coworker onthoudt deze klant: zijn klanten, zijn toon, wat niet nog eens moet."
+            },
+            "skills": {
+                "title": "Jouw werkwijze",
+                "line": "Schrijf je methode één keer als skill en installeer hem bij elke klant."
+            },
+            "apps": {
+                "title": "Eigen apps",
+                "line": "De tools van de klant, gekoppeld met zijn eigen accounts, nooit de jouwe."
+            }
+        }
+    },
+    "everywhere": {
+        "title": "Jouw merk, op elk scherm.",
+        "lead": "Jouw URL, jouw kleuren en jouw logo, op het web en in een mobiele app op jouw naam. Hun Coworkers werken 24/7 in de cloud, zonder server die jij moet draaien.",
+        "local": "Liever op je eigen servers? Rerun is open source. <link>Host het zelf</link>"
+    },
+    "plan": {
+        "model": {
+            "title": "Draait op de AI van je klanten, of de jouwe",
+            "body": "Koppel het <chatgpt>ChatGPT</chatgpt>-, <claude>Claude</claude>- of <opencode>OpenCode</opencode>-abonnement van de klant, je eigen API-sleutels of Rerun-tegoed dat je koopt en uitdeelt."
+        },
+        "team": {
+            "title": "Jouw team en het hunne",
+            "body": "Nodig elke klant en zijn hele team gratis uit in zijn workspace."
+        },
+        "runs": {
+            "title": "Terugkerend werk, terugkerende omzet",
+            "body": "Elke ochtend, elke maandag of wanneer een app belt."
+        }
+    },
+    "tools": {
+        "title": "<chip>Coworkers</chip> werken met de tools van je klanten, <even>zelfs hun interne.</even>",
+        "count": "{count, number}+ integraties, <own>en hun eigen tools via MCP of API.</own>"
+    },
+    "steps": {
+        "title": "Plug-and-play, <br></br>in drie stappen.",
+        "items": {
+            "connect": {
+                "title": "Koppel de AI van de klant",
+                "body": "Zijn Claude- of ChatGPT-account, één keer inloggen. Of jouw sleutel, of Rerun-tegoed dat je koopt en hem geeft."
+            },
+            "hire": {
+                "title": "Zet je Coworkers neer",
+                "body": "Kies ze uit je bibliotheek of uit de kant-en-klare, en beantwoord hun vragen voor deze klant."
+            },
+            "run": {
+                "title": "Factureer het werk elke maand",
+                "body": "Volgens schema, via een trigger of op verzoek: het werk waarvoor je klant je betaalt."
+            }
+        }
+    },
+    "download": {
+        "title": "Probeer het voordat je het verkoopt",
+        "lead": "Download Rerun en zet je eerste Coworkers aan het werk voor je eigen bureau. Leveren ze, zet er dan jouw merk op."
+    },
+    "faq": {
+        "sub": "Alles wat bureaus vragen voordat ze hun eerste Coworker verkopen. Staat jouw vraag er niet bij, de oprichters zitten hieronder.",
+        "items": {
+            "what": {
+                "question": "Wat is de white label van Rerun?",
+                "answer": "Een plug-and-play-versie van Rerun onder jouw merk: jouw URL, jouw kleuren, jouw logo en een mobiele app op jouw naam. Je geeft hem aan je klanten en beheert ze allemaal vanaf één plek."
+            },
+            "who": {
+                "question": "Voor wie is het?",
+                "answer": "Bureaus, consultants en freelancers die AI-Coworkers als dienst aan hun klanten willen verkopen: prospectie, support, social media, facturatie of werving."
+            },
+            "custom": {
+                "question": "Wat is het verschil met eigen agents bouwen?",
+                "answer": "Met Hermes of eigen code begin je bij elke nieuwe klant opnieuw, en moet je daarna hosten en repareren wat je bouwde. Hier bouw je een Coworker één keer, zet je hem bij elke klant neer en draait Rerun hem voor je."
+            },
+            "start": {
+                "question": "Hoe begin ik?",
+                "answer": "Kies hoeveel klant-workspaces je nodig hebt, van 5 tot 60, en neem een abonnement: je organisatie opent meteen, klaar voor je merk en je eerste klant. Boven de 60 plan je een gesprek met de oprichters."
+            },
+            "brand": {
+                "question": "Kan ik mijn eigen domein, kleuren en logo gebruiken?",
+                "answer": "Ja. Je klanten openen de app op een adres van jou, zoals app.youragency.com, in jouw kleuren en met jouw logo. Ze zien Rerun nooit."
+            },
+            "reuse": {
+                "question": "Kan ik een Coworker bij meerdere klanten hergebruiken?",
+                "answer": "Ja. Bouw hem één keer met zijn skills en apps, bewaar hem in je bibliotheek en sleep hem naar de workspace van elke klant."
+            },
+            "mobile": {
+                "question": "Krijgen mijn klanten een mobiele app?",
+                "answer": "Ja. Ze volgen hun Coworkers en antwoorden ze vanuit een mobiele app op jouw naam en met jouw logo."
+            },
+            "manage": {
+                "question": "Kan ik al mijn klanten vanaf één plek beheren?",
+                "answer": "Ja. Elke klant heeft een eigen workspace, met eigen Coworkers, geheugen, bestanden en apps, en je gaat van de ene naar de volgende vanuit één account."
+            },
+            "team": {
+                "question": "Kunnen mijn klanten hun team uitnodigen?",
+                "answer": "Ja, zoveel teamleden als ze willen, zonder extra kosten. Iedereen in hun team kan een Coworker antwoorden die wacht."
+            },
+            "bill": {
+                "question": "Hoe factureer ik mijn klanten?",
+                "answer": "Je bepaalt zelf je prijs en factureert je klanten zelf. Rerun factureert jou, nooit hen."
+            },
+            "cost": {
+                "question": "Wat kost de white label?",
+                "answer": "Dat hangt af van hoeveel klanten je erop draait. Plan een gesprek met de oprichters en we geven je een prijs."
+            },
+            "ai": {
+                "question": "Wie betaalt de AI?",
+                "answer": "Elke workspace draait op de AI die je ervoor kiest: het ChatGPT- of Claude-abonnement van de klant, je eigen API-sleutels of Rerun-tegoed. Dat tegoed koop je eenmalig, zonder abonnement, en je verdeelt het zelf over je workspaces. In de white-labelprijs zit geen tegoed."
+            }
+        }
+    },
+    "pricing": {
+        "title": "Prijs per klant-workspace.",
+        "lead": "Hoe meer klanten je erop draait, hoe minder elke klant kost. Kies je aantal en begin: je organisatie opent zodra je een abonnement neemt.",
+        "costAnswer": "Een prijs per klant-workspace per maand die daalt met elke klant die je toevoegt, vanaf {min} workspaces: {tiers}. Elke workspace betaalt de prijs van het aantal dat je bereikt.",
+        "tier": "{price} vanaf {count}",
+        "card": {
+            "title": "White label",
+            "line": "Rerun onder jouw merk, een workspace voor elk van je klanten.",
+            "workspaces": "Klant-workspaces",
+            "valueText": "{count, plural, one {# klant-workspace} other {# klant-workspaces}}",
+            "valueTextAtLeast": "{count, plural, one {#+ klant-workspace} other {#+ klant-workspaces}}",
+            "perWorkspace": "Per klant-workspace",
+            "save": "Bespaar {percent}",
+            "perMonth": "/maand",
+            "total": "<total></total> per maand voor {count, plural, one {# workspace} other {# workspaces}}",
+            "totalAtLeast": "<total></total> per maand voor {count, plural, one {# workspace} other {# workspaces}}, daarna {price} voor elke extra",
+            "start": "Aan de slag",
+            "included": {
+                "label": "Wat je krijgt",
+                "brand": "<b>Jouw URL, kleuren en logo</b>: je klanten zien Rerun nooit",
+                "mobile": "Een <b>mobiele app op jouw naam</b>",
+                "library": "<b>Eén bibliotheek met Coworkers</b>, bij elke klant neer te zetten",
+                "clients": "<b>Elke klant</b> beheerd vanaf één plek"
+            },
+            "talk": "Praat met het team",
+            "orTalk": "Of plan een kort gesprek met de oprichters"
+        }
+    }
+}

@@ -1,0 +1,1118 @@
+{
+    "hub": {
+        "crumb": "Branches",
+        "title": "Coworkers voor hoe jouw bedrijf draait.",
+        "lede": "Elke branche heeft haar Coworkers, haar werkweek en haar apps. Kies de jouwe en zie wat je niet meer met de hand hoeft te doen.",
+        "metaTitle": "AI-Coworkers voor jouw branche",
+        "metaDescription": "Bureaus, e-commerce, vastgoed, SaaS, juridisch, recruitment en meer: de Coworkers die elk vak als eerste aanneemt, een werkweek en de apps.",
+        "allTitle": "Alle branches",
+        "allLead": "{count, plural, one {# vak} other {# vakken}}, elk met de Coworkers die het als eerste aanneemt.",
+        "faq": {
+            "1": {
+                "question": "Mijn vak staat er niet tussen. Werkt Rerun er ook voor?",
+                "answer": "Ja. Coworkers worden gebouwd vanuit een taak, niet vanuit een vak: vertel de Chief of Staff wat je gedaan wilt hebben, of kies een template uit de bibliotheek en pas hem aan."
+            },
+            "2": {
+                "question": "Zitten de templates van een branche in het abonnement?",
+                "answer": "De meeste templates uit de bibliotheek zijn inbegrepen. Een template met een eigen prijs, bepaald door de maker, wordt los van je abonnement gefactureerd en vermeldt dat op zijn pagina."
+            },
+            "3": {
+                "question": "Kan ik meerdere bedrijven vanuit één account runnen?",
+                "answer": "Ja. Elk bedrijf krijgt een eigen workspace, met zijn Coworkers, zijn geheugen en zijn apps apart, en je wisselt ertussen vanuit hetzelfde account."
+            }
+        }
+    },
+    "page": {
+        "otherIndustries": "Andere branches",
+        "allIndustries": "Alle branches",
+        "moreCoworkers": "Meer Coworkers in de bibliotheek",
+        "weekTitle": "Een week met Rerun",
+        "weekLead": "Wat je Coworkers gedaan krijgen terwijl jij het bedrijf runt. Elke dag opent de taak waar hij bij hoort.",
+        "featuresTitle": "De functies die hier het meest tellen",
+        "appsTitle": "De apps van het vak",
+        "appsLead": "Eén keer gekoppeld met je eigen accounts, en nog veel meer via MCP of een API."
+    },
+    "items": {
+        "agencies": {
+            "crumb": "Bureaus",
+            "title": "AI-Coworkers voor bureaus.",
+            "lede": "Prospectie, SEO-audits, advertentiereviews, het wekelijkse klantrapport en de late factuur: het werk dat bij elke klant terugkomt, gedaan door Coworkers in je eigen tools.",
+            "metaTitle": "AI-agents voor bureaus: prospectie, rapportages",
+            "metaDescription": "Bureaus doen bij elke klant hetzelfde werk. Neem AI-Coworkers aan voor prospectie, SEO-audits, ads, social posts, klantrapporten en onbetaalde facturen.",
+            "wallTitle": "De Coworkers die bureaus als eerste aannemen",
+            "wallLead": "Elk is een template uit de bibliotheek. Installeer hem, koppel de apps van de klant en hij draait volgens zijn schema.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "ad-uitgaven van vorige week per klant, verspilling gemarkeerd"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "twintig nieuwe prospects, voor elk een eerste e-mail"
+                },
+                "Wed": {
+                    "when": "Woensdag 10:00",
+                    "task": "de rankings van een klant naast die van twee concurrenten"
+                },
+                "Thu": {
+                    "when": "Donderdag 9:00",
+                    "task": "de posts van volgende week per klant, klaar voor een ja"
+                },
+                "Fri": {
+                    "when": "Vrijdag 16:00",
+                    "task": "facturen ouder dan 30 dagen nagejaagd, in jouw woorden"
+                }
+            },
+            "painsTitle": "Wat een bureau niet meer met de hand doet",
+            "pains": {
+                "1": {
+                    "title": "Nieuwe klanten tussen opleveringen door",
+                    "body": "Prospectie schiet er als eerste bij in als een project uitloopt. Een Coworker blijft de lijst bouwen en mailen, of de week nu rustig is of niet."
+                },
+                "2": {
+                    "title": "Hetzelfde rapport, keer twaalf",
+                    "body": "Cijfers ophalen, toelichten en versturen, één per klant, elke maand. Het werk is elke keer hetzelfde, dus een Coworker doet het volgens schema."
+                },
+                "3": {
+                    "title": "Facturen die niemand durft na te jagen",
+                    "body": "De herinnering van dag 31 gaat op dag 60 de deur uit. Een Coworker stuurt hem op dag 31, in jouw woorden, en zet op een rij wie je nog geld schuldig is."
+                }
+            },
+            "features": {
+                "workspaces": "Een Box per klant met toegang per persoon, of een eigen workspace voor een harde scheiding.",
+                "second-brain": "De toon, het aanbod en de regels van elke klant, gelezen voordat een Coworker iets schrijft.",
+                "coworkers-work-together": "De een auditeert de site, de volgende schrijft de briefing, een derde maakt de posts.",
+                "human-in-the-loop": "Een budgetwijziging of een e-mail aan een klant wacht op jouw ja als je dat wilt."
+            },
+            "faq": {
+                "1": {
+                    "question": "Kan ik elke klant apart houden?",
+                    "answer": "Ja. Zet elke klant in een Box: dat is gratis, en jij kiest wie in het team erbij kan. Boxes delen één machine en één database, dus geef een klant voor een harde scheiding een eigen workspace, met eigen apps, Brain en abonnement."
+                },
+                "2": {
+                    "question": "Klinkt het werk als wij, of als een robot?",
+                    "answer": "Je toon, je aanbod en je regels staan in het Brain, en elke Coworker leest ze voordat hij schrijft. In de workspace van een klant is dat de toon van die klant. Verbeter een Coworker één keer en hij onthoudt de correctie."
+                },
+                "3": {
+                    "question": "Betalen we per gebruiker of per klant?",
+                    "answer": "Gebruikers zijn gratis en onbeperkt op Pro, dus het hele team, en de klant als je wilt, kan het werk lezen en een goedkeuring beantwoorden. Boxes zijn ook gratis. Alleen een aparte workspace heeft een eigen abonnement."
+                },
+                "4": {
+                    "question": "Kan hij in de ad-accounts van onze klanten werken?",
+                    "answer": "Hij beoordeelt advertenties op Google, Meta, LinkedIn en TikTok, markeert verspild budget en stelt budgetverschuivingen, uitsluitingen en de volgende creatives om te testen voor. Jij bepaalt in zijn instructies wat hij mag wijzigen en wat eerst naar jou komt."
+                }
+            }
+        },
+        "freelancers": {
+            "crumb": "Freelancers",
+            "title": "AI-Coworkers voor freelancers.",
+            "lede": "Jij bent de uitvoering, het salesteam en de boekhouding. Geef die laatste twee aan Coworkers die doorwerken terwijl jij met een klantproject bezig bent.",
+            "metaTitle": "AI-agents voor freelancers: sales, facturen, inbox",
+            "metaDescription": "Jij bent de uitvoering, het salesteam en de boekhouding. Neem AI-Coworkers aan voor prospectie, je inbox, facturen, late betalingen en je belastingen.",
+            "wallTitle": "De Coworkers die een eenmanszaak als eerste aanneemt",
+            "wallLead": "Je backoffice, in templates. Installeer er een, koppel je mail en je facturatie, en hij draait terwijl jij voor klanten werkt.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 7:30",
+                    "task": "je inbox gesorteerd, drie antwoorden voor jou overgelaten"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "tien prospects op LinkedIn, voor elk een persoonlijk bericht"
+                },
+                "Wed": {
+                    "when": "Woensdag 18:00",
+                    "task": "een briefing voor het klantgesprek van morgen"
+                },
+                "Thu": {
+                    "when": "Donderdag 10:00",
+                    "task": "de uren van deze maand gefactureerd, betaallinks verstuurd"
+                },
+                "Fri": {
+                    "when": "Vrijdag 11:00",
+                    "task": "het artikel van volgende week uitgeschreven uit je notities"
+                }
+            },
+            "painsTitle": "Wat een eenmanszaak steeds laat liggen",
+            "pains": {
+                "1": {
+                    "title": "Sales staat stil in de drukke week",
+                    "body": "De pijplijn raakt leeg precies als het project afloopt, omdat niemand tijdens het project prospecteerde. Een Coworker prospecteert tijdens het project."
+                },
+                "2": {
+                    "title": "Facturen die niemand najaagt",
+                    "body": "Een klant eraan herinneren dat hij je nog geld schuldig is, is de taak die je steeds naar morgen schuift. Een Coworker stuurt de herinnering op tijd."
+                },
+                "3": {
+                    "title": "Een inbox die je vijf keer per dag leest",
+                    "body": "Drie berichten hebben jou echt nodig. Een Coworker vertelt je welke drie, en schrijft de antwoorden voor de rest."
+                }
+            },
+            "features": {
+                "runs-24-7": "Hij werkt terwijl je laptop dicht is en jij bij een klant zit.",
+                "tools": "Prospecteer vanuit je eigen LinkedIn-account, in een tempo dat het veilig houdt.",
+                "mobile-app": "Keur een herinnering of een antwoord goed vanaf je telefoon, tussen twee afspraken door.",
+                "bring-your-own-ai": "Laat je Coworkers draaien op het Claude- of ChatGPT-abonnement waar je al voor betaalt."
+            },
+            "faq": {
+                "1": {
+                    "question": "Is dit de moeite waard voor één persoon?",
+                    "answer": "Daar is het juist voor gebouwd: de taken waarvoor je iemand zou aannemen als dat zin had. Eén abonnement draait zoveel Coworkers als je bouwt, zonder kosten per run of per taak."
+                },
+                "2": {
+                    "question": "Werkt het terwijl mijn laptop dicht is?",
+                    "answer": "Ja. Je Coworkers draaien op een eigen machine in de cloud, in Europa. De run van maandag gebeurt of je nu aan je bureau zit, bij een klant of op vakantie."
+                },
+                "3": {
+                    "question": "Kan hij zonder te vragen dingen in mijn naam versturen?",
+                    "answer": "Alleen zover jij het toestaat. Jij bepaalt in zijn instructies of hij verstuurt of je een concept geeft, en alles wat ertoe doet legt hij je eerst voor ter goedkeuring."
+                },
+                "4": {
+                    "question": "Kost prospecteren op LinkedIn extra?",
+                    "answer": "Ja. LinkedIn Pro is een betaalde app: {linkedinPrice} per maand per gekoppeld account, op dezelfde factuur als je abonnement. Je Coworkers sturen dan berichten en follow-ups vanuit je account, in een aanbevolen dagtempo dat het veilig houdt."
+                },
+                "5": {
+                    "question": "Doet hij mijn belastingaangifte?",
+                    "answer": "Nee. Hij bereidt je btw-aangiftes en belastingdossiers voor vanuit je boekhouding, met de bron achter elk bedrag, klaar zodat jij of je boekhouder ze kan controleren en indienen."
+                }
+            }
+        },
+        "ecommerce": {
+            "crumb": "E-commerce",
+            "title": "AI-Coworkers voor e-commerce.",
+            "lede": "Wat je winkel deze week deed, wat bijna op is, welke orders te laat zijn en wat je concurrenten net veranderden: elke dag gelezen, opgepakt en aan jou gemeld.",
+            "metaTitle": "AI-agents voor e-commerce: orders, voorraad, carts",
+            "metaDescription": "AI-Coworkers die je winkel elke week doorlichten, lage voorraad vroeg zien, verlaten carts terugwinnen, klanten antwoorden en late orders opvolgen.",
+            "wallTitle": "De Coworkers die webwinkels als eerste aannemen",
+            "wallLead": "Van de wekelijkse winkelreview tot de retour die een terugbetaling nodig heeft. Elk is een template die je installeert, aan je shop koppelt en aanzet.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "de winkelweek bekeken, drie verbeteringen op volgorde"
+                },
+                "Tue": {
+                    "when": "Dinsdag 7:00",
+                    "task": "orders van vandaag gesorteerd, foute adressen gevonden"
+                },
+                "Wed": {
+                    "when": "Woensdag 9:00",
+                    "task": "prijzen en lanceringen van concurrenten vergeleken"
+                },
+                "Thu": {
+                    "when": "Donderdag 10:00",
+                    "task": "e-mails van klanten beantwoord vanuit je beleid"
+                },
+                "Fri": {
+                    "when": "Vrijdag 15:00",
+                    "task": "nabestellingen voorgesteld voordat een bestseller op is"
+                }
+            },
+            "painsTitle": "Wat een winkeleigenaar te laat ontdekt",
+            "pains": {
+                "1": {
+                    "title": "De bestseller die op raakte",
+                    "body": "Niemand keek naar de voorraad tot de orders stopten. Een Coworker kijkt elke dag en vertelt je wat je moet nabestellen, en hoeveel, voordat het op is."
+                },
+                "2": {
+                    "title": "De prijs van een concurrent, te laat gehoord",
+                    "body": "Hun actie ging maandag live en jij hoorde het donderdag, in een review. Een Coworker leest hun pagina's elke week voor je."
+                },
+                "3": {
+                    "title": "Verlaten carts, nooit opgevolgd",
+                    "body": "De reeks die je wilde bouwen is nog steeds een notitie. Een Coworker segmenteert op wat mensen echt kochten en schrijft de follow-up."
+                }
+            },
+            "features": {
+                "tools": "Shopify, Stripe, je e-mailplatform en je sheets, plus elke MCP-server.",
+                "computer-use": "Een leveranciersportaal zonder API is nog steeds bereikbaar, op zijn eigen scherm.",
+                "coworkers-work-together": "Coworkers voor orders, voorraad en support lezen dezelfde gedeelde tabellen.",
+                "human-in-the-loop": "Terugbetalingen worden klaargezet voor jouw goedkeuring, nooit op de gok verstuurd."
+            },
+            "faq": {
+                "1": {
+                    "question": "Koppelt het met Shopify en de rest van mijn tools?",
+                    "answer": "Shopify, Stripe, je e-mailplatform, je advertentieaccounts, je sheets en {connectors}+ andere tools. Een backoffice zonder API is nog steeds bereikbaar: de Coworker opent hem op zijn eigen scherm en klikt erdoorheen."
+                },
+                "2": {
+                    "question": "Kan een Coworker zelf terugbetalen of prijzen wijzigen?",
+                    "answer": "Terugbetalingen worden klaargezet en aan jou voorgelegd ter goedkeuring. Voor prijzen, campagnes en antwoorden aan klanten bepaal jij het in zijn instructies: een concept dat jij verstuurt, of verstuurd en gemeld."
+                },
+                "3": {
+                    "question": "Hoe snel kent hij mijn assortiment?",
+                    "answer": "Hij leest het bij de eerste run en bewaart wat telt in het Brain: je assortiment, je marges, je beleid, je toon. Elke Coworker die je daarna aanneemt, begint vanuit dezelfde pagina's."
+                },
+                "4": {
+                    "question": "Kan hij klanten antwoorden op WhatsApp?",
+                    "answer": "Ja. WhatsApp Pro is een betaalde app: {whatsappPrice} per maand per gekoppeld nummer, op dezelfde factuur als je abonnement. Een nieuw bericht maakt de Coworker wakker, en hij antwoordt vanaf jouw nummer met tekst, bestanden en spraakberichten. Hij schrijft nooit naar onbekenden."
+                }
+            }
+        },
+        "real-estate": {
+            "crumb": "Vastgoed",
+            "title": "AI-Coworkers voor vastgoed.",
+            "lede": "Eigenaren die waarschijnlijk verkopen, aanvragen snel beantwoord, deals geprijsd tegen echte referenties, verhuur en reparaties opgevolgd. Het werk dat de week van een makelaar vult, gedaan door Coworkers.",
+            "metaTitle": "AI-agents voor vastgoed: verkopers, leads, verhuur",
+            "metaDescription": "AI-Coworkers die eigenaren vinden die willen verkopen, elke aanvraag beantwoorden, deals toetsen aan echte verkopen, foto's klaarzetten en verhuur regelen.",
+            "wallTitle": "De Coworkers die makelaarskantoren als eerste aannemen",
+            "wallLead": "Van de off-market verkoper tot de reparatie van de huurder. Elk is een template uit de bibliotheek, klaar om aan je mail en je sheets te koppelen.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "eigenaren die waarschijnlijk verkopen, elk met het signaal erachter"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "nieuwe aanvragen beantwoord, kwalificerende vragen gesteld"
+                },
+                "Wed": {
+                    "when": "Woensdag 8:30",
+                    "task": "een briefing over de eigenaar van 11 uur"
+                },
+                "Thu": {
+                    "when": "Donderdag 10:00",
+                    "task": "woningfoto's geretoucheerd en geëxporteerd voor het web"
+                },
+                "Fri": {
+                    "when": "Vrijdag 9:00",
+                    "task": "huur in gevaar gemarkeerd, aannemers nagejaagd"
+                }
+            },
+            "painsTitle": "Waar een kantoor de opdracht verliest",
+            "pains": {
+                "1": {
+                    "title": "Een aanvraag drie uur te laat beantwoord",
+                    "body": "De eerste makelaar die reageert, krijgt de bezichtiging. Een Coworker antwoordt zodra de aanvraag binnenkomt, stelt de kwalificerende vragen en geeft je de serieuze."
+                },
+                "2": {
+                    "title": "Een prijs uit het hoofd onderbouwd",
+                    "body": "De eigenaar wil een bedrag en een reden. Een Coworker bouwt de vergelijking op uit wat er in de buurt echt verkocht is, vóór de afspraak."
+                },
+                "3": {
+                    "title": "Eigenaren die je nooit benaderde",
+                    "body": "De signalen zijn openbaar: verlopen advertenties, nalatenschappen, lang te koop. Een Coworker leest ze elke week en zet op volgorde wie je moet bellen."
+                }
+            },
+            "features": {
+                "tools": "Beantwoord kopers en huurders op WhatsApp, vanaf je eigen nummer.",
+                "lead-data": "Telefoonnummers, bedrijfsgegevens en lokale resultaten, betaald per opzoeking.",
+                "computer-use": "Een oud portaal of een CRM zonder API, ingevuld op zijn eigen scherm.",
+                "mobile-app": "Keur een antwoord goed of lees een briefing op je telefoon, tussen bezichtigingen door."
+            },
+            "faq": {
+                "1": {
+                    "question": "Werkt het met mijn CRM?",
+                    "answer": "Heeft je CRM een API of een MCP-server, dan sluit het aan. Is het een oud portaal zonder allebei, dan opent de Coworker het op zijn eigen scherm en vult het in zoals jij dat zou doen."
+                },
+                "2": {
+                    "question": "Kan hij leads in mijn naam antwoorden?",
+                    "answer": "Ja, en jij bepaalt hoe ver hij gaat: een concept voor jou, of zelf verstuurd. Hoe dan ook blijft het gesprek leesbaar, en alles waar hij twijfelde komt bij jou."
+                },
+                "3": {
+                    "question": "Zijn de marktgegevens betrouwbaar?",
+                    "answer": "Een Coworker vermeldt wat hij gebruikte. Hij bouwt de vergelijking op uit de advertenties en verkopen die hij echt las, en je ziet de bronnen naast het bedrag in plaats van een getal uit het niets."
+                },
+                "4": {
+                    "question": "Wat kost WhatsApp?",
+                    "answer": "WhatsApp Pro is een betaalde app: {whatsappPrice} per maand per gekoppeld nummer, op dezelfde factuur als je abonnement. Een nieuw bericht maakt de Coworker wakker, hij houdt een aanbevolen dagtempo aan en schrijft nooit naar onbekenden."
+                }
+            }
+        },
+        "startups": {
+            "crumb": "Startups",
+            "title": "AI-Coworkers voor startups.",
+            "lede": "Vijf mensen die het werk van vijftien doen. Neem Coworkers aan voor de taken die je nog niet kunt bemensen: het model voor de ronde, de outbound, de demovoorbereiding en de lancering.",
+            "metaTitle": "AI-agents voor startups: fundraising, pijplijn",
+            "metaDescription": "Een klein team kan niet voor alles iemand aannemen. AI-Coworkers maken het model voor je ronde, doen outbound, bereiden demo's voor en schrijven de launch.",
+            "wallTitle": "De Coworkers die een startup aanneemt vóór de eerste medewerkers",
+            "wallLead": "Fundraising, pijplijn en de lancering, elk een template. Installeer hem, koppel je tools en geef het hele team gratis toegang.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "pijplijn en aanmeldingen in één grafiek, vóór de standup"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "dertig passende prospects, voor elk een eerste e-mail"
+                },
+                "Wed": {
+                    "when": "Woensdag 14:00",
+                    "task": "een demoplan en een battlecard voor donderdag"
+                },
+                "Thu": {
+                    "when": "Donderdag 10:00",
+                    "task": "de lanceringskit uitgeschreven vanuit de featurespec"
+                },
+                "Fri": {
+                    "when": "Vrijdag 11:00",
+                    "task": "lanceringen en prijspagina's van twee concurrenten vergeleken"
+                }
+            },
+            "painsTitle": "Waar een klein team niet aan toekomt",
+            "pains": {
+                "1": {
+                    "title": "Rollen die nog niemand heeft",
+                    "body": "Outbound, partnerships, de wekelijkse cijfers. Iedereen vindt ze belangrijk en niemand heeft er de dag voor."
+                },
+                "2": {
+                    "title": "Een model gebouwd op de avond ervoor",
+                    "body": "De vergelijkbare bedrijven en de waardering worden de avond voor het gesprek met de partner gedaan. Een Coworker bouwt ze uit openbare jaarverslagen, elke input met bron."
+                },
+                "3": {
+                    "title": "Lanceringen die uitlopen op kleine dingen",
+                    "body": "De boodschap, de landingspagina, de e-mails, de post. Een Coworker schrijft alles uit vanuit de spec terwijl jij bouwt."
+                }
+            },
+            "features": {
+                "chief-of-staff": "Zeg wat je nodig hebt, hij briefet de juiste Coworker. Niemand hoeft ze aan te sturen.",
+                "workspaces": "Het hele team krijgt gratis toegang en werkt vanaf hetzelfde bord.",
+                "lead-data": "Zakelijke e-mails, telefoonnummers en bedrijfsgegevens, betaald uit je credits.",
+                "coworkers": "Je salesplaybook één keer uitgeschreven, bij elke deal gevolgd."
+            },
+            "faq": {
+                "1": {
+                    "question": "Hoe snel is een Coworker nuttig?",
+                    "answer": "Binnen minuten, als je met een template begint: je koppelt de apps, controleert het schema en hij draait. Er een bouwen vanuit je eigen beschrijving duurt ongeveer zo lang als de taak opschrijven."
+                },
+                "2": {
+                    "question": "Kan het hele team het gebruiken?",
+                    "answer": "Ja, en het kost niets extra: gebruikers zijn gratis en onbeperkt op Pro. Iedereen ziet hetzelfde bord, kan een Coworker werk geven en kan antwoorden als er een om een ja vraagt."
+                },
+                "3": {
+                    "question": "Vervangt het onze automatiseringstools?",
+                    "answer": "Het vervangt de tools die je steeds moet repareren. Een Coworker krijgt de taak verteld, niet als flow getekend, dus een nieuw veld of een hernoemde kolom breekt hem niet zoals een node-graaf."
+                },
+                "4": {
+                    "question": "Waar komen de e-mailadressen van de prospects vandaan?",
+                    "answer": "Uit je CRM en het web, en uit opzoekingen van zakelijke e-mails, telefoonnummers en bedrijfsgegevens. Het zijn betaalde gegevens, betaald uit je Rerun-credits, en de Coworker vraagt je de geschatte kosten goed te keuren voordat hij koopt."
+                },
+                "5": {
+                    "question": "Groeit de rekening mee met het team?",
+                    "answer": "Nee. Coworkers, gebruikers en runs zijn onbeperkt op Pro. Wat extra kost, is wat je zelf kiest te gebruiken: betaalde gegevens via je Rerun-credits, en LinkedIn Pro of WhatsApp Pro per gekoppeld account."
+                }
+            }
+        },
+        "saas": {
+            "crumb": "SaaS",
+            "title": "AI-Coworkers voor SaaS-teams.",
+            "lede": "Accounts die richting churn drijven, tickets die over hun SLA heen wachten, bugs die zich opstapelen, releases zonder notes: elke dag gelezen door Coworkers die ze bij jou brengen.",
+            "metaTitle": "AI-agents voor SaaS: churn, support, releases",
+            "metaDescription": "Neem AI-Coworkers aan die accounts met churnrisico zien, support toetsen aan SLA's, feedback in thema's bundelen, bugs triëren en release notes schrijven.",
+            "wallTitle": "De Coworkers die SaaS-teams als eerste aannemen",
+            "wallLead": "Churn, support, onboarding en releases. Elk is een template die je facturatie, je tickets en je repo leest, en verslag uitbrengt.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "accounts die richting churn drijven, voor elk een reddingsplan"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "tickets over hun SLA heen, gesorteerd per account"
+                },
+                "Wed": {
+                    "when": "Woensdag 9:00",
+                    "task": "nieuwe bugmeldingen getrieerd, dubbele samengevoegd"
+                },
+                "Thu": {
+                    "when": "Donderdag 16:00",
+                    "task": "release notes geschreven vanuit wat er gemerged is"
+                },
+                "Fri": {
+                    "when": "Vrijdag 10:00",
+                    "task": "docpagina's die afwijken van wat er live staat, op een rij"
+                }
+            },
+            "painsTitle": "De signalen die een SaaS-team te laat leest",
+            "pains": {
+                "1": {
+                    "title": "Churn die je op de verlengdatum ziet",
+                    "body": "Het gebruik daalde acht weken geleden en niemand keek. Een Coworker houdt de accounts in de gaten en waarschuwt je zolang er nog tijd is."
+                },
+                "2": {
+                    "title": "Feedback verspreid over tools",
+                    "body": "Tickets, enquêtes, opzegredenen, de community. Een Coworker leest ze allemaal en brengt terug wat steeds terugkomt, met de citaten."
+                },
+                "3": {
+                    "title": "Releases zonder notes",
+                    "body": "De wijzigingen staan in de pull requests en klanten horen er nooit van. Een Coworker schrijft de notes vanuit wat er echt live ging."
+                }
+            },
+            "features": {
+                "tools": "Stripe, GitHub, Slack en je supportdesk, plus elke MCP-server die je draait.",
+                "runs-24-7": "Een webhook maakt hem wakker bij een nieuwe alert of een nieuw ticket, op elk uur.",
+                "bring-your-own-ai": "Draai op je eigen API-sleutel, je Claude- of ChatGPT-abonnement, of een model dat je zelf host.",
+                "security": "Een eigen machine in Europa, versleutelde nachtelijke back-ups, sleutels in de Vault."
+            },
+            "faq": {
+                "1": {
+                    "question": "Waar leest hij onze gebruiks- en factuurgegevens?",
+                    "answer": "Uit de tools die je al gebruikt: Stripe, je database of warehouse, je productanalytics, je supportdesk. Je koppelt ze één keer in de Vault en zet ze aan voor de Coworkers die ze nodig hebben."
+                },
+                "2": {
+                    "question": "Kan hij in onze issuetracker schrijven?",
+                    "answer": "Ja. Een bug triëren betekent dubbele eruit halen, de context toevoegen en hem vastleggen waar je team echt kijkt: Linear, Jira, GitHub of Notion."
+                },
+                "3": {
+                    "question": "Kan hij zelf mergen of deployen?",
+                    "answer": "Alleen met de toegang die je hem geeft. Begin met leestoegang, en een actie die ertoe doet legt hij je eerst voor als goedkeuringskaart. Een opdracht op een computer die je koppelde, wacht altijd op jouw ja."
+                },
+                "4": {
+                    "question": "Trainen jullie een model op onze gegevens?",
+                    "answer": "Rerun traint geen modellen op je workspace. Hij draait op een eigen machine in Europa, en jij kiest het model: je eigen API-sleutel, je Claude- of ChatGPT-abonnement, of een model dat je zelf host."
+                }
+            }
+        },
+        "legal": {
+            "crumb": "Juridisch en compliance",
+            "title": "AI-Coworkers voor juridisch en compliance.",
+            "lede": "Contracten getoetst aan je eigen regels, opzegtermijnen bijgehouden, gegevensverzoeken op tijd beantwoord, auditgaten opgevolgd tot ze dicht zijn. Altijd ter goedkeuring van een jurist.",
+            "metaTitle": "AI-agents voor juridisch en compliance: contracten",
+            "metaDescription": "Neem AI-Coworkers aan die contracten aan je regels toetsen, opzegtermijnen bijhouden, AVG-verzoeken voorbereiden, gap-analyses doen en dossiers opbouwen.",
+            "wallTitle": "De eerste Coworkers van een juridisch team",
+            "wallLead": "Contracten, privacy, arbeidsrecht, IE en procesvoering. Elke template leest je documenten waar ze staan en vermeldt waar elk punt vandaan komt.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "nieuwe contracten in de inbox getoetst aan je regels"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "een inzageverzoek voorbereid, het antwoord uitgeschreven"
+                },
+                "Wed": {
+                    "when": "Woensdag 14:00",
+                    "task": "bestuursbesluiten en notulen opgesteld"
+                },
+                "Thu": {
+                    "when": "Donderdag 9:00",
+                    "task": "opzegdata binnen 90 dagen, gemarkeerd per contract"
+                },
+                "Fri": {
+                    "when": "Vrijdag 10:00",
+                    "task": "het dossier voor maandag, elke stelling gekoppeld aan bewijs"
+                }
+            },
+            "painsTitle": "Waar het risico echt zit",
+            "pains": {
+                "1": {
+                    "title": "Een opzegtermijn een week te laat",
+                    "body": "De clausule stond op pagina negen en de datum stond in niemands agenda. Een Coworker haalt elke opzegdatum eruit en waarschuwt je vóór de termijn."
+                },
+                "2": {
+                    "title": "Contracten ongelezen getekend",
+                    "body": "Het commerciële team had het gisteren nodig. Een Coworker toetst het aan je eigen regels en markeert alleen wat je tijd verdient."
+                },
+                "3": {
+                    "title": "Een audit vol zoeken naar documenten",
+                    "body": "Het bewijs bestaat, in zes schijven en een inbox. Een Coworker vindt het, geeft het een naam en legt het vast bij elke eis."
+                }
+            },
+            "features": {
+                "second-brain": "Je standpunten, rode lijnen en terugvalformuleringen, gelezen vóór elke review.",
+                "coworkers": "Je reviewprocedure, één keer geleerd en elke keer op dezelfde manier gevolgd.",
+                "security": "Een eigen machine in Europa, versleutelde nachtelijke back-ups, open source.",
+                "human-in-the-loop": "Elk resultaat is een concept voor een jurist, met de bron van elk punt."
+            },
+            "faq": {
+                "1": {
+                    "question": "Geeft een Coworker juridisch advies?",
+                    "answer": "Nee. Hij leest, haalt eruit en markeert, en elk resultaat is geschreven om door een bevoegd persoon te worden gecontroleerd. Hij vermeldt waar in het document elk punt vandaan komt, zodat je het in seconden kunt nagaan."
+                },
+                "2": {
+                    "question": "Waar staan onze documenten?",
+                    "answer": "In je eigen schijven en tools, die de Coworker leest met de toegang die je hem geeft. Waar hij aan werkt, blijft op de machine van je workspace in Europa, gescheiden van andere klanten en elke nacht versleuteld geback-upt."
+                },
+                "3": {
+                    "question": "Wie ziet onze bestanden nog meer?",
+                    "answer": "Je workspace draait op een eigen machine, los van elke andere klant. Het model dat je kiest, leest wat een taak nodig heeft, onder de voorwaarden van die provider. Rerun is open source, dus een kantoor dat het nodig heeft, kan het op eigen servers draaien."
+                },
+                "4": {
+                    "question": "Kunnen we onze eigen clausulestandaarden vastleggen?",
+                    "answer": "Ja. Je standpunten, je rode lijnen en je terugvalformuleringen gaan in het Brain of in een skill, en de Coworker toetst daaraan in plaats van aan een algemene checklist."
+                },
+                "5": {
+                    "question": "Kunnen we zaken gescheiden houden?",
+                    "answer": "Een Box per zaak bepaalt wie in het team bij de Coworkers ervan kan. Boxes delen één machine en één database, dus een zaak die een harde scheiding nodig heeft, krijgt een eigen workspace."
+                }
+            }
+        },
+        "recruiting": {
+            "crumb": "Recruitment en HR",
+            "title": "AI-Coworkers voor recruitment en HR.",
+            "lede": "Elke sollicitatie op dezelfde manier aan de functie getoetst, gesprekken voorbereid vanuit het cv, evaluaties omgezet in een besluit, en geen kandidaat zonder antwoord.",
+            "metaTitle": "AI-agents voor recruitment: screening, gesprekken",
+            "metaDescription": "AI-Coworkers die sollicitaties aan de functie toetsen, gesprekken voorbereiden, kandidaten informeren, nieuwe collega's onboarden en loonstroken checken.",
+            "wallTitle": "De Coworkers die recruitment- en HR-teams als eerste aannemen",
+            "wallLead": "Van de vacaturetekst tot de eerste loonstrook. Elk is een template die werkt in je inbox, je agenda en je ATS.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 9:00",
+                    "task": "sollicitaties van het weekend gelezen, een shortlist met het waarom"
+                },
+                "Tue": {
+                    "when": "Dinsdag 8:30",
+                    "task": "een gesprekskit voor elke kandidaat van vandaag"
+                },
+                "Wed": {
+                    "when": "Woensdag 16:00",
+                    "task": "elke kandidaat weet waar hij staat"
+                },
+                "Thu": {
+                    "when": "Donderdag 10:00",
+                    "task": "de vacaturetekst en de criteria voor een nieuwe functie opgesteld"
+                },
+                "Fri": {
+                    "when": "Vrijdag 11:00",
+                    "task": "evaluatienotities omgezet in één vergelijking per functie"
+                }
+            },
+            "painsTitle": "Waar een wervingsproces stilvalt",
+            "pains": {
+                "1": {
+                    "title": "Tweehonderd sollicitaties, één dag",
+                    "body": "De laatste vijftig krijgen elk dertig seconden. Een Coworker leest ze allemaal tegen dezelfde criteria en laat zijn onderbouwing zien."
+                },
+                "2": {
+                    "title": "Kandidaten die nooit iets horen",
+                    "body": "Niet uit onbeleefdheid, maar door het volume. Een Coworker houdt elke kandidaat in elke fase op de hoogte, in jouw woorden."
+                },
+                "3": {
+                    "title": "Evaluaties die nooit beslissen",
+                    "body": "Vier sets notities in vier formats. Een Coworker maakt er bewijs, open vragen en een vergelijking met de functie van."
+                }
+            },
+            "features": {
+                "human-in-the-loop": "Hij maakt een shortlist met onderbouwing. Wie doorgaat, blijft de beslissing van je team.",
+                "coworkers": "Je scorecard één keer uitgeschreven, op elke sollicitatie op dezelfde manier toegepast.",
+                "security": "Kandidaatgegevens op de eigen machine van je workspace in Europa, elke nacht geback-upt.",
+                "tools": "Zoek en benader kandidaten vanuit je eigen LinkedIn, als betaalde app."
+            },
+            "faq": {
+                "1": {
+                    "question": "Beslist een Coworker wie er wordt aangenomen?",
+                    "answer": "Nee. Hij toetst aan de criteria die jij schreef en laat de onderbouwing achter elk punt zien, ook wat hij niet kon verifiëren. De shortlist is een lezing, en de beslissing blijft bij je team."
+                },
+                "2": {
+                    "question": "Hoe gaat hij om met kandidaatgegevens onder de AVG?",
+                    "answer": "Hij leest sollicitaties in de tools die je koppelt en werkt op de eigen machine van je workspace in Europa, los van andere klanten. Wat hij bewaart, staat in zijn database en map, waar je het kunt doorzoeken, exporteren en verwijderen."
+                },
+                "3": {
+                    "question": "Kan hij in ons ATS schrijven?",
+                    "answer": "Als je ATS een API of een MCP-server heeft, ja. Zo niet, dan opent de Coworker het op zijn eigen scherm en vult het in zoals een mens dat zou doen."
+                },
+                "4": {
+                    "question": "Kan hij kandidaten zoeken op LinkedIn?",
+                    "answer": "Ja, met LinkedIn Pro. LinkedIn Pro is een betaalde app: {linkedinPrice} per maand per gekoppeld account, op dezelfde factuur als je abonnement. Hij zoekt en leest profielen vanuit je account en stuurt berichten in een aanbevolen dagtempo dat het account veilig houdt."
+                }
+            }
+        },
+        "creators": {
+            "crumb": "Creators en media",
+            "title": "AI-Coworkers voor creators en media.",
+            "lede": "Scripts, clips, de nieuwsbrief, de Discord en de pitch aan sponsors: het werk rond het werk, gedaan door Coworkers zodat jij het volgende stuk kunt maken.",
+            "metaTitle": "AI-agents voor creators: scripts, clips, community",
+            "metaDescription": "AI-Coworkers die scripts schrijven, lange video's knippen tot clips met ondertitels, elke week posten, je Discord runnen en passende sponsors vinden.",
+            "wallTitle": "De Coworkers die creators als eerste aannemen",
+            "wallLead": "Van de opzet tot de inbox van de sponsor. Elk is een template die je installeert, aan je kanalen koppelt en op jouw schema laat draaien.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 9:00",
+                    "task": "de video van vorige week geknipt tot vijf clips met ondertitels"
+                },
+                "Tue": {
+                    "when": "Dinsdag 10:00",
+                    "task": "een opzet en een script voor de volgende aflevering"
+                },
+                "Wed": {
+                    "when": "Woensdag 8:00",
+                    "task": "vragen op Discord beantwoord, regelovertredingen gemarkeerd"
+                },
+                "Thu": {
+                    "when": "Donderdag 11:00",
+                    "task": "drie merken om te pitchen, de intro uitgeschreven"
+                },
+                "Fri": {
+                    "when": "Vrijdag 9:00",
+                    "task": "de nieuwsbrief uitgeschreven vanuit de video's van de week"
+                }
+            },
+            "painsTitle": "Wat de week van een creator opslokt",
+            "pains": {
+                "1": {
+                    "title": "Monteren slokt de week op",
+                    "body": "Eén lange video wordt dagen knippen, ondertitelen en titels bedenken. Een Coworker knipt de clips en schrijft de titels terwijl jij de volgende filmt."
+                },
+                "2": {
+                    "title": "Een community die stilvalt",
+                    "body": "Vragen wachten een dag en het kanaal koelt af. Een Coworker beantwoordt wat hij kan, markeert regelovertredingen en plaatst elke dag een gespreksstarter."
+                },
+                "3": {
+                    "title": "Sponsors die je nooit benaderde",
+                    "body": "De merken die bij je publiek passen bestaan, en niemand schrijft ze. Een Coworker maakt de lijst, zegt waarom elk nu past en schrijft het verzoek uit."
+                }
+            },
+            "features": {
+                "your-computer": "Zware renders draaien op je eigen Mac of pc, gekoppeld vanuit de desktopapp.",
+                "coworkers": "Je hooks, je formats en je montageregels, één keer geleerd.",
+                "coworkers-work-together": "Het script, de clips en de posts, doorgegeven van de ene Coworker aan de volgende.",
+                "mobile-app": "Keur een post goed of beantwoord een vraag vanaf je telefoon, op de set."
+            },
+            "faq": {
+                "1": {
+                    "question": "Post hij op mijn accounts zonder te vragen?",
+                    "answer": "Alleen als jij dat toestaat. Standaard worden de posts per netwerk geschreven en gepubliceerd als jij het zegt. Je kunt een Coworker zelf laten publiceren en achteraf laten melden."
+                },
+                "2": {
+                    "question": "Kan hij mijn video's monteren?",
+                    "answer": "Hij knipt lange video's tot verticale clips met ondertitels en schrijft hun titels, beschrijvingen en hoofdstukken. Voor zwaar werk koppel je je eigen computer: hij doet de taak daar, en elk nieuw programma vraagt eerst om je goedkeuring."
+                },
+                "3": {
+                    "question": "Klinkt hij als ik?",
+                    "answer": "Je stem, je formats en je publiek staan in het Brain, en elke Coworker leest ze voordat hij schrijft. Verbeter een script één keer en hij onthoudt de correctie."
+                },
+                "4": {
+                    "question": "Kost het iets om andere kanalen te lezen?",
+                    "answer": "Openbare profielen en posts lezen op YouTube, TikTok, Instagram en X kost credits. Het zijn betaalde gegevens, betaald uit je Rerun-credits, en de Coworker vraagt je de geschatte kosten goed te keuren voordat hij koopt."
+                }
+            }
+        },
+        "consulting": {
+            "crumb": "Consultancy en coaching",
+            "title": "AI-Coworkers voor consultants en coaches.",
+            "lede": "Kennismakingsgesprekken voorbereid, deliverables uitgeschreven, follow-ups verstuurd en uren gefactureerd: het werk rond je sessies, gedaan door Coworkers die je methode kennen.",
+            "metaTitle": "AI-agents voor consultants en coaches",
+            "metaDescription": "AI-Coworkers die elk kennismakingsgesprek voorbereiden, processen in kaart brengen, rapporten en workshops opstellen, sessies opvolgen en uren factureren.",
+            "wallTitle": "De Coworkers die consultants en coaches als eerste aannemen",
+            "wallLead": "Voor het gesprek, na de sessie en aan het eind van de maand. Elk is een template die je methode één keer leert.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "een briefing en scherpe vragen voor elk kennismakingsgesprek"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "je inbox gesorteerd, antwoorden aan klanten uitgeschreven"
+                },
+                "Wed": {
+                    "when": "Woensdag 9:00",
+                    "task": "stille prospects gevonden, voor elk een follow-up"
+                },
+                "Thu": {
+                    "when": "Donderdag 15:00",
+                    "task": "workshopslides en oefeningen uitgeschreven vanuit notities"
+                },
+                "Fri": {
+                    "when": "Vrijdag 16:00",
+                    "task": "de uren van de week gefactureerd met een betaallink"
+                }
+            },
+            "painsTitle": "Wat een praktijk na werktijd doet",
+            "pains": {
+                "1": {
+                    "title": "Gesprekken voorbereid in de lift",
+                    "body": "Je opent de site van de klant in de wachtruimte. Een Coworker stuurt je de avond ervoor een briefing en scherpe vragen, vanuit wat openbaar is en je notities."
+                },
+                "2": {
+                    "title": "Het verslag 's avonds geschreven",
+                    "body": "De sessie duurde twee uur en het verslag kost er vier. Een Coworker schrijft de samenvatting, de procesmap of de slides vanuit je notities, volgens jouw methode."
+                },
+                "3": {
+                    "title": "Uren gewerkt, nooit gefactureerd",
+                    "body": "De urenstaat blijft in een notitie tot de maand voorbij is. Een Coworker zet declarabele uren om in facturen met een betaallink en matcht wat er binnenkomt."
+                }
+            },
+            "features": {
+                "second-brain": "Je methode, je frameworks en de context van elke klant, gelezen voordat hij schrijft.",
+                "coworkers": "Je gespreksscript of rapportstructuur, één keer geschreven en hergebruikt.",
+                "workspaces": "Een Box per klant, zodat elke opdracht haar eigen Coworkers houdt.",
+                "desktop-app": "Vraag een Coworker iets vanuit elke app met een sneltoets, midden in klantwerk."
+            },
+            "faq": {
+                "1": {
+                    "question": "Blijft de informatie van mijn klanten vertrouwelijk?",
+                    "answer": "Ze blijft op de eigen machine van je workspace in Europa, los van elke andere klant, en de sleutels blijven in de Vault, die het model nooit leest. Voor een harde scheiding tussen twee klanten geef je elk een eigen workspace."
+                },
+                "2": {
+                    "question": "Kan hij mijn eigen methode volgen?",
+                    "answer": "Ja. Schrijf je frameworks, je rapportstructuur en je toon in het Brain of in een skill, en elke Coworker werkt daarmee. Verbeter een concept één keer en hij onthoudt het."
+                },
+                "3": {
+                    "question": "Kan hij werken vanuit mijn sessienotities?",
+                    "answer": "Ja. Zet je notities of een transcript in zijn map, voeg ze toe aan een bericht of neem een spraakbericht op, en hij maakt er een samenvatting, een plan of slides van."
+                },
+                "4": {
+                    "question": "Kan hij een klant najagen die niet betaalde?",
+                    "answer": "Hij factureert je declarabele uren met een betaallink, matcht de betalingen die binnenkomen en schrijft de herinnering voor elke late betaler. Jij bepaalt of hij verstuurt of je het concept geeft."
+                }
+            }
+        },
+        "accounting": {
+            "crumb": "Boekhouding en finance",
+            "title": "AI-Coworkers voor boekhouding en finance.",
+            "lede": "Inkoopfacturen gelezen, debiteuren nagejaagd, kas afgestemd, de maand afgesloten en het btw-dossier voorbereid, met elk bedrag herleid tot zijn bron en elke betaling aan jou overgelaten.",
+            "metaTitle": "AI-agents voor boekhouding: facturen, afsluiting, kas",
+            "metaDescription": "AI-Coworkers die inkoopfacturen verwerken, debiteuren najagen, de kas bijhouden, de maand afsluiten en btw-dossiers voorbereiden, elk bedrag met bron.",
+            "wallTitle": "De Coworkers die financeteams als eerste aannemen",
+            "wallLead": "Crediteuren, debiteuren, kas, afsluiting en belastingen. Elk is een template die je boekhouding en je bank leest, en voorstelt voordat hij handelt.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "de kas over alle banken, met de betalingen die eerst moeten"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "nieuwe inkoopfacturen gelezen, dubbele eruit gehaald"
+                },
+                "Wed": {
+                    "when": "Woensdag 10:00",
+                    "task": "achterstallige facturen nagejaagd, betalingen gematcht"
+                },
+                "Thu": {
+                    "when": "Donderdag 9:00",
+                    "task": "marge per product en kortingscode, na kosten"
+                },
+                "Fri": {
+                    "when": "Vrijdag 11:00",
+                    "task": "ontbrekende bonnen en goedkeuringen nagejaagd voor de afsluiting"
+                }
+            },
+            "painsTitle": "Waar de uren van een financeteam heen gaan",
+            "pains": {
+                "1": {
+                    "title": "Inkoopfacturen met de hand ingevoerd",
+                    "body": "Elke pdf overgetypt in een register, en de dubbele glipt erdoor. Een Coworker leest elke factuur, controleert prijzen en btw-nummers en markeert wat niet klopt."
+                },
+                "2": {
+                    "title": "Een afsluiting die de eerste week opslokt",
+                    "body": "Bonnen die ontbreken, goedkeuringen die openstaan, verschillen zonder verklaring. Een Coworker stelt de boekingen voor, jaagt na wat ontbreekt en verklaart elk verschil."
+                },
+                "3": {
+                    "title": "Kas die je pas op vrijdag kent",
+                    "body": "Meerdere banken, twee betaalrekeningen, één sheet die met de hand wordt bijgewerkt. Een Coworker leest ze allemaal en vertelt je waarom de kas afwijkt van de boeken."
+                }
+            },
+            "features": {
+                "human-in-the-loop": "Hij stelt elke betaalrun voor en legt hem je voor op een goedkeuringskaart.",
+                "computer-use": "Een bankportaal of een belastingsite zonder API, gebruikt op zijn eigen scherm.",
+                "security": "Een eigen machine in Europa, met elke nacht versleutelde back-ups."
+            },
+            "faq": {
+                "1": {
+                    "question": "Kan hij koppelen met onze bank en boekhoudsoftware?",
+                    "answer": "Heeft de tool een API of een MCP-server, dan sluit hij aan, Stripe en {connectors}+ andere inbegrepen. Een bankportaal zonder allebei opent hij op zijn eigen scherm, en als inloggen je telefoon nodig heeft, geeft hij het scherm aan jou."
+                },
+                "2": {
+                    "question": "Kan een Coworker zelf een leverancier betalen?",
+                    "answer": "Hij stelt de betaalrun voor, met de reden voor elke regel en welke eerst betaald moet worden, en legt die je voor als goedkeuringskaart voordat hij handelt. De overboeking zelf kun je in je bank houden, als klik van een mens."
+                },
+                "3": {
+                    "question": "Dient hij onze btw-aangifte in?",
+                    "answer": "Hij bereidt de aangifte en de belastingdossiers voor vanuit je boekhouding, met het bewijs en de bron achter elk bedrag, klaar zodat je boekhouder ze kan controleren. Indienen blijft bij jou."
+                },
+                "4": {
+                    "question": "Waar staan onze financiële gegevens?",
+                    "answer": "Op de eigen machine van je workspace in Europa, los van elke andere klant, elke nacht geback-upt en versleuteld. Inloggegevens blijven in de Vault, die het model nooit leest. Rerun is open source als je het op eigen servers nodig hebt."
+                },
+                "5": {
+                    "question": "Kan een kantoor de boeken per klant gescheiden houden?",
+                    "answer": "Ja. Geef elke klant een eigen workspace: eigen Coworkers, eigen apps, eigen database. Niets gaat van de ene workspace naar de andere, en je wisselt ertussen via de knop in de hoek."
+                }
+            }
+        },
+        "marketing": {
+            "crumb": "Marketingteams",
+            "title": "AI-Coworkers voor marketingteams.",
+            "lede": "De contentkalender, de campagneteksten, de wekelijkse cijfers, de haakjes voor de pers en de shortlist van creators: het werk dat een klein team nooit afkrijgt, gedaan door Coworkers.",
+            "metaTitle": "AI-agents voor marketingteams: content, ads",
+            "metaDescription": "AI-Coworkers die de contentkalender plannen, campagneteksten schrijven, elk kanaal wekelijks lezen, het merk consistent houden en pers en creators vinden.",
+            "wallTitle": "De Coworkers die marketingteams als eerste aannemen",
+            "wallLead": "Content, campagnes, merk en de cijfers. Elk is een template die je positionering één keer leest en in je kanalen werkt.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "uitgaven en omzet van elk kanaal, naast elkaar"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "wat concurrenten publiceerden en lanceerden, met de gaten"
+                },
+                "Wed": {
+                    "when": "Woensdag 10:00",
+                    "task": "een landingspagina en drie e-mails voor het nieuwe aanbod"
+                },
+                "Thu": {
+                    "when": "Donderdag 11:00",
+                    "task": "de posts van de week getoetst aan de merkrichtlijnen"
+                },
+                "Fri": {
+                    "when": "Vrijdag 14:00",
+                    "task": "verlieslatende ads gepauzeerd zodra jij ja zegt"
+                }
+            },
+            "painsTitle": "Waar een marketingteam nooit aan toekomt",
+            "pains": {
+                "1": {
+                    "title": "Cijfers één keer per maand gelezen",
+                    "body": "Uitgaven in de ene tool, omzet in de andere, tracking half kapot. Een Coworker zet elke week alle kanalen naast elkaar en zegt wat de cijfers onderbouwen."
+                },
+                "2": {
+                    "title": "Een kalender die niemand bijhoudt",
+                    "body": "Het plan stond in januari vast en was in maart al verschoven. Een Coworker bouwt de maand op uit wat presteert en wat concurrenten publiceren, en houdt de concepten in beweging."
+                },
+                "3": {
+                    "title": "Off-brand bij het derde kanaal",
+                    "body": "Iedereen schrijft de merkstem net iets anders. Een Coworker toetst elke pagina, elk deck en elke e-mail aan de merkrichtlijnen voordat het de deur uitgaat."
+                }
+            },
+            "features": {
+                "second-brain": "Je positionering, je merkstem en je kopers, gelezen vóór elk concept.",
+                "lead-data": "Zoekvolumes, zoekwoordideeën, backlinks en social posts, betaald per opzoeking.",
+                "coworkers-work-together": "De briefing, het concept en de vertaling, doorgegeven tussen Coworkers.",
+                "chief-of-staff": "Vraag om een campagne in één zin, hij briefet de juiste Coworkers."
+            },
+            "faq": {
+                "1": {
+                    "question": "Schrijft hij in onze merkstem?",
+                    "answer": "Je positionering, merkstem en visuele regels staan in het Brain, opgebouwd uit je website en samen met jou up-to-date gehouden. Elke Coworker leest ze voordat hij schrijft, en de merk-Coworker toetst de rest eraan."
+                },
+                "2": {
+                    "question": "Kan hij onze adbudgetten wijzigen?",
+                    "answer": "Hij beoordeelt advertenties op Google, Meta, LinkedIn en TikTok, markeert verspild budget en stelt budgetverschuivingen en uitsluitingen voor. Jij bepaalt in zijn instructies wat hij mag wijzigen en wat op jouw ja wacht."
+                },
+                "3": {
+                    "question": "Wat kosten SEO- en socialgegevens?",
+                    "answer": "Zoekvolumes, zoekwoordideeën, backlinks, Google-resultaten en openbare social posts worden per aanroep gekocht. Het zijn betaalde gegevens, betaald uit je Rerun-credits, en de Coworker vraagt je de geschatte kosten goed te keuren voordat hij koopt."
+                },
+                "4": {
+                    "question": "Kan hij publiceren op onze site en onze netwerken?",
+                    "answer": "Ja, via de apps die je koppelt, zoals WordPress, LinkedIn of Instagram. Standaard bereidt hij de post voor en publiceert hij als jij het zegt."
+                },
+                "5": {
+                    "question": "Kan hij onze campagnes vertalen?",
+                    "answer": "Ja. Hij vertaalt documenten, e-mails, pagina's en visuals naar de talen waarin je verkoopt, met je eigen termen en toon, en levert elk ervan klaar voor controle."
+                }
+            }
+        },
+        "sales": {
+            "crumb": "Salesteams",
+            "title": "AI-Coworkers voor salesteams.",
+            "lede": "Prospects gevonden en gemaild, elke afspraak voorbereid, het CRM schoon gehouden, de forecast elke week gelezen, en geen account dat stil kan vallen.",
+            "metaTitle": "AI-agents voor salesteams: prospectie, pijplijn",
+            "metaDescription": "AI-Coworkers die prospects vinden, de eerste e-mail schrijven, elke afspraak voorbereiden, het CRM schoon houden, reps coachen en de forecast lezen.",
+            "wallTitle": "De Coworkers die salesteams als eerste aannemen",
+            "wallLead": "Van het eerste contact tot de verlenging. Elk is een template die werkt in je CRM, je inbox en je agenda.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "de forecast, het gat tot het target en de deals erachter"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "vijftig passende prospects, voor elk een eerste e-mail"
+                },
+                "Wed": {
+                    "when": "Woensdag 8:30",
+                    "task": "een briefing en discoveryvragen voor elke afspraak"
+                },
+                "Thu": {
+                    "when": "Donderdag 10:00",
+                    "task": "antwoorden gesorteerd, voor elk de volgende stap uitgeschreven"
+                },
+                "Fri": {
+                    "when": "Vrijdag 11:00",
+                    "task": "nieuwe passende aanbestedingen, met een go/no-go-briefing"
+                }
+            },
+            "painsTitle": "Waar een pijplijn lekt",
+            "pains": {
+                "1": {
+                    "title": "Prospectie bewaard voor vrijdag",
+                    "body": "Afspraken vullen de week en de bovenkant van de funnel loopt leeg. Een Coworker vindt de passende accounts en schrijft elke ochtend de eerste e-mail."
+                },
+                "2": {
+                    "title": "Een CRM dat niemand vertrouwt",
+                    "body": "Twee reps op één account, een lead die bij niemand terechtkomt, notities die nooit worden vastgelegd. Een Coworker routeert elke lead en schrijft de notities na elke afspraak."
+                },
+                "3": {
+                    "title": "Een forecast gebouwd op hoop",
+                    "body": "De deals die het kwartaal bepalen, zijn de deals die niemand in drie weken aanraakte. Een Coworker leest de pijplijn en noemt ze elke maandag."
+                }
+            },
+            "features": {
+                "tools": "Prospecteer vanuit je eigen LinkedIn-account in een veilig dagtempo. Een betaalde app.",
+                "lead-data": "Zakelijke e-mails, telefoonnummers en bedrijfsgegevens, betaald uit je credits.",
+                "coworkers-work-together": "De een vindt de accounts, de volgende mailt ze, een derde legt het antwoord vast.",
+                "mobile-app": "Lees de briefing en keur een follow-up goed tussen twee afspraken door."
+            },
+            "faq": {
+                "1": {
+                    "question": "Werkt het met ons CRM?",
+                    "answer": "HubSpot, Salesforce, Pipedrive en elk CRM met een API of een MCP-server sluiten aan. Een CRM zonder allebei opent de Coworker op zijn eigen scherm en vult hij in zoals een rep dat zou doen."
+                },
+                "2": {
+                    "question": "Mailt hij prospects zonder dat een rep meekijkt?",
+                    "answer": "Jij beslist. Begin met concepten die een rep goedkeurt, en laat een Coworker daarna de eerste e-mail en de follow-up versturen zodra ze zijn teksten vertrouwen. Elk antwoord wordt gesorteerd, met de volgende stap uitgeschreven."
+                },
+                "3": {
+                    "question": "Wat kost prospecteren op LinkedIn?",
+                    "answer": "LinkedIn Pro is een betaalde app: {linkedinPrice} per maand per gekoppeld account, op dezelfde factuur als je abonnement. Coworkers lezen profielen vanuit dat account zonder credits, en houden een aanbevolen dagtempo aan, zoals 25 uitnodigingen per dag."
+                },
+                "4": {
+                    "question": "Waar komen de contactgegevens vandaan?",
+                    "answer": "Uit je CRM, en uit opzoekingen van zakelijke e-mails, telefoonnummers en bedrijfsgegevens. Het zijn betaalde gegevens, betaald uit je Rerun-credits, en de Coworker vraagt je de geschatte kosten goed te keuren voordat hij koopt."
+                },
+                "5": {
+                    "question": "Kan elke rep eigen Coworkers hebben?",
+                    "answer": "Ja. Gebruikers zijn gratis en onbeperkt op Pro. Geef elk team een Box en kies wie erbij kan. Het LinkedIn-account van elke rep neemt een eigen betaalde plek in."
+                }
+            }
+        },
+        "hospitality": {
+            "crumb": "Horeca en hospitality",
+            "title": "AI-Coworkers voor hotels, verhuur en restaurants.",
+            "lede": "Gasten gebriefd vóór aankomst, schoonmaak tussen verblijven ingepland, reviews beantwoord, de menukaart geprijsd op winst en de gastenlijst van het event ingecheckt. Coworkers runnen de back of house.",
+            "metaTitle": "AI-agents voor horeca: gasten, reviews, menu's",
+            "metaDescription": "AI-Coworkers die elke gast briefen, schoonmaak plannen, reviews beantwoorden, je menu doorrekenen, gastenlijsten beheren en leveranciers vergelijken.",
+            "wallTitle": "De Coworkers die hotels en restaurants als eerste aannemen",
+            "wallLead": "Aankomsten, reviews, menu's en events. Elk is een template die werkt in je inbox, je sheets en de taal van je gasten.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "de aankomsten van deze week gebriefd, schoonmaakslots ingepland"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "nieuwe reviews gelezen, voor elk een antwoord"
+                },
+                "Wed": {
+                    "when": "Woensdag 10:00",
+                    "task": "offertes van leveranciers naast elkaar vergeleken"
+                },
+                "Thu": {
+                    "when": "Donderdag 11:00",
+                    "task": "je reviews vergeleken met die van de zaken ernaast"
+                },
+                "Fri": {
+                    "when": "Vrijdag 9:00",
+                    "task": "de posts voor het weekend geschreven, klaar voor een ja"
+                }
+            },
+            "painsTitle": "Wat er tussen twee diensten door glipt",
+            "pains": {
+                "1": {
+                    "title": "Reviews een week te laat beantwoord",
+                    "body": "Een slechte review blijft onbeantwoord terwijl de volgende gast hem leest. Een Coworker leest elke nieuwe review en schrijft een passend antwoord."
+                },
+                "2": {
+                    "title": "Aankomsten één voor één gebriefd",
+                    "body": "Codes, routebeschrijvingen en incheckmomenten, met de hand naar elke gast gestuurd. Een Coworker briefet elke gast met zijn toegangsgegevens en plant de schoonmaak."
+                },
+                "3": {
+                    "title": "Gerechten die geld kosten",
+                    "body": "De prijzen van leveranciers stegen en het menu niet. Een Coworker rekent elk recept door en zegt je wat je moet herprijzen, aanpassen, promoten of schrappen."
+                }
+            },
+            "features": {
+                "tools": "Beantwoord gasten op WhatsApp vanaf je eigen nummer. Een betaalde app.",
+                "computer-use": "Een boekingsextranet zonder API, gebruikt op zijn eigen scherm zoals een mens dat zou doen.",
+                "runs-24-7": "Een bericht 's nachts maakt hem wakker terwijl de receptie dicht is.",
+                "mobile-app": "Keur een antwoord aan een gast goed vanaf je telefoon, tussen twee diensten door."
+            },
+            "faq": {
+                "1": {
+                    "question": "Werkt het met mijn boekingssysteem?",
+                    "answer": "Heeft je boekingssysteem of channel manager een API of een MCP-server, dan sluit het aan. Zo niet, dan opent de Coworker het op zijn eigen scherm en leest of vult het zoals je personeel dat zou doen."
+                },
+                "2": {
+                    "question": "Kan hij gasten antwoorden op WhatsApp?",
+                    "answer": "Ja. WhatsApp Pro is een betaalde app: {whatsappPrice} per maand per gekoppeld nummer, op dezelfde factuur als je abonnement. Een nieuw bericht maakt de Coworker wakker, hij antwoordt vanaf jouw nummer met tekst, bestanden en spraakberichten, en hij schrijft nooit naar onbekenden."
+                },
+                "3": {
+                    "question": "Plaatst hij zelf antwoorden op reviews?",
+                    "answer": "Hij schrijft een antwoord op elke review die er een nodig heeft en vergelijkt wat gasten over jou zeggen met de zaken in de buurt. Jij leest de concepten en plaatst ze, of keurt ze in één keer goed."
+                },
+                "4": {
+                    "question": "Kan hij gasten in hun eigen taal schrijven?",
+                    "answer": "Ja. Hij vertaalt je berichten aan gasten, menu's en pagina's naar de talen die je gasten spreken, met je eigen termen en toon, klaar voor controle."
+                },
+                "5": {
+                    "question": "Betaal ik per kamer of per locatie?",
+                    "answer": "Geen van beide. Eén abonnement draait zoveel Coworkers als je bouwt, en gebruikers zijn gratis, dus het hele team kan een goedkeuring beantwoorden. Zet elke locatie in een eigen Box."
+                }
+            }
+        },
+        "local-business": {
+            "crumb": "Lokale ondernemers",
+            "title": "AI-Coworkers voor lokale ondernemers.",
+            "lede": "Reviews beantwoord, berichten van klanten gesorteerd, de posts van de week geschreven, facturen verstuurd en de boeken klaar voor je boekhouder, terwijl jij de mensen voor je helpt.",
+            "metaTitle": "AI-agents voor lokale ondernemers: reviews, boeken",
+            "metaDescription": "AI-Coworkers die je reviews beantwoorden, klantberichten sorteren, elke week posten, je positie op Google checken, facturen sturen en de boeken bijhouden.",
+            "wallTitle": "De Coworkers die een lokale ondernemer als eerste aanneemt",
+            "wallLead": "De balie, de etalage en de boeken. Elk is een template die je installeert, aan je mail koppelt en aanzet.",
+            "week": {
+                "Mon": {
+                    "when": "Maandag 8:00",
+                    "task": "reviews van het weekend gelezen, voor elk een antwoord"
+                },
+                "Tue": {
+                    "when": "Dinsdag 9:00",
+                    "task": "klantberichten gesorteerd, twee voor jou overgelaten"
+                },
+                "Wed": {
+                    "when": "Woensdag 10:00",
+                    "task": "waar je staat op Google naast je concurrenten"
+                },
+                "Thu": {
+                    "when": "Donderdag 9:00",
+                    "task": "de posts van volgende week geschreven, klaar voor jouw go"
+                },
+                "Fri": {
+                    "when": "Vrijdag 16:00",
+                    "task": "de facturen van de week verstuurd, betalingen gematcht"
+                }
+            },
+            "painsTitle": "Wat een drukke dag laat liggen",
+            "pains": {
+                "1": {
+                    "title": "Eén slechte review bovenaan",
+                    "body": "Klanten lezen de nieuwste review eerst. Een Coworker leest elke nieuwe, op Google en elders, en schrijft dezelfde dag een antwoord."
+                },
+                "2": {
+                    "title": "Berichten beantwoord na sluitingstijd",
+                    "body": "Vragen komen binnen terwijl jij klanten helpt, en de avond gaat op aan antwoorden. Een Coworker sorteert ze en schrijft elk antwoord vanuit je prijzen en openingstijden."
+                },
+                "3": {
+                    "title": "Een schoenendoos vol bonnetjes",
+                    "body": "De boeken wachten tot de boekhouder erom vraagt. Een Coworker jaagt elke maand ontbrekende bonnen na en bereidt het btw-dossier voor, met een bron voor elk bedrag."
+                }
+            },
+            "features": {
+                "chief-of-staff": "Zeg in één zin wat je nodig hebt. Hij bouwt en briefet de juiste Coworker.",
+                "second-brain": "Je prijzen, openingstijden en diensten, gelezen vóór elk antwoord.",
+                "tools": "Beantwoord klanten op WhatsApp vanaf je eigen nummer. Een betaalde app.",
+                "mobile-app": "Keur een antwoord of een factuur goed vanaf je telefoon, achter de toonbank."
+            },
+            "faq": {
+                "1": {
+                    "question": "Moet ik technisch zijn?",
+                    "answer": "Nee. De Chief of Staff leest je website, schrijft wat hij leert in het Brain en bouwt samen met jou je eerste Coworkers. Jij koppelt je mail en keurt goed wat ze voorstellen."
+                },
+                "2": {
+                    "question": "Kan hij klanten antwoorden op WhatsApp?",
+                    "answer": "Ja. WhatsApp Pro is een betaalde app: {whatsappPrice} per maand per gekoppeld nummer, op dezelfde factuur als je abonnement. Een nieuw bericht maakt de Coworker wakker en hij antwoordt vanaf jouw nummer. Hij houdt een aanbevolen dagtempo aan en schrijft nooit naar onbekenden."
+                },
+                "3": {
+                    "question": "Kan hij mijn Google-reviews beantwoorden?",
+                    "answer": "Hij leest wat klanten over je zeggen in reviews, zoekresultaten en op Reddit, vergelijkt je met de concurrentie en schrijft een antwoord op elke review die er een nodig heeft, zodat jij het kunt plaatsen."
+                },
+                "4": {
+                    "question": "Doet hij mijn boekhouding?",
+                    "answer": "Hij stelt de boekingen voor het einde van de maand voor, jaagt ontbrekende bonnen na en bereidt je btw-dossier voor met de bron achter elk bedrag. Je boekhouder controleert het en dient het in."
+                },
+                "5": {
+                    "question": "Hoe probeer ik het uit?",
+                    "answer": "Pro begint met een gratis proefperiode van {trialDays} dagen. Eén abonnement dekt zoveel Coworkers als je bouwt, en gebruikers zijn gratis, dus wie achter de toonbank staat, kan ook een goedkeuring beantwoorden."
+                }
+            }
+        }
+    }
+}

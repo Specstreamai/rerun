@@ -1,0 +1,640 @@
+{
+    "nav": {
+        "label": "Organisatie",
+        "workspaces": "Workspaces",
+        "credit": "Tegoed",
+        "team": "Team",
+        "brand": "Merk",
+        "domains": "Domeinen",
+        "back": "Terug naar de app",
+        "reserve": "{amount} <hint>in reserve</hint>",
+        "account": "Je account",
+        "switch": "{name}, workspace wisselen",
+        "alerts": "{count, plural, one {# heeft je nodig} other {# hebben je nodig}}",
+        "billing": "Facturatie",
+        "offer": "White label"
+    },
+    "suspended": {
+        "title": "Deze organisatie is opgeschort",
+        "description": "De workspaces zijn gestopt en er kan niets worden gewijzigd."
+    },
+    "blocked": {
+        "suspended": "Deze organisatie is opgeschort",
+        "ownerOnly": "Alleen een eigenaar kan dit doen"
+    },
+    "roles": {
+        "owner": "Eigenaar",
+        "admin": "Admin",
+        "member": "Lid"
+    },
+    "status": {
+        "active": "Live",
+        "archived": "Gearchiveerd",
+        "archiving": "Archiveren",
+        "restoring": "Herstellen",
+        "provisioning": "Instellen",
+        "outOfCredit": "Tegoed op",
+        "suspended": "Opgeschort",
+        "waitingAdmin": "Wacht op de admin"
+    },
+    "workspaces": {
+        "title": "Workspaces",
+        "count": "{count} van {max}",
+        "new": "Nieuwe workspace",
+        "limitReached": "{max, plural, one {Je organisatie is beperkt tot # workspace} other {Je organisatie is beperkt tot # workspaces}}",
+        "search": "Workspace zoeken",
+        "noMatch": "Geen workspace gevonden voor “{query}”",
+        "showMore": "Meer tonen",
+        "board": "{count, plural, one {Bord van {name}, # coworker} other {Bord van {name}, # coworkers}}",
+        "credit": "{count, plural, one {{amount} credit, {runway}} other {{amount} credits, {runway}}}",
+        "unnamed": "Naamloze workspace",
+        "ownAi": "Eigen AI · geen tegoed gegeven"
+    },
+    "create": {
+        "title": "Nieuwe workspace",
+        "question": "Voor wie is het?",
+        "close": "Sluiten",
+        "logo": "Logo uploaden",
+        "name": "Klant",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "Maximaal {max} tekens",
+        "email": "Hun admin",
+        "emailPlaceholder": "jij@bedrijf.nl",
+        "emailInvalid": "Vul een geldig e-mailadres in",
+        "logoTooLarge": "Deze afbeelding is groter dan 8 MB",
+        "credit": "Starttegoed",
+        "noCredit": "Geen",
+        "submit": "Maken en uitnodigen",
+        "mailTo": "Aan {email}",
+        "mailTitle": "De uitnodigingsmail",
+        "done": {
+            "title": "{name} staat klaar.",
+            "description": "{email} heeft de uitnodiging. Deze link doet hetzelfde:",
+            "sent": "{email} heeft de uitnodiging.",
+            "copyLink": "Uitnodigingslink kopiëren",
+            "creditFailed": "Het tegoed kon niet worden toegevoegd. Voeg het toe vanuit de workspace.",
+            "open": "Workspace bekijken"
+        },
+        "addPlace": {
+            "title": "Je gebruikt je {count, plural, one {# workspace} other {# workspaces}}",
+            "description": "Voeg er nu een toe: die wordt vandaag naar rato in rekening gebracht, en elke workspace krijgt de prijs van het nieuwe totaal.",
+            "add": "Een workspace toevoegen voor {amount} extra per maand"
+        },
+        "noCreditHint": "Geen: hun coworkers draaien op hun eigen Claude of ChatGPT."
+    },
+    "detail": {
+        "open": "Openen",
+        "more": "Meer",
+        "notReady": "Deze workspace is nog niet klaar",
+        "archived": "Herstel deze workspace eerst",
+        "people": "Mensen",
+        "usage": "Gebruik",
+        "status": "Status",
+        "machine": "Machine",
+        "admin": "Admin",
+        "noAdmin": "Nog geen",
+        "paused": "Coworkers zijn gepauzeerd",
+        "noCredit": "Nog geen tegoed",
+        "unspent": "Nog niets uitgegeven",
+        "daysLeft": "{days, plural, =0 {Minder dan een dag over} one {Nog ongeveer # dag} other {Nog ongeveer # dagen}}",
+        "ownAi": "Geen tegoed gegeven: hun coworkers draaien op hun eigen AI."
+    },
+    "people": {
+        "you": "Jij",
+        "unknown": "Onbekende gebruiker",
+        "invite": "Uitnodigen",
+        "role": "Rol van {name}",
+        "remove": "{name} verwijderen",
+        "pending": "Uitgenodigd",
+        "revoke": "Uitnodiging van {email} intrekken",
+        "lastAdmin": "Een workspace houdt minstens één admin",
+        "lastOwner": "Een organisatie houdt minstens één eigenaar",
+        "self": "Een andere eigenaar kan je rol wijzigen",
+        "empty": "Nog niemand is lid geworden",
+        "removeConfirm": {
+            "title": "{name} verwijderen?",
+            "workspace": "Diegene verliest de toegang tot deze workspace.",
+            "team": "Diegene verliest de toegang tot deze console en tot elke workspace.",
+            "confirm": "Verwijderen"
+        },
+        "revokeConfirm": {
+            "title": "Uitnodiging intrekken?",
+            "description": "De link die naar {email} is gestuurd, werkt niet meer.",
+            "confirm": "Uitnodiging intrekken",
+            "keep": "Behouden"
+        },
+        "resent": "Uitnodiging verstuurd naar {email}",
+        "linkCopied": "Link gekopieerd"
+    },
+    "invite": {
+        "workspaceTitle": "Uitnodigen voor {name}",
+        "description": "Ze krijgen een uitnodiging per e-mail.",
+        "email": "E-mail",
+        "emailPlaceholder": "jij@bedrijf.nl",
+        "role": "Rol",
+        "submit": "Uitnodiging versturen",
+        "linkHint": "Stuur deze link naar {email}.",
+        "copyLink": "Uitnodigingslink kopiëren",
+        "done": "Klaar",
+        "roles": {
+            "workspaceAdmin": "Beheert de workspace en de leden",
+            "workspaceMember": "Werkt met de coworkers"
+        },
+        "teamPlaceholder": "collega@bedrijf.nl"
+    },
+    "usage": {
+        "empty": "Nog niets uitgegeven"
+    },
+    "machine": {
+        "states": {
+            "running": "Actief",
+            "stopped": "Gestopt",
+            "error": "Fout",
+            "archiving": "Archiveren",
+            "archived": "Gearchiveerd",
+            "restoring": "Herstellen",
+            "none": "Niet gestart"
+        },
+        "notStarted": "Start met de eerste coworker",
+        "restart": "Herstarten",
+        "restartConfirm": {
+            "title": "Machine herstarten?",
+            "description": "Coworkers stoppen ongeveer een minuut met wat ze aan het doen zijn.",
+            "confirm": "Herstarten"
+        },
+        "restarting": "De machine wordt herstart",
+        "summary": "{state}, schijf {percent}%"
+    },
+    "danger": {
+        "archive": "Archiveren",
+        "archiveConfirm": {
+            "title": "{name} archiveren?",
+            "description": "De leden verliezen de toegang en de coworkers stoppen tot je hem herstelt.",
+            "confirm": "Archiveren"
+        },
+        "restore": "Herstellen",
+        "delete": "Verwijderen",
+        "deleteConfirm": {
+            "title": "Deze workspace verwijderen?",
+            "description": "De coworkers, bestanden en gesprekken worden definitief gewist. Tegoed dat je hebt gegeven en dat nog niet is uitgegeven, gaat terug naar je reserve.",
+            "type": "Typ <strong></strong> om te bevestigen.",
+            "confirm": "Verwijderen"
+        },
+        "busy": "Wacht tot het klaar is",
+        "deleted": "{name} is verwijderd"
+    },
+    "credit": {
+        "title": "Tegoed",
+        "reserve": "In reserve",
+        "add": "Tegoed toevoegen",
+        "takeBack": "Terugnemen",
+        "reserveEmpty": "De reserve is leeg",
+        "workspaceEmpty": "Deze workspace heeft geen tegoed meer",
+        "nothingToTakeBack": "Geen enkele workspace heeft nog tegoed",
+        "noWorkspace": "Maak eerst een workspace",
+        "history": "Geschiedenis",
+        "loadMore": "Meer tonen",
+        "kinds": {
+            "purchase": "Tegoed gekocht",
+            "adjustment": "Correctie",
+            "allocation": "Toegevoegd aan {workspace}",
+            "take_back": "Teruggenomen van {workspace}"
+        },
+        "deletedWorkspace": "een verwijderde workspace",
+        "reversed": "Niet doorgegaan",
+        "reversal": "Terug in de reserve",
+        "empty": {
+            "title": "Nog geen bewegingen",
+            "description": "Tegoed dat je koopt, geeft en terugneemt, verschijnt hier."
+        },
+        "dialog": {
+            "allocateTitle": "Tegoed toevoegen",
+            "allocateDescription": "Van je reserve naar een workspace.",
+            "takeBackTitle": "Tegoed terugnemen",
+            "takeBackDescription": "Van een workspace naar je reserve.",
+            "workspace": "Workspace",
+            "workspacePlaceholder": "Kies een workspace",
+            "workspaceSearch": "Workspaces zoeken",
+            "amount": "Credits",
+            "reserve": "Reserve",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "Je reserve bevat {count, plural, one {# credit} other {# credits}}",
+            "tooMuchWorkspace": "{count, plural, one {# credit} other {# credits}} over om terug te nemen",
+            "allocate": "{count, plural, =0 {Tegoed toevoegen} one {# credit toevoegen} other {# credits toevoegen}}",
+            "takeBack": "{count, plural, =0 {Tegoed terugnemen} one {# credit terugnemen} other {# credits terugnemen}}"
+        },
+        "tookLess": "{count, plural, =0 {Er was geen tegoed meer om terug te nemen} one {Er was nog maar # credit om terug te nemen} other {Er waren nog maar # credits om terug te nemen}}",
+        "withClients": "Bij klanten",
+        "inReserve": "{amount} in reserve",
+        "leftInReserve": "{amount} over in reserve",
+        "becomes": "→ {amount}",
+        "amountLabel": "Toe te voegen tegoed",
+        "more": "Meer",
+        "columns": {
+            "workspace": "Workspace",
+            "lasts": "Duurt",
+            "has": "Heeft",
+            "give": "Geven",
+            "then": "Daarna"
+        },
+        "hasAndLasts": "{amount}, {runway}",
+        "give": "Tegoed voor {name}",
+        "giveAll": "{count, plural, one {# credit geven} other {# credits geven}}",
+        "clear": "Wissen",
+        "tooMuch": "Meer dan de reserve",
+        "notGiven": "{count, plural, one {# workspace heeft het tegoed niet gekregen} other {# workspaces hebben het tegoed niet gekregen}}",
+        "buy": {
+            "action": "Tegoed kopen",
+            "title": "Tegoed kopen",
+            "description": "Het gaat naar je reserve, daarna verdeel je het.",
+            "credits": "{count, plural, one {# credit} other {# credits}}",
+            "other": "Ander bedrag",
+            "from": "Vanaf {price}",
+            "amountLabel": "Bedrag in dollars",
+            "goesToReserve": "Gaat naar je reserve",
+            "dueToday": "Vandaag te betalen, excl. btw",
+            "footnote": "Eenmalig betaald. Tegoed verloopt nooit.",
+            "cancel": "Annuleren",
+            "pay": "{price} betalen via Stripe",
+            "atLeast": "Minimaal {price}",
+            "atMost": "Maximaal {price}",
+            "emptyTitle": "Je reserve is leeg",
+            "emptyBody": "Koop tegoed en geef het daarna aan je workspaces.",
+            "first": "Koop eerst tegoed",
+            "forWorkspace": "Je reserve is leeg. Koop tegoed om {workspace} iets te geven.",
+            "addedTitle": "Tegoed toegevoegd aan je reserve",
+            "addedBody": "{count, plural, one {# credit staat klaar om te geven.} other {# credits staan klaar om te geven.}}"
+        }
+    },
+    "team": {
+        "title": "Team",
+        "hint": "Klanten zien hen nooit",
+        "invited": "Uitgenodigd",
+        "members": "Leden"
+    },
+    "brand": {
+        "title": "Merk",
+        "name": "Naam",
+        "nameInvalid": "1 tot 40 tekens, zonder {list}",
+        "icon": "Icoon",
+        "iconHint": "Vierkant, 512 px of groter, met een eigen achtergrond.",
+        "iconUpload": "Icoon uploaden",
+        "iconReplace": "Vervangen",
+        "iconProblems": {
+            "type": "Gebruik een PNG-, JPEG- of WebP-afbeelding",
+            "notSquare": "Deze afbeelding is {width} × {height} px: hij moet vierkant zijn",
+            "tooSmall": "Deze afbeelding is {width} px breed: er is 512 px of meer nodig",
+            "tooLarge": "Deze afbeelding is groter dan 8 MB",
+            "unreadable": "Deze afbeelding kon niet worden gelezen"
+        },
+        "color": "Kleur",
+        "colorPicker": "Kies een kleur",
+        "colorClear": "Geen kleur",
+        "colorHint": "Aangepast zodat hij leesbaar blijft. Zonder kleur is de app zwart-wit.",
+        "colorInvalid": "Gebruik een hexkleur, zoals #1668E3",
+        "guarded": "Deze kleur betekent al {status, select, error {een fout} waiting {een coworker die op antwoord wacht} other {een coworker aan het werk}}, dus alleen de chatbubbel krijgt hem.",
+        "support": "Support-e-mail",
+        "supportPlaceholder": "support@bedrijf.nl",
+        "supportHint": "Waar je klanten schrijven voor hulp.",
+        "emailInvalid": "Vul een geldig e-mailadres in",
+        "docs": "Helpcentrum",
+        "terms": "Voorwaarden",
+        "privacy": "Privacybeleid",
+        "paymentPage": "Betaalpagina",
+        "paymentPageHint": "Je Stripe-klantportaal, of een andere pagina waar je klanten betalen.",
+        "urlInvalid": "Gebruik een volledig adres dat begint met https://",
+        "unsaved": "Niet-opgeslagen wijzigingen",
+        "discard": "Verwerpen",
+        "leave": {
+            "title": "Verlaten zonder opslaan?",
+            "description": "Je wijzigingen aan het merk gaan verloren.",
+            "confirm": "Verlaten",
+            "stay": "Blijven"
+        },
+        "identity": "Identiteit",
+        "contact": "Contact",
+        "legal": "Juridisch",
+        "billing": "Facturatie",
+        "compare": {
+            "light": "Licht",
+            "dark": "Donker",
+            "handle": "Verschuif de scheiding tussen het lichte en het donkere thema",
+            "handleValue": "{light}% licht, {dark}% donker"
+        }
+    },
+    "domains": {
+        "title": "Domeinen",
+        "copyAddress": "Adres kopiëren",
+        "add": "Domein toevoegen",
+        "status": {
+            "active": "Live"
+        },
+        "record": {
+            "type": "Type",
+            "priority": "Prioriteit {priority}",
+            "name": "Naam",
+            "value": "Waarde",
+            "copyName": "Naam kopiëren",
+            "copyValue": "Waarde kopiëren"
+        },
+        "checkedAt": "Laatste controle: {time}",
+        "check": "Nu controleren",
+        "remove": "Verwijderen",
+        "removeConfirm": {
+            "title": "{hostname} verwijderen?",
+            "description": "Je klanten kunnen daar niet meer inloggen. Het standaardadres blijft werken.",
+            "confirm": "Verwijderen"
+        },
+        "dialog": {
+            "title": "Domein toevoegen",
+            "description": "Een subdomein van een domein dat je bezit.",
+            "hostname": "Domein",
+            "invalid": "Vul een domein in, zoals app.acme.com",
+            "apex": "Gebruik een subdomein, zoals app.{hostname}",
+            "submit": "Domein toevoegen"
+        },
+        "problems": {
+            "noRecord": "Er wijst nog geen record hierheen.",
+            "elsewhere": "Dit domein wijst ergens anders heen.",
+            "noToken": "Het TXT-record ontbreekt.",
+            "taken": "Iemand anders heeft dit domein eerder bevestigd.",
+            "lookupFailed": "De DNS van dit domein gaf geen antwoord. We proberen het opnieuw."
+        },
+        "signInAt": "Je klanten loggen in op",
+        "moving": "Verhuizen naar {hostname}",
+        "lost": "{hostname} wijst niet meer hierheen",
+        "included": "Inbegrepen",
+        "alsoAnswers": "Reageert ook op",
+        "more": "Meer over {hostname}",
+        "steps": {
+            "records": "Voeg deze records toe waar je het domein hebt gekocht",
+            "seen": "We zien dat het hierheen wijst",
+            "https": "Het opent via HTTPS"
+        },
+        "email": {
+            "title": "E-mails",
+            "add": "Je domein gebruiken",
+            "shared": "Gedeeld adres",
+            "own": "Je domein",
+            "unavailable": "Verzenddomeinen zijn hier niet beschikbaar.",
+            "moving": "Verzenden vanaf {domain}",
+            "steps": {
+                "verified": "Je e-mails gaan weg vanaf {address}"
+            },
+            "removeDescription": "Je e-mails gaan weer via het gedeelde adres.",
+            "problems": {
+                "records": "De records staan er nog niet, of niet goed. Controleer ze en probeer het opnieuw.",
+                "removed": "Dit domein is niet meer ingesteld voor verzenden. Verwijder het en voeg het opnieuw toe."
+            },
+            "dialog": {
+                "title": "E-mails versturen vanaf je domein",
+                "description": "Je klanten ontvangen inlogcodes, uitnodigingen en meldingen vanaf dit domein.",
+                "domain": "Domein",
+                "invalid": "Vul een domein in, zoals mail.acme.com",
+                "apex": "Gebruik een subdomein, zoals mail.{hostname}",
+                "submit": "Domein toevoegen"
+            }
+        }
+    },
+    "failed": {
+        "title": "Deze pagina kon niet worden geladen",
+        "retry": "Opnieuw proberen"
+    },
+    "missing": {
+        "title": "Workspace niet gevonden",
+        "description": "Hij is verwijderd, of hij is van iemand anders.",
+        "back": "Alle workspaces"
+    },
+    "join": {
+        "metaTitle": "Uitnodiging voor team",
+        "title": "Je bent uitgenodigd voor het team van {organization}",
+        "signIn": "Log in of maak je account aan met {email} om lid te worden.",
+        "expired": "Deze uitnodiging is verlopen. Vraag een eigenaar van het team om een nieuwe te sturen.",
+        "failed": "Kan niet lid worden van het team"
+    },
+    "runway": {
+        "empty": "Leeg",
+        "unused": "Ongebruikt",
+        "days": "{days, plural, one {# dag} other {# dagen}}",
+        "long": "99+ dagen",
+        "ownAi": "Eigen AI"
+    },
+    "alerts": {
+        "outOfCredit": "Tegoed op, coworkers zijn gepauzeerd",
+        "machine": "De machine moet worden nagekeken",
+        "disk": "Schijf {percent}% vol",
+        "invite": "Wacht op {email}",
+        "inviteExpired": "De uitnodiging van {email} is verlopen",
+        "lowCredit": "{days, plural, =0 {Tegoed voor minder dan een dag} one {Tegoed voor nog # dag} other {Tegoed voor nog # dagen}}",
+        "actions": {
+            "addCredit": "Tegoed toevoegen",
+            "seeMachine": "Machine bekijken",
+            "resend": "Opnieuw uitnodigen"
+        }
+    },
+    "firstVisit": {
+        "title": "{name} gaat bijna open.",
+        "done": "Klaar",
+        "start": "Beginnen",
+        "optional": "Optioneel",
+        "steps": {
+            "brand": "Je merk instellen",
+            "domain": "Je domein koppelen",
+            "emailDomain": "E-mails versturen vanaf je domein",
+            "workspace": "Je eerste workspace maken",
+            "team": "Je team uitnodigen"
+        }
+    },
+    "setup": {
+        "title": "Live gaan",
+        "progress": "{done} van {total}",
+        "done": "Klaar",
+        "created": "Workspace gemaakt",
+        "credit": "{amount} credits toegevoegd",
+        "creditMissing": "Tegoed toegevoegd",
+        "adminJoins": "{email} wordt lid",
+        "adminExpired": "De uitnodiging van {email} is verlopen",
+        "adminJoined": "De admin is lid geworden",
+        "adminMissing": "De admin wordt lid",
+        "coworker": "Eerste coworker aangenomen",
+        "copyLink": "Link kopiëren",
+        "resend": "Opnieuw versturen",
+        "invite": "Uitnodigen"
+    },
+    "preview": {
+        "titles": {
+            "app": "Voorbeeld van de app",
+            "auth": "Voorbeeld van de inlogpagina"
+        },
+        "admin": "Admin",
+        "search": "Zoeken",
+        "inbox": "Inbox",
+        "chief": "Chief of Staff",
+        "credits": "Credits",
+        "creditsLeft": "{amount} over",
+        "tier": "Gebalanceerd",
+        "composer": "Stuur een bericht...",
+        "attach": "Bestand bijvoegen",
+        "ask": "Zoek 100 webbureaus in Lyon, zet ze in `leads` en vertel me wat opvalt. Zelfde opmaak als https://example.com/report",
+        "tool": "Zoeken op het web",
+        "toolSummary": "40 pagina's gelezen",
+        "answer": "Ik heb **100 webbureaus in Lyon** gevonden, allemaal met een openbaar contactadres.\n\n- 38 hebben minder dan 10 mensen\n- 7 hebben nu vacatures",
+        "question": "Wie moet ik als eerste schrijven?",
+        "optionSmall": "De 38 kleine teams",
+        "optionHiring": "De 7 met vacatures",
+        "lines": {
+            "chief": "Ochtendcheck gedaan.",
+            "nova": "Het concept is klaar: 900 woorden, drie secties.",
+            "ledger": "Facturen van oktober",
+            "pulse": "Prospects in Lyon goedkeuren",
+            "echo": "CRM synchroniseren",
+            "vega": "Vier nieuwe leads deze week."
+        },
+        "signIn": "Inloggen bij {name}"
+    },
+    "start": {
+        "title": "White label",
+        "close": "Sluiten",
+        "question": "Open je organisatie",
+        "lead": "Verkoop AI-coworkers door aan je klanten, onder je eigen merk.",
+        "name": "Naam van de organisatie",
+        "namePlaceholder": "Nordlys Studio",
+        "nameInvalid": "Gebruik 1 tot {max} tekens, zonder '{' '}' < > # of |.",
+        "slug": "Adres",
+        "slugHelper": "Je kunt later je eigen domein koppelen.",
+        "slugStates": {
+            "available": "Beschikbaar",
+            "taken": "Al in gebruik",
+            "reserved": "Dit adres is gereserveerd",
+            "invalid": "3 tot 40 kleine letters, cijfers en losse streepjes"
+        },
+        "workspaces": "Klantworkspaces",
+        "workspacesValue": "{count, plural, one {# workspace} other {# workspaces}}",
+        "fewer": "Eén workspace minder",
+        "more": "Eén workspace meer",
+        "moreThanMax": "Meer dan {max} nodig? <call>Praat met ons team</call>.",
+        "terms": "Ik accepteer de <terms>Servicevoorwaarden</terms> en de <partner>White Label-partnervoorwaarden</partner> namens mijn bedrijf.",
+        "submit": "Doorgaan naar betalen",
+        "missing": {
+            "name": "Geef je organisatie een naam",
+            "slug": "Kies een adres dat beschikbaar is",
+            "terms": "Accepteer de voorwaarden"
+        },
+        "canceled": {
+            "title": "Betaling geannuleerd",
+            "description": "Er is niets afgeschreven. Je keuzes staan er nog."
+        },
+        "signedInAs": "Ingelogd als {email}",
+        "summary": {
+            "title": "Je abonnement",
+            "perWorkspace": "Per workspace",
+            "perMonth": "/ maand",
+            "save": "<percent></percent> korting",
+            "saved": "Je bespaart <amount></amount> per maand",
+            "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
+            "total": "Totaal per maand",
+            "terms": "Maandelijks gefactureerd in Amerikaanse dollars, excl. btw. Eerste maand vandaag afgeschreven, op elk moment opzegbaar.",
+            "included": {
+                "brand": "Je logo, je kleur en je eigen domein",
+                "clients": "Een workspace en een privémachine per klant",
+                "team": "Je team in elke klantworkspace, onzichtbaar voor hen",
+                "credit": "Modeltegoed apart te koop, vanaf $20"
+            }
+        },
+        "owned": {
+            "title": "Je beheert {name} al",
+            "description": "Laat hem groeien vanuit de console: meer workspaces, tegoed voor je klanten, je merk en je team.",
+            "open": "Console openen"
+        }
+    },
+    "startDone": {
+        "title": "Je organisatie wordt geopend",
+        "pending": "Je betaling is gelukt. Je organisatie gaat over een paar seconden open.",
+        "slow": {
+            "title": "Dit duurt langer dan normaal",
+            "description": "Je betaling is veilig en je organisatie gaat vanzelf open. We mailen je zodra hij klaar is, of <contact>schrijf ons</contact>."
+        },
+        "failed": {
+            "title": "We kunnen je organisatie nu niet controleren",
+            "description": "Je betaling is veilig. Laad deze pagina zo opnieuw, of <contact>schrijf ons</contact>."
+        },
+        "canceled": {
+            "title": "Betaling geannuleerd",
+            "description": "Er is niets afgeschreven.",
+            "back": "Terug naar het formulier"
+        }
+    },
+    "billing": {
+        "title": "Facturatie",
+        "plan": "White label",
+        "payment": "Betaling",
+        "status": {
+            "active": "Actief",
+            "past_due": "Betaling openstaand",
+            "canceling": "Opgezegd",
+            "ended": "Beëindigd"
+        },
+        "seats": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}",
+        "running": "{count, plural, =0 {Nog geen actief} one {# actief} other {# actief}}, gearchiveerde niet meegeteld",
+        "change": "Wijzigen",
+        "monthly": "{amount} per maand",
+        "perWorkspace": "{amount} per workspace, excl. btw",
+        "renews": "Wordt verlengd op {date}",
+        "pastDue": "Je laatste betaling is mislukt",
+        "endsOn": "Eindigt op {date}",
+        "deletedOn": "Verwijderd op {date}",
+        "cancelHint": "Open Kaart en facturen om op te zeggen. Je klanten houden toegang tot het einde van de betaalde maand.",
+        "cancelingHint": "Je klantworkspaces stoppen die dag en worden 90 dagen later verwijderd.",
+        "endedHint": "Je klantworkspaces zijn tot die dag gestopt en gearchiveerd.",
+        "pastDueHint": "We proberen het de komende dagen opnieuw. Werk je kaart bij om je klantworkspaces actief te houden.",
+        "settleFirst": "Los eerst de mislukte betaling op",
+        "endedFirst": "Abonneer je eerst opnieuw",
+        "card": "{cardBrand} eindigend op {last4}",
+        "noCard": "Geen kaart opgeslagen",
+        "portalHint": "Je kaart, je facturen, je factuurgegevens en het opzeggen.",
+        "portal": "Kaart en facturen",
+        "keepLead": "Je abonnement eindigt op {date}.",
+        "keep": "Mijn abonnement behouden",
+        "renewLead": "Krijg je workspaces terug vóór {date}: {count, plural, one {# workspace} other {# workspaces}} voor {amount} per maand.",
+        "renew": "Opnieuw abonneren",
+        "manual": {
+            "title": "Gefactureerd door ons team",
+            "description": "Je organisatie wordt door ons team gefactureerd. Schrijf naar <email></email> om je abonnement te wijzigen."
+        }
+    },
+    "seats": {
+        "title": "Klantworkspaces",
+        "description": "Iedereen betaalt de prijs die bij het totaal hoort.",
+        "count": "Workspaces waarvoor je betaalt",
+        "fewer": "Eén workspace minder",
+        "more": "Eén workspace meer",
+        "floor": "Je hebt {count} actieve workspaces: archiveer er een paar om lager te gaan.",
+        "perWorkspace": "Per workspace",
+        "monthly": "Per maand, excl. btw",
+        "up": "Vandaag wordt {amount} afgeschreven voor de rest van de maand, daarna elke maand de nieuwe prijs.",
+        "down": "Je aantal workspaces gaat vandaag omlaag. De nieuwe prijs gaat in op {date}: {amount} per maand. Voor deze maand wordt niets terugbetaald.",
+        "quoting": "Prijs berekenen…",
+        "quoteFailed": "De prijs kon niet worden berekend. Probeer het opnieuw.",
+        "unchanged": "Kies een ander aantal",
+        "max": "Meer dan {max}? <call>Praat met ons team</call>.",
+        "pay": "{amount} betalen",
+        "confirm": "Bevestigen"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "Je laatste betaling is mislukt",
+            "description": "Werk je kaart bij of betaal de factuur om je klantworkspaces actief te houden.",
+            "action": "Betaling oplossen"
+        },
+        "canceling": {
+            "title": "Je abonnement eindigt op {date}",
+            "description": "Je klantworkspaces stoppen die dag.",
+            "action": "Behouden"
+        },
+        "ended": {
+            "title": "Je abonnement is beëindigd",
+            "description": "Je klantworkspaces zijn gearchiveerd en worden verwijderd op {date}.",
+            "action": "Opnieuw abonneren"
+        }
+    }
+}

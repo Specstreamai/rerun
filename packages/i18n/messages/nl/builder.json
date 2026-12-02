@@ -1,0 +1,142 @@
+{
+    "contextMenu": {
+        "newCoworker": "Nieuwe coworker",
+        "openChat": "Chat openen",
+        "rename": "Naam wijzigen",
+        "settings": "Instellingen",
+        "share": "Delen",
+        "duplicate": "Dupliceren",
+        "moveToBox": "Naar Box verplaatsen",
+        "noOtherBox": "Geen andere Box die je beheert",
+        "delete": "Verwijderen",
+        "manageAccess": "Toegang beheren",
+        "boxAccessAdminOnly": "Alleen een admin kan wijzigen wie toegang heeft tot een Box",
+        "manageReason": "Alleen een admin of een beheerder van deze Box kan dit doen",
+        "untitledBox": "Naamloze Box",
+        "thisCoworker": "deze coworker"
+    },
+    "toolbar": {
+        "placementPrompt": "Plaats {name} in een Box",
+        "placementPromptDefault": "Plaats je coworker in een Box",
+        "placementProgress": "Coworker {current} van {total}",
+        "newCoworker": "Nieuwe coworker",
+        "template": "Template",
+        "create": "Aanmaken",
+        "search": "Zoeken",
+        "unplaced": "{count} niet geplaatst"
+    },
+    "isoBoard": {
+        "boxCta": "Templates voor {name} bekijken",
+        "boxCtaFallback": "Templates bekijken",
+        "recruitFirst": "Klik om je eerste coworker te werven",
+        "createBox": "Klik om een Box te maken",
+        "preparingSandbox": "Je sandbox wordt klaargezet…",
+        "settingUpTemplate": "{title} wordt ingesteld…",
+        "settingUpCoworker": "Je coworker wordt ingesteld…",
+        "installTemplate": "Klik om {title} te installeren",
+        "addBoxOnSide": "Box aan deze kant toevoegen",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Hele bord",
+            "noBox": "Geen Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "We leren {name} kennen",
+        "statusDone": "{name} in één oogopslag",
+        "found": "{count} gevonden",
+        "sources": {
+            "website": "Je website",
+            "domain": "Je domein",
+            "registry": "Openbaar register",
+            "web": "Het web"
+        },
+        "teasers": {
+            "profile": "{domain} lezen…",
+            "stack": "Onder de motorkap van {domain} kijken…",
+            "dns": "Kijken hoe je e-mail geregeld is…",
+            "registry": "Je opzoeken in het openbare register…",
+            "site": "Elke pagina van {domain} lezen…",
+            "search": "Het web doorzoeken naar {name}…",
+            "linkedinPerson": "Je zoeken op LinkedIn…",
+            "linkedinCompany": "{name} zoeken op LinkedIn…",
+            "googleBusiness": "Je Google-reviews lezen…",
+            "catalog": "Door de shop van {domain} bladeren…",
+            "synthesis": "Alles bij elkaar leggen…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Gevonden"
+            },
+            "audience": {
+                "title": "Aan wie je verkoopt"
+            },
+            "tools": {
+                "title": "Tools die we zagen"
+            },
+            "mail": {
+                "title": "Je inbox",
+                "runsOn": "E-mail draait op <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Waar je te zien bent"
+            },
+            "brand": {
+                "title": "Je merk"
+            },
+            "registry": {
+                "title": "Op papier",
+                "since": "Sinds <b>{year}</b>",
+                "people": "<b>{headcount}</b> mensen"
+            },
+            "person": {
+                "title": "Ben jij dit, {firstName}?"
+            },
+            "linkedin": {
+                "title": "Je LinkedIn-pagina",
+                "followers": "volgers",
+                "team": "in het team"
+            },
+            "reviews": {
+                "title": "Wat klanten zeggen",
+                "count": "<n>{count}</n> Google-reviews"
+            },
+            "products": {
+                "title": "Wat je verkoopt"
+            },
+            "competitors": {
+                "title": "Tegen wie je opneemt"
+            },
+            "customers": {
+                "title": "Wie al koopt"
+            },
+            "brain": {
+                "title": "Company Brain",
+                "pages": "{count, plural, one {# pagina} other {# pagina's}} die je agents lezen voordat ze beginnen",
+                "productsAndCompetitors": "+ {products, plural, one {# product} other {# producten}}, {competitors, plural, one {# concurrent} other {# concurrenten}}",
+                "productsOnly": "+ {products, plural, one {# product} other {# producten}}",
+                "competitorsOnly": "+ {competitors, plural, one {# concurrent} other {# concurrenten}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "\"{name}\" is aangemaakt maar is inactief",
+        "createdInactiveHint": "Je abonnement heeft geen vrije coworker-plek. Activeer hem vanuit het coworker-paneel.",
+        "addFailed": "Kon deze coworker niet toevoegen",
+        "lookFailed": "Kon het uiterlijk van deze coworker niet wijzigen",
+        "duplicateFailed": "Kon deze coworker niet dupliceren",
+        "importFailed": "Kon deze template niet importeren",
+        "importInterrupted": "De import is onderbroken",
+        "importInterruptedHint": "Controleer je machine voordat je opnieuw importeert.",
+        "moveAgentFailed": "Kon deze coworker niet verplaatsen",
+        "moveBoxFailed": "Kon deze Box niet verplaatsen",
+        "deleteBoxFailed": "Kon deze Box niet verwijderen",
+        "checkConnection": "Controleer je verbinding en probeer het opnieuw.",
+        "shareLinkGone": "Deze deellink is niet meer beschikbaar",
+        "prepareBoxFailed": "Kon je Box niet klaarzetten",
+        "startCoworkerFailed": "Kon je coworker niet starten",
+        "placeOutsideBox": "Tik op een vrije plek in een Box",
+        "placeOnTakenSpot": "Deze plek is bezet. Tik op een vrije.",
+        "placeInBox": "Tik op een vrije plek in {box}"
+    }
+}

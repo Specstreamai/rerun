@@ -1,0 +1,415 @@
+{
+    "hub": {
+        "name": "Functies",
+        "metaTitle": "Functies: alles wat een AI-Coworker meebrengt",
+        "headline": "Alles wat een Coworker meebrengt.",
+        "description": "Een Coworker bereikt je tools, werkt op een eigen scherm, draait 24/7 in Europa en vraagt eerst bij alles wat telt. Eén pagina voor elk van de tien.",
+        "count": "{count, plural, one {# functie} other {# functies}}",
+        "pickTitle": "Kies waarvoor je kwam.",
+        "pickLede": "Elke pagina laat het echt werken zien, in het product, niet in een diagram."
+    },
+    "page": {
+        "breadcrumbLabel": "Kruimelpad",
+        "notFound": "Functie niet gevonden",
+        "libraryLabel": "Uit de bibliotheek",
+        "browseTemplates": "Alle templates bekijken",
+        "faqLabel": "FAQ",
+        "faqTitle": "{crumb}, jouw vragen.",
+        "moreLabel": "Meer functies",
+        "moreTitle": "De rest van wat een Coworker meebrengt.",
+        "allFeatures": "Alle functies"
+    },
+    "stage": {
+        "job": "Boekhouder",
+        "shift": "Elke maandag, 07:00"
+    },
+    "items": {
+        "coworkers": {
+            "crumb": "Coworkers",
+            "title": "Neem een AI-Coworker aan, schrijf geen prompt.",
+            "lede": "Geef hem een taak, de apps die hij nodig heeft en een tijdstip. Hij doet het werk in je eigen tools en brengt verslag uit: geen stroomschema om te tekenen, geen prompt om te finetunen.",
+            "metaTitle": "AI-Coworkers: neem een agent aan, bouw geen workflow",
+            "metaDescription": "Een Rerun-Coworker krijgt een taak, je apps en een schema, doet het werk in je eigen tools en brengt verslag uit. Geen stroomschema, geen promptwerk.",
+            "stageCaption": "Twee Coworkers aan het werk in dezelfde Box, die vertellen wat ze net deden.",
+            "points": {
+                "first": {
+                    "title": "Hij heeft een functie, geen trigger",
+                    "body": "Je neemt hem aan voor een rol (boekhouder, salesmedewerker, communitymanager) en hij houdt die rol van run tot run."
+                },
+                "second": {
+                    "title": "Hij onthoudt je bedrijf",
+                    "body": "Elke Coworker heeft een eigen geheugen: wat je verkoopt, hoe je schrijft en wat hij de vorige keer deed."
+                },
+                "third": {
+                    "title": "Hij komt uit zichzelf",
+                    "body": "Elke ochtend, elke maandag of wanneer er iets gebeurt in een van je apps. Je hoeft hem nooit te starten."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Wat is een AI-Coworker?",
+                    "answer": "Een Coworker is een agent die je aanneemt voor een taak, geen workflow die je tekent. Hij heeft een naam, een rol, een eigen geheugen, de apps die hij nodig heeft en een schema. Eenmaal aangenomen doet hij die taak keer op keer, en vertelt hij je elke keer wat hij deed."
+                },
+                "second": {
+                    "question": "Moet ik kunnen programmeren of prompten?",
+                    "answer": "Nee. Je beschrijft de taak in één zin en Rerun maakt er een Coworker van, kiest de apps die hij nodig heeft en stelt zijn schema in. Alles wat hij instelde blijft daarna leesbaar en aanpasbaar."
+                },
+                "third": {
+                    "question": "Hoeveel Coworkers kan ik aannemen?",
+                    "answer": "Zoveel als je workspace nodig heeft. Ze delen dezelfde machine en hetzelfde abonnement, kunnen dezelfde gekoppelde apps gebruiken en kunnen werk aan elkaar doorgeven."
+                }
+            },
+            "templatesTitle": "Drie Coworkers die je vandaag kunt aannemen."
+        },
+        "coworker-manager": {
+            "crumb": "Coworker-manager",
+            "title": "Eén manager voor elke Coworker die je aanneemt.",
+            "lede": "Rerun beheert je workspace: hij kent elke Coworker, neemt aan wie je nog mist en geeft elk verzoek door aan wie het oppakt. Praat met hem via je stem, of laat hem op de automatische piloot draaien als je weg bent.",
+            "metaTitle": "Coworker-manager: stuur je AI-team met je stem of autopilot",
+            "metaDescription": "Rerun beheert je workspace: neemt de Coworkers aan die je nodig hebt, geeft elk verzoek aan de juiste, luistert als je Spatie inhoudt, draait op autopilot.",
+            "stageCaption": "Houd Spatie ingedrukt, zeg wat je nodig hebt: de manager geeft het door aan de Coworker die het oppakt.",
+            "points": {
+                "first": {
+                    "title": "Hij kent je hele team",
+                    "body": "Wie je aannam, wat elk van hen doet en waar ze nu mee bezig zijn. Je vraagt het de manager, niet de Coworker."
+                },
+                "second": {
+                    "title": "Houd Spatie ingedrukt en praat",
+                    "body": "Zeg hardop wat je nodig hebt, waar dan ook in de workspace. Hij schrijft het uit, vindt de juiste Coworker en geeft het door."
+                },
+                "third": {
+                    "title": "Hij houdt het werk gaande als je weg bent",
+                    "body": "Op autopilot beantwoordt hij de vragen van je Coworkers volgens jouw regels, zodat een run afrondt in plaats van op jou te wachten."
+                }
+            },
+            "acts": {
+                "voice": {
+                    "eyebrow": "Sturen met je stem",
+                    "title": "Wat je echt tegen hem kunt zeggen.",
+                    "body": "“Vraag de boekhouder hoe het staat met de factuur van Dupont.” “Zeg de salesmedewerker dat hij geen bureaus meer moet mailen.” “Wat hebben mijn Coworkers dit weekend gedaan?” Je noemt de taak, niet de Coworker: de manager weet wie hem heeft. Heeft niemand hem nog, dan stelt hij voor iemand aan te nemen."
+                },
+                "partner": {
+                    "eyebrow": "Een proactieve partner",
+                    "title": "Hij overziet het hele bedrijf.",
+                    "body": "Een Coworker ziet alleen zijn eigen taak. De manager ziet ze allemaal tegelijk: de run die al drie dagen mislukt, het antwoord dat niemand stuurde, het concept dat je steeds met de hand herschrijft. Hij brengt die bij jou in plaats van te wachten tot je erom vraagt."
+                },
+                "autopilot": {
+                    "eyebrow": "Autopilot",
+                    "title": "Wat hij beslist terwijl jij weg bent.",
+                    "body": "Je schrijft de regels één keer: hoeveel hij mag goedkeuren, wat hij nooit mag versturen, wat te doen als een Coworker twijfelt. Autopilot antwoordt binnen die regels zodat het werk afkomt, en alles wat hij besliste staat in de thread als je terugkomt. Alles daarbuiten wacht nog steeds op jou."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Wat is de Coworker-manager?",
+                    "answer": "Dat is Rerun zelf, de manager van je workspace. Hij kent elke Coworker die je aannam, wat elk doet en waar hij mee bezig is. Je zegt wat je nodig hebt en hij zegt het tegen de juiste Coworker, of neemt er een aan als de taak nog geen eigenaar heeft."
+                },
+                "second": {
+                    "question": "Hoe werkt sturen met je stem?",
+                    "answer": "Houd de spatiebalk ingedrukt, waar dan ook in je workspace, en zeg wat je nodig hebt. Wat je zegt wordt uitgeschreven in de balk van de manager, hij kiest de Coworker die het oppakt en het antwoord komt op dezelfde plek terug."
+                },
+                "third": {
+                    "question": "Wat doet autopilot precies?",
+                    "answer": "Als een Coworker stopt om iets te vragen en jij er niet bent, antwoordt autopilot volgens jouw regels, zodat de run afrondt in plaats van te wachten. Alles wat hij besliste staat in de thread als je terugkomt."
+                }
+            },
+            "templatesTitle": "Geef hem een team om te managen."
+        },
+        "computer-use": {
+            "crumb": "Computergebruik",
+            "title": "Elke Coworker werkt op een eigen scherm.",
+            "lede": "Heeft een app geen API, dan opent je Coworker hem op zijn eigen scherm en klikt erdoorheen zoals een mens dat doet. Je kunt meekijken en de muis terugnemen wanneer je wilt.",
+            "metaTitle": "Computergebruik: een AI-agent die door je apps klikt",
+            "metaDescription": "Je Coworker opent een echte browser op zijn eigen scherm en klikt door portals zonder API. Kijk live mee en neem de muis terug wanneer je wilt.",
+            "stageCaption": "Een echte browser, op het eigen scherm van de Coworker, ingelogd op jouw account.",
+            "points": {
+                "first": {
+                    "title": "Een echt scherm, geen scraper",
+                    "body": "Een volledige desktop in de cloud met een browser erop. Het leveranciersportaal zonder API is bereikbaar zoals elke andere tool."
+                },
+                "second": {
+                    "title": "Kijk live mee",
+                    "body": "Open het scherm terwijl hij werkt en volg elke klik. Neem de muis op elk moment terug en geef hem daarna weer over."
+                },
+                "third": {
+                    "title": "Eén keer inloggen",
+                    "body": "Je logt de eerste keer in op zijn scherm. De sessie blijft op zijn machine, binnen je workspace."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Wat is computergebruik?",
+                    "answer": "Het is een echte desktop, op de machine van je workspace, die een Coworker kan zien en aanklikken. Zo kan hij een app gebruiken die geen API heeft: hij opent de browser, navigeert, vult het formulier in en leest het resultaat, zoals een mens dat doet."
+                },
+                "second": {
+                    "question": "Kan ik zien wat hij doet?",
+                    "answer": "Ja. Open zijn scherm terwijl hij werkt en je ziet elke klik op het moment zelf. Je kunt de muis op elk moment terugnemen, zelf een stap doen en hem daarna verder laten gaan."
+                },
+                "third": {
+                    "question": "Hoe logt hij in op mijn accounts?",
+                    "answer": "Je logt één keer in op zijn scherm, zoals op een nieuwe laptop. De sessie blijft op die machine, binnen je workspace, en de Coworker gebruikt hem bij de volgende run opnieuw."
+                }
+            },
+            "templatesTitle": "Coworkers die gaan waar geen API komt."
+        },
+        "tools": {
+            "crumb": "Tools",
+            "title": "Standaard gekoppeld aan {count, number}+ tools.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify en elke MCP-server die je opgeeft. Klik om te koppelen en je Coworker gebruikt hem bij zijn volgende run. Geen integratieproject, geen extra rekening.",
+            "metaTitle": "{count, number}+ tools en integraties, inbegrepen",
+            "metaDescription": "Je Coworkers bereiken Gmail, Slack, Stripe, HubSpot, Shopify en {count, number}+ andere tools, plus elke MCP-server. Klik om te koppelen, geen extra kosten.",
+            "stageCaption": "De apps die een Coworker kan openen, en de {count, number}+ die hij daarbuiten bereikt.",
+            "points": {
+                "first": {
+                    "title": "Klik om te koppelen",
+                    "body": "Kies de app, log één keer in en elke Coworker in de workspace kan hem gebruiken. Er valt niets uit te rollen."
+                },
+                "second": {
+                    "title": "Elke MCP-server",
+                    "body": "Je eigen interne server, of een van de duizenden die al gehost worden. Wijs je Coworker erop en hij gebruikt de tools ervan."
+                },
+                "third": {
+                    "title": "Inbegrepen, niet afgemeten",
+                    "body": "Een tool koppelen kost niets bovenop het abonnement. Er zijn geen kosten per taak en geen kosten per connector."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Welke {count, number} tools zijn inbegrepen?",
+                    "answer": "Die waar een klein bedrijf echt op draait: e-mail en agenda, Slack, de CRM's, Stripe, de advertentieplatforms, Notion en de cloudopslag, de backoffices van webshops, de databases. Alles daarbuiten is bereikbaar via een gehoste MCP-server, of via het eigen scherm van de Coworker."
+                },
+                "second": {
+                    "question": "Wat als mijn tool niet in de lijst staat?",
+                    "answer": "Er zijn twee manieren. Heeft hij een MCP-server, wijs je Coworker erop en hij gebruikt de tools meteen. Heeft hij helemaal geen API, dan opent de Coworker hem op zijn eigen scherm en klikt hij erdoorheen zoals een mens."
+                },
+                "third": {
+                    "question": "Kosten gekoppelde apps extra?",
+                    "answer": "Nee. Een tool koppelen hoort bij het abonnement, hoeveel je er ook koppelt en hoe vaak je Coworkers ze ook gebruiken."
+                }
+            },
+            "templatesTitle": "Coworkers die in je apps leven."
+        },
+        "human-in-the-loop": {
+            "crumb": "Human in the loop",
+            "title": "Zelfstandig, tot hij een ja nodig heeft.",
+            "lede": "Je Coworker werkt alleen en stopt vóór alles wat ertoe doet: een betaling, een verzending, een verwijdering. Hij vraagt, wacht, en iedereen in het team kan antwoorden.",
+            "metaTitle": "Human in the loop: je AI-agent vraagt het eerst",
+            "metaDescription": "Een Rerun-Coworker werkt zelfstandig en stopt vóór alles wat ertoe doet. Hij vraagt, wacht op een ja, en iedereen in het team kan antwoorden.",
+            "stageCaption": "Een Coworker die midden in een run stopt, iets vraagt en wacht op een antwoord.",
+            "points": {
+                "first": {
+                    "title": "Hij stopt voordat hij iets vastlegt",
+                    "body": "Uitgaven zijn in het product zelf vergrendeld; de rest (wat hij verstuurt, wat hij verwijdert) stel je in zijn instructies in."
+                },
+                "second": {
+                    "title": "Iedereen in het team kan antwoorden",
+                    "body": "De vraag komt op het bord en in je meldingen. Wie er het eerst bij is, maakt de run vrij."
+                },
+                "third": {
+                    "title": "Elke run wordt vastgelegd",
+                    "body": "Wat hij vroeg, wie antwoordde en wat hij daarna deed, blijft in de thread. Niets gebeurt buiten beeld."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Waarvoor stopt een Coworker?",
+                    "answer": "Geld uitgeven is in het product vergrendeld: een Coworker kan niets kopen zonder goedkeuring. Al het andere (een klant e-mailen, records verwijderen, publiceren) stel je in zijn instructies in, dus jij bepaalt hoeveel ruimte hij krijgt."
+                },
+                "second": {
+                    "question": "Wie kan een verzoek goedkeuren?",
+                    "answer": "Iedereen in de workspace. Plekken zijn gratis, dus wie moet beslissen kan ook degene zijn die beslist, in plaats van het door te sturen naar de eigenaar van het account."
+                },
+                "third": {
+                    "question": "Wat gebeurt er als niemand antwoordt?",
+                    "answer": "De run wacht en de vraag blijft op het bord staan. Zet je autopilot aan, dan antwoordt je Chief of Staff volgens de regels die je schreef, zodat de run zonder jou afrondt."
+                }
+            },
+            "templatesTitle": "Coworkers die je kort wilt houden."
+        },
+        "runs-24-7": {
+            "crumb": "Draait 24/7",
+            "title": "Draait 24/7, op servers in Europa.",
+            "lede": "Je workspace krijgt een eigen machine, gehost in Europa. Die slaapt nooit, dus de run van 7 uur gebeurt of je laptop nu open is of niet.",
+            "metaTitle": "AI-agents die 24/7 draaien op servers in Europa",
+            "metaDescription": "Elke Rerun-workspace krijgt een eigen machine in Europa. Je Coworkers draaien volgens schema, 's nachts, in het weekend en op vakantie, je laptop dicht.",
+            "stageCaption": "Dezelfde workspace om 7 uur 's ochtends en om 3 uur 's nachts: de run gebeurt hoe dan ook.",
+            "points": {
+                "first": {
+                    "title": "Je eigen machine",
+                    "body": "Geen gedeelde wachtrij: een machine voor je workspace, waar je Coworkers hun bestanden, sessies en schermen bewaren."
+                },
+                "second": {
+                    "title": "Gehost in Europa",
+                    "body": "De machines staan in Europa, en daar blijft je data terwijl je Coworkers ermee werken."
+                },
+                "third": {
+                    "title": "Volgens schema of bij een gebeurtenis",
+                    "body": "Elke ochtend, elke maandag of zodra er iets binnenkomt in een van je apps. Niemand hoeft op start te drukken."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Moet mijn computer aan blijven?",
+                    "answer": "Nee. Je Coworkers draaien op een machine in de cloud, niet op je laptop. Klap hem dicht, vlieg ergens heen, en de run van maandagochtend gebeurt toch."
+                },
+                "second": {
+                    "question": "Waar staan de servers?",
+                    "answer": "In de Europese Unie: Duitsland, Finland en Frankrijk. Je workspace heeft daar een eigen machine, en daar werken je Coworkers en bewaren ze wat ze tussen runs nodig hebben."
+                },
+                "third": {
+                    "question": "Kan een Coworker op iets reageren in plaats van op zijn tijdstip te wachten?",
+                    "answer": "Ja. Een Coworker kan volgens schema draaien, en hij kan ook starten als er iets gebeurt in een van je gekoppelde apps: een nieuwe e-mail, een nieuwe bestelling, een nieuwe rij."
+                }
+            },
+            "templatesTitle": "Coworkers die werken terwijl jij slaapt."
+        },
+        "second-brain": {
+            "crumb": "Tweede brein",
+            "title": "Een tweede brein voor je bedrijf.",
+            "lede": "Je Coworkers lezen dezelfde pagina's: wat je verkoopt, aan wie en hoe je schrijft. Ze houden die pagina's bij, en elke run begint ermee.",
+            "metaTitle": "Een tweede brein dat je AI-Coworkers bij elke run lezen",
+            "metaDescription": "Je aanbod, je markt, je toon en je regels, één keer vastgelegd in pagina's die elke Coworker leest. Ze houden ze bij: nooit meer context plakken.",
+            "stageCaption": "De pagina's die je Coworkers lezen, en de bronnen waaruit ze ze bijhouden.",
+            "points": {
+                "first": {
+                    "title": "Pagina's, geen prompts",
+                    "body": "Je aanbod, je klanten, je tone of voice en je regels, één keer geschreven en gelezen door elke Coworker."
+                },
+                "second": {
+                    "title": "Het houdt zichzelf bij",
+                    "body": "Coworkers schrijven terug wat ze tijdens een run leren, dus het brein is nooit de versie die je in maand één schreef."
+                },
+                "third": {
+                    "title": "Gedeeld door het hele team",
+                    "body": "Neem een nieuwe Coworker aan en hij kent het bedrijf al. Je collega's lezen en corrigeren dezelfde pagina's."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Wat staat er in het tweede brein?",
+                    "answer": "Wat je een nieuwe collega in zijn eerste week zou vertellen: wat je verkoopt en voor welke prijs, wie het koopt, wie je concurrenten zijn, hoe je schrijft en welke regels je nooit breekt. Het staat in pagina's, niet in een prompt die je plakt."
+                },
+                "second": {
+                    "question": "Moet ik het met de hand bijhouden?",
+                    "answer": "Nee. Je Coworkers schrijven terug wat ze tijdens een run vinden (de nieuwe prijs van een concurrent, een vraag die klanten steeds stellen), zodat de pagina's het bedrijf volgen in plaats van te verouderen."
+                },
+                "third": {
+                    "question": "Heeft elke Coworker ook een eigen geheugen?",
+                    "answer": "Ja. Het brein is wat de hele workspace deelt; daarbovenop heeft elke Coworker een eigen geheugen van zijn taak en van wat hij de vorige keer deed."
+                }
+            },
+            "templatesTitle": "Coworkers die moeten klinken zoals jij."
+        },
+        "workspaces": {
+            "crumb": "Workspaces",
+            "title": "Eén account, een workspace per bedrijf.",
+            "lede": "Een klant, een merk, een zijproject: elk krijgt een eigen workspace, eigen Coworkers, eigen gekoppelde apps en een eigen brein. Wissel via het label in de hoek.",
+            "metaTitle": "Workspaces: houd elk bedrijf, elke klant of elk merk apart",
+            "metaDescription": "Eén Rerun-account heeft zoveel workspaces als je nodig hebt: elk met eigen Coworkers, eigen apps en een eigen brein. Er gaat niets tussen ze over.",
+            "stageCaption": "De wisselaar: elk bedrijf op één account, zonder dat ze door elkaar lopen.",
+            "points": {
+                "first": {
+                    "title": "Er loopt niets door elkaar",
+                    "body": "Aparte Coworkers, aparte apps, een apart brein. De inbox van een klant ligt nooit één autocomplete van die van een ander."
+                },
+                "second": {
+                    "title": "Afdelingen binnen elke workspace",
+                    "body": "Marketing, Financiën, Administratie: groepeer je Coworkers in Boxes, zodat een workspace leesbaar blijft als hij groeit."
+                },
+                "third": {
+                    "title": "Eén wisselaar, één login",
+                    "body": "Wissel van workspace via het label in de hoek. Hetzelfde account, hetzelfde wachtwoord, een ander bedrijf."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Wanneer gebruik ik meerdere workspaces?",
+                    "answer": "Als de bedrijven niets te delen hebben: een bureau met één per klant, een oprichter met een bedrijf en een zijproject, een groep met één per merk. Gaat het om hetzelfde bedrijf met meerdere teams, gebruik dan Boxes binnen één workspace."
+                },
+                "second": {
+                    "question": "Heeft elke workspace eigen apps nodig?",
+                    "answer": "Ja, en daar gaat het om: elke workspace koppelt zijn eigen Gmail, zijn eigen Stripe, zijn eigen CRM. Een Coworker kan alleen de apps bereiken van de workspace waarin hij leeft."
+                },
+                "third": {
+                    "question": "Kan mijn team in meerdere workspaces zitten?",
+                    "answer": "Ja. Mensen worden per workspace uitgenodigd, dus een collega kan in twee ervan zitten en een klant in maar één."
+                }
+            },
+            "templatesTitle": "Eén workspace, één bedrijfsactiviteit."
+        },
+        "invite-your-team": {
+            "crumb": "Je hele team",
+            "title": "Nodig je hele team uit, zonder extra kosten.",
+            "lede": "Plekken zijn gratis. Iedereen ziet hetzelfde bord, praat met dezelfde Coworkers en kan antwoorden als een van hen om een ja vraagt.",
+            "metaTitle": "Nodig je hele team uit: gratis plekken in elk abonnement",
+            "metaDescription": "Rerun rekent niet per plek. Nodig iedereen uit, werk op hetzelfde bord, praat met dezelfde Coworkers en laat wie er is een run goedkeuren.",
+            "stageCaption": "Hetzelfde bord, dezelfde Coworkers, meerdere mensen tegelijk.",
+            "points": {
+                "first": {
+                    "title": "Gratis plekken, geen prijs per gebruiker",
+                    "body": "Het abonnement dekt de workspace, niet het aantal mensen. Een collega toevoegen verandert de rekening niet."
+                },
+                "second": {
+                    "title": "Eén gedeeld bord",
+                    "body": "Je ziet elkaars cursors, de Coworkers aan het werk en wat ze net afrondden, live."
+                },
+                "third": {
+                    "title": "Iedereen kan een run vrijmaken",
+                    "body": "Als een Coworker om een ja vraagt, antwoordt wie er is. Niets wacht op de login van één persoon."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Wat kost een extra plek?",
+                    "answer": "Niets. Het abonnement is per workspace, niet per persoon, dus je kunt het hele team uitnodigen, ook de mensen die maar één keer per week een vraag beantwoorden."
+                },
+                "second": {
+                    "question": "Ziet iedereen alles?",
+                    "answer": "Binnen een workspace wel: hetzelfde bord, dezelfde Coworkers, dezelfde threads. Moet iets apart blijven, zet het dan in een eigen workspace en nodig alleen uit wie het nodig heeft."
+                },
+                "third": {
+                    "question": "Kan een collega praten met een Coworker die ik aannam?",
+                    "answer": "Ja. Een Coworker hoort bij de workspace, niet bij degene die hem aannam. Iedereen kan hem werk geven, lezen wat hij deed en zijn vragen beantwoorden."
+                }
+            },
+            "templatesTitle": "Coworkers waar het hele team op leunt."
+        },
+        "coworkers-work-together": {
+            "crumb": "Samenwerken",
+            "title": "Je Coworkers geven werk aan elkaar door.",
+            "lede": "Eén zoekt de leads, de volgende schrijft ze aan, een derde zet ze in je CRM. Niemand kopieert iets tussen hen, en je leest de hele keten op één plek.",
+            "metaTitle": "AI-Coworkers die werk aan elkaar doorgeven",
+            "metaDescription": "Eén Coworker zoekt de leads, de volgende schrijft ze aan, een derde zet ze in je CRM. Ze geven werk direct door en laten één leesbare thread achter.",
+            "stageCaption": "Drie Coworkers die dezelfde taak aan elkaar doorgeven.",
+            "points": {
+                "first": {
+                    "title": "Ze geven het werk door",
+                    "body": "Een Coworker die zijn deel af heeft, zegt het tegen de volgende, met wat hij vond. Jij bent niet de koerier."
+                },
+                "second": {
+                    "title": "Dezelfde apps, hetzelfde brein",
+                    "body": "Ze delen de gekoppelde tools van de workspace en het tweede brein, dus niets hoeft twee keer uitgelegd te worden."
+                },
+                "third": {
+                    "title": "Eén thread om te lezen",
+                    "body": "De keten verschijnt op het bord terwijl hij loopt: wie wat deed, in welke volgorde en wat eruit kwam."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Hoe geven Coworkers werk aan elkaar door?",
+                    "answer": "Een Coworker kan een andere een bericht sturen zoals jij dat zou doen, met wat hij vond. De keten speelt zich af op het bord, en je kunt hem volgen zonder drie threads te openen."
+                },
+                "second": {
+                    "question": "Moet ik de keten zelf opzetten?",
+                    "answer": "Nee. Je zegt waar elk van hen verantwoordelijk voor is; je Chief of Staff weet wie wat oppakt en stuurt het tussen hen door. Je kunt ook de volgende Coworker in de instructies van een Coworker noemen als de volgorde ertoe doet."
+                },
+                "third": {
+                    "question": "Is dit hetzelfde als een multi-agent-workflow?",
+                    "answer": "Het lost hetzelfde probleem op zonder het diagram. Er is geen canvas met nodes om te onderhouden: je neemt mensen aan voor taken, en het werk gaat tussen hen heen en weer zoals in een team."
+                }
+            },
+            "templatesTitle": "Opstellingen waarin meerdere Coworkers de taak delen."
+        }
+    }
+}

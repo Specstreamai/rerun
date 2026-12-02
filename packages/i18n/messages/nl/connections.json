@@ -1,0 +1,412 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "Inbegrepen",
+            "plan": "Abonnement",
+            "key": "API-sleutel"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude Pro of Max",
+                "hint": "Log in met je Claude-account"
+            },
+            "codex": {
+                "title": "ChatGPT Plus of Pro",
+                "hint": "Log in met je ChatGPT-account"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Claude-modellen, per token gefactureerd"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "GPT-modellen, per token gefactureerd"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Gemini-modellen, per token gefactureerd"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "Elk model achter één sleutel"
+            },
+            "opencode": {
+                "title": "OpenCode Go of Console",
+                "hint": "Plak je OpenCode-sleutel"
+            },
+            "custom": {
+                "title": "Eigen endpoint",
+                "hint": "Ollama, LM Studio, vLLM of elke OpenAI-compatibele server"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "Log in met je xAI-account"
+            }
+        },
+        "summary": "{kind} · {count, plural, one {# model} other {# modellen}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "{brand}-tegoed is gepauzeerd",
+        "creditNotIncluded": "Niet inbegrepen in je abonnement",
+        "creditUsed": "{percent}% van het tegoed van deze maand verbruikt",
+        "creditUsedUpOn": "Maandtegoed op, terug op {date}",
+        "creditUsedUpNextMonth": "Maandtegoed op, volgende maand terug",
+        "creditBackOn": "op {date}",
+        "creditBackNextMonth": "volgende maand",
+        "windows": {
+            "session": "Sessie",
+            "fiveHour": "5 uur",
+            "weekly": "Wekelijks",
+            "monthly": "Maandelijks",
+            "modelWeekly": "{label} wekelijks",
+            "modelWeeklyUnnamed": "Model wekelijks",
+            "monthlyCredit": "Maandtegoed",
+            "credit": "Credits"
+        },
+        "windowResets": "reset {when}",
+        "tiers": {
+            "fast": "Snel en goedkoop",
+            "smart": "De slimste"
+        },
+        "opencodePlan": {
+            "go": "Inbegrepen in Go",
+            "console": "Console-credits",
+            "free": "Gratis"
+        },
+        "unavailable": {
+            "opencodeRetired": "Niet meer aangeboden door OpenCode",
+            "codexOutdated": "Codex CLI verouderd op deze box",
+            "notInChatgptPlan": "Niet in je ChatGPT-abonnement",
+            "notInGrokPlan": "Niet in je Grok-abonnement"
+        },
+        "pricePerMillion": "{input} in · {output} uit /M",
+        "guide": {
+            "anthropic": {
+                "title": "Zo krijg je je Anthropic-sleutel",
+                "step1": "Open de [Anthropic Console](https://console.anthropic.com/settings/keys) en log in.",
+                "step2": "Klik op **Create Key** en geef hem een naam, bijvoorbeeld \"{brand}\".",
+                "step3": "Kopieer de sleutel (hij begint met `sk-ant-`) en plak hem hierboven. Hij wordt maar één keer getoond."
+            },
+            "openai": {
+                "title": "Zo krijg je je OpenAI-sleutel",
+                "step1": "Open [OpenAI API keys](https://platform.openai.com/api-keys) en log in.",
+                "step2": "Klik op **Create new secret key** en geef hem een naam, bijvoorbeeld \"{brand}\".",
+                "step3": "Kopieer de sleutel (hij begint met `sk-`) en plak hem hierboven. Hij wordt maar één keer getoond."
+            },
+            "google": {
+                "title": "Zo krijg je je Google-sleutel",
+                "step1": "Open [Google AI Studio](https://aistudio.google.com/apikey) en log in met je Google-account.",
+                "step2": "Klik op **Create API key** en kies een Google Cloud-project.",
+                "step3": "Kopieer de sleutel en plak hem hierboven."
+            },
+            "openrouter": {
+                "title": "Zo krijg je je OpenRouter-sleutel",
+                "step1": "Open [OpenRouter keys](https://openrouter.ai/keys) en log in.",
+                "step2": "Klik op **Create API Key** en voeg credits toe als je saldo leeg is.",
+                "step3": "Kopieer de sleutel (hij begint met `sk-or-`) en plak hem hierboven. Hij wordt maar één keer getoond."
+            },
+            "opencode": {
+                "title": "Zo krijg je je OpenCode-sleutel",
+                "step1": "Open [OpenCode](https://opencode.ai/auth) en log in.",
+                "step2": "Neem een abonnement op **OpenCode Go**, of voeg credits toe om de Console-modellen te gebruiken.",
+                "step3": "Maak een API-sleutel aan, kopieer hem (hij begint met `oc_sk_`) en plak hem hierboven."
+            }
+        },
+        "creditManagedUsed": "{percent}% van het tegoed verbruikt",
+        "creditManagedUsedUp": "Tegoed op",
+        "creditBackManaged": "zodra er nieuw tegoed bij komt"
+    },
+    "noPlan": {
+        "trialText": "Start je gratis proefperiode om je eigen Claude- of ChatGPT-abonnement of API-sleutel te koppelen.",
+        "subscribeText": "Neem een abonnement om je eigen Claude- of ChatGPT-abonnement of API-sleutel te koppelen.",
+        "startTrial": "Gratis proberen",
+        "subscribe": "Abonneren"
+    },
+    "baseUrl": {
+        "label": "Eigen basis-URL",
+        "helper": "Stuur verzoeken naar je eigen OpenRouter-compatibele router",
+        "inputLabel": "OpenRouter-basis-URL"
+    },
+    "planLimits": {
+        "title": "Gebruik van abonnement",
+        "empty": "Het gebruik verschijnt hier na de volgende run op dit abonnement.",
+        "updatedJustNow": "Zojuist bijgewerkt",
+        "updatedAgo": "{age} geleden bijgewerkt",
+        "used": "{percent} verbruikt",
+        "usedWithReset": "{percent} verbruikt, {reset}"
+    },
+    "meter": {
+        "planLimit": "{name}-limiet verbruikt",
+        "monthlyCredits": "Maandtegoed verbruikt"
+    },
+    "providerPicker": {
+        "added": "Toegevoegd"
+    },
+    "status": {
+        "paused": "Gepauzeerd",
+        "notIncluded": "Niet inbegrepen",
+        "creditsUsedUp": "Tegoed op",
+        "signInAgain": "Opnieuw inloggen",
+        "keyRejected": "Sleutel geweigerd",
+        "keyMissing": "Sleutel ontbreekt",
+        "ready": "Klaar"
+    },
+    "subtitle": {
+        "included": "Inbegrepen in je abonnement",
+        "notIncluded": "Niet inbegrepen in je abonnement",
+        "apiKey": "{provider} API-sleutel"
+    },
+    "key": {
+        "label": "API-sleutel",
+        "placeholder": "Plak je sleutel"
+    },
+    "name": {
+        "label": "Naam",
+        "helper": "Zichtbaar in de modelkiezer van elke coworker"
+    },
+    "becomesDefault": "Dit wordt de standaard van de workspace: elke coworker zonder eigen model draait hierop.",
+    "connecting": "Verbinden…",
+    "errors": {
+        "nameRequired": "Geef deze verbinding een naam",
+        "createFailed": "Kon de verbinding niet aanmaken",
+        "renameFailed": "Kon de verbinding niet hernoemen",
+        "saveFailed": "Opslaan mislukt",
+        "startFailed": "Kon de verbinding niet starten",
+        "saveTokenFailed": "Kon het token niet opslaan",
+        "saveConnectionFailed": "Kon de verbinding niet opslaan",
+        "codeExpired": "De code is verlopen, begin opnieuw",
+        "deleteFailed": "Kon de verbinding niet verwijderen",
+        "defaultFailed": "Kon het standaardmodel niet wijzigen",
+        "backupsFailed": "Kon de reservemodellen niet opslaan"
+    },
+    "addProvider": {
+        "addKey": "Sleutel toevoegen"
+    },
+    "remove": {
+        "button": "{name} verwijderen",
+        "confirmTitle": "{name} verwijderen?",
+        "confirm": "Verwijderen",
+        "removed": "{name} verwijderd",
+        "checking": "Nagaan wat er nog op draait…",
+        "fallBack": {
+            "agents": "{agents} vallen terug op het standaardmodel van de workspace.",
+            "automations": "{count, plural, one {# automatisering valt} other {# automatiseringen vallen}} terug op het standaardmodel van de workspace.",
+            "both": "{agents} en {count, plural, one {# automatisering} other {# automatiseringen}} vallen terug op het standaardmodel van de workspace."
+        },
+        "holdsDefault": "Hierop staat het standaardmodel van de workspace, dat wordt gewist: elke coworker die er geen koos, valt terug op {brand}.",
+        "nothingRuns": "De inloggegevens worden van de Box verwijderd. Er draait niets op.",
+        "released": {
+            "agents": "{agents} draaien nu op het standaardmodel van de workspace.",
+            "automations": "{count, plural, one {# automatisering draait} other {# automatiseringen draaien}} nu op het standaardmodel van de workspace.",
+            "both": "{agents} en {count, plural, one {# automatisering} other {# automatiseringen}} draaien nu op het standaardmodel van de workspace."
+        },
+        "defaultCleared": "De standaard van de workspace is gewist."
+    },
+    "customModels": {
+        "remove": "Verwijderen",
+        "add": "Toevoegen",
+        "addCustom": "Eigen model toevoegen",
+        "openrouterHint": "Voeg een willekeurig OpenRouter-model-id toe (bijv. <mono>x-ai/grok-4</mono>).",
+        "serverHint": "Voeg een model toe dat de server aanbiedt maar niet vermeldt (bijv. <mono>llama3.3:70b</mono>).",
+        "idPlaceholder": "model-id"
+    },
+    "models": {
+        "title": "Modellen",
+        "defaultModel": "Standaardmodel",
+        "turnOff": "{model} uitzetten",
+        "turnOn": "{model} aanzetten",
+        "lockDefault": "Dit is het standaardmodel. Kies eerst een andere standaard.",
+        "lockLast": "Coworkers hebben minstens één model van deze bron nodig.",
+        "lockCustom": "Eigen model. Verwijder het hieronder.",
+        "available": "Je coworkers kunnen gebruiken",
+        "count": "{on} van {total}",
+        "availableEmpty": "Sleep een model hierheen zodat coworkers het kunnen gebruiken.",
+        "hidden": "Uitgezet",
+        "hiddenEmpty": "Sleep een model hierheen om het bij coworkers weg te houden."
+    },
+    "opencode": {
+        "goTitle": "Inbegrepen in OpenCode Go",
+        "goHint": "Betaald via je Go-abonnement. De gratis modellen staan uit tot je ze aanzet.",
+        "consoleTitle": "Console, betaald met je credits",
+        "consoleHint": "Per token gefactureerd, uit tot je er een aanzet.",
+        "included": "Inbegrepen",
+        "credits": "Credits",
+        "free": "Gratis",
+        "new": "Nieuw",
+        "noVision": "Geen beeld",
+        "search": "Modellen zoeken",
+        "emptySection": "OpenCode vermeldt hier nu geen model.",
+        "noMatch": "Geen model gevonden voor “{query}”."
+    },
+    "detail": {
+        "readOnly": "{reason}.",
+        "keyReplaced": "Sleutel vervangen",
+        "signedInAgain": "Opnieuw ingelogd",
+        "creditsTitle": "Tegoed van deze maand",
+        "topUp": "Opwaarderen",
+        "creditsUsedUpOn": "Coworkers die op {brand} draaien, zijn gepauzeerd tot het tegoed terug is op {date}. Waardeer op of kies een ander standaardmodel om ze door te laten werken.",
+        "creditsUsedUpNextMonth": "Coworkers die op {brand} draaien, zijn gepauzeerd tot het tegoed volgende maand terug is. Waardeer op of kies een ander standaardmodel om ze door te laten werken.",
+        "creditsIncluded": "Inbegrepen in je {brand}-abonnement. Geen sleutel, niets in te stellen.",
+        "creditsNotIncluded": "Je abonnement bevat geen {brand}-tegoed. Voeg een abonnement of API-sleutel toe en kies die als standaard om je coworkers aan het werk te houden, of waardeer {brand}-tegoed op.",
+        "signInRejected": "Deze login is geweigerd. Coworkers die hem gebruiken, staan stil tot je opnieuw inlogt.",
+        "signInExpired": "Deze login is verlopen. Coworkers die hem gebruiken, staan stil tot je opnieuw inlogt.",
+        "reconnected": "Je coworkers gaan weer aan de slag",
+        "keyRejected": "Deze sleutel is geweigerd. Coworkers die hem gebruiken, staan stil tot je een nieuwe plakt.",
+        "keyMissing": "Geen sleutel opgeslagen. Coworkers die hem gebruiken, staan stil tot je er een plakt."
+    },
+    "panel": {
+        "adminOnly": "Alleen een beheerder kan de AI-providers wijzigen",
+        "groups": {
+            "default": "Standaardmodel",
+            "backups": "Reservemodellen",
+            "included": "Inbegrepen",
+            "plans": "Je abonnementen",
+            "keys": "Je API-sleutels",
+            "noPlan": "Je abonnementen en API-sleutels"
+        },
+        "pitch": {
+            "plans": "Gebruik je al {tools}? Je coworkers kunnen op je abonnement draaien.",
+            "keysWithCustom": "Betaal je provider direct, per token, of draai je eigen model.",
+            "keys": "Betaal je provider direct, per token."
+        },
+        "default": {
+            "via": "Via {source}. Coworkers zonder eigen model draaien hierop.",
+            "pausedPick": "Het {brand}-tegoed is gepauzeerd, dus coworkers zonder eigen model zijn ook gepauzeerd. Kies een ander model om ze door te laten werken.",
+            "pausedAdd": "Het {brand}-tegoed is gepauzeerd, dus coworkers zonder eigen model zijn ook gepauzeerd. Voeg een abonnement of API-sleutel toe om ze door te laten werken.",
+            "notIncludedPick": "Je abonnement bevat geen {brand}-tegoed, dus coworkers zonder eigen model kunnen niet draaien. Kies een ander model om ze door te laten werken.",
+            "notIncludedAdd": "Je abonnement bevat geen {brand}-tegoed, dus coworkers zonder eigen model kunnen niet draaien. Voeg een abonnement of API-sleutel toe om ze door te laten werken.",
+            "usedUpOnPick": "Het {brand}-tegoed is op tot het terug is op {date}, dus coworkers zonder eigen model zijn gepauzeerd. Kies een ander model om ze door te laten werken.",
+            "usedUpOnAdd": "Het {brand}-tegoed is op tot het terug is op {date}, dus coworkers zonder eigen model zijn gepauzeerd. Voeg een abonnement of API-sleutel toe om ze door te laten werken.",
+            "usedUpNextMonthPick": "Het {brand}-tegoed is op tot het volgende maand terug is, dus coworkers zonder eigen model zijn gepauzeerd. Kies een ander model om ze door te laten werken.",
+            "usedUpNextMonthAdd": "Het {brand}-tegoed is op tot het volgende maand terug is, dus coworkers zonder eigen model zijn gepauzeerd. Voeg een abonnement of API-sleutel toe om ze door te laten werken.",
+            "stopped": "Coworkers zonder eigen model staan stil. Herstel {source} of kies een ander model.",
+            "noOtherModel": "Er is geen ander model klaar. Voeg eerst een abonnement of API-sleutel toe.",
+            "change": "Wijzigen"
+        },
+        "backups": {
+            "add": "Reservemodel toevoegen",
+            "rank": "{rank, selectordinal, other {#e}} · via {source}",
+            "rankNotReady": "{rank, selectordinal, other {#e}} · {source} is niet klaar, overgeslagen",
+            "moveUp": "{model} omhoog",
+            "moveDown": "{model} omlaag",
+            "remove": "{model} verwijderen",
+            "full": "Tot {max} reservemodellen",
+            "noneLeft": "Er is geen ander model klaar. Voeg eerst een abonnement of API-sleutel toe.",
+            "credit": {
+                "title": "{brand}-tegoed als laatste redmiddel",
+                "description": "Alleen als elk abonnement op is"
+            }
+        },
+        "addSubscription": "Abonnement toevoegen",
+        "addApiKey": "API-sleutel toevoegen"
+    },
+    "chatgpt": {
+        "allowStep": "Inloggen met code toestaan in ChatGPT",
+        "openSettings": "ChatGPT-instellingen openen",
+        "alreadyOn": "Het staat al aan",
+        "codeStep": "Vul de code in bij OpenAI",
+        "remarks": {
+            "connected": "Helemaal klaar!",
+            "starting": "Code ophalen",
+            "expired": "Die code is verlopen.",
+            "stuck": "Nog steeds niets van OpenAI.",
+            "waiting": "Wachten op OpenAI",
+            "grabCode": "Haal nu een code op.",
+            "turnOn": "Zet dit één keer aan."
+        },
+        "setting": {
+            "path": "Waar de instelling in ChatGPT staat",
+            "settings": "Instellingen",
+            "security": "Beveiliging",
+            "deviceCode": "Apparaatcode-autorisatie inschakelen voor Codex"
+        },
+        "adminSwitches": "Je ChatGPT-beheerder zet het aan voor de hele workspace. <copy></copy>",
+        "plusOrPro": "Ik heb Plus of Pro",
+        "businessQuestion": "Op ChatGPT Business of Enterprise?",
+        "copyCode": "Code kopiëren",
+        "enterCode": "Vul hem in op <link>de pagina van OpenAI</link> en keur goed. Dit venster pikt het vanzelf op.",
+        "opening": "OpenAI opent in een nieuw tabblad",
+        "gettingCode": "Code ophalen…",
+        "newCode": "Nieuwe code ophalen",
+        "getCode": "Code ophalen",
+        "stuck": {
+            "expiredAdmin": "De code is verlopen. Je beheerder heeft inloggen met code waarschijnlijk nog niet toegestaan. <copy></copy>",
+            "errorAdmin": "Foutmelding op de pagina van OpenAI? Je beheerder heeft inloggen met code waarschijnlijk nog niet toegestaan. <copy></copy>",
+            "expiredSelf": "De code is verlopen. Inloggen met code staat waarschijnlijk nog uit: zet het aan in <link>Instellingen → Beveiliging</link> en haal daarna een nieuwe code op.",
+            "errorSelf": "Foutmelding op de pagina van OpenAI? Inloggen met code staat waarschijnlijk nog uit: zet het aan in <link>Instellingen → Beveiliging</link> en vul de code daarna opnieuw in."
+        },
+        "copied": "Gekopieerd",
+        "copyMessage": "Kopieer een bericht voor hen",
+        "adminMessage": "Hoi! Kun je \"Apparaatcode-autorisatie voor Codex\" aanzetten in de instellingen van onze ChatGPT-workspace? Ik heb het nodig om mijn ChatGPT-abonnement aan {brand} te koppelen."
+    },
+    "claude": {
+        "remarks": {
+            "idle": "Ik wacht hier.",
+            "waiting": "Plak wat Claude je gaf.",
+            "checking": "Controleren…",
+            "connected": "Helemaal klaar!"
+        },
+        "approveStep": "Keur {brand} goed bij Claude",
+        "opening": "Claude opent in een nieuw tabblad",
+        "openAgain": "Claude opnieuw openen",
+        "open": "Claude openen",
+        "pasteStep": "Plak de code",
+        "checkingCode": "Code controleren…",
+        "codeAccepted": "Code geaccepteerd",
+        "codePlaceholder": "Code van Claude",
+        "paste": "Plakken",
+        "pasteHint": "Plak hem in het veld met ⌘V of Ctrl+V."
+    },
+    "nameStep": {
+        "title": "Geef een naam",
+        "remark": "Nog één ding: een naam.",
+        "fieldLabel": "Naam van de verbinding",
+        "saving": "Opslaan…",
+        "done": "Klaar",
+        "helper": "Zichtbaar in de modelkiezer van elke coworker."
+    },
+    "letsGo": "Aan de slag",
+    "custom": {
+        "server": "Server",
+        "other": "Anders",
+        "baseUrl": "Basis-URL",
+        "checkingAddress": "Server op dit adres controleren…",
+        "keyOptionalPlaceholder": "Geen voor een lokale server",
+        "modelId": "Model-id",
+        "connect": "Verbinden",
+        "endpoint": "Endpoint",
+        "contextWindow": "Contextvenster",
+        "contextWindowHelper": "In tokens, voor modellen waarvan de server de grootte niet zelf opgeeft",
+        "vision": "Modellen zien afbeeldingen",
+        "visionHelper": "Nodig voor screenshots en de computer",
+        "probe": {
+            "unreachableCloud": "Kon {host} niet bereiken. Het moet een openbaar adres zijn dat antwoordt.",
+            "unreachableLocal": "Kon {host} niet bereiken. Controleer of de server draait en bereikbaar is vanaf de engine.",
+            "unauthorized": "De server weigerde deze sleutel. Controleer of hij volledig is gekopieerd.",
+            "forbiddenNoKey": "De server weigerde het verzoek zonder sleutel ({status}). Achter een tunnel heeft Ollama --http-host-header localhost:11434 op de tunnel nodig, of plak de sleutel die de server verwacht.",
+            "notListed": "Deze server vermeldt zijn modellen niet. Typ het id van het model dat moet draaien.",
+            "refused": "De server weigerde {model}: {detail}",
+            "refusedPlain": "De server weigerde {model}.",
+            "refusedUnnamedDetail": "De server weigerde dit model: {detail}",
+            "refusedUnnamed": "De server weigerde dit model."
+        }
+    },
+    "grok": {
+        "codeStep": "Haal een code op bij xAI",
+        "approveStep": "Keur hem goed bij xAI",
+        "getCode": "Code ophalen",
+        "gettingCode": "Code ophalen…",
+        "newCode": "Nieuwe code ophalen",
+        "copyCode": "Code kopiëren",
+        "enterCode": "Vul hem in op <link>de pagina van xAI</link> en keur goed. Dit venster pikt het vanzelf op.",
+        "opening": "xAI opent in een nieuw tabblad",
+        "plans": "Werkt met een Grok-abonnement dat Grok Build bevat, zoals SuperGrok.",
+        "remarks": {
+            "connected": "Helemaal klaar!",
+            "starting": "Code ophalen",
+            "waiting": "Wachten op xAI",
+            "expired": "Die code is verlopen.",
+            "retry": "Nog een poging.",
+            "grabCode": "Haal eerst een code op."
+        }
+    }
+}

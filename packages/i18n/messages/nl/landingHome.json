@@ -1,0 +1,734 @@
+{
+    "hero": {
+        "title": {
+            "lead": "Dit zijn <keep>AI-<chip>Coworkers</chip></keep>",
+            "tail": "Beter dan mensen."
+        },
+        "subtitle": "Chatbots vertellen je wat je moet doen. AI-Coworkers doen het werk. Koppel het LLM waar je al voor betaalt aan Rerun en geef ze werk.",
+        "cta": "Probeer 5 dagen voor {price}",
+        "productHuntAlt": "Steun Rerun op Product Hunt",
+        "trust": "{count, number}+ gebruikers vertrouwen Rerun voor hun bedrijf",
+        "pillLeads": {
+            "jobs": "Je nieuwe",
+            "tasks": "Laat een Coworker",
+            "sectors": "Rerun voor"
+        },
+        "tiles": {
+            "tour-research": {
+                "job": "B2B-salesmedewerker",
+                "pill": "Salesmedewerker",
+                "task": "Nieuwe klanten vinden"
+            },
+            "tour-social": {
+                "job": "Community manager",
+                "pill": "Community manager",
+                "task": "Op social media posten"
+            },
+            "tour-docs": {
+                "job": "Klantenservice",
+                "pill": "Supportmedewerker",
+                "task": "Je e-mails beantwoorden"
+            },
+            "tour-invoices": {
+                "job": "Directieassistent",
+                "pill": "Directieassistent",
+                "task": "De administratie doen"
+            },
+            "tour-watch": {
+                "job": "Marktanalist",
+                "pill": "Marktanalist",
+                "task": "Concurrenten volgen"
+            },
+            "tour-writer": {
+                "job": "Contentmarketeer"
+            },
+            "tour-desk": {
+                "job": "Omzetanalist"
+            }
+        },
+        "boxes": {
+            "tour-marketing": "Marketing",
+            "tour-sales": "Sales",
+            "tour-ops": "Administratie"
+        },
+        "handoffs": {
+            "handoff-marketing-sales": "De post van gisteren leverde 14 aanvragen op. Vier lieten een werkmail achter.",
+            "handoff-marketing-ops": "De case study van Acme gaat donderdag live. Is hun factuur al binnen?"
+        },
+        "sources": {
+            "lead": "Werkt met het abonnement waar je al voor betaalt",
+            "router": "of elk ander model, via<router></router>"
+        },
+        "tools": {
+            "title": "<chip>Coworkers</chip> werken met je tools.",
+            "count": "{count, number}+ integraties"
+        },
+        "screen": {
+            "hint": {
+                "tap": "Tik op een coworker om hem te zien werken",
+                "click": "Klik op een coworker om hem aan het werk te zien, of vraag het je Chief of Staff"
+            },
+            "inboxSettings": "Voorkeuren: beschikbaar in je eigen workspace",
+            "useCases": {
+                "find-leads": {
+                    "label": "Leads vinden",
+                    "ask": "Zoek SaaS-bedrijven in Frankrijk die net salesmensen zijn gaan werven.",
+                    "request": "Er blijven 26 bedrijven over na het schrappen van de bedrijven die al in HubSpot staan. Hoe moet ik ze rangschikken?"
+                },
+                "post-on-social": {
+                    "label": "Op social posten",
+                    "ask": "Maak van de blogpost van deze week posts voor X en Instagram.",
+                    "request": "Twee hooks voor de thread. Welke klinkt als jij?"
+                },
+                "reply-to-customers": {
+                    "label": "Klanten antwoorden",
+                    "ask": "Loop elke ochtend de supportinbox door en schrijf concepten waar je kunt.",
+                    "request": "De 31 conceptantwoorden versturen"
+                },
+                "handle-admin": {
+                    "label": "Administratie doen",
+                    "ask": "Stem elke nacht de facturen af. Maak me alleen wakker als je vastloopt.",
+                    "request": "Drie facturen zijn vannacht niet afgestemd, $4.210 in totaal. De kaarten van Acme en Northwind zijn allebei verlopen, dus ik kan de betaling niet opnieuw proberen zonder nieuwe betaalmethode."
+                },
+                "track-sales": {
+                    "label": "Sales volgen",
+                    "ask": "Houd de omzet in de gaten en laat het me weten als er echt iets verandert.",
+                    "request": "De twee wegglijdende accounts in #sales posten"
+                },
+                "watch-competitors": {
+                    "label": "Concurrenten volgen",
+                    "ask": "Laat het me weten als onze drie concurrenten iets veranderen dat ertoe doet.",
+                    "request": "Wil je zulke wijzigingen meteen als ik ze zie, of gebundeld?"
+                },
+                "create-content": {
+                    "label": "Content maken",
+                    "ask": "Schrijf het artikel van deze week over het zoekwoord waarop we het dichtst bij een goede ranking zitten.",
+                    "request": "“Agent orchestration” staat op positie 11 met 2.400 zoekopdrachten per maand. De bestaande post herschrijven, of een nieuwe schrijven?"
+                }
+            },
+            "scripts": {
+                "find-leads": {
+                    "steps": {
+                        "1": "LinkedIn-vacatures lezen",
+                        "2": "Ze vergelijken met je ICP",
+                        "3": "Je CRM controleren"
+                    },
+                    "say": "Van 62 vacatures bleven 26 bedrijven over, na het schrappen van de bedrijven waarmee je al praat.",
+                    "checks": {
+                        "linkedin": "62 vacatures gelezen",
+                        "apollo": "38 bedrijven verrijkt",
+                        "hubspot": "12 geschrapt · al van jou"
+                    },
+                    "found": "26 bedrijven, top 3 op match",
+                    "cards": {
+                        "forma": {
+                            "name": "Forma",
+                            "meta": "Head of Sales",
+                            "line": "Werft 2 account executives"
+                        },
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "Salesdirecteur",
+                            "line": "Start een salesteam in Parijs"
+                        },
+                        "arc-labs": {
+                            "name": "Arc Labs",
+                            "meta": "VP Sales",
+                            "line": "Werft 3 SDR's"
+                        }
+                    },
+                    "relay": "Northstar heeft twee uur geleden zijn instapabonnement verlaagd naar $59. Goede opener.",
+                    "reply": "De top 3 klopt. Zet ze in HubSpot en doe dit elke maandag.",
+                    "routine": "Elke maandag om 9:00, alleen nieuwe namen"
+                },
+                "post-on-social": {
+                    "steps": {
+                        "1": "Het artikel van deze week lezen",
+                        "2": "5 carrouselslides ontwerpen",
+                        "3": "Beide posts inplannen"
+                    },
+                    "say": "Eén artikel, twee posts: vandaag een thread voor X, morgen om 9:00 een carrousel van vijf slides.",
+                    "checks": {
+                        "canva": "5 slides ontworpen",
+                        "buffer": "2 posts ingepland"
+                    },
+                    "found": "2 posts, wachten op je akkoord",
+                    "cards": {
+                        "x": {
+                            "name": "X-thread",
+                            "meta": "Vandaag",
+                            "line": "Begint met de 20 tickets die iedereen herhaalt"
+                        },
+                        "instagram": {
+                            "name": "Instagram",
+                            "meta": "Morgen, 9:00",
+                            "line": "5 slides, op elke één idee"
+                        }
+                    },
+                    "relay": "Het artikel ging een uur geleden live. Ik heb de carrousel er meteen uit gehaald.",
+                    "reply": "Allebei goed. Doe dit na elk artikel.",
+                    "routine": "Na elk artikel dat je publiceert"
+                },
+                "reply-to-customers": {
+                    "steps": {
+                        "1": "34 ongelezen threads lezen",
+                        "2": "De helpdocs opzoeken",
+                        "3": "Nagaan wat we eerder antwoordden"
+                    },
+                    "say": "31 van de 34 zijn als concept klaar op basis van eerdere antwoorden, en deze drie hebben jou nodig.",
+                    "checks": {
+                        "gmail": "34 threads gelezen · 31 concepten",
+                        "notion": "19 helpdocs gevonden",
+                        "intercom": "7 eerdere gesprekken hergebruikt"
+                    },
+                    "found": "3 threads die jou nodig hebben",
+                    "cards": {
+                        "refund": {
+                            "name": "Terugbetaling #1042",
+                            "meta": "Wacht 2 dagen",
+                            "line": "Betwiste betaling, buiten het beleid"
+                        },
+                        "renewal": {
+                            "name": "Contractverlenging",
+                            "meta": "Wacht 1 dag",
+                            "line": "Vraagt om een eigen SLA"
+                        },
+                        "export": {
+                            "name": "Data-export",
+                            "meta": "Wacht 4 uur",
+                            "line": "Juridische formulering, ik ga niet gokken"
+                        }
+                    },
+                    "relay": "De terugbetaling van #1042 is nooit door de bank verwerkt, dus houd die vast tot ik hem afsluit.",
+                    "reply": "Verstuur de 31. Deze drie doe ik zelf.",
+                    "routine": "Elke ochtend om 7:30, alleen de lastige"
+                },
+                "handle-admin": {
+                    "steps": {
+                        "1": "148 betaalde facturen controleren",
+                        "2": "Ze afstemmen met de bank",
+                        "3": "Elk bonnetje archiveren"
+                    },
+                    "say": "Alle 148 bonnetjes zijn gearchiveerd, en maar drie facturen konden niet worden afgestemd, $4.210 in totaal.",
+                    "checks": {
+                        "stripe": "148 facturen afgestemd",
+                        "mercury": "141 overboekingen gekoppeld",
+                        "gmail": "148 bonnetjes gearchiveerd"
+                    },
+                    "found": "3 facturen, $4.210 vast",
+                    "cards": {
+                        "acme": {
+                            "name": "Acme",
+                            "meta": "#1042",
+                            "line": "Kaart verlopen, opnieuw afschrijven lukt niet"
+                        },
+                        "northwind": {
+                            "name": "Northwind",
+                            "meta": "#1057",
+                            "line": "Kaart verlopen, nieuwe kaart nodig"
+                        },
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "#1061",
+                            "line": "Overboeking kwam $120 te kort binnen"
+                        }
+                    },
+                    "relay": "Het gat van $120 bij Halden zijn bankkosten, geen te lage betaling. Kan dicht.",
+                    "reply": "Sluit Halden dan af. Zit elke nacht achter de andere twee aan.",
+                    "routine": "Elke nacht om 2:00, ik wek je alleen als ik vastloop"
+                },
+                "track-sales": {
+                    "steps": {
+                        "1": "De laatste 30 dagen optellen",
+                        "2": "54 open deals lezen",
+                        "3": "De omzetsheet bijwerken"
+                    },
+                    "say": "De omzet is deze maand 11% gestegen, naar $482k, maar twee van je vijf grootste deals zijn teruggezakt.",
+                    "checks": {
+                        "stripe": "$482k in 30 dagen",
+                        "hubspot": "54 open deals gelezen",
+                        "sheets": "3 tabbladen bijgewerkt"
+                    },
+                    "found": "3 bewegingen, 2 de verkeerde kant op",
+                    "cards": {
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "$84.000",
+                            "line": "Terug naar Offerte, sluitdatum verstreken"
+                        },
+                        "vessel": {
+                            "name": "Vessel",
+                            "meta": "$61.500",
+                            "line": "Van Afsluiten terug naar Onderhandeling"
+                        },
+                        "petra": {
+                            "name": "Petra",
+                            "meta": "$38.000",
+                            "line": "Vooruit, van Offerte naar Afsluiten"
+                        }
+                    },
+                    "relay": "Petra ging vooruit omdat hun VP Sales gisteren antwoordde. Ik heb de call ingepland.",
+                    "reply": "Goed. Ping me op werkdagen als er iets beweegt.",
+                    "routine": "Elke werkdag om 8:00, alleen als er iets beweegt"
+                },
+                "watch-competitors": {
+                    "steps": {
+                        "1": "3 prijspagina's opnieuw bekijken",
+                        "2": "Zoeken naar nieuwe lanceringen",
+                        "3": "212 zoekwoordgaten vergelijken"
+                    },
+                    "say": "Maar één van de drie is veranderd, en net die kost je geld: de prijzen van Northstar.",
+                    "checks": {
+                        "firecrawl": "3 prijspagina's gecrawld",
+                        "producthunt": "1 lancering gevonden",
+                        "semrush": "212 zoekwoordgaten vergeleken"
+                    },
+                    "found": "3 concurrenten, 1 echte wijziging",
+                    "cards": {
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "2 uur geleden",
+                            "line": "Instap van $79 naar $59, plus gratis versie"
+                        },
+                        "cobalt": {
+                            "name": "Cobalt",
+                            "meta": "Gisteren",
+                            "line": "Integratieoverzicht gelanceerd"
+                        },
+                        "tenley": {
+                            "name": "Tenley",
+                            "meta": "Vandaag gecontroleerd",
+                            "line": "Niets veranderd, prijzen onaangeroerd"
+                        }
+                    },
+                    "relay": "Ik herschrijf onze prijspagina al tegen hun $59. Concept vanavond klaar.",
+                    "reply": "Laat het me binnen het uur weten als de prijzen veranderen.",
+                    "routine": "Prijzen binnen het uur, de rest op vrijdag"
+                },
+                "create-content": {
+                    "steps": {
+                        "1": "1.204 zoekopdrachten lezen",
+                        "2": "De top 3 resultaten openen",
+                        "3": "De post herschrijven"
+                    },
+                    "say": "Ik heb de bestaande post herschreven, in plaats van een nieuwe te beginnen die erachter zou ranken.",
+                    "checks": {
+                        "searchConsole": "1.204 zoekopdrachten gelezen",
+                        "firecrawl": "top 3 resultaten geopend",
+                        "notion": "1.850 woorden geschreven"
+                    },
+                    "found": "1 concept, 1.850 woorden",
+                    "cards": {
+                        "orchestration": {
+                            "name": "Orchestration",
+                            "meta": "Positie 11",
+                            "line": "2.400 zoekopdrachten per maand, nu op pagina twee"
+                        },
+                        "rewrite": {
+                            "name": "De herschreven post",
+                            "meta": "1.850 woorden",
+                            "line": "Gebouwd op de 3 vragen die pagina één beantwoordt"
+                        }
+                    },
+                    "relay": "Northstar rankt sinds twee dagen op dat zoekwoord. Het herschrijven is de moeite waard.",
+                    "reply": "Publiceer hem. Elke dinsdag hetzelfde.",
+                    "routine": "Elke dinsdag om 10:00, het dichtstbijzijnde zoekwoord"
+                }
+            },
+            "chat": {
+                "customer": "Klant",
+                "routineCreated": "Routine aangemaakt · {routine}",
+                "relayFrom": "Bericht van {agent}",
+                "wantTitle": "Een coworker zoals {name}?",
+                "wantBody": "Die van jou werkt in je eigen apps, 5 dagen proberen voor {price}.",
+                "start": "Begin met deze coworker"
+            },
+            "panel": {
+                "chats": "Chats",
+                "card": "Coworker-kaart",
+                "close": "Coworker sluiten",
+                "newConversation": "Nieuw gesprek"
+            },
+            "foreman": {
+                "newTask": "Nieuwe taak",
+                "unknown": "Onbekende coworker",
+                "running": {
+                    "prompt": "Wat loopt er nu?",
+                    "tool": "Coworkers tonen",
+                    "toolResult": "{count} coworkers",
+                    "answer": "**3 coworkers** zijn nu aan het werk. De {writer} schrijft het artikel van deze week, de {research} verrijkt 40 nieuwe leads en de {invoices} loopt de achterstallige facturen door."
+                },
+                "waiting": {
+                    "prompt": "Wie wacht er op mij?",
+                    "tool": "De inbox lezen",
+                    "toolResult": "{count} open",
+                    "answer": "**{count, plural, one {# coworker wacht} other {# coworkers wachten}}** op jou. De oudste is de {name}: {message}",
+                    "empty": "Niemand op dit moment. De inbox is leeg en elke coworker is aan het werk of klaar."
+                },
+                "handoff": {
+                    "prompt": "Laat de {writer} de {social} briefen",
+                    "ask": "Laat de {writer} de {social} briefen over het artikel van deze week.",
+                    "plan": "Het artikel is het werk van de {writer} en posten is de taak van de {social}. Ik geef het door in plaats van het zelf te herschrijven.",
+                    "tool": "{writer} een bericht sturen",
+                    "toolResult": "verstuurd",
+                    "answer": "Klaar. De {writer} geeft zijn concept door aan de {social}, die er een LinkedIn-post en een thread voor X van maakt."
+                },
+                "routines": {
+                    "chase-overdue": {
+                        "name": "Achterstallige facturen najagen",
+                        "frequency": "Elke 4 uur"
+                    },
+                    "enrich-leads": {
+                        "name": "Nieuwe leads verrijken",
+                        "frequency": "Elk uur"
+                    },
+                    "overnight-tickets": {
+                        "name": "De tickets van de nacht beantwoorden",
+                        "frequency": "Elke dag om 7:00"
+                    },
+                    "competitor-digest": {
+                        "name": "Dagelijks concurrentieoverzicht",
+                        "frequency": "Elke dag om 8:00"
+                    },
+                    "morning-thread": {
+                        "name": "De ochtendthread posten",
+                        "frequency": "Elke dag om 9:00"
+                    },
+                    "pipeline-digest": {
+                        "name": "Pipelineoverzicht",
+                        "frequency": "Elke dag om 17:00"
+                    },
+                    "weekly-seo": {
+                        "name": "Wekelijks SEO-rapport",
+                        "frequency": "Elke week om 8:00"
+                    },
+                    "churn-review": {
+                        "name": "Maandelijkse churnanalyse",
+                        "frequency": "Maandelijks op de 1e om 9:00"
+                    }
+                }
+            },
+            "classic": {
+                "search": "Zoeken",
+                "inbox": "Inbox",
+                "coworkers": "Coworkers",
+                "chiefOfStaff": "Chief of Staff",
+                "chiefOfStaffLine": "Vraag alles over je team",
+                "recent": "Recent",
+                "byBox": "Per Box",
+                "back": "Terug"
+            }
+        },
+        "lines": {
+            "plans": "Koppel <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> of <opencode>OpenCode</opencode> en laat Coworkers elke taak afronden.",
+            "team": "Nodig je team gratis uit en ga samen aan de slag."
+        }
+    },
+    "cases": {
+        "title": "Neem <keep>AI-<chip>Coworkers</chip></keep> aan",
+        "industriesLead": "Voor",
+        "industries": {
+            "agency": "Bureau",
+            "freelancer": "Freelancer",
+            "ecommerce": "E-commerce",
+            "real-estate": "Vastgoed",
+            "startup": "Startup",
+            "other": "Overig"
+        },
+        "create": "Maak je eigen Coworker",
+        "quoteByline": "<author>{name}</author>, {role} bij {company}",
+        "quoted": "“{quote}”",
+        "card": {
+            "tasks": "· {count, plural, one {# taak} other {# taken}}",
+            "noApps": "Geen apps nodig",
+            "apps": "Apps: {list}",
+            "run": "Coworker starten",
+            "priceMonthly": "{price}/mnd"
+        }
+    },
+    "coworker": {
+        "label": "Wat ze krachtig maakt",
+        "title": "<keep><chip>Coworkers</chip></keep> zijn versterkte teamgenoten.",
+        "traits": {
+            "delivers": {
+                "title": "Ze krijgen echt werk gedaan.",
+                "body": "Gekoppeld aan {count, number}+ tools en aan de data waar ChatGPT of Claude standaard niet bij kunnen."
+            },
+            "tools": {
+                "title": "Hij werkt op een computer, net als een mens",
+                "body": "Hij opent je apps op zijn eigen scherm en klikt erdoorheen, ook in apps waar niets op aansluit."
+            },
+            "always": {
+                "title": "Hij draait 24/7, op zijn eigen machine",
+                "body": "'s Nachts, in het weekend, laptop dicht: hij draait gewoon door. Jouw laptop staat uit, zijn machine nooit."
+            },
+            "asks": {
+                "title": "Zelfstandig, tot hij een ja nodig heeft",
+                "body": "Hij werkt alleen en stopt voor alles wat gevolgen heeft. Iedereen in het team kan ja zeggen."
+            },
+            "together": {
+                "title": "Coworkers werken samen",
+                "body": "De een vindt de leads, de volgende schrijft ze aan, een derde zet ze in je CRM."
+            }
+        },
+        "subjectJob": "Boekhouder",
+        "delivers": {
+            "ask": "Zoek 50 leads die op onze beste klanten lijken en zet ze in HubSpot.",
+            "steps": {
+                "deals": {
+                    "label": "Je 42 gewonnen deals gelezen",
+                    "elapsed": "6s"
+                },
+                "screen": {
+                    "label": "312 bedrijven gescreend, de 50 beste behouden",
+                    "elapsed": "1m 12s"
+                },
+                "verify": {
+                    "label": "47 werkmails geverifieerd, geen enkele gegokt",
+                    "elapsed": "48s"
+                },
+                "create": {
+                    "label": "50 leads aangemaakt, eigenaar: jij",
+                    "elapsed": "19s"
+                }
+            },
+            "table": {
+                "name": "Leads",
+                "noun": "leads",
+                "company": "Bedrijf",
+                "contact": "Contact",
+                "fit": "Waarom het past",
+                "rows": {
+                    "alvera": {
+                        "company": "Alvera Logistics",
+                        "contact": "Camille Perrin · COO",
+                        "fit": "Jouw omvang, jouw stack"
+                    },
+                    "northbay": {
+                        "company": "Northbay Freight",
+                        "contact": "Tom Vasquez · Head of Ops",
+                        "fit": "Net overgestapt op Shopify"
+                    },
+                    "kerio": {
+                        "company": "Kerio Supply",
+                        "contact": "Lena Haas · Supply lead",
+                        "fit": "In januari €4M opgehaald"
+                    },
+                    "portside": {
+                        "company": "Portside Group",
+                        "contact": "Marc Dubreuil · CFO",
+                        "fit": "Weggegaan bij een concurrent"
+                    },
+                    "mairon": {
+                        "company": "Mairon & Co",
+                        "contact": "Sofia Lindqvist · CEO",
+                        "fit": "Past, geen e-mail gevonden"
+                    }
+                }
+            },
+            "reply": "50 leads in HubSpot, gekozen op basis van je 42 gewonnen deals. 47 hebben een werkmail die ik heb gecontroleerd. De drie die ik niet kon controleren, heb ik leeg gelaten in plaats van te gokken."
+        },
+        "tools": {
+            "windowTitle": "Postvak IN - Gmail - Chromium",
+            "tab": "Postvak IN (12)",
+            "available": "<strong>{count, number}</strong> apps beschikbaar",
+            "gmail": {
+                "search": "Zoeken in e-mail",
+                "compose": "Opstellen",
+                "folders": {
+                    "inbox": "Postvak IN",
+                    "starred": "Met ster",
+                    "snoozed": "Gesnoozed",
+                    "sent": "Verzonden",
+                    "drafts": "Concepten"
+                },
+                "threads": {
+                    "invoice4412": {
+                        "subject": "Factuur #4412",
+                        "preview": "- 14 dagen te laat, betaling niet ontvangen",
+                        "at": "09:12"
+                    },
+                    "payment": {
+                        "subject": "Betaling ontvangen",
+                        "preview": "- bedankt, we hebben #4408 voldaan",
+                        "at": "08:40"
+                    },
+                    "summary": {
+                        "subject": "Je weekoverzicht",
+                        "preview": "- €14.208 ontvangen uit 62 betalingen",
+                        "at": "07:55"
+                    },
+                    "statement": {
+                        "subject": "Afschrift klaar",
+                        "preview": "- september 2026 staat klaar om te downloaden",
+                        "at": "1 okt"
+                    },
+                    "vat": {
+                        "subject": "Concept btw-aangifte",
+                        "preview": "- 3 boekingen hebben een categorie nodig voor de aangifte",
+                        "at": "30 sep"
+                    },
+                    "invoice4390": {
+                        "subject": "Factuur #4390 betaald",
+                        "preview": "- bon bijgevoegd, bedankt voor je opdracht",
+                        "at": "28 sep"
+                    },
+                    "payout": {
+                        "subject": "Uitbetaling onderweg",
+                        "preview": "- €3.912 komt binnen op 3 oktober",
+                        "at": "27 sep"
+                    },
+                    "card": {
+                        "subject": "Creditcardoverzicht",
+                        "preview": "- 48 transacties af te stemmen in september",
+                        "at": "25 sep"
+                    },
+                    "invoice4377": {
+                        "subject": "Factuur #4377 voldaan",
+                        "preview": "- geen actie nodig, vorige week gearchiveerd",
+                        "at": "24 sep"
+                    }
+                },
+                "newMessage": "Nieuw bericht",
+                "to": "Aan",
+                "subject": "Derde herinnering: factuur #4412",
+                "typed1": "Hoi, factuur #4412 is nu 14 dagen te laat.",
+                "typed2": "Kun je de betaaldatum bevestigen?",
+                "send": "Verzenden",
+                "sent": "Bericht verzonden",
+                "undo": "Ongedaan maken",
+                "view": "Bericht bekijken"
+            }
+        },
+        "always": {
+            "box": "Operations",
+            "desks": {
+                "invoices": "Boekhouder",
+                "inbox": "Directieassistent",
+                "nova": "Supportmedewerker"
+            },
+            "lines": {
+                "prep": "Je briefing van 9:00 schrijven",
+                "tickets": "12 tickets beantwoord",
+                "ready": "Je briefing staat klaar"
+            },
+            "place": "box-4417 · Falkenstein, Duitsland",
+            "clock": "Lokale tijd {time}",
+            "theme": "Thema",
+            "themes": {
+                "system": "Systeem",
+                "light": "Licht",
+                "dark": "Donker"
+            }
+        },
+        "asks": {
+            "box": "Financiën",
+            "desk": "Boekhouder",
+            "requests": {
+                "figma": {
+                    "action": "Het Figma-abonnement verlengen, $144 per jaar",
+                    "resumes": "Verlengd. Terug naar de facturen"
+                },
+                "aws": {
+                    "action": "De AWS-rekening betalen, $312",
+                    "resumes": "Betaald. Nog 11 facturen"
+                }
+            }
+        },
+        "together": {
+            "desks": {
+                "scout": "Leadzoeker",
+                "quill": "Copywriter",
+                "ledger": "CRM-beheerder"
+            },
+            "says": {
+                "scout": "50 nieuwe leads, voor jou.",
+                "quill": "50 e-mails klaar. Aan jou.",
+                "ledger": "Klaar. Alle 50 in HubSpot."
+            }
+        },
+        "apps": {
+            "caption": "{count, number}+ apps, en elke MCP-server",
+            "beyond": "+{count, number}"
+        }
+    },
+    "workspaces": {
+        "your-company": {
+            "name": "Je bedrijf",
+            "crew": "6 Coworkers · Marketing, Financiën, Administratie"
+        },
+        "your-second-company": {
+            "name": "Je tweede bedrijf",
+            "crew": "3 Coworkers · Sales, Support"
+        },
+        "your-side-project": {
+            "name": "Je zijproject",
+            "crew": "1 Coworker · Content"
+        }
+    },
+    "jobs": {
+        "title": "Geef elke <chip>Coworker</chip> <end>een functie.</end>",
+        "lead": "Coworkers zijn AI-agents die je vormt voor elk bedrijf. Begin met de taak die je een nieuwe collega zou geven."
+    },
+    "abilities": {
+        "title": "Elke <chip>Coworker</chip> is zelfstandig.",
+        "items": {
+            "memory": {
+                "title": "Een eigen geheugen",
+                "line": "Hij onthoudt wat je hem één keer hebt verteld: je klanten, je toon, wat hij niet meer moet doen."
+            },
+            "skills": {
+                "title": "Eigen skills",
+                "line": "De stappen van zijn werk, op papier. Leer hem een nieuwe en hij doet het elke keer op dezelfde manier."
+            },
+            "apps": {
+                "title": "Eigen apps",
+                "line": "Je tools, één keer gekoppeld: hij logt in en werkt er zelfstandig in."
+            },
+            "computer": {
+                "title": "Een eigen computer",
+                "line": "Een eigen scherm in de cloud, om je apps te openen en erdoorheen te klikken zoals een mens."
+            }
+        },
+        "card": {
+            "share": "Delen",
+            "apps": "Apps",
+            "skills": "Skills",
+            "knowledge": "Kennis",
+            "routines": "Routines",
+            "files": "Bestanden",
+            "database": "Database",
+            "working": "Aan het werk op zijn computer",
+            "activity": "Activiteit",
+            "settings": "Instellingen",
+            "delete": "Deze coworker verwijderen"
+        },
+        "hubspot": {
+            "contacts": "Contactpersonen",
+            "search": "Zoeken",
+            "create": "Contactpersoon aanmaken",
+            "name": "Naam",
+            "company": "Bedrijf",
+            "jobTitle": "Functie",
+            "stage": "Fase",
+            "lead": "Lead"
+        }
+    },
+    "everywhere": {
+        "title": "Je workspace, in de cloud en overal.",
+        "lead": "Je Coworkers werken 24/7 op hun eigen machine, ook als je laptop dicht is. Volg ze vanaf elk scherm.",
+        "local": "Liever zelf draaien? Rerun is open source. <link>Host het zelf</link>",
+        "web": "Web",
+        "scene": {
+            "ask": "Zoek SaaS-bedrijven in Frankrijk die net salesmensen zijn gaan werven.",
+            "found": "26 bedrijven gevonden. De top 3 staat in HubSpot.",
+            "routine": "Elke maandag om 9:00",
+            "composer": "Stuur een bericht…",
+            "online": "24/7 online · {time}"
+        }
+    },
+    "tools": {
+        "title": "<chip>Coworkers</chip> werken met je tools, <even>zelfs je interne.</even>",
+        "count": "{count, number}+ integraties, <own>en je eigen tools via MCP of API.</own>"
+    }
+}

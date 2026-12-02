@@ -1,0 +1,127 @@
+{
+    "hero": {
+        "crumb": "Prijzen",
+        "title": "{price}/maand. Elke Coworker inbegrepen.",
+        "lede": "Eén abonnement met onbeperkt Coworkers en gebruikers, je eigen machine in de cloud en elke maand Rerun-credits. Probeer het {trialDays} dagen gratis."
+    },
+    "faqSub": "Alles wat mensen vragen over de rekening. Staat jouw vraag er niet bij? De oprichters vind je hieronder.",
+    "plans": {
+        "billingPeriod": "Factuurperiode",
+        "monthly": "Maandelijks",
+        "yearly": "Jaarlijks",
+        "discount": "-{percent}",
+        "save": "Bespaar {percent}",
+        "recommended": "Aanbevolen",
+        "included": "Inbegrepen",
+        "rowIncluded": "Inbegrepen",
+        "rowNotIncluded": "Niet inbegrepen",
+        "names": {
+            "trial": "Gratis proefperiode",
+            "pro": "Pro",
+            "enterprise": "Enterprise"
+        },
+        "lines": {
+            "trial": "Zet je eerste Coworkers aan het werk en zie wat ze doen.",
+            "pro": "Elke Coworker die je bedrijf nodig heeft, elke dag aan het werk.",
+            "enterprise": "Voor organisaties met eigen eisen."
+        },
+        "rows": {
+            "coworkers": {
+                "trial": "{trialAgents} Coworkers tegelijk",
+                "pro": "Onbeperkt Coworkers",
+                "enterprise": "Onbeperkt Coworkers"
+            },
+            "team": "Nodig gratis je hele team uit",
+            "own-ai": "Gebruik je eigen AI",
+            "devices": "Desktop- en mobiele app",
+            "apps": "{connectors}+ apps, MCP en API",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "trial": {
+            "priceNote": "{trialDays} dagen, daarna Pro",
+            "cta": "Start je gratis proefperiode"
+        },
+        "pro": {
+            "monthlyNote": "per maand, maandelijks gefactureerd",
+            "yearlyNote": "per maand, {total} per jaar gefactureerd",
+            "cta": "Aan de slag"
+        },
+        "enterprise": {
+            "perks": {
+                "1": "Alles van Pro",
+                "2": "Infrastructuur op maat",
+                "3": "Persoonlijke support",
+                "4": "SSO",
+                "5": "SLA"
+            },
+            "cta": "Neem contact op met sales"
+        }
+    },
+    "credits": {
+        "title": "Wat zijn Rerun-credits?",
+        "lead": "Data waarvoor je normaal een aparte tool betaalt, ingebouwd in Rerun en betaald per gebruik. Geen los abonnement meer voor elke tool: je Coworker zoekt op wat de klus nodig heeft en betaalt alleen daarvoor.",
+        "items": {
+            "leads": {
+                "title": "Leads",
+                "body": "Prospects met hun zakelijke e-mailadressen, telefoonnummers en bedrijfsgegevens.",
+                "insteadOf": "FullEnrich, Clay"
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Zoekvolumes, zoekwoordideeën en backlinks, Google-resultaten en lokale bedrijven.",
+                "insteadOf": "Semrush, Ahrefs"
+            },
+            "social": {
+                "title": "Social",
+                "body": "Openbare profielen en posts op LinkedIn, TikTok, Instagram, X, YouTube, Facebook en Reddit.",
+                "insteadOf": "een scrapingtool"
+            }
+        },
+        "instead": "In plaats van <name>{tools}</name>",
+        "sources": "Bronnen: {sources}",
+        "note": "Pro bevat {monthlyCredits} credits per maand, en {packCredits} extra kosten {packPrice}. Je Coworker toont de kosten en vraagt het eerst voordat hij iets uitgeeft."
+    },
+    "faq": {
+        "1": {
+            "question": "Betaal ik credits om Rerun te gebruiken?",
+            "answer": "Nee. Het abonnement dekt Rerun zelf: je Coworkers, hun apps, geheugen, skills, routines en elke run. Credits betalen alleen de Rerun-modellen en betaalde data. Een Coworker op je eigen Claude- of ChatGPT-abonnement of API-sleutel verbruikt er geen."
+        },
+        "2": {
+            "question": "Wat gebeurt er als mijn credits op zijn?",
+            "answer": "Coworkers op je eigen AI blijven werken. Die op de Rerun-modellen, en betaalde data, wachten op de {monthlyCredits} credits van volgende maand of op een pakket van {packCredits} voor {packPrice}, dat nooit verloopt."
+        },
+        "3": {
+            "question": "Schuiven credits door?",
+            "answer": "De maandelijkse credits van Pro worden elke maand opnieuw ingesteld, dus wat over is schuift niet door. Credits uit een pakket verlopen nooit, en de proefcredits ook niet: wat ervan over is, gaat mee als Pro start."
+        },
+        "4": {
+            "question": "Betaal ik per Coworker of per gebruiker?",
+            "answer": "Nee. Pro heeft onbeperkt Coworkers en onbeperkt gebruikers. Alleen in de proefperiode draait een beperkt aantal Coworkers tegelijk."
+        },
+        "5": {
+            "question": "Is er een gratis proefperiode?",
+            "answer": "Ja, {trialDays} dagen met {trialAgents} Coworkers tegelijk en {trialCredits} credits. Je start de proefperiode met een kaart en vandaag wordt {free} afgeschreven. Zeg je op vóór dag {trialDays}, dan betaal je niets."
+        },
+        "6": {
+            "question": "Zijn LinkedIn en WhatsApp inbegrepen?",
+            "answer": "Dat zijn betaalde apps: LinkedIn Pro voor {linkedinPrice} per maand per account en WhatsApp Pro voor {whatsappPrice} per maand per nummer, op dezelfde factuur als je abonnement. Elke andere app uit de bibliotheek is inbegrepen."
+        },
+        "7": {
+            "question": "Zijn templates inbegrepen?",
+            "answer": "De templates uit de bibliotheek zijn inbegrepen, behalve die waar de maker een prijs voor heeft gezet: die worden los van je abonnement gefactureerd, en dat staat op hun pagina."
+        },
+        "8": {
+            "question": "Rekenen jullie per taak of per run?",
+            "answer": "Nee. Je Coworkers kunnen elk uur van elke dag draaien voor dezelfde prijs. Runs worden nooit geteld."
+        },
+        "9": {
+            "question": "Kan ik altijd opzeggen?",
+            "answer": "Ja, via Facturatie. Je Coworkers blijven draaien tot het einde van de periode waarvoor je betaald hebt, daarna wordt de workspace 90 dagen bewaard voor het geval je terugkomt."
+        },
+        "10": {
+            "question": "Zijn belastingen bij de prijs inbegrepen?",
+            "answer": "Prijzen zijn exclusief belasting. Btw of sales tax wordt bij het afrekenen toegevoegd als die voor jouw land geldt. Voeg je btw-nummer of fiscaal nummer toe in Facturatie voor je facturen."
+        }
+    }
+}

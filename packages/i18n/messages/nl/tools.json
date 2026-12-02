@@ -1,0 +1,387 @@
+{
+    "labels": {
+        "shell_exec": "Terminal",
+        "fs_read": "Bestand lezen",
+        "fs_write": "Bestand schrijven",
+        "fs_edit": "Bestand bewerken",
+        "fs_list": "Bestanden tonen",
+        "fs_search": "Bestanden doorzoeken",
+        "shared_read": "Gedeeld bestand lezen",
+        "shared_write": "Gedeeld bestand schrijven",
+        "shared_edit": "Gedeeld bestand bewerken",
+        "shared_list": "Gedeelde bestanden tonen",
+        "shared_search": "Gedeelde bestanden doorzoeken",
+        "browser_navigate": "Op het web surfen",
+        "computer": "Gebruikte zijn computer",
+        "computer_open_app": "Opende een app",
+        "web_fetch": "Pagina ophalen",
+        "web_search": "Zoeken op het web",
+        "WebSearch": "Zoeken op het web",
+        "leads_people_search": "Mensen zoeken",
+        "leads_email_find": "E-mail zoeken",
+        "leads_email_verify": "E-mail verifiëren",
+        "leads_phone_find": "Telefoon zoeken",
+        "google_serp": "Google-resultaten",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Betaalde data",
+        "paid_data_catalog": "Catalogus betaalde data",
+        "paid_data_read": "Betaalde data lezen",
+        "tool_result_read": "Volledig resultaat lezen",
+        "download": "Downloaden",
+        "memory_write": "Opslaan in geheugen",
+        "memory_recall": "Geheugen ophalen",
+        "brain_search": "Brain doorzoeken",
+        "brain_read": "Brain lezen",
+        "brain_propose": "Voorstel aan het Brain",
+        "brain_write": "Naar het Brain schrijven",
+        "brain_delete": "Uit het Brain verwijderen",
+        "brain_proposals": "Brain-wijzigingen bekijken",
+        "brain_decide": "Over Brain-wijziging beslissen",
+        "vision_analyze": "Afbeelding analyseren",
+        "delegate_tasks": "Taken delegeren",
+        "call_agent": "Coworker inschakelen",
+        "team_status": "Teamstatus",
+        "team_list_schedules": "Planningen van een coworker tonen",
+        "team_list_triggers": "Triggers van een coworker tonen",
+        "team_list_runs": "Runs van een coworker tonen",
+        "team_get_run": "Run van een coworker lezen",
+        "ai_status": "AI-providers controleren",
+        "schedule_list": "Planningen tonen",
+        "schedule_create": "Planning maken",
+        "schedule_update": "Planning bijwerken",
+        "schedule_delete": "Planning verwijderen",
+        "trigger_list": "Triggers tonen",
+        "trigger_create": "Trigger maken",
+        "trigger_get": "Trigger lezen",
+        "trigger_update": "Trigger bijwerken",
+        "trigger_rotate_token": "Triggergeheim vernieuwen",
+        "trigger_delete": "Trigger verwijderen",
+        "skill_list": "Skills tonen",
+        "skill_read": "Skill lezen",
+        "skill_read_file": "Skill-bestand lezen",
+        "skill_write_file": "Skill-bestand schrijven",
+        "skill_delete_file": "Skill-bestand verwijderen",
+        "skill_create": "Skill maken",
+        "skill_import": "Skill importeren",
+        "skill_edit": "Skill bewerken",
+        "skill_update": "Skill bijwerken",
+        "skill_delete": "Skill verwijderen",
+        "skill_propose": "Skill-voorstel",
+        "soul_update": "Persoonlijkheid bijwerken",
+        "verbosity_set": "Antwoordlengte aanpassen",
+        "tool_install": "Tool installeren",
+        "mcp_register": "Integratie koppelen",
+        "mcp_login": "Inloggen bij integratie",
+        "mcp_login_complete": "Inloggen afronden",
+        "mcp_status": "Status integratie",
+        "mcp_search": "Tools zoeken",
+        "tool_search": "Tools zoeken",
+        "card_table": "Tabel tonen",
+        "card_file": "Bestand tonen",
+        "image_generation": "Afbeelding genereren",
+        "table_view_save": "Tabelweergave opslaan",
+        "table_view_delete": "Tabelweergave verwijderen",
+        "rerun_hub_service_search": "Apps zoeken",
+        "rerun_hub_service_details": "App-details",
+        "rerun_hub_service_install": "App installeren",
+        "rerun_hub_service_list_installed": "Apps tonen",
+        "rerun_hub_service_uninstall": "App verwijderen",
+        "rerun_hub_publish_file": "Bestand publiceren",
+        "rerun_hub_unpublish_file": "Publicatie intrekken",
+        "rerun_hub_list_published": "Gepubliceerde bestanden tonen",
+        "task_complete": "Taak voltooid",
+        "list_spaces": "Boxes tonen",
+        "list_agents": "Coworkers tonen",
+        "get_agent": "Coworker lezen",
+        "create_agent": "Coworker maken",
+        "update_agent": "Coworker bijwerken",
+        "delete_agent": "Coworker verwijderen",
+        "list_ai_connections": "AI-providers tonen",
+        "set_default_model": "Standaardmodel instellen",
+        "list_skills": "Skills tonen",
+        "get_skill": "Skill lezen",
+        "upsert_skill": "Skill schrijven",
+        "delete_skill": "Skill verwijderen",
+        "list_schedules": "Geplande taken tonen",
+        "upsert_schedule": "Taak plannen",
+        "run_schedule_now": "Taak nu uitvoeren",
+        "delete_schedule": "Geplande taak verwijderen",
+        "list_runs": "Runs tonen",
+        "get_run": "Run lezen",
+        "search_connectors": "Apps zoeken",
+        "list_agent_connectors": "Apps tonen",
+        "attach_connector": "App toevoegen",
+        "detach_connector": "App verwijderen",
+        "list_vault": "Vault lezen",
+        "attach_vault_entry": "Uitlenen uit de Vault",
+        "detach_vault_entry": "Terugnemen in de Vault",
+        "share_vault_entry": "Vault-item delen",
+        "rename_vault_entry": "Vault-item hernoemen",
+        "delete_vault_entry": "Vault-item verwijderen",
+        "add_vault_entry": "Toevoegen aan de Vault",
+        "open_vault": "Vault openen",
+        "send_message": "Coworker berichten",
+        "list_pending_cards": "Je inbox lezen",
+        "answer_card": "Kaart beantwoorden",
+        "create_boxes": "Boxes maken",
+        "build_team": "Team samenstellen",
+        "write_agent": "Schrijft zijn SOUL en installatie",
+        "rename_box": "Box hernoemen",
+        "delete_box": "Box verwijderen",
+        "focus_agent": "Coworker openen",
+        "show_agents": "Coworkers tonen",
+        "open_connector_setup": "App-instelling openen",
+        "open_settings": "Instellingen openen",
+        "recenter_board": "Bord centreren",
+        "open_brain_page": "Brain openen",
+        "read_attachment": "Bijlage lezen",
+        "search_docs": "Docs doorzoeken",
+        "rerun_hub_search_docs": "Docs doorzoeken",
+        "analyze_website": "Website lezen",
+        "save_company_website": "Bedrijfswebsite opslaan",
+        "save_profile": "Profiel opslaan",
+        "save_needs": "Behoeften opslaan",
+        "list_templates": "Templates bekijken",
+        "propose_plan": "Plan schrijven",
+        "install_template": "Template installeren",
+        "install_shared_agent": "Gedeelde coworker installeren",
+        "open_template_card": "Template openen",
+        "start_agent_setup": "Installatie overdragen",
+        "open_checkout": "Proefperiode starten",
+        "open_template_purchase": "Template kopen",
+        "ask_choice": "Vroeg de gebruiker",
+        "ask_either": "Vroeg de gebruiker",
+        "ask_input": "Vroeg de gebruiker",
+        "show_templates": "Toonde templates",
+        "show_plan": "Toonde het plan",
+        "show_starter_pack": "Toonde het starterspakket",
+        "contact_team": "Bood het team aan",
+        "ask_user": "Vroeg de gebruiker",
+        "request_approval": "Vroeg om goedkeuring",
+        "suggest_service": "Stelde een app voor",
+        "request_secret": "Vroeg om inloggegevens",
+        "request_mcp_sign_in": "Vroeg je in te loggen bij een MCP-server",
+        "request_takeover": "Vroeg je de browser over te nemen",
+        "request_spend": "Vroeg om credits te besteden",
+        "notify_user": "Stuurde je een melding",
+        "install_complete": "Rondde de installatie af",
+        "remote_computers": "Bekeek de gekoppelde computers",
+        "remote_exec": "{program, select, none {Voerde een opdracht uit} other {Voerde {program} uit}} op #{computer}",
+        "request_computer_access": "Vroeg om #{computer} te gebruiken",
+        "remote_job": "Controleerde een job op #{computer}",
+        "remote_file_list": "Toonde bestanden op #{computer}",
+        "remote_file_read": "Las een bestand op #{computer}",
+        "remote_file_write": "Schreef een bestand op #{computer}",
+        "remote_transfer": "Kopieerde een bestand met #{computer}",
+        "request_feature": "Schreef een verzoek voor het {brand}-team"
+    },
+    "activities": {
+        "shell_exec": "Voert een opdracht uit",
+        "fs_read": "Leest een bestand",
+        "fs_write": "Schrijft een bestand",
+        "fs_edit": "Bewerkt een bestand",
+        "fs_list": "Toont bestanden",
+        "fs_search": "Doorzoekt bestanden",
+        "shared_read": "Leest een gedeeld bestand",
+        "shared_write": "Schrijft een gedeeld bestand",
+        "shared_edit": "Bewerkt een gedeeld bestand",
+        "shared_list": "Toont gedeelde bestanden",
+        "shared_search": "Doorzoekt gedeelde bestanden",
+        "browser_navigate": "Surft op het web",
+        "computer": "Gebruikt zijn computer",
+        "computer_open_app": "Opent een app",
+        "web_fetch": "Leest een pagina",
+        "web_search": "Zoekt op het web",
+        "WebSearch": "Zoekt op het web",
+        "leads_people_search": "Zoekt mensen",
+        "leads_email_find": "Zoekt een e-mailadres",
+        "leads_email_verify": "Verifieert een e-mailadres",
+        "leads_phone_find": "Zoekt een telefoonnummer",
+        "google_serp": "Zoekt op Google",
+        "google_maps_search": "Zoekt op Google Maps",
+        "download": "Downloadt",
+        "memory_write": "Slaat op in geheugen",
+        "memory_recall": "Haalt geheugen op",
+        "brain_search": "Doorzoekt het Brain",
+        "brain_read": "Leest het Brain",
+        "brain_propose": "Stelt een Brain-wijziging voor",
+        "brain_write": "Schrijft naar het Brain",
+        "vision_analyze": "Bekijkt een afbeelding",
+        "image_generation": "Genereert een afbeelding",
+        "delegate_tasks": "Delegeert taken",
+        "call_agent": "Schakelt een coworker in",
+        "team_status": "Controleert het team",
+        "team_list_runs": "Leest de runs van een coworker",
+        "team_get_run": "Leest een run van een coworker",
+        "ai_status": "Controleert AI-providers",
+        "skill_read": "Leest een skill",
+        "skill_read_file": "Leest een skill",
+        "skill_create": "Maakt een skill",
+        "skill_edit": "Bewerkt een skill",
+        "skill_update": "Werkt een skill bij",
+        "mcp_search": "Zoekt tools",
+        "tool_search": "Zoekt tools",
+        "rerun_hub_service_search": "Zoekt apps",
+        "rerun_hub_service_install": "Installeert een app",
+        "list_agents": "Bekijkt het team",
+        "create_agent": "Maakt een coworker",
+        "update_agent": "Werkt een coworker bij",
+        "send_message": "Stuurt een coworker een bericht",
+        "list_pending_cards": "Leest je inbox",
+        "answer_card": "Beantwoordt een kaart",
+        "build_team": "Stelt het team samen",
+        "search_docs": "Doorzoekt de docs",
+        "rerun_hub_search_docs": "Doorzoekt de docs",
+        "analyze_website": "Leest de website",
+        "save_company_website": "Leest de bedrijfswebsite",
+        "list_templates": "Bekijkt templates",
+        "propose_plan": "Schrijft het plan",
+        "install_template": "Installeert een template",
+        "remote_computers": "Bekijkt de gekoppelde computers",
+        "remote_exec": "{program, select, none {Voert een opdracht uit} other {Voert {program} uit}} op #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Zoekt mensen",
+            "email": {
+                "find": "Zoekt e-mailadressen",
+                "verify": "Verifieert e-mailadressen"
+            },
+            "phone": {
+                "find": "Zoekt telefoonnummers"
+            },
+            "enrich": "Verrijkt personen",
+            "identity": {
+                "resolve": "Zoekt LinkedIn-profielen"
+            }
+        },
+        "companies": {
+            "search": "Zoekt bedrijven",
+            "enrich": "Verrijkt bedrijven",
+            "similar": "Zoekt vergelijkbare bedrijven",
+            "jobs": {
+                "search": "Leest vacatures"
+            },
+            "news": "Leest bedrijfsnieuws"
+        },
+        "google": {
+            "serp": {
+                "organic": "Leest Google-resultaten",
+                "maps": "Zoekt op Google Maps",
+                "local": "Leest lokale rankings",
+                "news": "Leest Google News"
+            },
+            "keywords": {
+                "volume": "Controleert zoekvolumes",
+                "ideas": "Zoekt zoekwoordideeën",
+                "trends": "Leest Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Leest backlinks",
+                "list": "Toont backlinks"
+            },
+            "anchors": {
+                "list": "Leest ankerteksten"
+            },
+            "url": {
+                "metrics": "Controleert domeinautoriteit"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Leest LinkedIn",
+                "posts": "Leest LinkedIn-posts"
+            },
+            "company": {
+                "profile": "Leest LinkedIn"
+            },
+            "post": {
+                "detail": "Leest LinkedIn-posts",
+                "comments": "Leest LinkedIn-reacties",
+                "reactions": "Leest LinkedIn-reacties"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Leest TikTok",
+                "videos": "Leest TikTok-video's"
+            },
+            "search": {
+                "users": "Doorzoekt TikTok",
+                "videos": "Doorzoekt TikTok"
+            },
+            "video": {
+                "detail": "Leest TikTok-video's",
+                "comments": "Leest TikTok-reacties"
+            },
+            "comment": {
+                "replies": "Leest TikTok-reacties"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Leest Instagram",
+                "posts": "Leest Instagram-posts",
+                "reels": "Leest Instagram-reels"
+            },
+            "search": {
+                "users": "Doorzoekt Instagram",
+                "reels": "Doorzoekt Instagram"
+            },
+            "hashtag": {
+                "posts": "Leest Instagram-hashtags"
+            },
+            "post": {
+                "detail": "Leest Instagram-posts",
+                "comments": "Leest Instagram-reacties"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Leest X",
+                "posts": "Leest X-posts"
+            },
+            "search": {
+                "posts": "Doorzoekt X"
+            },
+            "post": {
+                "comments": "Leest X-antwoorden"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Leest YouTube",
+                "videos": "Leest YouTube-video's"
+            },
+            "search": {
+                "videos": "Doorzoekt YouTube"
+            },
+            "video": {
+                "detail": "Leest YouTube-video's",
+                "comments": "Leest YouTube-reacties"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Leest Facebook",
+                "posts": "Leest Facebook-posts"
+            },
+            "post": {
+                "comments": "Leest Facebook-reacties"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Leest Reddit"
+            },
+            "post": {
+                "detail": "Leest Reddit"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Tool niet gevonden"
+    }
+}

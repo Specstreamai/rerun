@@ -1,0 +1,178 @@
+{
+    "header": {
+        "move": "Verplaatsen",
+        "moveChat": "Chat verplaatsen",
+        "position": {
+            "dockLeft": "Links vastzetten",
+            "dockRight": "Rechts vastzetten",
+            "float": "Zwevend"
+        },
+        "newConversation": "Nieuw gesprek",
+        "conversations": "Gesprekken"
+    },
+    "threads": {
+        "general": "Algemeen",
+        "back": "Terug naar Algemeen",
+        "untitled": "Nieuw gesprek"
+    },
+    "history": {
+        "title": "Gesprekken",
+        "close": "Sluiten",
+        "empty": "Nog geen thread."
+    },
+    "resize": "Chatgrootte aanpassen",
+    "dock": {
+        "tooltip": "{named, select, yes {Zoek of vraag het {name}} other {Zoek of vraag het je Chief of Staff}} <key>{shortcut}</key>",
+        "failedReply": "Daar ging iets mis."
+    },
+    "nudge": {
+        "approval": "Wacht op je goedkeuring",
+        "question": "Wacht op je antwoord",
+        "more": "+{count} meer",
+        "review": "Bekijken",
+        "answer": "Antwoorden",
+        "later": "Later"
+    },
+    "reply": {
+        "open": "Gesprek openen",
+        "dismiss": "Sluiten"
+    },
+    "voice": {
+        "listening": "Luistert · laat Space los om te versturen",
+        "transcribing": "Uitschrijven...",
+        "nothingHeard": "Er was niets te horen in die opname.",
+        "sendFailed": "Je spraakbericht kon niet worden verstuurd."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Wat draaide er vannacht?",
+            "failedRun": "Waarom is die run mislukt?",
+            "newCoworker": "Maak een nieuwe coworker voor me"
+        },
+        "ask": "{named, select, yes {Vraag het {name}} other {Vraag het je Chief of Staff}}",
+        "send": "Versturen"
+    },
+    "routines": {
+        "resumeFailed": "Kan {name} niet hervatten",
+        "pauseFailed": "Kan {name} niet pauzeren",
+        "renameFailed": "Kan {name} niet hernoemen",
+        "runFailed": "Kan {name} niet uitvoeren",
+        "started": "{name} gestart",
+        "emptyTitle": "Nog geen routines",
+        "emptyDescription": "Vraag een coworker iets volgens een schema te doen (een dagelijks rapport, een wekelijks overzicht) en het verschijnt hier.",
+        "unknownCoworker": "Onbekende coworker",
+        "options": "Opties van {name}",
+        "rename": "Hernoemen",
+        "edit": "Bewerken",
+        "runNow": "Nu uitvoeren"
+    },
+    "gettingStarted": {
+        "title": "Aan de slag",
+        "hide": "Verbergen",
+        "pillLabel": "Aan de slag: {done} van {total} klaar",
+        "steps": {
+            "phone": {
+                "title": "Verifieer je telefoonnummer",
+                "description": "Beveilig je account en hoor van je coworkers via WhatsApp of sms."
+            },
+            "first_agent": {
+                "title": "Maak je eerste coworker",
+                "description": "Een teamgenoot die werkt terwijl jij weg bent."
+            },
+            "ai_provider": {
+                "title": "Koppel je AI-abonnement",
+                "description": "Claude, ChatGPT, Gemini of je eigen API-sleutel."
+            },
+            "invite": {
+                "title": "Nodig een teamgenoot uit",
+                "description": "Deel je coworkers met de mensen met wie je werkt."
+            },
+            "schedule": {
+                "title": "Plan een terugkerende taak",
+                "description": "Zet een van je coworkers op de automatische piloot."
+            },
+            "payment_method": {
+                "title": "Voeg een betaalmethode toe",
+                "description": "Houd je coworkers draaiende als je proefperiode afloopt. Er wordt vandaag niets afgeschreven."
+            }
+        },
+        "reward": {
+            "grantedTitle": "{days} dagen toegevoegd aan je proefperiode",
+            "grantedDescription": "Je workspace is helemaal klaar. Geniet van de extra tijd.",
+            "claimingTitle": "{days} dagen toevoegen aan je proefperiode",
+            "claimingDescription": "Even geduld.",
+            "doneTitle": "Je workspace is helemaal klaar",
+            "doneDescription": "Je coworkers kunnen nu zelfstandig draaien.",
+            "lockedTitle": "Krijg {days} extra gratis proefdagen",
+            "lockedDescription": "Voltooi de {total} stappen hierboven. Nog {remaining} te gaan."
+        },
+        "prompts": {
+            "first_agent": "Help me mijn eerste coworker te maken",
+            "ai_provider": "Help me mijn Claude- of ChatGPT-abonnement of een API-sleutel te koppelen",
+            "invite": "Help me een teamgenoot uit te nodigen in mijn workspace",
+            "schedule": "Plan een terugkerende taak voor een van mijn coworkers"
+        }
+    },
+    "agentTabs": {
+        "chat": "Chat",
+        "actions": "Te doen",
+        "services": "Apps",
+        "mcp": "MCP",
+        "skills": "Skills",
+        "data": "Database",
+        "memories": "Kennis",
+        "files": "Bestanden",
+        "published": "Gepubliceerd",
+        "scheduled": "Routines",
+        "triggers": "Triggers",
+        "tools": "Mogelijkheden",
+        "monitoring": "Monitoring",
+        "logs": "Logs",
+        "setup": "Installeren",
+        "settings": "Instellingen"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "working": "{count} nu aan het werk"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Hoi, ik ben {name}} other {Hoi, ik ben je Chief of Staff}}",
+        "greetingNamed": "{named, select, yes {Hoi {firstName}, ik ben {name}} other {Hoi {firstName}, ik ben je Chief of Staff}}",
+        "greetingWithTeam": "{greeting}. Dit is je team.",
+        "emptySubtitle": "Je hebt nog geen coworkers. Vertel me welk werk je zou uitbesteden en ik maak de eerste.",
+        "buildPrompt": "Maak een coworker voor me die ",
+        "buildFirst": {
+            "title": "Mijn eerste coworker maken",
+            "description": "Beschrijf het werk in één zin"
+        },
+        "template": {
+            "title": "Beginnen met een template",
+            "description": "Kant-en-klare coworkers voor jouw soort bedrijf",
+            "send": "Laat me templates zien die bij mijn bedrijf passen"
+        },
+        "guide": {
+            "title": "Hoe werkt dit?",
+            "description": "Coworkers, Boxes, routines, in twee minuten",
+            "send": "Hoe werkt {brand}?"
+        },
+        "checkWorking": {
+            "title": "Waar is {name} mee bezig?",
+            "description": "Nu aan het werk",
+            "send": "Waar is {mention} nu mee bezig?"
+        },
+        "checkIdle": {
+            "title": "Wat heeft {name} vandaag gedaan?",
+            "description": "Bekijk de laatste runs",
+            "send": "Wat heeft {mention} vandaag gedaan?"
+        },
+        "handOff": {
+            "title": "Geef {name} een taak",
+            "description": "Ik geef de briefing en volg het op",
+            "prefill": "Vraag {mention} om "
+        },
+        "build": {
+            "title": "Nieuwe coworker maken",
+            "description": "Voor werk dat nog niemand in het team doet"
+        }
+    }
+}

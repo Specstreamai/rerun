@@ -1,0 +1,63 @@
+{
+    "close": "Sluiten",
+    "back": "Terug",
+    "moreOptions": "Meer opties",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Opdrachtenpalet",
+        "description": "Zoek een opdracht om uit te voeren..."
+    },
+    "combobox": {
+        "placeholder": "Kies een optie",
+        "placeholderMultiple": "Kies opties",
+        "search": "Zoeken…",
+        "empty": "Geen resultaten gevonden",
+        "selected": "Geselecteerd",
+        "remove": "{option} verwijderen",
+        "reorder": "{option} verplaatsen"
+    },
+    "filter": {
+        "search": "Zoek {label}…",
+        "empty": "Geen resultaat",
+        "clear": "Wissen"
+    },
+    "phone": {
+        "code": "Landcode, typ een code of een land",
+        "noCountry": "Geen land gevonden"
+    },
+    "intelligence": "Intelligentie: {tier, select, light {Licht} balanced {Gebalanceerd} smart {Slim} other {Slimst}} ({power} van {max})",
+    "markdown": {
+        "openEditor": "Volledige editor openen",
+        "done": "Klaar"
+    },
+    "upload": {
+        "menu": "Uploaden",
+        "files": "Bestanden uploaden",
+        "folder": "Map uploaden",
+        "failed": "Upload mislukt",
+        "finishing": "Bezig met afronden",
+        "waiting": "Wacht · {size}",
+        "progress": "Uploadvoortgang",
+        "uploadingFile": "{name} wordt geüpload",
+        "totalProgress": "Totale uploadvoortgang",
+        "retry": "Opnieuw proberen",
+        "cancel": "Annuleren",
+        "cancelAll": "Alles annuleren",
+        "dismiss": "Sluiten",
+        "headingFailed": "{failed} van {total} bestanden niet geüpload",
+        "headingDone": "{count, plural, one {# bestand geüpload} other {# bestanden geüpload}}",
+        "headingUploading": "{current} van {total} wordt geüpload",
+        "more": "+ {count} meer"
+    },
+    "waveform": {
+        "live": "Live audiogolfvorm",
+        "processing": "Audio wordt verwerkt",
+        "idle": "Audiogolfvorm inactief"
+    },
+    "colorPicker": {
+        "saturationBrightness": "Verzadiging en helderheid",
+        "saturationBrightnessValue": "{saturation}% verzadiging, {brightness}% helderheid",
+        "hue": "Tint",
+        "hex": "Hexkleur"
+    }
+}

@@ -1,0 +1,374 @@
+{
+    "composer": {
+        "attach": "Bijvoegen",
+        "camera": "Camera",
+        "coworkers": "Coworkers",
+        "people": "Mensen",
+        "coworkersAndPeople": "Coworkers en mensen",
+        "cantSee": "Kan {box} niet zien",
+        "discardRecording": "Opname weggooien",
+        "files": "Bestanden",
+        "modelLabel": "Model, {model}",
+        "photos": "Foto's",
+        "recordVoice": "Spraakbericht opnemen",
+        "removeAttachment": "{name} verwijderen",
+        "retryRecording": "Opname opnieuw versturen",
+        "send": "Versturen",
+        "sendRecording": "Opname versturen",
+        "sendTo": "Versturen naar {name}",
+        "skills": "Skills",
+        "stop": "Stoppen",
+        "tooLargeBody": "{files}: maximaal {megabytes} MB.",
+        "tooLargeTitle": "{count, plural, one {Dit bestand is te groot} other {Deze bestanden zijn te groot}}",
+        "tooManyBody": "Maximaal {max}: {files} weggelaten.",
+        "tooManyTitle": "Te veel bestanden",
+        "computers": "Computers",
+        "offline": "offline",
+        "placeholder": "@ coworker, / skill, # computer",
+        "placeholderNoSkill": "@ coworker, # computer",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Coworker noemen",
+                "description": "Haal een coworker bij dit gesprek",
+                "empty": "Nog geen andere coworker in deze workspace",
+                "descriptionWithPeople": "Haal een coworker erbij of meld het een teamgenoot",
+                "emptyWithPeople": "Geen coworker of teamgenoot gevonden"
+            },
+            "skill": {
+                "menuLabel": "/ Skill gebruiken",
+                "description": "Gebruik een werkwijze die je coworker kent",
+                "empty": "Deze coworker heeft nog geen skill"
+            },
+            "computer": {
+                "menuLabel": "# Computer gebruiken",
+                "description": "Laat je coworker werken op een gekoppelde computer",
+                "empty": "Nog geen computer gekoppeld"
+            },
+            "side": {
+                "menuLabel": "/btw Tussendoor vragen",
+                "description": "Snelle vraag, je coworker werkt gewoon door"
+            }
+        }
+    },
+    "desktop": {
+        "connecting": "Verbinden met het scherm…",
+        "dropping": "Het scherm valt steeds weg. Probeer het zo opnieuw.",
+        "handingBack": "Teruggeven…",
+        "keys": {
+            "delete": "Backspace",
+            "return": "Enter",
+            "tab": "Tab"
+        },
+        "retry": "Opnieuw proberen",
+        "screen": "Scherm",
+        "screenOf": "Scherm van {name}",
+        "type": "Typen",
+        "typePlaceholder": "Typ op het scherm",
+        "unreachable": "Het scherm was niet bereikbaar."
+    },
+    "empty": {
+        "asleep": "Slaapt. Een bericht maakt hem wakker.",
+        "loading": "Laden…",
+        "pulseCoworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "pulseWorking": "{count} nu aan het werk",
+        "sendToCoworker": "Stuur deze coworker een bericht",
+        "startTitle": "Begin een gesprek",
+        "starters": {
+            "capabilities": "Waarmee kun je me helpen?",
+            "recentWork": "Vat je recente werk samen",
+            "projectFiles": "Bekijk mijn projectbestanden",
+            "tools": "Tot welke tools heb je toegang?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Hoi, ik ben {name}} other {Hoi, ik ben je Chief of Staff}}",
+            "greetingNamed": "{named, select, yes {Hoi {firstName}, ik ben {name}} other {Hoi {firstName}, ik ben je Chief of Staff}}",
+            "greetingWithTeam": "{greeting}. Dit is je team.",
+            "emptySubtitle": "Je hebt nog geen coworkers. Vertel me welke taak je wilt uitbesteden en ik bouw de eerste.",
+            "buildPrompt": "Bouw een coworker voor me die ",
+            "buildFirst": {
+                "title": "Mijn eerste coworker bouwen",
+                "description": "Beschrijf de taak in één zin"
+            },
+            "template": {
+                "title": "Beginnen met een template",
+                "description": "Kant-en-klare coworkers voor jouw soort bedrijf",
+                "send": "Laat me templates zien die bij mijn bedrijf passen"
+            },
+            "guide": {
+                "title": "Hoe werkt dit?",
+                "description": "Coworkers, Boxes en routines in twee minuten",
+                "send": "Hoe werkt Rerun?"
+            },
+            "checkWorking": {
+                "title": "Waar is {name} mee bezig?",
+                "description": "Nu aan het werk",
+                "send": "Waar is {mention} nu mee bezig?"
+            },
+            "checkIdle": {
+                "title": "Wat heeft {name} vandaag gedaan?",
+                "description": "Bekijk de laatste runs",
+                "send": "Wat heeft {mention} vandaag gedaan?"
+            },
+            "handOff": {
+                "title": "Geef {name} een taak",
+                "description": "Ik geef de briefing en volg het op",
+                "prefill": "Vraag {mention} om "
+            },
+            "build": {
+                "title": "Nieuwe coworker bouwen",
+                "description": "Voor een taak die nog niemand in het team doet"
+            }
+        }
+    },
+    "error": {
+        "connectChatGpt": "ChatGPT koppelen",
+        "connectClaude": "Claude koppelen",
+        "creditsBody": "Je hebt je Rerun-credits voor deze periode opgebruikt. Betaal je al voor Claude of ChatGPT? Laat je coworkers op dat abonnement draaien, zonder extra kosten hier.",
+        "creditsTitle": "Rerun-credits",
+        "fallbackTitle": "Er ging iets mis",
+        "reconnect": "Opnieuw verbinden",
+        "switchModel": "Ander model",
+        "tryAgain": "Opnieuw proberen"
+    },
+    "feedback": {
+        "cancel": "Annuleren",
+        "categories": {
+            "did_not_follow": "Volgde mijn verzoek niet",
+            "incomplete": "Onvolledig antwoord",
+            "memory": "Probleem met het geheugen",
+            "not_factual": "Feitelijk onjuist",
+            "other": "Anders",
+            "too_slow": "Te traag",
+            "tool_error": "Fout in tool of verbinding",
+            "ui_bug": "UI-bug",
+            "wrong_tool": "Verkeerde tool of app gebruikt"
+        },
+        "categoryLabel": "Wat voor probleem wil je melden?",
+        "disclaimer": "Met deze melding deel je dit gesprek met het Rerun-team, zodat we je coworkers kunnen verbeteren.",
+        "negativePlaceholder": "Wat was er niet goed aan dit antwoord?",
+        "negativeTitle": "Negatieve feedback geven",
+        "positivePlaceholder": "Wat was er goed aan dit antwoord?",
+        "removeFailed": "Kon je feedback niet verwijderen",
+        "saveFailed": "Kon je feedback niet opslaan",
+        "skip": "Overslaan",
+        "submit": "Versturen"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Deze workspace heeft nu geen machine. Bekijk het op {host}.",
+                "title": "Rerun draait niet"
+            },
+            "onboarding": {
+                "body": "Rond het instellen af op {host}.",
+                "title": "Rerun richt je workspace in"
+            }
+        },
+        "retry": "Opnieuw proberen",
+        "role": "Je Chief of Staff",
+        "unreachableBody": "Controleer je verbinding en probeer het opnieuw.",
+        "unreachableTitle": "We konden Rerun niet bereiken"
+    },
+    "header": {
+        "back": "Terug",
+        "closeConversation": "Gesprek sluiten",
+        "conversationCount": "{count, plural, one {# gesprek} other {# gesprekken}}",
+        "conversations": "Gesprekken",
+        "coworkerDetails": "Coworker-details",
+        "earlier": "Eerder",
+        "general": "Algemeen",
+        "identityLabel": "{name}, {title}",
+        "newChat": "Nieuwe chat",
+        "newConversation": "Nieuw gesprek",
+        "newThread": "Nieuwe thread",
+        "rename": "Naam wijzigen",
+        "renameConversation": "Naam van gesprek wijzigen",
+        "renameFailed": "Kon de naam niet wijzigen",
+        "save": "Opslaan",
+        "sections": {
+            "needs-you": "Wacht op jou",
+            "new": "Ongelezen",
+            "running": "Actief"
+        },
+        "threadCount": "{count, plural, one {# thread} other {# threads}}",
+        "threads": "Threads"
+    },
+    "markdown": {
+        "code": "code",
+        "copied": "Gekopieerd",
+        "copy": "Kopiëren",
+        "draft": "Concept",
+        "image": "Afbeelding"
+    },
+    "messages": {
+        "askRerun": "{named, select, yes {Vraag {name}} other {Vraag je Chief of Staff}}",
+        "badResponse": "Slecht antwoord",
+        "compacting": "Comprimeren",
+        "copy": "Kopiëren",
+        "goodResponse": "Goed antwoord",
+        "needsYourAnswer": "Wacht op je antwoord",
+        "open": "{name} openen",
+        "photo": "Foto",
+        "regenerate": "Opnieuw genereren",
+        "replyBelow": "Antwoord hieronder.",
+        "runningTool": "{tool} uitvoeren",
+        "scrollToLatest": "Naar het laatste bericht scrollen",
+        "sentBy": "Verstuurd door {name}",
+        "relayedFor": "{named, select, yes {{name} voor {person}} other {Chief of Staff voor {person}}}",
+        "share": "Delen",
+        "showLess": "Minder tonen",
+        "showMore": "Meer tonen",
+        "thinking": "Denkt na"
+    },
+    "origins": {
+        "copied": "Gekopieerd",
+        "copy": "Kopiëren",
+        "installComplete": "Installatie voltooid",
+        "installGuideOf": "Installatiegids van {name}",
+        "installStarted": "Installatie gestart",
+        "noPayload": "Geen payload",
+        "payload": "Payload",
+        "prompt": "Prompt",
+        "promptOf": "Prompt van {name}",
+        "scheduledRun": "Geplande run",
+        "startedBy": "Deze sessie is gestart door <strong>{name}</strong>",
+        "truncated": "ingekort",
+        "viewDetails": "Details bekijken",
+        "viewGuide": "Gids bekijken",
+        "viewPayload": "Payload bekijken",
+        "viewPrompt": "Prompt bekijken",
+        "webhookReceived": "Webhook ontvangen",
+        "jobEnded": "Taak beëindigd op #{computer}",
+        "viewReport": "Rapport bekijken",
+        "reportOf": "Wat #{computer} meldde"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# bron} other {# bronnen}}",
+        "emailsVerified": "{valid} van {checked, plural, one {# e-mail} other {# e-mails}} geverifieerd",
+        "title": "Bronnen"
+    },
+    "pane": {
+        "answerPlaceholder": "Antwoord {name}",
+        "attachFailed": "Kon de bestanden niet bijvoegen",
+        "defaultModel": "Standaard · {model}",
+        "loadFailed": "We konden dit gesprek niet laden.",
+        "loading": "Gesprek laden",
+        "openBrowser": "Browser openen",
+        "retry": "Opnieuw proberen",
+        "stopTaskFailed": "Kon deze taak niet stoppen",
+        "takeControl": "Overnemen"
+    },
+    "queued": {
+        "attachmentsOnly": "Alleen bijlagen",
+        "badge": "In de wachtrij",
+        "remove": "Bericht uit wachtrij halen",
+        "sendNow": "Nu versturen",
+        "sendNowStops": "Nu versturen, stopt de huidige run"
+    },
+    "side": {
+        "strip": "{name} werkt door · niet toegevoegd aan het gesprek",
+        "exit": "Terug naar een gewoon bericht",
+        "placeholder": "Vraag zonder {name} te stoppen",
+        "badge": "Tussendoor",
+        "close": "Sluiten",
+        "answering": "{name} antwoordt…",
+        "footer": "Niet toegevoegd aan het gesprek",
+        "errors": {
+            "engineOutdated": "De machine van je workspace kan nog niet tussendoor antwoorden. Hij werkt zichzelf bij, probeer het later opnieuw.",
+            "budget": "Je {brand}-credits zijn op, dus {name} kon niet antwoorden.",
+            "planLimit": "Het abonnement van dit model heeft zijn gebruikslimiet bereikt. Kies een ander model en vraag het opnieuw.",
+            "sessionNotFound": "Dit gesprek bestaat niet meer. Open het opnieuw om tussendoor iets te vragen.",
+            "failed": "{name} kon niet antwoorden. Probeer het opnieuw."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Denkt na",
+        "waking": "Wordt wakker",
+        "working": "Aan het werk"
+    },
+    "resume": {
+        "continue": "<verb>Verdergaan met</verb> <name>{title}</name>",
+        "dismiss": "Sluiten",
+        "untitled": "Nieuw gesprek"
+    },
+    "screen": {
+        "disconnected": "Het scherm is weggevallen",
+        "error": "Het scherm is niet beschikbaar",
+        "handBackFailed": "Kon de browser niet teruggeven",
+        "resize": "Schermgrootte aanpassen"
+    },
+    "skillUpdateFailed": "Kon de skill niet bijwerken",
+    "takeover": {
+        "closing": "Sluiten…",
+        "done": "Klaar",
+        "openAgain": "Opnieuw openen",
+        "openBrowser": "Browser openen",
+        "opened": "De browser staat open op het bureaublad van je coworker. Kom hier terug als je klaar bent.",
+        "opensBrowser": "Opent de browser van je coworker, zodat jij hem bedient.",
+        "opensSite": "Opent {site} in de browser van je coworker, zodat jij hem bedient.",
+        "privacy": "Waar je inlogt, blijft in de browser van deze coworker op jouw machine.",
+        "skip": "Overslaan",
+        "skipTakeover": "Browser overnemen overslaan"
+    },
+    "threadBranch": {
+        "needs": "Wacht op jou",
+        "error": "Fout",
+        "running": "Actief",
+        "open": "Thread {title} openen",
+        "opener": {
+            "schedule": "Geplande run · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Gevraagd door {name}",
+            "askedByUnknown": "Gevraagd door een andere coworker",
+            "started": "Heeft een thread gestart"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Transcript kopiëren",
+        "hideTranscript": "Transcript verbergen",
+        "pause": "Pauzeren",
+        "play": "Spraakbericht afspelen",
+        "recording": "Opnemen",
+        "seek": "Zoeken",
+        "sendFailed": "Kon die opname niet versturen.",
+        "sending": "Opname versturen",
+        "silent": "Er was niets te horen in die opname.",
+        "transcript": "Transcript",
+        "waitingForMicrophone": "Wachten op de microfoon…"
+    },
+    "browser": {
+        "close": "Sluiten",
+        "reload": "Opnieuw laden",
+        "pageActions": "Acties voor {host}",
+        "share": "Delen",
+        "openInBrowser": "Openen in browser",
+        "copyLink": "Link kopiëren",
+        "backToChat": "Terug naar het gesprek",
+        "brand": "Rerun"
+    },
+    "quote": {
+        "placeholder": "Reageer op deze passage…",
+        "remove": "Citaat verwijderen",
+        "you": "Jij",
+        "showSource": "Naar het geciteerde bericht"
+    },
+    "messageActions": {
+        "edit": "Bewerken",
+        "regenerate": "Opnieuw genereren",
+        "copy": "Kopiëren",
+        "copyLink": "Link kopiëren",
+        "delete": "Verwijderen",
+        "cancel": "Annuleren",
+        "editing": "Bericht bewerken",
+        "editHint": "De antwoorden erna worden vervangen.",
+        "cancelEdit": "Bewerken annuleren",
+        "deleteTitle": "Dit bericht verwijderen?",
+        "deleteUserDescription": "Ook {name} ziet het dan niet meer. De antwoorden blijven in het gesprek.",
+        "deleteReplyDescription": "Het verdwijnt uit het gesprek en ook {name} ziet het niet meer.",
+        "busy": "Wacht tot het antwoord klaar is voordat je een bericht wijzigt.",
+        "engineOutdated": "Werk de machine van deze workspace bij om berichten te bewerken.",
+        "notReady": "Dit bericht wordt nog opgeslagen. Probeer het zo opnieuw.",
+        "failed": "Het bericht kon niet worden gewijzigd. Probeer het opnieuw."
+    }
+}

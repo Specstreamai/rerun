@@ -1,0 +1,588 @@
+{
+    "jobs": {
+        "bookkeeper": "Boekhouder",
+        "executiveAssistant": "Directieassistent",
+        "contentMarketer": "Contentmarketeer",
+        "outreach": "Outreach",
+        "sdr": "SDR",
+        "customerSupport": "Klantenservice",
+        "seoWriter": "SEO-schrijver",
+        "cashController": "Cashcontroller",
+        "officeManager": "Officemanager",
+        "salesRep": "Verkoper",
+        "socialManager": "Socialmediamanager",
+        "newsletterWriter": "Nieuwsbriefschrijver"
+    },
+    "heroSuggestions": {
+        "leads": {
+            "title": "Leads verzamelen",
+            "description": "Elke ochtend een verse lijst leads.",
+            "name": "Lead Finder",
+            "kickoff": "Zoek elke ochtend nieuwe leads en zet ze in mijn lijst"
+        },
+        "ads": {
+            "title": "Ads en verkoop",
+            "description": "Wat je schrapt en wat je opschaalt, op basis van je eigen cijfers.",
+            "name": "Ads Watcher",
+            "kickoff": "Volg mijn advertentie-uitgaven en verkoop en meld wat weg kan"
+        },
+        "inbound": {
+            "title": "Inbound reacties",
+            "description": "Nieuwe leads beantwoord terwijl ze nog warm zijn.",
+            "name": "Lead Responder",
+            "kickoff": "Beantwoord nieuwe leads binnen minuten, niet uren"
+        },
+        "seo": {
+            "title": "SEO-schrijver",
+            "description": "Elke week één artikel onderzocht, geschreven en gepubliceerd.",
+            "name": "SEO Writer",
+            "kickoff": "Schrijf en publiceer elke maandag een artikel"
+        }
+    },
+    "boards": {
+        "crew": {
+            "label": "Workspaces",
+            "invite": "Teamgenoten uitnodigen"
+        }
+    },
+    "plan": {
+        "cards": {
+            "model": {
+                "title": "Gebruik je eigen model",
+                "body": "Koppel je eigen Claude- of ChatGPT-abonnement, je API-sleutels of de inbegrepen Rerun-credits."
+            },
+            "team": {
+                "title": "Gemaakt voor teams",
+                "body": "Nodig je hele team gratis uit, zonder extra kosten."
+            },
+            "runs": {
+                "title": "Plan taken en triggers",
+                "body": "Elke ochtend, elke maandag, of als een app aanroept."
+            }
+        },
+        "machine": {
+            "connected": "Gekoppeld",
+            "usage": "Sessie 23% gebruikt, reset over 2u",
+            "subscriptions": "Je abonnementen",
+            "keys": "Je API-sleutels"
+        },
+        "sources": {
+            "claude": {
+                "name": "Claude Pro of Max",
+                "hint": "Ingelogd met je Claude-account"
+            },
+            "chatgpt": {
+                "name": "ChatGPT Plus of Pro",
+                "hint": "Ingelogd met je ChatGPT-account"
+            },
+            "anthropic": {
+                "name": "Anthropic",
+                "hint": "Claude-modellen, per token betaald"
+            },
+            "openai": {
+                "name": "OpenAI",
+                "hint": "GPT-modellen, per token betaald"
+            },
+            "google": {
+                "name": "Google",
+                "hint": "Gemini-modellen, per token betaald"
+            },
+            "openrouter": {
+                "name": "OpenRouter",
+                "hint": "Elk model achter één sleutel"
+            }
+        },
+        "composer": "Zoek 30 CFO's bij logistieke bedrijven in Dubai.",
+        "members": {
+            "title": "Leden",
+            "lead": "Nodig teamgenoten uit om samen te werken in deze workspace.",
+            "field": "Uitnodigen via e-mail",
+            "action": "Uitnodigen",
+            "owner": "Eigenaar",
+            "pending": "In afwachting"
+        },
+        "routines": {
+            "title": "Routines",
+            "action": "Nieuw",
+            "items": {
+                "invoices": {
+                    "name": "Onbetaalde facturen najagen",
+                    "when": "Elke werkdag om 07:00 · Europe/Paris",
+                    "badge": "over 34m"
+                },
+                "payment": {
+                    "name": "Mislukte betaling melden",
+                    "when": "Als Stripe de webhook aanroept",
+                    "badge": "luistert"
+                },
+                "drafts": {
+                    "name": "De drie concepten van vandaag posten",
+                    "when": "Elke dag om 11:30",
+                    "badge": "11:30"
+                },
+                "welcome": {
+                    "name": "Nieuwe klant verwelkomen",
+                    "when": "Als je CRM de webhook aanroept",
+                    "badge": "luistert"
+                },
+                "ranking": {
+                    "name": "Wekelijks rankingrapport",
+                    "when": "Elke vrijdag om 09:00",
+                    "badge": "vr 09:00"
+                },
+                "close": {
+                    "name": "De maand afsluiten",
+                    "when": "Op de laatste dag van de maand om 18:00",
+                    "badge": "31/10"
+                }
+            }
+        },
+        "schedule": {
+            "repeat": "Herhalen",
+            "every": "Elke werkdag",
+            "hook": "Webhook-URL",
+            "next": "Volgende run vandaag om 07:00",
+            "save": "Opslaan"
+        },
+        "bring": {
+            "title": "Gebruik de AI waar je al voor betaalt",
+            "body": "Koppel het <chatgpt>ChatGPT</chatgpt>-, <claude>Claude</claude>- of <opencode>OpenCode</opencode>-abonnement dat je al hebt, je eigen API-sleutels of de inbegrepen Rerun-credits."
+        }
+    },
+    "steps": {
+        "label": "Hoe het begint",
+        "title": "Drie simpele stappen <br></br>om gratis te beginnen.",
+        "items": {
+            "connect": {
+                "title": "Koppel waar je al voor betaalt",
+                "body": "Je Claude- of ChatGPT-account, één keer inloggen. Of een sleutel, of het tegoed dat bij het abonnement hoort."
+            },
+            "hire": {
+                "title": "Neem een Coworker aan",
+                "body": "Kies een kant-en-klare en beantwoord zijn vragen. Of beschrijf het werk in één zin."
+            },
+            "run": {
+                "title": "Coworkers maken het werk af",
+                "body": "Volgens een schema, via een trigger of op verzoek, voor elke taak die je aan een collega zou geven."
+            }
+        },
+        "rail": {
+            "board": "Bord",
+            "hire": "Nieuwe Coworker",
+            "inbox": "Inbox",
+            "brain": "Brain",
+            "providers": "AI-providers"
+        },
+        "connect": {
+            "label": "AI-providers",
+            "description": "De abonnementen en API-sleutels waarop je Coworkers draaien.",
+            "subscriptions": "Je abonnementen",
+            "keys": "Je API-sleutels",
+            "ready": "Klaar",
+            "connect": "Koppelen",
+            "connecting": "Koppelen...",
+            "sources": {
+                "chatgpt": {
+                    "name": "ChatGPT-abonnement",
+                    "summary": "Codex, op je eigen abonnement."
+                },
+                "claude": {
+                    "name": "Claude-abonnement",
+                    "summary": "Claude Code, op je eigen abonnement."
+                },
+                "google": {
+                    "name": "Google API-sleutel",
+                    "summary": "Gemini-modellen, per token betaald."
+                },
+                "openrouter": {
+                    "name": "OpenRouter API-sleutel",
+                    "summary": "Elk model achter één sleutel."
+                },
+                "anthropic": {
+                    "name": "Anthropic API-sleutel",
+                    "summary": "Claude-modellen, per token betaald."
+                }
+            }
+        },
+        "hire": {
+            "label": "Nieuwe Coworker",
+            "description": "Beschrijf het werk, of begin met een die voor je is gekozen.",
+            "job": "Jaag elke onbetaalde factuur na en laat me maandag weten hoe het ging.",
+            "mark": "maandag",
+            "schedule": "elke maandag",
+            "title": "Wat moet je nieuwe Coworker doen?",
+            "titleNamed": "Wat moet {name} doen?"
+        },
+        "board": {
+            "box": "Operations",
+            "beats": {
+                "chased": "Ma 7:00. 3 facturen nagejaagd",
+                "drafted": "Mail van Acme. Antwoord klaar",
+                "closed": "Acme betaald. Factuur dicht",
+                "followUp": "Follow-up verstuurd, zoals gevraagd"
+            }
+        }
+    },
+    "layer": {
+        "eyebrows": {
+            "live": "Je workspace",
+            "gains": "Je workspace",
+            "week": "Een gewone week",
+            "anatomy": "Wat een Coworker is",
+            "jobs": "Nog met de hand gedaan",
+            "steps": "Hoe het begint",
+            "cloud": "Wat ze doen"
+        },
+        "gainTitles": {
+            "tidy": {
+                "lead": "Je hele bedrijf,",
+                "mid": "georganiseerd."
+            },
+            "organized": {
+                "lead": "Je hele bedrijf,",
+                "mid": "georganiseerd.",
+                "tail": "En het blijft vanzelf zo."
+            },
+            "never": {
+                "lead": "Besteed nooit meer",
+                "mid": "een uur",
+                "tail": "aan het organiseren van je bedrijf."
+            },
+            "once": {
+                "lead": "Ruim je bedrijf",
+                "mid": "één keer op.",
+                "tail": "Het valt nooit meer uit elkaar."
+            },
+            "board": {
+                "lead": "Een",
+                "mid": "bedrijf dat je ziet,",
+                "tail": "geen map waarin je moet graven."
+            },
+            "mess": {
+                "lead": "Twintig",
+                "mid": "Coworkers.",
+                "tail": "Nul rommel om achter ze op te ruimen."
+            },
+            "files": {
+                "lead": "Alles",
+                "mid": "op zijn plek,",
+                "tail": "zonder dat je ooit iets hebt opgeborgen."
+            },
+            "brief": {
+                "lead": "Richt je",
+                "mid": "workspace één keer in.",
+                "tail": "Brief nooit meer een Coworker twee keer."
+            },
+            "workspace": {
+                "lead": "Een",
+                "mid": "workspace die",
+                "tail": "je bedrijf kent."
+            },
+            "concretely": {
+                "lead": "Wat brengt Rerun",
+                "mid": "echt",
+                "tail": "voor je bedrijf?"
+            },
+            "needs": {
+                "lead": "Rerun",
+                "mid": "is alles wat je",
+                "tail": "bedrijf nodig heeft."
+            }
+        },
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Sales",
+            "finance": "Financiën",
+            "admin": "Administratie",
+            "support": "Support"
+        },
+        "says": {
+            "posts": "Zes posts ingepland deze week",
+            "founders": "40 founders gemaild vandaag",
+            "invoices": "3 late facturen najagen",
+            "emails": "41 nieuwe e-mails sorteren",
+            "demos": "12 demo's geboekt deze week",
+            "inbox": "Inbox weer op nul"
+        },
+        "live": {
+            "tablist": "Stappen van de workspace",
+            "steps": {
+                "boxes": {
+                    "tab": "Boxes",
+                    "title": "Orden je werk in Boxes",
+                    "body": "Marketing, Sales, Financiën, Administratie. Eén Box per afdeling, per klant of per project."
+                },
+                "coworkers": {
+                    "tab": "Coworkers",
+                    "title": "Neem de Coworkers aan die je nodig hebt",
+                    "body": "Outreach, boekhouding, support: elk komt in zijn Box terecht, met een eigen geheugen en eigen apps."
+                },
+                "brain": {
+                    "tab": "Bedrijfsbrein",
+                    "title": "Eén brein voor het bedrijf",
+                    "body": "Je aanbod, je markt, je toon. Eén keer geschreven, en elke Coworker leest het voor elke run."
+                },
+                "workspaces": {
+                    "tab": "Workspaces",
+                    "title": "Beheer meerdere workspaces tegelijk",
+                    "body": "Een klant, een merk, een bijzaak. Elk heeft zijn eigen Coworkers en zijn eigen machine."
+                }
+            },
+            "brain": "Bedrijfsbrein",
+            "workspaces": {
+                "company": "Je bedrijf",
+                "studio": "Je tweede bedrijf",
+                "spare": "Je zijproject"
+            },
+            "plan": "{coworkers, plural, one {# coworker} other {# coworkers}} · {seats, plural, one {# plek} other {# plekken}}",
+            "menu": {
+                "settings": "Instellingen",
+                "invite": "Uitnodigen",
+                "brain": "Brain",
+                "aiProviders": "AI-providers",
+                "apiKeys": "API-sleutels en MCP",
+                "pro": "PRO",
+                "billing": "Facturatie",
+                "newWorkspace": "Nieuwe workspace"
+            }
+        },
+        "brain": {
+            "title": "Brain",
+            "search": "Zoeken",
+            "company": "Bedrijf",
+            "lead": "Wat elke Coworker leest.",
+            "pages": {
+                "offering": "Aanbod",
+                "market": "Markt",
+                "voice": "Toon",
+                "team": "Team",
+                "stack": "Stack"
+            },
+            "sources": {
+                "pricingPage": "Prijspagina",
+                "webSearch": "Zoeken op het web",
+                "website": "Website"
+            }
+        },
+        "workspaces": {
+            "new": "Nieuwe workspace",
+            "newHint": "Eigen Coworkers, eigen machine, eigen leden"
+        }
+    },
+    "testimonials": {
+        "label": "Klanten",
+        "title": "<keep>Hun <chip>Coworkers</chip></keep> zijn al aan het werk.",
+        "sub": "Echte workspaces, in hun eigen woorden.",
+        "role": "{role} bij<org>{company}</org>",
+        "carousel": "Klantervaringen",
+        "slide": "{index} van {total}",
+        "dots": "Kies een klantervaring",
+        "dot": "{company}, klantervaring {index} van {total}"
+    },
+    "faq": {
+        "label": "Vragen",
+        "title": "Veelgestelde <mark>vragen</mark>.",
+        "sub": "Alles wat mensen vragen voordat ze hun eerste Coworker aannemen. Staat jouw vraag er niet bij? De founders staan hieronder.",
+        "categories": {
+            "general": "Algemeen",
+            "how": "Hoe het werkt",
+            "features": "Functies en gebruik",
+            "billing": "Abonnementen en facturatie"
+        },
+        "migrate": {
+            "label": "Verhuis je hele setup in vijf minuten.",
+            "aria": "Overstappen van een andere tool"
+        },
+        "team": {
+            "role": "Medeoprichter",
+            "title": "Nog een vraag? <fade>Vraag het de founders.</fade>",
+            "sub": "We zijn met z'n tweeën en bouwen Rerun zelf. Mail ons, of stel je vraag in de Discord.",
+            "email": "Mail de founders",
+            "discord": "Word lid van de Discord"
+        },
+        "items": {
+            "better": {
+                "question": "Waarom doet een Coworker dezelfde taak beter dan Claude of ChatGPT?",
+                "answer": "Omdat een chatbot stopt bij het antwoord. Hij schrijft de e-mail, en jij opent nog steeds het tabblad, kopieert de tekst, logt in op dat oude portaal en verstuurt hem. Een Coworker heeft een eigen computer en jouw apps, dus doet hij die stappen zelf, en hij begint om 7 uur 's ochtends uit zichzelf, zonder dat jij iets opent."
+            },
+            "flows": {
+                "question": "Wat is het verschil met Zapier, Make of n8n?",
+                "answer": "Die voeren een vaste flow uit, stap voor stap, en lopen vast zodra een pagina of e-mail verandert. Een Coworker werkt vanuit een doel: hij past zich aan wat hij tegenkomt en laat je elke stap zien die hij zette."
+            },
+            "start": {
+                "question": "Ik weet niet wat ik als eerste moet overdragen. Waar begin ik?",
+                "answer": "Neem het werk dat je elke week opnieuw doet en waar je tegen opziet: facturen najagen, de inbox sorteren, het maandagrapport. De voorbeelden op deze pagina zijn wat mensen als eerste overdragen."
+            },
+            "code": {
+                "question": "Moet ik kunnen programmeren?",
+                "answer": "Nee. Beschrijf het werk in gewone woorden, of installeer een kant-en-klare Coworker. Hij schrijft zijn eigen skills en koppelt de apps die hij nodig heeft."
+            },
+            "readyMade": {
+                "question": "Kan ik beginnen met iets kant-en-klaars?",
+                "answer": "Ja. De bibliotheek heeft Coworkers die al voor een vak zijn gebouwd: bureaus, e-commerce, SaaS, sales, recruitment en meer. Installeer er een, koppel hem aan je eigen apps en pas aan wat niet past bij hoe jij werkt."
+            },
+            "experts": {
+                "question": "Kan iemand mijn Coworkers voor me inrichten?",
+                "answer": "Ja. De experts van Rerun bouwen en installeren Coworkers voor hun beroep, en je kunt ze bekijken en er een inhuren. Wij tweeën die Rerun bouwen, antwoorden ook gratis in de Discord.",
+                "link": "experts"
+            },
+            "whiteLabel": {
+                "question": "Ik heb een bureau. Kan ik Rerun onder mijn eigen merk verkopen?",
+                "answer": "Ja. Met white label draait Rerun onder jouw naam, jouw logo en jouw domein, met een workspace voor elk van je klanten. Schrijf de founders om het in te richten."
+            },
+            "safe": {
+                "question": "Zijn mijn gegevens veilig?",
+                "answer": "Je workspace heeft een eigen privémachine, afgeschermd van alle andere klanten, en je gegevens blijven daarin. We trainen geen modellen op je content, en ons account bij de modelproviders die we gebruiken laat alleen de modellen door die er ook niet op trainen."
+            },
+            "setup": {
+                "question": "Wat moet ik eigenlijk instellen?",
+                "answer": "Drie dingen, één keer. Koppel de apps die je bedrijf al gebruikt, neem een Coworker aan en vertel hem wat zijn werk is, en zeg dan wanneer hij moet draaien. Daarna neemt hij het over."
+            },
+            "howLong": {
+                "question": "Hoe snel is mijn eerste Coworker aan het werk?",
+                "answer": "Een paar minuten. Kies een kant-en-klare Coworker of beschrijf het werk in je eigen woorden, koppel een of twee tools, en hij begint."
+            },
+            "where": {
+                "question": "Waar draaien mijn Coworkers eigenlijk?",
+                "answer": "Op hun eigen machine in de cloud, in Europa, één per workspace en afgeschermd van iedereen. Hij staat altijd aan, en zijn bestanden, zijn geheugen en zijn databases blijven daarbinnen."
+            },
+            "selfHost": {
+                "question": "Kan ik Rerun zelf hosten?",
+                "answer": "Ja. Rerun is open source onder AGPL-3.0 en draait met Docker op je eigen computer of server."
+            },
+            "laptop": {
+                "question": "Blijft het draaien als mijn laptop dicht is?",
+                "answer": "Ja. Je Coworkers wonen op hun eigen machine in de cloud, die nooit slaapt. Klap je laptop dicht, ga naar bed: de run van 7 uur gebeurt gewoon, en het resultaat staat klaar als je terugkomt."
+            },
+            "memory": {
+                "question": "Onthoudt een Coworker mijn bedrijf tussen runs?",
+                "answer": "Ja, en daar zit het meeste van zijn waarde. Hij houdt zijn eigen bestanden, zijn eigen notities en wat hij heeft geleerd over je aanbod, je markt en je klanten bij, dus hij weet dat Acme na 60 dagen betaalt zonder dat je het twee keer zegt. Op maandag begint een chatbot bij nul; jouw Coworker opent het dossier dat hij al weken bijhoudt."
+            },
+            "unwanted": {
+                "question": "Wat als een Coworker iets doet wat ik niet wilde?",
+                "answer": "Hij stopt en vraagt het eerst. Voor alles wat ertoe doet, zoals geld uitgeven, een klant mailen of iets verwijderen, pauzeert hij en wacht hij op je ja. En elke run staat op het bord, dus er gebeurt niets wat je achteraf niet kunt zien."
+            },
+            "tools": {
+                "question": "Welke tools kunnen mijn Coworkers gebruiken?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive en {connectors}+ andere, plus elke MCP-server, en je Coworker koppelt zelf de tools die zijn werk nodig heeft. Hij gebruikt zelfs tools zonder connector: hij opent ze op zijn eigen computer, zoals jij dat zou doen."
+            },
+            "together": {
+                "question": "Kunnen Coworkers samenwerken?",
+                "answer": "Ja. Ze geven werk aan elkaar door: de een vindt de leads, de volgende schrijft ze aan, een derde archiveert het resultaat. Je vraagt het één keer, en de keten loopt zonder dat jij ertussen zit."
+            },
+            "team": {
+                "question": "Kan mijn hele team het gebruiken?",
+                "answer": "Ja, met zoveel teamgenoten als je wilt, zonder extra kosten. Iedereen deelt één bord, iedereen kan een wachtende Coworker antwoorden, en zijn geheugen en skills blijven bij de workspace als iemand vertrekt."
+            },
+            "watch": {
+                "question": "Kan ik ze live zien werken?",
+                "answer": "Ja, daar draait het om. Elke Coworker staat op één bord, realtime bijgewerkt terwijl hij werkt, met de volledige geschiedenis van elke run als je de details wilt."
+            },
+            "takeOver": {
+                "question": "Kan ik midden in een run overnemen?",
+                "answer": "Ja. Open zijn scherm en pak de muis: log zelf in, verbeter het veld dat hij fout had en geef het terug. Hij gaat verder vanaf die pagina."
+            },
+            "wrong": {
+                "question": "Hoe weet ik wanneer er iets misgaat?",
+                "answer": "Hij vertelt het je. Een mislukte run, een vraag, een goedkeuring die wacht, een app die zijn verbinding kwijt is: elk daarvan laat de Coworker opvallen op het bord en bereikt je via e-mail of een melding, voor welke je maar op de hoogte wilt zijn."
+            },
+            "stuck": {
+                "question": "Wat als een Coworker vastloopt terwijl ik weg ben?",
+                "answer": "Hij wacht, en iedereen in je team kan hem antwoorden. Hij gaat seconden later precies verder waar hij stopte. Je kunt hem ook regels geven om zelf te antwoorden, zodat hij alleen wacht op de beslissingen die je zelf wilt nemen."
+            },
+            "phone": {
+                "question": "Kan ik Rerun op mijn telefoon gebruiken?",
+                "answer": "Ja. Rerun heeft een eigen app in de App Store en Google Play: het bord, de gesprekken en de goedkeuringen, gemaakt voor een klein scherm."
+            },
+            "billing": {
+                "question": "Hoe werkt de facturatie? Betaal ik per persoon?",
+                "answer": "Nooit per persoon. Voor {price} per maand krijg je onbeperkt Coworkers, hun privémachine en zoveel teamgenoten in de workspace als je wilt, zonder extra kosten. Het enige dat met je meegroeit is je Rerun-tegoed. Dat tegoed is niet alleen voor de modellen die wij hosten: het betaalt ook de verzoeken die je Coworkers doen aan de {connectors}+ tools."
+            },
+            "subscription": {
+                "question": "Heb ik een Claude- of ChatGPT-abonnement nodig?",
+                "answer": "Nee. Elk abonnement komt met tegoed op de modellen die wij hosten, dus je Coworkers werken vanaf dag één zonder dat je iets hoeft te koppelen. Je eigen Claude- of ChatGPT-abonnement koppelen kan als je er al voor betaalt: die runs kosten je dan niets bij ons, en we tellen ze nooit mee."
+            },
+            "models": {
+                "question": "Welke AI-modellen kan ik gebruiken?",
+                "answer": "Claude, ChatGPT, Grok en meer, en je kiest per Coworker: het snelle goedkope model om een inbox te sorteren, het sterkste voor het werk dat goed moet zijn."
+            },
+            "data": {
+                "question": "Wat kosten de e-mailadressen, telefoonnummers en andere data?",
+                "answer": "Ze gaan van je Rerun-tegoed af, en een e-mailadres of telefoonnummer wordt alleen betaald als het gevonden wordt. Voor een zoekopdracht vertelt je Coworker wat het kost en wacht hij op je ja. Je hoeft je bij geen enkele dataprovider te abonneren."
+            },
+            "social": {
+                "question": "Zijn LinkedIn en WhatsApp inbegrepen?",
+                "answer": "Het zijn betaalde add-ons, apart verkocht. Leadverrijking kan ook via je eigen Apollo-, Clay- of Prospeo-account."
+            }
+        }
+    },
+    "foreman": {
+        "role": "Je Chief of Staff",
+        "title": "Je nieuwe favoriete teamgenoot.",
+        "powers": {
+            "voice": {
+                "title": "Stuur je Coworkers aan met je stem",
+                "detail": "Houd <kbd>Space</kbd> ingedrukt en zeg wat je nodig hebt. Hij geeft het door aan de juiste Coworker."
+            },
+            "partner": {
+                "title": "Een proactieve partner voor je bedrijf",
+                "detail": "Hij handelt voordat je het vraagt, in je hele bedrijf en bij elke Coworker."
+            },
+            "autopilot": {
+                "title": "Zet je bedrijf op de automatische piloot",
+                "detail": "Als jij vrij bent, stuurt hij je Coworkers aan en beantwoordt hij ze volgens jouw regels."
+            }
+        },
+        "voice": {
+            "listening": "Luistert · laat Space los om te versturen",
+            "transcribing": "Uitschrijven...",
+            "thinking": "Denkt na...",
+            "running": "Voert Coworker berichten uit",
+            "space": "Space",
+            "prompts": {
+                "lastNight": "Wat draaide er vannacht?",
+                "failed": "Waarom is die run mislukt?",
+                "build": "Maak een nieuwe Coworker voor me"
+            },
+            "reply": "Komt eraan! 🙌 Ik heb je Sales Development Rep gevraagd om de nieuwe leads van deze week. Ze staan voor 12 uur in je inbox.",
+            "open": "Gesprek openen"
+        },
+        "partner": {
+            "thinking": "Denkt na...",
+            "pastDue": "12 facturen zijn deze week te laat.",
+            "offer": "Zal ik een Boekhouder aannemen om ze elke maandag na te jagen?",
+            "yes": "Ja, doe maar.",
+            "running": "Voert Coworker maken uit",
+            "steps": "{count, plural, one {# stap} other {# stappen}}",
+            "done": "Klaar! Je Boekhouder begint maandag om 9 uur."
+        },
+        "autopilot": {
+            "name": "Autopilot",
+            "answering": "Beantwoordt {job}...",
+            "leftForYou": "Voor jou bewaard",
+            "answered": "Beantwoord",
+            "rules": "Antwoordt volgens jouw regels",
+            "now": "nu",
+            "waiting": "Wacht op jou",
+            "byAutopilot": "Beantwoord door Autopilot",
+            "to": "Autopilot · aan je {job}",
+            "asks": {
+                "reminder": {
+                    "topic": "Onbetaalde facturen",
+                    "question": "Vandaag de derde herinnering naar Acme sturen?",
+                    "answer": "Ja, vandaag. Houd het vriendelijk."
+                },
+                "leads": {
+                    "topic": "Nieuwe leads",
+                    "question": "De 12 nieuwe leads nu mailen?",
+                    "answer": "Ja, met de template van april."
+                },
+                "verify": {
+                    "topic": "Leadonderzoek",
+                    "question": "{amount} betalen om 50 leads te verifiëren?",
+                    "answer": "Uitgaven wachten op je ja."
+                }
+            }
+        }
+    }
+}

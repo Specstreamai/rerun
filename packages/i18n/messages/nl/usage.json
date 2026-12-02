@@ -1,0 +1,154 @@
+{
+    "title": "Gebruik",
+    "description": "Tokens, modellen en kosten van elke coworker, live bijgehouden.",
+    "live": "Live",
+    "truncated": "Alleen de meest recente runs van deze periode worden getoond. Kies een kortere periode om ze allemaal te zien.",
+    "lessThan": "<{amount}",
+    "noPrice": "Geen prijs",
+    "noPriceHint": "Dit model wordt door de aanbieder zelf gefactureerd (abonnement, je eigen API-sleutel of een eigen endpoint). {brand} telt de tokens, maar kan er geen prijs aan hangen.",
+    "runsCount": "{count, plural, one {# run} other {# runs}}",
+    "coworker": {
+        "gone": "Verwijderde coworker"
+    },
+    "model": {
+        "unknown": "Onbekend model",
+        "subscription": "{model} (abonnement)"
+    },
+    "starter": {
+        "member": "Lid",
+        "formerMember": "Voormalig lid",
+        "one": {
+            "coworker": "Andere coworker",
+            "schedule": "Planning",
+            "webhook": "Webhook",
+            "checkin": "Check-in",
+            "job": "Computertaak",
+            "api": "API",
+            "unknown": "Niet vastgelegd"
+        },
+        "many": {
+            "coworker": "Andere coworkers",
+            "schedule": "Planningen",
+            "webhook": "Webhooks",
+            "checkin": "Check-ins",
+            "job": "Computertaken",
+            "api": "API",
+            "unknown": "Niet vastgelegd"
+        },
+        "sub": {
+            "coworker": "Gedelegeerd werk",
+            "schedule": "Geen persoon erachter",
+            "webhook": "Van buitenaf gestart",
+            "checkin": "De Chief of Staff zelf",
+            "job": "Een taak klaar op een computer",
+            "api": "API- of MCP-client",
+            "unknown": "Runs van vóór het bijhouden"
+        }
+    },
+    "pricing": {
+        "priced": "Met prijs",
+        "unpriced": "Zonder prijs"
+    },
+    "period": {
+        "today": "Vandaag",
+        "7d": "Laatste 7 dagen",
+        "30d": "Laatste 30 dagen",
+        "90d": "Laatste 90 dagen",
+        "mtd": "Deze maand tot nu",
+        "range": "{from} - {to}",
+        "cancel": "Annuleren",
+        "apply": "Toepassen"
+    },
+    "filters": {
+        "coworkers": "Coworkers",
+        "starters": "Gestart door",
+        "models": "Modellen",
+        "pricing": "Kosten",
+        "export": "CSV exporteren",
+        "remove": "Filter verwijderen",
+        "clearAll": "Alles wissen",
+        "shown": "{shownText} van {totalText} {total, plural, one {run} other {runs}}"
+    },
+    "kpi": {
+        "runs": "Runs",
+        "same": "Gelijk aan eerder",
+        "vsPrevious": "{percent}%<muted>t.o.v. vorige</muted>",
+        "tokens": "Input · output",
+        "inOut": "{input} · {output}",
+        "tokensDetail": "Gelezen en geschreven tokens",
+        "notPriced": "Zonder prijs",
+        "notPricedDetail": "Abonnement of eigen model",
+        "notRecorded": "Niet vastgelegd",
+        "notRecordedDetail": "Geen bekende starter"
+    },
+    "chart": {
+        "spend": "Kosten",
+        "tokens": "Tokens",
+        "total": {
+            "cost": "Totale kosten",
+            "tokens": "Totaal tokens"
+        },
+        "average": {
+            "hour": "Gemiddeld per uur",
+            "day": "Gemiddeld per dag",
+            "week": "Gemiddeld per week"
+        },
+        "busiest": "{label} · drukst",
+        "soFar": "{label} · tot nu",
+        "before": "Eerder <value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "Overig",
+        "by": {
+            "coworker": "Per coworker",
+            "starter": "Per starter",
+            "model": "Per model"
+        },
+        "granularity": {
+            "hour": "Per uur",
+            "day": "Per dag",
+            "week": "Per week"
+        }
+    },
+    "rankings": {
+        "coworker": "Per coworker",
+        "starter": "Gestart door",
+        "model": "Per model"
+    },
+    "coverage": {
+        "unpriced": "{count, plural, one {# run gebruikte een model waar {brand} geen prijs aan kan hangen (abonnement, je eigen sleutel of een eigen endpoint): de tokens worden geteld, de kosten niet.} other {# runs gebruikten een model waar {brand} geen prijs aan kan hangen (abonnement, je eigen sleutel of een eigen endpoint): de tokens worden geteld, de kosten niet.}}",
+        "unattributed": "{count, plural, one {# run heeft geen vastgelegde starter en wordt nooit aan een persoon toegerekend.} other {# runs hebben geen vastgelegde starter en worden nooit aan een persoon toegerekend.}}"
+    },
+    "runs": {
+        "title": "Runs",
+        "search": "Runs zoeken",
+        "when": "Wanneer",
+        "coworker": "Coworker",
+        "startedBy": "Gestart door",
+        "model": "Model",
+        "input": "Input",
+        "output": "Output",
+        "cost": "Kosten",
+        "running": "Bezig",
+        "inOut": "{input} in · {output} uit",
+        "none": "Geen run komt overeen met deze filters.",
+        "more": "Nog {count} tonen"
+    },
+    "empty": {
+        "short": "Geen runs in deze periode."
+    },
+    "error": {
+        "noEngine": {
+            "title": "Nog geen machine",
+            "description": "Het gebruik verschijnt zodra de machine van de workspace de eerste coworker draait."
+        },
+        "unreachable": {
+            "title": "Gebruik is nu niet beschikbaar",
+            "description": "De machine van de workspace reageerde niet. Het ververst vanzelf zodra die weer bereikbaar is."
+        },
+        "outdated": {
+            "title": "Gebruik vraagt een nieuwere machine",
+            "description": "De machine van de workspace draait een oudere versie. Het gebruik verschijnt zodra die is bijgewerkt."
+        }
+    }
+}

@@ -1,0 +1,192 @@
+{
+    "sheet": {
+        "back": "Terug",
+        "close": "Sluiten"
+    },
+    "badge": {
+        "creditsUsedUp": "Credits op",
+        "signInAgain": "Opnieuw inloggen",
+        "keyRejected": "Sleutel geweigerd",
+        "keyMissing": "Sleutel ontbreekt",
+        "ready": "Klaar"
+    },
+    "usage": {
+        "agentsFallBack": "{agents} vallen terug op het standaardmodel van de workspace.",
+        "automationsFallBack": "{count, plural, one {1 automatisering valt} other {# automatiseringen vallen}} terug op het standaardmodel van de workspace.",
+        "agentsAndAutomationsFallBack": "{agents} en {count, plural, one {1 automatisering} other {# automatiseringen}} vallen terug op het standaardmodel van de workspace.",
+        "holdsDefault": "Dit is het standaardmodel van de workspace, dat wordt gewist: elke coworker zonder eigen keuze valt terug op Rerun.",
+        "nothingRuns": "De inloggegevens zijn verwijderd. Er draait niets op."
+    },
+    "list": {
+        "title": "AI-providers",
+        "notAnswering": "De machine van deze workspace reageert niet. Probeer het zo opnieuw.",
+        "defaultModel": "Standaardmodel",
+        "included": "Inbegrepen",
+        "subscriptions": "Je abonnementen",
+        "subscriptionsPitch": "Gebruik je al Claude Code of Codex? Je coworkers kunnen op je abonnement draaien.",
+        "addSubscription": "Abonnement toevoegen",
+        "apiKeys": "Je API-sleutels",
+        "apiKeysPitch": "Betaal je provider rechtstreeks, per token.",
+        "addApiKey": "API-sleutel toevoegen",
+        "via": "Via {name}",
+        "creditsUsedUpPickModel": "De Rerun-credits zijn op tot ze {backOn} terug zijn, dus coworkers zonder eigen model staan op pauze. Kies een ander model om ze door te laten werken.",
+        "creditsUsedUpAddSource": "De Rerun-credits zijn op tot ze {backOn} terug zijn, dus coworkers zonder eigen model staan op pauze. Voeg een abonnement of API-sleutel toe om ze door te laten werken.",
+        "defaultBroken": "Coworkers zonder eigen model zijn gestopt. Herstel {name} of kies een ander model.",
+        "signInAgain": "Opnieuw inloggen",
+        "addKey": "Sleutel toevoegen"
+    },
+    "add": {
+        "addSubscription": "Abonnement toevoegen",
+        "addApiKey": "API-sleutel toevoegen",
+        "addProvider": "Provider toevoegen",
+        "subscriptions": "Abonnementen",
+        "apiKeys": "API-sleutels"
+    },
+    "defaultModel": {
+        "title": "Standaardmodel",
+        "changeFailed": "Kon het standaardmodel niet wijzigen"
+    },
+    "detail": {
+        "name": "Naam",
+        "removeButton": "{name} verwijderen",
+        "saveFailed": "Opslaan mislukt",
+        "renameTitle": "Naam wijzigen",
+        "renameMessage": "Te zien in de modelkiezer van elke coworker.",
+        "keySaveFailed": "Opslaan van de inloggegevens mislukt",
+        "removeTitle": "{name} verwijderen?",
+        "removeConfirm": "Verwijderen",
+        "deleteFailed": "Verwijderen van de verbinding mislukt"
+    },
+    "credit": {
+        "title": "Credits van deze maand",
+        "percent": "{percent}%",
+        "usedUp": "Coworkers die op Rerun draaien staan op pauze tot de credits {backOn} terug zijn. Kies een ander standaardmodel om ze door te laten werken.",
+        "included": "Inbegrepen bij je Rerun-abonnement. Geen sleutel, niets in te stellen."
+    },
+    "reconnect": {
+        "signInRejected": "Deze login is geweigerd. Coworkers die hem gebruiken zijn gestopt tot je opnieuw inlogt.",
+        "signInExpired": "Deze login is verlopen. Coworkers die hem gebruiken zijn gestopt tot je opnieuw inlogt.",
+        "signInAgain": "Opnieuw inloggen",
+        "keyRejected": "Deze sleutel is geweigerd. Coworkers die hem gebruiken zijn gestopt tot je een nieuwe plakt.",
+        "keyMissing": "Geen sleutel opgeslagen. Coworkers die hem gebruiken zijn gestopt tot je er een plakt.",
+        "keyLabel": "API-sleutel",
+        "keyPlaceholder": "Plak je sleutel",
+        "save": "Opslaan"
+    },
+    "planUsage": {
+        "title": "Abonnementsgebruik",
+        "empty": "Het gebruik verschijnt hier na de volgende run op dit abonnement.",
+        "percent": "{percent}%"
+    },
+    "models": {
+        "title": "Je coworkers kunnen gebruiken",
+        "enabledCount": "{enabled} van {total}",
+        "lockDefault": "Standaardmodel",
+        "lockCustom": "Eigen model. Verwijder het hieronder.",
+        "lockLast": "Coworkers hebben minstens één model van deze bron nodig."
+    },
+    "baseUrl": {
+        "label": "Eigen basis-URL",
+        "help": "Stuur verzoeken naar je eigen OpenRouter-compatibele router",
+        "customLabel": "Basis-URL",
+        "customHelp": "Het adres van je OpenAI-compatibele server",
+        "save": "Opslaan"
+    },
+    "customModels": {
+        "title": "Eigen modellen",
+        "remove": "Verwijderen",
+        "addLabel": "Model toevoegen",
+        "addHelp": "Elke model-id van OpenRouter, bijv. x-ai/grok-4.",
+        "addHelpCustom": "Elke model-id die je server aanbiedt, bijv. llama3.3:70b.",
+        "add": "Toevoegen"
+    },
+    "apiKey": {
+        "name": "Naam",
+        "keyLabel": "API-sleutel",
+        "keyOptional": "API-sleutel (optioneel)",
+        "modelLabel": "Model-id",
+        "keyPlaceholder": "Plak je sleutel",
+        "connect": "Verbinden"
+    },
+    "modelSheet": {
+        "close": "Sluiten",
+        "title": "Model kiezen",
+        "notAnswering": "De machine van deze workspace reageert niet. Probeer het zo opnieuw.",
+        "workspaceDefault": "Standaard van de workspace",
+        "addProvider": "Provider toevoegen",
+        "reasoning": "Redeneren",
+        "reasoningOf": "Redeneren van {model}",
+        "effortDefault": "Standaard",
+        "effortLow": "Laag",
+        "effortMedium": "Gemiddeld",
+        "effortHigh": "Hoog",
+        "withEffort": "{description} · {effort}"
+    },
+    "ending": {
+        "coworkersStart": "Je coworkers gaan weer aan de slag",
+        "nameIt": "Geef het een naam",
+        "connectionName": "Naam van de verbinding",
+        "nameHelp": "Te zien in de modelkiezer van elke coworker.",
+        "saving": "Opslaan…",
+        "done": "Klaar"
+    },
+    "claude": {
+        "claudeTokenIsApiKey": "Dit is een API-sleutel van Anthropic. Voeg hem toe als Anthropic (API)-verbinding.",
+        "claudeTokenIsCode": "Dat is de code van Claude. Klik eerst op Get token en plak de code dan hier.",
+        "approve": "Rerun goedkeuren in Claude",
+        "open": "Claude openen",
+        "openAgain": "Claude opnieuw openen",
+        "pasteStep": "Plak de code",
+        "codeLabel": "Code van Claude",
+        "checking": "Code controleren…",
+        "paste": "Plakken",
+        "connect": "Verbinden"
+    },
+    "chatgpt": {
+        "allowStep": "Sta inloggen met een code toe in ChatGPT",
+        "openSettings": "ChatGPT-instellingen openen",
+        "alreadyOn": "Het staat al aan",
+        "adminSwitches": "Je ChatGPT-beheerder zet het aan voor de hele workspace.",
+        "onPlusOrPro": "Ik heb Plus of Pro",
+        "onBusiness": "Gebruik je ChatGPT Business of Enterprise?",
+        "enterStep": "Voer de code in bij OpenAI",
+        "copied": "Gekopieerd",
+        "copyAdminMessage": "Kopieer een bericht voor ze",
+        "adminMessage": "Hoi! Kun je \"Device code authorization for Codex\" aanzetten in de instellingen van onze ChatGPT-workspace? Ik heb het nodig om mijn ChatGPT-abonnement aan Rerun te koppelen.",
+        "copyCode": "Code kopiëren",
+        "openOpenAI": "OpenAI openen",
+        "enterHint": "Voer hem in op de pagina van OpenAI en keur goed. Dit scherm pikt het vanzelf op.",
+        "gettingCode": "Code ophalen…",
+        "getNewCode": "Nieuwe code ophalen",
+        "getCode": "Code ophalen",
+        "stuck": {
+            "expiredAdmin": "De code is verlopen. Je beheerder heeft inloggen met een code waarschijnlijk nog niet toegestaan.",
+            "errorAdmin": "Een fout op de pagina van OpenAI? Je beheerder heeft inloggen met een code waarschijnlijk nog niet toegestaan.",
+            "expiredSetting": "De code is verlopen. Inloggen met een code staat waarschijnlijk nog uit: zet het aan in <link>Settings → Security</link> en haal dan een nieuwe code op.",
+            "errorSetting": "Een fout op de pagina van OpenAI? Inloggen met een code staat waarschijnlijk nog uit: zet het aan in <link>Settings → Security</link> en voer de code dan opnieuw in."
+        }
+    },
+    "connect": {
+        "renameFailed": "Naam van de verbinding wijzigen mislukt",
+        "startFailed": "Kon de verbinding niet starten",
+        "notSignedIn": "Niet ingelogd",
+        "createFailed": "Verbinding maken mislukt"
+    },
+    "oauth": {
+        "unfinished": "Het inloggen is niet afgerond. Probeer het opnieuw.",
+        "authorizationFailed": "Autorisatie mislukt",
+        "startFailed": "Kon het inloggen niet starten"
+    },
+    "grok": {
+        "codeStep": "Haal een code op bij xAI",
+        "approveStep": "Keur het goed bij xAI",
+        "getCode": "Code ophalen",
+        "gettingCode": "Code ophalen…",
+        "getNewCode": "Nieuwe code ophalen",
+        "copyCode": "Code kopiëren",
+        "openXai": "xAI openen",
+        "enterHint": "Plak de code op de pagina van xAI en keur goed. Dit scherm pikt het vanzelf op.",
+        "plans": "Werkt met een Grok-abonnement met Grok Build, zoals SuperGrok.",
+        "expired": "Die code is verlopen. Haal een nieuwe op."
+    }
+}

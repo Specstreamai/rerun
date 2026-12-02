@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "Vandaag",
+        "yesterday": "Gisteren",
+        "now": "nu",
+        "minutesAgo": "{count}m",
+        "hoursAgo": "{count}u",
+        "daysAgo": "{count}d"
+    },
+    "actions": {
+        "close": "Sluiten",
+        "cancel": "Annuleren",
+        "done": "Klaar",
+        "share": "Delen",
+        "update": "Bijwerken"
+    },
+    "errors": {
+        "tryAgainShortly": "Probeer het zo opnieuw.",
+        "generic": "Er ging iets mis. Probeer het opnieuw.",
+        "requestFailed": "Verzoek mislukt met {status}",
+        "uploadFailed": "Upload mislukt met {status}"
+    },
+    "unread": "Ongelezen",
+    "viewer": {
+        "shareFailed": "Kan het bestand niet delen",
+        "noPreview": "Geen voorbeeld voor dit bestand. Deel het om het in een andere app te openen.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Al in de Vault",
+        "useAccount": "{label} gebruiken",
+        "manageBox": "Je beheert de Box van deze coworker niet",
+        "lendFailed": "Kan dit account niet gebruiken"
+    }
+}

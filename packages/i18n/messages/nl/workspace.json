@@ -1,0 +1,35 @@
+{
+    "settings": {
+        "coworkersLanguage": "Taal van coworkers",
+        "coworkersLanguageHint": "De taal waarin je coworkers schrijven als ze zelfstandig werken, volgens een planning of een trigger.",
+        "coworkersTimeZone": "Tijdzone van coworkers",
+        "coworkersTimeZoneHint": "De standaard voor datums en tijden van je coworkers, en voor nieuwe routines. Elke routine kan nog een eigen tijdzone kiezen.",
+        "reduceMotion": "Minder beweging",
+        "reduceMotionHint": "Alleen op dit apparaat",
+        "reduceMotionSystem": "Je systeem beperkt beweging al",
+        "fallbackName": "Workspace",
+        "adminOnly": "Alleen een admin kan de workspace-instellingen wijzigen",
+        "nameRequired": "Naam is verplicht",
+        "nameTooLong": "Houd het onder {max} tekens",
+        "title": "Workspace-instellingen",
+        "description": "De naam en het logo van je workspace, zoals je team en je uitnodigingen ze zien.",
+        "uploadLogo": "Logo uploaden",
+        "name": "Naam",
+        "namePlaceholder": "bijv. Acme B.V.",
+        "logoLink": "Logo van een website of link",
+        "noLogoFound": "Geen logo gevonden op dit adres",
+        "pickIllustration": "Of kies een illustratie",
+        "showLess": "Minder tonen",
+        "showAll": "Alle {count} tonen",
+        "illustrationOption": "Illustratie {number}"
+    },
+    "access": {
+        "paused": "Neem eerst een abonnement om je workspace te herstellen",
+        "restoring": "Beschikbaar zodra je workspace is hersteld",
+        "paymentFailed": "Werk eerst je betaling bij om je workspace te herstellen",
+        "sandboxArchived": "Beschikbaar zodra je sandbox weer actief is",
+        "sandboxNone": "De sandbox van de expert heeft er zelf geen",
+        "adminsOnly": "Alleen admins",
+        "sandboxSingleBox": "Een sandbox heeft één Box"
+    }
+}

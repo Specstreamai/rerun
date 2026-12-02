@@ -1,0 +1,173 @@
+{
+    "actions": {
+        "notNow": "Niet nu",
+        "explain": "Uitleggen",
+        "skip": "Overslaan",
+        "connect": "Koppelen",
+        "connectNew": "Nieuw account",
+        "connecting": "Koppelen…",
+        "continue": "Doorgaan",
+        "loading": "Laden…",
+        "openOnWeb": "Openen op het web",
+        "back": "Terug",
+        "confirm": "Bevestigen",
+        "send": "Versturen",
+        "next": "Volgende",
+        "save": "Opslaan",
+        "saving": "Opslaan…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Vraag wacht} one {Vraag wacht} other {# vragen wachten}}",
+        "approval": "{count, plural, =0 {Goedkeuring nodig} one {Goedkeuring nodig} other {# goedkeuringen nodig}}",
+        "secret": "{count, plural, =0 {Inloggegevens nodig} one {Inloggegevens nodig} other {# inloggegevens nodig}}",
+        "mcpNamed": "Inloggen bij {name}",
+        "mcp": "Inloggen nodig",
+        "service": "{count, plural, =0 {App om te koppelen} one {App om te koppelen} other {# apps om te koppelen}}",
+        "takeover": "Jij bent aan de beurt op het scherm",
+        "jumpTo": "{label}, ga erheen",
+        "spend": "Uitgave goed te keuren",
+        "computer": "Commando op #{computer} goedkeuren",
+        "feature": "Verzoek om naar het Rerun-team te sturen"
+    },
+    "alert": {
+        "label": "Melding",
+        "failed": "Kan het niet als gelezen markeren. Probeer het opnieuw.",
+        "marking": "Markeren…",
+        "markAsRead": "Markeren als gelezen"
+    },
+    "approval": {
+        "label": "Goedkeuring vereist",
+        "approved": "Goedgekeurd",
+        "approve": "Goedkeuren"
+    },
+    "decline": {
+        "placeholder": "Waarom niet? (optioneel)",
+        "reason": "Reden"
+    },
+    "fallback": {
+        "replyBelow": "Antwoord hieronder, of",
+        "typeOnWeb": "Typ het in Rerun op het web, nooit in deze chat.",
+        "needsYou": "{name} heeft je nodig"
+    },
+    "steps": {
+        "previous": "Vorige stap",
+        "next": "Volgende stap",
+        "goTo": "Naar stap {step} van {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Inloggen nodig",
+        "connected": "Gekoppeld",
+        "signInNeeded": "Inloggen nodig",
+        "unreachable": "Onbereikbaar",
+        "customServer": "Eigen MCP-server",
+        "customServerAt": "Eigen MCP-server · {host}",
+        "signInTo": "Inloggen bij {name}",
+        "loadFailed": "Kan deze server niet laden. Koppel hem op het web, of sla hem over."
+    },
+    "question": {
+        "dismiss": "Vragen sluiten",
+        "selectAll": "Kies alles wat van toepassing is",
+        "typeAnswer": "Typ je antwoord…",
+        "somethingElse": "Iets anders",
+        "yourAnswer": "Je antwoord",
+        "record": "Antwoorden met je stem",
+        "useRecording": "Deze opname gebruiken",
+        "discardRecording": "Opname weggooien",
+        "retryRecording": "Opnieuw transcriberen",
+        "uploadFailed": "Kan die bestanden niet bijvoegen. Probeer het opnieuw."
+    },
+    "secret": {
+        "labelOne": "Inloggegevens nodig",
+        "labelMany": "Inloggegevens nodig",
+        "dismiss": "Verzoek om inloggegevens sluiten",
+        "storedAs": "Opgeslagen als {key}",
+        "alreadySaved": "Al opgeslagen. Typ om het te vervangen",
+        "paste": "Plak de waarde",
+        "whereToFind": "Waar je het vindt",
+        "storedNote": "Opgeslagen op je Box als coworker-variabele. Wordt nooit naar het model gestuurd.",
+        "saveFailed": "Kan de inloggegevens niet opslaan"
+    },
+    "service": {
+        "label": "App om te koppelen",
+        "loadFailed": "Kan de apps niet laden. Koppel ze op het web, of sla ze over.",
+        "loading": "Apps laden…",
+        "webOnly": "Bij deze app kies je het account op het web. Koppel hem daar, of sla hem over.",
+        "connectFailed": "Kan de app niet koppelen",
+        "connected": "{name} gekoppeld",
+        "notFound": "Niet gevonden in de catalogus, overgeslagen.",
+        "skipped": "Overgeslagen."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Je hebt de vragen overgeslagen",
+            "service": "Je hebt de app-setup gesloten",
+            "secret": "Je hebt de sleutels niet gedeeld",
+            "mcp": "Je hebt het inloggen overgeslagen",
+            "takeover": "Je hebt de browser aan je coworker overgelaten",
+            "feature": "Verzoek niet verstuurd"
+        },
+        "answer": "Antwoord",
+        "answers": "Antwoorden",
+        "answeredCount": "{answered} van {total} beantwoord",
+        "skipped": "Overgeslagen",
+        "approval": "Goedkeuring",
+        "approvals": "Goedkeuringen",
+        "approvalCount": "{approved} goedgekeurd, {declined} niet nu",
+        "approved": "Goedgekeurd",
+        "notNow": "Niet nu",
+        "quotedNote": "‘{note}’",
+        "connected": "Gekoppeld",
+        "notReconnected": "Niet opnieuw gekoppeld",
+        "notFound": "Niet gevonden",
+        "apps": "Apps",
+        "appsConnected": "{connected} van {total} gekoppeld",
+        "instead": "{name} (in plaats van {replaced})",
+        "keys": "Sleutels",
+        "keysStored": "{stored} van {total} opgeslagen",
+        "stored": "Opgeslagen",
+        "storedOnBox": "Opgeslagen op de Box. De coworker ziet alleen de namen.",
+        "mcpServer": "MCP-server",
+        "handedBackOn": "Je hebt de browser teruggegeven op {url}",
+        "handedBack": "Je hebt de browser teruggegeven",
+        "spend": "Betaalde data",
+        "approvedOnce": "Eenmalig goedgekeurd",
+        "alwaysAllowed": "Altijd toegestaan",
+        "featureSent": "Naar het Rerun-team gestuurd: {title}"
+    },
+    "spend": {
+        "estimatedTotal": "Geschat totaal",
+        "creditsUnit": "{count, plural, one {credit} other {credits}}",
+        "creditsShort": "Nog maar {amount} {count, plural, one {credit} other {credits}} over: voeg credits toe op het web, of zeg niet nu.",
+        "alwaysAllow": "Altijd toestaan",
+        "approveOnce": "Eenmalig goedkeuren",
+        "addCredits": "Credits toevoegen",
+        "alwaysAllowFailed": "Kan \"Uitgeven zonder te vragen\" niet aanzetten. Deze goedkeuring blijft gelden, tot aan de schatting."
+    },
+    "computer": {
+        "runOn": "Uitvoeren op #{computer}",
+        "filesOn": "Bestanden op #{computer} gebruiken",
+        "deny": "Weigeren",
+        "allow": "Toestaan",
+        "alwaysProgram": "{program} altijd toestaan",
+        "alwaysFolder": "Deze map altijd toestaan",
+        "interpreterWarning": "{program} altijd toestaan staat alle code toe die het uitvoert",
+        "alwaysFailed": "Kan de regel niet op de computer bewaren: deze ene keer toegestaan.",
+        "inFolder": "In {folder}",
+        "folderNote": "‘Altijd’ staat elk bestand in {folder} toe"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Functie",
+            "bug": "Bug",
+            "improvement": "Verbetering"
+        },
+        "today": "<strong>Nu al:</strong> {workaround}",
+        "edit": "Bewerken",
+        "done": "Klaar",
+        "send": "Naar het team sturen",
+        "titleLabel": "Titel",
+        "descriptionLabel": "Beschrijving",
+        "sendFailed": "Kan het verzoek niet versturen. Probeer het opnieuw."
+    }
+}

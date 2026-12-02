@@ -1,0 +1,1391 @@
+{
+    "hub": {
+        "crumb": "Functies",
+        "title": "Alles wat een Coworker nodig heeft om het werk te doen.",
+        "lede": "Geheugen, skills, apps en een eigen computer. Dit krijgt elke Coworker mee, en zo houd jij de controle.",
+        "metaTitle": "Functies: alles wat een AI-Coworker meekrijgt",
+        "metaDescription": "Geheugen, skills, apps en een eigen computer: elke functie van een Rerun-Coworker, van de Chief of Staff tot beveiliging, en hoe jij de controle houdt.",
+        "all": {
+            "title": "Alle functies",
+            "lead": "{count, plural, one {# functie} other {# functies}}, in vier groepen: wie je Coworkers zijn, hoe ze werken, waar je ze volgt en hoe je de controle houdt."
+        },
+        "included": {
+            "title": "Inbegrepen in Pro",
+            "lines": {
+                "1": "Onbeperkt Coworkers",
+                "2": "Onbeperkt gebruikers",
+                "3": "Een eigen machine in de cloud",
+                "4": "{monthlyCredits} Rerun-credits per maand",
+                "5": "{connectors}+ apps",
+                "6": "Je eigen AI zonder extra kosten"
+            },
+            "extras": "LinkedIn Pro en WhatsApp Pro zijn betaalde apps, en extra credits koop je in pakketten van {packCredits} voor {packPrice}.",
+            "cta": "Bekijk de abonnementen"
+        },
+        "faq": {
+            "1": {
+                "question": "Zitten al deze functies in één abonnement?",
+                "answer": "Ja. Pro heeft elke functie op deze pagina, met onbeperkt Coworkers en gebruikers en {monthlyCredits} Rerun-credits per maand. Alleen LinkedIn Pro, WhatsApp Pro, extra credits en templates met een eigen prijs worden apart gefactureerd."
+            },
+            "2": {
+                "question": "Kan ik ze proberen voordat ik betaal?",
+                "answer": "Ja. De proefperiode van {trialDays} dagen opent elke functie, met {trialAgents} Coworkers tegelijk actief en geen limiet op gebruikers."
+            },
+            "3": {
+                "question": "Moet ik elke functie zelf instellen?",
+                "answer": "Nee. De Chief of Staff bouwt je Coworkers met hun apps, skills en routines op basis van wat je vertelt. Je koppelt je accounts zodra een Coworker erom vraagt."
+            },
+            "4": {
+                "question": "Kan ik Rerun op mijn eigen servers draaien?",
+                "answer": "Ja. Rerun is open source onder AGPL-3.0 en draait met Docker op je eigen server. Een zelf gehoste installatie heeft de Coworkers, het geheugen, de skills, routines en apps, maar niet wat alleen een gehoste dienst biedt: de inbegrepen credits, LinkedIn Pro, WhatsApp Pro en betaalde data."
+            }
+        }
+    },
+    "page": {
+        "more": {
+            "title": "Meer functies",
+            "all": "Alle functies"
+        },
+        "howItWorks": "Zo werkt het",
+        "worksWith": {
+            "title": "Werkt met",
+            "leadWithApps": "De apps waarin het werkt, en de functies waarmee het samenwerkt.",
+            "lead": "De functies waarmee het samenwerkt."
+        },
+        "templates": {
+            "lead": "Kant-en-klare Coworkers uit de bibliotheek, in een minuut geïnstalleerd.",
+            "cta": "Bekijk de bibliotheek"
+        }
+    },
+    "items": {
+        "coworkers": {
+            "crumb": "Coworkers",
+            "title": "Neem een AI-Coworker aan, geen workflow.",
+            "lede": "Geef hem een taak in één zin. Hij krijgt een eigen geheugen, skills, apps en computer, werkt volgens zijn eigen planning en vertelt je wat hij heeft gedaan.",
+            "metaTitle": "AI-Coworkers: AI-agents met een vaste taak",
+            "metaDescription": "Een Rerun-Coworker is een AI-agent voor één taak, met eigen geheugen, skills, apps en cloudcomputer. Hij werkt volgens planning en rapporteert elke keer.",
+            "caption": "Een Coworker aan het werk op zijn eigen scherm, die daarna vertelt wat hij net heeft gedaan.",
+            "plate": {
+                "name": "Salesmedewerker",
+                "job": "Vindt elke ochtend nieuwe leads"
+            },
+            "steps": {
+                "1": {
+                    "title": "Beschrijf de taak",
+                    "body": "Vertel je Chief of Staff in één zin wat je nodig hebt, of installeer een kant-en-klare Coworker uit de templatebibliotheek.",
+                    "ui": {
+                        "2": "Bouw een nieuwe coworker voor me",
+                        "3": "Templates"
+                    }
+                },
+                "2": {
+                    "title": "Hij richt zichzelf in",
+                    "body": "Hij schrijft zijn soul, zijn skills en zijn planning, en toont dan een kaart voor elke app waarvoor je moet inloggen.",
+                    "ui": {
+                        "2": "Inloggen"
+                    }
+                },
+                "3": {
+                    "title": "Hij werkt en rapporteert",
+                    "body": "Elke run laat een thread achter met wat hij deed. Hij stopt om te vragen als hij je nodig heeft, en onthoudt elke correctie.",
+                    "ui": {
+                        "1": "Threads",
+                        "2": "Automatiseringen",
+                        "3": "Heeft je nodig"
+                    }
+                }
+            },
+            "abilitiesTitle": "Wat elke Coworker meekrijgt.",
+            "abilities": {
+                "memory": {
+                    "title": "Een eigen geheugen",
+                    "line": "Hij schrijft blijvende feiten op en haalt ze later terug. Verbeter hem één keer en hij onthoudt de correctie."
+                },
+                "skills": {
+                    "title": "Eigen skills",
+                    "line": "Uitgeschreven werkwijzen die hij alleen opent als een taak erbij past, zodat zijn prompt kort blijft terwijl hij meer leert."
+                },
+                "computer": {
+                    "title": "Een eigen computer",
+                    "line": "Een scherm in de cloud met een browser, bestanden en een terminal. Kijk live mee of neem het over."
+                },
+                "routines": {
+                    "title": "Eigen routines",
+                    "line": "Een planning in gewone woorden, zoals elke werkdag om 8 uur, of een webhook die een andere dienst aanroept."
+                }
+            },
+            "templatesTitle": "Coworkers die je vandaag kunt aannemen.",
+            "faq": {
+                "1": {
+                    "question": "Wat is een AI-Coworker?",
+                    "answer": "Een agent die je aanneemt voor één taak, in plaats van een workflow die je tekent. Hij heeft een naam, een soul die zegt waarvoor hij verantwoordelijk is, een eigen geheugen, skills, bestanden en database, de apps die hij nodig heeft en zijn routines. Hij doet die taak run na run en legt elke stap vast."
+                },
+                "2": {
+                    "question": "Moet ik prompts of code schrijven?",
+                    "answer": "Nee. Beschrijf de taak in gewone woorden en de Coworker schrijft zelf zijn soul, skills en planning. Alles wat hij instelt, blijft leesbaar en aanpasbaar op zijn kaart: Instellingen, Skills, Routines en Apps."
+                },
+                "3": {
+                    "question": "Hoeveel Coworkers kan ik hebben?",
+                    "answer": "Zoveel als je nodig hebt: Pro heeft geen limiet. De proefperiode van {trialDays} dagen draait er {trialAgents} tegelijk, en de andere worden gebouwd en wachten uitgeschakeld tot Pro begint."
+                },
+                "4": {
+                    "question": "Kan ik een Coworker later nog aanpassen?",
+                    "answer": "Ja. Bewerk zijn soul in Instellingen, zet een mogelijkheid uit die hij niet hoort te gebruiken, wijzig zijn model per gesprek of vraag hem zijn eigen instructies te herschrijven. Wijzigingen gelden vanaf zijn volgende run."
+                },
+                "5": {
+                    "question": "Kan ik een Coworker kopiëren die goed werkt?",
+                    "answer": "Ja. Dupliceren kopieert hem naar dezelfde workspace met zijn skills, herinneringen, bestanden, apps en routines. Delen maakt een link voor iemand buiten de workspace: sleutels, gekoppelde accounts en chatgeschiedenis gaan nooit mee."
+                }
+            },
+            "docsLabel": "Lees wat een Coworker is"
+        },
+        "chief-of-staff": {
+            "crumb": "Chief of Staff",
+            "title": "Een Chief of Staff die je AI-team aanstuurt.",
+            "lede": "Zeg wat je nodig hebt en hij geeft de juiste Coworker de opdracht, of bouwt er een. Hij checkt uit zichzelf in, beantwoordt je inbox zodra je zegt hoe, en neemt de naam aan die je hem geeft.",
+            "metaTitle": "Chief of Staff: de manager van je AI-team",
+            "metaDescription": "De Rerun Chief of Staff bouwt je team van AI-Coworkers, stuurt de juiste aan, checkt dagelijks in en beantwoordt hun vragen namens jou, met tekst of stem.",
+            "caption": "Houd Spatie ingedrukt, zeg wat je nodig hebt: de Chief of Staff geeft de Coworker die het oppakt de opdracht.",
+            "plate": {
+                "name": "Contentschrijver",
+                "job": "Schrijft de posts voor maandag"
+            },
+            "steps": {
+                "1": {
+                    "title": "Vertel over je bedrijf",
+                    "body": "Tijdens de onboarding leest hij je website, vult hij het Brain en stelt hij een startteam voor dat bij je soort bedrijf past.",
+                    "ui": {
+                        "1": "acme.com",
+                        "2": "Doorgaan"
+                    }
+                },
+                "2": {
+                    "title": "Vraag het in gewone woorden",
+                    "body": "Klik op zijn bol, druk op ⌘K of houd Spatie ingedrukt. Hij bouwt een Coworker, stuurt een taak naar de juiste en volgt de run.",
+                    "ui": {
+                        "3": "Wat draaide er vannacht?"
+                    }
+                },
+                "3": {
+                    "title": "Laat hem inchecken",
+                    "body": "Hij bekijkt uit zichzelf je workspace. Als iets je tijd waard is, opent hij een thread met één volgende stap.",
+                    "ui": {
+                        "1": "Uit zichzelf inchecken",
+                        "2": "Algemeen",
+                        "3": "Heeft je nodig"
+                    }
+                }
+            },
+            "abilitiesTitle": "Wat hij voor je doet.",
+            "abilities": {
+                "team": {
+                    "title": "Hij bouwt je team",
+                    "line": "Hij schrijft de soul, skills en planning van elke Coworker, zet hem in een Box en installeert templates uit de bibliotheek."
+                },
+                "voice": {
+                    "title": "Houd Spatie in en praat",
+                    "line": "Houd op het bord Spatie ingedrukt, zeg wat je nodig hebt en laat los. In de desktop-app bereik je hem vanuit elke app met Snel vragen."
+                },
+                "inbox": {
+                    "title": "Hij beantwoordt je inbox",
+                    "line": "Vertel hem wat hij moet zeggen en hij beantwoordt namens jou de vragen, goedkeuringen en skillvoorstellen van je Coworkers."
+                },
+                "check-ins": {
+                    "title": "Dagelijkse check-ins",
+                    "line": "Hij leest de runs, het Brain en de gedeelde data, wijzigt niets en schrijft alleen als iets het waard is."
+                }
+            },
+            "templatesTitle": "Geef hem een team om te leiden.",
+            "faq": {
+                "1": {
+                    "question": "Wat is de Chief of Staff?",
+                    "answer": "De assistent die bij elke workspace hoort. Hij kent elke Coworker, weet wat elk doet en waar hij mee bezig is. Hij bouwt nieuwe, geeft ze opdrachten, legt een mislukte run uit, houdt samen met jou het Brain bij en beantwoordt vragen over Rerun aan de hand van de documentatie."
+                },
+                "2": {
+                    "question": "Is het hetzelfde als de Coworker-manager?",
+                    "answer": "Ja. De Coworker-manager heet nu de Chief of Staff, en hij doet meer: hij bouwt je eerste team, checkt uit zichzelf in en beantwoordt je inbox. Zelfde pagina, zelfde plek in een hoek van het bord."
+                },
+                "3": {
+                    "question": "Kan ik hem een naam geven?",
+                    "answer": "Ja. Hij stelt al vroeg in een gesprek voor om er een te kiezen, en een beheerder kan hem op zijn kaart wijzigen. De naam hoort bij de workspace: elk lid ziet hem in de lijst, de chat en de snelkoppelingen. Maak het veld leeg om terug te gaan naar Chief of Staff."
+                },
+                "4": {
+                    "question": "Wat gebeurt er tijdens een check-in?",
+                    "answer": "Eén keer per dag, tijdens je werktijden, leest hij je Coworkers, hun runs, het Brain en de gedeelde data. Hij wijzigt niets. Als iets jou nodig heeft, opent hij een thread met wat hij zag en één voorgestelde stap, en stuurt die naar je telefoon."
+                },
+                "5": {
+                    "question": "Keurt hij dingen goed zonder mij?",
+                    "answer": "Alleen waarvan je hebt gezegd dat hij het mag beantwoorden. Hij vraagt in zijn chat om je ja voordat hij een uitgave goedkeurt, en hij typt nooit een sleutel, logt nooit in op een app en neemt nooit een browser over namens jou: dat blijft bij jou."
+                }
+            },
+            "docsLabel": "Lees over de Chief of Staff"
+        },
+        "coworkers-work-together": {
+            "crumb": "Samenwerken",
+            "title": "Je Coworkers geven elkaar werk door.",
+            "lede": "De een vindt de leads, de volgende schrijft ze aan, een derde zet ze in je CRM. Ze roepen elkaar aan via hun handle en werken met dezelfde tabellen, bestanden en Brain.",
+            "metaTitle": "AI-Coworkers die elkaar werk doorgeven",
+            "metaDescription": "Rerun-Coworkers roepen elkaar aan via @handle, geven door wat ze vonden en delen één database, één map en één Brain. Jij leest de hele keten op één plek.",
+            "caption": "Drie Coworkers die dezelfde taak aan elkaar doorgeven, op één bord.",
+            "plate": {
+                "name": "Leadzoeker",
+                "job": "Vindt leads voor de salesmedewerker"
+            },
+            "steps": {
+                "1": {
+                    "title": "Geef elk zijn deel",
+                    "body": "Neem een Coworker per stap aan, of installeer een teamtemplate. Elke soul zegt waarvoor hij verantwoordelijk is en aan wie hij werk doorgeeft.",
+                    "ui": {
+                        "1": "Templates",
+                        "2": "Gratis gebruiken"
+                    }
+                },
+                "2": {
+                    "title": "Ze roepen elkaar aan",
+                    "body": "Een Coworker stuurt de volgende een bericht via zijn @handle met wat hij vond. Wie wordt aangeroepen, krijgt te horen wie belt.",
+                    "ui": {
+                        "2": "@sales_rep"
+                    }
+                },
+                "3": {
+                    "title": "Lees de keten",
+                    "body": "Elke overdracht opent een thread bij de Coworker die hij bereikt, te vinden onder Alles, met wat er gevraagd werd en wat er terugkwam.",
+                    "ui": {
+                        "1": "Threads",
+                        "2": "Alles"
+                    }
+                }
+            },
+            "abilitiesTitle": "Eén team, één set tabellen.",
+            "abilities": {
+                "handles": {
+                    "title": "Aanroepen via @handle",
+                    "line": "Typ @ om een Coworker te noemen. Geef er een een nieuwe naam en elke @handle in de souls, skills en routines van de anderen volgt mee."
+                },
+                "shared-db": {
+                    "title": "Eén gedeelde database",
+                    "line": "Elke Coworker van de workspace leest en schrijft dezelfde tabellen en map, in welke Box hij ook zit."
+                },
+                "brain": {
+                    "title": "Eén Brain",
+                    "line": "Ze lezen dezelfde pagina's over je bedrijf, dus niets hoeft twee keer te worden uitgelegd."
+                },
+                "team": {
+                    "title": "Ze zien elkaar",
+                    "line": "Een Coworker kan de status, routines en recente runs van de anderen lezen, zonder er iets aan te veranderen."
+                }
+            },
+            "templatesTitle": "Teams waarin meerdere Coworkers het werk delen.",
+            "faq": {
+                "1": {
+                    "question": "Hoe geeft de ene Coworker werk door aan de andere?",
+                    "answer": "Hij stuurt de ander een bericht via zijn @handle, zoals jij dat zou doen, en geeft door wat hij vond. De ander werkt in een eigen thread en antwoordt terug. Een Coworker die wakker wordt gemaakt door het einde van een taak, gaat vanaf daar verder."
+                },
+                "2": {
+                    "question": "Moet ik de keten zelf opzetten?",
+                    "answer": "Nee. Schrijf in elke soul waarvoor hij verantwoordelijk is en wie daarna komt, of vraag de Chief of Staff om het team in te richten. Hij weet wie wat doet en geeft de juiste de opdracht."
+                },
+                "3": {
+                    "question": "Waar bewaren ze wat ze delen?",
+                    "answer": "In de gedeelde database en de gedeelde map, allebei onder Brain, gemeenschappelijk voor elke Coworker van de workspace. Elk houdt ook een eigen database en map bij die geen andere Coworker kan lezen."
+                },
+                "4": {
+                    "question": "Kan één Coworker een grote taak opsplitsen?",
+                    "answer": "Ja. Met Delegeren aan geeft hij zelfstandige deeltaken aan tijdelijke sub-coworkers die in zijn eigen map en op zijn eigen bestanden werken, en verzamelt hij wat ze terugbrengen."
+                },
+                "5": {
+                    "question": "Is dit een multi-agent workflowbouwer?",
+                    "answer": "Het lost hetzelfde probleem op zonder canvas. Er zijn geen nodes om te onderhouden: je neemt Coworkers aan voor taken, en het werk gaat tussen hen heen en weer zoals in een team."
+                }
+            },
+            "docsLabel": "Lees hoe Coworkers data delen"
+        },
+        "second-brain": {
+            "crumb": "Second brain",
+            "title": "Een second brain voor je bedrijf.",
+            "lede": "Wat je verkoopt, aan wie, voor welke prijs en op welke toon, één keer vastgelegd in pagina's die elke Coworker leest voordat hij aan het werk gaat. Gevuld vanaf je website, samen met jou actueel gehouden.",
+            "metaTitle": "Een second brain die je AI-Coworkers lezen",
+            "metaDescription": "De Rerun Brain bewaart je aanbod, markt en toon in pagina's die elke Coworker leest. Importeer bestanden en .zip's, beoordeel voorstellen, herstel versies.",
+            "caption": "Het Brain open op je bedrijfspagina, met een voorstel van een Coworker dat wacht.",
+            "plate": {
+                "name": "Copywriter",
+                "job": "Schrijft op jouw toon"
+            },
+            "steps": {
+                "1": {
+                    "title": "Vul hem vanaf je website",
+                    "body": "Vul je site in en klik op Vullen vanaf mijn website. Pagina's over je bedrijf, aanbod, markt en toon verschijnen binnen een paar minuten, met bronnen.",
+                    "ui": {
+                        "1": "Brain",
+                        "2": "acme.com",
+                        "3": "Vullen vanaf mijn website"
+                    }
+                },
+                "2": {
+                    "title": "Importeer wat je al hebt",
+                    "body": "Sleep bestanden, een .zip of een hele map hierheen. Een .zip wordt met zijn mappen uitgepakt en opgeborgen onder de Box en tags die je kiest.",
+                    "ui": {
+                        "1": "Importeren",
+                        "2": "Kies een map",
+                        "3": "12 bestanden importeren"
+                    }
+                },
+                "3": {
+                    "title": "Beoordeel wat ze voorstellen",
+                    "body": "Als een Coworker een nieuw feit vindt, stelt hij het voor. Klik op Beoordelen, lees de versie ervoor en erna, en klik op Accepteren of Afwijzen.",
+                    "ui": {
+                        "1": "Beoordelen",
+                        "2": "Accepteren",
+                        "3": "Afwijzen"
+                    }
+                }
+            },
+            "abilitiesTitle": "Eén keer geschreven, door elke Coworker gelezen.",
+            "abilities": {
+                "pages": {
+                    "title": "Pagina's die je ter plekke bewerkt",
+                    "line": "Typ / voor blokken en [[ om naar een andere pagina te linken. Alles wordt opgeslagen terwijl je typt, en elk lid kan bewerken."
+                },
+                "import": {
+                    "title": ".zip-bestanden en mappen",
+                    "line": "Een import behoudt de structuur van een map of .zip, en laat de bestanden weg die een Mac toevoegt."
+                },
+                "history": {
+                    "title": "Elke versie bewaard",
+                    "line": "De versiegeschiedenis toont wie wat heeft gewijzigd: een persoon, een Coworker of de website-import. Herstel elke versie."
+                },
+                "boxes": {
+                    "title": "Geordend per Box",
+                    "line": "De pagina's van elk team komen eerst voor de Coworkers van dat team. Ordenen verbergt niets: iedereen kan nog steeds alles lezen."
+                }
+            },
+            "templatesTitle": "Coworkers die moeten klinken zoals jij.",
+            "faq": {
+                "1": {
+                    "question": "Wat komt er in het Brain?",
+                    "answer": "Wat je een nieuwe collega zou vertellen: wat je verkoopt en voor welke prijs, wie het koopt, je team, je toon, je tools en je prioriteiten, plus pagina's over klanten, concurrenten, producten en beslissingen. Hij bevat ook de gedeelde map en de gedeelde database."
+                },
+                "2": {
+                    "question": "Kan ik de documenten importeren die ik al heb?",
+                    "answer": "Ja. Sleep bestanden, een .zip-archief of een map naar het onderdeel Bestanden of naar een Box. Een .zip wordt uitgepakt in een map met dezelfde naam, met behoud van de eigen mappen. Je ziet de lijst en kunt een bestand weghalen voordat je op Importeren klikt."
+                },
+                "3": {
+                    "question": "Kan een Coworker zelf een pagina wijzigen?",
+                    "answer": "Nee. Een feit dat hij zelf vindt, wordt een voorstel dat je accepteert of afwijst, en een afgewezen wijziging wordt nooit opnieuw voorgesteld. Een feit dat je hem in de chat vertelt, wordt meteen vastgelegd, met Ongedaan maken."
+                },
+                "4": {
+                    "question": "Wat als een pagina wordt overschreven?",
+                    "answer": "Elke wijziging wordt bewaard. Open Versiegeschiedenis via het menu Meer van de pagina, kies een versie en klik op Deze versie herstellen. De huidige versie blijft in de geschiedenis staan."
+                },
+                "5": {
+                    "question": "Wat is het verschil tussen het Brain en het geheugen van een Coworker?",
+                    "answer": "Het Brain is wat de hele workspace over het bedrijf weet. Het geheugen van een Coworker bevat feiten over zijn eigen werk, en vervaagt als niets het gebruikt. Wat een persoon in het Brain heeft geschreven of bevestigd, gaat voor op het geheugen."
+                }
+            },
+            "docsLabel": "Lees de Brain-docs"
+        },
+        "computer-use": {
+            "crumb": "Computergebruik",
+            "title": "Elke Coworker werkt op zijn eigen scherm.",
+            "lede": "Als een app geen API heeft, opent je Coworker hem in een echte browser op zijn eigen cloudcomputer en klikt hij er doorheen. Kijk live mee en neem het over wanneer je wilt.",
+            "metaTitle": "Computergebruik: een AI-agent met een eigen scherm",
+            "metaDescription": "Elke Rerun-Coworker heeft een cloudcomputer met een browser en een terminal. Hij klikt door sites zonder API en typt wachtwoorden die het model nooit ziet.",
+            "caption": "Een echte browser op het eigen scherm van de Coworker, ingelogd op je account.",
+            "plate": {
+                "name": "Tenderjager",
+                "job": "Checkt dagelijks aanbestedingsportalen"
+            },
+            "steps": {
+                "1": {
+                    "title": "Hij opent zijn browser",
+                    "body": "Als een taak een site zonder API nodig heeft, opent hij zijn browser en klikt, typt en scrollt hij zoals een mens dat zou doen."
+                },
+                "2": {
+                    "title": "Jij kijkt mee of neemt over",
+                    "body": "De miniatuur op zijn kaart toont zijn scherm live. Klik erop om het bureaublad te openen, en dan op Overnemen om zelf te sturen.",
+                    "ui": {
+                        "1": "Zijn computer",
+                        "2": "Bureaublad van Tenderjager",
+                        "3": "Overnemen"
+                    }
+                },
+                "3": {
+                    "title": "Het lastige deel geeft hij aan jou",
+                    "body": "Voor een login of een captcha vraagt hij het jou: Browser openen, de stap uitvoeren, op Klaar klikken. Daarna gaat hij verder.",
+                    "ui": {
+                        "1": "Browser openen",
+                        "2": "Klaar"
+                    }
+                }
+            },
+            "abilitiesTitle": "Een eigen computer, in de cloud.",
+            "abilities": {
+                "desktop": {
+                    "title": "Een volledig bureaublad",
+                    "line": "Een browser, een bestandsbeheerder en een terminal, op een eigen scherm op de machine van je workspace."
+                },
+                "take-control": {
+                    "title": "Overnemen",
+                    "line": "Bestuur zijn scherm op elk moment zelf. De Coworker ziet daarna wat je daar hebt gedaan."
+                },
+                "secrets": {
+                    "title": "Wachtwoorden ongezien getypt",
+                    "line": "Hij typt een opgeslagen geheim via de naam van de variabele: de waarde gaat de pagina in, nooit naar het model."
+                },
+                "session": {
+                    "title": "Eén keer inloggen",
+                    "line": "Waar je op inlogt, blijft in de browser van die Coworker, klaar voor zijn volgende runs."
+                }
+            },
+            "templatesTitle": "Coworkers die gaan waar geen API komt.",
+            "faq": {
+                "1": {
+                    "question": "Wat is computergebruik?",
+                    "answer": "Een Coworker ziet en bestuurt zijn eigen scherm: hij klikt, typt en scrollt in zijn browser, zijn bestanden en zijn terminal. Zo gebruikt hij een portaal zonder API, en vult hij formulieren in en leest hij resultaten zoals een mens dat doet."
+                },
+                "2": {
+                    "question": "Kan ik zien wat hij doet?",
+                    "answer": "Ja. De miniatuur op zijn kaart toont het scherm live terwijl hij werkt. Klik erop om het bureaublad in een venster te openen, of op Overnemen om zelf te sturen, en laat hem daarna verdergaan."
+                },
+                "3": {
+                    "question": "Hoe logt hij in op mijn accounts?",
+                    "answer": "Hij vraagt je om even het scherm over te nemen: Browser openen opent zijn browser voor jou, jij logt in of lost de captcha op en klikt dan op Klaar. Waar je op bent ingelogd, blijft in de browser van die Coworker."
+                },
+                "4": {
+                    "question": "Ziet de AI de wachtwoorden die hij typt?",
+                    "answer": "Nee. Een geheim wordt onder een variabelenaam op de machine van je workspace opgeslagen. De Coworker typt het via die naam in een pagina, en de waarde komt nooit in het gesprek of bij het model terecht."
+                },
+                "5": {
+                    "question": "Delen mijn Coworkers één computer?",
+                    "answer": "Ze delen de machine van de workspace, en elk krijgt een eigen scherm, een eigen browser met eigen logins, een eigen map en een eigen database."
+                }
+            },
+            "docsLabel": "Lees over zijn computer"
+        },
+        "your-computer": {
+            "crumb": "Je computer",
+            "title": "Leen je eigen computer uit aan je Coworkers.",
+            "lede": "Koppel je Mac of pc via de desktop-app. Noem hem met # in de chat, en je Coworkers voeren er opdrachten uit, lezen bestanden en starten lange taken, met jouw ja.",
+            "metaTitle": "Koppel je eigen computer aan je AI-Coworkers",
+            "metaDescription": "Koppel je Mac-, Windows- of Linux-computer aan Rerun. Noem hem met # in de chat en je Coworkers voeren er opdrachten en lange taken op uit, met jouw ja.",
+            "caption": "Codeer de rushes van dag 2 op #studio-pc: de opdracht wacht op Toestaan.",
+            "plate": {
+                "name": "Video-editor",
+                "job": "Monteert de rushes op je Mac"
+            },
+            "steps": {
+                "1": {
+                    "title": "Koppel hem via de desktop-app",
+                    "body": "Installeer de desktop-app, open je account en dan Desktop-app. Klik onder Deze computer op Koppelen en geef hem een naam.",
+                    "ui": {
+                        "1": "Account",
+                        "2": "Desktop-app",
+                        "3": "Deze computer",
+                        "4": "Koppelen"
+                    }
+                },
+                "2": {
+                    "title": "Noem hem met #",
+                    "body": "Typ # in het berichtvak en kies de computer: #studio-pc komt in je bericht, zodat de Coworker weet welke machine het is.",
+                    "ui": {
+                        "2": "#studio-pc"
+                    }
+                },
+                "3": {
+                    "title": "Keur de opdracht goed",
+                    "body": "De kaart toont de opdracht en de map. Sta hem één keer toe, kies Altijd toestaan voor het programma, of Weigeren.",
+                    "ui": {
+                        "1": "Toestaan",
+                        "2": "ffmpeg altijd toestaan",
+                        "3": "Weigeren"
+                    }
+                }
+            },
+            "abilitiesTitle": "Een paar handen op je eigen machine.",
+            "abilities": {
+                "jobs": {
+                    "title": "Lange taken",
+                    "line": "Renders, trainingen en grote downloads draaien als taken, tot {remoteMaxJobs} tegelijk. De Coworker wordt wakker met het resultaat."
+                },
+                "files": {
+                    "title": "Je bestanden blijven staan",
+                    "line": "Hij leest alleen wat hij nodig heeft, waar het bestand staat, en vraagt het eerst buiten je werkmap."
+                },
+                "approvals": {
+                    "title": "Drie goedkeuringsmodi",
+                    "line": "Vragen en onthouden (standaard), Elke keer vragen of Volledige toegang. Nooit sudo, nooit een schijf wissen."
+                },
+                "pause": {
+                    "title": "Pauzeren met één klik",
+                    "line": "Pauzeren, in de app of via het pictogram in de systeembalk, stopt alles wat daar draait en weigert nieuw werk tot je hervat."
+                }
+            },
+            "templatesTitle": "Coworkers die jouw machine nodig hebben.",
+            "faq": {
+                "1": {
+                    "question": "Waarom mijn eigen computer koppelen?",
+                    "answer": "Voor werk dat op jouw machine hoort: videomontage, je GPU, lokale modellen, bestanden die te groot zijn om te verplaatsen. De Coworker blijft in de cloud, en je computer voert alleen uit wat hem gevraagd wordt, zolang de desktop-app draait."
+                },
+                "2": {
+                    "question": "Wat mag een Coworker uitvoeren zonder te vragen?",
+                    "answer": "In de standaardmodus alleen de programma's waarvoor je op Altijd toestaan hebt geklikt. Elk nieuw programma vraagt het, net als een pad buiten je werkmap, en de plekken waar geheimen staan vragen het altijd, zelfs met Volledige toegang."
+                },
+                "3": {
+                    "question": "Welke computers kan ik koppelen?",
+                    "answer": "Elke computer waarop de desktop-app draait: een Mac met macOS 13 of nieuwer, een pc met Windows 10 of nieuwer (in bèta) of een Linux x64-machine."
+                },
+                "4": {
+                    "question": "Wat gebeurt er als mijn laptop in slaap valt?",
+                    "answer": "Een lopende taak houdt de computer wakker, maar een dichtgeklapte laptop gaat toch slapen: de taak gaat verder als hij wakker wordt. Het venster van de app sluiten laat taken doorlopen; de app afsluiten stopt ze, nadat hij het je heeft gevraagd."
+                },
+                "5": {
+                    "question": "Kunnen teamgenoten mijn computer gebruiken?",
+                    "answer": "Iedereen in de workspace kan een gekoppelde computer gebruiken via zijn Coworkers, en elk nieuw programma vraagt nog steeds om een ja. Een beheerder, of degene die hem heeft gekoppeld, wijzigt de instellingen of verwijdert hem, waardoor alles meteen stopt."
+                }
+            },
+            "docsLabel": "Lees de Computers-docs"
+        },
+        "tools": {
+            "crumb": "Tools",
+            "title": "Gekoppeld aan {connectors}+ tools.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, je LinkedIn en je WhatsApp, en elke MCP-server waar je hem naar verwijst. Log één keer in, en elke Coworker die je kiest kan het gebruiken.",
+            "metaTitle": "{connectors}+ tools en integraties, inbegrepen",
+            "metaDescription": "Je Coworkers bereiken Gmail, Slack, Stripe, HubSpot, Shopify en {connectors}+ andere tools, plus elke MCP-server of API. Eén keer inloggen, geen kosten per app.",
+            "caption": "De apps die een Coworker kan openen, en de {connectors}+ die hij daarbuiten bereikt.",
+            "plate": {
+                "name": "Supportmedewerker",
+                "job": "Antwoordt vanuit Gmail en Shopify"
+            },
+            "steps": {
+                "1": {
+                    "title": "Kies de app",
+                    "body": "Open het scherm Apps van de Coworker en zoek in de bibliotheek, of noem de dienst gewoon in de chat.",
+                    "ui": {
+                        "1": "Apps",
+                        "2": "Bibliotheek",
+                        "3": "Apps zoeken…"
+                    }
+                },
+                "2": {
+                    "title": "Log één keer in",
+                    "body": "Log in, of plak een sleutel in een afgeschermd formulier. Het account gaat naar de Vault, klaar voor je andere Coworkers.",
+                    "ui": {
+                        "2": "Koppelen",
+                        "3": "Vault"
+                    }
+                },
+                "3": {
+                    "title": "Hij gebruikt het bij zijn volgende run",
+                    "body": "De app brengt zijn tools mee en een skill over hoe je ze gebruikt. Een grote set tools wordt alleen geladen als een taak erom vraagt.",
+                    "ui": {
+                        "1": "Geïnstalleerd",
+                        "2": "Skills"
+                    }
+                }
+            },
+            "abilitiesTitle": "Je tools, één keer gekoppeld.",
+            "abilities": {
+                "library": {
+                    "title": "Een bibliotheek met apps",
+                    "line": "Kant-en-klare apps voor e-mail, agenda's, CRM's, betalingen, webshops, drives en advertenties, elk met een eigen skill."
+                },
+                "mcp": {
+                    "title": "Elke MCP-server",
+                    "line": "Registreer een server via HTTP, SSE of een lokale opdracht, met zijn headers en variabelen. Zijn tools worden toegevoegd."
+                },
+                "linkedin-whatsapp": {
+                    "title": "LinkedIn & WhatsApp Pro",
+                    "line": "Prospecteer vanuit je LinkedIn, antwoord vanaf je WhatsApp-nummer. Een antwoord maakt de Coworker wakker. {linkedinPrice} per maand per account."
+                },
+                "included": {
+                    "title": "Inbegrepen in het abonnement",
+                    "line": "Elke andere app uit de bibliotheek, meerdere accounts per app, zonder kosten per app en zonder kosten per run."
+                }
+            },
+            "templatesTitle": "Coworkers die in je apps wonen.",
+            "faq": {
+                "1": {
+                    "question": "Welke tools zitten in de {connectors}+?",
+                    "answer": "De bibliotheek bevat de apps waar een bedrijf op draait: Gmail en Outlook, de agenda's, Slack, CRM's zoals HubSpot, Stripe, Shopify, Notion, de drives en de advertentieplatforms. Gehoste MCP-servers bereiken de rest."
+                },
+                "2": {
+                    "question": "Wat als mijn tool niet in de bibliotheek staat?",
+                    "answer": "Registreer zelf de MCP-server ervan via het tabblad MCP, of klik onder de bibliotheek op Een app aanvragen. Heeft hij helemaal geen API, dan opent de Coworker hem op zijn eigen scherm en klikt hij er doorheen."
+                },
+                "3": {
+                    "question": "Kosten gekoppelde apps extra?",
+                    "answer": "Nee. Elke app uit de bibliotheek zit in het abonnement, net als elke MCP-server of API die je zelf aansluit. Alleen LinkedIn Pro en WhatsApp Pro worden apart verkocht, per gekoppeld account."
+                },
+                "4": {
+                    "question": "Wat kosten LinkedIn Pro en WhatsApp Pro?",
+                    "answer": "Elk gekoppeld account neemt één plek in: {linkedinPrice} per maand voor LinkedIn Pro, {whatsappPrice} per maand voor WhatsApp Pro, op dezelfde factuur als je abonnement, ongeacht hoeveel Coworkers het gebruiken. Tijdens de proefperiode kost één plek per app niets tot Pro begint."
+                },
+                "5": {
+                    "question": "Loopt mijn LinkedIn-account risico?",
+                    "answer": "Elk account heeft een aanbevolen dagtempo voor uitnodigingen en profielbezoeken. Daarboven doet de Coworker nog steeds wat je vraagt en waarschuwt hij je één keer. Als LinkedIn zelf het account vraagt het rustiger aan te doen, gebruiken Coworkers het een dag niet."
+                },
+                "6": {
+                    "question": "Kan een Coworker een API aanroepen die geen app heeft?",
+                    "answer": "Ja. Hij vraagt de sleutel op via een afgeschermd formulier en roept de API dan aan vanaf zijn machine, met de sleutel als $'{VARIABLE_NAME}'. De waarde wordt pas tijdens de run ingevuld en bereikt het model nooit."
+                },
+                "7": {
+                    "question": "Krijgt elke Coworker elke app?",
+                    "answer": "Alleen die je kiest. Een app staat in de Vault: zet hem aan voor de Coworkers die hem nodig hebben, of voor Elke coworker. Een app die vanuit één Coworker is geïnstalleerd, staat alleen voor die Coworker aan."
+                }
+            },
+            "docsLabel": "Lees de Apps-docs"
+        },
+        "lead-data": {
+            "crumb": "Lead- en SEO-data",
+            "title": "E-mails, telefoonnummers en rankings op aanvraag.",
+            "lede": "Je Coworker vindt prospects met hun zakelijke e-mailadressen en telefoonnummers, checkt zoekvolumes en backlinks, en betaalt met je Rerun-credits zodra je de kosten goedkeurt.",
+            "metaTitle": "Leadverrijking en SEO-data voor AI-agents",
+            "metaDescription": "Rerun-Coworkers kopen e-mailadressen, telefoonnummers, zoekvolumes en backlinks met je Rerun-credits, na jouw akkoord. Of gebruik Apollo of Prospeo.",
+            "caption": "Het geschatte totaal in credits, daarna Eén keer goedkeuren, Altijd toestaan of Nu niet.",
+            "plate": {
+                "name": "Leadonderzoeker",
+                "job": "Vindt beslissers om te bellen"
+            },
+            "steps": {
+                "1": {
+                    "title": "Vraag om de data",
+                    "body": "Vertel de Coworker wie je wilt bereiken: een functie, een branche, een plaats. Of vraag naar de zoekwoorden waarop een concurrent scoort.",
+                    "ui": {
+                        "1": "@lead_researcher",
+                        "2": "Tandartsen in Lyon"
+                    }
+                },
+                "2": {
+                    "title": "Keur de kosten goed",
+                    "body": "Voordat hij koopt, toont hij het geschatte totaal in credits en wat je nog over hebt. Eén keer goedkeuren, of Altijd toestaan.",
+                    "ui": {
+                        "1": "Eén keer goedkeuren",
+                        "2": "Altijd toestaan",
+                        "3": "Nu niet"
+                    }
+                },
+                "3": {
+                    "title": "Krijg de rijen",
+                    "body": "Hij bewaart wat hij kocht in zijn database en toont het als tabel in de chat, klaar voor de volgende Coworker.",
+                    "ui": {
+                        "1": "Database"
+                    }
+                }
+            },
+            "abilitiesTitle": "Live data, betaald per aanroep.",
+            "abilities": {
+                "leads": {
+                    "title": "Leads met contactgegevens",
+                    "line": "Prospects met hun zakelijke e-mailadressen, telefoonnummers en bedrijfsgegevens."
+                },
+                "seo": {
+                    "title": "SEO-data",
+                    "line": "Zoekvolumes, zoekwoordideeën, backlinks, Google-resultaten en lokale bedrijven."
+                },
+                "social": {
+                    "title": "Openbare social data",
+                    "line": "Openbare profielen en posts op LinkedIn, TikTok, Instagram, X, YouTube, Facebook en Reddit."
+                },
+                "own-accounts": {
+                    "title": "Of je eigen accounts",
+                    "line": "Koppel Apollo, Prospeo of Clay vanuit de bibliotheek, en de Coworker werkt daar met je eigen abonnement."
+                }
+            },
+            "templatesTitle": "Coworkers die op verse data draaien.",
+            "faq": {
+                "1": {
+                    "question": "Hoe betaal ik voor data?",
+                    "answer": "Elke aanroep wordt betaald met je Rerun-credits. Pro bevat elke maand {monthlyCredits} credits, en een pakket van {packCredits} credits kost {packPrice}, verloopt nooit en wordt gebruikt zodra de credits van de maand op zijn."
+                },
+                "2": {
+                    "question": "Geeft een Coworker credits uit zonder te vragen?",
+                    "answer": "Standaard niet. Hij toont de geschatte kosten en wacht op je ja. Altijd toestaan, of Uitgeven zonder te vragen in zijn Mogelijkheden, laat geplande runs data kopen terwijl je weg bent. Zet het op elk moment weer uit."
+                },
+                "3": {
+                    "question": "Kan ik mijn eigen Apollo-, Clay- of Prospeo-account gebruiken?",
+                    "answer": "Ja. Apollo, Prospeo en Clay zijn apps uit de bibliotheek: koppel je account één keer en de Coworker werkt ermee, op je abonnement bij die aanbieder, zonder Rerun-credits uit te geven."
+                },
+                "4": {
+                    "question": "Kost het lezen van LinkedIn-profielen credits?",
+                    "answer": "Niet met LinkedIn Pro: de Coworker leest LinkedIn eerst met jouw account, zonder credits. Hij koopt alleen LinkedIn-data voor wat je account niet kan lezen, of zodra het account boven zijn dagtempo zit, en vertelt je waarom."
+                },
+                "5": {
+                    "question": "Is betaalde data beschikbaar bij zelf hosten?",
+                    "answer": "Nee. Een zelf gehoste Rerun verkoopt geen data. Voeg daar aanbieders als Apollo of Semrush toe als apps of MCP-servers, met je eigen API-sleutels."
+                }
+            },
+            "docsLabel": "Lees over betaalde data"
+        },
+        "desktop-app": {
+            "crumb": "Desktop-app",
+            "title": "Je Coworkers, één sneltoets verderop.",
+            "lede": "Rerun voor macOS, Windows en Linux. Druk in elke app op ⌘⇧Space om je Chief of Staff iets te vragen, en houd je Coworkers in een dock aan de rand van het scherm.",
+            "metaTitle": "Desktop-app voor Mac, Windows en Linux",
+            "metaDescription": "De Rerun desktop-app opent Snel vragen vanuit elke app met ⌘⇧Space, neemt vragen met je stem aan en houdt je Coworkers in een dock aan de schermrand.",
+            "caption": "Snel vragen boven een andere app, en het dock met Coworkers aan de rand van het scherm.",
+            "plate": {
+                "name": "Inbox-assistent",
+                "job": "Sorteert elke ochtend je e-mail"
+            },
+            "steps": {
+                "1": {
+                    "title": "Downloaden en inloggen",
+                    "body": "Haal Rerun op via rerun.build/download en kies Inloggen met Google of Inloggen met Apple. De app werkt zichzelf bij.",
+                    "ui": {
+                        "1": "Inloggen met Google",
+                        "2": "Inloggen met Apple"
+                    }
+                },
+                "2": {
+                    "title": "Druk op ⌘⇧Space",
+                    "body": "Typ in elke app een vraag voor je Chief of Staff en druk op Enter. Of houd Spatie ingedrukt in het lege veld en praat.",
+                    "ui": {
+                        "2": "Vraag het je Chief of Staff…"
+                    }
+                },
+                "3": {
+                    "title": "Antwoord vanuit het dock",
+                    "body": "Eén buddy per Coworker aan de rand van het scherm. Beantwoord een vraag, keur goed of reageer, zonder je app te verlaten.",
+                    "ui": {
+                        "1": "Alle meldingen",
+                        "2": "Antwoorden aan Inbox-assistent",
+                        "3": "Openen in Rerun"
+                    }
+                }
+            },
+            "abilitiesTitle": "Wat een browsertabblad niet kan.",
+            "abilities": {
+                "quick-ask": {
+                    "title": "Snel vragen",
+                    "line": "⌘⇧Space op een Mac, Ctrl Shift Space op Windows en Linux. Leg in de instellingen een andere sneltoets vast."
+                },
+                "voice": {
+                    "title": "Snel vragen met je stem",
+                    "line": "⌥⇧Space opent Snel vragen al luisterend. Vraag het hardop, en het wordt verstuurd zodra het is uitgeschreven."
+                },
+                "dock": {
+                    "title": "Het Coworker-dock",
+                    "line": "Elke buddy laat zien of zijn Coworker werkt, wacht, is mislukt of rust, met een teller van wat hij voor je heeft."
+                },
+                "notifications": {
+                    "title": "Systeemmeldingen",
+                    "line": "Ze komen binnen zodra je in een andere app bent, met een teller op het Dock-pictogram van je Mac."
+                }
+            },
+            "templatesTitle": "Coworkers die in het dock horen.",
+            "faq": {
+                "1": {
+                    "question": "Op welke systemen draait de desktop-app?",
+                    "answer": "macOS 13 of nieuwer op Apple Silicon of Intel, Windows 10 of nieuwer op x64 of Arm (in bèta), en Linux x64 als AppImage, .deb of .rpm. Hij werkt zichzelf bij."
+                },
+                "2": {
+                    "question": "Wat doet Snel vragen?",
+                    "answer": "Het opent een veld voor je Chief of Staff boven de app waarin je zit. Typ en druk op Enter, of houd Spatie ingedrukt om te praten, en de app opent op het antwoord."
+                },
+                "3": {
+                    "question": "Kan ik de sneltoets van Snel vragen wijzigen?",
+                    "answer": "Ja. Klik in je account, onder Desktop-app, op de sneltoets van Snel vragen en druk de toetsen in die je wilt. Er moet ⌘, ⌥ of ⌃ in zitten (Ctrl of Alt op Windows en Linux). Druk in plaats daarvan op ⌫ om Snel vragen uit te zetten."
+                },
+                "4": {
+                    "question": "Is het anders dan de web-app?",
+                    "answer": "Het is dezelfde app, op hetzelfde moment bijgewerkt, plus wat een browsertabblad niet kan: Snel vragen, het Coworker-dock, systeemmeldingen, meerdere vensters en deze computer aan je workspace koppelen."
+                },
+                "5": {
+                    "question": "Werkt hij met een zelf gehoste Rerun?",
+                    "answer": "Ja. Klik op Wijzig server… in het menu Rerun op een Mac, of in het menu Bestand op Windows en Linux, en vul het adres van je server in. Met Rerun Cloud gebruiken ga je terug."
+                }
+            },
+            "docsLabel": "Lees de docs van de desktop-app"
+        },
+        "mobile-app": {
+            "crumb": "Mobiele app",
+            "title": "Je Coworkers in je broekzak.",
+            "lede": "Rerun voor iPhone, iPad en Android. Antwoord een Coworker vanuit de melding, volg je team via een widget en praat onderweg met je Chief of Staff.",
+            "metaTitle": "Mobiele app voor iPhone, iPad en Android",
+            "metaDescription": "De Rerun-app voor iPhone, iPad en Android: chat met je Coworkers, keur goed vanuit de melding en volg ze in een widget en een Live Activity.",
+            "caption": "Een goedkeuring beantwoord vanuit de melding met Face ID, terwijl de app dicht blijft.",
+            "plate": {
+                "name": "Orderbeheerder",
+                "job": "Signaleert late leveringen"
+            },
+            "steps": {
+                "1": {
+                    "title": "Log in met je account",
+                    "body": "Ga verder met Apple, Google, je telefoon of je e-mail. Je workspace, Coworkers en gesprekken staan er al.",
+                    "ui": {
+                        "1": "Doorgaan met Apple",
+                        "2": "Doorgaan met Google"
+                    }
+                },
+                "2": {
+                    "title": "Zet meldingen aan",
+                    "body": "Kies in Voorkeuren > Meldingen wat je wilt ontvangen. Een Coworker die je nodig heeft, stuurt een pushmelding.",
+                    "ui": {
+                        "1": "Voorkeuren",
+                        "2": "Meldingen",
+                        "3": "Pushmeldingen"
+                    }
+                },
+                "3": {
+                    "title": "Antwoord vanuit de pushmelding",
+                    "body": "Houd hem ingedrukt voor Goedkeuren, Weigeren, Beantwoorden of Reageren. Op een iPhone bevestigt Face ID en blijft de app dicht.",
+                    "ui": {
+                        "1": "Goedkeuren",
+                        "2": "Weigeren",
+                        "3": "Beantwoorden",
+                        "4": "Reageren"
+                    }
+                }
+            },
+            "abilitiesTitle": "Gemaakt voor een klein scherm.",
+            "abilities": {
+                "widget": {
+                    "title": "De widget Je team",
+                    "line": "Op het beginscherm of het toegangsscherm: wie je nodig heeft, of je team aan het werk. Ook op Android."
+                },
+                "live-activity": {
+                    "title": "Live Activity",
+                    "line": "Op de iPhone tonen het toegangsscherm en het Dynamic Island wie aan het werk is en hoelang al."
+                },
+                "reply": {
+                    "title": "Reageren vanuit de melding",
+                    "line": "Keur een uitgave goed, beantwoord een vraag of reageer op een afgeronde taak, direct vanuit de pushmelding."
+                },
+                "chat": {
+                    "title": "Berichten, foto's, spraak",
+                    "line": "Stuur een bericht, een foto, een bestand of een spraakbericht, en gebruik @, / en # zoals op het web."
+                }
+            },
+            "templatesTitle": "Coworkers die je vanaf je telefoon in de gaten houdt.",
+            "faq": {
+                "1": {
+                    "question": "Is er een Android-app?",
+                    "answer": "Ja. Rerun staat in de App Store voor iPhone en iPad, en in Google Play voor Android. Beide openen dezelfde workspace als de web-app, en een bericht dat je vanuit de een stuurt, verschijnt ook in de ander."
+                },
+                "2": {
+                    "question": "Kan ik iets goedkeuren zonder de app te openen?",
+                    "answer": "Op een iPhone wel: houd de melding ingedrukt, tik op Goedkeuren, Weigeren, Beantwoorden of Reageren, en Face ID bevestigt. Op Android ontgrendelen de knoppen de telefoon en openen ze Rerun. Een app om te koppelen of een sleutel opent altijd de app."
+                },
+                "3": {
+                    "question": "Wat toont de widget?",
+                    "answer": "Op het beginscherm wie je nodig heeft (klein) of je team aan het werk (middel). Op het toegangsscherm een regel boven de klok, drie regels eronder, of het gezicht van wie wacht. Een tik opent het gesprek."
+                },
+                "4": {
+                    "question": "Wat kan ik niet op mijn telefoon?",
+                    "answer": "Instellingen die een groter scherm nodig hebben, zoals facturering, blijven in de web-app. De rest is er: gesprekken, goedkeuringen, bestanden, apps, routines, de modelkiezer en je meldingsinstellingen."
+                },
+                "5": {
+                    "question": "Kan ik de proef starten op mijn telefoon?",
+                    "answer": "Ja. Een proefperiode die je vanuit de mobiele app start, heeft geen kaart nodig: hij loopt {trialDays} dagen en stopt aan het einde, tenzij je er een toevoegt."
+                }
+            },
+            "docsLabel": "Lees de docs van de mobiele app"
+        },
+        "runs-24-7": {
+            "crumb": "24/7 actief",
+            "title": "24/7 actief, op servers in Europa.",
+            "lede": "Je workspace krijgt een eigen machine in de cloud, in Europa. Je Coworkers werken volgens hun planning en op gebeurtenissen, of je laptop nu open is of niet.",
+            "metaTitle": "AI-agents die 24/7 draaien op servers in Europa",
+            "metaDescription": "Elke Rerun-workspace draait op een eigen machine in Europa. Coworkers starten op planningen, webhooks en antwoorden via LinkedIn of WhatsApp, laptop dicht.",
+            "caption": "Dezelfde workspace om 7 uur en om 3 uur 's nachts: de run gebeurt hoe dan ook.",
+            "plate": {
+                "name": "Uptimebewaker",
+                "job": "Checkt je sites elk uur"
+            },
+            "steps": {
+                "1": {
+                    "title": "Beschrijf de planning",
+                    "body": "Klik in zijn Routines op Nieuw en typ elke werkdag om 8 uur of morgen om 15 uur. Het wordt een planning in jouw tijdzone.",
+                    "ui": {
+                        "1": "Routines",
+                        "2": "Nieuw",
+                        "3": "elke werkdag om 8 uur",
+                        "4": "Taak maken"
+                    }
+                },
+                "2": {
+                    "title": "Of geef hem een webhook",
+                    "body": "Maak een trigger, kopieer de webhook-URL en plak die in Stripe of een andere dienst. Elke aanroep start een run met de payload.",
+                    "ui": {
+                        "1": "Triggers",
+                        "2": "Trigger maken",
+                        "3": "Webhook-URL"
+                    }
+                },
+                "3": {
+                    "title": "Lees de run 's ochtends",
+                    "body": "Elke geautomatiseerde run opent een eigen thread. Als hij je om 3 uur 's nachts nodig heeft, pauzeert hij en wacht hij op je antwoord.",
+                    "ui": {
+                        "1": "Automatiseringen",
+                        "2": "Heeft je nodig"
+                    }
+                }
+            },
+            "abilitiesTitle": "Altijd aan, zonder je laptop.",
+            "abilities": {
+                "machine": {
+                    "title": "Een eigen machine",
+                    "line": "Afgeschermd van elk ander account, met de bestanden, databases, sessies en schermen van je Coworkers."
+                },
+                "europe": {
+                    "title": "Gehost in Europa",
+                    "line": "De machine van je workspace staat in Europa, en daar werken je Coworkers met je data."
+                },
+                "schedules": {
+                    "title": "Planningen in gewone woorden",
+                    "line": "Terugkerend of eenmalig, in de tijdzone die je kiest, elk met een eigen model als een nachtelijke taak minder moet kosten."
+                },
+                "webhooks": {
+                    "title": "Webhooks en wekmomenten",
+                    "line": "Een openbare URL die een andere dienst aanroept, of een antwoord via LinkedIn of WhatsApp dat de Coworker wakker maakt."
+                }
+            },
+            "templatesTitle": "Coworkers die werken terwijl jij slaapt.",
+            "faq": {
+                "1": {
+                    "question": "Moet mijn computer aan blijven?",
+                    "answer": "Nee. Je Coworkers draaien op de machine van je workspace in de cloud, niet op je laptop. Klap hem dicht, vlieg ergens heen, en de run van maandagochtend gebeurt gewoon."
+                },
+                "2": {
+                    "question": "Waar staan de servers?",
+                    "answer": "In Europa. Elke workspace heeft daar een eigen machine, afgeschermd van elk ander account, en daar werken je Coworkers en bewaren ze wat ze tussen runs nodig hebben."
+                },
+                "3": {
+                    "question": "Onthoudt een geplande run de vorige?",
+                    "answer": "Elke run opent een nieuwe thread. Wat meegaat, is het geheugen en de database van de Coworker, dus een taak die moet weten waar hij gebleven was, schrijft dat daar op."
+                },
+                "4": {
+                    "question": "Kan ik een routine testen voordat hij live gaat?",
+                    "answer": "Ja. Testrun start de taak meteen, ook als hij uitgeschakeld is, en laat de planning ongemoeid."
+                },
+                "5": {
+                    "question": "Wat als een webhook-URL uitlekt?",
+                    "answer": "De URL is de toegangssleutel, dus klik op Geheim vernieuwen: de oude URL werkt meteen niet meer, en je plakt de nieuwe overal waar de trigger wordt aangeroepen."
+                }
+            },
+            "docsLabel": "Lees de docs over automatiseringen"
+        },
+        "human-in-the-loop": {
+            "crumb": "Human in the loop",
+            "title": "Zelfstandig, tot hij een ja nodig heeft.",
+            "lede": "Je Coworker werkt alleen en stopt voor alles wat ertoe doet: een verzending, een uitgave, een opdracht. Hij vraagt het in één kaart, wacht, en iedereen in het team kan antwoorden.",
+            "metaTitle": "Human in the loop: je AI-agent vraagt eerst",
+            "metaDescription": "Een Rerun-Coworker stopt voor belangrijke acties, vraagt het in één kaart en wacht. Antwoord vanuit de inbox, het desktop-dock of een pushmelding.",
+            "caption": "Goedkeuring vereist: drie herinneringen om te versturen, met Goedkeuren of Nu niet bij elk.",
+            "plate": {
+                "name": "Factuurjager",
+                "job": "Stuurt betalingsherinneringen"
+            },
+            "steps": {
+                "1": {
+                    "title": "Hij stopt en vraagt",
+                    "body": "Voor een belangrijke stap toont hij een kaart: een vraag, een goedkeuring, een uitgave of een login. Bij de thread staat Heeft je nodig.",
+                    "ui": {
+                        "1": "Goedkeuring vereist",
+                        "2": "Heeft je nodig"
+                    }
+                },
+                "2": {
+                    "title": "Jij antwoordt van overal",
+                    "body": "Vanuit de chat, de inbox, het desktop-dock of een pushmelding op je telefoon. Iedereen die zijn Box mag gebruiken, kan antwoorden.",
+                    "ui": {
+                        "1": "Heeft je nodig",
+                        "2": "Gesprek openen"
+                    }
+                },
+                "3": {
+                    "title": "Hij gaat verder waar hij stopte",
+                    "body": "Keur goed en de run gaat verder vanaf je antwoord. Uitleggen weigert met een reden die de Coworker leest.",
+                    "ui": {
+                        "1": "Goedkeuren",
+                        "2": "Uitleggen",
+                        "3": "Waarom niet? (optioneel)"
+                    }
+                }
+            },
+            "abilitiesTitle": "Hoe hij een beslissing teruglegt.",
+            "abilities": {
+                "approvals": {
+                    "title": "Goedkeuring per item",
+                    "line": "Elke actie met de details erachter: het doel, de opdracht of de diff. Goedkeuren of Nu niet bij elk."
+                },
+                "questions": {
+                    "title": "Vragen met antwoorden",
+                    "line": "Voorgestelde antwoorden als knoppen, Iets anders om zelf te typen, een gesproken antwoord of bijgevoegde bestanden."
+                },
+                "inbox": {
+                    "title": "Eén inbox",
+                    "line": "Alles wat op je wacht, van elke Coworker, beantwoord zonder het gesprek te openen."
+                },
+                "spend": {
+                    "title": "Uitgaven wachten op jou",
+                    "line": "Betaalde data wacht op je ja over de geschatte kosten, en Uitgaven toestaan in Facturatie stopt alle uitgaven van credits."
+                }
+            },
+            "templatesTitle": "Coworkers die je kort wilt houden.",
+            "faq": {
+                "1": {
+                    "question": "Waarvoor stopt een Coworker?",
+                    "answer": "Credits uitgeven wacht op een goedkeuring, tenzij je het toestaat. Voor de rest zegt zijn soul wat als belangrijk telt, zoals iets naar een klant sturen, records verwijderen of publiceren, dus jij bepaalt hoeveel ruimte hij krijgt."
+                },
+                "2": {
+                    "question": "Wie kan een verzoek beantwoorden?",
+                    "answer": "Iedereen die de Box van de Coworker mag gebruiken. Gebruikers kosten niets, dus wie moet beslissen, kan ook degene zijn die beslist."
+                },
+                "3": {
+                    "question": "Wat gebeurt er als niemand antwoordt?",
+                    "answer": "De run wacht, en de thread houdt zijn badge Heeft je nodig. Een run die om 3 uur 's nachts start, pauzeert op dezelfde manier en gaat verder vanaf je antwoord, wanneer je het ook geeft. Niets wordt overgeslagen omdat niemand keek."
+                },
+                "4": {
+                    "question": "Kan de Chief of Staff voor mij antwoorden?",
+                    "answer": "Ja, zodra je hem vertelt wat hij moet zeggen. Hij beantwoordt vragen, goedkeuringen en skillvoorstellen namens jou, zoals de inbox dat doet, en vraagt het jou eerst voordat hij een uitgave goedkeurt."
+                },
+                "5": {
+                    "question": "Kan ik een soort pauze uitzetten?",
+                    "answer": "Ja. Elke pauze komt van een mogelijkheid, zoals Je vragen stellen of Goedkeuring vragen. Zet die uit in de Mogelijkheden van de Coworker en hij kan niet meer op die manier pauzeren."
+                }
+            },
+            "docsLabel": "Lees de docs over human in the loop"
+        },
+        "bring-your-own-ai": {
+            "crumb": "Je eigen AI",
+            "title": "Laat je Coworkers draaien op de AI waarvoor je betaalt.",
+            "lede": "Koppel je Claude- of ChatGPT-abonnement, een API-sleutel of je eigen model. Of draai op het Rerun-model, betaald met de credits van je abonnement. Wissel zonder een Coworker te herschrijven.",
+            "metaTitle": "Je eigen AI: Claude, ChatGPT of een sleutel",
+            "metaDescription": "Laat Rerun-Coworkers draaien op je Claude- of ChatGPT-abonnement, een sleutel van Anthropic, OpenAI, Google of OpenRouter, of je eigen model, met back-ups.",
+            "caption": "Claude-limiet bereikt: de Coworker gaat verder met zijn back-up, in hetzelfde gesprek.",
+            "plate": {
+                "name": "Developer",
+                "job": "Maakt van tickets pull requests"
+            },
+            "steps": {
+                "1": {
+                    "title": "Open AI-providers",
+                    "body": "Klik via de workspace-knop op AI-providers. Abonnement toevoegen logt één keer in bij Claude of ChatGPT; API-sleutel toevoegen neemt een sleutel aan.",
+                    "ui": {
+                        "1": "Acme",
+                        "2": "AI-providers",
+                        "3": "Abonnement toevoegen",
+                        "4": "API-sleutel toevoegen"
+                    }
+                },
+                "2": {
+                    "title": "Kies het model",
+                    "body": "Stel de standaard van de workspace in, of klik in een chat op de modelknop. De ster bewaart het als standaard van die Coworker.",
+                    "ui": {
+                        "1": "Standaardmodel",
+                        "2": "Wijzigen",
+                        "3": "Opus 5.5"
+                    }
+                },
+                "3": {
+                    "title": "Voeg een back-up toe",
+                    "body": "Voeg onder Back-ups de abonnementen toe om op terug te vallen als er een zijn limiet bereikt. De Coworker gaat verder in dezelfde chat.",
+                    "ui": {
+                        "1": "AI-providers",
+                        "2": "Back-ups",
+                        "3": "Back-up toevoegen"
+                    }
+                }
+            },
+            "abilitiesTitle": "Jouw modellen, jouw rekening.",
+            "abilities": {
+                "subscriptions": {
+                    "title": "Je abonnement",
+                    "line": "Claude Pro of Max, ChatGPT Plus of Pro. Het model kost dan niets aan de kant van Rerun."
+                },
+                "keys": {
+                    "title": "Je API-sleutels",
+                    "line": "Anthropic, OpenAI, Google of OpenRouter, of een eigen endpoint dat het chatformaat van OpenAI spreekt."
+                },
+                "backups": {
+                    "title": "Back-upmodellen",
+                    "line": "Tot {maxBackups} back-ups, op volgorde geprobeerd als een abonnement zijn limiet bereikt, tot het abonnement weer reset."
+                },
+                "reasoning": {
+                    "title": "Denkniveau",
+                    "line": "Standaard, Laag, Gemiddeld of Hoog voor elk model, ermee opgeslagen als standaard van een Coworker."
+                }
+            },
+            "templatesTitle": "Coworkers die het zware denkwerk doen.",
+            "faq": {
+                "1": {
+                    "question": "Kan ik mijn Claude- of ChatGPT-abonnement gebruiken?",
+                    "answer": "Ja. Klik onder AI-providers op Abonnement toevoegen en log in bij Claude Pro of Max, of ChatGPT Plus of Pro. Coworkers die erop draaien, geven geen Rerun-credits uit. Om er een te koppelen heb je een actief abonnement of een lopende proefperiode nodig."
+                },
+                "2": {
+                    "question": "Kan ik een open-source of zelf gehost model draaien?",
+                    "answer": "Ja, via een eigen endpoint: elke server die het chatformaat van OpenAI spreekt, op een adres dat de machine van je workspace kan bereiken. OpenRouter biedt ook open modellen aan op je eigen sleutel."
+                },
+                "3": {
+                    "question": "Wat gebeurt er als mijn abonnement zijn limiet bereikt?",
+                    "answer": "De Coworker gaat verder met de eerste back-up in je lijst, in hetzelfde gesprek, en een regel zegt welk model het heeft overgenomen. Zodra het abonnement reset, schakelt hij terug. Rerun-tegoed als laatste redmiddel blijft uit tenzij je het aanzet."
+                },
+                "4": {
+                    "question": "Wat is het denkniveau?",
+                    "answer": "Hoelang een model nadenkt voordat het antwoordt: Standaard, Laag, Gemiddeld of Hoog, via het instellingenpictogram op zijn rij in de kiezer. Het is er voor modellen van Claude, OpenAI en Google; het Rerun-model draait op het niveau dat zijn aanbieder kiest."
+                },
+                "5": {
+                    "question": "Waarvoor betalen Rerun-credits?",
+                    "answer": "Het Rerun-model en betaalde data. Pro bevat elke maand {monthlyCredits} credits. Een Coworker op je eigen sleutel of abonnement kost niets aan de kant van Rerun."
+                }
+            },
+            "docsLabel": "Lees de docs over modellen"
+        },
+        "security": {
+            "crumb": "Beveiliging",
+            "title": "Je data, geback-upt en gescheiden gehouden.",
+            "lede": "Elke workspace draait op een eigen machine in Europa, elke nacht geback-upt en versleuteld. Sleutels bereiken het model nooit, uitgaven hebben een schakelaar, en de code is open source.",
+            "metaTitle": "Beveiliging: back-ups, geheimen en open source",
+            "metaDescription": "Rerun maakt elke nacht een versleutelde back-up van elke betaalde workspace in Europa. Geheimen bereiken het model nooit, en de code is AGPL-3.0.",
+            "caption": "Een afgeschermd formulier: de sleutel gaat naar de machine, de Coworker leert alleen de naam.",
+            "plate": {
+                "name": "Salarisadministrateur",
+                "job": "Checkt salarissen voor de deadline"
+            },
+            "steps": {
+                "1": {
+                    "title": "Een eigen machine",
+                    "body": "Je workspace draait op een eigen machine in Europa, afgeschermd van elk ander account. Niets gaat over naar een andere workspace."
+                },
+                "2": {
+                    "title": "Afgeschermde sleutels",
+                    "body": "Als een Coworker een sleutel nodig heeft, opent hij een afgeschermd formulier. De waarde gaat naar de machine en komt nooit in de chat.",
+                    "ui": {
+                        "1": "Inloggegevens nodig",
+                        "2": "Plak de waarde",
+                        "3": "Opslaan"
+                    }
+                },
+                "3": {
+                    "title": "Elke nacht een back-up",
+                    "body": "Elke nacht wordt de machine van een betaalde workspace geback-upt, versleuteld en elders opgeslagen. We zetten hem op verzoek terug."
+                }
+            },
+            "abilitiesTitle": "Wat je workspace veilig houdt.",
+            "abilities": {
+                "backups": {
+                    "title": "Versleutelde nachtelijke back-ups",
+                    "line": "Coworkers, herinneringen, skills, bestanden, databases en de Vault, gemaakt tijdens de nacht in jouw tijdzone."
+                },
+                "secrets": {
+                    "title": "Geheimen die het model nooit ziet",
+                    "line": "De Coworker krijgt een variabelenaam en gebruikt $'{NAME}': de waarde wordt pas tijdens de run op de machine ingevuld."
+                },
+                "spending": {
+                    "title": "Uitgaven toestaan",
+                    "line": "Eén schakelaar in Facturatie stopt alle uitgaven van Rerun-credits. Coworkers op je eigen AI blijven werken."
+                },
+                "open-source": {
+                    "title": "Open source, AGPL-3.0",
+                    "line": "Lees de code die Rerun Cloud draait, of host hem zelf met Docker op je eigen server."
+                }
+            },
+            "templatesTitle": "Coworkers voor gevoelig werk.",
+            "faq": {
+                "1": {
+                    "question": "Waar staan mijn gegevens?",
+                    "answer": "Op de eigen machine van je workspace, in Europa, afgeschermd van elk ander account. Inloggegevens blijven op die machine: de database van Rerun bewaart alleen de naam van elke variabele, nooit de waarde."
+                },
+                "2": {
+                    "question": "Hoe werken de back-ups?",
+                    "answer": "Elke nacht in jouw tijdzone maakt Rerun een back-up van de machine van elke betaalde workspace, versleuteld en elders opgeslagen. Een Coworker midden in een run wordt nooit onderbroken. Gaat er iets mis, mail dan naar help@rerun.build en we zetten hem terug."
+                },
+                "3": {
+                    "question": "Gaat een sleutel die ik een Coworker geef naar het model?",
+                    "answer": "Nee. Hij gaat via een afgeschermd formulier rechtstreeks naar de machine, en de Coworker hoort alleen welke variabele is ingevuld. Plak nooit een geheim in de chat zelf: het gesprek wordt opgeslagen en naar het model gestuurd."
+                },
+                "4": {
+                    "question": "Kan een Coworker zelf geld uitgeven?",
+                    "answer": "Betaalde data wacht op je ja over geschatte kosten, tenzij je een Coworker toestaat uit te geven zonder te vragen. De schakelaar Uitgaven toestaan in Facturatie stopt in één keer alle uitgaven van credits, voor het Rerun-model en voor betaalde data."
+                },
+                "5": {
+                    "question": "Kan ik de code lezen of zelf hosten?",
+                    "answer": "Ja. Rerun is open source onder AGPL-3.0: hetzelfde product dat Rerun Cloud draait, om zelf op je eigen server te hosten, zonder abonnement, zonder credits en zonder limiet op Coworkers of gebruikers."
+                }
+            },
+            "docsLabel": "Lees over back-ups"
+        },
+        "workspaces": {
+            "crumb": "Workspaces & team",
+            "title": "Een workspace per bedrijf, je team gratis erbij.",
+            "lede": "Elk bedrijf, elke klant of elk merk krijgt een eigen workspace: eigen Coworkers, apps, Brain en machine. Nodig je hele team uit zonder extra kosten, en kies wie elke Box bereikt.",
+            "metaTitle": "Workspaces en gratis teamleden",
+            "metaDescription": "Eén Rerun-account bevat een workspace per bedrijf, elk met eigen Coworkers, apps en Brain. Nodig je team gratis uit en bepaal wie elke Box bereikt.",
+            "caption": "De workspace-wisselaar, en het hele team op hetzelfde bord.",
+            "plate": {
+                "name": "Klantrapporteur",
+                "job": "Stuurt elke klant een weekrapport"
+            },
+            "steps": {
+                "1": {
+                    "title": "Maak een workspace",
+                    "body": "Open de knop linksboven en maak er een. Hij opent met zijn eigen onboarding en een eigen machine.",
+                    "ui": {
+                        "1": "Acme",
+                        "2": "Nieuwe workspace",
+                        "3": "bijv. Acme bv",
+                        "4": "Workspace maken"
+                    }
+                },
+                "2": {
+                    "title": "Nodig je team uit",
+                    "body": "Typ in Leden een e-mailadres en kies de Boxes die ze bereiken: Alle Boxes, of Geen, later toewijzen. Klik dan op Uitnodigen.",
+                    "ui": {
+                        "1": "Leden",
+                        "2": "teammate@rerun.build",
+                        "3": "Alle Boxes",
+                        "4": "Uitnodigen"
+                    }
+                },
+                "3": {
+                    "title": "Stel toegang per Box in",
+                    "body": "Klik met rechts op een Box en dan op Toegang beheren: iedereen, of alleen gekozen mensen, elk met Mag gebruiken of Mag beheren.",
+                    "ui": {
+                        "1": "Toegang beheren",
+                        "2": "Alleen gekozen mensen",
+                        "3": "Mag beheren"
+                    }
+                }
+            },
+            "abilitiesTitle": "Gescheiden gehouden, gedeeld door het team.",
+            "abilities": {
+                "boundary": {
+                    "title": "Een harde grens",
+                    "line": "Niets gaat over naar een andere workspace: geen Coworker, niet de gedeelde database, geen API-sleutel."
+                },
+                "boxes": {
+                    "title": "Boxes in elke workspace",
+                    "line": "Groepeer Coworkers per team, klant of project. Een Box is gratis, en een Coworker verplaatsen behoudt alles wat hij heeft."
+                },
+                "seats": {
+                    "title": "Gebruikers zonder kosten",
+                    "line": "Pro noch de proefperiode beperkt het aantal gebruikers. Een collega toevoegen verandert de rekening niet."
+                },
+                "roles": {
+                    "title": "Beheerders en leden",
+                    "line": "Beheerders regelen facturering, leden en AI-providers. Leden gebruiken de Coworkers van de Boxes die ze bereiken."
+                }
+            },
+            "templatesTitle": "Coworkers waar het hele team op leunt.",
+            "faq": {
+                "1": {
+                    "question": "Wat kost een extra gebruiker?",
+                    "answer": "Niets. Pro noch de proefperiode beperkt het aantal gebruikers, dus nodig het hele team uit, ook de mensen die maar eens per week een vraag beantwoorden."
+                },
+                "2": {
+                    "question": "Wanneer gebruik ik meerdere workspaces?",
+                    "answer": "Als de bedrijven niets delen: een bureau met een workspace per klant, een oprichter met een bedrijf en een zijproject. Voor één bedrijf met meerdere teams gebruik je liever Boxes binnen één workspace."
+                },
+                "3": {
+                    "question": "Heeft elke workspace een eigen abonnement nodig?",
+                    "answer": "Ja. Een workspace is één abonnement, één machine en één groep leden, en dat houdt hem gescheiden van de andere. Wissel tussen workspaces via de knop linksboven."
+                },
+                "4": {
+                    "question": "Kan ik een Box privé houden?",
+                    "answer": "Ja. Klik er met rechts op, kies Toegang beheren en dan Alleen gekozen mensen. Mag gebruiken chat met de Coworkers en ziet hun werk; Mag beheren bewerkt, verplaatst en verwijdert ze ook. Beheerders bereiken altijd elke Box."
+                },
+                "5": {
+                    "question": "Kan een collega met mijn Coworker praten?",
+                    "answer": "Ja, als hij de Box ervan mag gebruiken. Een Coworker hoort bij de workspace, niet bij de persoon die hem heeft gemaakt: iedereen met toegang kan hem werk geven, lezen wat hij deed en zijn vragen beantwoorden."
+                }
+            },
+            "docsLabel": "Lees de docs over teams en workspaces"
+        }
+    },
+    "mocks": {
+        "bringYourOwnAi": {
+            "ask": "Maak van ticket 214 een pull request",
+            "readIssue": "GitHub · Issue #214 lezen",
+            "createBranch": "GitHub · Branch maken",
+            "switch": "Claude-limiet bereikt · GPT-6 Sol tot 16:40",
+            "openPullRequest": "GitHub · Pull request openen",
+            "pullRequest": "#215 Afronding van btw op creditnota's corrigeren",
+            "reply": "Ik ga verder waar ik was: pull request #215 staat open en de tests zijn groen.",
+            "providers": {
+                "title": "AI-providers",
+                "description": "De abonnementen en API-sleutels waar je coworkers op draaien."
+            },
+            "defaultModel": "Standaardmodel",
+            "defaultModelDescription": "Via Claude. Coworkers zonder eigen model draaien erop.",
+            "change": "Wijzigen",
+            "backups": "Back-ups",
+            "addBackup": "Back-up toevoegen",
+            "backupMeta": "1e · via ChatGPT",
+            "lastResort": "Rerun-tegoed als laatste redmiddel",
+            "lastResortDescription": "Alleen als elk abonnement op is"
+        },
+        "desktopApp": {
+            "menubarApp": "Numbers",
+            "menubarItems": "Archief Wijzig Invoegen Tabel Opmaak",
+            "menubarClock": "di 9:41",
+            "sheetTitle": "Plan Q3",
+            "quickAsk": {
+                "placeholder": "Vraag het je Chief of Staff…",
+                "hint": "Enter verstuurt, Esc sluit",
+                "holdToTalk": "Houd <key>Spatie</key> in om te praten",
+                "send": "Versturen"
+            },
+            "bubble": {
+                "status": "wacht op je akkoord",
+                "message": "Marc vraagt om tijden volgende week. De drie sturen die ik koos?"
+            }
+        },
+        "leadData": {
+            "intro": "Ik heb {people, plural, one {# beslisser} other {# beslissers}} gevonden bij de bedrijven op je lijst. Hun zakelijke e-mailadressen en telefoonnummers zijn betaalde data, dus ik heb eerst je akkoord nodig.",
+            "title": "Zakelijke e-mailadressen en telefoonnummers van {people, plural, one {# beslisser} other {# beslissers}}",
+            "lines": {
+                "1": "E-mailadressen zoeken",
+                "2": "Telefoonnummers zoeken"
+            },
+            "total": "Geschat totaal",
+            "credits": "{count, plural, one {credit} other {credits}}",
+            "notNow": "Nu niet",
+            "alwaysAllow": "Altijd toestaan",
+            "approveOnce": "Eén keer goedkeuren"
+        },
+        "mobileApp": {
+            "now": "nu",
+            "pushTitle": "Late leveringen · Goedkeuring nodig",
+            "pushBody": "3 bestellingen worden 2 dagen later verzonden. De 3 klanten mailen met de nieuwe datum voordat ze erom vragen?",
+            "actions": {
+                "1": "Goedkeuren",
+                "2": "Weigeren",
+                "3": "Openen"
+            },
+            "faceId": "Face ID"
+        },
+        "security": {
+            "ask": "Om de salarissen van maart te controleren voor de deadline, moet ik de export in je salarissoftware lezen.",
+            "form": {
+                "title": "Inloggegevens nodig",
+                "description": "Ik lees alleen de salarisexport, er wordt niets gewijzigd.",
+                "label": "API-sleutel salarissoftware",
+                "helper": "Instellingen > Ontwikkelaars > API-sleutels · Opgeslagen als {key}",
+                "whereToFind": "Waar vind je hem",
+                "note": "Opgeslagen op je engine als coworker-variabele. Nooit naar het model gestuurd.",
+                "skip": "Overslaan",
+                "save": "Opslaan"
+            },
+            "receipt": {
+                "title": "Sleutels",
+                "meta": "1 van 1 opgeslagen",
+                "label": "API-sleutel salarissoftware",
+                "stored": "Opgeslagen",
+                "note": "Opgeslagen op de Box. De coworker ziet alleen de namen."
+            },
+            "runCommand": "Een opdracht uitvoeren",
+            "reply": "Export van maart gelezen: 42 loonstroken, 2 gewijzigd sinds februari."
+        },
+        "yourComputer": {
+            "ask": "<computer></computer> codeer de rushes van dag 2 voor de editor",
+            "reply": "46 clips in day-2. Ik begin met de eerste om de instellingen te controleren en draai de rest daarna als taak.",
+            "cardTitle": "Een opdracht uitvoeren op <computer></computer>",
+            "purpose": "Codeer de eerste clip van dag 2 als ProRes-proxy voor de editor.",
+            "folder": "In {folder}",
+            "deny": "Weigeren",
+            "alwaysAllow": "{program} altijd toestaan",
+            "allow": "Toestaan"
+        }
+    }
+}

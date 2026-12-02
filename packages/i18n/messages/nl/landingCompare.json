@@ -1,0 +1,1960 @@
+{
+    "hub": {
+        "title": "Rerun vs Zapier, n8n, Lindy, Claude en meer: vergelijkingen",
+        "headline": "Rerun vs de tools die je al kent.",
+        "description": "Zo verhoudt Rerun zich tot Zapier, Make, n8n, Lindy, Manus, Claude Cowork en zeven andere: gebruiksgemak, teamwork, flexibiliteit en kosten.",
+        "eyebrow": "Vergelijken",
+        "faqLabel": "FAQ",
+        "faqTitle": "Kiezen tussen Rerun en de rest.",
+        "faq": {
+            "1": {
+                "question": "Waarvoor is Rerun een alternatief?",
+                "answer": "Rerun vervangt workflowtools als Zapier, Make en n8n voor taken die oordeelsvermogen vragen, agentplatforms die per credit rekenen zoals Lindy, Twin of Dust, en self-hosted agents als OpenClaw of Hermes Agent voor teams die geen server willen beheren. Elke agent draait op de privémachine van je workspace en werkt dag en nacht door."
+            },
+            "2": {
+                "question": "Is Rerun een automatiseringstool of een platform voor AI-agents?",
+                "answer": "Een platform voor AI-agents. Je beschrijft een taak in gewone woorden, koppelt je apps, en de agent plant de stappen, onthoudt wat hij leert en vraagt het je eerst bij alles wat riskant is. Je hoeft geen flowchart te bouwen."
+            },
+            "3": {
+                "question": "Kan ik Rerun naast mijn huidige tools gebruiken?",
+                "answer": "Ja. De meeste teams houden hun eenvoudige automatiseringen en developertools, en geven Rerun het terugkerende werk dat steeds stukgaat of waar iemand bij moet nadenken."
+            },
+            "4": {
+                "question": "Wat kost Rerun vergeleken met deze tools?",
+                "answer": "Eén abonnement vanaf {price} per maand, met een beveiligde privémachine, onbeperkt agents en modeltegoed, en een gratis proefperiode van 5 dagen. Rerun rekent nooit per taak, per credit of per uitvoering, en je agents kunnen draaien op het ChatGPT- of Claude-abonnement waar je al voor betaalt."
+            }
+        }
+    },
+    "breadcrumb": {
+        "aria": "Kruimelpad",
+        "home": "Home",
+        "compare": "Vergelijken"
+    },
+    "vs": "Rerun vs {competitor}",
+    "actions": {
+        "trial": "Start je gratis proefperiode",
+        "browse": "Bekijk kant-en-klare agents"
+    },
+    "card": {
+        "cta": "Lees de vergelijking"
+    },
+    "page": {
+        "reviewed": "Laatst gecontroleerd in <time>{date}</time>, op basis van de openbare prijzen en documentatie van elk product.",
+        "sideBySide": {
+            "badge": "Naast elkaar",
+            "title": "Rerun vs {competitor} in één oogopslag."
+        },
+        "switching": {
+            "badge": "Overstappen",
+            "title": "Stap in drie stappen over van {competitor}.",
+            "subtitle": "Geen migratieproject. Begin met de taak die je het meest kost, en laat die zich bewijzen."
+        },
+        "pricing": {
+            "badge": "Prijzen",
+            "title": "Wat je echt betaalt."
+        },
+        "furtherReading": {
+            "label": "Verder lezen",
+            "title": "Meer over {competitor} en de alternatieven."
+        },
+        "others": {
+            "label": "Andere vergelijkingen",
+            "title": "Twijfel je over iets anders?"
+        },
+        "faq": {
+            "label": "FAQ",
+            "title": "Rerun vs {competitor}: je vragen."
+        }
+    },
+    "verdict": {
+        "shortAnswer": "Het korte antwoord",
+        "chooseThem": "Kies {competitor} als",
+        "chooseRerun": "Kies Rerun als"
+    },
+    "grid": {
+        "rerunSubtitle": "Je AI-team",
+        "caption": "{competitor} vs Rerun, vergeleken op {criteria}"
+    },
+    "differences": {
+        "badge": "Belangrijkste verschillen",
+        "title": "Waar Rerun en {competitor} uit elkaar gaan.",
+        "subtitle": "Vier verschillen die je dagelijkse werk veranderen, getoond in het echte product.",
+        "cta": {
+            "connect": "Koppel je tools",
+            "approvals": "Goedkeuringen instellen",
+            "memory": "Zie hoe het leert",
+            "triggers": "Een taak automatiseren",
+            "computer": "Geef het een machine"
+        }
+    },
+    "families": {
+        "assistant": {
+            "badge": "AI-assistenten",
+            "title": "AI-assistenten die taken oppakken",
+            "subtitle": "Assistenten die nu zelf taken uitvoeren. Rerun voegt een team van agents toe, elk model en een machine die altijd aan staat."
+        },
+        "developer-agent": {
+            "badge": "Open source",
+            "title": "Open-source agents",
+            "subtitle": "Gratis en open, maar je installeert, host en beveiligt ze zelf. Rerun-agents draaien op een beveiligde privémachine, ingericht in de browser."
+        },
+        "automation": {
+            "badge": "Automatisering",
+            "title": "Tools voor workflowautomatisering",
+            "subtitle": "Je ontwerpt elke stap zelf, en de flow doet precies dat. Rerun-agents krijgen het doel en bedenken zelf de stappen."
+        },
+        "agent-platform": {
+            "badge": "Agentplatforms",
+            "title": "Platforms voor AI-agents",
+            "subtitle": "Gehoste agents die je in gewone woorden briefet, net als Rerun. Het verschil zit in hoe gebruik wordt gefactureerd, welke AI ze aanstuurt en waarmee ze kunnen werken."
+        }
+    },
+    "criteria": {
+        "easeOfUse": "Gebruiksgemak",
+        "getTheJobDone": "Het werk gedaan krijgen",
+        "agentTeamwork": "Samenwerking tussen agents",
+        "collaboration": "Samenwerking",
+        "business": "Zakelijk",
+        "flexibility": "Flexibiliteit",
+        "pricing": "Prijzen"
+    },
+    "competitors": {
+        "claude-cowork": {
+            "subtitle": "De agent van Claude voor taken, nu ingebouwd in Claude",
+            "pitch": "Claude pakt de taken op die je het geeft, op Claude-modellen. Rerun voert je terugkerende werk uit met een team van agents, op elk model, je Claude-abonnement inbegrepen.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je briefet elke taak en de planning ervan zelf.",
+                    "rerun": "Installeer een agent per taak, en die werkt vanaf dag één zelfstandig."
+                },
+                "getTheJobDone": {
+                    "them": "Een taak die een map of een app op je computer nodig heeft, draait alleen als die aan staat.",
+                    "rerun": "Werkt door als je weg bent: Autopilot beantwoordt je agents binnen jouw regels."
+                },
+                "agentTeamwork": {
+                    "them": "Eén assistent pakt elke taak op.",
+                    "rerun": "Een team van specialisten die met elkaar praten, waarbij elke taak bij de juiste terechtkomt."
+                },
+                "collaboration": {
+                    "them": "Elke teamgenoot werkt met een eigen Claude, vanaf $20 per gebruiker.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Een algemene assistent voor alles, van code tot presentaties.",
+                    "rerun": "Gebouwd voor bedrijven: {templates}+ agents voor sales, inbox, facturen en rapportages, en experts om de jouwe te bouwen."
+                },
+                "flexibility": {
+                    "them": "Alleen Claude-modellen.",
+                    "rerun": "Elk model per agent, je Claude-abonnement inbegrepen."
+                },
+                "pricing": {
+                    "them": "Een abonnement per persoon: $20 op Pro, $25 per gebruiker op Team, elk met gebruikslimieten.",
+                    "rerun": "{price} per maand voor onbeperkt agents en een beveiligde machine, en ze kunnen op je Claude-abonnement draaien."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Het model kiezen",
+                    "them": "Alleen Claude-modellen.",
+                    "rerun": "Claude op het Claude-abonnement dat je al hebt, of GPT, Gemini en meer, gekozen per agent."
+                },
+                "2": {
+                    "label": "Gepland werk",
+                    "them": "Geplande taken draaien in de cloud op elk betaald abonnement, hooguit elk uur. Een taak die een map of een app op je computer nodig heeft, draait alleen daar, zolang die aan staat.",
+                    "rerun": "Agents draaien op hun eigen machine die altijd aan staat, tot op de minuut, waar hun bestanden en databases staan."
+                },
+                "3": {
+                    "label": "Een team van agents",
+                    "them": "Je Claude, georganiseerd in projecten met eigen bestanden, instructies en geheugen.",
+                    "rerun": "Meerdere agents met elk een eigen taak. Vertel Rerun wat je in gedachten hebt en het geeft elke taak aan de juiste."
+                },
+                "4": {
+                    "label": "Werken in je apps",
+                    "them": "Je koppelingen, skills en projecten gaan mee vanuit de chat, en Claude schrijft Docs en Slides in het gesprek zelf.",
+                    "rerun": "Agents bereiken {connectors}+ apps en elke MCP-server, en werken op een machine waar ze scripts draaien, een browser besturen en een app op het scherm gebruiken zoals een mens."
+                },
+                "5": {
+                    "label": "Prijs",
+                    "them": "Onderdeel van de Claude-abonnementen: Pro $20 per maand ($17 bij jaarlijkse betaling), Max vanaf $100, Team $25 per gebruiker ($20 per jaar, minimaal twee gebruikers), elk met gebruikslimieten.",
+                    "rerun": "{price} per maand voor onbeperkt agents die je team deelt, en ze kunnen draaien op een Claude-abonnement waar je al voor betaalt."
+                }
+            }
+        },
+        "manus": {
+            "subtitle": "Algemene AI-agent met een eigen computer",
+            "pitch": "Manus levert eenmalig onderzoek, slides en sites, gefactureerd in credits. Rerun doet je terugkerende werk elke dag, voor één vaste prijs.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je beschrijft elke taak, en elke poging kost credits.",
+                    "rerun": "Installeer een kant-en-klare agent en koppel je apps vanuit de browser."
+                },
+                "getTheJobDone": {
+                    "them": "20 geplande taken en 20 tegelijk, op elk individueel abonnement.",
+                    "rerun": "Zoveel planningen en webhooks als het werk vraagt, en Autopilot antwoordt als je weg bent."
+                },
+                "agentTeamwork": {
+                    "them": "Eén algemene agent, met Wide Research voor parallel werk.",
+                    "rerun": "Een team van specialisten die met elkaar praten, en elke taak gaat naar de juiste."
+                },
+                "collaboration": {
+                    "them": "$20 per gebruiker, en elk lid draait eigen taken op de gedeelde credits.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Een algemene agent voor onderzoek, slides en websites.",
+                    "rerun": "Gebouwd voor bedrijven: {templates}+ agents voor sales, inbox, facturen en rapportages, en experts die de jouwe bouwen."
+                },
+                "flexibility": {
+                    "them": "Vooraf gebouwde koppelingen, en elke taak gefactureerd in credits.",
+                    "rerun": "Je eigen ChatGPT- of Claude-abonnement, {connectors}+ apps en elke MCP-server."
+                },
+                "pricing": {
+                    "them": "Elke taak kost credits: $20 koopt er 4.000 per maand, plus 300 per dag.",
+                    "rerun": "{price} per maand, runs nooit geteld: een beveiligde machine, onbeperkt agents en modeltegoed."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Hoe gebruik wordt gefactureerd",
+                    "them": "Elke taak kost credits: $20 per maand koopt er 4.000, plus 300 die elke dag worden aangevuld.",
+                    "rerun": "Rerun telt nooit taken: {price} per maand, vast."
+                },
+                "2": {
+                    "label": "Terugkerend werk",
+                    "them": "20 geplande taken en 20 tegelijk actief, hetzelfde op de abonnementen van $20, $40 en $200.",
+                    "rerun": "Zoveel planningen en webhooks als het werk vraagt, tot op de minuut, allemaal in één lijst met Routines."
+                },
+                "3": {
+                    "label": "Een team van agents",
+                    "them": "Eén agent die je taken oppakt, tot 20 tegelijk.",
+                    "rerun": "Meerdere agents met elk een eigen rol. Vertel Rerun wat je in gedachten hebt en het geeft elke taak aan de juiste."
+                },
+                "4": {
+                    "label": "Wat bewaard blijft",
+                    "them": "Een planning kan binnen dezelfde taak draaien en de bestanden en resultaten hergebruiken, en een Project deelt bestanden, skills en koppelingen.",
+                    "rerun": "Elke agent houdt geheugen, skills, bestanden en een eigen database bij, en elke agent leest één bedrijfsbrein: je aanbod, je prijzen, je toon."
+                },
+                "5": {
+                    "label": "Je team",
+                    "them": "Teamabonnementen vanaf $20 per gebruiker per maand, 4.000 credits per gebruiker, gedeeld.",
+                    "rerun": "Nodig je team uit in dezelfde workspace zonder extra kosten: iedereen ziet en antwoordt de agents."
+                }
+            }
+        },
+        "grok-bot": {
+            "subtitle": "Agents van xAI die altijd aan staan",
+            "pitch": "Grok Bot zit in de abonnementen van SuperGrok en Cursor, in bèta. Rerun is een eigen abonnement, met agents die klaarstaan om te installeren op het model dat je kiest.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je briefet elke Bot, of laat hem één keer een workflow zien.",
+                    "rerun": "{templates}+ kant-en-klare agents, of een expert bouwt de jouwe voor je."
+                },
+                "getTheJobDone": {
+                    "them": "Bots werken dag en nacht op een cloudcomputer en komen terug als ze goedkeuring nodig hebben.",
+                    "rerun": "Werkt door als je weg bent: Autopilot antwoordt je agents binnen jouw regels."
+                },
+                "agentTeamwork": {
+                    "them": "Bots sturen elkaar berichten, en een chief-of-staff-Bot houdt toezicht op de specialisten.",
+                    "rerun": "Je agents praten met elkaar en geven werk door: de inbox-agent geeft een nieuwe lead aan sales."
+                },
+                "collaboration": {
+                    "them": "Gekoppeld aan je SuperGrok- of Cursor-account, op desktop en iOS.",
+                    "rerun": "Nodig je hele team uit op één board, in elke browser."
+                },
+                "business": {
+                    "them": "Een algemene assistent binnen Grok en Cursor.",
+                    "rerun": "Gebouwd voor bedrijven: {templates}+ agents voor sales, inbox, facturen en rapportages, en experts die de jouwe bouwen."
+                },
+                "flexibility": {
+                    "them": "Alleen modellen van xAI, en Bots wonen in de apps van Grok en Cursor.",
+                    "rerun": "Claude, GPT, Gemini of Grok per agent, plus {connectors}+ apps."
+                },
+                "pricing": {
+                    "them": "Alleen met een SuperGrok- of Cursor-abonnement, nog in bèta, met een eigen gebruikspool.",
+                    "rerun": "Een eigen abonnement: {price} per maand met een beveiligde machine, 5 dagen gratis."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Hoe je het krijgt",
+                    "them": "Inbegrepen, in bèta, bij elk SuperGrok-abonnement en bij Cursor Pro, Pro+, Ultra en Teams. Voor Enterprise is er nog een wachtlijst.",
+                    "rerun": "Een eigen abonnement: {price} per maand, met een gratis proefperiode van 5 dagen."
+                },
+                "2": {
+                    "label": "Waar je het gebruikt",
+                    "them": "De desktopapp en iOS.",
+                    "rerun": "Elke browser, op een live board dat je hele team deelt."
+                },
+                "3": {
+                    "label": "Het model kiezen",
+                    "them": "Alleen de modellen van xAI, met een eigen gebruikspool los van je Grok- of Cursor-abonnement.",
+                    "rerun": "Jouw keuze per agent: het Rerun-model in het abonnement, je ChatGPT- of Claude-abonnement, of je eigen sleutel."
+                },
+                "4": {
+                    "label": "Terwijl je weg bent",
+                    "them": "Bots komen bij je terug als iets je goedkeuring nodig heeft.",
+                    "rerun": "Met Autopilot aan antwoordt Rerun je agents binnen jouw regels, nooit bij uitgaven of verwijderen, en ligt er een samenvatting klaar als je terug bent."
+                },
+                "5": {
+                    "label": "Je tools bereiken",
+                    "them": "Bots loggen in op je apps en bedienen sites zonder API of MCP, zoals een mens dat zou doen.",
+                    "rerun": "{connectors}+ apps via hun API's, plus een browser en een desktop voor de sites zonder."
+                },
+                "6": {
+                    "label": "Kant-en-klare agents",
+                    "them": "Je briefet elke Bot in de chat, of laat hem één keer een workflow zien.",
+                    "rerun": "{templates}+ kant-en-klare agents om te installeren, of een die een expert voor je bouwt."
+                }
+            }
+        },
+        "paperclip": {
+            "subtitle": "Open-source organigram voor AI-agents",
+            "pitch": "Paperclip geeft de agents die je al draait een organigram, budgetten en goedkeuringsstappen, op een server die je zelf host. Rerun geeft je de agents zelf, al draaiend op een machine die wij onderhouden.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Eén commando installeert het, daarna installeer je Node 24 en een coding agent op dezelfde machine voordat de eerste aanwinst werkt.",
+                    "rerun": "Niets te installeren: kies een kant-en-klare agent, koppel Gmail met één klik, en hij werkt."
+                },
+                "getTheJobDone": {
+                    "them": "Agents draaien waar je het installeerde, dus die machine moet aan blijven, gepatcht en geback-upt.",
+                    "rerun": "Werkt door als je weg bent: Autopilot antwoordt je agents binnen jouw regels."
+                },
+                "agentTeamwork": {
+                    "them": "Een echt organigram met delegatie, zodra je voor elke rol een runtime levert.",
+                    "rerun": "Een team van specialisten die met elkaar praten, en elke taak gaat naar de juiste."
+                },
+                "collaboration": {
+                    "them": "Collega's hebben de geauthenticeerde modus nodig en een server die ze kunnen bereiken, via een LAN, een VPN of het open internet.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "De teams in de catalogus zijn een directie-, engineering-, design- en contentploeg, gebouwd rond coding agents.",
+                    "rerun": "Gebouwd voor bedrijven: {templates}+ agents voor sales, inbox, facturen en rapportages, en experts die de jouwe bouwen."
+                },
+                "flexibility": {
+                    "them": "Elke harness en elk model, ook je Claude- of ChatGPT-login, elk geïnstalleerd op de host.",
+                    "rerun": "Elk model per agent of je ChatGPT- of Claude-abonnement, en {connectors}+ apps gekoppeld vanuit de browser."
+                },
+                "pricing": {
+                    "them": "Gratis en MIT, daarna de modelrekening, de server en het onderhoud: hun eigen quickstart rekent $20 tot $100 per maand voor een actief bedrijf.",
+                    "rerun": "{price} per maand: een beveiligde machine, onbeperkt agents en modeltegoed inbegrepen."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "De agent zelf",
+                    "them": "Paperclip is de manager, niet de werker: voor elke rol installeer je een harness op de host, Claude Code, Codex of Cursor, en geef je die een sleutel of een login.",
+                    "rerun": "De agent hoort bij het product. Je maakt hem aan in de browser en kiest zijn model, of logt hem in op het Claude- of ChatGPT-abonnement waar je al voor betaalt."
+                },
+                "2": {
+                    "label": "Waar het draait",
+                    "them": "De machine waarop je het installeerde. Agents ergens anders draaien betekent zelf een sandboxaanbieder meebrengen en betalen: E2B, Modal, Daytona, Cloudflare of je eigen Kubernetes.",
+                    "rerun": "Een private virtuele machine per workspace, voor je aan gehouden en gepatcht, met een browser, een shell en eigen databases."
+                },
+                "3": {
+                    "label": "Aan de slag",
+                    "them": "Een leeg bedrijf: je neemt een CEO aan, keurt de strategie goed die hij schrijft, en de taken die hij maakt komen op het board. De kant-en-klare teams zijn directie, engineering, design en content.",
+                    "rerun": "{templates}+ kant-en-klare agents om te installeren voor sales, inbox, facturen en rapportages, of een expert bouwt de jouwe en draagt hem over."
+                },
+                "4": {
+                    "label": "Je team",
+                    "them": "Inloggen met meerdere gebruikers betekent de instance in geauthenticeerde modus zetten en ergens plaatsen waar je collega's erbij kunnen, via een LAN, een VPN of het open internet.",
+                    "rerun": "Nodig een collega uit per e-mail. Die opent hetzelfde board in de browser en kan elke agent antwoorden die een vraag stelt."
+                },
+                "5": {
+                    "label": "Apps koppelen",
+                    "them": "62 koppelingen, en sommige stoppen bewust halverwege: hun Gmail leest en maakt concepten, versturen staat uit, en een mens verstuurt het concept vanuit Gmail.",
+                    "rerun": "Eén keer inloggen bij Google en de agent leest, labelt, beantwoordt en verstuurt. De andere {connectors}+ apps koppel je vanuit hetzelfde scherm, met een login, een sleutel of via elke MCP-server."
+                },
+                "6": {
+                    "label": "Wat je betaalt",
+                    "them": "De software is gratis. Je betaalt de modelaanroepen, en hun eigen quickstart rekent $20 tot $100 per maand voor een actief bedrijf, plus de server, de database en bijna elke week een release om toe te passen.",
+                    "rerun": "{price} per maand, alles inbegrepen: de machine, onbeperkt agents, modeltegoed en je hele team, en runs worden nooit geteld."
+                }
+            }
+        },
+        "hermes": {
+            "subtitle": "Zelflerende open-source agent",
+            "pitch": "Hermes is één agent die je zelf installeert en draait, of per dag host op Hermes Cloud. Rerun geeft je een team van agents dat het werk al doet, op één machine die bij het abonnement hoort.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Een desktop-app of een installatie via de terminal, daarna koppel je zelf elke tool en elk kanaal.",
+                    "rerun": "Niets te installeren: kies een kant-en-klare agent, koppel Gmail met één klik en hij gaat aan de slag."
+                },
+                "getTheJobDone": {
+                    "them": "Self-hosted draait hij zolang je machine aan staat; op Hermes Cloud blijft per agent één instance wakker, per dag gefactureerd.",
+                    "rerun": "Draait 24/7 op een machine die wij onderhouden, en Autopilot antwoordt als jij er niet bent."
+                },
+                "agentTeamwork": {
+                    "them": "Eén agent die zelf subagents opstart.",
+                    "rerun": "Je agents praten met elkaar en geven werk door: de inbox-agent geeft een nieuwe lead aan sales."
+                },
+                "collaboration": {
+                    "them": "Eén agent per persoon, bereikbaar via Telegram, Discord, Slack of e-mail.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Een agent voor alles: hij kent standaard geen enkele zakelijke taak.",
+                    "rerun": "Gebouwd voor bedrijven: {templates}+ agents voor sales, inbox, facturen en rapportages, en experts die de jouwe bouwen."
+                },
+                "flexibility": {
+                    "them": "Elk model, elke MCP-server en vijf sandboxes, zodra je ze configureert.",
+                    "rerun": "Elk model of je ChatGPT- of Claude-abonnement, en {connectors}+ zakelijke apps vanuit de browser."
+                },
+                "pricing": {
+                    "them": "Gratis om zelf te hosten; op Hermes Cloud wordt de instance per dag gefactureerd, met inference en tools daarbovenop.",
+                    "rerun": "{price} per maand: een beveiligde machine, onbeperkt agents en modeltegoed inbegrepen."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Waar het draait",
+                    "them": "Je computer of server, op een van vijf backends naar keuze, of Hermes Cloud, waar elke agent een eigen dedicated instance krijgt.",
+                    "rerun": "Eén privémachine per workspace draait al je agents, inbegrepen in het abonnement."
+                },
+                "2": {
+                    "label": "Prijs",
+                    "them": "Gratis om zelf te hosten. Hermes Cloud vraagt $2 aan tegoed voordat het deployt, en factureert de instance daarna per dag, tot op de seconde gemeten, met inference en tools daarbovenop. Abonnementen op Nous Portal kosten $20, $100 of $200 per maand aan tegoed.",
+                    "rerun": "{price} per maand voor een beveiligde machine, onbeperkt agents en modeltegoed."
+                },
+                "3": {
+                    "label": "Apps koppelen",
+                    "them": "Elke MCP-server, door jou geconfigureerd en gefilterd.",
+                    "rerun": "{connectors}+ apps met begeleid inloggen, plus elke MCP-server."
+                },
+                "4": {
+                    "label": "Waar je het ziet werken",
+                    "them": "Telegram, Discord, Slack, WhatsApp, Signal, e-mail of de CLI.",
+                    "rerun": "Een board in de browser met elke run, elke tool-aanroep en elke nieuwe herinnering overzichtelijk op een rij, waar elke teamgenoot de agent kan antwoorden."
+                },
+                "5": {
+                    "label": "Startpunt",
+                    "them": "Een lege agent die gaandeweg zijn eigen skills schrijft.",
+                    "rerun": "{templates}+ kant-en-klare agents om te installeren, of een agent die een expert voor je bouwt."
+                }
+            }
+        },
+        "openclaw": {
+            "subtitle": "Open-source persoonlijke AI-assistent",
+            "pitch": "OpenClaw is een assistent die je zelf installeert, host en beveiligt, en de stichting erachter verkoopt niets. Rerun-agents doen hetzelfde werk vanaf een geïsoleerde machine die wij voor je draaien.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je installeert het, houdt een machine aan en koppelt zelf het model en de kanalen.",
+                    "rerun": "Niets te installeren: kies een kant-en-klare agent, koppel Gmail met één klik en hij gaat aan de slag."
+                },
+                "getTheJobDone": {
+                    "them": "Stopt als je computer stopt, tenzij je een gateway op een server draait.",
+                    "rerun": "Draait 24/7 op een eigen geïsoleerde machine, en Autopilot antwoordt als jij er niet bent."
+                },
+                "agentTeamwork": {
+                    "them": "Standaard één persoonlijke assistent; een gedeelde gateway brengt meerdere mensen en sessies samen.",
+                    "rerun": "Je agents praten met elkaar en geven werk door: de inbox-agent geeft een nieuwe lead aan sales."
+                },
+                "collaboration": {
+                    "them": "Een team deelt één gateway die iemand host, en die gateway is één vertrouwensdomein.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Een persoonlijke assistent voor alles, niet gebouwd rond zakelijke taken.",
+                    "rerun": "Gebouwd voor bedrijven: {templates}+ agents voor sales, inbox, facturen en rapportages, en experts die de jouwe bouwen."
+                },
+                "flexibility": {
+                    "them": "Heel open, lokale modellen inbegrepen, en elke skill en plugin stel je zelf in.",
+                    "rerun": "Je ChatGPT- of Claude-abonnement of elk model, en {connectors}+ zakelijke apps vanuit de browser."
+                },
+                "pricing": {
+                    "them": "Gratis, en je beveiligt het zelf: sandboxing en goedkeuring van commando's staan standaard uit.",
+                    "rerun": "{price} per maand: een beveiligde machine, onbeperkt agents en modeltegoed inbegrepen."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Waar het draait",
+                    "them": "Een machine die je aan houdt, je computer of een server. De stichting “verkoopt niets: geen betaald abonnement, geen gehoste dienst, geen token”.",
+                    "rerun": "Op een geïsoleerde privémachine in de cloud, die voor je aan blijft en wordt bijgewerkt."
+                },
+                "2": {
+                    "label": "Isolatie",
+                    "them": "Sandboxing en goedkeuring van commando's zitten erin maar staan standaard uit, dus tot je het dichttimmert bereiken de tools de bestanden en de shell van de machine waarop het draait.",
+                    "rerun": "Elke workspace krijgt een eigen virtuele machine, los van je laptop en van andere klanten."
+                },
+                "3": {
+                    "label": "Onderhoud",
+                    "them": "Updates, uptime en beveiligingsadviezen volg je zelf, met een commando voor een security-audit om afwijkingen op te sporen.",
+                    "rerun": "Niets te patchen, te upgraden of wakker te houden."
+                },
+                "4": {
+                    "label": "Je team",
+                    "them": "Standaard persoonlijk. Een team deelt een gateway die iemand host, en één gateway is één vertrouwensdomein: mensen die elkaar niet horen te vertrouwen hebben er elk een nodig.",
+                    "rerun": "Een workspace in de browser: nodig teamgenoten uit zonder extra kosten, deel agents en beantwoord hun vragen."
+                },
+                "5": {
+                    "label": "Apps",
+                    "them": "Skills en plugins die je zelf installeert en configureert.",
+                    "rerun": "{connectors}+ apps vanuit de browser, plus elke MCP-server."
+                }
+            }
+        },
+        "zapier": {
+            "subtitle": "Automatisering tussen apps",
+            "pitch": "Een Zap verplaatst data tussen apps. Een Rerun-agent sorteert de inbox, beantwoordt de lead en jaagt de factuur na.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je kiest de trigger, daarna elke actie en elke veldkoppeling, of je laat Copilot ze opzetten en onderhoudt ze daarna zelf.",
+                    "rerun": "Beschrijf de taak in één zin en koppel je apps. Geen flow om te bouwen."
+                },
+                "getTheJobDone": {
+                    "them": "Voert steeds dezelfde stappen uit: een nieuw e-mailformaat of een hernoemd veld vraagt om een extra pad.",
+                    "rerun": "Handelt de gevallen af die niemand had voorzien, vraagt het als hij twijfelt en meldt wat er af is."
+                },
+                "agentTeamwork": {
+                    "them": "Zaps praten niet met elkaar: je verbindt ze zelf met Tables of sub-Zaps.",
+                    "rerun": "Je agents praten zelf met elkaar en delen één database. Niets om te verbinden."
+                },
+                "collaboration": {
+                    "them": "Gedeelde Zaps beginnen bij het Team-abonnement, $69 per maand voor 2.000 tasks.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Verplaatst data tussen apps; wat ermee gebeurt, is de Zap die jij tekent.",
+                    "rerun": "Agents gebouwd voor zakelijke taken: {templates}+ voor sales, inbox, facturen en rapportages, die van elke correctie leren."
+                },
+                "flexibility": {
+                    "them": "10.000+ apps, en elk nieuw geval vraagt een eigen pad.",
+                    "rerun": "Handelt nieuwe gevallen af, draait scripts en een browser op een eigen machine, op elk model."
+                },
+                "pricing": {
+                    "them": "Per task gefactureerd: 750 per maand voor $19,99, met AI, code en MCP-aanroepen uit dezelfde pot.",
+                    "rerun": "{price} per maand, runs nooit geteld: een beveiligde machine, onbeperkt agents en modeltegoed."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Instellen",
+                    "them": "Kies een trigger, voeg daarna elke stap toe en koppel de velden. Copilot kan de Zap opzetten, en daarna onderhoud je elke stap zelf.",
+                    "rerun": "Beschrijf de taak in één zin, zoals “sorteer elke ochtend mijn inbox”. De agent plant de stappen zelf."
+                },
+                "2": {
+                    "label": "Een geval dat hij nog niet kent",
+                    "them": "De Zap voert elke keer dezelfde stappen uit, dus een nieuw soort e-mail of record betekent een extra pad of filter. Een Zapier Agent beslist zelf, binnen de 40 activities die een run mag gebruiken.",
+                    "rerun": "De agent leest elk geval, bepaalt wat nodig is en vraagt het je als hij twijfelt."
+                },
+                "3": {
+                    "label": "Bestanden, code, een browser",
+                    "them": "Code draait als stap in de Zap: 30 seconden per stap inbegrepen op Pro, daarna een task per extra blok van 30 seconden. Geen machine bewaart bestanden of een browser tussen runs.",
+                    "rerun": "De privémachine van je workspace: agents schrijven er bestanden, draaien scripts, sturen een browser aan en bewaren databases tussen runs."
+                },
+                "4": {
+                    "label": "Wat hij onthoudt",
+                    "them": "Elke run begint blanco. Wat moet blijven, gaat in een Table of een opslagstap die je zelf bouwt.",
+                    "rerun": "Hij noteert wat je corrigeerde en bewaart zijn bestanden en tabellen, dus run 50 weet wat run 1 leerde."
+                },
+                "5": {
+                    "label": "De AI erachter",
+                    "them": "AI-stappen worden in tasks gefactureerd per modelniveau, en in het eigen voorbeeld van Zapier kost één MCP-tool-aanroep 2 tasks.",
+                    "rerun": "Draai op het Rerun-model uit het abonnement, log in met het ChatGPT- of Claude-abonnement waar je al voor betaalt, of gebruik een API-sleutel."
+                },
+                "6": {
+                    "label": "Als je er niet bent",
+                    "them": "Een Human in the Loop-stap pauzeert de Zap tot een reviewer antwoordt of de time-out verloopt.",
+                    "rerun": "Met Autopilot aan antwoordt Rerun je agents binnen jouw regels, nooit bij uitgaven of verwijderen, en heeft een samenvatting klaar als je terug bent."
+                },
+                "7": {
+                    "label": "Wat het draaien kost",
+                    "them": "Elke actiestap is een task: 750 per maand voor $19,99 bij jaarlijkse betaling. Zapier Agents worden apart gefactureerd, in activities, 1.500 per maand op Pro, en één run stopt bij 40 en vraagt het je.",
+                    "rerun": "{price} per maand voor onbeperkt agents. Rerun telt geen runs en geen stappen."
+                }
+            }
+        },
+        "make": {
+            "subtitle": "Visuele automatiseringsscenario's",
+            "pitch": "Een Make-scenario geeft data door van module naar module. Een Rerun-agent beantwoordt de lead, jaagt de factuur na en leert van je correcties.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je zet elke module op een canvas en koppelt de data ertussen, of laat de AI-assistent de eerste opzetten.",
+                    "rerun": "Beschrijf de taak in één zin en koppel je apps. Geen flow om te bouwen."
+                },
+                "getTheJobDone": {
+                    "them": "Volgt zijn routes: een nieuw soort input vraagt om nog een router.",
+                    "rerun": "Handelt gevallen af die niemand had voorzien, vraagt het bij twijfel en meldt wat af is."
+                },
+                "agentTeamwork": {
+                    "them": "Scenario's delen datastores die jij ontwerpt, en een AI-agent roept een andere alleen aan als tool die jij hebt gekoppeld.",
+                    "rerun": "Je agents praten zelf met elkaar en delen één database. Niets om te koppelen."
+                },
+                "collaboration": {
+                    "them": "Teamrollen beginnen bij het Teams-abonnement.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Stuurt data tussen apps; de beslissingen blijven in de modules die jij plaatst.",
+                    "rerun": "Agents gebouwd voor zakelijke taken: {templates}+ voor sales, inbox, facturen en rapportages, die leren van elke correctie."
+                },
+                "flexibility": {
+                    "them": "3.500+ apps, en een credit voor elke module-actie.",
+                    "rerun": "Handelt nieuwe gevallen af, draait scripts en een browser op een eigen machine, met elk model."
+                },
+                "pricing": {
+                    "them": "Een credit per module-actie, dus loops tellen op, en de chat van de AI-agent verbruikt ze ook.",
+                    "rerun": "{price} per maand, runs worden nooit geteld: een beveiligde machine, onbeperkt agents en modeltegoed."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Inrichten",
+                    "them": "Zet elke module op een canvas en koppel de data ertussen, of laat de AI-assistent een eerste scenario opzetten dat je daarna zelf onderhoudt.",
+                    "rerun": "Beschrijf het resultaat in een zin en koppel je apps. De agent plant de stappen zelf."
+                },
+                "2": {
+                    "label": "Een geval dat hij nog niet kent",
+                    "them": "Het scenario volgt zijn routes, dus een nieuw soort input betekent nog een router of filter. De AI-agents kiezen hun tools tijdens de run, binnen het scenario dat jij eromheen hebt gebouwd.",
+                    "rerun": "De agent leest elke input, beslist wat hij doet en vraagt het je als hij twijfelt."
+                },
+                "3": {
+                    "label": "Bestanden, code, een browser",
+                    "them": "Code draait binnen een module, en niets bewaart bestanden of een browser tussen runs.",
+                    "rerun": "De privémachine van je workspace: bestanden, scripts, een browser en databases, allemaal bewaard tussen runs."
+                },
+                "4": {
+                    "label": "Wat hij onthoudt",
+                    "them": "Er gaat niets mee, tenzij je een datastore ontwerpt en die weer uitleest.",
+                    "rerun": "Hij noteert wat je hebt gecorrigeerd en bewaart zijn eigen bestanden en tabellen tussen runs."
+                },
+                "5": {
+                    "label": "De AI erachter",
+                    "them": "Make’s AI Provider, gefactureerd in credits die variëren met de tokens, of je eigen OpenAI- of Anthropic-sleutel op een betaald abonnement, tegen een credit per operatie.",
+                    "rerun": "Draai op het Rerun-model dat in het abonnement zit, log in met het ChatGPT- of Claude-abonnement waar je al voor betaalt, of gebruik een API-sleutel."
+                },
+                "6": {
+                    "label": "Wat het draaien kost",
+                    "them": "Standaard één credit per module-actie, sommige functies dynamisch gefactureerd op tokens, bestandsgrootte of looptijd, en 1.000 credits per maand op het gratis abonnement.",
+                    "rerun": "{price} per maand voor onbeperkt agents. Rerun telt geen runs en geen stappen."
+                }
+            }
+        },
+        "n8n": {
+            "subtitle": "Workflowautomatisering, self-hosted of in de cloud",
+            "pitch": "n8n geeft engineers workflows om te bouwen en te hosten. Rerun geeft je team agents die leads beantwoorden en facturen najagen, zonder iets te hosten.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je verbindt nodes met expressies of code, en host het daarna zelf of betaalt voor n8n Cloud.",
+                    "rerun": "Beschrijf de taak in gewone woorden. Niets om te koppelen, te hosten of te beveiligen."
+                },
+                "getTheJobDone": {
+                    "them": "Volgt de vertakkingen die jij hebt gebouwd, en de AI Agent-node beslist alleen binnen zijn eigen stap.",
+                    "rerun": "Handelt nieuwe gevallen af, vraagt het bij twijfel, en Autopilot antwoordt als jij er niet bent."
+                },
+                "agentTeamwork": {
+                    "them": "Workflows praten alleen via subworkflows die jij koppelt.",
+                    "rerun": "Je agents praten zelf met elkaar en delen één database. Niets om te koppelen."
+                },
+                "collaboration": {
+                    "them": "Onbeperkt gebruikers, en één gedeeld project op Starter, drie op Pro.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Een workflow-engine voor engineers: de taak is de graaf die je tekent.",
+                    "rerun": "Agents gebouwd voor zakelijke taken: {templates}+ voor sales, inbox, facturen en rapportages, die leren van elke correctie."
+                },
+                "flexibility": {
+                    "them": "Elke API en elke code, zodra je de nodes schrijft.",
+                    "rerun": "Elk model, je eigen AI-abonnement, {connectors}+ apps, scripts en een browser."
+                },
+                "pricing": {
+                    "them": "n8n Cloud telt uitvoeringen: 2.500 per maand voor €20 op Starter.",
+                    "rerun": "{price} per maand, runs worden nooit geteld: een beveiligde machine, onbeperkt agents en modeltegoed."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Inrichten",
+                    "them": "Verbind nodes op een canvas, vaak met JSON-expressies of code. De AI Workflow Builder kan een eerste versie opzetten.",
+                    "rerun": "Beschrijf de taak in gewone woorden. De agent plant de stappen en stelt zelf zijn planning in."
+                },
+                "2": {
+                    "label": "Hosting",
+                    "them": "Host het zelf en regel de upgrades, back-ups en uptime, of betaal voor n8n Cloud. Het Business-abonnement is alleen self-hosted.",
+                    "rerun": "Voor je gehost op een afgeschermde privémachine die up-to-date wordt gehouden."
+                },
+                "3": {
+                    "label": "Een geval dat hij nog niet kent",
+                    "them": "De workflow volgt zijn nodes. De AI Agent-node beslist alleen binnen de stap waar je hem hebt geplaatst.",
+                    "rerun": "De hele taak is van de agent: hij leest elk geval, kiest zijn tools en vraagt het je als hij twijfelt."
+                },
+                "4": {
+                    "label": "Als je er niet bent",
+                    "them": "Een reviewstap pauzeert de workflow voordat de tool draait en wacht op Slack, Gmail, Teams of de chat van n8n tot iemand antwoordt.",
+                    "rerun": "Met Autopilot aan beantwoordt Rerun je agents binnen jouw regels, nooit voor uitgaven of verwijderen, en staat er een samenvatting klaar als je terug bent."
+                },
+                "5": {
+                    "label": "Wat hij onthoudt",
+                    "them": "Geheugen is een node die je toevoegt, met een database die je zelf configureert.",
+                    "rerun": "Geheugen, bestanden en databases staan op zijn machine, en elke correctie blijft hangen."
+                },
+                "6": {
+                    "label": "Wat het draaien kost",
+                    "them": "n8n Cloud telt uitvoeringen: 2.500 per maand voor €20 bij jaarlijkse betaling op Starter, 10.000 voor €50 op Pro. Self-hosten is gratis, de server is van jou.",
+                    "rerun": "{price} per maand, machine inbegrepen. Rerun telt geen runs en geen stappen."
+                }
+            }
+        },
+        "lindy": {
+            "subtitle": "AI-assistent voor je team en je tools",
+            "pitch": "Lindy rekent per actieve gebruiker, en daarna elke taak in credits. Rerun doet dezelfde taken voor één vaste prijs, op de AI waar je al voor betaalt.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Gebouwd rond Slack: een admin koppelt het voordat iemand kan beginnen.",
+                    "rerun": "De copilot van Rerun plant je team op basis van je website, of installeer een van de {templates}+ agents."
+                },
+                "getTheJobDone": {
+                    "them": "Acties met impact naar buiten wachten tot jij ze goedkeurt.",
+                    "rerun": "Werkt door als jij er niet bent: Autopilot beantwoordt je agents binnen jouw regels."
+                },
+                "agentTeamwork": {
+                    "them": "Eén assistent doet alles voor iedereen.",
+                    "rerun": "Een team van specialisten die met elkaar praten, met elke taak bij de juiste."
+                },
+                "collaboration": {
+                    "them": "Elke actieve gebruiker in de workspace wordt gefactureerd, vanaf $49,99 per maand.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "40+ ingebouwde skills, voor elk bedrijf dezelfde.",
+                    "rerun": "{templates}+ agents gebouwd voor jouw branche en jouw taken, en experts die de jouwe bouwen."
+                },
+                "flexibility": {
+                    "them": "1.500+ integraties, en elk model gefactureerd in credits van $0,01 per stuk.",
+                    "rerun": "Draai het op je eigen ChatGPT- of Claude-abonnement, je eigen sleutel of het inbegrepen Rerun-model."
+                },
+                "pricing": {
+                    "them": "$49,99 per actieve gebruiker voor 5.000 credits; bij nul pauzeert Lindy tot de volgende periode.",
+                    "rerun": "{price} per maand voor onbeperkt agents en een beveiligde machine. Runs worden nooit geteld."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Prijs voor een team van drie",
+                    "them": "Elke actieve gebruiker wordt gefactureerd, vanaf $49,99 per maand per persoon voor 5.000 credits, dus ongeveer $150 voor jullie drieën.",
+                    "rerun": "{price} per maand voor jullie drieën, met onbeperkt agents."
+                },
+                "2": {
+                    "label": "Hoe gebruik wordt gefactureerd",
+                    "them": "Een credit kost $0,01 en elke taak verbruikt ze: 2 tot 250 voor een alledaagse vraag, 1.000 tot 2.500 voor een groot bouwwerk. Bij nul pauzeert Lindy tot de volgende periode.",
+                    "rerun": "Rerun telt nooit runs, en agents op je eigen AI-abonnement of sleutel pauzeren nooit vanwege budget."
+                },
+                "3": {
+                    "label": "Je eigen AI meenemen",
+                    "them": "Je kiest het model, Lindy factureert elk model in eigen credits. Je eigen sleutel of AI-abonnement gebruiken is niet gedocumenteerd.",
+                    "rerun": "Draai op het Rerun-model dat in het abonnement zit, log in met het ChatGPT- of Claude-abonnement waar je al voor betaalt, of gebruik een API-sleutel."
+                },
+                "4": {
+                    "label": "Als je er niet bent",
+                    "them": "Acties met impact naar buiten wachten op je goedkeuring, met een vangrail per integratie in Slack.",
+                    "rerun": "Met Autopilot aan beantwoordt Rerun je agents binnen jouw regels, nooit voor uitgaven of verwijderen, en staat er een samenvatting klaar als je terug bent."
+                },
+                "5": {
+                    "label": "Kant-en-klare agents",
+                    "them": "40+ ingebouwde skills om mee te beginnen.",
+                    "rerun": "{templates}+ kant-en-klare agents, en experts die de jouwe bouwen en aan je overdragen."
+                }
+            }
+        },
+        "twin": {
+            "subtitle": "AI-agents voor één ondernemer en diens klanten",
+            "pitch": "Twin heeft ook een vaste prijs, maar de browseragent en de leaddata zitten in het abonnement van $149, en de mensen die je uitnodigt zijn klanten, geen teamgenoten.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je chat met Twin en het richt het werk in, met de eerste taak binnen enkele minuten klaar.",
+                    "rerun": "De copilot van Rerun plant je team op basis van je website, of je installeert een van de {templates}+ agents."
+                },
+                "getTheJobDone": {
+                    "them": "Concepten wachten in een reviewwachtrij: er gaat niets de deur uit zonder jou.",
+                    "rerun": "Werkt door als je weg bent: Autopilot beantwoordt je agents binnen jouw regels."
+                },
+                "agentTeamwork": {
+                    "them": "Onbeperkt agents, elk met een eigen taak.",
+                    "rerun": "Je agents praten met elkaar en geven werk door: de inbox-agent geeft een nieuwe lead door aan sales."
+                },
+                "collaboration": {
+                    "them": "Geen teamgenoten om uit te nodigen: met Plus en Pro nodig je tot 5 klanten uit, elk met een dashboard.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Prospectie, outreach, content, advertenties en rapportage, ingericht op basis van je beschrijving.",
+                    "rerun": "{templates}+ kant-en-klare zakelijke agents, en experts die de jouwe bouwen en aan je overdragen."
+                },
+                "flexibility": {
+                    "them": "Twin kiest het model, en je eigen sleutel of AI-abonnement gebruiken kan niet.",
+                    "rerun": "Kies het model: je ChatGPT- of Claude-abonnement, je eigen sleutel of het meegeleverde Rerun-model."
+                },
+                "pricing": {
+                    "them": "$29 per maand, en $149 voor de browseragent en de leaddata.",
+                    "rerun": "{price} per maand: een beveiligde machine, onbeperkt agents en modeltegoed inbegrepen."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Wat het instapabonnement biedt",
+                    "them": "Voor $29 per maand krijg je onbeperkt agents, geplande runs en webhooks, en je apps gekoppeld. De browseragent, leadprospectie en diepgaand onderzoek beginnen bij $149.",
+                    "rerun": "Voor {price} per maand krijgt elke agent vanaf het eerste abonnement een privémachine met een shell, een browser en een desktop die hij bedient als een mens."
+                },
+                "2": {
+                    "label": "Je team",
+                    "them": "Niets wordt per gebruiker gefactureerd, maar je kunt ook geen teamgenoot uitnodigen: je nodigt tot 5 klanten uit, elk met een eigen dashboard.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten. Iedereen ziet de agents werken, en elke teamgenoot kan een agent antwoorden die stopt om iets te vragen."
+                },
+                "3": {
+                    "label": "Je eigen AI meebrengen",
+                    "them": "Twin stuurt elke taak naar het model dat het zelf kiest, en geen enkel abonnement laat je eigen sleutel of AI-abonnement toe.",
+                    "rerun": "Je kiest per agent: het Rerun-model dat in het abonnement zit, je ChatGPT- of Claude-abonnement, of je eigen sleutel."
+                },
+                "4": {
+                    "label": "Leads vinden",
+                    "them": "Leadprospectie, verrijking en het in kaart brengen van lokale bedrijven zitten in het abonnement van $149.",
+                    "rerun": "Geverifieerde e-mailadressen, telefoonnummers, vermeldingen op Google Maps en zoekposities zitten in het product, en de agent berekent de kosten van de opzoeking en vraagt het je voordat hij een cent uitgeeft."
+                },
+                "5": {
+                    "label": "Wat het onthoudt",
+                    "them": "Twin leert van de aanpassingen die je in zijn concepten maakt.",
+                    "rerun": "Geheugen, skills, bestanden, een eigen database en die van de workspace, plus een bedrijfsbrein dat elke agent leest: je aanbod, je prijzen, je toon."
+                }
+            }
+        },
+        "dust": {
+            "subtitle": "AI-agents op de kennis van je bedrijf",
+            "pitch": "Dust antwoordt vanuit de documenten van je bedrijf, met een prijs per gebruiker. Rerun-agents doen het terugkerende werk voor het hele team, voor één prijs.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Je bouwt agents in de builder, en het self-service-abonnement koppelt hooguit 3 databronnen.",
+                    "rerun": "Installeer een kant-en-klare agent en koppel een van de {connectors}+ apps vanuit de browser."
+                },
+                "getTheJobDone": {
+                    "them": "Planningen en webhooks starten een agent, en een webhook gaat hooguit 42 keer per dag af.",
+                    "rerun": "Draait 24/7 op een eigen machine, en Autopilot antwoordt als jij weg bent."
+                },
+                "agentTeamwork": {
+                    "them": "Multi-agentworkflows die je in de builder ontwerpt.",
+                    "rerun": "Je agents praten met elkaar en geven werk door: de inbox-agent geeft een nieuwe lead door aan sales."
+                },
+                "collaboration": {
+                    "them": "Een trigger is van wie hem heeft gemaakt, en de runs komen in de geschiedenis van die persoon.",
+                    "rerun": "Nodig je hele team uit: iedereen ziet elke run en kan de agent antwoorden."
+                },
+                "business": {
+                    "them": "Vooral gebouwd om te antwoorden vanuit bedrijfsdocumenten.",
+                    "rerun": "Gebouwd om het werk te doen: {templates}+ agents voor sales, inbox, facturen en rapportage."
+                },
+                "flexibility": {
+                    "them": "Maar 3 koppelingen en 5 externe MCP-servers in het self-service-abonnement.",
+                    "rerun": "{connectors}+ apps en elke MCP-server, op je eigen AI-abonnement als je wilt."
+                },
+                "pricing": {
+                    "them": "€24 tot €30 per gebruiker met elk 8.000 credits, plus $0,01 per credit voor geautomatiseerd gebruik.",
+                    "rerun": "{price} per maand voor onbeperkt agents en een beveiligde machine. Automatiseringen kosten niets extra."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Prijs voor een team van drie",
+                    "them": "€24 per gebruiker per maand bij jaarlijkse betaling, of €30 per maand: €72 tot €90, exclusief btw.",
+                    "rerun": "{price} per maand voor jullie drieën, met onbeperkt agents."
+                },
+                "2": {
+                    "label": "Een teamgenoot toevoegen",
+                    "them": "Iedereen die het gebruikt is een betaalde gebruiker met een eigen creditbudget, en credits schuiven niet door.",
+                    "rerun": "Gebruikers zijn gratis en onbeperkt: de teamgenoot die de e-mail van een agent goedkeurt, kost niets."
+                },
+                "3": {
+                    "label": "Geautomatiseerd gebruik",
+                    "them": "Gebruik dat niemand intypt, zoals een API-call of een triggerrun, wordt gefactureerd tegen $0,01 per credit, van jouw credits of die van de workspace.",
+                    "rerun": "Geplande runs en webhookruns kosten aan de kant van Rerun niets extra."
+                },
+                "4": {
+                    "label": "Apps in het self-service-abonnement",
+                    "them": "Tot 3 datakoppelingen en 5 externe MCP-servers.",
+                    "rerun": "Alle {connectors}+ apps en elke MCP-server, in elk abonnement."
+                },
+                "5": {
+                    "label": "Geplande runs",
+                    "them": "“Triggers belong to the member who created them”: de run komt in de geschiedenis van die persoon, tenzij die hem in een Pod opbergt, en een webhooktrigger gaat hooguit 42 keer per dag af.",
+                    "rerun": "Elke routine van elke agent staat in één lijst Routines die de workspace deelt, met de volgende run, en elke teamgenoot kan de agent antwoorden."
+                },
+                "6": {
+                    "label": "De AI erachter",
+                    "them": "20+ modellen, gefactureerd in Dust-credits per bericht.",
+                    "rerun": "Draai op het Rerun-model dat in het abonnement zit, log in met het ChatGPT- of Claude-abonnement waar je al voor betaalt, of gebruik een API-sleutel."
+                }
+            }
+        },
+        "squad": {
+            "subtitle": "AI-teamgenoten op je eigen AI-abonnement",
+            "pitch": "Squad kost $99 per maand bovenop het AI-abonnement dat je meebrengt. Rerun kost minder, heeft modeltegoed inbegrepen en heeft agents klaar om te installeren.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Een AI-Chief of Staff ontwerpt je squad, en je koopt een AI-abonnement voordat de eerste teamgenoot draait.",
+                    "rerun": "{templates}+ kant-en-klare agents, AI inbegrepen, of een expert bouwt de jouwe."
+                },
+                "getTheJobDone": {
+                    "them": "Goedkeuringen met één tik wachten in de wachtrij tot je eraan toekomt.",
+                    "rerun": "Werkt door als je weg bent: Autopilot beantwoordt je agents binnen jouw regels."
+                },
+                "agentTeamwork": {
+                    "them": "Teamgenoten delen één geheugen, een documentenbibliotheek en een kluis voor geheimen.",
+                    "rerun": "Je agents praten met elkaar en geven werk door: de inbox-agent geeft een nieuwe lead door aan sales."
+                },
+                "collaboration": {
+                    "them": "Eén workspace voor je squad, met een e-mailinbox per teamgenoot voor $10 per maand elk.",
+                    "rerun": "Nodig je hele team uit zonder extra kosten: iedereen ziet de agents aan het werk en kan ze antwoorden."
+                },
+                "business": {
+                    "them": "Geen kant-en-klare agents: je brieft elke agent als een nieuwe collega.",
+                    "rerun": "{templates}+ kant-en-klare zakelijke agents, en experts die de jouwe bouwen en aan je overdragen."
+                },
+                "flexibility": {
+                    "them": "Draait alleen op de AI-abonnementen die je meebrengt, met 70+ integraties.",
+                    "rerun": "Je eigen AI-abonnement of het onze inbegrepen, en {connectors}+ apps vanuit de browser."
+                },
+                "pricing": {
+                    "them": "$99 per maand, plus een aanbevolen AI-abonnement van $100 tot $200.",
+                    "rerun": "{price} per maand met modeltegoed en een beveiligde machine, en 5 dagen gratis."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Prijs",
+                    "them": "$99 per maand, plus het AI-abonnement dat je meebrengt, waarvoor Squad $100 tot $200 per maand aanbeveelt.",
+                    "rerun": "{price} per maand met modeltegoed inbegrepen. Je eigen AI-abonnement meebrengen is optioneel."
+                },
+                "2": {
+                    "label": "Uitproberen",
+                    "them": "Geen gratis proefperiode: je betaalt de eerste maand, met een geld-terug-garantie van 7 dagen.",
+                    "rerun": "Gratis proefperiode van 5 dagen: kaart vereist, vandaag $0 in rekening gebracht."
+                },
+                "3": {
+                    "label": "Apps",
+                    "them": "70+ integraties, met toegang per teamgenoot ingesteld.",
+                    "rerun": "{connectors}+ apps vanuit de browser, plus elke MCP-server."
+                },
+                "4": {
+                    "label": "Als je weg bent",
+                    "them": "Goedkeuringen met één tik wachten in de ticketwachtrij tot je eraan toekomt.",
+                    "rerun": "Met Autopilot aan beantwoordt Rerun je agents binnen jouw regels, nooit voor uitgaven of verwijderingen, en ligt er een samenvatting klaar als je terug bent."
+                },
+                "5": {
+                    "label": "Kant-en-klare agents",
+                    "them": "Een AI-Chief of Staff ontwerpt je squad samen met jou.",
+                    "rerun": "{templates}+ kant-en-klare agents om te installeren, of een team gebouwd vanuit een korte briefing."
+                },
+                "6": {
+                    "label": "Hulp bij het bouwen",
+                    "them": "Onboarding en support van het Squad-team.",
+                    "rerun": "Een netwerk van experts die je agent bouwen en klaar voor gebruik aan je overdragen."
+                }
+            }
+        }
+    },
+    "pages": {
+        "claude-cowork": {
+            "metaTitle": "Rerun vs Claude Cowork: een team van agents (2026)",
+            "metaDescription": "Rerun vs Claude Cowork op modellen, gepland werk en prijs. Houd je Claude-abonnement en laat er een team van agents op draaien, of op elk ander model.",
+            "headline": "Rerun vs Claude Cowork",
+            "intro": "Cowork, in september 2026 opgenomen in de Claude-app, laat Claude taken voor je oppakken, op Claude-modellen. Rerun laat een team van agents draaien op een machine die altijd aan staat, op elk model, ook op het Claude-abonnement waar je al voor betaalt.",
+            "verdict": "Kies Claude als je wilt dat Claude taken oppakt vanuit de app waarin je al chat, met de koppelingen, skills, geplande taken in de cloud en de Docs en Slides die het nu in het gesprek schrijft. Kies Rerun als je meerdere agents wilt met elk een eigen taak, die voor het hele team werken vanaf een machine die altijd aan staat, op het model van je keuze. De twee gaan goed samen: log een agent in met je Claude-abonnement en Rerun laat hem op Claude draaien.",
+            "chooseRerun": {
+                "1": "Je wilt sommige agents op GPT of Gemini, niet alleen op Claude",
+                "2": "Meerdere agents moeten data delen en werk aan elkaar doorgeven",
+                "3": "Agents hebben bestanden en databases nodig die op een machine staan die altijd aan is",
+                "4": "Het hele team moet de agents zien en kunnen antwoorden, zonder een licentie per persoon"
+            },
+            "chooseThem": {
+                "1": "Je wilt dat Claude taken afhandelt in de app waarin je al chat",
+                "2": "Je werk staat in bestanden op je eigen computer",
+                "3": "Je hebt alleen Claude-modellen nodig"
+            },
+            "differences": {
+                "1": {
+                    "title": "Elk model, je Claude-abonnement inbegrepen",
+                    "desc": "Claude draait op Claude-modellen. Elke Rerun-agent kan inloggen met je Claude-abonnement, of draaien op GPT, Gemini of een ander model met je eigen sleutel, en je kunt per agent of per geplande taak wisselen."
+                },
+                "2": {
+                    "title": "Een machine die aan blijft",
+                    "desc": "De geplande taken van Claude draaien in de cloud op elk betaald abonnement, hooguit elk uur, maar een taak die een map of een app op je computer nodig heeft, draait alleen daar, zolang die aan staat. Rerun-agents draaien op de privémachine van je workspace, tot op de minuut, waar hun bestanden, databases en browser staan, dag en nacht."
+                },
+                "3": {
+                    "title": "Een team, niet één assistent",
+                    "desc": "Vertel de Chief of Staff, de assistent die je agents aanstuurt, wat je in gedachten hebt: die geeft elke taak aan de agent die erover gaat, of stelt een nieuwe voor. Agents delen één map, één database en één bedrijfsbrein, zodat de inbox-agent een nieuwe lead kan doorgeven aan de sales-agent."
+                },
+                "4": {
+                    "title": "Het hele team antwoordt",
+                    "desc": "Bij Claude werkt iedereen met een eigen abonnement, vanaf $20 per gebruiker. Bij Rerun hoort elke agent bij de workspace, zijn gebruikers gratis en onbeperkt, zien teamgenoten wat hij deed en kan ieder van hen antwoorden als hij stopt om iets te vragen. Met Autopilot aan antwoordt de Chief of Staff binnen jouw regels terwijl iedereen weg is."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Houd je Claude-abonnement",
+                    "desc": "Log een agent in met je Claude-account, zodat het werk draait op het abonnement waar je al voor betaalt."
+                },
+                "2": {
+                    "title": "Verdeel het werk in taken",
+                    "desc": "Geef elke terugkerende taak een eigen agent, of installeer een kant-en-klare uit de bibliotheek."
+                },
+                "3": {
+                    "title": "Plan het in en klap de laptop dicht",
+                    "desc": "Agents draaien op hun machine volgens een planning of via een webhook, en vragen het team als ze een beslissing nodig hebben."
+                }
+            },
+            "theirPricing": "Cowork zit in de betaalde abonnementen van Claude: Pro kost $20 per maand ($17 bij jaarlijkse betaling), Max vanaf $100 met $100 tot $200 aan API-tegoed, Team $25 per gebruiker ($20 bij jaarlijkse betaling, minimaal twee gebruikers) met tot $500 aan gedeeld API-tegoed, en Enterprise $20 per gebruiker met gebruik tegen API-tarieven. Elk heeft eigen gebruikslimieten. Rerun is één abonnement vanaf {price} per maand voor onbeperkt agents die je team deelt, gebruikers inbegrepen, en de agents kunnen draaien op een Claude-abonnement dat je al hebt.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Claude Cowork?",
+                    "answer": "Het is eerder een aanvulling. Claude pakt taken op voor de persoon die het gebruikt, op Claude-modellen. Rerun laat een team van agents draaien op een machine die altijd aan staat, op elk model, en kan ze op je Claude-abonnement laten draaien."
+                },
+                "2": {
+                    "question": "Kan ik mijn Claude-abonnement gebruiken met Rerun?",
+                    "answer": "Ja. Log een agent in met je Claude-account en hij draait op je abonnement, binnen de gebruikslimieten daarvan. Rerun voegt zelf geen limiet toe."
+                },
+                "3": {
+                    "question": "Kan ik Rerun een to-dolijst geven?",
+                    "answer": "Ja. Schrijf of dicteer wat je in gedachten hebt aan de Chief of Staff, de assistent die je agents aanstuurt, of houd de spatiebalk ingedrukt en zeg het. Die geeft elke taak aan de juiste agent, stelt een nieuwe agent voor als geen enkele het kan, en houdt wat alleen jij kunt doen in je takenlijst."
+                },
+                "4": {
+                    "question": "Bestaat Claude Cowork nog?",
+                    "answer": "Anthropic heeft Cowork op 16 september 2026 in de Claude-app opgenomen. Wat Cowork deed, kan nu vanuit elk Claude-gesprek: Pro en Max kregen het eerst, Team en Free volgden."
+                },
+                "5": {
+                    "question": "Draaien Rerun-agents als mijn computer uit staat?",
+                    "answer": "Ja. Ze draaien op de privémachine van je workspace in de cloud, volgens een planning of via een webhook, of je laptop nu open is of niet. Bij Claude draait een taak die een lokale map of app nodig heeft alleen op je eigen computer."
+                }
+            }
+        },
+        "manus": {
+            "metaTitle": "Rerun vs Manus: vaste prijs voor terugkerend werk (2026)",
+            "metaDescription": "Rerun vs Manus op credits, planningen en teams. Manus rekent elke taak in credits, max. 20 geplande taken; Rerun is één vast abonnement zonder limiet.",
+            "headline": "Rerun vs Manus",
+            "intro": "Manus is een algemene AI-agent die onderzoekt, bouwt en oplevert, gefactureerd in credits per taak. Rerun laat een team van agents terugkerend zakelijk werk doen, op een privémachine, voor één vaste prijs.",
+            "verdict": "Kies Manus voor eenmalige opleveringen, zoals diepgaand onderzoek, een slidedeck of een website, waarvoor de algemene agent gebouwd is, en voor Wide Research over veel bronnen tegelijk. Kies Rerun voor werk dat terugkomt: zoveel planningen en webhooks als het werk vraagt in plaats van 20, agents die data delen en je hele team antwoorden, voor {price} per maand in plaats van credits per taak.",
+            "chooseRerun": {
+                "1": "Het werk elke dag of bij elke gebeurtenis terugkomt",
+                "2": "Je meer dan 20 geplande taken nodig hebt, of een die om de paar minuten draait",
+                "3": "Je niet wilt dat elke taak credits kost",
+                "4": "Meerdere agents data moeten delen en werk aan elkaar doorgeven"
+            },
+            "chooseThem": {
+                "1": "Je eenmalig onderzoek, slides of een website nodig hebt",
+                "2": "Je Wide Research over veel bronnen tegelijk wilt",
+                "3": "Je een paar taken per maand doet en liever per gebruik betaalt"
+            },
+            "differences": {
+                "1": {
+                    "title": "Terugkerend werk zonder limiet",
+                    "desc": "Elk Manus-abonnement stopt bij 20 geplande taken en 20 tegelijk actief, of het nu om het niveau van $20, $40 of $200 gaat. Rerun-agents nemen zoveel planningen en webhooks als het werk vraagt, tot op de minuut, op hetzelfde vaste abonnement, en één lijst met Routines toont wat er straks draait, met pauzeren en nu uitvoeren."
+                },
+                "2": {
+                    "title": "Jouw AI, geen creditsaldo",
+                    "desc": "Elke taak in Manus kost credits: $20 per maand koopt er 4.000, plus 300 die elke dag worden aangevuld. Rerun telt nooit taken: agents draaien op je ChatGPT- of Claude-abonnement, je eigen sleutel of het inbegrepen tegoed."
+                },
+                "3": {
+                    "title": "Een team van agents",
+                    "desc": "Manus houdt context vast door een planning binnen dezelfde taak te draaien, of door de bestanden en koppelingen van een Project te delen. Bij Rerun heeft elke agent een eigen rol, houdt hij zijn eigen geheugen en skills bij, en delen ze één map, één database en één bedrijfsbrein. Vertel de Chief of Staff wat je in gedachten hebt en die geeft elke taak aan de juiste agent."
+                },
+                "4": {
+                    "title": "Eén board voor het hele team",
+                    "desc": "Op een teamabonnement van Manus draait elk lid eigen taken op de gedeelde credits, vanaf $20 per gebruiker. Bij Rerun zijn gebruikers gratis en onbeperkt, deelt je team dezelfde agents, en kan elke collega een agent antwoorden die stopt om iets te vragen."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de taak die je het vaakst inplant",
+                    "desc": "Beschrijf die in gewone woorden, of installeer een kant-en-klare agent die het al doet."
+                },
+                "2": {
+                    "title": "Koppel je apps en je AI",
+                    "desc": "Eén keer inloggen per app, een token voor de apps die erom vragen. Log in met je ChatGPT- of Claude-abonnement, of gebruik je eigen sleutel."
+                },
+                "3": {
+                    "title": "Zet het op een planning",
+                    "desc": "Elke planning of webhook, zonder limiet van 20. Het draait op zijn machine en vraagt het als er een beslissing nodig is."
+                }
+            },
+            "theirPricing": "Manus rekent in credits per taak: $20 per maand voor 4.000 credits, $40 voor 8.000 en $200 voor 40.000, elk met 300 credits die elke dag worden aangevuld, 20 geplande taken en 20 taken tegelijk. Teamabonnementen beginnen bij $20 per gebruiker per maand met 4.000 credits per gebruiker, gedeeld. Rerun is één abonnement vanaf {price} per maand voor onbeperkt agents, onbeperkt gebruikers inbegrepen, en telt nooit taken.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Manus?",
+                    "answer": "Voor terugkerend werk wel. Manus blinkt uit in eenmalige opleveringen. Rerun-agents hebben elk een terugkerende taak, volgens een planning of via een webhook, voor één vaste prijs."
+                },
+                "2": {
+                    "question": "Gebruikt Rerun credits zoals Manus?",
+                    "answer": "Nee. Rerun telt nooit taken. Het abonnement bevat een klein tegoed voor de modellen die Rerun host, en agents op je eigen ChatGPT- of Claude-abonnement of sleutel kosten aan de kant van Rerun niets extra."
+                },
+                "3": {
+                    "question": "Kan ik Rerun een to-dolijst geven?",
+                    "answer": "Ja. Schrijf of dicteer wat je in gedachten hebt aan de Chief of Staff, de assistent die je agents aanstuurt. Die geeft elke taak aan de juiste agent, stelt een nieuwe agent voor als niemand het kan, en houdt wat alleen jij kunt doen in je takenlijst."
+                },
+                "4": {
+                    "question": "Hoeveel geplande taken kan ik op Rerun draaien?",
+                    "answer": "Zoveel als het werk vraagt: elke agent kan meerdere planningen en webhooks hebben, tot op de minuut. Elk Manus-abonnement stopt bij 20 geplande taken en 20 tegelijk actief."
+                },
+                "5": {
+                    "question": "Kunnen Rerun-agents op het web zoeken en bestanden maken?",
+                    "answer": "Ja. Ze zoeken, besturen een browser, nemen een desktop over voor apps zonder API, schrijven bestanden op de privémachine van je workspace, en kunnen een bestand publiceren via een openbare link."
+                }
+            }
+        },
+        "grok-bot": {
+            "metaTitle": "Rerun vs Grok Bot: elk model, volledig overzicht (2026)",
+            "metaDescription": "Rerun vs Grok Bot van xAI vergeleken op toegang, modellen, zichtbaarheid en kosten. Beide geven agents een cloudcomputer. Zie wat bij je team past.",
+            "headline": "Rerun vs Grok Bot",
+            "intro": "Grok Bot, van xAI, geeft AI-collega's die altijd aan staan een gedeelde computer in de cloud. Rerun ook, op het model dat je kiest, met een board dat je hele team kan lezen.",
+            "verdict": "Beide zetten agents op een cloudcomputer, laten ze inloggen op je tools en dag en nacht werken, en bij beide geeft de ene agent werk door aan de andere. Kies Grok Bot als je al betaalt voor SuperGrok of een Cursor-abonnement waar het bij zit, en een bèta binnen hun apps prima vindt. Kies Rerun als je zelf het model wilt kiezen, wilt beginnen met {templates}+ kant-en-klare agents, het hele team een board wilt geven om te lezen, en vandaag agents wilt kopen op een eigen abonnement met openbare prijzen.",
+            "chooseRerun": {
+                "1": "Je wilt draaien op Claude, ChatGPT of je eigen model",
+                "2": "Je wilt een los abonnement met openbare prijzen, geen bundel in bèta",
+                "3": "Je team een gedeeld board en gratis gebruikers nodig heeft, niet één account per persoon",
+                "4": "Je kant-en-klare agents uit een templatebibliotheek wilt"
+            },
+            "chooseThem": {
+                "1": "Je al betaalt voor SuperGrok of Cursor Pro en hoger, en agents inbegrepen wilt",
+                "2": "Je tools geen API hebben en via hun interface bediend moeten worden",
+                "3": "Je wilt dat je agents in de apps van Grok of Cursor wonen, op desktop en iOS"
+            },
+            "differences": {
+                "1": {
+                    "title": "Jouw model, niet één leverancier",
+                    "desc": "Grok Bot draait op de modellen van xAI, met een eigen gebruikspool los van je Grok- of Cursor-abonnement. Rerun-agents draaien op het model in het abonnement, of op Claude, ChatGPT, Gemini en meer met je eigen abonnement of sleutel, en bereiken {connectors}+ apps of elke MCP-server."
+                },
+                "2": {
+                    "title": "Een board, niet alleen een chat",
+                    "desc": "Elke run, elke tool-aanroep en wat de agent nu onthoudt, staat op een live board naast het gesprek, in elke browser. Grok Bot woont in de desktop- en iOS-apps."
+                },
+                "3": {
+                    "title": "Goedkeuringen die het hele team kan geven",
+                    "desc": "Bots komen terug bij de persoon die ze bezit als ze goedkeuring nodig hebben. Bij Rerun stoppen agents voor alles wat riskant is en vragen het in de app, gebruikers zijn gratis, en iedereen in de workspace kan antwoorden. Met Autopilot aan antwoordt de Chief of Staff binnen jouw regels terwijl je weg bent, nooit bij uitgaven of verwijderen."
+                },
+                "4": {
+                    "title": "Een eigen abonnement",
+                    "desc": "Grok Bot is nog in bèta, gebundeld met de abonnementen van SuperGrok en Cursor, nooit los verkocht, en voor Enterprise is er een wachtlijst. Rerun is één abonnement vanaf {price} per maand met een gratis proefperiode van 5 dagen."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Geef de agent zijn taak",
+                    "desc": "Beschrijf zijn taak, of begin met een kant-en-klare agent uit de bibliotheek."
+                },
+                "2": {
+                    "title": "Kies het model en de apps",
+                    "desc": "Kies Claude, ChatGPT of je eigen abonnement, en log daarna in op je tools."
+                },
+                "3": {
+                    "title": "Kijk hoe hij werkt",
+                    "desc": "Hij draait op zijn machine, volgens een planning of op een trigger, en elke actie verschijnt op je board."
+                }
+            },
+            "theirPricing": "Grok Bot wordt niet los verkocht: het zit, in bèta, bij elk SuperGrok-niveau en bij de abonnementen Cursor Pro, Pro+, Ultra en Teams, en het gebruik wordt apart van die abonnementen geteld. Voor Enterprise is er nog een wachtlijst. Rerun is één abonnement vanaf {price} per maand, gebruikers inbegrepen, en runs worden nooit geteld.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Grok Bot?",
+                    "answer": "Ja. Net als Grok Bot draait Rerun je agents op een computer in de cloud en laat het de ene agent werk doorgeven aan de andere. Bij Rerun kies je het model, staat elke actie op een board dat elke collega kan lezen, en is het los te krijgen met een eigen abonnement met openbare prijzen."
+                },
+                "2": {
+                    "question": "Kan Rerun Grok-modellen gebruiken?",
+                    "answer": "Ja, met een OpenRouter-sleutel: Grok staat naast Claude, GPT, Gemini en meer in de modelkiezer."
+                },
+                "3": {
+                    "question": "Heb ik een SuperGrok- of Cursor-abonnement nodig voor Rerun?",
+                    "answer": "Nee. Rerun heeft een eigen abonnement vanaf {price} per maand met een gratis proefperiode van 5 dagen."
+                },
+                "4": {
+                    "question": "Waar draaien Rerun-agents?",
+                    "answer": "Op de private, geïsoleerde computer waarop je workspace draait, inbegrepen in elk abonnement, met een browser en een desktop die ze kunnen besturen. Je bestanden en data blijven daarbinnen."
+                }
+            }
+        },
+        "paperclip": {
+            "metaTitle": "Rerun vs Paperclip: gehoste of self-hosted agents? (2026)",
+            "metaDescription": "Rerun vs Paperclip op hosting, runtimes, koppelingen en kosten: wanneer het open-source organigram voor agents past, en wanneer gehost eenvoudiger is.",
+            "headline": "Rerun vs Paperclip",
+            "intro": "Paperclip is een open-source control plane die je zelf host: het geeft de agents die je al draait een organigram, budgetten en goedkeuringsstappen. Rerun geeft je de agents zelf, al draaiend op een privémachine in de cloud.",
+            "verdict": "Kies Paperclip als je al meerdere coding agents draait en er één organigram, budgetten per agent en goedkeuringsstappen over wilt, en je het geen probleem vindt om een Node-server en de database te hosten. Kies Rerun als je de agents wilt, niet de plek om ze te beheren: elke agent draait op de privémachine van je workspace, met {connectors}+ apps met één klik en geheugen tussen runs, voor een vaste {price} per maand.",
+            "chooseRerun": {
+                "1": "Je agents wilt die al werken, geen control plane over agents die je nog moet installeren",
+                "2": "Niemand in het team een server, een database en de back-ups wil hosten",
+                "3": "Collega's de agents vanuit een browser moeten kunnen antwoorden, zonder VPN",
+                "4": "Je een agent wilt die de e-mail kan versturen, niet alleen opstellen"
+            },
+            "chooseThem": {
+                "1": "Je al meerdere coding agents draait en er één organigram over wilt",
+                "2": "Je gratis software onder MIT-licentie wilt die je kunt lezen, forken en uitbreiden met plug-ins",
+                "3": "Je budgetten per agent en per project wilt die hard stoppen bij 100%",
+                "4": "Je werk bestaat uit repository's, pull requests en preview-URL's"
+            },
+            "differences": {
+                "1": {
+                    "title": "De agents komen met de machine",
+                    "desc": "Paperclip neemt agents aan die je daarna zelf moet leveren: een harness op de host voor elke rol, of een sandboxaanbieder die je zelf meebrengt en betaalt. Een Rerun-agent komt met zijn machine, waar hij bestanden schrijft, scripts draait, een browser bestuurt en eigen databases bijhoudt."
+                },
+                "2": {
+                    "title": "Niets te installeren of te hosten",
+                    "desc": "Paperclip is een Node-server die je installeert, op een Postgres aansluit en gepatcht houdt, en een collega toegang geven betekent hem in geauthenticeerde modus zetten op een server die die collega kan bereiken, via een LAN, een VPN of het open internet. Voor Paperclip Cloud is er nog een wachtlijst. Rerun-agents draaien al in de cloud, volgens planning, of je nu online bent of niet."
+                },
+                "3": {
+                    "title": "Apps waarmee de agent kan handelen",
+                    "desc": "De catalogus van Paperclip telt 62 koppelingen, en de inrichting is aan jou: hun Gmail kan alleen lezen en concepten maken, een mens verstuurt ze, en zolang Google hun app beoordeelt, zijn de Google-koppelingen verborgen in de lijst. Hun beheerde login met één klik werkt alleen op instances die bij Paperclip Cloud zijn aangemeld. Bij Rerun geeft één keer inloggen bij Google de agent een Gmail die hij leest, labelt, beantwoordt en waaruit hij verstuurt, en de rest van de catalogus koppel je vanuit hetzelfde scherm of via elke MCP-server."
+                },
+                "4": {
+                    "title": "Geheugen dat er al is",
+                    "desc": "Paperclip noemt geheugen en kennis als richting voor toekomstig werk, met experimentele verbindingen met Mem0, Zep of Supermemory achter een instance-instelling. Rerun-agents houden geheugen, skills en een privédatabase bij tussen runs, en worden scherper elke keer dat je ze corrigeert."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de agent die je de meeste uren kost",
+                    "desc": "Beschrijf zijn taak in gewone woorden. De agent schrijft zelf zijn instructies en skills, geen harness te installeren."
+                },
+                "2": {
+                    "title": "Koppel apps en je model",
+                    "desc": "Eén klik per app. Houd de Claude- of ChatGPT-login waar je al voor betaalde, of gebruik een API-sleutel."
+                },
+                "3": {
+                    "title": "Zet de server uit",
+                    "desc": "De agent draait nu op de machine van je workspace, volgens zijn eigen planning, en vraagt het een collega voor alles wat riskant is."
+                }
+            },
+            "theirPricing": "Paperclip is gratis en valt onder de MIT-licentie, en er is geen Paperclip-abonnement te koop. Hun eigen quickstart rekent $5 tot $20 om het te proberen en $20 tot $100 per maand aan modelaanroepen voor een actief bedrijf, bovenop de machine, de database en het onderhoud, met bijna elke week een release. Rerun is één abonnement vanaf {price} per maand met een beveiligde privémachine, onbeperkt agents en modeltegoed inbegrepen, en runs worden nooit geteld.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een gehost alternatief voor Paperclip?",
+                    "answer": "Ja, met één verschil dat je eerst moet kennen. Paperclip organiseert agents die je zelf installeert en host; de agents van Rerun horen bij het product, draaien al op de privémachine van je workspace, met je apps gekoppeld vanuit de browser en een live board dat je team kan lezen."
+                },
+                "2": {
+                    "question": "Draait Paperclip de agents zelf?",
+                    "answer": "Nee. Paperclip is de control plane: “if it can receive a heartbeat, it’s hired.” Je brengt voor elke rol de runtime mee, Claude Code, Codex, Cursor, OpenCode, Hermes of OpenClaw, en installeert die op de host. Bij Rerun is de agent het product, en kies je alleen op welk model hij draait."
+                },
+                "3": {
+                    "question": "Wat kost Paperclip echt?",
+                    "answer": "De software is gratis en valt onder de MIT-licentie. Je betaalt de modelrekening, en hun quickstart rekent $5 tot $20 om het te proberen en $20 tot $100 per maand voor een actief bedrijf, plus de server, de Postgres en de tijd om beide bij te houden. Rerun kost {price} per maand met de machine, onbeperkt agents en modeltegoed inbegrepen."
+                },
+                "4": {
+                    "question": "Kan Rerun op mijn Claude- of ChatGPT-abonnement draaien, net als Paperclip?",
+                    "answer": "Ja, en Paperclip ook, dus daar zit het verschil niet. Paperclip logt in met de CLI van de aanbieder die op de host is geïnstalleerd; bij Rerun log je in vanuit de browser, en kun je ook een API-sleutel gebruiken of het tegoed in het abonnement."
+                },
+                "5": {
+                    "question": "Heeft Rerun budgetten en goedkeuringen zoals Paperclip?",
+                    "answer": "Goedkeuringen wel: agents stoppen voor alles wat gevolgen heeft en vragen het in de app, en elke collega kan antwoorden. Bij budgetten loopt Paperclip voor, met regels per bedrijf, agent en project die het werk bij 100% pauzeren. Rerun begrenst het inbegrepen modeltegoed en telt nooit runs."
+                },
+                "6": {
+                    "question": "Is Rerun open source?",
+                    "answer": "Nee. Rerun is een gehost product. Dedicated of self-hosted infrastructuur is beschikbaar op Enterprise."
+                }
+            }
+        },
+        "hermes": {
+            "metaTitle": "Rerun vs Hermes Agent: een gehost team van agents (2026)",
+            "metaDescription": "Rerun vs Hermes Agent (Nous Research) op hosting, kosten en apps: wanneer je Hermes zelf of op Hermes Cloud draait, en wanneer een gehost team simpeler is.",
+            "headline": "Rerun vs Hermes Agent",
+            "intro": "Hermes Agent van Nous Research is een open-source agent die gaandeweg skills leert, op je eigen machine in vijf sandboxes of gehost op Hermes Cloud. Rerun geeft je team agents die ook leren, samen gehost op één privémachine, met de apps en het board eromheen.",
+            "verdict": "Kies Hermes Agent als je code onder MIT-licentie wilt, een keuze uit vijf backends van lokaal tot Modal en volledige controle over de runtime, of één agent op Hermes Cloud die je via Telegram, Discord of WhatsApp bereikt. Kies Rerun als je meerdere agents voor een team wilt op één machine die bij een vast abonnement hoort, {connectors}+ apps die je vanuit de browser koppelt, en kant-en-klare agents om mee te beginnen.",
+            "chooseRerun": {
+                "1": "Meerdere agents moeten naast elkaar draaien op één abonnement, niet elk op een eigen instance",
+                "2": "Niet-technische teamgenoten moeten de agents kunnen gebruiken en sturen",
+                "3": "Je wilt apps vanuit de browser koppelen, niet met de hand configureren",
+                "4": "Je wilt beginnen met kant-en-klare agents"
+            },
+            "chooseThem": {
+                "1": "Je wilt open-source code en volledige controle over de runtime",
+                "2": "Je wilt zelf je sandbox kiezen: lokaal, Docker, SSH, Singularity of Modal",
+                "3": "Je praat vooral met je agent via Telegram, Discord, WhatsApp of Signal"
+            },
+            "differences": {
+                "1": {
+                    "title": "Eén machine voor al je agents",
+                    "desc": "Hermes draait waar je hem installeert, of op Hermes Cloud, waar elke agent een eigen dedicated instance krijgt die per dag wordt gefactureerd. Op Rerun draait één privémachine per workspace al je agents, en die is inbegrepen in het abonnement."
+                },
+                "2": {
+                    "title": "Leren dat je kunt teruglezen",
+                    "desc": "Hermes bewaart gesprekken, herinneringen en skills tussen sessies en schrijft zelf skills. Rerun-agents doen dat ook, en je ziet wat ze leerden en elke actie die ze namen op een live board, naast één bedrijfsbrein dat de hele workspace deelt."
+                },
+                "3": {
+                    "title": "Goedkeuringen voor het hele team",
+                    "desc": "Agents stoppen vóór alles wat gevolgen heeft en vragen het in de app, gebruikers zijn gratis en elke teamgenoot kan antwoorden. Met Autopilot aan antwoordt de Chief of Staff binnen jouw regels als je er niet bent, nooit bij uitgaven of verwijderen."
+                },
+                "4": {
+                    "title": "Apps en modellen vanuit de browser",
+                    "desc": "Hermes bereikt elke MCP-server die je zelf configureert en filtert. Op Rerun koppel je {connectors}+ apps vanuit de browser met begeleid inloggen, werkt elke MCP-server nog steeds, en draait elke agent op het Rerun-model uit het abonnement, je ChatGPT- of Claude-abonnement, of je eigen sleutel."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Beschrijf wat Hermes deed",
+                    "desc": "Geef de agent de taak in gewone woorden. Hij schrijft zelf zijn instructies en skills."
+                },
+                "2": {
+                    "title": "Koppel apps en je model",
+                    "desc": "Houd de modelaanbieder die je fijn vindt, en log vanuit de browser in bij je tools."
+                },
+                "3": {
+                    "title": "Zet de oude setup uit",
+                    "desc": "De agent draait nu op je privémachine met een eigen planning, en je betaalt niet meer voor de instance waarop Hermes draaide en hoeft die niet meer te onderhouden."
+                }
+            },
+            "theirPricing": "Hermes Agent is gratis en onder MIT-licentie zelf te draaien, en je betaalt voor het model en de machine. Hermes Cloud vraagt minstens $2 aan tegoed voordat het een Cloud Agent deployt, en factureert elke instance daarna per dag, tot op de seconde uptime gemeten plus opslag, met inference en toolgebruik daarbovenop; de groottes en prijzen van de instances staan alleen in de Nous Portal, waarvan de abonnementen $20, $100 of $200 per maand aan tegoed kosten. Rerun is één abonnement vanaf {price} per maand met een beveiligde privémachine, onbeperkt agents, onbeperkt gebruikers en modeltegoed inbegrepen.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een gehost alternatief voor Hermes Agent?",
+                    "answer": "Ja. Nous host Hermes ook, met één dedicated instance per agent op Hermes Cloud. Rerun host een team van agents op één privémachine per workspace, met {connectors}+ apps en een board dat je hele team gebruikt."
+                },
+                "2": {
+                    "question": "Leren Rerun-agents zoals Hermes Agent?",
+                    "answer": "Ja. Rerun-agents bouwen skills op en bewaren hun geheugen tussen runs, en ze worden scherper elke keer dat je ze corrigeert. Op het board lees je terug wat ze hebben geleerd."
+                },
+                "3": {
+                    "question": "Wat kost het om Hermes Agent te draaien?",
+                    "answer": "De software is gratis. Self-hosted betaal je voor het model en de machine. Op Hermes Cloud heb je $2 aan tegoed nodig om te deployen, wordt elke draaiende instance per dag gefactureerd en tot op de seconde gemeten, en komen inference en tools daarbovenop; abonnementen op Nous Portal kosten $20, $100 of $200 per maand. Rerun bundelt de machine, onbeperkt agents, onbeperkt gebruikers en modeltegoed in één abonnement vanaf {price} per maand."
+                },
+                "4": {
+                    "question": "Kan ik modellen van Nous of OpenRouter gebruiken op Rerun?",
+                    "answer": "Rerun draait op Claude, ChatGPT en meer, en met een OpenRouter-sleutel, ook via een eigen endpoint, bereik je andere modellen."
+                },
+                "5": {
+                    "question": "Heb ik een terminal nodig voor Rerun?",
+                    "answer": "Nee. Je maakt en beheert agents in de browser."
+                }
+            }
+        },
+        "openclaw": {
+            "metaTitle": "Rerun vs OpenClaw: gehoste AI-agents (2026)",
+            "metaDescription": "Rerun vs OpenClaw op setup, hosting, beveiliging en kosten: wanneer de open-source assistent past, en wanneer een gehost alternatief simpeler is.",
+            "headline": "Rerun vs OpenClaw",
+            "intro": "OpenClaw is een open-source persoonlijke AI-assistent die je zelf installeert en draait op je eigen machine of server. Rerun draait je agents voor je, op een geïsoleerde privémachine in de cloud.",
+            "verdict": "Kies OpenClaw als je gratis software onder MIT-licentie wilt die je kunt lezen en aanpassen, lokale modellen op je eigen hardware, en je het geen probleem vindt om een machine aan te houden en dicht te timmeren: de stichting “verkoopt niets: geen betaald abonnement, geen gehoste dienst, geen token.” Kies Rerun als je dezelfde autonomie wilt zonder iets te hosten of te beveiligen, met goedkeuringen, kant-en-klare agents en een board dat je team kan lezen.",
+            "chooseRerun": {
+                "1": "Je wilt geen agent met shell-toegang op je eigen laptop",
+                "2": "Je wilt er geen machine voor aan houden, patchen en dichttimmeren",
+                "3": "Teamgenoten moeten de agents gebruiken zonder dat iemand een gateway beheert",
+                "4": "Je wilt apps vanuit de browser koppelen, niet met de hand configureren"
+            },
+            "chooseThem": {
+                "1": "Je wilt gratis open-source software die je kunt lezen en aanpassen",
+                "2": "Je wilt de assistent in je berichtenapps",
+                "3": "Je wilt lokale modellen op je eigen hardware draaien, via Ollama of LM Studio"
+            },
+            "differences": {
+                "1": {
+                    "title": "Niets te installeren of te hosten",
+                    "desc": "OpenClaw draait op een machine die je aan houdt, je computer of een server, en de stichting biedt geen gehoste dienst. Rerun-agents wonen op een privémachine in de cloud en draaien volgens planning, of je nu online bent of niet."
+                },
+                "2": {
+                    "title": "Geïsoleerd, met vangrails",
+                    "desc": "In OpenClaw “staan sandboxing en goedkeuring van commando's standaard uit”, dus de tools bereiken de bestanden en de shell van de machine waarop het draait tot je het dichttimmert. Elke Rerun-workspace draait op een eigen geïsoleerde virtuele machine, agents stoppen vóór alles wat riskant is en wachten op je goedkeuring in de app, en een betaalde data-opvraag draait pas als je de kosten hebt goedgekeurd."
+                },
+                "3": {
+                    "title": "Apps zonder gedoe",
+                    "desc": "Gmail, Google Calendar, Notion, Stripe en {connectors}+ apps koppel je vanuit de browser, de meeste met één keer inloggen, plus elke MCP-server of API. Gebruik je eigen modelabonnement of sleutel, of de onze."
+                },
+                "4": {
+                    "title": "Een team, zonder gateway om te beheren",
+                    "desc": "Een OpenClaw-team deelt een gateway die iemand host, en één gateway is één vertrouwensdomein: mensen die elkaar niet horen te vertrouwen hebben er elk een nodig. Op Rerun nodig je teamgenoten uit zonder extra kosten, deel je agents en volg je elke run op een live board, met een geheugen dat de agent na elke correctie scherper maakt."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de taak die je OpenClaw gaf",
+                    "desc": "Beschrijf die in gewone woorden. De agent stelt zelf zijn instructies en skills op."
+                },
+                "2": {
+                    "title": "Koppel apps en je model",
+                    "desc": "Eén keer inloggen per app. Houd het model dat je gebruikte, met je eigen API-sleutel of login."
+                },
+                "3": {
+                    "title": "Zet de lokale daemon uit",
+                    "desc": "De agent draait nu dag en nacht op zijn machine, en vraagt het je eerst bij alles wat riskant is."
+                }
+            },
+            "theirPricing": "OpenClaw is gratis en valt onder de MIT-licentie, en de OpenClaw Foundation verkoopt niets: geen betaald abonnement, geen gehoste dienst, geen token. Je betaalt voor het model dat je aansluit en voor de machine waarop het draait, en uptime, updates en beveiliging zijn jouw zaak. Rerun is één abonnement vanaf {price} per maand met de privémachine, modeltegoed, onbeperkt agents en onbeperkt gebruikers inbegrepen, en runs worden nooit geteld.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een gehost alternatief voor OpenClaw?",
+                    "answer": "Ja. Rerun geeft je autonome agents zonder dat je iets installeert: elke agent draait op je privémachine in de cloud, met goedkeuringen, geheugen en een live board."
+                },
+                "2": {
+                    "question": "Is OpenClaw veilig om op mijn computer te draaien?",
+                    "answer": "Sandboxing en goedkeuring van commando's staan in OpenClaw standaard uit, dus tenzij je ze configureert hebben de tools shell- en bestandstoegang op de machine waarop het draait; er is een commando voor een security-audit om afwijkingen op te sporen, en het project publiceert beveiligingsadviezen die je moet volgen. Rerun-agents draaien op een geïsoleerde machine in plaats van op je laptop, en wachten op goedkeuring vóór alles wat gevolgen heeft."
+                },
+                "3": {
+                    "question": "Kan ik mijn eigen model gebruiken met Rerun, zoals met OpenClaw?",
+                    "answer": "Ja. Gebruik je eigen API-sleutel of je Claude- of ChatGPT-login, of de modellen die Rerun host. Lokale modellen op je eigen hardware, via Ollama of LM Studio, zijn waar OpenClaw de voorsprong heeft."
+                },
+                "4": {
+                    "question": "Heeft Rerun een terminal nodig?",
+                    "answer": "Nee. Alles gebeurt in de browser: maak de agent aan, beschrijf zijn taak, koppel je apps."
+                },
+                "5": {
+                    "question": "Is Rerun open source?",
+                    "answer": "Nee. Rerun is een gehost product. Dedicated of self-hosted infrastructuur is beschikbaar op Enterprise."
+                }
+            }
+        },
+        "zapier": {
+            "metaTitle": "Rerun vs Zapier: AI-agents of Zaps? (2026)",
+            "metaDescription": "Rerun vs Zapier op setup, onderhoud en kosten: wanneer een Zap stap voor stap volstaat, en wanneer een AI-agent die zich aanpast het betere alternatief is.",
+            "headline": "Rerun vs Zapier",
+            "intro": "Zapier verbindt apps met Zaps die je stap voor stap bouwt. Rerun geeft je AI-agents die een doel krijgen, de tools kiezen en zich aanpassen als er iets verandert.",
+            "verdict": "Kies Zapier voor vaste triggers tussen apps met veel volume, zoals een formulierinzending naar een sheet kopiëren, of als je een van de 10.000+ integraties nodig hebt. Kies Rerun als de taak oordeelsvermogen vraagt: een e-mail lezen, beslissen wat er moet gebeuren, opvolgen, met bestanden en geheugen op de eigen machine van je workspace. Rerun kost vast {price} per maand voor onbeperkt agents, en rekent nooit per task.",
+            "chooseRerun": {
+                "1": "De taak ziet er elke keer anders uit en de Zap heeft steeds nieuwe paden nodig",
+                "2": "Je wilt de taak in gewone woorden beschrijven in plaats van velden te koppelen",
+                "3": "De taak vraagt bestanden, scripts of een browser, niet alleen aanroepen tussen apps",
+                "4": "Je wilt niet dat de rekening met elke stap groeit"
+            },
+            "chooseThem": {
+                "1": "Je hebt een trigger en een actie nodig, steeds op dezelfde manier, duizenden keren per dag",
+                "2": "Je stack leunt op een niche-app uit de 10.000+ integraties van Zapier",
+                "3": "Je team draait al honderden Zaps die werken"
+            },
+            "differences": {
+                "1": {
+                    "title": "Een doel, geen flowchart",
+                    "desc": "In Zapier kies je een trigger, daarna elke actie en elke veldkoppeling, of je vraagt Copilot ze op te zetten en blijft ze onderhouden. In Rerun vertel je de agent wat de taak is, log je in bij Gmail, Notion of Stripe, en bedenkt hij bij elke run de stappen."
+                },
+                "2": {
+                    "title": "Een computer, niet alleen koppelingen",
+                    "desc": "Een Zap geeft data door van de ene app naar de volgende, en code daarin krijgt 30 seconden per stap voordat het een extra task kost. Een Rerun-agent werkt op de privémachine van je workspace: hij schrijft bestanden, draait scripts, stuurt een browser aan en houdt eigen databases bij, zodat hij het rapport kan maken en niet alleen de cijfers verplaatst."
+                },
+                "3": {
+                    "title": "Hij past zich aan in plaats van te breken",
+                    "desc": "Een hernoemde kolom of een nieuw e-mailformaat kan de veldkoppeling van een Zap breken. Een Rerun-agent leest wat er voor hem ligt, onthoudt wat je corrigeerde, en raadpleegt één bedrijfsbrein met je aanbod, je prijzen en je toon."
+                },
+                "4": {
+                    "title": "Vaste prijs, runs niet geteld",
+                    "desc": "Zapier telt elke actiestap als een task, met AI- en codestappen uit dezelfde pot, en factureert Zapier Agents apart in activities: 1.500 per maand op Pro, en één run stopt bij 40 en komt het je vragen. Rerun kost {price} per maand voor onbeperkt agents, en een agent die elk uur werkt kost evenveel als een die één keer per dag werkt."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de Zap die het vaakst breekt",
+                    "desc": "Beschrijf wat hij moet bereiken, niet de stappen. Je agent richt zichzelf daarop in."
+                },
+                "2": {
+                    "title": "Koppel dezelfde apps",
+                    "desc": "Eén keer inloggen voor Gmail, Sheets, Notion of Stripe; Slack en HubSpot vragen een token dat je één keer plakt. Draai op onze AI, je eigen sleutel of je ChatGPT-abonnement."
+                },
+                "3": {
+                    "title": "Laat hem draaien en zet dan de Zap uit",
+                    "desc": "Plan hem in of start hem bij een gebeurtenis. Ziet een week aan runs er goed uit, dan kun je de Zap uitzetten."
+                }
+            },
+            "theirPricing": "Zapier rekent per task: 100 tasks per maand op het gratis abonnement, en Professional begint bij $19,99 per maand bij jaarlijkse betaling ($29,99 maandelijks) voor 750 tasks. AI-stappen, code boven 30 seconden en MCP-aanroepen komen uit dezelfde pot, waarbij één MCP-tool-aanroep in het eigen voorbeeld van Zapier 2 tasks kost, en Zapier Agents wordt apart gefactureerd in activities, 1.500 per maand op Pro. Ga je erover, dan kosten extra tasks 1,25× het basistarief op een jaarabonnement en 2,5× op een maandabonnement. Rerun is één abonnement vanaf {price} per maand, en runs worden nooit geteld.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Zapier?",
+                    "answer": "Ja, voor werk dat oordeelsvermogen vraagt. Zapier verplaatst data tussen apps langs een pad dat jij ontwerpt. Rerun-agents krijgen een doel, kiezen de tools en handelen de gevallen af die een vast pad niet dekt. Veel teams houden hun eenvoudige Zaps en verhuizen de kwetsbare naar Rerun."
+                },
+                "2": {
+                    "question": "Rekent Rerun per task, zoals Zapier?",
+                    "answer": "Nee. Rerun is een vast abonnement vanaf {price} per maand en telt nooit runs of stappen. Je betaalt voor capaciteit, dus agents en modeltegoed, gebruikers zijn gratis en onbeperkt, en de AI kan draaien op je eigen ChatGPT- of Claude-abonnement of API-sleutel in plaats van op het inbegrepen tegoed."
+                },
+                "3": {
+                    "question": "Wat is het verschil tussen Rerun en Zapier Agents?",
+                    "answer": "Zapier Agents draaien binnen Zapier en worden per activity gefactureerd: 1.500 per maand op Pro, en één run stopt bij 40 activities en vraagt om je input. Een Rerun-agent werkt op de privémachine van je workspace, bewaart bestanden, databases en geheugen tussen runs, en wordt nooit per run geteld."
+                },
+                "4": {
+                    "question": "Kan Rerun de apps gebruiken die ik in Zapier heb gekoppeld?",
+                    "answer": "Rerun bereikt {connectors}+ apps en elke MCP-server. De grote apps vragen één keer inloggen: Gmail, Google Calendar, Drive, Sheets, Notion, Stripe, Linear, Asana, Outlook; Slack en HubSpot vragen een token dat je één keer aanmaakt en plakt. Zapier heeft nog steeds de grotere catalogus, met 10.000+ apps, dus check eerst je niche-apps."
+                },
+                "5": {
+                    "question": "Moet ik kunnen programmeren om van Zapier naar Rerun over te stappen?",
+                    "answer": "Nee. Je beschrijft de taak in gewone woorden en koppelt je apps. Geen velden om te koppelen en niets om te installeren."
+                }
+            }
+        },
+        "make": {
+            "metaTitle": "Rerun vs Make: AI-agents of scenario's? (2026)",
+            "metaDescription": "Rerun vs Make (Integromat) op inrichting, onderhoud en kosten: wanneer een visueel scenario genoeg is, en wanneer een AI-agent het betere alternatief is.",
+            "headline": "Rerun vs Make",
+            "intro": "Make bouwt automatiseringen als visuele scenario's, module voor module. Rerun geeft je AI-agents die het doel krijgen en de stappen zelf afhandelen.",
+            "verdict": "Kies Make als je precieze controle wilt over vertakkingen en datamapping op een canvas, met een creditprijs per actie die bij grote volumes moeilijk te verslaan is. Kies Rerun als het werk oordeelsvermogen vraagt en je niet elke keer een scenario wilt ombouwen als een input verandert. Rerun kost een vast bedrag van {price} per maand, zonder credits per module.",
+            "chooseRerun": {
+                "1": "Je scenario's krijgen steeds meer routers en error handlers",
+                "2": "Je wilt het werk af hebben, geen canvas onderhouden",
+                "3": "Loops en polling slurpen je credits op",
+                "4": "Je hebt een agent nodig die context onthoudt tussen runs"
+            },
+            "chooseThem": {
+                "1": "Je ontwerpt het exacte datapad graag zelf",
+                "2": "Je volume is hoog en elke run volgt hetzelfde pad",
+                "3": "Je hebt een specifieke app nodig uit hun catalogus van 3.500+"
+            },
+            "differences": {
+                "1": {
+                    "title": "Geen canvas om te bedraden",
+                    "desc": "Een Make-scenario is een keten van modules die je plaatst en koppelt, ook als de AI-assistent de eerste opzet, en een AI-agent die je toevoegt beslist binnen het scenario dat jij eromheen hebt gebouwd. Een Rerun-agent krijgt een taakomschrijving, logt in op Gmail, Notion of Stripe, bereikt {connectors}+ apps en elke MCP-server, en plant de hele taak zelf."
+                },
+                "2": {
+                    "title": "Geheugen zonder datastores te bouwen",
+                    "desc": "In Make gaat alles wat een scenario moet onthouden in een datastore die jij ontwerpt. Rerun-agents bewaren geheugen, bestanden en databases op hun machine, en lezen één bedrijfsbrein met je aanbod en je toon, zodat ze leren dat deze klant altijd te laat betaalt zonder dat jij een filter toevoegt."
+                },
+                "3": {
+                    "title": "Bestanden en scripts, niet alleen modules",
+                    "desc": "In Make gebeurt alles binnen de modules die je plaatst, en niets blijft bewaard na de run. Een Rerun-agent werkt op de privémachine van je workspace: hij schrijft bestanden, draait scripts, bestuurt een browser, gebruikt een app op het scherm zoals een mens, en bewaart zijn eigen databases tussen runs."
+                },
+                "4": {
+                    "title": "Geen credit per module",
+                    "desc": "Make verbruikt standaard een credit voor elke module-actie, factureert sommige functies op tokens, bestandsgrootte of looptijd, en de chat van de AI-agent verbruikt ook credits, dus loops tellen op. Rerun is één abonnement vanaf {price} per maand, en runs worden nooit geteld."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies het scenario dat je het vaakst ombouwt",
+                    "desc": "Schrijf in een of twee zinnen op wat het moet bereiken. Dat is de hele inrichting."
+                },
+                "2": {
+                    "title": "Koppel dezelfde apps",
+                    "desc": "Inloggen voor Gmail, Sheets of Notion, een token voor de apps die erom vragen. Draai het op onze AI, je eigen ChatGPT- of Claude-abonnement, of een API-sleutel."
+                },
+                "3": {
+                    "title": "Draai ze naast elkaar en stop dan het scenario",
+                    "desc": "Zet de agent op dezelfde planning of trigger, vergelijk een week aan resultaten en pauzeer dan het scenario."
+                }
+            },
+            "theirPricing": "Make rekent in credits: standaard één per module-actie, met sommige functies dynamisch gefactureerd op tokens, bestandsgrootte, pagina's of looptijd, en een AI-agent die een credit per operatie verbruikt, plus tokencredits tenzij je je eigen OpenAI- of Anthropic-sleutel gebruikt. Routers en error handlers zijn gratis. Het gratis abonnement bevat 1.000 credits per maand en betaalde abonnementen worden per creditniveau verkocht, vanaf 10.000 credits per maand. Rerun is één abonnement vanaf {price} per maand, en runs worden nooit geteld.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Make?",
+                    "answer": "Ja, als het werk oordeelsvermogen vraagt in plaats van een vast pad. Make blinkt uit in het precies routeren van data. Rerun-agents lezen de input, beslissen wat ze doen en vragen het je eerst bij alles wat riskant is."
+                },
+                "2": {
+                    "question": "Gebruikt Rerun credits of operaties zoals Make?",
+                    "answer": "Nee. Rerun is een vast abonnement vanaf {price} per maand en telt nooit runs. Je voegt alleen capaciteit toe, zoals agents of modeltegoed, als je die nodig hebt, en gebruikers zijn gratis."
+                },
+                "3": {
+                    "question": "Wat is het verschil tussen Rerun en Make AI Agents?",
+                    "answer": "Een Make-agent krijgt een doel en kiest zijn tools, modules, scenario's of MCP-tools, maar leeft binnen het scenario dat jij eromheen hebt gebouwd en verbruikt credits bij elke operatie. Een Rerun-agent is het product zelf: hij is eigenaar van de hele taak, leeft op de privémachine van je workspace met zijn bestanden, databases en geheugen, en je volgt zijn werk op een live board."
+                },
+                "4": {
+                    "question": "Kan ik Make en Rerun naast elkaar gebruiken?",
+                    "answer": "Ja. Veel teams houden eenvoudige scenario's met hoog volume in Make en geven de taken die oordeelsvermogen vragen aan Rerun-agents."
+                },
+                "5": {
+                    "question": "Moet ik een canvas leren om Rerun te gebruiken?",
+                    "answer": "Nee. Er is geen canvas. Je beschrijft de taak in gewone woorden, koppelt je apps, en de agent richt zichzelf in."
+                }
+            }
+        },
+        "n8n": {
+            "metaTitle": "Rerun vs n8n: AI-agents of workflows? (2026)",
+            "metaDescription": "Rerun vs n8n op inrichting, hosting en kosten: wanneer een n8n-workflow zinvol is, en wanneer een no-code AI-agent het betere alternatief is.",
+            "headline": "Rerun vs n8n",
+            "intro": "n8n is een tool voor workflowautomatisering voor technische teams, self-hosted of in hun cloud. Rerun geeft je AI-agents die op je eigen privémachine draaien, zonder nodes om te koppelen.",
+            "verdict": "Kies n8n als je engineers hebt die code-nodes, Git en hun eigen servers willen, en die de upgrades voor hun rekening nemen. Kies Rerun als je agents wilt die het werk doen zonder dat iemand workflows of infrastructuur onderhoudt. Rerun kost een vast bedrag van {price} per maand, inclusief de privémachine waarop je agents draaien.",
+            "chooseRerun": {
+                "1": "Niemand in het team wil een server en de upgrades beheren",
+                "2": "De mensen die de automatisering nodig hebben, schrijven geen expressies",
+                "3": "Je wilt agents die zich aanpassen in plaats van workflows die stuklopen op randgevallen",
+                "4": "Je wilt dat het hele team live ziet wat de agents deden"
+            },
+            "chooseThem": {
+                "1": "Je wilt alles gratis op je eigen infrastructuur draaien",
+                "2": "Je team wil JavaScript of Python in elke workflow",
+                "3": "Je vertrouwt op versiebeheer met Git voor automatiseringen"
+            },
+            "differences": {
+                "1": {
+                    "title": "Geen nodes, geen expressies",
+                    "desc": "n8n-workflows zijn grafen van nodes, vaak met JSON-expressies of code, ook als de AI Workflow Builder ze opzet. Een Rerun-agent krijgt de taak in gewone woorden, logt in op Gmail, Notion of Stripe, en bereikt {connectors}+ apps en elke MCP-server."
+                },
+                "2": {
+                    "title": "Gehost, afgeschermd, onderhouden",
+                    "desc": "n8n zelf hosten betekent patches, back-ups en uptime, en het Business-abonnement is alleen self-hosted, voor €667 per maand. n8n Cloud rekent in plaats daarvan per uitvoering. Elk Rerun-abonnement bevat een privémachine, je eigen afgeschermde computer in de cloud waar agents hun bestanden en databases bewaren, die voor je up-to-date wordt gehouden."
+                },
+                "3": {
+                    "title": "Goedkeuringen die niet op jou wachten",
+                    "desc": "n8n kan een agent pauzeren voordat een tool draait en wachten op Slack, Gmail, Teams of de eigen chat tot iemand antwoordt. Rerun stopt ook om het in de app te vragen, en met Autopilot aan antwoordt de Chief of Staff, de assistent die je agents aanstuurt, binnen jouw regels terwijl je weg bent, nooit voor uitgaven of verwijderen, en vat daarna het werk samen en de uren die het je bespaarde."
+                },
+                "4": {
+                    "title": "Uitvoeringen worden niet geteld",
+                    "desc": "n8n Cloud telt elke uitvoering van een workflow, 2.500 per maand op Starter en 10.000 op Pro. Een Rerun-agent kan om de paar minuten draaien of bij elke webhook, en het abonnement blijft {price} per maand."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de workflow die je het meest onderhoudt",
+                    "desc": "Beschrijf het resultaat in gewone woorden. De agent schrijft van daaruit zijn eigen plan."
+                },
+                "2": {
+                    "title": "Koppel je apps en je AI",
+                    "desc": "Eén keer inloggen per app, een token voor de apps die erom vragen, plus elke MCP-server of API. Gebruik onze modellen of je eigen sleutels."
+                },
+                "3": {
+                    "title": "Draai het en stop dan de workflow",
+                    "desc": "Plan het in of start het met een trigger. Als de resultaten een week standhouden, heb je een workflow minder om te onderhouden."
+                }
+            },
+            "theirPricing": "n8n Cloud rekent per uitvoering van een workflow, vanaf €20 per maand bij jaarlijkse betaling voor 2.500 uitvoeringen en één gedeeld project op Starter, of €50 voor 10.000 en drie projecten op Pro. Business, voor €667, is alleen self-hosted. De Community Edition is gratis om zelf te hosten, maar de server, upgrades en beveiliging komen voor jouw rekening. Rerun is één abonnement vanaf {price} per maand, privémachine inbegrepen, en runs worden nooit geteld.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor n8n?",
+                    "answer": "Ja, voor teams die het resultaat willen zonder workflows te onderhouden. n8n past bij engineers die graag grafen bouwen en die zelf hosten. Rerun-agents krijgen het doel in gewone woorden en draaien op een machine die voor je wordt onderhouden."
+                },
+                "2": {
+                    "question": "Kan ik Rerun zelf hosten zoals n8n?",
+                    "answer": "Elk abonnement geeft je al een afgeschermde privémachine. Dedicated of self-hosted infrastructuur is beschikbaar op Enterprise, neem contact met ons op via help@rerun.build."
+                },
+                "3": {
+                    "question": "Wat is het verschil tussen Rerun en de AI Agent-node van n8n?",
+                    "answer": "De n8n-node is één stap in een workflow die jij ontwerpt en host. Een Rerun-agent is de hele medewerker: hij plant de stappen, bewaart geheugen en bestanden, draait volgens zijn eigen planning en vraagt het je eerst bij alles wat riskant is."
+                },
+                "4": {
+                    "question": "Rekent Rerun per uitvoering?",
+                    "answer": "Nee. Rerun is een vast abonnement vanaf {price} per maand en telt nooit runs."
+                },
+                "5": {
+                    "question": "Wat gebeurt er als een agent een goedkeuring nodig heeft terwijl ik weg ben?",
+                    "answer": "Hij stopt en vraagt het, je krijgt een e-mail en je antwoordt in de app. Op betaalde abonnementen kun je ook Autopilot aanzetten: terwijl je weg bent, beantwoordt de Chief of Staff, de assistent die je agents aanstuurt, hun vragen en keurt routinematige acties goed binnen jouw regels. Geld uitgeven en verwijderen wachten altijd op jou, en elke beslissing wordt vastgelegd."
+                },
+                "6": {
+                    "question": "Moet ik code schrijven met Rerun?",
+                    "answer": "Nee. Je beschrijft de taak, koppelt je apps en de agent richt zichzelf in. Developers kunnen nog steeds elke MCP-server of API aansluiten."
+                }
+            }
+        },
+        "lindy": {
+            "metaTitle": "Rerun vs Lindy: vaste prijs, je eigen AI (2026)",
+            "metaDescription": "Rerun vs Lindy op prijs, credits en modellen. Lindy rekent per gebruiker en per taak in credits; Rerun is één vast abonnement op je ChatGPT of Claude.",
+            "headline": "Rerun vs Lindy",
+            "intro": "Lindy is een AI-assistent die je team bereikt vanuit Slack en de eigen apps, gefactureerd per actieve gebruiker en in credits. Rerun geeft je team agents die op je eigen AI-abonnement draaien, op een privémachine, voor één vaste prijs.",
+            "verdict": "Kies Lindy als je team in Slack leeft en één assistent wil die iedereen kan @mentionen, met 1.500+ integraties, ingebouwde vergadernotities en HIPAA met een getekende BAA op Enterprise. Kies Rerun als je agents wilt waarvan de kosten niet oplopen met elke taak of elke persoon: één abonnement vanaf {price} per maand dekt onbeperkt agents en je hele team zonder extra kosten, en de AI draait op het ChatGPT- of Claude-abonnement waar je al voor betaalt.",
+            "chooseRerun": {
+                "1": "Je wilt niet dat elke taak een credittegoed opmaakt",
+                "2": "Je betaalt al voor ChatGPT of Claude en wilt dat je agents dat gebruiken",
+                "3": "Je wilt beginnen met {templates}+ kant-en-klare agents, of de jouwe door een expert laten bouwen",
+                "4": "Een team van drie zou geen drie abonnementen moeten kosten"
+            },
+            "chooseThem": {
+                "1": "Je team werkt in Slack en wil één gedeelde assistent kunnen @mentionen",
+                "2": "Je hebt HIPAA met een getekende BAA nodig",
+                "3": "Je wilt ingebouwde opname en notities van vergaderingen"
+            },
+            "differences": {
+                "1": {
+                    "title": "Een vast abonnement, geen creditmeter",
+                    "desc": "Bij Lindy kost een credit $0,01 en verbruikt elke taak ze, van 2 voor een alledaagse vraag tot 2.500 voor een groot bouwwerk, en als ze op zijn pauzeert Lindy acties die credits gebruiken tot de volgende periode. Rerun kost {price} per maand voor onbeperkt agents en telt nooit runs."
+                },
+                "2": {
+                    "title": "De AI waar je al voor betaalt",
+                    "desc": "Bij Lindy kies je het model, maar elk model wordt in eigen credits gefactureerd, zonder gedocumenteerde manier om je eigen sleutel te gebruiken. Bij Rerun kan elke agent inloggen met je ChatGPT- of Claude-abonnement, je Anthropic-, OpenAI-, Google- of OpenRouter-sleutel gebruiken, of het Rerun-model draaien dat in het abonnement zit, en je kunt per agent wisselen."
+                },
+                "3": {
+                    "title": "Agents die getraind binnenkomen",
+                    "desc": "Begin met {templates}+ kant-en-klare agents, gebouwd door de community en door experts, of laat een expert de jouwe bouwen en aan je overdragen. Elke agent blijft leren van je correcties, en ze lezen allemaal één bedrijfsbrein: je aanbod, je prijzen, je toon."
+                },
+                "4": {
+                    "title": "Je team zit in de prijs",
+                    "desc": "Lindy factureert elke actieve gebruiker in de workspace, vanaf $49,99 per maand per persoon, dus een team van drie begint rond $150. Bij Rerun zijn gebruikers gratis en onbeperkt, dus de collega die de e-mail van een agent goedkeurt, heeft geen eigen abonnement nodig."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de taak die Lindy het vaakst doet",
+                    "desc": "Beschrijf die in gewone woorden, of installeer de kant-en-klare agent die het al doet."
+                },
+                "2": {
+                    "title": "Koppel je apps en je AI",
+                    "desc": "Eén keer inloggen per app, een token voor de apps die erom vragen. Log in met je ChatGPT- of Claude-abonnement, of gebruik je eigen sleutel."
+                },
+                "3": {
+                    "title": "Draai ze een week naast elkaar",
+                    "desc": "Zet de agent op dezelfde planning of trigger, vergelijk de resultaten en bouw Lindy daarna af."
+                }
+            },
+            "theirPricing": "Lindy rekent per actieve gebruiker: het gratis abonnement geeft $50 aan credits die na 7 dagen verlopen, en Team begint bij $49,99 per maand per actieve gebruiker voor elk 5.000 credits, gedeeld in de workspace, met grotere creditniveaus daarboven. Een credit kost $0,01, elke taak verbruikt ze, en bij nul pauzeert Lindy acties die credits gebruiken tot de volgende periode; een admin kan bijkopen voor $10 per 1.000 credits. Rerun is één abonnement vanaf {price} per maand voor onbeperkt agents die je hele team gebruikt, gebruikers inbegrepen, en telt nooit runs.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Lindy?",
+                    "answer": "Ja. Beide geven je AI-agents die in al je tools werken. Rerun rekent één vast abonnement in plaats van een licentie plus credits voor elke actieve gebruiker, en draait je agents op het ChatGPT- of Claude-abonnement waar je al voor betaalt, je eigen sleutel of het inbegrepen tegoed."
+                },
+                "2": {
+                    "question": "Gebruikt Rerun credits zoals Lindy?",
+                    "answer": "Rerun telt nooit runs of taken. Het abonnement bevat een klein tegoed voor de modellen die Rerun host, en agents op je eigen ChatGPT- of Claude-abonnement of API-sleutel kosten aan de kant van Rerun niets extra."
+                },
+                "3": {
+                    "question": "Kan ik mijn ChatGPT- of Claude-abonnement gebruiken met Rerun?",
+                    "answer": "Ja. Log een agent in op je Claude- of ChatGPT-abonnement en hij draait erop, binnen de gebruikslimieten van dat abonnement. Of gebruik een Anthropic-, OpenAI-, Google- of OpenRouter-sleutel. Lindy documenteert niets vergelijkbaars."
+                },
+                "4": {
+                    "question": "Wat gebeurt er als een agent een goedkeuring nodig heeft terwijl ik weg ben?",
+                    "answer": "Hij stopt en vraagt het, je krijgt een e-mail en je antwoordt in de app. Op betaalde abonnementen kun je ook Autopilot aanzetten: terwijl je weg bent, beantwoordt de Chief of Staff, de assistent die je agents aanstuurt, hun vragen en keurt routinematige acties goed binnen jouw regels. Geld uitgeven en verwijderen wachten altijd op jou, en elke beslissing wordt vastgelegd."
+                },
+                "5": {
+                    "question": "Werkt Rerun in Slack zoals Lindy?",
+                    "answer": "Rerun-agents lezen en posten in Slack via een Slack-app die je één keer aanmaakt, maar je briefet ze en beantwoordt hun vragen in de Rerun-app. Wil je team de hele dag één assistent @mentionen in Slack, dan is Lindy daarvoor gebouwd."
+                },
+                "6": {
+                    "question": "Is er een gratis proefperiode?",
+                    "answer": "Rerun heeft een gratis proefperiode van 5 dagen, met kaart en vandaag $0 afgeschreven, daarna één abonnement vanaf {price} per maand. Het gratis abonnement van Lindy geeft $50 aan credits die na 7 dagen verlopen."
+                }
+            }
+        },
+        "twin": {
+            "metaTitle": "Rerun vs Twin: wat elk vast abonnement echt biedt (2026)",
+            "metaDescription": "Rerun vs Twin (twin.so): allebei met een vaste prijs. Vergelijk het instapabonnement, de browseragent van $149, team of klanten, en het model.",
+            "headline": "Rerun vs Twin",
+            "intro": "Twin bouwt een agent vanuit een chat en laat hem draaien op een vast abonnement, zonder credits. Rerun doet dat ook, en geeft elke agent een privémachine, je hele team en het model van je keuze.",
+            "verdict": "Twin heeft de credits afgeschaft, dus de vraag is niet meer wat een run kost, maar wat het abonnement bevat. Twin kost $29 per maand voor agents, planningen en koppelingen met apps, en $149 voor de browseragent, de leadprospectie en het diepgaande onderzoek. Rerun kost {price} per maand, met vanaf het eerste abonnement een privémachine, een browser en een desktop die de agent bedient als een mens, betaalde data waarvoor hij eerst toestemming vraagt, en je hele team uitgenodigd zonder extra kosten. Kies Twin als je alleen werkt, klanten bedient en de browseragent wilt; het Store-abonnement stemt één agent per klant af.",
+            "chooseRerun": {
+                "1": "Je teamgenoten moeten de agents gebruiken, niet alleen je klanten",
+                "2": "Je wilt het model kiezen, of draaien op het ChatGPT- of Claude-abonnement waar je al voor betaalt",
+                "3": "Je wilt een browser en een echte computer in het instapabonnement, niet pas bij $149",
+                "4": "Je installeert liever een van de {templates}+ kant-en-klare agents dan een lege te briefen"
+            },
+            "chooseThem": {
+                "1": "Het meeste werk is klikken door websites zonder API",
+                "2": "Je hebt een bureau en wilt per klant één afgestemde agent, met een eigen dashboard",
+                "3": "Je wilt beginnen zonder een kaart in te voeren"
+            },
+            "differences": {
+                "1": {
+                    "title": "Een machine, niet alleen een browser",
+                    "desc": "De browseragent van Twin werkt in elke website, in het abonnement van $149. Op Rerun heeft elke agent vanaf {price} per maand een privémachine: een shell, bestanden, twee databases, een browser en een desktop die hij bedient als een mens, voor de apps zonder API."
+                },
+                "2": {
+                    "title": "Jij kiest het model",
+                    "desc": "Twin stuurt elke taak naar het model dat het zelf kiest, en geen enkel abonnement laat je eigen sleutel of AI-abonnement toe. Op Rerun kies je per agent: het Rerun-model dat in het abonnement zit, je ChatGPT- of Claude-abonnement, of een sleutel van Anthropic, OpenAI, Google of OpenRouter, en je kunt wisselen wanneer je wilt."
+                },
+                "3": {
+                    "title": "Je team, niet alleen je klanten",
+                    "desc": "Twin nodigt tot 5 klanten uit, elk met een dashboard, en zegt dat alleen jij het hoeft te gebruiken. Op Rerun zijn gebruikers gratis en onbeperkt: je teamgenoten delen hetzelfde board, elk van hen kan een agent antwoorden die stopt om iets te vragen, en met Autopilot aan antwoordt de Chief of Staff binnen jouw regels als er niemand is."
+                },
+                "4": {
+                    "title": "Leaddata met een prijs die jij goedkeurt",
+                    "desc": "De leadprospectie, verrijking en het in kaart brengen van lokale bedrijven bij Twin zitten in het abonnement van $149. Op Rerun zitten geverifieerde e-mailadressen, telefoonnummers, vermeldingen op Google Maps en zoekposities in het product: de agent berekent de prijs van de batch, toont je de kosten regel voor regel, en de opzoeking start pas als jij die goedkeurt."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de agent die je het vaakst gebruikt",
+                    "desc": "Beschrijf zijn taak in gewone woorden, of installeer de kant-en-klare agent die het al doet."
+                },
+                "2": {
+                    "title": "Koppel dezelfde apps, kies het model",
+                    "desc": "Eén keer inloggen voor Gmail, Sheets of Notion. Kies daarna het model: het onze, je eigen sleutel, of het ChatGPT- of Claude-abonnement waar je al voor betaalt."
+                },
+                "3": {
+                    "title": "Nodig de mensen uit die buiten de boot vielen",
+                    "desc": "Je teamgenoten komen zonder extra kosten op hetzelfde board, volgen de runs en antwoorden de agents als die iets vragen."
+                }
+            },
+            "theirPricing": "Twin heeft een vaste prijs zonder credits: Plus voor $29 per maand met onbeperkt agents, geplande runs, webhooks en koppelingen met apps, Pro voor $149 met de browseragent, leadprospectie, diepgaand onderzoek, het genereren van afbeeldingen en video en vastgoeddata, en Store vanaf $399 voor één agent per klant afgestemd. Met Plus en Pro nodig je tot 5 klanten uit, elk met een dashboard, en elk abonnement heeft een gratis proefperiode van 7 dagen zonder kaart. Let op: de eigen documentatie van Twin beschrijft nog het oude creditsysteem. Rerun is één abonnement vanaf {price} per maand voor onbeperkt agents, een privémachine, modeltegoed en onbeperkt gebruikers, met een gratis proefperiode van 5 dagen.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Twin?",
+                    "answer": "Ja, en de twee liggen dichter bij elkaar dan vroeger: allebei bouwen ze agents vanuit een gewone beschrijving, laten ze die draaien volgens een planning of bij een gebeurtenis, en rekenen ze een vaste prijs zonder credits. Rerun voegt daar een privémachine in het instapabonnement aan toe, je eigen keuze van model, onbeperkt gratis gebruikers en {templates}+ kant-en-klare agents."
+                },
+                "2": {
+                    "question": "Rekent Twin nog in credits?",
+                    "answer": "Niet op de prijspagina, waar nu “Unlimited Plans. No Credits.” staat. De documentatie beschrijft nog de oude creditniveaus, dus ga uit van de abonnementen: $29, $149 en vanaf $399 per maand."
+                },
+                "3": {
+                    "question": "Kan ik op Rerun het model kiezen?",
+                    "answer": "Ja, per agent en zelfs per geplande taak: het Rerun-model dat in het abonnement zit, of Claude, GPT, Gemini en meer op je eigen abonnement of sleutel. Twin kiest het model voor je."
+                },
+                "4": {
+                    "question": "Kunnen Rerun-agents een browser gebruiken?",
+                    "answer": "Ja, vanaf het eerste abonnement. Agents bedienen een browser op hun eigen machine, en kunnen een volledige desktop overnemen voor apps zonder API, naast de {connectors}+ apps die ze via hun API's bereiken. De browseragent van Twin is speciaal gebouwd voor veel klikwerk op veel websites, in het abonnement van $149."
+                },
+                "5": {
+                    "question": "Kunnen mijn teamgenoten Rerun gebruiken?",
+                    "answer": "Ja, en gebruikers zijn gratis en onbeperkt. Iedereen ziet de agents aan het werk en kan een agent antwoorden die stopt om iets te vragen. De uitnodigingen van Twin zijn voor klanten met een eigen dashboard, niet voor teamgenoten."
+                }
+            }
+        },
+        "dust": {
+            "metaTitle": "Rerun vs Dust: één prijs, elke app, gratis gebruikers (2026)",
+            "metaDescription": "Rerun vs Dust: gebruikers, credits, koppelingen. Dust rekent per gebruiker en meet automatisering; Rerun is één vast abonnement met alle apps.",
+            "headline": "Rerun vs Dust",
+            "intro": "Dust geeft elke persoon agents die de documenten van je bedrijf kennen, met een prijs per gebruiker en in credits. Rerun geeft je team agents die het werk zelf uitvoeren, op een privémachine, voor één vaste prijs.",
+            "verdict": "Kies Dust als de taak is om te antwoorden vanuit bedrijfskennis in Notion, Drive en Slack, voor een groot team dat SSO, SOC 2 Type II en hosting in de EU of de VS nodig heeft. Kies Rerun als agents zelf de operatie moeten draaien, volgens een planning of via een webhook, in {connectors}+ apps, met elke run zichtbaar voor een team waarvan de gebruikers gratis zijn, voor {price} per maand in plaats van een gebruikerslicentie en een creditbudget per persoon.",
+            "chooseRerun": {
+                "1": "Agents moeten volgens een planning handelen, en het hele team moet de runs zien",
+                "2": "Je hebt meer dan 3 koppelingen nodig zonder enterprisecontract",
+                "3": "Geautomatiseerde runs mogen niet per credit worden gemeten",
+                "4": "Je wilt niet betalen voor de collega die maar twee keer per week een agent antwoordt"
+            },
+            "chooseThem": {
+                "1": "De hoofdtaak is zoeken en antwoorden in de documenten van je bedrijf",
+                "2": "Je hebt vandaag dataresidentie in de EU, SSO en SOC 2 Type II nodig",
+                "3": "Je rolt één assistent uit over een heel bedrijf"
+            },
+            "differences": {
+                "1": {
+                    "title": "Automatisering wordt niet gemeten",
+                    "desc": "Dust factureert gebruik dat niemand intypt, zoals een API-call of een triggerrun, tegen $0,01 per credit, en een webhooktrigger gaat hooguit 42 keer per dag af. Op Rerun kosten geplande runs en webhookruns niets extra: het abonnement is {price} per maand, runs worden nooit geteld en een planning kan elke minuut afgaan."
+                },
+                "2": {
+                    "title": "Elke app in elk abonnement",
+                    "desc": "Het self-service-abonnement van Dust koppelt tot 3 databronnen en 5 externe MCP-servers. Elk Rerun-abonnement bereikt {connectors}+ apps, met één keer inloggen voor Gmail, Drive, Notion of Stripe en een token voor de rest, plus elke MCP-server."
+                },
+                "3": {
+                    "title": "Runs die het hele team ziet",
+                    "desc": "Op Dust geldt “triggers belong to the member who created them” en komt de run in de geschiedenis van die persoon, tenzij die het gesprek in een Pod opbergt. Op Rerun staat elke routine van elke agent in één lijst Routines die de workspace deelt, met de volgende run, en elke teamgenoot kan een agent antwoorden die stopt om iets te vragen."
+                },
+                "4": {
+                    "title": "Gebruikers zijn gratis, en de kennis wordt gedeeld",
+                    "desc": "Dust rekent voor elke persoon die het gebruikt, elk met een eigen creditbudget dat niet doorschuift. Op Rerun zijn gebruikers gratis en onbeperkt, en leest elke agent hetzelfde bedrijfsbrein, met je aanbod, je prijzen, je markt en je toon, naast zijn eigen geheugen en bestanden."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Kies de agent die je team het vaakst start",
+                    "desc": "Beschrijf zijn taak in gewone woorden, of installeer een kant-en-klare agent die het al doet."
+                },
+                "2": {
+                    "title": "Koppel dezelfde bronnen",
+                    "desc": "Notion, Drive, Gmail en {connectors}+ andere apps, zonder limiet op koppelingen en zonder creditmeter erbovenop."
+                },
+                "3": {
+                    "title": "Zet het op een planning en nodig iedereen uit",
+                    "desc": "Stel een planning of een webhook in, en nodig zonder extra kosten het hele team uit om de runs te volgen en de agent te antwoorden."
+                }
+            },
+            "theirPricing": "Dust rekent per gebruiker: Pro kost €24 per maand bij jaarlijkse betaling of €30 maandelijks met 8.000 credits, Max €120 of €150 met 40.000, exclusief btw, en een gratis gebruiker krijgt eenmalig 500 credits. Credits schuiven niet door, geautomatiseerd gebruik wordt gefactureerd tegen $0,01 per credit, en het self-service-abonnement koppelt tot 3 databronnen en 5 externe MCP-servers. Rerun is één abonnement vanaf {price} per maand voor onbeperkt agents, met onbeperkt gebruikers en zonder limiet op koppelingen.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Dust?",
+                    "answer": "Voor teams die willen dat agents zelf werk uitvoeren, ja. Dust is het sterkst in antwoorden vanuit bedrijfskennis in gesprekken. Rerun-agents draaien volgens een planning of via een webhook, in {connectors}+ apps, op een privémachine, voor één vaste prijs."
+                },
+                "2": {
+                    "question": "Rekent Rerun per gebruiker, zoals Dust?",
+                    "answer": "Nee. Gebruikers zijn gratis en onbeperkt in een betaald Rerun-abonnement, en ze hebben geen creditbudget om in de gaten te houden. Je betaalt voor agents en modeltegoed, en runs worden nooit geteld."
+                },
+                "3": {
+                    "question": "Kan Rerun net als Dust in onze bedrijfsdocumenten zoeken?",
+                    "answer": "Agents lezen Notion, Google Drive, Gmail en andere apps via hun koppelingen, en de workspace houdt een bedrijfsbrein bij dat elke agent leest, met de pagina's over je bedrijf die jij hebt goedgekeurd. Voor bedrijfsbreed zoeken in elk document, met rechten, is Dust speciaal gebouwd."
+                },
+                "4": {
+                    "question": "Hoe vaak kan een Rerun-agent draaien?",
+                    "answer": "Zo vaak als het werk vraagt: een planning kan elke minuut afgaan, en webhooks hebben geen limiet. De webhooktriggers van Dust draaien standaard hooguit 42 keer per 24 uur."
+                },
+                "5": {
+                    "question": "Is er een gratis proefperiode?",
+                    "answer": "Rerun heeft een gratis proefperiode van 5 dagen, met kaart en vandaag $0 in rekening gebracht, daarna één abonnement vanaf {price} per maand."
+                }
+            }
+        },
+        "squad": {
+            "metaTitle": "Rerun vs Squad: één abonnement, AI inbegrepen (2026)",
+            "metaDescription": "Rerun vs Squad (squad.so): prijs en modellen. Squad kost $99 per maand bovenop je eigen AI-abonnement; Rerun kost minder en bevat modeltegoed.",
+            "headline": "Rerun vs Squad",
+            "intro": "Squad verhuurt je AI-teamgenoten en vraagt je de AI zelf mee te brengen. Rerun is de hele workspace waarin ze leven, modeltegoed inbegrepen: een bibliotheek met agents klaar om te installeren, {connectors}+ apps en een board waarop je het werk ziet gebeuren.",
+            "verdict": "Squad en Rerun lijken op elkaar: agents op een cloudcomputer, met goedkeuringen en runlogs. Het verschil zit in de rekening en wat eromheen zit. Squad kost $99 per maand bovenop een AI-abonnement dat het aanbeveelt voor $100 tot $200, dus de echte ondergrens ligt rond $200. Rerun kost {price} per maand met modeltegoed inbegrepen, {templates}+ kant-en-klare agents, {connectors}+ apps en experts die agents voor je bouwen. Kies Squad als je meerdere AI-accounts met fallbacks wilt stapelen, of elke teamgenoot een eigen e-mailinbox wilt geven.",
+            "chooseRerun": {
+                "1": "Je wilt geen AI-abonnement van $100 kopen voordat de eerste agent draait",
+                "2": "Je installeert liever een van de {templates}+ kant-en-klare agents dan een lege te briefen",
+                "3": "Je hebt meer dan 70 integraties nodig",
+                "4": "Je wilt dat een expert je agent bouwt en klaar voor gebruik aan je overdraagt"
+            },
+            "chooseThem": {
+                "1": "Je wilt meerdere AI-accounts stapelen en overschakelen als er een zijn limiet bereikt",
+                "2": "Je wilt dat elke teamgenoot een eigen e-mailadres en inbox heeft",
+                "3": "Je wilt dat een AI-Chief of Staff samen met jou je bezetting ontwerpt"
+            },
+            "differences": {
+                "1": {
+                    "title": "Eén rekening in plaats van twee",
+                    "desc": "Squad rekent $99 per maand voor het platform, en het werk draait op een AI-abonnement dat je meebrengt, waarvoor het $100 tot $200 aanbeveelt. Rerun kost {price} per maand met modeltegoed inbegrepen, en je eigen abonnement meebrengen blijft een keuze, geen voorwaarde."
+                },
+                "2": {
+                    "title": "Agents die getraind aankomen",
+                    "desc": "Rerun opent met {templates}+ kant-en-klare agents, gebouwd door de community en de experts: installeer er een, wijs hem je tools aan, en pas de delen aan die van jou zijn. Hij bewaart zijn bestanden, databases en jouw correcties op zijn machine, en leest een bedrijfsbrein dat de hele workspace deelt."
+                },
+                "3": {
+                    "title": "Meer van je tools, vanuit de browser",
+                    "desc": "Squad koppelt 70+ tools. Rerun bereikt {connectors}+ apps, met één keer inloggen voor Gmail, Notion, Stripe of Linear en een token voor de rest, plus elke MCP-server, en laat elke agent draaien op het model dat jij kiest: het Rerun-model dat in het abonnement zit, je Claude- of ChatGPT-abonnement, of je eigen sleutel."
+                },
+                "4": {
+                    "title": "Je team op hetzelfde board",
+                    "desc": "Nodig je team uit zonder extra kosten, verdeel agents per Box, en iedereen volgt hetzelfde live board. Als een agent stopt om iets te vragen voor een belangrijke stap, kan elke teamgenoot antwoorden, en met Autopilot aan antwoordt de Chief of Staff binnen jouw regels als er niemand is."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Begin met een agent, niet met een leeg blad",
+                    "desc": "Installeer een kant-en-klare agent uit de bibliotheek, of beschrijf de taak in gewone woorden en laat hem zijn eigen instructies en skills schrijven."
+                },
+                "2": {
+                    "title": "Koppel dezelfde apps, kies het model",
+                    "desc": "Eén keer inloggen voor Gmail, Stripe of Notion. Draai op Rerun-tegoed, je eigen API-sleutel, of het ChatGPT- of Claude-abonnement dat je al bij Squad gebruikte."
+                },
+                "3": {
+                    "title": "Volg het op het board en zeg dan op",
+                    "desc": "Hij werkt op zijn machine, volgens een planning of op een trigger, en elke run licht op op het board dat je team volgt. Zeg Squad op zodra een week aan runs goed oogt."
+                }
+            },
+            "theirPricing": "Squad kost $99 per maand voor onbeperkt AI-teamgenoten, één eigen cloudcomputer voor de hele squad en 70+ integraties, met een e-mailinbox per teamgenoot voor $10 per maand elk. Het werk draait op een AI-abonnement dat je meebrengt, waarvoor Squad $100 tot $200 per maand aanbeveelt, dus de echte ondergrens ligt rond $200. Squad biedt een geld-terug-garantie van 7 dagen in plaats van een gratis proefperiode. Rerun is één abonnement vanaf {price} per maand met een privémachine, modeltegoed, onbeperkt gebruikers en {templates}+ kant-en-klare agents, en een gratis proefperiode van 5 dagen.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Squad?",
+                    "answer": "Ja, en het biedt meer rond de agents: een bibliotheek met {templates}+ kant-en-klare agents, experts die er een voor je bouwen, {connectors}+ apps en een live board. Het begint bij {price} per maand met modeltegoed inbegrepen, dus je hoeft niets anders te kopen voordat een agent aan de slag kan."
+                },
+                "2": {
+                    "question": "Wat kost Squad echt?",
+                    "answer": "Squad kost $99 per maand, en het werk draait op een AI-abonnement dat je meebrengt. Squad raadt ChatGPT aan voor $100 tot $200 per maand, dus de echte ondergrens ligt rond $200, plus $10 per maand voor elke inbox van een teamgenoot."
+                },
+                "3": {
+                    "question": "Wat krijg ik dat Squad niet verkoopt?",
+                    "answer": "Een bibliotheek met {templates}+ agents die je installeert in plaats van te briefen, een netwerk van experts die de agent voor je bouwen en overdragen, {connectors}+ apps plus elke MCP-server, en geverifieerde leaddata, telefoonnummers, vermeldingen op Google Maps en zoekposities waarvoor de agent eerst toestemming vraagt voordat hij geld uitgeeft."
+                },
+                "4": {
+                    "question": "Kan ik mijn eigen ChatGPT- of Claude-abonnement gebruiken in Rerun?",
+                    "answer": "Ja, en het is optioneel. Elk abonnement komt met modeltegoed, dus agents draaien vanaf dag één. Betaal je al voor Claude of ChatGPT, dan kun je een agent daar in plaats daarvan mee laten inloggen, of je eigen API-sleutel gebruiken, en elke agent kan op een ander model draaien."
+                },
+                "5": {
+                    "question": "Geeft Rerun agents een computer, zoals Squad?",
+                    "answer": "Ja. Je workspace krijgt bij het abonnement een eigen, geïsoleerde computer in de cloud, waar agents bestanden, databases en geheugen tussen runs bewaren, en meerdere agents kunnen die delen om aan hetzelfde project te werken. Squad geeft ook elke squad één cloudcomputer, met een apart browserprofiel per teamgenoot."
+                },
+                "6": {
+                    "question": "Is er een gratis proefperiode?",
+                    "answer": "Rerun heeft een gratis proefperiode van 5 dagen, met kaart en vandaag $0 in rekening gebracht. Squad laat je de eerste maand betalen en biedt in plaats daarvan een geld-terug-garantie van 7 dagen."
+                }
+            }
+        }
+    },
+    "howItWorks": {
+        "step": "Stap {number}",
+        "steps": {
+            "job": {
+                "title": "Geef je Coworker een taak",
+                "desc": "Beschrijf de taak in je eigen woorden. Hij richt zichzelf in."
+            },
+            "stack": {
+                "title": "Koppel je tools en je AI",
+                "desc": "Gmail, Slack, Notion, elk met één klik. Draait op Claude, ChatGPT of je eigen abonnement."
+            },
+            "work": {
+                "title": "Hij doet het werk voor je",
+                "desc": "Hij draait volgens een planning of op een trigger. Je wordt wakker en het werk is af."
+            }
+        },
+        "job": {
+            "chaseInvoices": {
+                "title": "Facturen najagen",
+                "meta": "Elke maandag"
+            },
+            "replyToLeads": {
+                "title": "Leads beantwoorden",
+                "meta": "Bij elke nieuwe e-mail"
+            },
+            "findLeads": {
+                "title": "20 nieuwe leads vinden",
+                "meta": "Dagelijks, 8:00"
+            }
+        },
+        "work": {
+            "title": "Vanochtend",
+            "running": "Bezig",
+            "runs": {
+                "sortInbox": "Inbox sorteren",
+                "chaseInvoices": "2 facturen najagen",
+                "weeklyReport": "Weekrapport schrijven"
+            }
+        }
+    }
+}

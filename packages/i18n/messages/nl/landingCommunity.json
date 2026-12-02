@@ -1,0 +1,510 @@
+{
+    "metadata": {
+        "layout": {
+            "title": "Experts",
+            "description": "Ontdek betrouwbare bouwers en studio's die je AI-agents op Rerun ontwerpen, opleveren en laten draaien."
+        },
+        "directory": {
+            "title": "Huur de beste AI-experts in",
+            "description": "Werk met gescreende bouwers, freelancers en studio's die AI-agents ontwerpen en laten draaien die echt leveren. Vind Rerun-experts op skill en locatie."
+        },
+        "program": {
+            "title": "Word Rerun-expert",
+            "description": "Doe mee aan het Rerun Expert Program: kom in de gids, bouw klantagents in een gratis sandbox, houd 95% van je templateverkoop en verdien 20% terugkerend."
+        }
+    },
+    "jsonLd": {
+        "home": "Home",
+        "experts": "Experts"
+    },
+    "directory": {
+        "eyebrow": "{count, plural, one {# gescreende expert} other {# gescreende experts}}",
+        "title": "Vind je AI-expert",
+        "description": "Gescreende bouwers en studio's die je meest complexe systemen opzetten, met Coworkers gekoppeld aan elke tool en elk proces waar je bedrijf op draait.",
+        "joinAside": "Sluit je aan bij de experts die al op Rerun staan",
+        "becomeExpert": "Word expert",
+        "featured": {
+            "label": "Uitgelicht",
+            "title": "De experts die je eerst belt.",
+            "carousel": "uitgelichte experts"
+        },
+        "grid": {
+            "allLabel": "Alle experts",
+            "resultsLabel": "Resultaten",
+            "title": "{count, plural, one {# gescreende bouwer.} other {# gescreende bouwers en studio's.}}",
+            "clear": "Filters wissen",
+            "empty": "Geen experts die bij deze filters passen."
+        }
+    },
+    "filters": {
+        "facets": {
+            "type": {
+                "label": "Type",
+                "search": "Types zoeken"
+            },
+            "availability": {
+                "label": "Beschikbaarheid",
+                "search": "Beschikbaarheid zoeken"
+            },
+            "budget": {
+                "label": "Budget",
+                "search": "Budgetten zoeken"
+            },
+            "skill": {
+                "label": "Skill",
+                "search": "Skills zoeken"
+            },
+            "language": {
+                "label": "Taal",
+                "search": "Talen zoeken"
+            }
+        },
+        "types": {
+            "studio": "Studio",
+            "freelancer": "Freelancer",
+            "expert": "Expert"
+        },
+        "availabilities": {
+            "available": "Beschikbaar",
+            "soon": "Binnenkort beschikbaar",
+            "unavailable": "Niet beschikbaar"
+        },
+        "segment": "{label}: {value}",
+        "any": "alle",
+        "clear": "Wissen",
+        "noResults": "Geen resultaten",
+        "skills": {
+            "agent-design": "Agentontwerp",
+            "workflow-automation": "Workflowautomatisering",
+            "rag-knowledge-bases": "RAG & kennisbanken",
+            "integrations-apis": "Integraties & API's",
+            "mcp-servers": "MCP-servers",
+            "prompt-engineering": "Prompt engineering",
+            "data-pipelines": "Datapipelines",
+            "chatbots-support": "Chatbots & support",
+            "voice-agents": "Spraakagents",
+            "lead-gen-outreach": "Leadgeneratie & outreach",
+            "crm-automation": "CRM-automatisering",
+            "web-scraping": "Web scraping",
+            "e-commerce-automation": "E-commerce-automatisering",
+            "analytics-reporting": "Analyse & rapportage",
+            "fine-tuning": "Fine-tuning",
+            "no-code-automation": "No-code-automatisering"
+        }
+    },
+    "card": {
+        "hire": "Inhuren"
+    },
+    "hire": {
+        "title": "Werk met {name}",
+        "description": "Vertel over je project. Ze antwoorden direct per e-mail.",
+        "fields": {
+            "name": "Je naam",
+            "namePlaceholder": "Ada Lovelace",
+            "email": "E-mail",
+            "emailPlaceholder": "jij@bedrijf.nl",
+            "website": "Website van je bedrijf",
+            "message": "Bericht",
+            "messagePlaceholder": "Wat bouw je, en waarmee heb je hulp nodig?"
+        },
+        "submit": "Verzoek versturen",
+        "sending": "Versturen...",
+        "sent": {
+            "title": "Verzoek verstuurd",
+            "description": "{name} neemt per e-mail contact met je op. Meestal binnen 24 uur.",
+            "close": "Sluiten"
+        },
+        "validation": {
+            "nameRequired": "Naam is verplicht",
+            "emailRequired": "E-mail is verplicht",
+            "emailInvalid": "Ongeldig e-mailadres",
+            "urlProtocol": "Moet beginnen met http:// of https://",
+            "messageTooShort": "Vertel de expert iets meer over je project",
+            "messageTooLong": "Bericht is te lang"
+        },
+        "errors": {
+            "unavailable": "Deze expert is niet meer beschikbaar.",
+            "invalid": "Controleer het formulier en probeer het opnieuw.",
+            "failed": "Er ging iets mis. Probeer het opnieuw."
+        }
+    },
+    "program": {
+        "hero": {
+            "eyebrow": "Expertprogramma",
+            "title": "Doe mee aan het <mark></mark>Rerun Expert Program",
+            "promises": {
+                "listed": "Kom in de expertgids en word gekoppeld aan klanten",
+                "workspace": "Krijg een gratis workspace om alles te bouwen wat je wilt",
+                "templates": "Bouw of importeer Coworkers, verkoop ze als templates en houd 95% van elke verkoop",
+                "revenue": "Verdien 20% terugkerend op elk klantabonnement dat je binnenbrengt"
+            },
+            "findExpert": "Vind een expert",
+            "joined": "Sluit je aan bij de experts die al op Rerun staan"
+        },
+        "showcase": {
+            "label": "De gids",
+            "title": "Hoor bij het beste talent.",
+            "lede": "De mensen die al op Rerun staan, en het profiel dat klanten zien voordat ze contact opnemen.",
+            "carousel": "Rerun-experts",
+            "browseAll": "Alle experts bekijken"
+        },
+        "cta": {
+            "label": "Expertprogramma",
+            "title": "Word Rerun-expert",
+            "subtitle": "Eén keer aanmelden. We bekijken elke aanmelding met de hand en mailen je de volgende stap."
+        },
+        "valueProps": {
+            "badge": "Waarom Rerun",
+            "title": "Waarom freelancers en studio's op Rerun bouwen.",
+            "subtitle": "Jij levert de Coworker op, de klant houdt hem draaiende. Geen infrastructuur om te huren, geen overdrachtsdocument dat niemand leest.",
+            "cells": {
+                "ship": {
+                    "title": "Oplevering in dagen, niet maanden",
+                    "desc": "Begin met kant-en-klare Coworkers en {connectorCount}+ apps, elk met één klik. Niets in te richten voor je eerste demo."
+                },
+                "harness": {
+                    "title": "Bouw het harnas, niet alleen de prompt",
+                    "desc": "Kies precies wat de Coworker kan: bestanden, shell, web, geheugen, een eigen database, skills. Elke mogelijkheid is een schakelaar."
+                },
+                "board": {
+                    "title": "Lever een live bord, geen chatlog",
+                    "desc": "Runs, kosten, succesratio en wat een mens nodig heeft, live op het bord. Je klant ziet het werk gebeuren zonder jou om een update te vragen."
+                },
+                "handoff": {
+                    "title": "Overdragen zonder handje vasthouden",
+                    "desc": "Voor alles wat gevoelig is, stopt de Coworker en vraagt het je klant. Die keurt goed vanuit de app of Slack, zodat jij niet voor altijd in de loop zit."
+                },
+                "running": {
+                    "title": "Hij blijft draaien als jij weg bent",
+                    "desc": "Coworkers draaien 24/7 op de eigen machine van de klant, op een schema of een trigger. Geen babysitten, geen noodtelefoontje om 2 uur 's nachts."
+                },
+                "improving": {
+                    "title": "De Coworker die je verkocht wordt steeds beter",
+                    "desc": "Hij schrijft op wat hij over de klant leert, zodat het werk dat je leverde vanzelf scherper wordt in plaats van slecht te verouderen."
+                }
+            }
+        },
+        "benefits": {
+            "badge": "Wat je krijgt",
+            "title": "Groei sneller als Rerun-expert.",
+            "subtitle": "Eén aanmelding, vier manieren om betaald te krijgen voor werk dat je al doet.",
+            "items": {
+                "listed": {
+                    "title": "Kom in de expertgids",
+                    "desc": "Een openbaar profiel dat klanten bekijken, filteren op skill en budget en met één klik benaderen. Elke briefing komt direct in je inbox."
+                },
+                "sandbox": {
+                    "title": "Bouw gratis in je sandbox",
+                    "desc": "Expertaccounts krijgen een sandbox zonder Coworker-limiet en zonder rekening. Bouw een prototype, geef een demo en draag de afgewerkte Coworker over aan de klant."
+                },
+                "templates": {
+                    "title": "Houd 95% van je templateverkoop",
+                    "desc": "Verpak een Coworker als template, publiceer hem op de marketplace en word betaald telkens als iemand hem installeert. Jij bepaalt de prijs, houdt 95% van elke verkoop en wij regelen de uitbetaling."
+                },
+                "revenue": {
+                    "title": "Verdien 20% op elke klant die je aanbrengt",
+                    "desc": "Als een klant die je hebt aangebracht een abonnement neemt, verdien je 20% van zijn Rerun-abonnement, elke maand, zolang hij blijft."
+                }
+            }
+        },
+        "perks": {
+            "badge": "Voordeel voor experts",
+            "title": "Wat elke Rerun-expert krijgt.",
+            "subtitle": "Eén niveau, geen punten te sparen. Dit verandert er op de dag dat je aanmelding wordt geaccepteerd.",
+            "regular": {
+                "title": "Gewoon account",
+                "subtitle": "Elke Rerun-gebruiker"
+            },
+            "expert": {
+                "title": "Rerun-expert",
+                "subtitle": "Toegelaten tot het programma"
+            },
+            "rows": {
+                "directory": {
+                    "label": "Vermelding in de gids",
+                    "regular": "Niet vermeld, klanten kunnen je niet vinden",
+                    "expert": "Een openbaar profiel, geïndexeerd en filterbaar voor klanten"
+                },
+                "matching": {
+                    "label": "Klantmatching",
+                    "regular": "Je jaagt zelf op leads",
+                    "expert": "Inkomende briefings naar jou gestuurd op skill en budget"
+                },
+                "sandbox": {
+                    "label": "Sandbox",
+                    "regular": "Coworker-limieten en een rekening op elke workspace",
+                    "expert": "Onbeperkt en gratis, om klant-Coworkers te bouwen en te demonstreren"
+                },
+                "marketplace": {
+                    "label": "Template-marketplace",
+                    "regular": "Templates bekijken en installeren",
+                    "expert": "Publiceer je Coworkers en houd 95% van elke verkoop"
+                },
+                "revenue": {
+                    "label": "Omzetdeling",
+                    "regular": "Geen",
+                    "expert": "20% terugkerend op de klantabonnementen die je binnenbrengt"
+                },
+                "community": {
+                    "label": "Community",
+                    "regular": "Docs en de gedeelde support-inbox",
+                    "expert": "Een privékanaal en een directe lijn met het team"
+                },
+                "earlyAccess": {
+                    "label": "Vroege toegang",
+                    "regular": "Functies zodra ze publiek uitkomen",
+                    "expert": "Nieuwe functies en modellen voordat ze publiek uitkomen"
+                },
+                "coMarketing": {
+                    "label": "Co-marketing",
+                    "regular": "Geen",
+                    "expert": "Uitgelichte profielen, casestudy's en hulp bij je lancering"
+                }
+            }
+        },
+        "apply": {
+            "button": "Aanmelden als expert",
+            "sent": {
+                "title": "Aanmelding ontvangen",
+                "description": "We bekijken elke aanmelding met de hand. Past het, dan krijg je een e-mail met een link om je creator-account en je sandbox te claimen.",
+                "close": "Sluiten"
+            },
+            "title": "Aanmelden voor het Expert Program",
+            "description": "Vertel ons wie je bent. We mailen je de volgende stap.",
+            "fields": {
+                "name": "Naam of studio",
+                "namePlaceholder": "Ada Lovelace",
+                "email": "E-mail",
+                "emailPlaceholder": "jij@studio.nl",
+                "type": "Je werkt als",
+                "location": "Locatie",
+                "locationPlaceholder": "Amsterdam, Nederland",
+                "website": "Website of portfolio",
+                "linkedin": "LinkedIn",
+                "x": "X"
+            },
+            "types": {
+                "freelancer": "Freelancer",
+                "studio": "Studio"
+            },
+            "submit": "Aanmelding versturen",
+            "sending": "Versturen...",
+            "validation": {
+                "nameRequired": "Naam is verplicht",
+                "emailRequired": "E-mail is verplicht",
+                "emailInvalid": "Ongeldig e-mailadres",
+                "locationTooLong": "Locatie is te lang",
+                "urlProtocol": "Moet beginnen met http:// of https://"
+            },
+            "errors": {
+                "alreadyApplied": "Dit e-mailadres is al bekend. We nemen contact met je op.",
+                "invalid": "Controleer het formulier en probeer het opnieuw.",
+                "failed": "Er ging iets mis. Probeer het opnieuw."
+            }
+        }
+    },
+    "visuals": {
+        "harness": {
+            "capabilities": {
+                "filesystem": {
+                    "label": "Bestanden lezen en schrijven",
+                    "blurb": "Werkt met bestanden in zijn workspace"
+                },
+                "shell": {
+                    "label": "Commando's uitvoeren",
+                    "blurb": "Voert commando's uit in zijn Box"
+                },
+                "web": {
+                    "label": "Op het web surfen",
+                    "blurb": "Zoekt en leest webpagina's"
+                },
+                "memory": {
+                    "label": "Dingen onthouden",
+                    "blurb": "Slaat informatie op en haalt die terug"
+                },
+                "db": {
+                    "label": "Toegang tot data",
+                    "blurb": "Bevraagt zijn database"
+                },
+                "skills": {
+                    "label": "Skills gebruiken",
+                    "blurb": "Voert geïnstalleerde skills uit"
+                },
+                "self": {
+                    "label": "Zichzelf verbeteren",
+                    "blurb": "Past zijn eigen setup aan"
+                },
+                "schedule": {
+                    "label": "Taken plannen",
+                    "blurb": "Plant werk voor later"
+                },
+                "callAgent": {
+                    "label": "Samenwerken met andere coworkers",
+                    "blurb": "Delegeert aan teamgenoten"
+                },
+                "askUser": {
+                    "label": "Jou vragen stellen",
+                    "blurb": "Pauzeert om te vragen, met antwoordopties"
+                },
+                "requestApproval": {
+                    "label": "Goedkeuring vragen",
+                    "blurb": "Wacht op jouw akkoord"
+                }
+            }
+        },
+        "hitl": {
+            "agent": "Margo · Facturen nabellen",
+            "question": "Twee facturen bij acme.com staan 20 dagen open. Hoe zal ik ze nabellen?",
+            "options": {
+                "remind": "Een stevige herinnering sturen naar billing@acme.com",
+                "call": "Eerst hun crediteurencontact bellen",
+                "escalate": "Escaleren naar de accounteigenaar"
+            },
+            "approval": {
+                "action": "Margo wil een terugbetaling van $230 naar acme.com sturen",
+                "detail": "Factuur #1042 · betwiste afschrijving"
+            },
+            "permission": {
+                "label": "E-mail versturen",
+                "message": "De betalingsherinnering naar billing@acme.com sturen",
+                "preview": "Onderwerp: Factuur #1042: betaling achterstallig\n\nHoi, factuur #1042 ($230) moest op 20 aug. betaald zijn."
+            },
+            "resume": {
+                "question": "Belt hun crediteurencontact · herinnering ingepland",
+                "approval": "Terugbetaling verstuurd · klant op de hoogte",
+                "permission": "E-mail verstuurd naar billing@acme.com"
+            }
+        },
+        "monitor": {
+            "runs": {
+                "title": "Runs vandaag",
+                "subtitle": "Live"
+            },
+            "status": {
+                "title": "Status van coworkers",
+                "subtitle": "{count} nu aan het werk"
+            },
+            "tokens": {
+                "title": "Gebruikte tokens",
+                "subtitle": "Laatste 7 dagen"
+            },
+            "success": {
+                "title": "Succesratio",
+                "subtitle": "Afgelopen 24 u"
+            },
+            "logs": {
+                "title": "Runlogs",
+                "subtitle": "Jules · Inbound sales"
+            },
+            "revenue": {
+                "title": "Gesloten omzet",
+                "subtitle": "Deze maand"
+            },
+            "agents": {
+                "a1": "Jules · Inbound sales",
+                "a2": "Margo · Facturen nabellen",
+                "a3": "Sam · Inbox sorteren",
+                "a4": "Nora · Support",
+                "a5": "Leo · Rapportage"
+            }
+        },
+        "triggers": {
+            "listening": "luistert",
+            "status": {
+                "triggered": "gestart",
+                "running": "bezig",
+                "done": "klaar"
+            },
+            "events": {
+                "morning": {
+                    "source": "Elke ochtend om 7:00",
+                    "action": "Sam heeft je inbox gesorteerd"
+                },
+                "lead": {
+                    "source": "Nieuwe e-mail van een lead",
+                    "action": "Jules schrijft een antwoord"
+                },
+                "payment": {
+                    "source": "Er is net een betaling mislukt",
+                    "action": "Margo zit erachteraan"
+                },
+                "signup": {
+                    "source": "Nieuwe aanmelding",
+                    "action": "Onboarding gestart"
+                },
+                "meeting": {
+                    "source": "Er is net een meeting afgelopen",
+                    "action": "Sam schrijft de samenvatting"
+                }
+            }
+        },
+        "memory": {
+            "files": "{count, plural, one {bestand} other {bestanden}}",
+            "updated": "zojuist bijgewerkt",
+            "kinds": {
+                "skill": "skill",
+                "context": "context",
+                "preference": "voorkeur"
+            },
+            "cards": {
+                "invoiceChasing": {
+                    "name": "Facturen nabellen",
+                    "description": "Achterstallige facturen innen zonder de klant kwijt te raken.",
+                    "lines": {
+                        "1": "## Werkwijze",
+                        "2": "1. Haal dagelijks onbetaalde facturen uit Stripe",
+                        "3": "2. Stuur een eerste herinnering op dag 7 na de vervaldatum",
+                        "4": "3. Escaleer na 2 pogingen naar de accounteigenaar",
+                        "5": "4. Leg elk contact vast in de CRM-thread",
+                        "6": "## Uitzonderingen",
+                        "7": "- Bel nooit een factuur onder $50 na",
+                        "8": "- Lees references/tone.md voordat je escaleert"
+                    }
+                },
+                "acme": {
+                    "name": "Acme Corp",
+                    "description": "Wat de coworker over het account weet.",
+                    "lines": {
+                        "1": "## Facturatie",
+                        "2": "- Betaalt rond dag 30, soms later",
+                        "3": "- Een PO-nummer is verplicht op elke factuur",
+                        "4": "- Facturen gaan naar ap@acme.co, niet naar Dana",
+                        "5": "## Mensen",
+                        "6": "- Dana Reyes leidt operations, antwoordt binnen een dag",
+                        "7": "- Escalaties lopen via hun COO"
+                    }
+                },
+                "emailTone": {
+                    "name": "Toon van e-mails",
+                    "description": "Hoe de gebruiker leads wil laten aanschrijven.",
+                    "lines": {
+                        "1": "## Stem",
+                        "2": "- Engels, formeel, geen emoji",
+                        "3": "- Onderteken als de oprichter, niet als assistent",
+                        "4": "- Houd het onder 120 woorden",
+                        "5": "## Timing",
+                        "6": "- Twee keer opvolgen, dan stoppen",
+                        "7": "- Versturen zodra het concept klaar is"
+                    }
+                }
+            },
+            "rounds": {
+                "confirmed": {
+                    "label": "Bevestigd",
+                    "text": "Acme betaalde weer op dag 44",
+                    "after": "- Betaalt op 45 dagen netto, bevestigd op 3 facturen"
+                },
+                "preference": {
+                    "label": "Voorkeur",
+                    "text": "Mail een klant nooit voor 9 uur",
+                    "after": "- Nooit versturen voor 9 uur, hun lokale tijd"
+                },
+                "learned": {
+                    "label": "Geleerd",
+                    "text": "Escalaties bij Acme lopen via hun COO",
+                    "after": "3. Escaleer na 2 pogingen naar hun COO"
+                }
+            }
+        }
+    }
+}

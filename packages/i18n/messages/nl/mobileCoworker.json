@@ -1,0 +1,89 @@
+{
+    "access": {
+        "boxManage": "Alleen een admin of een beheerder van deze Box kan dit wijzigen.",
+        "aiProvidersAdminOnly": "Alleen een admin kan de AI-providers wijzigen.",
+        "noManagedBox": "Je hebt een Box nodig die je beheert om een coworker toe te voegen. Maak er een aan op {host} of vraag het een admin.",
+        "boxesFailed": "We konden je Boxes niet laden. Probeer het zo opnieuw.",
+        "noBoxYet": "Deze workspace heeft nog geen Box. Maak er een aan op {host}.",
+        "foremanAdminOnly": "Alleen een admin kan de Chief of Staff wijzigen."
+    },
+    "page": {
+        "loadFailed": "Kon dit niet laden. Probeer het zo opnieuw."
+    },
+    "details": {
+        "back": "Terug",
+        "more": "Meer",
+        "delete": "Coworker verwijderen",
+        "edit": "Bewerken",
+        "model": "Model",
+        "files": "Bestanden",
+        "apps": "Apps",
+        "routines": "Routines",
+        "computer": "Computer",
+        "notifications": "Meldingen",
+        "working": "Aan het werk",
+        "idle": "Inactief",
+        "off": "Uit",
+        "none": "Geen",
+        "appsToConnect": "{count} te koppelen",
+        "appsConnected": "{count} gekoppeld",
+        "filesCount": "{count}",
+        "filesTruncated": "{count}+",
+        "routinesOn": "{count} aan",
+        "renameTitle": "Naam wijzigen",
+        "save": "Opslaan",
+        "renameFailed": "Kon de naam niet wijzigen",
+        "deleteTitle": "{name} verwijderen?",
+        "deleteMessage": "Hiermee verwijder je de coworker en zijn gegevens definitief. Dit kan niet ongedaan worden gemaakt.",
+        "deleteConfirm": "Verwijderen",
+        "deleteFailed": "Kon niet verwijderen"
+    },
+    "apps": {
+        "title": "Apps",
+        "status": {
+            "needsSignIn": "Inloggen nodig",
+            "needsSetup": "Instellen nodig",
+            "error": "Fout"
+        },
+        "connect": "Koppelen",
+        "connectNew": "Nieuw account",
+        "empty": "Nog geen app.",
+        "askInChat": "Vraag {name} in de chat om een app toe te voegen.",
+        "connectFailed": "Kon {name} niet koppelen"
+    },
+    "files": {
+        "title": "Bestanden",
+        "media": "Media",
+        "docs": "Documenten",
+        "earlier": "Eerder",
+        "thisMonth": "Deze maand",
+        "open": "{name} openen",
+        "fileFallback": "bestand",
+        "noMedia": "Geen media",
+        "noDocs": "Geen documenten",
+        "emptyHint": "Wat {name} maakt, verschijnt hier.",
+        "truncated": "Alleen de nieuwste bestanden. Ze staan allemaal op het web."
+    },
+    "routines": {
+        "title": "Routines",
+        "once": "Eenmalig, {date}",
+        "webhook": "Webhook",
+        "empty": "Nog geen routine.",
+        "askInChat": "Vraag {name} in de chat om er een in te stellen.",
+        "turnOnFailed": "Kon {name} niet aanzetten",
+        "turnOffFailed": "Kon {name} niet uitzetten"
+    },
+    "create": {
+        "title": "Nieuwe coworker",
+        "nameLabel": "Naam",
+        "namePlaceholder": "Scout",
+        "descriptionLabel": "Wat moet hij doen?",
+        "descriptionPlaceholder": "Zoek marketingbureaus in Lyon en schrijf voor elk een eerste e-mail",
+        "descriptionHelp": "Zijn eerste taak. Hij begint er meteen aan.",
+        "boxLabel": "Box",
+        "submit": "Aanmaken",
+        "pausedTitle": "{name} is gepauzeerd",
+        "pausedMessage": "Je abonnement heeft geen vrije coworker-plek. Start Pro op rerun.build voor onbeperkt coworkers.",
+        "failed": "Kon de coworker niet aanmaken"
+    }
+}

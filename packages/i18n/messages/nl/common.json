@@ -1,0 +1,16 @@
+{
+    "save": "Opslaan",
+    "saving": "Opslaan…",
+    "cancel": "Annuleren",
+    "somethingWentWrong": "Er ging iets mis. Probeer het opnieuw.",
+    "backToDashboard": "Terug naar dashboard",
+    "notFound": {
+        "title": "Pagina niet gevonden",
+        "body": "Deze pagina bestaat niet of is verplaatst. We helpen je weer op weg."
+    },
+    "crash": {
+        "title": "Er ging iets mis",
+        "body": "Deze pagina liep tegen een onverwachte fout aan. Je coworkers en hun werk zijn veilig. Laad opnieuw om verder te gaan waar je was.",
+        "reload": "Opnieuw laden"
+    }
+}

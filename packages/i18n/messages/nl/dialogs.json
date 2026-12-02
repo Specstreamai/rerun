@@ -1,0 +1,891 @@
+{
+    "account": {
+        "emailChangeNeedsCurrentAddress": "Deze wijziging moet nog worden bevestigd vanaf je huidige adres.",
+        "emailUpdated": "E-mailadres bijgewerkt",
+        "phoneUpdated": "Telefoonnummer bijgewerkt",
+        "connectFailed": "Kon {provider} niet koppelen. Probeer het opnieuw.",
+        "disconnectFailed": "Kon {provider} niet ontkoppelen. Probeer het opnieuw.",
+        "onlySignInMethod": "{provider} is de enige inlogmethode die aan dit account gekoppeld is.",
+        "disconnected": "{provider} ontkoppeld",
+        "changeEmail": "E-mailadres wijzigen",
+        "addEmail": "E-mailadres toevoegen",
+        "changePhone": "Telefoonnummer wijzigen",
+        "addPhone": "Telefoonnummer toevoegen",
+        "googleNeedsBrowser": "Open {brand} in je browser om Google te koppelen."
+    },
+    "members": {
+        "title": "Leden",
+        "description": "Admins beheren facturering, leden en instellingen. Leden gebruiken de coworkers.",
+        "adminOnly": "Alleen een admin kan leden beheren",
+        "seatsFullOne": "Je workspace is beperkt tot één plek.",
+        "seatsFull": "Je workspace is beperkt tot {count, plural, one {# plek} other {# plekken}}.",
+        "fallbackLabel": "Lid",
+        "nowAdmin": "{name} is nu admin",
+        "nowMember": "{name} is nu lid",
+        "removed": "{name} uit de workspace verwijderd",
+        "unknownUser": "Onbekende gebruiker",
+        "lastAdmin": "De workspace heeft minstens één admin nodig",
+        "you": "Jij",
+        "adminBadge": "Admin",
+        "manage": "{email} beheren",
+        "makeAdmin": "Admin maken",
+        "makeMember": "Lid maken",
+        "remove": "Verwijderen",
+        "removeConfirm": {
+            "title": "{email} verwijderen?",
+            "description": "Diegene verliest direct de toegang tot deze workspace en alles erin. Je kunt diegene later opnieuw uitnodigen."
+        },
+        "revokeConfirm": {
+            "title": "Uitnodiging voor {email} intrekken?",
+            "description": "De uitnodigingslink werkt dan niet meer. Je kunt altijd een nieuwe sturen.",
+            "confirm": "Intrekken"
+        },
+        "invite": {
+            "assignLater": "later toewijzen",
+            "pending": "In afwachting",
+            "revoke": "Uitnodiging intrekken",
+            "linkHint": "Stuur deze link naar {email}. Hij werkt alleen voor die persoon, één keer.",
+            "copyLink": "Uitnodigingslink kopiëren",
+            "emailLabel": "Uitnodigen per e-mail",
+            "emailPlaceholder": "collega@{domain}",
+            "boxes": "Boxes",
+            "submit": "Uitnodigen",
+            "sent": "Uitnodiging gestuurd naar {email}"
+        },
+        "scope": {
+            "all": {
+                "label": "Alle Boxes",
+                "description": "Elke Box die open is voor de workspace"
+            },
+            "assigned": {
+                "label": "Geen, later toewijzen",
+                "description": "Alleen de Boxes die je toewijst"
+            }
+        },
+        "boxes": {
+            "title": "Boxes van {person}",
+            "adminsSeeAll": "Admins hebben toegang tot elke Box",
+            "sharedField": "Boxes gedeeld met de workspace",
+            "sharedAll": "Gebruikt elke Box die voor iedereen open is",
+            "sharedAssigned": "Gebruikt alleen de Boxes hieronder",
+            "limit": {
+                "title": "{person} beperken tot genoemde Boxes?",
+                "confirm": "Beperken"
+            },
+            "group": "Boxes",
+            "empty": "Nog geen Box",
+            "everyone": {
+                "label": "Iedereen",
+                "description": "Kan hem gebruiken, de Box is open voor de workspace"
+            },
+            "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+            "coworkersRestricted": "{count, plural, one {# coworker} other {# coworkers}} · Alleen geselecteerde mensen",
+            "accessTo": "Toegang tot {box}",
+            "restrictBox": "Deze Box afschermen",
+            "restrict": {
+                "title": "{box} afschermen?",
+                "description": "Alleen {person}, de mensen die er al op staan en admins houden toegang.",
+                "confirm": "Afschermen"
+            },
+            "removeAccess": {
+                "title": "Toegang tot {box} intrekken?",
+                "confirm": "Intrekken"
+            }
+        },
+        "descriptionManaged": "Admins beheren leden en instellingen. Leden gebruiken de coworkers."
+    },
+    "createWorkspace": {
+        "nameRequired": "Naam is verplicht",
+        "invitesFailed": "Workspace aangemaakt, maar {count, plural, one {# uitnodiging kon} other {# uitnodigingen konden}} niet worden verstuurd. Upgrade je abonnement om teamgenoten uit te nodigen.",
+        "steps": {
+            "name": {
+                "title": "Geef je workspace een naam",
+                "description": "Een workspace bundelt je Boxes, coworkers en team. Je kunt de naam later wijzigen."
+            },
+            "icon": {
+                "title": "Kies een icoon",
+                "description": "Kies een illustratie voor je workspace. Je kunt hem later wijzigen."
+            },
+            "team": {
+                "title": "Nodig je team uit",
+                "description": "Voeg teamgenoten toe om samen te werken in deze workspace."
+            }
+        },
+        "name": "Naam",
+        "namePlaceholder": "bijv. Acme bv",
+        "email": "E-mail",
+        "emailPlaceholder": "collega@{domain}",
+        "emailHint": "Teamgenoten krijgen een uitnodiging per e-mail als je de workspace aanmaakt. Uitnodigen kan met een Team- of Scale-abonnement.",
+        "add": "Toevoegen",
+        "removeMember": "{email} verwijderen",
+        "open": "Workspace openen",
+        "back": "Terug",
+        "continue": "Doorgaan",
+        "creating": "Aanmaken…",
+        "create": "Workspace aanmaken",
+        "preview": {
+            "you": "jij",
+            "namePlaceholder": "Naam van de workspace",
+            "solo": "Solo",
+            "members": "Leden",
+            "owner": "Eigenaar"
+        }
+    },
+    "deleteAccount": {
+        "title": "Je account verwijderen?",
+        "description": "Je wordt uitgelogd en kunt niet meer inloggen op dit account. Workspaces waar alleen jij in zit, stoppen definitief. Dit kan niet ongedaan worden gemaakt.",
+        "typeToConfirm": "Typ <strong>{word}</strong> om te bevestigen.",
+        "confirm": "Verwijderen"
+    },
+    "deleteBox": {
+        "title": "Box verwijderen?",
+        "holdsCoworkers": "Deze Box bevat nog {count, plural, one {# coworker. Verplaats hem eerst naar een andere Box of verwijder hem.} other {# coworkers. Verplaats ze eerst naar een andere Box of verwijder ze.}}",
+        "description": "Dit kan niet ongedaan worden gemaakt. De Box wordt definitief verwijderd.",
+        "typeToConfirm": "Typ <strong>{name}</strong> om te bevestigen.",
+        "confirm": "Verwijderen"
+    },
+    "claimBox": {
+        "title": "Nieuwe Box",
+        "description": "Geef de Box een naam of kies een voorgestelde naam.",
+        "boxFirst": {
+            "heading": "Maak eerst een Box",
+            "description": "Je nieuwe coworker komt erin terecht, en jij beheert hem."
+        }
+    },
+    "boxExplainer": {
+        "title": "Wat is een Box?",
+        "points": {
+            "room": {
+                "label": "Een kamer van de workspace",
+                "description": "Eén per team, per klant of per project."
+            },
+            "home": {
+                "label": "Thuis voor veel coworkers",
+                "description": "Coworkers wonen en werken er zij aan zij."
+            },
+            "shared": {
+                "label": "Niets is afgeschermd",
+                "description": "Elke coworker deelt de bestanden en data van de workspace."
+            },
+            "free": {
+                "label": "Gratis en direct",
+                "description": "Maak er zoveel als het werk nodig heeft."
+            }
+        }
+    },
+    "phoneVerification": {
+        "title": "Nog één stap",
+        "subtitle": "Voeg je telefoonnummer toe."
+    },
+    "boxAccess": {
+        "title": "Toegang tot {box}",
+        "description": "Toegang geldt voor elke coworker in deze Box",
+        "unnamedBox": "Naamloze Box",
+        "visibilityField": "Wie deze Box kan gebruiken",
+        "visibility": {
+            "workspace": "Iedereen in de workspace",
+            "restricted": "Alleen geselecteerde mensen"
+        },
+        "people": "Mensen",
+        "addPeople": "Mensen toevoegen",
+        "emptyRestricted": "Voorlopig kunnen alleen admins deze Box gebruiken.",
+        "emptyOpen": "Noem mensen om ze deze Box te laten beheren.",
+        "restrict": {
+            "title": "{box} afschermen?",
+            "descriptionWithPeople": "Alleen de mensen die hier staan en admins houden toegang.",
+            "descriptionEmpty": "Alleen admins houden toegang tot je mensen toevoegt.",
+            "confirm": "Afschermen"
+        },
+        "admin": "Admin",
+        "createdBox": "Heeft deze Box gemaakt",
+        "accessOf": "Toegang van {person}",
+        "remove": {
+            "title": "{person} verwijderen?",
+            "confirm": "Verwijderen",
+            "ariaLabel": "{person} verwijderen"
+        },
+        "add": {
+            "title": "Mensen toevoegen",
+            "peopleField": "Mensen",
+            "placeholder": "Kies teamgenoten",
+            "search": "Zoek op naam of e-mail",
+            "empty": "Niemand meer om toe te voegen",
+            "accessField": "Toegang",
+            "submit": "Toevoegen",
+            "submitMany": "{count, plural, one {# persoon} other {# mensen}} toevoegen"
+        },
+        "levels": {
+            "none": {
+                "label": "Geen toegang",
+                "description": "Ziet deze Box niet"
+            },
+            "use": {
+                "label": "Kan gebruiken",
+                "description": "Chatten met de coworkers en hun werk zien"
+            },
+            "manage": {
+                "label": "Kan beheren",
+                "description": "Ook coworkers bewerken, verplaatsen en verwijderen"
+            }
+        },
+        "teammate": "Teamgenoot",
+        "adminOnly": "Alleen een admin kan wijzigen wie toegang heeft tot een Box",
+        "adminsAlways": "Admins hebben altijd toegang",
+        "manageReason": "Alleen een admin of een beheerder van deze Box kan dit wijzigen",
+        "outcome": {
+            "admin": "Admins houden toegang tot elke Box; dit verwijdert alleen de regel.",
+            "restricted": "Diegene verliest direct de toegang tot deze Box en de coworkers erin.",
+            "manage": "Diegene beheert deze Box niet meer. Hij blijft open voor iedereen in de workspace.",
+            "use": "Alleen de eigen toegang vervalt. De Box blijft open voor iedereen in de workspace.",
+            "scope": "Diegene houdt alleen de Boxes hieronder. Elke Box die voor iedereen open is, valt direct buiten bereik.",
+            "level": "Diegene verliest direct de toegang tot deze Box en de coworkers erin."
+        }
+    },
+    "newBox": {
+        "heading": "Geef je nieuwe Box een naam",
+        "description": "Een Box is een naam op je bord, een plek om je coworkers per afdeling te ordenen.",
+        "creating": "Aanmaken…",
+        "createNamed": "{name} aanmaken",
+        "create": "Box aanmaken",
+        "nameLabel": "Naam van de Box",
+        "failed": "Box aanmaken mislukt",
+        "placeholderName": "Marketing",
+        "suggestedNames": {
+            "clients": "Klanten",
+            "marketing": "Marketing",
+            "newBusiness": "Nieuwe klanten",
+            "operations": "Operations",
+            "finance": "Financiën",
+            "personal": "Persoonlijk",
+            "store": "Winkel",
+            "customerCare": "Klantenservice",
+            "supplyChain": "Supply chain",
+            "product": "Product",
+            "engineering": "Engineering",
+            "support": "Support",
+            "sales": "Sales",
+            "accounts": "Accounts",
+            "recruiting": "Recruitment",
+            "listings": "Aanbod",
+            "legal": "Juridisch",
+            "compliance": "Compliance",
+            "content": "Content",
+            "business": "Zakelijk",
+            "community": "Community",
+            "sponsors": "Sponsors",
+            "work": "Werk",
+            "projects": "Projecten",
+            "admin": "Administratie",
+            "ops": "Ops"
+        }
+    },
+    "renameBox": {
+        "title": "Naam van Box wijzigen",
+        "description": "De naam die je op het bord leest. Verder hangt er niets van af.",
+        "nameLabel": "Naam",
+        "placeholder": "Naamloze Box",
+        "submit": "Naam wijzigen",
+        "nameRequired": "Naam is verplicht",
+        "nameTooLong": "Houd het onder {max} tekens"
+    },
+    "newAgent": {
+        "title": "Nieuwe coworker",
+        "description": "Beschrijf de taak, of begin met een suggestie of een template.",
+        "headingNamed": "Wat moet {name} doen?",
+        "heading": "Wat moet je nieuwe coworker doen?",
+        "suggestionsForBox": "Of begin met een suggestie voor {boxName}",
+        "model": "Model: {model}"
+    },
+    "renameAgent": {
+        "title": "Naam van coworker wijzigen",
+        "description": "De naam op het bord en in chats. De @handle past zich aan.",
+        "nameLabel": "Naam",
+        "submit": "Naam wijzigen",
+        "nameRequired": "Naam is verplicht",
+        "nameTooLong": "Houd het onder {max} tekens"
+    },
+    "deleteAgent": {
+        "title": "Deze coworker verwijderen?",
+        "description": "Dit verwijdert de coworker en zijn data op de engine definitief. Dit kan niet ongedaan worden gemaakt.",
+        "typeToConfirm": "Typ <b>{name}</b> om te bevestigen.",
+        "confirm": "Verwijderen"
+    },
+    "importAgent": {
+        "title": "Coworker importeren",
+        "description": "Je agent verhuist zichzelf hierheen, met zijn skills, taken en geheugen.",
+        "connectorUrl": "Connector-URL",
+        "copyConnectorUrl": "Connector-URL kopiëren",
+        "pasteIn": "Plakken in {source}",
+        "expires": "Verloopt over 24 uur.",
+        "copyPrompt": "Prompt kopiëren",
+        "otherSource": "Anders",
+        "grokConnectorStep": "Voeg de URL toe in grok.com/connectors als eigen connector en plak dan de prompt."
+    },
+    "agentShare": {
+        "unavailable": "Deze deellink is niet meer beschikbaar",
+        "titleNamed": "{name} toevoegen",
+        "title": "Deze coworker toevoegen",
+        "description": "Bekijk wat deze coworker doet en zet hem dan op je bord.",
+        "sentBy": "{name} heeft je een kopie van deze coworker gestuurd. Hij draait op je eigen Box.",
+        "sentBySomeone": "Iemand heeft je een kopie van deze coworker gestuurd. Hij draait op je eigen Box."
+    },
+    "templateDeepLink": {
+        "unavailable": "Deze templatelink is niet meer beschikbaar",
+        "titleNamed": "\"{title}\" installeren",
+        "title": "Deze template installeren",
+        "description": "Bekijk wat deze template installeert en zet de coworkers dan op je bord."
+    },
+    "createTemplate": {
+        "defaultDescription": "Maak een template op basis van je sandbox. Het Rerun-team bekijkt hem voordat hij live gaat.",
+        "title": "Nieuwe template",
+        "doneLabel": "Template openen",
+        "titleField": "Titel",
+        "titlePlaceholder": "bijv. Outbound SDR",
+        "helperWithSlug": "{length}/{limit} · /templates/{slug}",
+        "helperEmpty": "{length}/{limit} · Het openbare adres volgt uit de titel.",
+        "titleRequired": "Een titel is verplicht",
+        "continue": "Doorgaan"
+    },
+    "expertProfile": {
+        "title": "Je openbare profiel",
+        "submit": "Opslaan en publiceren",
+        "submitting": "Opslaan…",
+        "saved": "Je openbare profiel is bijgewerkt."
+    },
+    "apiKeys": {
+        "title": "API-sleutels",
+        "description": "Koppel Claude Code of een andere MCP-client aan deze workspace.",
+        "connectSection": "Client koppelen",
+        "keysSection": "Sleutels",
+        "docsLink": "API-sleutels",
+        "newKey": {
+            "open": "Nieuwe sleutel",
+            "title": "Nieuwe sleutel",
+            "description": "Kies een naam en de toegang.",
+            "name": "Naam",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Type",
+            "create": "Sleutel aanmaken",
+            "grantsNothing": "Geef de sleutel Lezen of Schrijven op minstens één groep."
+        },
+        "types": {
+            "read_only": {
+                "label": "Alleen lezen",
+                "summary": "Lijsten, lezen en zoeken. Elke wijziging wordt geweigerd."
+            },
+            "full": {
+                "label": "Volledige toegang",
+                "summary": "Alles wat jij kunt, inclusief coworkers verwijderen."
+            },
+            "custom": {
+                "label": "Aangepast",
+                "summary": "Jij kiest, per groep."
+            },
+            "import": {
+                "label": "Importeren"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkers",
+            "conversations": "Gesprekken",
+            "memory": "Geheugen en bestanden",
+            "databases": "Databases",
+            "automations": "Automatiseringen",
+            "vault": "Vault en apps"
+        },
+        "levels": {
+            "none": "Geen",
+            "read": "Lezen",
+            "write": "Schrijven"
+        },
+        "revoked": "{name} ingetrokken",
+        "adminOnly": "Alleen een admin kan API-sleutels beheren",
+        "empty": "Nog geen sleutel. Behandel een sleutel als een wachtwoord: hij handelt met jouw toegang.",
+        "lastUsed": "Gebruikt {time}",
+        "neverUsed": "Nooit gebruikt",
+        "revokeThisKey": "Deze sleutel intrekken",
+        "created": {
+            "warning": "Kopieer deze sleutel nu. Hij wordt nooit meer getoond.",
+            "copyKey": "Sleutel kopiëren",
+            "dismiss": "Ik heb hem gekopieerd"
+        },
+        "revoke": {
+            "title": "Deze sleutel intrekken?",
+            "description": "{name} werkt direct niet meer, en alles wat erop draait verliest de toegang tot de workspace. De sleutel kan niet terugkomen, maar je kunt een nieuwe aanmaken.",
+            "descriptionUnnamed": "Deze sleutel werkt direct niet meer, en alles wat erop draait verliest de toegang tot de workspace. De sleutel kan niet terugkomen, maar je kunt een nieuwe aanmaken.",
+            "confirm": "Intrekken"
+        }
+    },
+    "webhooks": {
+        "title": "Webhooks",
+        "description": "Stuur gebeurtenissen over runs en goedkeuringen naar je eigen tools.",
+        "adminOnly": "Alleen een admin kan webhooks beheren",
+        "endpointsSection": "Endpoints",
+        "emptyTitle": "Nog geen webhook",
+        "emptyDescription": "Ontvang een POST op je server, in Slack of op je telefoon wanneer een run eindigt of een coworker je nodig heeft.",
+        "docsLink": "Zo werken webhooks",
+        "health": {
+            "ok": "In orde",
+            "failing": "Mislukt",
+            "never": "Nog niets afgeleverd",
+            "paused": "Gepauzeerd"
+        },
+        "rowSummary": "{host} · {count, plural, one {# gebeurtenis} other {# gebeurtenissen}} · {coworkers}",
+        "toggle": "Naar {name} sturen",
+        "paused": "{name} is gepauzeerd",
+        "resumed": "{name} staat aan",
+        "new": {
+            "open": "Nieuwe webhook",
+            "title": "Nieuwe webhook",
+            "description": "{brand} stuurt de gebeurtenissen die je kiest naar je URL.",
+            "name": "Naam",
+            "namePlaceholder": "Ops-meldingen",
+            "url": "URL",
+            "urlPlaceholder": "https://example.com/rerun",
+            "urlHelp": "{brand} probeert het {attempts} keer binnen 2 uur als er geen 2xx-antwoord komt.",
+            "create": "Webhook aanmaken",
+            "created": "{name} aangemaakt"
+        },
+        "detail": {
+            "secretSection": "Ondertekeningsgeheim",
+            "secretHelp": "Controleer er de header {header} mee, zoals je dat bij Stripe doet.",
+            "showSecret": "Geheim tonen",
+            "hideSecret": "Geheim verbergen",
+            "copySecret": "Geheim kopiëren",
+            "secretCopied": "Geheim gekopieerd",
+            "rotate": "Vernieuwen",
+            "deliveriesSection": "Recente leveringen",
+            "sendTest": "Test sturen",
+            "testSent": "Testgebeurtenis verstuurd",
+            "noDeliveries": "Nog niets verstuurd. Stuur een testgebeurtenis om het hier te zien.",
+            "retryIn": "{code} · nieuwe poging {when}",
+            "timedOut": "Time-out",
+            "pending": "Versturen…",
+            "attempt": "Poging {attempt} van {max}",
+            "answeredIn": "Poging {attempt} van {max} · antwoord in {ms} ms",
+            "nextAttempt": "Volgende poging {when}",
+            "redeliver": "Opnieuw sturen",
+            "redelivered": "Opnieuw verstuurd",
+            "testEvent": "Testgebeurtenis",
+            "coworkersSection": "Coworkers",
+            "eventsSection": "Gebeurtenissen",
+            "delete": "Verwijderen",
+            "save": "Opslaan",
+            "saved": "Webhook opgeslagen"
+        },
+        "delete": {
+            "title": "Deze webhook verwijderen?",
+            "description": "{name} ontvangt geen gebeurtenissen meer, en het leveringslogboek verdwijnt mee.",
+            "confirm": "Verwijderen",
+            "done": "{name} verwijderd"
+        },
+        "rotate": {
+            "title": "Het ondertekeningsgeheim vernieuwen?",
+            "description": "Het huidige geheim werkt meteen niet meer. Zet het nieuwe op je server.",
+            "confirm": "Vernieuwen",
+            "done": "Nieuw geheim klaar"
+        },
+        "coworkers": {
+            "all": "Alle coworkers",
+            "search": "Coworkers zoeken",
+            "empty": "Geen coworker gevonden"
+        },
+        "events": {
+            "selectAll": "Alles selecteren",
+            "selectedCount": "{count} van {total} geselecteerd",
+            "search": "Gebeurtenissen zoeken",
+            "noMatch": "Geen gebeurtenis komt overeen met “{query}”.",
+            "groupSelected": "{count} geselecteerd",
+            "groupCount": "{count, plural, one {# gebeurtenis} other {# gebeurtenissen}}",
+            "selectGroup": "Alle gebeurtenissen van {group} selecteren",
+            "needsOne": "Kies minstens één gebeurtenis",
+            "groups": {
+                "run": "Runs",
+                "message": "Berichten",
+                "approval": "Goedkeuringen",
+                "question": "Vragen",
+                "access": "Inloggegevens en verbindingen",
+                "spend": "Uitgaven",
+                "computer": "Computer",
+                "skill": "Skills",
+                "brain": "Brain",
+                "routine": "Planningen en triggers",
+                "coworker": "Coworkers",
+                "workspace": "Workspace"
+            },
+            "summaries": {
+                "run_started": "Treedt op wanneer een coworker een run start, vanuit een persoon, een planning, een trigger, de API of een andere coworker.",
+                "run_completed": "Treedt op wanneer een run eindigt met zijn antwoord.",
+                "run_failed": "Treedt op wanneer een run stopt op een fout.",
+                "run_cancelled": "Treedt op wanneer iemand een run stopt voordat hij klaar is.",
+                "run_skipped": "Treedt op wanneer een geplande run niet start, omdat de workspace geen tegoed meer heeft of over de limiet van zijn abonnement zit.",
+                "conversation_created": "Treedt op wanneer een nieuw gesprek met een coworker begint.",
+                "message_created": "Treedt op wanneer een coworker een bericht in een gesprek plaatst.",
+                "mention_created": "Treedt op wanneer een coworker of een teamgenoot een lid noemt.",
+                "approval_requested": "Treedt op wanneer een coworker op een akkoord wacht voordat hij iets doet.",
+                "approval_approved": "Treedt op wanneer iemand het verzoek goedkeurt.",
+                "approval_refused": "Treedt op wanneer iemand het verzoek weigert.",
+                "question_asked": "Treedt op wanneer een coworker iemand iets vraagt voordat hij verdergaat.",
+                "question_answered": "Treedt op wanneer iemand de vraag beantwoordt.",
+                "credential_requested": "Treedt op wanneer een coworker inloggegevens of een sleutel nodig heeft om verder te gaan.",
+                "credential_provided": "Treedt op wanneer iemand de inloggegevens of de sleutel geeft.",
+                "connection_requested": "Treedt op wanneer een coworker vraagt om een app of een MCP-server te verbinden.",
+                "connection_connected": "Treedt op wanneer een app of een MCP-server verbonden is.",
+                "connection_expired": "Treedt op wanneer een verbinding niet meer werkt en opnieuw inloggen nodig heeft.",
+                "spend_requested": "Treedt op wanneer een coworker vraagt om geld of betaald tegoed uit te geven.",
+                "spend_answered": "Treedt op wanneer iemand de uitgave toestaat of weigert.",
+                "credit_low": "Treedt op wanneer het tegoed van de workspace onder een vijfde van de maand zakt.",
+                "credit_exhausted": "Treedt op wanneer het tegoed van de workspace op is en runs pauzeren.",
+                "takeover_requested": "Treedt op wanneer een coworker iemand vraagt zijn computer over te nemen.",
+                "takeover_ended": "Treedt op wanneer die persoon de computer teruggeeft.",
+                "skill_proposal_created": "Treedt op wanneer een coworker een nieuwe skill of een wijziging aan een skill voorstelt.",
+                "skill_proposal_accepted": "Treedt op wanneer iemand het voorstel accepteert en de skill wordt toegepast.",
+                "skill_proposal_dismissed": "Treedt op wanneer iemand het voorstel afwijst.",
+                "brain_proposal_created": "Treedt op wanneer een coworker voorstelt een Brain-pagina toe te voegen of te bewerken.",
+                "brain_proposal_accepted": "Treedt op wanneer iemand de wijziging accepteert.",
+                "brain_proposal_dismissed": "Treedt op wanneer iemand de wijziging afwijst.",
+                "published_created": "Treedt op wanneer een coworker een pagina of een bestand publiceert op een openbare link.",
+                "schedule_fired": "Treedt op wanneer een planning afloopt en zijn coworker wekt.",
+                "trigger_received": "Treedt op wanneer een inkomende webhook een trigger bereikt.",
+                "coworker_created": "Treedt op wanneer een coworker bij de workspace komt, zelf gebouwd of geïnstalleerd vanuit een template.",
+                "coworker_updated": "Treedt op wanneer zijn naam, model, soul of Box verandert.",
+                "coworker_paused": "Treedt op wanneer een coworker wordt uitgezet.",
+                "coworker_resumed": "Treedt op wanneer een coworker weer wordt aangezet.",
+                "coworker_deleted": "Treedt op wanneer een coworker wordt verwijderd.",
+                "member_joined": "Treedt op wanneer iemand bij de workspace komt.",
+                "member_removed": "Treedt op wanneer een lid vertrekt of wordt verwijderd.",
+                "machine_alert": "Treedt op wanneer de schijf van de machine voller raakt dan 80 % of 95 %.",
+                "machine_recovered": "Treedt op wanneer de schijf van de machine weer onder de waarschuwingsgrens zit."
+            }
+        }
+    },
+    "copy": {
+        "snippet": "{label} kopiëren",
+        "fullGuide": "Volledige installatiegids"
+    },
+    "servers": {
+        "title": "Servers",
+        "description": "De machine waarop je coworkers draaien. Eén per workspace.",
+        "connected": "Verbonden",
+        "unreachable": "Onbereikbaar",
+        "runningSummary": "{address} · {count, plural, other {# coworkers actief}}",
+        "runningSummaryWithCommit": "{address} · {count, plural, other {# coworkers actief}} · {commit}",
+        "unreachableSummary": "{address} · de app kan hem nu niet bereiken",
+        "thisWorkspace": "Server van deze workspace",
+        "remove": "Verwijderen",
+        "manualSection": "Server handmatig invoeren",
+        "address": "Adres",
+        "apiKey": "API-sleutel",
+        "apiKeyPlaceholder": "RERUN_API_KEY van de engine",
+        "back": "Terug",
+        "connect": "Verbinden",
+        "addSection": "Server toevoegen",
+        "addIntro": "Je coworkers draaien op een machine van jezelf. Voer dit erop uit, met Docker geïnstalleerd. Hij maakt zelf verbinding.",
+        "publicAddress": "Adres waarop de app hem bereikt (optioneel)",
+        "copyCommand": "Commando kopiëren",
+        "waiting": "Wachten op de server. Het commando werkt één keer, 15 minuten lang.",
+        "enterManually": "Adres en sleutel invoeren",
+        "add": "Server toevoegen",
+        "removed": "Server verwijderd",
+        "confirmRemove": {
+            "title": "Deze server verwijderen?",
+            "description": "Je coworkers antwoorden niet meer tot er weer een server gekoppeld is. Alles wat ze weten blijft op de machine: koppel hem opnieuw om ze terug te krijgen.",
+            "confirm": "Verwijderen"
+        }
+    },
+    "aiProviders": {
+        "title": "AI-providers",
+        "description": "De abonnementen en API-sleutels waarop je coworkers draaien."
+    },
+    "knowledgeBase": {
+        "title": "Brain",
+        "description": "Wat elke coworker van deze workspace weet over je bedrijf, en de bestanden en tabellen die ze delen."
+    },
+    "clearMemories": {
+        "title": "Alle herinneringen wissen?",
+        "description": "Dit verwijdert alle herinneringen van deze coworker definitief. Dit kan niet ongedaan worden gemaakt.",
+        "confirm": "Alles wissen"
+    },
+    "deleteTable": {
+        "title": "Tabel “{table}” verwijderen?",
+        "description": "Dit verwijdert de hele tabel en al zijn rijen definitief. Dit kan niet ongedaan worden gemaakt.",
+        "confirm": "Verwijderen"
+    },
+    "purgeTable": {
+        "title": "Tabel “{table}” leegmaken?",
+        "description": "Dit verwijdert elke rij in de tabel, ook de rijen die de huidige zoekopdracht verbergt. De tabel en zijn kolommen blijven. Dit kan niet ongedaan worden gemaakt.",
+        "confirm": "Leegmaken"
+    },
+    "notifications": {
+        "title": "Meldingen",
+        "tabs": {
+            "coworkers": "Coworkers",
+            "account": "Account"
+        },
+        "descriptions": {
+            "coworkers": "Waarvoor je gestoord mag worden. Wordt meteen opgeslagen.",
+            "account": "Kies welke account-e-mails je ontvangt."
+        },
+        "pickCoworker": "Kies een coworker"
+    },
+    "notificationPermission": {
+        "title": "Een melding krijgen als je coworker klaar is?",
+        "description": "Hij blijft werken nadat je dit tabblad sluit. We laten het je weten als hij je nodig heeft.",
+        "enable": "Meldingen aanzetten",
+        "later": "Niet nu"
+    },
+    "confirm": {
+        "confirm": "Verwijderen"
+    },
+    "closeRunningTab": {
+        "title": "Dit gesprek sluiten?",
+        "description": "De agent werkt nog aan dit gesprek. Het tabblad sluiten stopt de run niet: hij blijft op de achtergrond doorgaan.",
+        "confirm": "Sluiten"
+    },
+    "shortcuts": {
+        "title": "Sneltoetsen",
+        "description": "Werk sneller in {brand} met deze sneltoetsen.",
+        "groups": {
+            "general": "Algemeen",
+            "chat": "Chat",
+            "files": "Bestanden",
+            "board": "Bord"
+        },
+        "actions": {
+            "controlCenter": "Controlecentrum openen",
+            "askRerun": "{named, select, yes {{name} iets vragen, buiten een chat} other {Je Chief of Staff iets vragen, buiten een chat}}",
+            "holdToTalk": "{named, select, yes {Ingedrukt houden om met {name} te praten} other {Ingedrukt houden om met je Chief of Staff te praten}}",
+            "searchInPage": "Zoeken op de pagina",
+            "newConversation": "Nieuw gesprek",
+            "closeTab": "Actief tabblad sluiten",
+            "sendMessage": "Bericht versturen",
+            "newLine": "Nieuwe regel",
+            "selectMessage": "Bericht selecteren",
+            "editMessage": "Geselecteerd bericht bewerken",
+            "regenerateReply": "Geselecteerd antwoord opnieuw genereren",
+            "quoteSelection": "Reageren op de geselecteerde tekst",
+            "copyMessage": "Geselecteerd bericht kopiëren",
+            "copyMessageLink": "Link naar geselecteerd bericht kopiëren",
+            "deleteMessage": "Geselecteerd bericht verwijderen",
+            "deselectMessage": "Selectie wissen",
+            "previousFile": "Vorig bestand",
+            "nextFile": "Volgend bestand",
+            "zoomIn": "Inzoomen",
+            "zoomOut": "Uitzoomen",
+            "fitBoard": "Hele bord in beeld",
+            "fitBox": "Box 1 tot 9 in beeld"
+        }
+    },
+    "viewSettings": {
+        "layoutDescriptions": {
+            "table": "Vergelijk waarden over kolommen heen.",
+            "list": "Rijen met een naam: mensen, bedrijven, berichten.",
+            "gallery": "Rijen herkenbaar aan een afbeelding: producten, aanbod.",
+            "board": "Rijen die door statussen gaan: een pipeline, taken."
+        },
+        "editTitle": "Weergave bewerken",
+        "newTitle": "Nieuwe weergave",
+        "description": "Een weergave van <mono>{table}</mono>. Iedereen die deze tabel opent ziet hem, en de coworker kan hem in de chat tonen.",
+        "name": "Naam",
+        "namePlaceholder": "bijv. Pipeline",
+        "layout": "Indeling",
+        "columns": "Kolommen",
+        "columnsHint": "Niet-aangevinkte kolommen blijven in de tabel, ze zijn alleen verborgen in deze weergave.",
+        "groupBy": "Groeperen op",
+        "roles": {
+            "title": "Titel",
+            "subtitle": "Ondertitel",
+            "image": "Afbeelding",
+            "badge": "Badge",
+            "value": "Waarde",
+            "date": "Datum"
+        },
+        "pictureShape": "Vorm van de afbeelding",
+        "shapes": {
+            "square": "Vierkant",
+            "landscape": "Liggend",
+            "portrait": "Staand"
+        },
+        "sortBy": "Sorteren op",
+        "insertionOrder": "Volgorde van invoer",
+        "ascending": "Oplopend",
+        "descending": "Aflopend",
+        "formats": "Opmaak",
+        "formatsHint": "Hoe elke waarde wordt getoond: een prijs, een datum, een beoordeling, een status.",
+        "formatOf": "Opmaak van {column}",
+        "plainFormat": "Gewoon",
+        "colors": "Kleuren",
+        "colorsBoardHint": "De kolommen hier komen eerst, in deze volgorde.",
+        "emptyValue": "Leeg",
+        "colorOf": "Kleur van {value}",
+        "colorOfEmpty": "Kleur van lege waarden",
+        "automaticColor": "Automatisch",
+        "create": "Weergave aanmaken",
+        "none": "Geen",
+        "pickColumn": "Kies een kolom",
+        "preview": "Voorbeeld",
+        "nameRequired": "Geef de weergave een naam",
+        "titleColumnRequired": "Kies de kolom die elk item een naam geeft",
+        "groupByRequired": "Kies de kolom waarvan de waarden de kolommen worden"
+    },
+    "engineWaitlist": {
+        "title": "We zitten op dit moment vol",
+        "subtitle": "Er zijn vandaag te veel teams bijgekomen en elke machine is bezet. Je staat op de wachtlijst: je antwoorden zijn opgeslagen, en deze pagina gaat vanzelf open zodra er een machine vrijkomt.",
+        "signedInAs": "Ingelogd als <b>{email}</b>",
+        "signOut": "Uitloggen"
+    },
+    "sandboxReactivation": {
+        "title": "Heractivering aanvragen",
+        "description": "Je sandbox komt terug zodra we je aanvraag hebben goedgekeurd.",
+        "asideTitle": "Waarom is mijn sandbox gearchiveerd?",
+        "points": {
+            "archived": {
+                "label": "Gearchiveerd na 30 dagen ongebruikt",
+                "description": "Een sandbox houdt een machine draaiende, dus een sandbox die niemand opent geeft hem terug."
+            },
+            "kept": {
+                "label": "Er is niets weggegooid",
+                "description": "Je coworkers, hun geheugen en hun bestanden zijn met het archief bewaard."
+            },
+            "reviewed": {
+                "label": "We bekijken elke aanvraag",
+                "description": "Vertel ons wat je bouwt en we brengen je sandbox terug."
+            },
+            "restored": {
+                "label": "Terug precies zoals je hem achterliet",
+                "description": "Na goedkeuring duurt het herstellen een paar minuten."
+            }
+        },
+        "noteLabel": "Wat wil je bouwen?",
+        "noteHint": "Een zin of twee is genoeg.",
+        "submit": "Aanvraag versturen",
+        "failed": "Kon je aanvraag niet versturen. Probeer het opnieuw."
+    },
+    "paidApp": {
+        "slotAdded": "Plek toegevoegd aan je abonnement.",
+        "slotAddedTrial": "Plek toegevoegd, {price} tijdens je proefperiode.",
+        "slotRemoved": "Plek teruggegeven. Hij blijft bruikbaar tot je volgende verlenging."
+    },
+    "linkedinPro": {
+        "description": "De LinkedIn-accounts waarmee je coworkers werken.",
+        "connectDescription": "Koppel het LinkedIn-account waarmee je coworkers werken.",
+        "approvalNotSeen": "LinkedIn heeft de goedkeuring nog niet gezien. Tik op Ja in de app en probeer het opnieuw.",
+        "codeResent": "Er is een nieuwe code onderweg.",
+        "connect": {
+            "title": "LinkedIn koppelen",
+            "reconnectTitle": "LinkedIn opnieuw koppelen"
+        },
+        "checkpoint": {
+            "title": "Bevestig dat jij het bent",
+            "hint": "LinkedIn vraagt om een tweede stap"
+        }
+    },
+    "whatsappPro": {
+        "description": "De WhatsApp-nummers waarmee je coworkers werken.",
+        "connectDescription": "Koppel het WhatsApp-nummer waarmee je coworkers werken.",
+        "connect": {
+            "title": "WhatsApp koppelen",
+            "reconnectTitle": "WhatsApp opnieuw koppelen"
+        },
+        "link": {
+            "title": "Telefoon koppelen",
+            "hint": "WhatsApp voegt {brand} toe als gekoppeld apparaat"
+        }
+    },
+    "subscriptionOffer": {
+        "title": "Laat je coworkers draaien op je Claude- of ChatGPT-abonnement",
+        "titleWithoutClaude": "Laat je coworkers draaien op je ChatGPT-abonnement of een API-sleutel",
+        "back": "Terug",
+        "connect": "Koppelen",
+        "or": "of",
+        "useApiKey": "API-sleutel gebruiken",
+        "plans": {
+            "claude": "Claude Pro of Max",
+            "codex": "ChatGPT Plus of Pro",
+            "grok": "SuperGrok"
+        },
+        "decline": {
+            "cloud": "Ik blijf liever op {brand}-credits",
+            "selfHosted": "Ik blijf liever op OpenRouter"
+        },
+        "offer": {
+            "title": "{brand} werkt beter met je Claude- of ChatGPT-abonnement",
+            "description": "Koppel het en je coworkers draaien op het abonnement waar je al voor betaalt.",
+            "titleWithoutClaude": "Je coworkers draaien op je eigen AI",
+            "descriptionWithoutClaude": "Koppel je ChatGPT-abonnement of een API-sleutel, en je coworkers draaien erop."
+        },
+        "arguments": {
+            "ownPlan": {
+                "label": "Iedereen brengt zijn eigen mee",
+                "description": "Elke teamgenoot koppelt het abonnement waarvoor hij betaalt. Geen gedeelde accounts."
+            },
+            "password": {
+                "label": "{brand} ziet je wachtwoord nooit",
+                "description": "Je keurt het goed op de eigen pagina van je provider, en nergens anders."
+            },
+            "unplug": {
+                "label": "Ontkoppel wanneer je wilt",
+                "descriptionCloud": "Ontkoppel met één klik en je coworkers vallen terug op {brand}-credits.",
+                "descriptionSelfHosted": "Ontkoppel met één klik en je coworkers vallen terug op je OpenRouter-sleutel."
+            }
+        },
+        "board": {
+            "title": "Elke coworker op een eigen verbinding",
+            "description": "Twee abonnementen en een API-sleutel, naast elkaar op hetzelfde bord.",
+            "crew": {
+                "sales": "Sales",
+                "customer_support": "Klantenservice",
+                "accounting": "Boekhouding"
+            }
+        },
+        "plan": {
+            "title": "Koppel je {name}-abonnement",
+            "linked": "Je coworkers draaien op {name}",
+            "switching": "Je coworkers stappen over op {name}"
+        },
+        "key": {
+            "title": "API-sleutel gebruiken",
+            "detail": "Je coworkers draaien op je sleutel, per token gefactureerd door de provider.",
+            "opencodeTitle": "OpenCode koppelen",
+            "opencodeDetail": "Plak je OpenCode-sleutel: de Go-modellen draaien op je abonnement, de Console-modellen op je credits.",
+            "field": "API-sleutel",
+            "placeholder": "Plak je sleutel",
+            "add": "Sleutel toevoegen",
+            "connecting": "Verbinden…",
+            "failed": "Sleutel toevoegen mislukt",
+            "somethingWentWrong": "Er ging iets mis. Probeer het opnieuw."
+        },
+        "connected": {
+            "title": "{name} is gekoppeld",
+            "planDetail": "Je coworkers draaien nu op je {name}-abonnement.",
+            "opencodeDetail": "Je coworkers draaien nu op je OpenCode Go-abonnement.",
+            "keyDetail": "Je coworkers draaien nu op deze sleutel.",
+            "done": "Klaar"
+        }
+    },
+    "boxPicker": {
+        "title": "Kies een Box",
+        "description": "De nieuwe coworker komt erin, op een vrije plek.",
+        "coworkers": "{count, plural, =0 {Nog geen coworker} one {# coworker} other {# coworkers}}"
+    },
+    "mcpConnect": {
+        "otherClient": "Anders",
+        "labels": {
+            "terminal": "Terminal",
+            "shellProfile": "Shell-profiel",
+            "coworkerPanel": "Coworker-paneel, MCP, Nieuw",
+            "serverUrl": "Server-URL",
+            "header": "Header",
+            "stdioClients": "Clients die alleen stdio spreken"
+        },
+        "hints": {
+            "codexCliOnly": "Codex CLI. Voeg in de ChatGPT-app een connector toe met alleen de server-URL: hij logt zelf in.",
+            "coworkerReach": "Geeft een van je coworkers hetzelfde bereik over deze workspace als een externe client.",
+            "urlOnly": "Voeg een eigen connector toe met alleen deze URL. Je wordt gevraagd in te loggen en dan de workspace en de toegang te kiezen."
+        }
+    },
+    "headerBar": {
+        "back": "Terug",
+        "backTo": "Terug naar {page}"
+    }
+}

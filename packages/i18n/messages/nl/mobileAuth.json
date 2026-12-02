@@ -1,0 +1,127 @@
+{
+    "start": {
+        "title": "Welkom bij Rerun",
+        "continueWithApple": "Doorgaan met Apple",
+        "continueWithGoogle": "Doorgaan met Google",
+        "continueWithPhone": "Doorgaan met telefoon",
+        "continueWithEmail": "Doorgaan met e-mail",
+        "or": "Of",
+        "welcome": "Welkom bij Rerun",
+        "ownServer": "Je eigen server gebruiken",
+        "useCloud": "Rerun Cloud gebruiken"
+    },
+    "back": "Terug",
+    "phone": {
+        "title": "Je telefoonnummer",
+        "unsupportedCountry": "We kunnen nog geen codes naar dit land sturen.",
+        "consent": "Door verder te gaan, ga je ermee akkoord dat Rerun contact met je opneemt via WhatsApp of sms.",
+        "sendByWhatsapp": "Via WhatsApp sturen",
+        "sendBySms": "Via sms sturen",
+        "countryLabel": "Land, {name}",
+        "numberLabel": "Telefoonnummer"
+    },
+    "email": {
+        "title": "Doorgaan met e-mail",
+        "label": "E-mail",
+        "placeholder": "jij@bedrijf.nl",
+        "send": "Code sturen"
+    },
+    "code": {
+        "title": "Voer de code in",
+        "sentByPhone": "Via {channel} gestuurd naar {number}",
+        "sentByEmail": "Gestuurd naar {email}",
+        "fieldLabel": "Verificatiecode",
+        "continue": "Doorgaan",
+        "resendIn": "Code opnieuw sturen over {seconds}s",
+        "resend": "Code opnieuw sturen",
+        "switchChannel": "Liever via {channel} sturen",
+        "differentNumber": "Ander nummer gebruiken",
+        "differentEmail": "Ander e-mailadres gebruiken"
+    },
+    "country": {
+        "search": "Zoeken",
+        "searchLabel": "Landen zoeken"
+    },
+    "errors": {
+        "generic": "Er ging iets mis. Probeer het opnieuw.",
+        "offline": "We konden Rerun niet bereiken. Controleer je verbinding en probeer het opnieuw.",
+        "session": "We konden je sessie niet openen. Probeer het opnieuw.",
+        "apple": "Inloggen met Apple is niet gelukt. Probeer het opnieuw.",
+        "google": "Inloggen met Google is niet gelukt. Probeer het opnieuw.",
+        "phone": {
+            "taken": "Met dit nummer log je al in op een ander Rerun-account.",
+            "same_number": "Dit is al het nummer van je account.",
+            "not_required": "Je telefoonnummer is al geverifieerd.",
+            "too_soon": "Er is al een code onderweg. Wacht even voordat je een nieuwe aanvraagt.",
+            "too_many": "Te veel codes aangevraagd voor dit nummer. Probeer het later opnieuw.",
+            "invalid_number": "Voer een geldig mobiel nummer in.",
+            "unsupported_country": "We kunnen nog geen codes naar dit land sturen. Gebruik e-mail of Google.",
+            "undeliverable": "We konden geen code op dit nummer afleveren. Probeer het andere kanaal, of gebruik e-mail of Google.",
+            "blocked": "We kunnen geen code naar dit nummer sturen. Gebruik e-mail of Google.",
+            "rate_limited": "Te veel pogingen met dit nummer. Probeer het later opnieuw.",
+            "wrong_code": "Deze code is onjuist of verlopen.",
+            "expired": "Deze code is verlopen. Vraag een nieuwe aan.",
+            "unavailable": "We konden je telefoon niet bereiken. Probeer het opnieuw, of gebruik het andere kanaal.",
+            "busy": "Inloggen met telefoon is nu erg druk. Gebruik e-mail of Google.",
+            "captcha_failed": "We konden niet bevestigen dat je geen robot bent. Probeer het opnieuw.",
+            "signed_out": "Maak eerst je account aan."
+        },
+        "email": {
+            "invalid_email": "Voer een geldig e-mailadres in",
+            "captcha_failed": "We konden niet bevestigen dat je geen robot bent. Probeer het opnieuw.",
+            "blocked_domain": "Dit e-maildomein wordt niet geaccepteerd. Gebruik een ander adres.",
+            "too_many": "Er zijn te veel accounts aangemaakt vanaf je netwerk. Probeer het later opnieuw.",
+            "too_many_codes": "Er zijn te veel codes aangevraagd vanaf je netwerk. Probeer het later opnieuw.",
+            "unavailable": "We konden je code niet sturen. Probeer het opnieuw.",
+            "rate_limited": "Te veel codes aangevraagd voor dit adres. Probeer het later opnieuw.",
+            "wrong_code": "Deze code is onjuist of verlopen."
+        }
+    },
+    "consent": {
+        "title": "Je coworkers draaien op AI",
+        "body": "Om je taken uit te voeren, stuurt Rerun je berichten, foto's, spraakberichten, bestanden en website naar AI-providers: OpenAI, Anthropic en Google via OpenRouter, en elke provider die je zelf koppelt.",
+        "noTraining": "De providers van Rerun trainen niet op je gegevens.",
+        "privacy": "Privacybeleid",
+        "notNow": "Niet nu",
+        "agree": "Akkoord en doorgaan"
+    },
+    "server": {
+        "title": "Je Rerun-server",
+        "address": "Serveradres",
+        "connect": "Verbinden",
+        "problems": {
+            "invalid": "Voer het adres van je Rerun-server in.",
+            "insecure": "Gebruik https:// buiten je lokale netwerk.",
+            "unreachable": "Kon deze server niet bereiken.",
+            "not-rerun": "Dit adres is geen Rerun-server.",
+            "outdated": "Werk deze Rerun-server bij om hem vanuit de app te gebruiken."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Nog één stap",
+            "subtitle": "Voer de 6-cijferige code uit je authenticator-app in.",
+            "wrong": "Onjuiste code. Probeer de code die je app nu toont.",
+            "verify": "Verifiëren"
+        },
+        "passkey": {
+            "title": "Bevestig dat jij het bent",
+            "subtitle": "Gebruik de passkey op dit apparaat: Face ID, Touch ID of je beveiligingssleutel.",
+            "use": "Mijn passkey gebruiken",
+            "failed": "De passkey reageerde niet. Probeer het opnieuw, of gebruik een andere methode."
+        },
+        "backup": {
+            "title": "Een back-upcode gebruiken",
+            "subtitle": "Elke code werkt één keer. Typ een van de codes die je hebt bewaard.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Verifiëren",
+            "wrong": "Deze code werkt niet. Controleer hem, of probeer een andere.",
+            "tooMany": "Te veel pogingen. Wacht een paar minuten en probeer het dan opnieuw.",
+            "back": "Terug naar de andere methoden"
+        },
+        "useApp": "Mijn authenticator-app gebruiken",
+        "usePasskey": "Mijn passkey gebruiken",
+        "useBackup": "Een back-upcode gebruiken",
+        "otherAccount": "Inloggen met een ander account"
+    }
+}

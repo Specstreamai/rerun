@@ -1,0 +1,511 @@
+{
+    "site": {
+        "title": "Rerun: AI-medewerkers op je ChatGPT- of Claude-abonnement",
+        "description": "AI-medewerkers voor sales, support, marketing en administratie, op je ChatGPT- of Claude-abonnement, onze credits of je API-sleutel. {trialDays} dagen gratis."
+    },
+    "nav": {
+        "items": {
+            "features": "Functies",
+            "useCases": "Toepassingen",
+            "industries": "Branches",
+            "templates": "Templates",
+            "whiteLabel": "White label",
+            "pricing": "Prijzen",
+            "community": "Community",
+            "resources": "Bronnen"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Coworkers",
+                "description": "Geef er een een taak, hij levert het werk af."
+            },
+            "coworker-manager": {
+                "label": "Coworker-manager",
+                "description": "Zeg wat je nodig hebt, hij zegt het tegen de juiste Coworker."
+            },
+            "computer-use": {
+                "label": "Computergebruik",
+                "description": "Hij werkt in je apps zoals een mens dat zou doen."
+            },
+            "tools": {
+                "label": "{count}+ tools inbegrepen",
+                "description": "Gmail, Stripe, HubSpot en elke MCP-server."
+            },
+            "human-in-the-loop": {
+                "label": "Mens in de loop",
+                "description": "Ze vragen het eerst bij alles wat ertoe doet."
+            },
+            "runs-24-7": {
+                "label": "Draait 24/7, in Europa",
+                "description": "'s Nachts, in het weekend, laptop dicht: hij draait door."
+            },
+            "second-brain": {
+                "label": "Tweede brein",
+                "description": "Hij kent je aanbod, je markt en je toon."
+            },
+            "workspaces": {
+                "label": "Workspaces",
+                "description": "Eén account, een workspace per bedrijf."
+            },
+            "invite-your-team": {
+                "label": "Nodig je hele team uit",
+                "description": "Iedereen op hetzelfde bord, zonder extra kosten."
+            },
+            "coworkers-work-together": {
+                "label": "Coworkers werken samen",
+                "description": "De een vindt de leads, de volgende schrijft ze aan."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Bureau",
+                "description": "Nieuwe klanten, oplevering en klantrapportages."
+            },
+            "freelancers": {
+                "label": "Freelance",
+                "description": "De backoffice waar je nooit tijd voor had."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Bestellingen, voorraad, reviews en de concurrentie."
+            },
+            "real-estate": {
+                "label": "Vastgoed",
+                "description": "Verkopers, aanvragen, aanbod en verhuur."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Pipeline, lanceringen, cijfers en support."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Churn, feedback, releases en inbound."
+            },
+            "legal": {
+                "label": "Juridisch en compliance",
+                "description": "Contracten, verplichtingen, deadlines en audits."
+            },
+            "recruiting": {
+                "label": "Recruitment en hr",
+                "description": "Screening, gesprekken en opvolging van kandidaten."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Leads vinden",
+                "description": "Vacatures, personeelsomvang en je CRM, gekruist."
+            },
+            "trackSales": {
+                "label": "Sales volgen",
+                "description": "Omzet, pipeline en de sheet, elke ochtend."
+            },
+            "runAds": {
+                "label": "Je advertenties beheren",
+                "description": "Uitgaven dagelijks bekeken, verliesgevers gepauzeerd."
+            },
+            "watchCompetitors": {
+                "label": "Concurrenten volgen",
+                "description": "Hun prijzen, hun lanceringen, jouw zoekwoordgaten."
+            },
+            "createContent": {
+                "label": "Content maken",
+                "description": "Van de wegzakkende zoekopdracht tot de opnieuw gepubliceerde post."
+            },
+            "postSocial": {
+                "label": "Posten op social media",
+                "description": "Elke ochtend een post, reacties beantwoord."
+            },
+            "replyCustomers": {
+                "label": "Klanten antwoorden",
+                "description": "Ongelezen threads gesorteerd en beantwoord in jouw toon."
+            },
+            "triageInbox": {
+                "label": "Je inbox sorteren",
+                "description": "Gelabeld, antwoorden klaargezet, twee voor jou."
+            },
+            "prepareMeetings": {
+                "label": "Je meetings voorbereiden",
+                "description": "Voor elk gesprek een korte briefing over wie je spreekt."
+            },
+            "trackOrders": {
+                "label": "Je bestellingen volgen",
+                "description": "Vertragingen gespot, je klanten als eerste ingelicht."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Experts",
+                "description": "Bekijk gescreende coworker-bouwers en huur ze in."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Word lid van de community en krijg direct hulp."
+            }
+        },
+        "resources": {
+            "docs": {
+                "label": "Documentatie",
+                "description": "Bouw, koppel en lanceer je coworkers."
+            },
+            "blog": {
+                "label": "Blog",
+                "description": "Productnieuws, gidsen en coworker-playbooks."
+            }
+        },
+        "faq": "FAQ",
+        "solution": "Oplossing",
+        "trialCta": "Proberen voor $0",
+        "openMenu": "Menu openen",
+        "closeMenu": "Menu sluiten",
+        "menu": "Menu",
+        "main": "Hoofdmenu",
+        "starOnGithub": "Ster op GitHub",
+        "login": "Inloggen",
+        "download": "Downloaden",
+        "openWebApp": "Web-app openen",
+        "browseAll": {
+            "label": "Alle templates bekijken",
+            "description": "De hele bibliotheek, elke categorie op één pagina."
+        },
+        "becomeExpert": "Word expert",
+        "startFree": "Gratis beginnen",
+        "goToApp": "Naar de app",
+        "logo": {
+            "brandKit": "Brand kit bekijken",
+            "copy": "Logo kopiëren (SVG)",
+            "download": "Logo downloaden"
+        },
+        "featureGroups": {
+            "coworkers": "Je Coworkers",
+            "how": "Hoe ze werken",
+            "everywhere": "Overal",
+            "control": "Jij houdt de controle"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Coworkers",
+                "description": "Geef er een een taak, hij levert het werk af."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Zeg wat je nodig hebt, hij briefet de juiste Coworker."
+            },
+            "coworkers-work-together": {
+                "label": "Coworkers werken samen",
+                "description": "De een vindt de leads, de volgende schrijft ze aan."
+            },
+            "second-brain": {
+                "label": "Tweede brein",
+                "description": "Je aanbod, je markt en je toon op één plek."
+            },
+            "computer-use": {
+                "label": "Computergebruik",
+                "description": "Hij werkt in je apps zoals een mens dat zou doen."
+            },
+            "your-computer": {
+                "label": "Je eigen computer",
+                "description": "Koppel je Mac of pc, roep hem op met # in de chat."
+            },
+            "tools": {
+                "label": "{connectors}+ tools",
+                "description": "Gmail, Stripe, LinkedIn, WhatsApp en elke MCP-server."
+            },
+            "lead-data": {
+                "label": "Lead- en SEO-data",
+                "description": "E-mails, telefoonnummers en rankings op aanvraag."
+            },
+            "desktop-app": {
+                "label": "Desktop-app",
+                "description": "Snel iets vragen vanuit elke app, je Coworkers in het dock."
+            },
+            "mobile-app": {
+                "label": "Mobiele app",
+                "description": "iPhone, iPad en Android, met widgets."
+            },
+            "runs-24-7": {
+                "label": "Draait 24/7, in Europa",
+                "description": "Routines en webhooks, ook als je laptop dicht is."
+            },
+            "human-in-the-loop": {
+                "label": "Mens in de loop",
+                "description": "Ze vragen het eerst bij alles wat ertoe doet."
+            },
+            "bring-your-own-ai": {
+                "label": "Je eigen AI",
+                "description": "Je Claude- of ChatGPT-abonnement, of je eigen API-sleutel."
+            },
+            "security": {
+                "label": "Beveiliging",
+                "description": "Versleutelde back-ups elke nacht, servers in Europa."
+            },
+            "workspaces": {
+                "label": "Workspaces en team",
+                "description": "Een workspace per bedrijf, je hele team gratis."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Bureau",
+                "description": "Nieuwe klanten, oplevering en klantrapportages."
+            },
+            "freelancers": {
+                "label": "Freelance",
+                "description": "De backoffice waar je nooit tijd voor had."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Bestellingen, voorraad, reviews en de concurrentie."
+            },
+            "real-estate": {
+                "label": "Vastgoed",
+                "description": "Verkopers, aanvragen, aanbod en verhuur."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Fundraising, pipeline en de lancering."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Churn, support, onboarding en releases."
+            },
+            "legal": {
+                "label": "Juridisch en compliance",
+                "description": "Contracten, verplichtingen, deadlines en audits."
+            },
+            "recruiting": {
+                "label": "Recruitment en hr",
+                "description": "Screening, gesprekken en opvolging van kandidaten."
+            },
+            "creators": {
+                "label": "Creators en media",
+                "description": "Scripts, montage, sponsors en de community."
+            },
+            "consulting": {
+                "label": "Consultancy en coaching",
+                "description": "Kennismakingsgesprekken, deliverables en opvolging."
+            },
+            "accounting": {
+                "label": "Boekhouding en finance",
+                "description": "Debiteuren, crediteuren, afsluiting en belastingen."
+            },
+            "marketing": {
+                "label": "Marketingteam",
+                "description": "Campagnes, content, SEO en de cijfers."
+            },
+            "sales": {
+                "label": "Salesteam",
+                "description": "Prospectie, pipeline en accountopvolging."
+            },
+            "hospitality": {
+                "label": "Horeca",
+                "description": "Gasten, reviews, personeel en evenementen."
+            },
+            "local-business": {
+                "label": "Lokaal bedrijf",
+                "description": "Aanvragen, reviews, facturen en de boekhouding."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Leads vinden",
+                "description": "Vacatures, personeelsomvang en je CRM, gekruist."
+            },
+            "track-sales": {
+                "label": "Sales volgen",
+                "description": "Omzet, pipeline en de sheet, elke ochtend."
+            },
+            "run-ads": {
+                "label": "Je advertenties beheren",
+                "description": "Uitgaven dagelijks bekeken, verliesgevers gepauzeerd."
+            },
+            "watch-competitors": {
+                "label": "Concurrenten volgen",
+                "description": "Hun prijzen, hun lanceringen, jouw zoekwoordgaten."
+            },
+            "create-content": {
+                "label": "Content maken",
+                "description": "Van de wegzakkende zoekopdracht tot de opnieuw gepubliceerde post."
+            },
+            "post-on-social": {
+                "label": "Posten op social media",
+                "description": "Elke ochtend een post, reacties beantwoord."
+            },
+            "reply-to-customers": {
+                "label": "Klanten antwoorden",
+                "description": "Ongelezen threads gesorteerd en beantwoord in jouw toon."
+            },
+            "triage-inbox": {
+                "label": "Je inbox sorteren",
+                "description": "Gelabeld, antwoorden klaargezet, twee voor jou."
+            },
+            "prepare-meetings": {
+                "label": "Je meetings voorbereiden",
+                "description": "Voor elk gesprek een korte briefing over wie je spreekt."
+            },
+            "track-orders": {
+                "label": "Je bestellingen volgen",
+                "description": "Vertragingen gespot, je klanten als eerste ingelicht."
+            },
+            "chase-invoices": {
+                "label": "Facturen najagen",
+                "description": "Achterstallige opgevolgd, betalingen gekoppeld."
+            },
+            "screen-candidates": {
+                "label": "Kandidaten screenen",
+                "description": "Sollicitaties gelezen, een shortlist met het waarom."
+            }
+        },
+        "breadcrumb": "Kruimelpad"
+    },
+    "github": {
+        "star": "Ster",
+        "ariaStar": "Geef Rerun een ster op GitHub",
+        "ariaCount": "Rerun op GitHub, {count} sterren"
+    },
+    "heroCta": "Begin nu gratis",
+    "finalCta": {
+        "proof": "{count}+ bedrijven draaien op Rerun",
+        "titleLead": "Neem Coworkers aan op het <switch></switch>",
+        "titleTail": "abonnement <mark>waar je al voor betaalt.</mark>",
+        "steps": {
+            "plug": "Koppel je abonnement",
+            "hire": "Stel je Coworkers in",
+            "run": "Run je bedrijf met Coworkers"
+        },
+        "step": "{rank}. {label}"
+    },
+    "openSource": {
+        "announce": "Rerun is nu open source<wide> onder AGPL-3.0</wide>",
+        "cta": "Geef ons een ster op GitHub"
+    },
+    "footer": {
+        "ctaTitle": "Je eerste coworker staat<br></br>drie minuten verderop",
+        "ctaButton": "Gratis beginnen",
+        "tagline": "Laat je werk draaien op coworkers. Bouw ze, kijk hoe ze werken en houd alles in het oog.",
+        "productHuntAlt": "Rerun - Open-source AI-coworkers die echt het werk doen | Product Hunt",
+        "columns": {
+            "features": "Functies",
+            "industries": "Branches",
+            "solutions": "Oplossingen",
+            "compare": "Vergelijken",
+            "guides": "Gidsen",
+            "resources": "Bronnen",
+            "legal": "Juridisch"
+        },
+        "resources": {
+            "about": "Over ons",
+            "docs": "Docs",
+            "github": "GitHub",
+            "pricing": "Prijzen",
+            "support": "Support",
+            "templates": "Templates",
+            "compare": "Vergelijken",
+            "blog": "Blog",
+            "findExpert": "Vind een expert",
+            "becomeExpert": "Word expert",
+            "whatsNew": "Wat is er nieuw",
+            "brandKit": "Brand kit",
+            "community": "Community",
+            "affiliate": "Affiliateprogramma",
+            "partnerBadge": "Partnerbadge"
+        },
+        "compareLink": "Rerun vs {name}",
+        "guides": {
+            "aiEmployees": "AI-medewerkers",
+            "smallBusiness": "AI-agents voor kleine bedrijven",
+            "cost": "Kosten van een AI-medewerker",
+            "noCode": "No-code AI-agentbouwers",
+            "n8n": "Alternatieven voor n8n",
+            "personal": "Persoonlijke AI-agents",
+            "hermes": "Alternatieven voor Hermes"
+        },
+        "legal": {
+            "terms": "Algemene voorwaarden",
+            "refunds": "Terugbetalingsbeleid",
+            "acceptableUse": "Aanvaardbaar gebruik",
+            "creatorTerms": "Voorwaarden voor creators",
+            "privacy": "Privacybeleid",
+            "cookies": "Cookiebeleid",
+            "dpa": "Verwerkersovereenkomst",
+            "partnerTerms": "White label-voorwaarden"
+        },
+        "copyright": "© {year} Rerun door {legalName}. Alle rechten voorbehouden.",
+        "language": "Taal",
+        "categories": {
+            "agencies": "Bureaus",
+            "ecommerce": "E-commerce",
+            "saas": "SaaS",
+            "sales": "Sales",
+            "recruiting": "Recruitment",
+            "real-estate": "Vastgoed",
+            "legal": "Juridisch en compliance",
+            "creators": "Creators",
+            "productivity": "Productiviteit",
+            "other": "Overig"
+        },
+        "cookieSettings": "Cookie-instellingen"
+    },
+    "discord": "Word lid van onze Discord",
+    "tabNudge": {
+        "firstCoworker": "3 min tot je eerste coworker",
+        "allDay": "Coworkers die 24/7 voor je draaien",
+        "welcomeGuest": "Welkom terug. Je eerste coworker staat 3 minuten verderop.",
+        "welcomeMember": "Welkom terug. Je coworkers draaien in de app.",
+        "start": "Gratis beginnen",
+        "goToApp": "Naar de app",
+        "dismiss": "Sluiten"
+    },
+    "notFound": {
+        "homeAria": "Rerun-startpagina",
+        "title": "Deze pagina wijkt af van het script.",
+        "body": "De pagina die je zoekt bestaat niet of is verplaatst. We helpen je weer op weg.",
+        "back": "Terug naar home"
+    },
+    "crash": {
+        "title": "Er ging iets mis.",
+        "body": "Deze pagina liep tegen een onverwachte fout aan. Laad hem opnieuw om verder te gaan waar je was.",
+        "reload": "Opnieuw laden",
+        "back": "Terug naar home"
+    },
+    "og": {
+        "default": {
+            "line1": "Laat je taken",
+            "line2": "doen door AI",
+            "accent": "Zelfs terwijl je slaapt."
+        },
+        "experts": {
+            "line1": "Huur de beste",
+            "accent": "AI-experts in",
+            "cta": "Expert inhuren",
+            "hire": "Inhuren",
+            "badges": {
+                "Studio": "Studio",
+                "Freelancer": "Freelancer",
+                "Expert": "Expert"
+            }
+        },
+        "compare": {
+            "vs": "Rerun vs",
+            "cta": "Bekijk de vergelijking"
+        }
+    },
+    "composerPlaceholder": "Stuur een bericht...",
+    "dialog": {
+        "close": "Sluiten"
+    },
+    "app": {
+        "download": "App downloaden",
+        "appStore": "Download in de App Store",
+        "playStore": "Ontdek het op Google Play",
+        "menu": "macOS, Windows en Linux",
+        "desktop": "Desktop-app",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

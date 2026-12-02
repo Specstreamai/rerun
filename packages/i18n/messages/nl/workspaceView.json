@@ -1,0 +1,75 @@
+{
+    "switch": {
+        "label": "Weergave",
+        "board": "Bord",
+        "simple": "Klassiek"
+    },
+    "list": {
+        "label": "Coworkers",
+        "search": "Zoeken",
+        "empty": "Nog geen coworkers",
+        "newBox": "Nieuwe Box",
+        "emptyBox": "Geen coworkers",
+        "boxMore": "Acties voor {name}"
+    },
+    "tile": {
+        "more": "Meer voor {name}",
+        "newConversation": "Nieuw gesprek",
+        "allConversations": "Alle gesprekken",
+        "card": "Coworker-kaart",
+        "pin": "Bovenaan vastzetten",
+        "unpin": "Losmaken"
+    },
+    "chat": {
+        "allConversations": "Alle gesprekken",
+        "allConversationsRunning": "{count, plural, one {Alle gesprekken, # actief} other {Alle gesprekken, # actief}}",
+        "pick": "Kies links een coworker.",
+        "card": "Coworker-kaart"
+    },
+    "line": {
+        "paused": "Gepauzeerd",
+        "waiting": "Wacht op jou",
+        "error": "Er ging iets mis",
+        "working": "Aan het werk",
+        "workingOn": "Aan het werk · {detail}",
+        "asleep": "Slaapt",
+        "asleepAbout": "Slaapt · {about}",
+        "you": "Jij: {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Vraag wat je wilt",
+        "card": "{named, select, yes {Kaart van {name}} other {Chief of Staff-kaart}}",
+        "rename": "Geef je Chief of Staff een naam"
+    },
+    "details": {
+        "label": "Kaart van {name}"
+    },
+    "phone": {
+        "pinned": "Vastgezet",
+        "recent": "Recent",
+        "byBox": "Per Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Check-ins",
+        "toggle": "Zelf inchecken",
+        "next": "Volgende check {when}",
+        "waiting": "Wacht tot iemand eerst schrijft",
+        "off": "Uit",
+        "unavailable": "Uitgeschakeld op deze server",
+        "switchedOff": "Zet check-ins eerst aan",
+        "recent": "Recent",
+        "runNow": "Nu inchecken",
+        "started": "Bezig met inchecken. Je krijgt alleen een bericht als er iets te melden is.",
+        "empty": "Nog geen check-in",
+        "reasons": {
+            "pulse": "Dagelijkse check, niets te melden",
+            "promise": "Teruggekomen zoals beloofd, niets nieuws",
+            "manual": "Ingecheckt, niets te melden"
+        },
+        "failed": "Check-in niet afgerond",
+        "running": "Bezig met inchecken",
+        "stopped": "Check-in gestopt"
+    }
+}

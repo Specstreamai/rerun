@@ -1,0 +1,97 @@
+{
+    "detail": {
+        "readOnly": "Dit bestand is alleen-lezen",
+        "stillLoading": "Dit bestand wordt nog geladen",
+        "previousFile": "Vorig bestand",
+        "nextFile": "Volgend bestand",
+        "editNotText": "Alleen tekstbestanden kunnen hier worden bewerkt.",
+        "editTruncated": "Dit bestand heeft meer dan {limit} tekens en kan hier niet worden bewerkt. Download het of vraag de coworker om het te bewerken.",
+        "editBinary": "Dit bestand is geen tekst, dus hier bewerken zou het beschadigen."
+    },
+    "actions": {
+        "truncated": "Ingekort",
+        "edit": "Bewerken",
+        "download": "Downloaden",
+        "deleteFile": "Bestand verwijderen"
+    },
+    "delete": {
+        "title": "{name} verwijderen?",
+        "file": "Het bestand wordt van de box verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "folder": "De map en alles erin worden van de box verwijderd. Dit kan niet ongedaan worden gemaakt."
+    },
+    "editor": {
+        "unsaved": "Niet opgeslagen",
+        "cancel": "Annuleren",
+        "noChanges": "Geen wijzigingen",
+        "save": "Wijzigingen opslaan",
+        "conflictTitle": "{name} is gewijzigd op de Box",
+        "conflictDescription": "Iemand, of een coworker, heeft in dit bestand geschreven nadat je het opende. Als je nu opslaat, vervang je hun versie door de jouwe.",
+        "overwrite": "Overschrijven",
+        "keepTheirs": "Hun versie houden",
+        "discardTitle": "Je wijzigingen verwerpen?",
+        "discardDescription": "Je wijzigingen in {name} zijn nog niet opgeslagen. Als je de editor sluit, gaan ze verloren.",
+        "discard": "Wijzigingen verwerpen",
+        "keepEditing": "Verder bewerken"
+    },
+    "preview": {
+        "noPreview": "Geen voorbeeld beschikbaar voor dit bestandstype",
+        "download": "Downloaden",
+        "readFailed": "Dit bestand kon niet worden gelezen",
+        "showSource": "Bron tonen",
+        "showRendered": "Als pagina tonen"
+    },
+    "publish": {
+        "publish": "Publiceren",
+        "publishPublicly": "Openbaar publiceren",
+        "publishedLink": "Gepubliceerde link",
+        "publicLink": "Openbare link",
+        "open": "Openen",
+        "openPublicLink": "Openbare link openen",
+        "copyLink": "Link kopiëren",
+        "copyPublicLink": "Openbare link kopiëren",
+        "shareSettings": "Deelinstellingen",
+        "unpublish": "Offline halen",
+        "unshare": "Niet meer delen",
+        "unpublishTitle": "{name} offline halen?",
+        "unshareTitle": "{name} niet meer delen?",
+        "unpublishDescription": "De link werkt meteen niet meer, voor iedereen die hem heeft.",
+        "unshareDescription": "De openbare link werkt meteen niet meer. Wie hem heeft, krijgt een 404."
+    },
+    "empty": {
+        "title": "Lege map",
+        "goUp": "Eén niveau omhoog"
+    },
+    "grid": {
+        "parentDirectory": "Bovenliggende map",
+        "openFolder": "Map openen",
+        "open": "Openen",
+        "download": "Downloaden",
+        "rename": "Naam wijzigen",
+        "delete": "Verwijderen",
+        "published": "Gepubliceerd"
+    },
+    "list": {
+        "newName": "Nieuwe naam",
+        "dropHere": "Sleep bestanden of mappen hierheen om te uploaden",
+        "name": "Naam",
+        "size": "Grootte",
+        "type": "Type",
+        "empty": "Hier staat nog niets. Alles wat een coworker voor de hele workspace downloadt, maakt of bewerkt, komt in deze map terecht, net als wat je op deze pagina neerzet.",
+        "actionsFor": "Acties voor {name}",
+        "folder": "Map",
+        "file": "Bestand"
+    },
+    "uploadOutcome": {
+        "allFailed": "Upload mislukt",
+        "someFailed": "{failed} van {total, plural, one {# bestand} other {# bestanden}} kon niet worden geüpload",
+        "uploaded": "{count, plural, one {# bestand} other {# bestanden}} geüpload",
+        "sessionExpired": "Je sessie is verlopen. Laad de pagina opnieuw en probeer het nog eens.",
+        "tooLarge": "Dit bestand is te groot om te uploaden.",
+        "retryLater": "Upload mislukt. Probeer het zo opnieuw.",
+        "networkFailed": "Upload mislukt. Controleer je verbinding en probeer het opnieuw.",
+        "oversized": "{names}{more, plural, =0 {} one { en nog #} other { en nog #}} {count, plural, one {is} other {zijn}} groter dan de limiet van {limit} MB.",
+        "machineUpdating": "De machine van deze workspace was aan het updaten. Probeer de upload opnieuw.",
+        "engineUpdateNeeded": "Deze workspace draait op een machine die een engine-update nodig heeft om bestanden groter dan {limit} MB te accepteren. Die update gebeurt vanzelf, dus probeer het over een paar minuten opnieuw.",
+        "machineUnreachable": "{name} kon niet worden geüpload. Je machine is misschien onbereikbaar."
+    }
+}

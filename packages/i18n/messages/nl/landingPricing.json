@@ -1,0 +1,292 @@
+{
+    "seo": {
+        "title": "Prijzen",
+        "headline": "Eén abonnement. Alles inbegrepen.",
+        "description": "Eén Rerun-abonnement vanaf {price} per maand: onbeperkt agents en gebruikers, je eigen privémachine, elke app en onbeperkt runs. {trialDays} dagen gratis proberen.",
+        "breadcrumbHome": "Home"
+    },
+    "hero": {
+        "eyebrow": "Prijzen",
+        "description": "Probeer Rerun {trialDays} dagen gratis. Kies daarna hoeveel Coworkers je nodig hebt, en nodig je hele team uit."
+    },
+    "price": {
+        "perMonth": "/maand",
+        "perMonthBilledYearly": "/maand, {total}/jaar gefactureerd",
+        "once": "eenmalig"
+    },
+    "billing": {
+        "label": "Factuurperiode",
+        "monthly": "Maandelijks",
+        "yearly": "Jaarlijks",
+        "discount": "-{percent}%"
+    },
+    "tiers": {
+        "trial": {
+            "name": "Gratis proefperiode",
+            "description": "Zet je eerste Coworkers aan het werk en zie wat ze kunnen.",
+            "control": "Met een kaart start je de proefperiode en {trialDays} dagen lang wordt er niets afgeschreven. Zeg je eerder op, dan betaal je niets.",
+            "cta": "Start je gratis proefperiode van {trialDays} dagen",
+            "featuresLabel": "De gratis proefperiode bevat",
+            "features": {
+                "agents": "<b>Tot {agents} Coworkers</b> om je eerste taken over te dragen",
+                "seats": "<b>Onbeperkt gebruikers</b> om het met je team te proberen",
+                "credits": "<b>{credits, plural, one {# gratis credit} other {# gratis credits}}</b> om het uit te proberen",
+                "models": "Dezelfde <b>slimme modellen</b> als Pro",
+                "privacy": "Je data blijft in een <b>privé, beveiligde workspace</b>",
+                "apps": "<b>{connectors}+ apps & MCP's</b> waarin je Coworkers kunnen werken",
+                "byom": "Koppel je <b>eigen AI-abonnement</b> of API-sleutel"
+            }
+        },
+        "pro": {
+            "name": "Pro",
+            "description": "Voor teams die elke dag Coworkers aan het werk zetten.",
+            "cta": "Aan de slag",
+            "featuresLabel": "Alles uit de gratis proefperiode, plus",
+            "features": {
+                "coworkers": "<b>Onbeperkt Coworkers</b> die naast elkaar voor je werken",
+                "seats": "<b>Onbeperkt gebruikers</b>, geen kosten per gebruiker",
+                "team": "Beheer je Coworkers met <b>je hele team</b>",
+                "credits": "<b>{credits, plural, one {# credit} other {# credits}} van ons</b>, elke maand",
+                "autopilot": "Zet je bedrijf op <b>Autopilot</b>"
+            },
+            "creditsNote": "Altijd bij te kopen"
+        }
+    },
+    "socialApps": {
+        "label": "Add-ons",
+        "caption": "Volledige toegang tot je account, net als jij.",
+        "lede": "Alles wat jij met de hand doet, kunnen je Coworkers ook.",
+        "details": "Wat je Coworkers met {app} kunnen",
+        "add": "{app} toevoegen",
+        "price": "<b>+{price}</b>/maand",
+        "can": {
+            "linkedin_slot": {
+                "search": "Mensen zoeken, profielen lezen",
+                "invite": "Uitnodigingen versturen en accepteren",
+                "message": "Berichten sturen, elk gesprek lezen",
+                "post": "Posten, reageren en liken"
+            },
+            "whatsapp_slot": {
+                "send": "Berichten, bestanden, spraakberichten sturen",
+                "reply": "Elke chat lezen en beantwoorden",
+                "check": "Nummers op WhatsApp controleren"
+            }
+        }
+    },
+    "enterprise": {
+        "name": "Enterprise",
+        "description": "Voor grote organisaties met eigen eisen",
+        "features": {
+            "everything": "Alles in Rerun",
+            "infrastructure": "Infrastructuur op maat",
+            "infrastructureDetail": "Dedicated of self-hosted: je Coworkers draaien waar je organisatie ze nodig heeft.",
+            "support": "Persoonlijke support",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "cta": "Contact met sales",
+        "ctaNote": "Prijs op maat, afgestemd op je organisatie"
+    },
+    "plan": {
+        "tagline": "Alles wat je nodig hebt om Coworkers aan het werk te zetten",
+        "from": "Vanaf",
+        "flexible": "Voeg Coworkers of credits toe wanneer je ze nodig hebt.",
+        "cta": "Start je gratis proefperiode",
+        "trialNote": "{trialDays} dagen gratis · kaart vereist, vandaag {free}",
+        "included": "Inbegrepen",
+        "alsoIncluded": "Ook inbegrepen",
+        "features": {
+            "coworkers": {
+                "label": "Onbeperkt Coworkers",
+                "caption": "Zoveel Coworkers als je nodig hebt, naast elkaar, elk met een eigen taak en eigen tools."
+            },
+            "machine": {
+                "label": "Je eigen machine",
+                "caption": "Een privécomputer in de cloud waar elke Coworker van je workspace woont en zijn bestanden en data deelt. Alleen van jou."
+            },
+            "seats": {
+                "label": "Onbeperkt gebruikers",
+                "caption": "Je hele team in dezelfde workspace, zonder kosten per gebruiker."
+            },
+            "byoAi": {
+                "label": "Gebruik je eigen AI",
+                "caption": "Optioneel: je eigen sleutel, abonnement of lokale model."
+            },
+            "apps": {
+                "label": "{connectors}+ apps",
+                "caption": "Al je tools klaar om te koppelen, plus elke MCP of API."
+            },
+            "delegate": {
+                "label": "Elke taak uitbesteden",
+                "caption": "Draag het routinewerk over. Je Coworkers doen het dag en nacht."
+            },
+            "invite": {
+                "label": "Nodig je teamgenoten uit",
+                "caption": "Deel je workspace en bouw samen je Coworkers."
+            }
+        }
+    },
+    "addons": {
+        "label": "Add-ons",
+        "title": "Groei stap voor stap.",
+        "lede": "Geen extra niveau. Neem meer wanneer je het nodig hebt.",
+        "items": {
+            "machine_medium": {
+                "title": "Medium machine",
+                "unit": "{vcpus} vCPU, {memory} GB geheugen, {disk} GB schijf",
+                "caption": "Voor een workspace waarvan de coworkers de schijf vullen of veel browsers openen. In plaats van de inbegrepen Small."
+            },
+            "machine_large": {
+                "title": "Large machine",
+                "unit": "{vcpus} vCPU, {memory} GB geheugen, {disk} GB schijf",
+                "caption": "Voor veel coworkers tegelijk, video en datawerk."
+            },
+            "storage_pack": {
+                "title": "Extra opslag",
+                "unit": "+{gb} GB per pakket, tot {max} pakketten",
+                "caption": "Meer schijfruimte op elke machine, gefactureerd met het abonnement."
+            },
+            "credit_pack": {
+                "title": "Rerun-credits",
+                "unit": "+{credits, plural, one {# credit} other {# credits}}, verlopen nooit",
+                "caption": "Meer credits voor de modellen die wij hosten, bovenop het abonnement. Eenmalig betaald."
+            }
+        }
+    },
+    "comparison": {
+        "badge": "Vergelijking",
+        "title": "Waarom mensen overstappen op Rerun.",
+        "compareWith": "Vergelijk Rerun met",
+        "fullComparison": "Lees de volledige vergelijking Rerun vs {competitor}",
+        "allComparisons": "Alle vergelijkingen",
+        "alsoCompared": "Ook vergeleken",
+        "versus": "Rerun vs {competitor}"
+    },
+    "faq": {
+        "label": "Vragen over prijzen",
+        "title": "Vragen over de rekening.",
+        "items": {
+            "basePlan": {
+                "question": "Wat krijg ik met het basisabonnement?",
+                "answer": "Onbeperkt Coworkers, je eigen privémachine in de cloud, onbeperkt gebruikers en {credits, plural, one {# credit} other {# credits}} per maand, plus elke app, elke template en onbeperkt runs. Er zit geen functie achter een duurder niveau."
+            },
+            "trial": {
+                "question": "Is er een gratis proefperiode?",
+                "answer": "Ja, {trialDays} dagen met {agents} coworkers en {trialCredits, plural, one {# credit} other {# credits}}. Een kaart is vereist, vandaag wordt {free} afgeschreven en het abonnement start op dag {trialDays}. Je bouwt je eerste team, ziet het werken en beslist daarna. Zeg je op voordat de proefperiode afloopt, dan betaal je niets."
+            },
+            "perTask": {
+                "question": "Rekenen jullie per taak of per run?",
+                "answer": "Nee. Je Coworkers kunnen elk uur van elke dag draaien voor dezelfde vaste prijs, hoeveel je er ook bouwt. Uitvoeringen worden nooit geteld."
+            },
+            "ownAi": {
+                "question": "Kan ik mijn eigen AI-abonnement of API-sleutels gebruiken?",
+                "answer": "Ja. Koppel je Claude- of ChatGPT-abonnement, je eigen API-sleutels of een lokaal model, en de modellen kosten je bij ons niets. De inbegrepen credits zijn er voor als je dat liever niet doet."
+            },
+            "whereRun": {
+                "question": "Waar draaien mijn Coworkers eigenlijk?",
+                "answer": "Op je eigen privécomputer in de cloud, één per workspace, waar je Coworkers wonen en je data blijft. Daarbinnen orden je ze in Boxes, per team, per klant of per project, zoveel als je wilt."
+            },
+            "addons": {
+                "question": "Hoe werken add-ons?",
+                "answer": "Het is geen extra abonnement. Een grotere machine en extra opslag worden elke maand met het abonnement gefactureerd. Rerun-credits betaal je eenmalig en ze verlopen nooit: koop er meer wanneer je ze nodig hebt."
+            },
+            "removeAddon": {
+                "question": "Wat gebeurt er als ik een add-on verwijder?",
+                "answer": "Je houdt wat je hebt betaald tot het einde van de factuurperiode, en vanaf de volgende factuur geldt het lagere bedrag. Er wordt midden in de maand niets afgesloten."
+            },
+            "cancel": {
+                "question": "Kan ik altijd opzeggen?",
+                "answer": "Ja, met één klik in je factuurinstellingen, zonder opzegtermijn en zonder iemand te hoeven mailen. Ons terugbetalingsbeleid regelt de rest."
+            },
+            "taxes": {
+                "question": "Zijn belastingen bij de prijs inbegrepen?",
+                "answer": "Prijzen zijn exclusief belasting. Btw of sales tax wordt, als die in jouw land geldt, bij het afrekenen berekend en toegevoegd."
+            },
+            "enterprise": {
+                "question": "Bieden jullie Enterprise-prijzen aan?",
+                "answer": "Ja. Dedicated of self-hosted infrastructuur, SSO, een SLA en persoonlijke support, geprijsd voor je organisatie. Neem contact op via help@rerun.build."
+            }
+        }
+    },
+    "lifetime": {
+        "seo": {
+            "title": "Rerun lifetime deal",
+            "description": "Betaal {price} eenmalig en houd Rerun voor altijd: onbeperkt coworkers en teamgenoten op je eigen privémachine, met je eigen AI."
+        },
+        "eyebrow": "Lifetime deal",
+        "headline": "Rerun voor altijd, eenmalig betaald",
+        "description": "Onbeperkt coworkers en teamgenoten op je eigen privémachine. Eén betaling, geen abonnement.",
+        "price": {
+            "once": "eenmalig",
+            "instead": "in plaats van <s>{monthly} per maand</s>"
+        },
+        "cta": "Lifetime-toegang kopen",
+        "tiers": {
+            "label": "Prijzen",
+            "title": "Terugverdiend in {months, plural, one {# maand} other {# maanden}}",
+            "lede": "Het maandabonnement kost {monthly} per maand. De lifetime deal kost {price}, eenmalig.",
+            "pro": {
+                "description": "Betaal elke maand, zolang je Rerun gebruikt.",
+                "control": "Dat is {yearly} per jaar, en {threeYears} over 3 jaar.",
+                "featuresLabel": "Pro bevat"
+            },
+            "lifetime": {
+                "name": "Lifetime",
+                "description": "Betaal één keer en houd Rerun voorgoed.",
+                "control": "Terugverdiend in {months, plural, one {# maand} other {# maanden}}. Niets te verlengen.",
+                "featuresLabel": "Lifetime bevat",
+                "features": {
+                    "coworkers": "<b>Onbeperkt Coworkers</b> die naast elkaar voor je werken",
+                    "seats": "<b>Onbeperkt gebruikers</b>, geen kosten per gebruiker",
+                    "machine": "Je eigen <b>privémachine</b>, die dag en nacht draait",
+                    "ownAi": "Je eigen AI: <b>een API-sleutel</b> of <b>je ChatGPT-abonnement</b>",
+                    "noCredits": "Rerun-tegoed <b>niet inbegrepen</b>"
+                }
+            }
+        },
+        "plan": {
+            "label": "Inbegrepen",
+            "title": "Jouw AI, jouw team, jouw planning"
+        },
+        "steps": {
+            "label": "Zo werkt het",
+            "title": "Drie stappen, twee minuten",
+            "pay": {
+                "title": "Betaal eenmalig",
+                "body": "Reken binnen een minuut af via Stripe."
+            },
+            "code": {
+                "title": "Ontvang je code",
+                "body": "Je ziet hem direct na de betaling, en hij komt in je inbox."
+            },
+            "redeem": {
+                "title": "Wissel hem in",
+                "body": "Log in, plak de code en je workspace gaat over op het lifetime-abonnement."
+            }
+        },
+        "faq": {
+            "label": "FAQ",
+            "title": "Vragen",
+            "subscribed": {
+                "question": "Ik betaal al voor een maandabonnement. Kan ik overstappen?",
+                "answer": "Ja. Mail help@rerun.build voordat je je code inwisselt, en wij zetten je workspace over op het lifetime-abonnement."
+            },
+            "workspaces": {
+                "question": "Kan één code meerdere workspaces ontgrendelen?",
+                "answer": "Eén code zet één workspace over. Koop een code per workspace."
+            },
+            "ownAi": {
+                "question": "Op welke AI draaien mijn coworkers?",
+                "answer": "Op je eigen: een API-sleutel van de provider die je kiest, of je ChatGPT-abonnement. Rerun-tegoed hoort niet bij de deal."
+            },
+            "notIncluded": {
+                "question": "Wat is niet inbegrepen?",
+                "answer": "Rerun-tegoed, de AI die we op gebruik factureren. Je coworkers draaien in plaats daarvan op je eigen API-sleutel of ChatGPT-abonnement."
+            },
+            "updates": {
+                "question": "Krijg ik nieuwe functies?",
+                "answer": "Ja. Een lifetime-workspace draait dezelfde Rerun als elke andere workspace, updates inbegrepen."
+            }
+        }
+    }
+}

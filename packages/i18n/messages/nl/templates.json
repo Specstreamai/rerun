@@ -1,0 +1,558 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "\"{title}\" is niet meer beschikbaar",
+        "buyFailed": "Kon \"{title}\" niet kopen",
+        "alreadyOnBoard": "\"{title}\" staat al op je board",
+        "alreadyOnBoardHint": "De coworkers openen waar je ze hebt achtergelaten.",
+        "notImported": "{name} kon niet worden geïmporteerd.",
+        "inactiveCount": "{count, plural, one {# ervan is inactief: je abonnement heeft geen vrije coworker-plek.} other {# ervan zijn inactief: je abonnement heeft geen vrije coworker-plek.}}",
+        "landed": "{count, plural, one {# coworker uit \"{title}\" staat nu op je board} other {# coworkers uit \"{title}\" staan nu op je board}}",
+        "openOne": "Open er een en start de installatie: hij koppelt samen met jou wat hij nodig heeft.",
+        "landedInactive": "Hij staat inactief op je board: je abonnement heeft geen vrije coworker-plek.",
+        "agentLanded": "\"{name}\" staat nu op je board",
+        "openIt": "Open hem en start de installatie: hij koppelt samen met jou wat hij nodig heeft.",
+        "webhooksMoved": "{count, plural, one {# webhook heeft een nieuwe URL: laat je diensten naar het eigen adres van de kopie wijzen.} other {# webhooks hebben een nieuwe URL: laat je diensten naar het eigen adres van de kopie wijzen.}}",
+        "schedulesDoubled": "{count, plural, one {# planning draait ook op de kopie. Zet hem uit als het werk niet twee keer moet gebeuren.} other {# planningen draaien ook op de kopie. Zet ze uit als het werk niet twee keer moet gebeuren.}}",
+        "copyReady": "Hij heeft alles wat het origineel had en is klaar om te draaien.",
+        "prepareBoxFailed": "Kon je Box niet voorbereiden",
+        "settingUp": "\"{title}\" wordt ingesteld",
+        "settingUpHint": "Je coworkers verschijnen zo op het board.",
+        "setUpFailed": "Kon \"{title}\" niet instellen"
+    },
+    "price": {
+        "free": "Gratis",
+        "monthly": "{amount}/mnd",
+        "useForFree": "Gratis gebruiken",
+        "hire": "{count, plural, one {Deze coworker aannemen · {price}} other {Deze # coworkers aannemen · {price}}}",
+        "hireCard": "Aannemen · {price}",
+        "purchased": "Gekocht",
+        "expired": "Verlopen",
+        "install": "Installeren",
+        "renew": "Verlengen"
+    },
+    "connectors": {
+        "none": "Geen apps nodig",
+        "label": "Apps: {names}"
+    },
+    "creator": {
+        "templateCount": "{count, plural, one {# template} other {# templates}}",
+        "rerunTeam": "{brand}-team",
+        "verified": "Geverifieerde maker"
+    },
+    "spotlight": {
+        "viewProfile": "Profiel van {name} bekijken",
+        "workWith": "Werk samen met {name}",
+        "badge": "Maker van de week",
+        "website": "Website",
+        "socialLabel": "{name} op {network}",
+        "openTemplate": "Template openen",
+        "recognizedFor": "Bekend om"
+    },
+    "about": {
+        "showMore": "Meer tonen",
+        "showLess": "Minder tonen"
+    },
+    "agentCard": {
+        "comesWith": "Inclusief",
+        "apps": "Apps",
+        "skills": "Skills",
+        "schedules": "Geplande taken",
+        "webhooks": "Webhooks",
+        "more": "+{count} meer"
+    },
+    "detail": {
+        "price": "Prijs",
+        "coworkers": "Coworkers",
+        "useCases": "Use cases",
+        "alsoDoes": "{coworker} doet ook",
+        "apps": "Apps",
+        "setupTime": "Insteltijd",
+        "minutes": "{minutes} min",
+        "category": "Categorie",
+        "about": "Over",
+        "whatYouNeed": "Wat je nodig hebt",
+        "carousel": "coworkers in deze template",
+        "securityTitle": "Beveiliging",
+        "securityBody": "Inloggegevens en privégegevens zijn uit deze template verwijderd. Apps komen ontkoppeld binnen, je geeft ze na de import toestemming.",
+        "cancelAnytime": "Altijd opzegbaar via je factuurinstellingen."
+    },
+    "library": {
+        "title": "Templatebibliotheek",
+        "templates": "Templates",
+        "hideDetails": "Details verbergen",
+        "newCoworker": "Nieuwe coworker",
+        "createCoworker": "Nieuwe coworker maken",
+        "viewProfile": "Profiel bekijken",
+        "filters": {
+            "app": "App",
+            "status": "Status"
+        },
+        "search": {
+            "placeholder": "Templates zoeken",
+            "clear": "Zoekopdracht wissen"
+        },
+        "mode": {
+            "coworkers": "Coworkers",
+            "use-cases": "Use cases"
+        },
+        "nav": {
+            "discover": "Ontdekken",
+            "all": "Alle"
+        },
+        "heading": {
+            "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+            "useCases": "{count, plural, one {# use case} other {# use cases}}",
+            "results": "Resultaten voor “{query}”",
+            "discoverEmpty": "De templates die je maakt, komen hier terecht.",
+            "discover": "Kant-en-klare coworkers, gebouwd door mensen die ze zelf gebruiken.",
+            "creator": "Maker"
+        },
+        "discover": {
+            "seeAll": "Alles bekijken",
+            "creators": "Makers",
+            "creatorsSubtitle": "De mensen achter de templates.",
+            "allCreators": "Alle makers",
+            "forYou": "Voor jou",
+            "forYouSubtitle": "Afgestemd op je branche en de apps die je gebruikt.",
+            "featured": "Uitgelicht",
+            "featuredSubtitle": "Zorgvuldig gekozen setups om eerst te bekijken.",
+            "justAdded": "Net toegevoegd",
+            "justAddedSubtitle": "De nieuwste templates op {brand}."
+        },
+        "empty": {
+            "filtered": "Geen template past bij deze filters",
+            "none": "Hier staat nog geen template",
+            "selfHosted": "Neem een coworker aan en sla hem op als template.",
+            "cloud": "Bouw hem zelf en verkoop hem op Rerun.",
+            "become": "Word Rerun-expert"
+        }
+    },
+    "scratch": {
+        "title": "Vanaf nul beginnen",
+        "description": "Geen template. Geef je coworker een naam en zet hem op het raster."
+    },
+    "section": {
+        "back": "Terug naar alle templates",
+        "filterBy": "Filteren op {title}"
+    },
+    "authoring": {
+        "prefill": "Magisch invullen",
+        "altText": "Alt-tekst schrijven",
+        "content": {
+            "title": "Inhoud",
+            "tagline": "Tagline",
+            "taglineHelp": "{count}/{limit}, één zin.",
+            "taglinePlaceholder": "Vindt prospects, schrijft het eerste bericht en volgt op tot ze antwoorden.",
+            "longDescription": "Lange beschrijving",
+            "longDescriptionPlaceholder": "Wat deze template doet, voor wie hij is en wat hij nodig heeft om te draaien."
+        },
+        "faq": {
+            "title": "FAQ",
+            "hint": "Getoond op de openbare pagina en als gestructureerde FAQ-data naar zoekmachines gestuurd.",
+            "empty": "Nog geen vraag. Vul ze automatisch in, of voeg er zelf een toe.",
+            "question": "Vraag",
+            "questionPlaceholder": "Welke accounts moet ik koppelen?",
+            "answer": "Antwoord",
+            "answerPlaceholder": "Twee of drie zinnen die de vraag op zichzelf beantwoorden.",
+            "remove": "Deze vraag verwijderen",
+            "add": "Vraag toevoegen"
+        },
+        "media": {
+            "title": "Media",
+            "videoUrl": "Video-URL",
+            "videoPlaceholder": "https://youtube.com/watch?v=… of een Loom-link",
+            "ogImage": "Eigen OG-afbeelding",
+            "ogImagePlaceholder": "Leeg laten om er een te genereren",
+            "ogImageHelp": "Stel dit alleen in voor een speciale social card.",
+            "gallery": "Galerij",
+            "galleryHelp": "Optioneel: kaarten tonen anders het coworker-board. Deze afbeeldingen illustreren de detailpagina, de eerste vooraan en een gegenereerde daar als je niets kiest. Sla op om te bewaren. Alt-tekst is aan te raden: ze komen op een geïndexeerde pagina terecht.",
+            "altCover": "Alt-tekst (cover)",
+            "alt": "Alt-tekst",
+            "cover": "Cover",
+            "remove": "Verwijderen",
+            "dropOverlay": "Afbeeldingen neerzetten",
+            "uploading": "Uploaden…",
+            "drop": "Zet afbeeldingen hier neer of klik om te kiezen"
+        },
+        "meta": {
+            "title": "Metadata",
+            "titleLabel": "Titel",
+            "titlePlaceholder": "Outbound SDR",
+            "slug": "Slug",
+            "category": "Categorie",
+            "setupTime": "Insteltijd (minuten)",
+            "setupTimeHelp": "Getoond op de openbare pagina. Wees eerlijk over het instellen van apps.",
+            "tags": "Tags",
+            "tagsPlaceholder": "outreach, sales, automatisering",
+            "tagsHelp": "Gescheiden door komma's. Gebruikt om te filteren op de openbare pagina.",
+            "metaTitle": "Metatitel",
+            "metaTitlePlaceholder": "{title}, AI-coworkertemplate",
+            "metaTitleDefault": "Standaard de titel",
+            "metaDescription": "Metabeschrijving",
+            "metaDescriptionHelp": "{count}/{limit}, tussen {min} en {limit} tekens om te publiceren.",
+            "metaDescriptionPlaceholder": "Een of twee zinnen voor zoekresultaten."
+        }
+    },
+    "capture": {
+        "failedRequest": "Het verzoek is niet aangekomen. Controleer je verbinding en probeer het opnieuw.",
+        "steps": {
+            "select": {
+                "title": "Coworkers vastleggen",
+                "description": "Kies de coworkers van wie de map deze template moet worden."
+            },
+            "review": {
+                "title": "Beveiligingscontrole",
+                "description": "Controleer wat elke coworker meeneemt en bevestig het voordat je vastlegt."
+            },
+            "done": {
+                "title": "Vastgelegd",
+                "description": "De archieven zijn opgeslagen en de template beschrijft nu deze coworkers."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "Geef je template een naam",
+                "description": "Het concept wordt opgeslagen zodra je bevestigt.",
+                "points": {
+                    "private": "Privé tot publicatie",
+                    "signed": "Ondertekend met je naam"
+                }
+            },
+            "select": {
+                "title": "Kies je coworkers",
+                "description": "De map van de coworker wordt vastgelegd zoals hij nu is.",
+                "points": {
+                    "snapshot": "Een momentopname, geen link",
+                    "edits": "Latere wijzigingen blijven bij jou"
+                }
+            },
+            "review": {
+                "title": "Beveiligingscontrole",
+                "description": "Geheimen worden verwijderd voordat er iets de box verlaat.",
+                "points": {
+                    "env": "Env-waarden gewist",
+                    "apps": "Apps gereset",
+                    "scan": "Scan op geheimen in bestanden en paden",
+                    "memories": "Herinneringen blijven achter"
+                }
+            },
+            "done": {
+                "title": "Vastleggen",
+                "description": "Het archief wordt privé opgeslagen en beschrijft de template.",
+                "points": {
+                    "stored": "Buiten bereik opgeslagen",
+                    "warnings": "Waarschuwingen, geen verrassingen"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "Geen coworker om vast te leggen",
+            "emptyDescription": "Maak eerst een coworker in een Box en kom dan hier terug.",
+            "box": "Box",
+            "boxPlaceholder": "Kies de Box met de coworkers",
+            "boxFallback": "Box",
+            "coworkers": "Coworkers",
+            "coworkersIn": "Coworkers in {box}",
+            "search": "Zoeken op naam of handle",
+            "selected": "{selected} van {total} geselecteerd",
+            "clear": "Wissen",
+            "selectAll": "Alles selecteren",
+            "noMatch": "Geen coworker past bij deze zoekopdracht."
+        },
+        "review": {
+            "reviewed": "{approved} van {total, plural, one {# coworker} other {# coworkers}} gecontroleerd",
+            "files": "{kept} van {total} bestanden, {size}",
+            "tools": "Tools",
+            "apps": "Apps",
+            "skills": "Skills",
+            "schedules": "Planningen",
+            "oneShot": "Eenmalig",
+            "webhooks": "Webhooks",
+            "memories": "Herinneringen",
+            "memoriesNote": "{count} vastgelegd, standaard uitgesloten van het archief",
+            "removed": "Verwijderd bij vertrek",
+            "toProvide": "Opnieuw in te vullen bij een kopie",
+            "envKeys": "Env-sleutels",
+            "flagged": "Gemarkeerde bestanden",
+            "flaggedKept": "{kept} van {total} bestanden die inloggegevens lijken te bevatten, zitten er nog in. Ze reizen mee in het archief.",
+            "flaggedOut": "{count, plural, one {# bestand lijkt} other {# bestanden lijken}} inloggegevens te bevatten. Ze blijven buiten het archief.",
+            "install": "Installatie",
+            "filesGroup": "Bestanden",
+            "hideFolder": "Map verbergen",
+            "showFolder": "Map tonen",
+            "kept": "{kept} van {total} behouden",
+            "confirm": "Ik heb gecontroleerd wat deze coworker meeneemt",
+            "answerFirst": "Beantwoord eerst de installatievraag hierboven.",
+            "writeFirst": "Schrijf eerst de installatie-instructies hierboven.",
+            "flaggedTravel": "Gemarkeerde bestanden die meereizen in het archief: {count}.",
+            "nothingSecret": "Niets op deze lijst is een geheim dat niet mee mag.",
+            "more": "+{count} meer"
+        },
+        "tree": {
+            "collapse": "Inklappen",
+            "expand": "Uitklappen",
+            "flagged": "{count} gemarkeerd"
+        },
+        "done": "{count, plural, one {# coworker} other {# coworkers}} vastgelegd. Hun skills, planningen en apps beschrijven nu deze template.",
+        "panel": {
+            "inspect": "{count, plural, =0 {Coworkers} one {# coworker} other {# coworkers}} inspecteren",
+            "reviewEach": "Controleer elke agent om vastleggen mogelijk te maken ({approved}/{total})",
+            "back": "Terug",
+            "capture": "Vastleggen"
+        },
+        "dialog": {
+            "cancel": "Annuleren",
+            "done": "Klaar"
+        }
+    },
+    "expert": {
+        "agents": {
+            "title": "Coworkers ({count})",
+            "empty": "Nog geen coworker vastgelegd. Leg er een vast uit je sandbox zodat mensen deze setup kunnen installeren.",
+            "noRole": "Nog geen rol",
+            "connectors": "{count, plural, one {# connector} other {# connectors}}",
+            "setup": {
+                "guided": "Begeleide installatie",
+                "none": "Geen installatie",
+                "missing": "Installatieantwoord ontbreekt"
+            },
+            "removeTitle": "{name} verwijderen?",
+            "removeDescription": "Het archief dat uit zijn map is vastgelegd, wordt ook verwijderd. Om de coworker terug te zetten, moet je hem opnieuw vastleggen.",
+            "removeConfirm": "Verwijderen",
+            "removeLabel": "{name} verwijderen",
+            "capture": "Vastleggen uit je sandbox",
+            "removeNote": "Als je een coworker verwijdert, wordt ook het archief uit zijn map verwijderd. Om hem terug te zetten, moet je hem opnieuw vastleggen."
+        },
+        "list": {
+            "newTemplate": "Nieuwe template",
+            "emptyTitle": "Nog geen templates",
+            "emptyDescription": "Beschrijf een coworker-setup één keer, en wij controleren hem voordat hij op de marketplace komt."
+        },
+        "row": {
+            "agents": "{count, plural, one {# agent} other {# agents}}"
+        },
+        "tabs": {
+            "details": "Details",
+            "pricing": "Prijzen",
+            "media": "Media",
+            "faq": "FAQ",
+            "agents": "Coworkers"
+        },
+        "dialog": {
+            "title": "Mijn templates",
+            "description": "Maak een concepttemplate uit je sandbox en lever hem in. Wij controleren hem voordat hij live gaat.",
+            "pickTitle": "Kies een template",
+            "pickDescription": "Of begin een nieuwe om er een coworker uit je sandbox in vast te leggen."
+        },
+        "toasts": {
+            "saved": "Template opgeslagen.",
+            "submitted": "Ingediend. We nemen contact met je op."
+        },
+        "footer": {
+            "requirements": {
+                "title": "Een titel",
+                "tagline": "Een tagline",
+                "description": "Een beschrijving",
+                "metaDescription": "Een metabeschrijving van {min} tot {max} tekens",
+                "agent": "Minstens één vastgelegde coworker",
+                "installAnswers": "Een installatieantwoord voor elke coworker",
+                "payouts": "Een Stripe-account dat uitbetalingen kan ontvangen"
+            },
+            "live": "Deze template staat live op de marketplace. Neem contact op met het Rerun-team om hem te wijzigen.",
+            "inReview": "We controleren deze template. Trek hem in om verder te bewerken.",
+            "withdraw": "Intrekken",
+            "completeChecklist": "Rond eerst de checklist af",
+            "saveFirst": "Sla eerst je wijzigingen op",
+            "sentBack": "We hebben deze teruggestuurd",
+            "deleteTitle": "Deze template definitief verwijderen?",
+            "deleteDescription": "De template, de media en elke coworker die ervoor is vastgelegd, worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
+            "deleteTooltip": "Deze template definitief verwijderen",
+            "deleteLabel": "Template verwijderen",
+            "checklistLabel": "Checklist voor indienen: {met} van {total} klaar",
+            "ready": "Klaar om in te dienen",
+            "checklistHint": "Wat een template nodig heeft voordat we hem controleren.",
+            "setUpPayouts": "Uitbetalingen instellen",
+            "save": "Opslaan",
+            "submit": "Ter controle indienen"
+        }
+    },
+    "pricing": {
+        "title": "Prijzen",
+        "models": {
+            "free": "Gratis",
+            "one_time": "Eenmalige aankoop",
+            "recurring": "Maandabonnement"
+        },
+        "helpers": {
+            "free": "Iedereen met een Rerun-abonnement kan hem installeren.",
+            "one_time": "Eén keer betaald. De koper houdt hem voorgoed.",
+            "recurring": "Elke maand betaald. De toegang stopt als de koper opzegt."
+        },
+        "modelHelp": "{helper} Kopers hebben nog steeds een actief Rerun-abonnement nodig om een template te installeren.",
+        "priceLabel": "Prijs (USD)",
+        "priceHelp": "Minimaal {min}. Een latere wijziging geldt alleen voor nieuwe kopers.",
+        "payoutsTitle": "Uitbetalingen staan uit",
+        "payoutsBody": "Je kunt deze prijs nu opslaan, maar een betaalde template kan pas ter controle worden ingediend als Stripe-uitbetalingen zijn ingeschakeld.",
+        "setUpPayouts": "Uitbetalingen instellen",
+        "payout": {
+            "yourPrice": "Jouw prijs{recurring, select, true { per maand} other {}}",
+            "fee": "Rerun-vergoeding ({fee})",
+            "earn": "Jij verdient{recurring, select, true { per maand} other {}}",
+            "vat": "Btw komt bij het afrekenen bovenop je prijs en wordt door de koper betaald, dus het gaat nooit van jouw deel af. Wat je verdient, is overal hetzelfde."
+        }
+    },
+    "payouts": {
+        "expired": "Je instellink is verlopen, Stripe wordt opnieuw geopend.",
+        "title": "Uitbetalingen",
+        "subtitle": "Waar het geld van je betaalde templates terechtkomt.",
+        "yourPrice": "Jouw prijs",
+        "yourPriceValue": "Je stelt hem per template in, exclusief btw",
+        "commission": "Rerun-commissie",
+        "schedule": "Uitbetalingsschema",
+        "scheduleValue": "Stripe-standaard",
+        "planNote": "Kopers hebben nog steeds een actief Rerun-abonnement nodig om een template te installeren, dus een aankoop ontgrendelt de template en verder niets.",
+        "states": {
+            "not_started": {
+                "headline": "Verdien aan je templates",
+                "body": "Rerun houdt {fee} van elke verkoop. Het geld komt via Stripe op je bankrekening.",
+                "cta": "Uitbetalingen instellen"
+            },
+            "incomplete": {
+                "headline": "Rond je Stripe-instelling af",
+                "body": "Stripe heeft nog een paar gegevens nodig voordat het je kan betalen.",
+                "cta": "Instelling afronden"
+            },
+            "pending_verification": {
+                "headline": "Stripe controleert je gegevens",
+                "body": "Dit duurt meestal een paar minuten. Ondertussen kun je verder werken aan je templates.",
+                "cta": "Status bekijken"
+            },
+            "restricted": {
+                "headline": "Uitbetalingen zijn gepauzeerd",
+                "body": "Stripe heeft dit account beperkt. Je gepubliceerde templates blijven online, maar niemand kan ze kopen tot dit is opgelost.",
+                "cta": "Oplossen in Stripe"
+            },
+            "ready": {
+                "headline": "Je bent klaar voor uitbetalingen",
+                "body": "Geef een template een prijs en hij gaat in de verkoop zodra we hem hebben gecontroleerd. Rerun houdt {fee} van elke verkoop.",
+                "cta": "Stripe-dashboard openen"
+            }
+        },
+        "stripeReported": "Stripe meldde: {reason}",
+        "terms": "Door verder te gaan, accepteer je de <link>Marketplace Creator Terms</link>, inclusief hoe terugbetalingen en chargebacks worden afgehandeld.",
+        "sidebar": {
+            "payouts": "Uitbetalingen",
+            "revenue": "Omzet"
+        },
+        "stateLabels": {
+            "not_started": "Niet ingesteld",
+            "incomplete": "Actie nodig",
+            "pending_verification": "In controle",
+            "restricted": "Beperkt",
+            "ready": "Klaar"
+        },
+        "requirements": {
+            "business_profile": {
+                "url": "Een bedrijfswebsite",
+                "mcc": "Je bedrijfsactiviteit"
+            },
+            "external_account": "Een bankrekening",
+            "individual": {
+                "verification": {
+                    "document": "Een identiteitsbewijs",
+                    "additional_document": "Een adresbewijs"
+                },
+                "id_number": "Je persoonlijk identificatienummer",
+                "address": {
+                    "line1": "Je adres"
+                },
+                "dob": {
+                    "day": "Je geboortedatum"
+                }
+            },
+            "tos_acceptance": {
+                "date": "De Stripe-voorwaarden accepteren"
+            }
+        },
+        "saleKinds": {
+            "one_time": "Eenmalig",
+            "recurring": "Maandelijks",
+            "refund": "Terugbetaling"
+        }
+    },
+    "revenue": {
+        "ranges": {
+            "30d": "30 dagen",
+            "12m": "12 maanden",
+            "all": "Altijd"
+        },
+        "noAccountTitle": "Nog geen uitbetalingsaccount",
+        "noAccountDescription": "Stel uitbetalingen in om je templates te verkopen.",
+        "setUpPayouts": "Uitbetalingen instellen",
+        "title": "Omzet",
+        "openDashboard": "Stripe-dashboard openen",
+        "youEarned": "Je hebt verdiend",
+        "noSales": "Geen verkopen in deze periode.",
+        "recentSales": "Recente verkopen",
+        "date": "Datum",
+        "template": "Template",
+        "type": "Type",
+        "sales": "Verkopen",
+        "gross": "Bruto",
+        "fee": "Rerun-vergoeding",
+        "pending": "Uitbetaling in behandeling",
+        "available": "Nu beschikbaar",
+        "subscriptions": "{count, plural, one {# actief abonnement} other {# actieve abonnementen}}",
+        "perMonth": "{amount}/mnd"
+    },
+    "categories": {
+        "agencies": "Bureaus",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Sales",
+        "recruiting": "Recruitment",
+        "real-estate": "Vastgoed",
+        "legal": "Juridisch en compliance",
+        "creators": "Makers",
+        "productivity": "Productiviteit",
+        "other": "Overig"
+    },
+    "status": {
+        "draft": "Concept",
+        "in_review": "In controle",
+        "published": "Gepubliceerd",
+        "unlisted": "Niet vermeld",
+        "archived": "Gearchiveerd"
+    },
+    "creatorKind": {
+        "studio": "Studio",
+        "freelancer": "Freelancer",
+        "expert": "Expert"
+    },
+    "cta": {
+        "place": "{count, plural, one {# coworker plaatsen} other {# coworkers plaatsen}}",
+        "placeCaption": "{count, plural, one {Sleep hem naar je board, klaar om te draaien.} other {Sleep ze naar je board, klaar om te draaien.}}",
+        "trialInstall": "Gratis proef starten en installeren",
+        "trialThenSubscribe": "Gratis proef starten, daarna {price}/mnd",
+        "trialThenPay": "Gratis proef starten, daarna {price} betalen",
+        "planInstall": "Abonneren {plan}/mnd en installeren",
+        "planThenSubscribe": "Abonneren {plan}/mnd, daarna {price}/mnd",
+        "planThenPay": "Abonneren {plan}/mnd, daarna {price} betalen",
+        "subscribe": "Abonneren {price}/mnd",
+        "pay": "{price} betalen",
+        "payCaption": "Deze template, apart gefactureerd.",
+        "useTemplate": "Deze template gebruiken",
+        "nothingCaptured": "Er is nog geen coworker in deze template vastgelegd.",
+        "open": "{name} openen",
+        "alreadyOnBoard": "Staat al op je board.",
+        "installAgain": "Opnieuw installeren",
+        "sandboxCannotBuy": "Ga naar een workspace om templates te kopen.",
+        "trialBilledSeparately": "{terms} Deze template wordt apart gefactureerd.",
+        "trialUsedBilledSeparately": "Je gratis proefperiode is gebruikt. Vandaag gefactureerd; deze template wordt apart gefactureerd.",
+        "resubscribe": "Opnieuw abonneren {price}/mnd",
+        "lapsed": "Je abonnement is beëindigd. De coworkers die deze template heeft geïnstalleerd, zijn uitgeschakeld.",
+        "billedTo": "Gefactureerd aan {workspace}. Je {brand}-abonnement is al actief.",
+        "yours": "Jouw template, kosteloos."
+    },
+    "boardAlt": "Coworker-board van {title}"
+}

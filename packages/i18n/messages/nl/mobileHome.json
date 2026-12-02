@@ -1,0 +1,174 @@
+{
+    "title": "Coworkers",
+    "loadFailed": "We konden je coworkers niet laden.",
+    "retry": "Opnieuw proberen",
+    "empty": "Nog geen coworkers.",
+    "loadingCoworkers": "Coworkers laden",
+    "newCoworker": "Nieuwe coworker",
+    "untitledBox": "Naamloze Box",
+    "teammate": "Teamgenoot",
+    "pinned": {
+        "dragToReorder": "Sleep om te ordenen",
+        "done": "Klaar",
+        "unpin": "Losmaken",
+        "details": "Coworker-details",
+        "edit": "Vastgezette bewerken",
+        "unreadLabel": "{name}, ongelezen"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "Opent het gesprek",
+        "pin": "Vastzetten",
+        "unpin": "Losmaken",
+        "pinToTop": "Bovenaan vastzetten"
+    },
+    "line": {
+        "paused": "Gepauzeerd",
+        "waiting": "Wacht op jou",
+        "error": "Er ging iets mis",
+        "working": "Aan het werk",
+        "workingOn": "Aan het werk · {detail}",
+        "asleep": "Slaapt",
+        "asleepAbout": "Slaapt · {about}",
+        "you": "Jij: {message}"
+    },
+    "foreman": {
+        "askAnything": "Vraag wat je wilt"
+    },
+    "header": {
+        "account": "Account"
+    },
+    "account": {
+        "preferences": "Voorkeuren",
+        "contactSupport": "Contact met support",
+        "signOut": "Uitloggen",
+        "subscriptionTitle": "Zeg eerst het abonnement op",
+        "subscriptionMessage": "{workspaces} wordt nog verlengd. Zeg het op via Facturatie op rerun.build en verwijder daarna je account.",
+        "deleteTitle": "Je account verwijderen?",
+        "deleteMessage": "Je verlaat de workspaces die je deelt. Een workspace waar alleen jij in zit, stopt definitief, met zijn coworkers en bestanden. Dit kan niet ongedaan worden gemaakt.",
+        "delete": "Verwijderen",
+        "cancel": "Annuleren",
+        "reauthTitle": "Log opnieuw in om je account te verwijderen",
+        "reauthMessage": "Voor je veiligheid moet je opnieuw inloggen om je account te verwijderen. Log opnieuw in en verwijder het dan hier.",
+        "deleteFailedTitle": "Je account kon niet worden verwijderd",
+        "deleteFailedMessage": "Probeer het zo opnieuw.",
+        "leaveServerTitle": "{host} verlaten?",
+        "leaveServerMessage": "Je wordt uitgelogd en Rerun opent weer op Rerun Cloud.",
+        "leaveServer": "Verlaten"
+    },
+    "workspace": {
+        "untitled": "Mijn workspace",
+        "menuLabel": "Workspace {name}"
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "Zoeken",
+        "back": "Terug",
+        "placeholder": "Zoek coworkers en gesprekken",
+        "askRerun": "{named, select, yes {Vraag het {name}} other {Vraag het je Chief of Staff}}",
+        "quotedAsk": "“{query}”",
+        "coworkers": "Coworkers",
+        "conversations": "Gesprekken",
+        "noCoworker": "Geen coworker met die naam.",
+        "newConversation": "Nieuw gesprek",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "Meldingen",
+        "bellLabel": "Meldingen, {count}",
+        "close": "Sluiten",
+        "settings": "Meldingsinstellingen",
+        "markLabel": "Meldingen als gelezen markeren",
+        "markRead": "{count, plural, one {# melding als gelezen markeren} other {# meldingen als gelezen markeren}}",
+        "nothingToMark": "Geen melding om te markeren",
+        "clearAll": "{count, plural, one {Alles wissen, ook # verzoek} other {Alles wissen, ook # verzoeken}}",
+        "clearAllTitle": "Alle meldingen wissen?",
+        "clearAllMessage": "{count, plural, one {# openstaand verzoek verdwijnt zonder antwoord uit de inbox, en je coworker blijft erop wachten.} other {# openstaande verzoeken verdwijnen zonder antwoord uit de inbox, en je coworkers blijven erop wachten.}}",
+        "clearAllConfirm": "Alles wissen",
+        "cancel": "Annuleren",
+        "running": "{count, plural, one {# taak actief} other {# taken actief}}",
+        "loadFailed": "We konden je meldingen niet laden.",
+        "retry": "Opnieuw proberen",
+        "emptyTitle": "Niets te doen",
+        "emptyDescription": "Als een coworker je nodig heeft of een taak afrondt, komt het hier terecht.",
+        "undo": "Ongedaan maken",
+        "ok": "OK",
+        "sections": {
+            "needsYou": "Heeft je nodig",
+            "headsUps": "Ter info",
+            "errors": "Fouten",
+            "done": "Klaar"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} heeft je een vraag gesteld",
+            "awaiting_approval": "{agent} heeft je goedkeuring nodig",
+            "awaiting_connector": "{agent} heeft een gekoppelde app nodig",
+            "waiting_human": "{agent} wacht op jou",
+            "awaiting_ack": "{agent} wil je ergens op wijzen",
+            "error": "{agent} liep tegen een fout aan",
+            "done": "{agent} heeft zijn run afgerond"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "Gelezen",
+            "markRead": "Markeren als gelezen",
+            "opensConversation": "Opent het gesprek",
+            "unfollow": "De geplande taken niet meer volgen",
+            "unfollowed": "Je volgt de geplande taken van {name} niet meer.",
+            "mute": "{name} dempen",
+            "muted": "{name} is gedempt.",
+            "settings": "Meldingsinstellingen",
+            "cancel": "Annuleren"
+        },
+        "mention": {
+            "title": "{name} heeft je genoemd",
+            "detail": "In {agent}: {message}"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, one {# heeft je nodig} other {# hebben je nodig}} · {working} aan het werk",
+            "waiting": "{waiting, plural, one {# heeft je nodig} other {# hebben je nodig}}",
+            "working": "{working} aan het werk",
+            "none": "Alles klaar",
+            "stopped": "{done, plural, =0 {} other {# klaar · }}{stopped} gestopt"
+        },
+        "crew": "Team",
+        "needsYou": "Voor jou",
+        "atWork": "aan het werk",
+        "allDone": "alles klaar",
+        "you": "Jij",
+        "stopped": "Gestopt",
+        "done": "Klaar",
+        "review": "Bekijken",
+        "minutes": "{count}m",
+        "asks": "{name} vraagt",
+        "othersAtWork": "+{count} aan het werk"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Je machine is overbelast",
+            "body": "Hij heeft het te druk om te antwoorden: er draait te veel tegelijk op. Hij haalt het vanzelf in zodra de belasting daalt."
+        },
+        "memory": {
+            "title": "Het geheugen van je machine is vol",
+            "body": "Opdrachten worden gestopt als de {limit} GB die de coworkers delen op is. Sluit de browsers die ze niet meer nodig hebben, of geef ze kleinere stappen."
+        },
+        "cpu": {
+            "title": "Je machine draait op volle capaciteit",
+            "body": "Elke processor is bezig: de coworkers werken trager, en mensen die schrijven houden voorrang."
+        },
+        "diskFull": {
+            "title": "De schijf van je machine is bijna vol"
+        },
+        "diskFilling": {
+            "title": "De schijf van je machine is voor {percent} vol"
+        },
+        "disk": {
+            "body": "{used} van {total} GB gebruikt. Verwijder de bestanden die de coworkers niet meer nodig hebben."
+        }
+    }
+}
