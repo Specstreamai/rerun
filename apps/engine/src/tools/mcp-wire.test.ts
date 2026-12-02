@@ -1,10 +1,11 @@
 import { asSchema } from 'ai'
 import { describe, expect, it } from 'vitest'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpToolCatalog } from './mcp-search.js'
-import { mcpCallTool, mcpWireMiddleware } from './mcp-wire.js'
+import { heldCallMiddleware } from './held-wire.js'
+import { mcpCallTool, mcpWire } from './mcp-wire.js'
 
 const tool = (name: string) => ({ name, inputSchema: { type: 'object' as const } })
-const wire = mcpWireMiddleware(mcpToolCatalog([{ name: 'linear', tools: [tool('list_issues'), tool('create_issue')] }]))
+const wire = heldCallMiddleware([mcpWire(mcpToolCatalog([{ name: 'linear', tools: [tool('list_issues'), tool('create_issue')] }]))])
 
 // What the loop receives of the parts a model streamed.
 async function received(parts: unknown[]): Promise<unknown[]> {
@@ -30,7 +31,7 @@ async function sent(prompt: unknown[]): Promise<unknown[]> {
 
 const call = (input: unknown, toolName = MCP_CALL_TOOL) => ({ type: 'tool-call', toolCallId: 'c1', toolName, input: typeof input === 'string' ? input : JSON.stringify(input) })
 
-describe('mcpWireMiddleware, from the model', () => {
+describe('heldCallMiddleware over the MCP tools, from the model', () => {
     it('hands a call to the tool it names, with its arguments as the input', async () => {
         expect(await received([call({ tool: 'linear_list_issues', arguments: { teamId: 'abc' } })])).toEqual([{ type: 'tool-call', toolCallId: 'c1', toolName: 'linear_list_issues', input: '{"teamId":"abc"}' }])
     })
@@ -70,7 +71,7 @@ describe('mcpWireMiddleware, from the model', () => {
     })
 })
 
-describe('mcpWireMiddleware, to the model', () => {
+describe('heldCallMiddleware over the MCP tools, to the model', () => {
     const output = { type: 'text', value: '[]' }
     const conversation = [
         { role: 'system', content: 'You are a coworker.' },

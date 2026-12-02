@@ -9,6 +9,7 @@ import { readAgentDbSchema } from '../db/agentDb.js'
 import { readSharedDbSchema } from '../db/sharedDb.js'
 import { buildMcpIndex } from '../tools/mcp-index.js'
 import type { McpCatalogEntry } from '../tools/mcp-search.js'
+import { toolsOnDemandNote, type HeldGroup } from '../tools/tool-search.js'
 import { buildBrainSection, buildForemanBrainSection } from '../brain/prompt.js'
 import { AUTO_RECALL_MIN_SIMILARITY, recallMemory, type RecalledMemory } from '../memory/store.js'
 import { workspaceDir, sharedDir, sharedDbPath } from '../config/paths.js'
@@ -363,16 +364,26 @@ const FOREMAN_SHOWING_FILES_NOTE =
 const FOREMAN_COWORKER_DATABASES_NOTE =
     "That private database is yours. Each coworker's own database is another one, reached with coworker_db_query and coworker_db_execute, passing its id: never confuse the two."
 
+// The tools a run does not send to the model: the MCP tools of a heavy set, and its own tools of the
+// families reached on demand.
+export type HeldBack = { mcp?: McpCatalogEntry[]; tools?: HeldGroup[] }
+
+// Only changes with the agent's configuration, so it sits in the stable block.
+async function onDemandSection(heldBack: Promise<HeldBack>): Promise<string> {
+    const held = await heldBack.catch((): HeldBack => ({}))
+    return section('tools_on_demand', toolsOnDemandNote(held.tools ?? []))
+}
+
 // What a coworker keeps between two conversations, read fresh for each run: its skills, routines,
 // triggers, memories and connected services, each as the section the prompt carries.
-async function ownStateSections(agent: LoadedAgent, provider: Provider, heldBackMcp: Promise<McpCatalogEntry[] | undefined>) {
+async function ownStateSections(agent: LoadedAgent, provider: Provider, heldBack: Promise<HeldBack>) {
     const cfg = agent.config.tools
     const [skillIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex] = await Promise.all([
         cfg.skills ? buildSkillIndex(agent.id).catch(() => '') : Promise.resolve(''),
         cfg.schedule ? buildScheduleIndex(agent.id).catch(() => '') : Promise.resolve(''),
         cfg.trigger ? buildTriggerIndex(agent.id).catch(() => '') : Promise.resolve(''),
         cfg.memory ? buildMemoryIndex(agent.id).catch(() => '') : Promise.resolve(''),
-        heldBackMcp.then(catalog => buildMcpIndex(agent, provider, catalog)).catch(() => ''),
+        heldBack.then(held => buildMcpIndex(agent, provider, held.mcp)).catch(() => ''),
     ])
     const capture = cfg.skills && agent.config.selfImprovement.enabled ? skillCaptureNote({ hasSkills: Boolean(skillIndex) }) : ''
     return {
@@ -408,7 +419,7 @@ export function checkinMemberInstructionsNote(members: Member[]): string {
 async function buildCheckinPrompt(agent: LoadedAgent, provider: Provider): Promise<SystemPrompt> {
     const cfg = agent.config.tools
     const [own, sharedDbSchema, brain, members] = await Promise.all([
-        ownStateSections(agent, provider, Promise.resolve(undefined)),
+        ownStateSections(agent, provider, Promise.resolve({})),
         cfg.sharedDb ? readSharedDbSchema(SHARED_SCHEMA_BUDGET).catch(() => '') : Promise.resolve(''),
         cfg.brain ? buildForemanBrainSection().catch(() => '') : Promise.resolve(''),
         listMembers().catch(() => []),
@@ -438,15 +449,16 @@ async function buildCheckinPrompt(agent: LoadedAgent, provider: Provider): Promi
 // The hub writes the foreman's charter and hands it the account tools; the engine adds what depends
 // on the box and the runtime it is on, then what it keeps of its own like any coworker: its skills,
 // its memory, its routines and the services connected to it.
-async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provider: Provider, order: TurnOrder, heldBackMcp: Promise<McpCatalogEntry[] | undefined>): Promise<SystemPrompt> {
+async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provider: Provider, order: TurnOrder, heldBack: Promise<HeldBack>): Promise<SystemPrompt> {
     const cfg = agent.config.tools
     const learns = agent.config.selfImprovement.enabled
     const called = trigger.source === 'chat' && trigger.calledBy !== undefined
-    const [own, dbSchema, sharedDbSchema, brain] = await Promise.all([
-        ownStateSections(agent, provider, heldBackMcp),
+    const [own, dbSchema, sharedDbSchema, brain, onDemand] = await Promise.all([
+        ownStateSections(agent, provider, heldBack),
         cfg.db ? readAgentDbSchema(agent.id).catch(() => '') : Promise.resolve(''),
         cfg.sharedDb ? readSharedDbSchema(SHARED_SCHEMA_BUDGET).catch(() => '') : Promise.resolve(''),
         cfg.brain ? (called ? buildBrainSection(true) : buildForemanBrainSection()).catch(() => '') : Promise.resolve(''),
+        onDemandSection(heldBack),
     ])
     const computer = runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection)
     const takeover = offersTakeover(agent.config)
@@ -458,6 +470,7 @@ async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provi
         section('product', brandNote()),
         section('environment', foremanEnvironmentNote(agent.id, called)),
         CLI_PROVIDERS.has(provider) ? section('bridged_tools', productText(cliBridgeNote(provider, cfg.web))) : '',
+        onDemand,
         section('operating_notes', operating),
         cfg.hub ? section('service_catalog', serviceCatalogNote(computer, takeover, cfg.paidData)) : '',
         cfg.paidData ? section('paid_data', productText(paidDataNote(agent.config.paidDataAlwaysAllow, cfg.requestApproval))) : '',
@@ -494,16 +507,17 @@ export async function buildSystemPrompt(
     trigger: RunTrigger = { source: 'chat' },
     provider: Provider = agent.resolved.provider,
     order: TurnOrder = turnOrder(provider, agent.resolved.model),
-    // The MCP tools this run does not send to the model, known once its servers answered.
-    heldBackMcp: Promise<McpCatalogEntry[] | undefined> = Promise.resolve(undefined),
+    // The tools this run does not send to the model, known once its tools are built.
+    heldBack: Promise<HeldBack> = Promise.resolve({}),
 ): Promise<SystemPrompt> {
-    if (agent.config.kind === 'foreman') return trigger.source === 'checkin' ? await buildCheckinPrompt(agent, provider) : await buildForemanPrompt(agent, trigger, provider, order, heldBackMcp)
+    if (agent.config.kind === 'foreman') return trigger.source === 'checkin' ? await buildCheckinPrompt(agent, provider) : await buildForemanPrompt(agent, trigger, provider, order, heldBack)
     const cfg = agent.config.tools
-    const [own, dbSchema, sharedDbSchema, brain] = await Promise.all([
-        ownStateSections(agent, provider, heldBackMcp),
+    const [own, dbSchema, sharedDbSchema, brain, onDemand] = await Promise.all([
+        ownStateSections(agent, provider, heldBack),
         cfg.db ? readAgentDbSchema(agent.id).catch(() => '') : Promise.resolve(''),
         cfg.sharedDb ? readSharedDbSchema(SHARED_SCHEMA_BUDGET).catch(() => '') : Promise.resolve(''),
         cfg.brain ? buildBrainSection(trigger.source === 'chat' && trigger.calledBy !== undefined, agent.id).catch(() => '') : Promise.resolve(''),
+        onDemandSection(heldBack),
     ])
 
     const computer = runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection)
@@ -519,6 +533,7 @@ export async function buildSystemPrompt(
         section('product', brandNote()),
         section('environment', environmentNote(agent.id, cfg.sharedDb)),
         CLI_PROVIDERS.has(provider) ? section('bridged_tools', productText(cliBridgeNote(provider, cfg.web))) : '',
+        onDemand,
         section('operating_notes', operatingNotes(cfg.skills && agent.config.selfImprovement.enabled)),
         hasPendingSetup(agent) ? section('setup', setupNote(cfg.paidData)) : '',
         cfg.hub ? section('service_catalog', serviceCatalogNote(computer, takeover, cfg.paidData)) : '',

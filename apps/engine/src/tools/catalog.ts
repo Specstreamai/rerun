@@ -31,7 +31,7 @@ import { desktopEnabled, remoteComputersEnabled } from '../config/env.js'
 import { productText } from '../brand/brand.js'
 import { remoteComputerTools } from './builtin/remote.js'
 
-type CapabilityKey = keyof AgentConfig['tools'] | 'self'
+export type CapabilityKey = keyof AgentConfig['tools'] | 'self'
 
 type FamilyDef = {
     family: CapabilityKey
@@ -39,6 +39,11 @@ type FamilyDef = {
     build: (ctx: RunContext) => ToolSet
     enabled: (config: AgentConfig) => boolean
     hidden?: () => boolean
+    // Held back from the list of tools the model is sent and reached through `tool_search` and
+    // `tool_call`, see `tool-search.ts`. For a family fewer than one run in ten uses: holding it back
+    // costs the run that needs it a search step, and saves every other step of every run its schemas.
+    // Always the whole family, never part of one.
+    onDemand?: true
 }
 
 const FAMILIES: FamilyDef[] = [
@@ -51,9 +56,9 @@ const FAMILIES: FamilyDef[] = [
     { family: 'sharedDb', description: 'A SQLite database shared by every coworker of this space: common tables they all read and write.', build: sharedDbTools, enabled: c => c.tools.sharedDb },
     { family: 'brain', description: 'Search and read the company brain, what is known about the company, and propose changes a person reviews.', build: brainTools, enabled: c => c.tools.brain },
     { family: 'skills', description: 'Create, read, update and delete reusable skill folders: a SKILL.md procedure plus the reference files it loads on demand, and propose a capture the user approves inline.', build: ctx => ({ ...skillTools(ctx), ...skillProposeTool(ctx) }), enabled: c => c.tools.skills },
-    { family: 'self', description: 'Self-improvement: rewrite its own soul, set how long its answers are, install packages, register MCP servers, and auto-curate its memory.', build: selfTools, enabled: c => c.selfImprovement.enabled },
-    { family: 'schedule', description: 'Plan recurring (cron) or one-shot tasks the coworker runs without a user message.', build: scheduleTools, enabled: c => c.tools.schedule },
-    { family: 'trigger', description: 'Expose public webhook URLs that start a run when an external service calls them, with the caller payload attached.', build: triggerTools, enabled: c => c.tools.trigger },
+    { family: 'self', description: 'Self-improvement: rewrite its own soul, set how long its answers are, install packages, register MCP servers, and auto-curate its memory.', build: selfTools, enabled: c => c.selfImprovement.enabled, onDemand: true },
+    { family: 'schedule', description: 'Plan recurring (cron) or one-shot tasks the coworker runs without a user message.', build: scheduleTools, enabled: c => c.tools.schedule, onDemand: true },
+    { family: 'trigger', description: 'Expose public webhook URLs that start a run when an external service calls them, with the caller payload attached.', build: triggerTools, enabled: c => c.tools.trigger, onDemand: true },
     { family: 'delegate', description: 'Spawn an ephemeral sub-coworker to run a self-contained subtask to completion.', build: delegateTools, enabled: c => c.tools.delegate },
     { family: 'callAgent', description: 'Message another persistent coworker on this engine, named with @name in the instructions.', build: callAgentTools, enabled: c => c.tools.callAgent },
     { family: 'team', description: 'Read the other coworkers of the workspace: their status, scheduled tasks, triggers and recent runs, without changing anything.', build: teamTools, enabled: c => c.tools.team },
@@ -63,8 +68,8 @@ const FAMILIES: FamilyDef[] = [
     { family: 'computer', description: 'See and drive its own computer screen: take screenshots, click, type and scroll in the browser, the file manager and the terminal, while the user watches.', build: ctx => computerTools(ctx).tools, enabled: c => c.tools.computer, hidden: () => !desktopEnabled() },
     { family: 'remoteComputers', description: 'Run commands on the computers people linked to the workspace from the desktop app, each one with their approval.', build: remoteComputerTools, enabled: c => c.tools.remoteComputers, hidden: () => !remoteComputersEnabled() },
     { family: 'notify', description: 'Notify the user out-of-band (something to see, question, approval request, progress, or completion) without pausing the run.', build: notifyTools, enabled: c => c.tools.notify },
-    { family: 'hub', description: 'Search, install and manage ready-made services from the Rerun catalog, publish files to public URLs, and search the Rerun documentation.', build: hubTools, enabled: c => c.tools.hub },
-    { family: 'paidData', description: 'Buy live data from a catalog: leads and companies, SEO metrics, Google results and Maps, and public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit, billed on the workspace Rerun credit once the user approves the spend.', build: paidDataTools, enabled: c => c.tools.paidData, hidden: () => !paidDataOfferedSoFar() },
+    { family: 'hub', description: 'Search, install and manage ready-made services from the Rerun catalog, publish files to public URLs, and search the Rerun documentation.', build: hubTools, enabled: c => c.tools.hub, onDemand: true },
+    { family: 'paidData', description: 'Buy live data from a catalog: leads and companies, SEO metrics, Google results and Maps, and public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit, billed on the workspace Rerun credit once the user approves the spend.', build: paidDataTools, enabled: c => c.tools.paidData, hidden: () => !paidDataOfferedSoFar(), onDemand: true },
     { family: 'cards', description: 'Show a table or a workspace file to the user as a rich card in the conversation.', build: cardTools, enabled: c => c.tools.cards },
     { family: 'quickReplies', description: 'Lets the coworker end a message with up to three short replies shown as buttons under it, sent in one click.', build: () => ({}), enabled: c => c.tools.quickReplies },
     { family: 'askUser', description: 'Ask the user a question with suggested answers and pause the run until they reply.', build: askUserTool, enabled: c => c.tools.askUser },
@@ -85,6 +90,12 @@ function toolsOf(def: FamilyDef): ToolInfo[] {
 }
 
 const shownFamilies = (): FamilyDef[] => FAMILIES.filter(def => !def.hidden?.())
+
+// What the model is told of a family it has to search for, or null for a family it is sent.
+export function onDemandFamilyNote(family: CapabilityKey): string | null {
+    const def = FAMILIES.find(candidate => candidate.family === family)
+    return def?.onDemand ? productText(def.description) : null
+}
 
 export function toolCatalog(): FamilyInfo[] {
     return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), tools: toolsOf(def) }))

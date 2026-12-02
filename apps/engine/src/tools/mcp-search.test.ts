@@ -2,8 +2,6 @@ import { dynamicTool, jsonSchema } from 'ai'
 import { describe, expect, it } from 'vitest'
 import {
     MCP_EAGER_PAYLOAD_CHARS,
-    MCP_SEARCH_DEFAULT_LIMIT,
-    MCP_SEARCH_MAX_LIMIT,
     MCP_SEARCH_TOOL,
     mcpSearchTool,
     mcpServerToolCounts,
@@ -11,8 +9,8 @@ import {
     mcpToolCatalog,
     mcpToolsAreDeferred,
     searchMcpTools,
-    sentToolNames,
 } from './mcp-search.js'
+import { SEARCH_DEFAULT_LIMIT, SEARCH_MAX_LIMIT, sentToolNames } from './held-search.js'
 
 const tool = (name: string, description?: string) => ({ name, description, inputSchema: { type: 'object' as const } })
 
@@ -117,9 +115,9 @@ describe('searchMcpTools', () => {
 
     it('caps the matches and still counts them all', () => {
         const wide = mcpToolCatalog([{ name: 'big', tools: Array.from({ length: 50 }, (_, i) => tool(`get_record_${i}`)) }])
-        expect(searchMcpTools(wide, { query: 'record' })).toMatchObject({ total: 50, matches: { length: MCP_SEARCH_DEFAULT_LIMIT } })
+        expect(searchMcpTools(wide, { query: 'record' })).toMatchObject({ total: 50, matches: { length: SEARCH_DEFAULT_LIMIT } })
         expect(searchMcpTools(wide, { query: 'record', limit: 3 }).matches).toHaveLength(3)
-        expect(searchMcpTools(wide, { query: 'record', limit: 500 }).matches).toHaveLength(MCP_SEARCH_MAX_LIMIT)
+        expect(searchMcpTools(wide, { query: 'record', limit: 500 }).matches).toHaveLength(SEARCH_MAX_LIMIT)
         expect(searchMcpTools(wide, { query: 'record', limit: 0 }).matches).toHaveLength(1)
     })
 })

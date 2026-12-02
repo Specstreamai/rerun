@@ -295,6 +295,18 @@ describe('buildSystemPrompt for the foreman', () => {
         expect(prompt.indexOf('<connected_services>')).toBeLessThan(prompt.indexOf('<current_time>'))
     })
 
+    it('names the tools the run holds back in its stable block, for a coworker and for the Chief of Staff, and nothing when none is', async () => {
+        const held = Promise.resolve({ tools: [{ name: 'trigger', description: 'Webhook triggers.', tools: [{ name: 'trigger_create', description: 'x', inputSchema: {} }, { name: 'trigger_delete', description: 'x', inputSchema: {} }] }] })
+        for (const agent of [agentWith(), foreman()]) {
+            const blocks = await buildSystemPromptBlocks(agent as never, { source: 'chat' }, 'rerun', 'message-first', held)
+            expect(blocks.stable).toMatch(/<tools_on_demand>\nSome of your tools are not in your tool list/)
+            expect(blocks.stable).toContain('- trigger: Webhook triggers. Tools: trigger_create, trigger_delete.')
+            expect(blocks.volatile).not.toContain('tools_on_demand')
+            expect(blocks.stable.indexOf('<tools_on_demand>')).toBeLessThan(blocks.stable.indexOf('<operating_notes>'))
+        }
+        expect(await buildSystemPrompt(agentWith())).not.toContain('tools_on_demand')
+    })
+
     it('keeps none of those sections with the switches off', async () => {
         sources.text = { skills: 'SKILL INDEX', schedules: 'SCHEDULE INDEX', memory: 'MEMORY INDEX' }
         const prompt = await buildSystemPrompt(foreman({ tools: { skills: false, schedule: false, memory: false } }))

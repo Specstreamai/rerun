@@ -33,6 +33,16 @@ export const foremanToolSpecSchema = z.object({
 })
 export type ForemanToolSpec = z.infer<typeof foremanToolSpecSchema>
 
+// Hub tools the engine does not send to the model on every step: it names the group and its tools in
+// the prompt, and the foreman reaches them through `tool_search` and `tool_call`, like the engine's
+// own families that few runs use.
+export const foremanToolGroupSchema = z.object({
+    name: z.string().regex(/^[a-z][a-z0-9_]{0,31}$/),
+    description: z.string().min(1),
+    tools: z.array(z.string()).min(1),
+})
+export type ForemanToolGroup = z.infer<typeof foremanToolGroupSchema>
+
 // What the hub hands the foreman on every turn: its instructions and its tools. Both live in the
 // hub so that changing either is a hub deploy, never a fleet update.
 // A box without ENGINE_CAPABILITY_FOREMAN_VAULT refuses a brief of more than 64 tools.
@@ -40,6 +50,8 @@ export const FOREMAN_LEGACY_MAX_TOOLS = 64
 export const foremanBriefSchema = z.object({
     instructions: z.string().min(1),
     tools: z.array(foremanToolSpecSchema).max(128).default([]),
+    // An engine that predates it reads the brief without it and sends every tool, as before.
+    toolsOnDemand: z.array(foremanToolGroupSchema).max(32).optional(),
     hubToken: z.string().min(1).optional(),
 })
 export type ForemanBrief = z.infer<typeof foremanBriefSchema>

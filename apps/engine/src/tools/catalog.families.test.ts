@@ -13,7 +13,7 @@ vi.mock('../paid-data/price.js', () => ({ paidDataOfferedSoFar: () => state.paid
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { TOOL_KEYS } = await import('@rerun/contracts')
-const { agentToolCatalog, toolCatalog } = await import('./catalog.js')
+const { agentToolCatalog, onDemandFamilyNote, toolCatalog } = await import('./catalog.js')
 const { agentConfigSchema } = await import('../agents/types.js')
 beforeEach(() => {
     state.desktop = true
@@ -32,6 +32,13 @@ describe('toolCatalog', () => {
     it('leaves paid data out of the settings when the hub sells none', () => {
         state.paidData = false
         expect(toolCatalog().map(f => f.family)).not.toContain('paidData')
+    })
+
+    // Measured on a month of tool calls (RER-616): fewer than one run in ten uses one of these.
+    it('marks on demand the families few runs use, and no other', () => {
+        const onDemand = [...TOOL_KEYS, 'self' as const].filter(family => onDemandFamilyNote(family) !== null)
+        expect(onDemand.sort()).toEqual(['hub', 'paidData', 'schedule', 'self', 'trigger'])
+        expect(onDemandFamilyNote('schedule')).toBe(toolCatalog().find(f => f.family === 'schedule')?.description)
     })
 
     it('has one family per capability switch plus self', () => {

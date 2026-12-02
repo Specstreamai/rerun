@@ -93,6 +93,9 @@ const REFUSED_IN_A_CHECKIN = new Set([
     'rerun_hub_publish_file',
     'rerun_hub_unpublish_file',
     'rerun_hub_list_published',
+    // A check-in holds no tool back, so it has neither.
+    'tool_search',
+    'tool_call',
 ])
 
 async function toolNames(readOnly: boolean, provider = 'rerun'): Promise<string[]> {

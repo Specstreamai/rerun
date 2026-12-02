@@ -1,4 +1,4 @@
-import { FOREMAN_INTENT_PART, type ForemanToolSpec } from '@rerun/contracts'
+import { FOREMAN_INTENT_PART, type ForemanToolGroup, type ForemanToolSpec } from '@rerun/contracts'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import type { RunContext } from '../../runtime/context.js'
@@ -60,4 +60,11 @@ export function foremanTools(ctx: RunContext): ToolSet {
         tools[spec.name] = spec.kind === 'intent' ? intentTool(spec, inputSchema, ctx) : hubTool(spec, inputSchema, ctx)
     }
     return tools
+}
+
+// The groups of hub tools the brief asks to keep off the list sent to the model. A board gesture is
+// never held back, whatever the brief says: it only works called right away.
+export function foremanToolGroups(ctx: RunContext, tools: ToolSet): ForemanToolGroup[] {
+    const hubTools = new Set((ctx.agent.brief?.tools ?? []).filter(spec => spec.kind === 'hub' && Object.hasOwn(tools, spec.name)).map(spec => spec.name))
+    return (ctx.agent.brief?.toolsOnDemand ?? []).map(group => ({ ...group, tools: group.tools.filter(name => hubTools.has(name)) })).filter(group => group.tools.length > 0)
 }

@@ -6,12 +6,12 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-screen-stretches-'))
 
 type Budget = { perStretch: number; take: () => unknown; saw: (view: Buffer) => void }
-type Session = { say: string; note?: string; fails?: string; queue?: unknown[] }
+type Session = { say: string; note?: string; card?: boolean; fails?: string; queue?: unknown[] }
 
 const { sent, sessions, state } = vi.hoisted(() => ({
     sent: [] as Array<Record<string, unknown>>,
     sessions: [] as Session[],
-    state: { prompts: [] as string[], opened: 0, closed: [] as string[], toolsClosed: 0, leases: 0, provider: 'claude', closing: undefined as (() => Promise<void>) | undefined, budget: undefined as Budget | undefined, duringAuth: undefined as (() => void) | undefined, runId: '' },
+    state: { prompts: [] as string[], opened: 0, closed: [] as string[], toolsClosed: 0, leases: 0, provider: 'claude', closing: undefined as (() => Promise<void>) | undefined, budget: undefined as Budget | undefined, duringAuth: undefined as (() => void) | undefined, runId: '', cardHeldBack: false },
 }))
 
 vi.mock('./notify.js', async importOriginal => ({
@@ -27,6 +27,7 @@ vi.mock('../tools/registry.js', () => ({
         state.budget = ctx.screenBudget
         return {
             tools: {},
+            ...(state.cardHeldBack ? { heldBackTools: [{ name: 'paidData', description: 'Buy live data.', tools: [{ name: 'request_spend', description: 'Ask to approve a spend.', inputSchema: { type: 'object' } }] }] } : {}),
             close: async () => {
                 state.toolsClosed++
             },
@@ -61,6 +62,11 @@ vi.mock('../agents/providers.js', async importOriginal => {
         }
         state.budget!.take()
     }
+    // The Claude CLI runs a card held back through the call tool of its bridge.
+    const heldCard = [
+        { type: 'tool-call', toolCallId: 'card-1', toolName: 'mcp__rerun__tool_call', input: JSON.stringify({ tool: 'request_spend', arguments: { purpose: 'Find 40 emails' } }), providerExecuted: true, dynamic: true },
+        { type: 'tool-result', toolCallId: 'card-1', toolName: 'mcp__rerun__tool_call', result: { status: 'delivered' }, providerExecuted: true, dynamic: true },
+    ]
     const usage = { inputTokens: { total: 100, noCache: 20, cacheRead: 80, cacheWrite: 0 }, outputTokens: { total: 10, text: 10 } }
     return {
         ...actual,
@@ -80,6 +86,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
                                             { type: 'stream-start', warnings: [] },
                                             ...said('0', session.say),
                                             ...(session.note ? [() => spend(index), ...said('1', session.note)] : []),
+                                            ...(session.card ? [() => spend(index), ...heldCard] : []),
                                             { type: 'finish', finishReason: { unified: 'stop', raw: 'stop' }, usage, providerMetadata: { 'codex-app-server': { threadId: `thread-${index}` } } },
                                         ])
                                         let next = queue.shift()
@@ -157,7 +164,7 @@ describe('a run on a subscription that uses up the screenshots of a stretch', ()
     beforeEach(() => {
         sent.length = 0
         sessions.length = 0
-        Object.assign(state, { prompts: [], opened: 0, closed: [], toolsClosed: 0, leases: 0, provider: 'claude', closing: undefined, duringAuth: undefined })
+        Object.assign(state, { prompts: [], opened: 0, closed: [], toolsClosed: 0, leases: 0, provider: 'claude', closing: undefined, duringAuth: undefined, cardHeldBack: false })
     })
 
     afterEach(() => {
@@ -213,6 +220,15 @@ describe('a run on a subscription that uses up the screenshots of a stretch', ()
         expect(said(answered!.rows)).toEqual(['Filling.|All done.'])
         expect(state.opened).toBe(2)
         await vi.waitFor(() => expect(state.leases).toBe(0))
+    })
+
+    it('stops on a card held back, called through the call tool of the bridge, instead of carrying on', async () => {
+        state.cardHeldBack = true
+        sessions.push({ say: 'Here is the plan.', card: true }, { say: 'never' })
+        const { outcome, rows } = await send()
+        expect(state.opened).toBe(1)
+        expect(outcome).toEqual({ kind: 'done', awaitingHuman: true })
+        expect(rows.flatMap(row => (JSON.parse(row.contentJson) as Array<{ type?: string; toolName?: string }>).map(part => `${part.type}:${part.toolName}`))).toContain('tool-call:request_spend')
     })
 
     it('opens no session once Stop was pressed in between, and gives everything back', async () => {

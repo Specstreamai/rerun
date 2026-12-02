@@ -20,7 +20,7 @@ const { sent, stream, prep, curator, recalls } = vi.hoisted(() => ({
         onContext: null as ((ctx: { abortSignal?: AbortSignal }) => void) | null,
         callTargets: [] as string[],
         // The MCP tools of the run and, when it holds them back, the catalog `buildTools` hands the loop.
-        mcp: null as { tools: Record<string, unknown>; heldBackMcp?: unknown } | null,
+        mcp: null as { tools: Record<string, unknown>; heldBackMcp?: unknown; heldBackTools?: unknown } | null,
     },
     curator: { calls: [] as unknown[][] },
     recalls: [] as string[],
@@ -64,6 +64,7 @@ vi.mock('../tools/registry.js', async () => {
             return {
                 tools: { ask_user: hitl(), request_approval: hitl(), suggest_service: hitl(), request_secret: hitl(), mcp__rerun__ask_user: hitl(), ...prep.mcp?.tools },
                 heldBackMcp: prep.mcp?.heldBackMcp,
+                heldBackTools: prep.mcp?.heldBackTools,
                 close: async () => {},
             }
         },
@@ -126,9 +127,11 @@ const { insertAgentIndex } = await import('../db/repos/agents.js')
 const { createConnection } = await import('../connections/store.js')
 const { isCredentialRejected, recordCredentialRejected } = await import('../connections/credential-rejections.js')
 const { armPlanLimitLatch, isPlanLimitLatched } = await import('../connections/plan-limits.js')
-const { dynamicTool, jsonSchema } = await import('ai')
+const { dynamicTool, jsonSchema, tool } = await import('ai')
+const { z } = await import('zod')
 const { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog } = await import('../tools/mcp-search.js')
 const { mcpCallTool } = await import('../tools/mcp-wire.js')
+const { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, heldGroup, toolCallTool, toolSearchTool } = await import('../tools/tool-search.js')
 
 const id = 'pathsagent'
 const quietId = 'quietagent'
@@ -347,6 +350,129 @@ describe('run loop paths', () => {
 
             expect(sentTools(stream.calls[0])).toEqual(firstList)
             expect(shownCalls(stream.calls[0]).map(part => part.toolName)).toEqual([MCP_SEARCH_TOOL, MCP_SEARCH_TOOL, MCP_CALL_TOOL, MCP_CALL_TOOL])
+        })
+    })
+
+    describe('own tools held back', () => {
+        type ToolPart = { type: string; toolName: string; input?: unknown; output?: unknown }
+        const ran: Array<{ tool: string; args: unknown }> = []
+        const sentTools = (call: Record<string, unknown>) => (call.tools as Array<{ name: string }>).map(t => t.name)
+        const isToolPart = (part: { type: string }) => part.type === 'tool-call' || part.type === 'tool-result'
+        const shownCalls = (call: Record<string, unknown>) => (call.prompt as Array<{ content: unknown }>).flatMap(message => (Array.isArray(message.content) ? (message.content as ToolPart[]).filter(isToolPart) : []))
+        const storedCalls = async (sessionId: string) =>
+            (await listMessages(id, sessionId)).flatMap(row => {
+                const content: unknown = JSON.parse(row.contentJson)
+                return Array.isArray(content) ? (content as ToolPart[]).filter(isToolPart) : []
+            })
+
+        function holdBackTriggers() {
+            const own = Object.fromEntries(
+                ['trigger_create', 'trigger_delete'].map(name => [
+                    name,
+                    tool({
+                        description: `The ${name} tool.`,
+                        inputSchema: z.object({ slug: z.string() }),
+                        execute: async args => {
+                            ran.push({ tool: name, args })
+                            return { ok: true }
+                        },
+                    }),
+                ]),
+            )
+            const signIn = { request_mcp_sign_in: tool({ description: 'A card.', inputSchema: z.record(z.string(), z.unknown()), execute: async () => ({ status: 'delivered' }) }) }
+            const heldBackTools = [heldGroup('trigger', 'Webhook triggers.', own), heldGroup('self', 'Self-improvement.', signIn)]
+            prep.mcp = { tools: { ...own, ...signIn, ...toolSearchTool(heldBackTools), ...toolCallTool(heldBackTools, name => name === 'ask_user') }, heldBackTools }
+        }
+
+        const searchThenCreate = () => [
+            toolTurn(TOOL_SEARCH_TOOL, { query: 'trigger_create' }),
+            toolTurn(TOOL_CALL_TOOL, { tool: 'trigger_create', arguments: { slug: 'stripe' } }, 'Creating it.', 'call-2'),
+            textTurn('The trigger is ready.'),
+        ]
+
+        afterEach(() => {
+            ran.length = 0
+        })
+
+        it('sends the same list on every step, without the tools held back, and runs the one the call names', async () => {
+            holdBackTriggers()
+            stream.turns = searchThenCreate()
+            const { outcome } = await run('create a trigger for stripe')
+
+            expect(outcome).toEqual({ kind: 'done' })
+            const first = sentTools(stream.calls[0])
+            expect(first).toEqual(expect.arrayContaining([TOOL_SEARCH_TOOL, TOOL_CALL_TOOL, 'ask_user']))
+            expect(first.filter(name => name.startsWith('trigger_') || name === 'request_mcp_sign_in')).toEqual([])
+            expect(sentTools(stream.calls[1])).toEqual(first)
+            expect(sentTools(stream.calls[2])).toEqual(first)
+            expect(ran).toEqual([{ tool: 'trigger_create', args: { slug: 'stripe' } }])
+        })
+
+        it('stores the call under the name of the tool it ran, and shows the model the call it made', async () => {
+            holdBackTriggers()
+            stream.turns = searchThenCreate()
+            const { sessionId } = await run('create a trigger for stripe')
+
+            expect((await storedCalls(sessionId)).map(part => `${part.type}:${part.toolName}`)).toEqual([`tool-call:${TOOL_SEARCH_TOOL}`, `tool-result:${TOOL_SEARCH_TOOL}`, 'tool-call:trigger_create', 'tool-result:trigger_create'])
+            const shown = shownCalls(stream.calls[2])
+            expect(shown.map(part => `${part.type}:${part.toolName}`)).toEqual([`tool-call:${TOOL_SEARCH_TOOL}`, `tool-result:${TOOL_SEARCH_TOOL}`, `tool-call:${TOOL_CALL_TOOL}`, `tool-result:${TOOL_CALL_TOOL}`])
+            expect(shown[2].input).toEqual({ tool: 'trigger_create', arguments: { slug: 'stripe' } })
+        })
+
+        it('gives the model the schema of the tool in the result of the search', async () => {
+            holdBackTriggers()
+            stream.turns = searchThenCreate()
+            await run('create a trigger for stripe')
+
+            const result = shownCalls(stream.calls[1]).find(part => part.type === 'tool-result')
+            expect(JSON.stringify(result?.output)).toContain('"name":"trigger_create","description":"The trigger_create tool."')
+            expect(JSON.stringify(result?.output)).toContain('"slug":{"type":"string"}')
+        })
+
+        it('refuses arguments the tool does not take, without running it', async () => {
+            holdBackTriggers()
+            stream.turns = [toolTurn(TOOL_CALL_TOOL, { tool: 'trigger_create', arguments: { name: 'stripe' } }), textTurn('I gave the wrong arguments.')]
+            await run('create a trigger for stripe')
+
+            expect(ran).toEqual([])
+            const result = shownCalls(stream.calls[1]).find(part => part.type === 'tool-result')
+            expect(result?.toolName).toBe(TOOL_CALL_TOOL)
+        })
+
+        it('closes the turn on a card held back like on a card of the list', async () => {
+            holdBackTriggers()
+            stream.turns = [toolTurn(TOOL_CALL_TOOL, { tool: 'request_mcp_sign_in', arguments: { server: 'linear' } }, 'Sign in to Linear first.'), textTurn('never reached')]
+            const { sessionId } = await run('read my issues')
+
+            expect(stream.calls).toHaveLength(1)
+            expect((await storedCalls(sessionId)).map(part => `${part.type}:${part.toolName}`)).toContain('tool-call:request_mcp_sign_in')
+        })
+
+        it('runs nothing for a name that is no tool, and tells a tool of the list from it', async () => {
+            holdBackTriggers()
+            stream.turns = [toolTurn(TOOL_CALL_TOOL, { tool: 'trigger_explode', arguments: {} }), toolTurn(TOOL_CALL_TOOL, { tool: 'ask_user', arguments: {} }, 'Again.', 'call-2'), textTurn('Neither ran.')]
+            await run('explode the trigger')
+
+            expect(ran).toEqual([])
+            const results = shownCalls(stream.calls[2]).filter(part => part.type === 'tool-result')
+            expect(JSON.stringify(results[0].output)).toContain('None of your tools is named \\"trigger_explode\\"')
+            expect(JSON.stringify(results[1].output)).toContain('is in your tool list: call it directly')
+        })
+
+        it('sends the same list on the next message, with the earlier calls as the model made them', async () => {
+            holdBackTriggers()
+            stream.turns = searchThenCreate()
+            const first = await run('create a trigger for stripe')
+            const firstList = sentTools(stream.calls[0])
+
+            holdBackTriggers()
+            stream.calls = []
+            stream.turns = [textTurn('Anything else?')]
+            const second = await runAgent(await getAgent(id), first.sessionId, 'thanks')
+            await second.settled
+
+            expect(sentTools(stream.calls[0])).toEqual(firstList)
+            expect(shownCalls(stream.calls[0]).map(part => part.toolName)).toEqual([TOOL_SEARCH_TOOL, TOOL_SEARCH_TOOL, TOOL_CALL_TOOL, TOOL_CALL_TOOL])
         })
     })
 

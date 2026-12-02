@@ -46,6 +46,8 @@ Every tool an app brings is described to the model on each step of a run, which 
 
 This applies to a coworker running on the Rerun model or on an API key. On a Claude or ChatGPT subscription, the subscription's own client loads the apps' tools itself.
 
+A coworker handles its own tools the same way when few tasks need them, whatever it runs on: scheduled tasks, webhook triggers, the app catalog and its published files, installing tools and MCP servers, and paid data. Ask for a weekly report every Monday, and it first looks up its scheduling tools, the same **Find Tools** step, then creates the task.
+
 ## Long results are saved, not read whole
 
 A single call can return far more than a model should read: a mailbox fetched in one go can weigh a million characters, and whatever the coworker reads is read again at every later step of its task. So no tool result reaches the model past 40,000 characters, whether it comes from an app, the Rerun hub or the coworker's own tools.

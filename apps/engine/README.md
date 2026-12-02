@@ -216,7 +216,9 @@ database, the company brain, skills, schedules, triggers, `delegate_tasks` (ephe
 up to four in parallel), calling another coworker, reading the team, the browser and its own
 screen, vision, notifications, the Rerun hub catalog, paid data, cards and the human-in-the-loop
 questions. The full table is in [docs/GUIDE.md](./docs/GUIDE.md#8-tools); `GET /tools` lists them
-live.
+live. The families few runs use (schedules, triggers, self-improvement, the hub catalog, paid data)
+are not sent to the model on every step: it finds them with `tool_search` and runs them with
+`tool_call` ([docs/GUIDE.md](./docs/GUIDE.md#tools-on-demand)).
 
 With `selfImprovement.enabled`, a coworker can also rewrite its soul, set its answer length,
 install packages and register MCP servers, and after each run a curator can keep a durable memory

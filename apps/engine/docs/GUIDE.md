@@ -284,7 +284,7 @@ Lifecycle of a run:
 
 1. Load the session history and append the user message.
 2. Build the system prompt (soul + skills index + recalled memories).
-3. Build the tool set for this agent (enabled families + MCP servers). A heavy set of MCP tools is held back and reached on demand, see [MCP](#mcp).
+3. Build the tool set for this agent (enabled families + MCP servers). The families few runs use, and a heavy set of MCP tools, are held back and reached on demand, see [Tools on demand](#tools-on-demand) and [MCP](#mcp).
 4. Start a `runs` row (`running`), mark the agent `busy`, claim the session (one run per session at a time).
 5. Stream the model, executing tools each step and recording each step and tool call.
 6. On finish: persist the assistant + tool messages, mark `idle`, close the `runs` row (`done`), notify the app, and run the **curator**.
@@ -345,13 +345,34 @@ Tools are built per run and gated by `config.tools` (`src/tools/registry.ts`, th
 
 `install_complete` sits outside the families because it answers to a state rather than a setting: it only exists while the agent still has a guided setup to run (`config.setup.required` true, `completedAt` null, `INSTALL.md` present). Calling it also switches on the schedules and triggers the agent carries, because a captured template usually arrives with its crons off and this is the moment its folder is finally configured (see `POST /agents/:id/automations/activate` in API.md).
 
+### Tools on demand
+
+Every tool sent to the model costs its name, description and JSON schema on each step of the run. The families that fewer than one run in ten uses are not sent (`onDemand` in `src/tools/catalog.ts`): `schedule`, `trigger`, `self`, `hub` and `paidData`. The run holds them back (`src/tools/tool-search.ts`, `src/tools/held-wire.ts`):
+
+- the system prompt lists each family held back, what it is for and the names of its tools (section `tools_on_demand`), and the agent gets two more tools, `tool_search` and `tool_call`;
+- `tool_search` takes exact tool names, several at once, or a few words, and optionally a `group`. It returns the name, the description and the input schema of up to 8 tools by default (20 at most), and names the tools its limit left out. A group alone, as `group` or as the query, gives that group's tools. With nothing it lists the groups and the names of their tools;
+- `tool_call` takes a `tool` name and its `arguments`, and runs that tool. A call that names a tool of the list is told to call it directly, and one that names an MCP tool held back is sent to `mcp_call`;
+- a tool held back checks its own arguments: called with arguments it does not take, through `tool_call` or by its own name, it runs nothing and answers with its input schema, so the next call is the right one. A card (`request_spend`, `request_mcp_sign_in`) is the exception and fails like a tool of the list;
+- a family is held back whole, never part of it: a model that sees `trigger_create` in its list and not `trigger_delete` takes the one it sees;
+- as for the MCP tools below, the list sent is the same on every step and every message, `tool_call` only exists between the engine and the model (the stored messages, the `tool_calls` table, the statistics and the app show `schedule_create`), a tool held back that is called by its own name still runs, and a card held back (`request_spend`, `request_mcp_sign_in`) closes the turn like any card;
+- the Chief of Staff's hub tools go the same way by group: its brief names the groups to hold back (`toolsOnDemand`: the scheduled tasks, the triggers and the apps of a coworker, the shares, the Vault), each with a sentence and its tools. A group whose twin among the engine's own families is on demand is on demand too, so that the hub tool is not used in place of the twin the model cannot see. A board gesture is never held back;
+- an agent none of whose families is on demand gets every tool, and neither `tool_search` nor `tool_call`.
+
+A check-in of the Chief of Staff keeps its own short list.
+
+On the `claude` and `codex` providers the same families and groups are held back: the bridge only serves the CLI the tools of the list, `tool_search` and `tool_call`. No middleware stands between the CLI and the bridge, so there `tool_call` runs the tool it names itself, and the engine renames the call and its result in the stream it reads back (`mcp__rerun__tool_call` to `mcp__rerun__schedule_create`).
+
+A request never carries more than 128 tools when the engine can help it (`MAX_SENT_TOOLS`): Azure OpenAI and OpenAI's own `/chat/completions`, which a custom endpoint speaks, refuse more. When the list would pass 128, the MCP tools are held back whatever they weigh. A list still above it is logged (`more tools sent than a chat completions provider takes`).
+
+Each run logs what it sent with its usage (`toolsSent`, `toolChars` in `run usage`).
+
 ### MCP
 
 Each agent can declare MCP servers in `config.mcpServers`, and draws on the servers of the Vault items it holds. On a run they are connected (stdio, SSE or streamable HTTP) via the official `@modelcontextprotocol/sdk` and kept in a pool across runs, and their tools are merged into the agent's tool set under `"<server>_<tool>"` names (`mcp__<server>__<tool>` on `claude` and `codex`, which reach them through the engine's pooled connections: the `claude` CLI in process, `codex` over a loopback HTTP endpoint the run opens behind a token and closes when it ends, `src/tools/mcp-relay.ts`) (`src/tools/mcp.ts`, `src/tools/mcp-pool.ts`). On `codex` the model gets the tools the pool listed from its first step, even when the server would list them late or not at all to a new connection; Codex waits on a relayed call as long as the pool does (up to an hour while the server reports progress), and a stopped run stops the call. `mcp_register` lets an agent add one to its own config at runtime.
 
 A tool that fails reaches the model with the server's own error text. The structured part of an error result is dropped rather than checked against the tool's output schema, so a server whose errors do not fit that schema still says why the call failed (`callMcpTool`, `src/tools/mcp.ts`).
 
-Every tool sent to the model costs its name, description and JSON schema on each step of the run. When the MCP tools of an agent weigh more than 40,000 characters (`MCP_EAGER_PAYLOAD_CHARS`, about 10,000 tokens), the engine's own loop stops sending them (`src/tools/mcp-search.ts`, `src/tools/mcp-wire.ts`):
+When the MCP tools of an agent weigh more than 40,000 characters (`MCP_EAGER_PAYLOAD_CHARS`, about 10,000 tokens), or would take the list sent past 128 tools, the engine's own loop stops sending them (`src/tools/mcp-search.ts`, `src/tools/held-wire.ts`):
 
 - the system prompt lists each server with its number of tools, and the agent gets two more tools, `mcp_search` and `mcp_call`;
 - `mcp_search` takes a few words or exact tool names, and optionally a `server`. It returns the name, the description and the input schema of up to 8 tools by default (20 at most). With a `server` alone it lists that server's tool names;
@@ -361,7 +382,7 @@ Every tool sent to the model costs its name, description and JSON schema on each
 - a held-back tool called directly by its name still runs;
 - the compaction threshold counts the tools that are sent, not the ones held back. Once a compaction has summarised the result of a search, the agent searches again.
 
-Below that weight nothing changes: every MCP tool is sent on every step, and `mcp_search` and `mcp_call` do not exist. The `claude` and `codex` providers are not concerned, since the CLI lists and loads the servers' tools itself.
+Below that weight and that count nothing changes: every MCP tool is sent on every step, and `mcp_search` and `mcp_call` do not exist. The `claude` and `codex` providers are not concerned, since the CLI lists and loads the servers' tools itself.
 
 No tool result reaches the model past 40,000 characters (`TOOL_RESULT_CHAR_LIMIT`, `src/tools/builtin/tool-result-file.ts`), whatever answers it: a builtin tool, the hub (`team_get_run`) or an MCP server. `buildTools` wraps every tool's `execute` (`capToolSet`), and the relay that serves the pooled MCP servers to the `claude` and `codex` CLIs does the same (`src/tools/mcp-relay.ts`). A longer result is saved whole under `.rerun/tool-results/` in the agent workspace, and the model gets its first 40,000 characters, its size and that path, then reads on with `tool_result_read` (a page of up to 38,000 characters from an offset) or with grep / jq through `shell_exec`. A result under the limit, an object included, comes back untouched. `paid_data` keeps its own answers whole and is left alone. The relay drops the structured part of a cut result and lists its tools without their output schema, which a cut result could not meet. The folder is pruned past 30 days or 200 MB, compaction keeps the path of a pruned result, and archives skip it. Out of reach: the servers the pool cannot reach, which the `claude` and `codex` CLIs dial directly.
 

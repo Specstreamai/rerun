@@ -8,7 +8,7 @@ import { createInRunCompactor } from './compaction/in-run.js'
 import { pruneToolOutputs } from './compaction/prune.js'
 import { repairToolPairs, withToolResultsInToolMessages } from './compaction/repair.js'
 import { approvalSummary, canonicalHitlName, findPendingHitl, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, secretSummary, takeoverSummary, type PendingHitl } from '../tools/builtin/hitl.js'
-import { CLI_PROVIDERS, resolveModel, type ModelOverride } from '../agents/providers.js'
+import { CLI_PROVIDERS, resolveModel, type ModelOverride, type ResolvedModel } from '../agents/providers.js'
 import type { ClaudeCompaction } from '../agents/claude-context.js'
 import { offersQuickReplies, quickRepliesCall, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
 import { codexThreadToResume, forgetCodexThread, rememberCodexThread } from '../agents/codex-threads.js'
@@ -45,8 +45,10 @@ import { newId, nowIso } from '../lib/ids.js'
 import { buildTools } from '../tools/registry.js'
 import { callTargetsOf, withForeman } from '../tools/builtin/call-agent.js'
 import { toolPayloadChars } from '../tools/payload.js'
-import { sentToolNames } from '../tools/mcp-search.js'
-import { mcpWireMiddleware } from '../tools/mcp-wire.js'
+import { sentToolNames } from '../tools/held-search.js'
+import { heldCallMiddleware } from '../tools/held-wire.js'
+import { mcpWire } from '../tools/mcp-wire.js'
+import { heldToolsOf, toolWire } from '../tools/tool-search.js'
 import { prepareMcpServer } from '../tools/mcp.js'
 import { serveRelaysOverHttp, withPooledRelays } from '../tools/mcp-relay.js'
 import { MCP_TOOL_CALL_OPTIONS } from '../tools/mcp-pool.js'
@@ -627,7 +629,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             trigger,
             provider,
             order,
-            toolsP.then(built => built.heldBackMcp),
+            toolsP.then(built => ({ mcp: built.heldBackMcp, tools: built.heldBackTools })),
         )
         const systemText = systemPromptText(system)
 
@@ -635,13 +637,13 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const shared = isSharedConversation(author ? [...pastAuthorIds, author.id] : pastAuthorIds)
 
         // The tools come first: their schemas ride along on every step, so the compaction threshold
-        // has to count them with the history. The MCP tools held back are not sent, so not counted.
+        // has to count them with the history. The tools held back are not sent, so not counted.
         const built = await toolsP
         closeTools = built.close
-        const { tools, heldBackMcp } = built
+        const { tools, heldBackMcp, heldBackTools } = built
         // The same list on every step and every message: a list that moved would move the start of
         // the prompt, and the provider would read the whole conversation again outside its cache.
-        const sentNames = heldBackMcp ? sentToolNames(tools, heldBackMcp) : undefined
+        const sentNames = heldBackMcp || heldBackTools ? sentToolNames(tools, [...(heldBackMcp ?? []), ...heldToolsOf(heldBackTools ?? [])]) : undefined
         const sentTools = sentNames ? Object.fromEntries(sentNames.map(name => [name, tools[name]])) : tools
         const toolChars = toolPayloadChars(sentTools)
         const repeatId =
@@ -688,7 +690,15 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             writer?.write({ type: 'data-compaction', id: cliCompactionId, data: compaction })
             if (compaction.status === 'done') logger.info({ agent: agent.id, session: sessionId, run: run.id, tokensRecovered: compaction.tokensRecovered }, 'context compacted by the CLI')
         }
-        const openModel = () => resolveModel(agent, runOverride, tools, mcpServers, { system: systemText, screenshots: id => ctx.screenshots?.get(id), sessionId, readOnly, effort, onClaudeCompaction })
+        const wires = [...(heldBackMcp ? [mcpWire(heldBackMcp)] : []), ...(heldBackTools ? [toolWire(heldBackTools)] : [])]
+        const heldCalls = wires.length > 0 ? heldCallMiddleware(wires) : null
+        // A CLI is handed its tools through a bridge: only the ones sent, the rest run through the call tool.
+        // The calls are renamed on each session, under the stretches of a CLI: those read a card held back
+        // under its own name, and stop on it.
+        const openModel = (): ResolvedModel => {
+            const opened = resolveModel(agent, runOverride, sentTools, mcpServers, { system: systemText, screenshots: id => ctx.screenshots?.get(id), sessionId, readOnly, effort, onClaudeCompaction })
+            return heldCalls ? { ...opened, model: wrapLanguageModel({ model: opened.model, middleware: heldCalls }) } : opened
+        }
         const resolvedModel =
             CLI_PROVIDERS.has(provider) && ctx.screenBudget
                 ? acrossScreenStretches(openModel, {
@@ -716,12 +726,11 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         contextUsage = resolvedModel.contextUsage
         // Cut out of the text whoever wrote it; only a coworker that offers replies gets the buttons.
         if (offersQuickReplies(agent.config)) quickReplies = resolvedModel.quickReplies
-        const languageModel = heldBackMcp ? wrapLanguageModel({ model: resolvedModel.model, middleware: mcpWireMiddleware(heldBackMcp) }) : resolvedModel.model
 
         let lastStepAt = Date.now()
         let runCostMicros: number | null = null
         const result = streamText({
-            model: languageModel,
+            model: resolvedModel.model,
             system: cached.system,
             messages: cached.messages,
             providerOptions: mergeProviderOptions(mergeProviderOptions(mergeProviderOptions(cached.providerOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort)), resumeThreadId ? { 'codex-app-server': { threadId: resumeThreadId } } : undefined),
@@ -776,7 +785,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                     await settle({ kind: 'cancelled' })
                     return
                 }
-                logger.info({ agent: agent.id, provider, cachedInputTokens: totalUsage.cachedInputTokens, costMicros: runCostMicros, anthropic: providerMetadata?.anthropic }, 'run usage')
+                logger.info({ agent: agent.id, provider, cachedInputTokens: totalUsage.cachedInputTokens, costMicros: runCostMicros, toolsSent: Object.keys(sentTools).length, toolChars, anthropic: providerMetadata?.anthropic }, 'run usage')
                 const threadId = providerMetadata?.['codex-app-server']?.threadId
                 if (typeof threadId === 'string') codexThreadId = threadId
                 // A CLI provider reports a spent subscription or a blown context as a plain finish,
