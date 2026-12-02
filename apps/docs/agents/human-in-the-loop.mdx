@@ -71,7 +71,13 @@ A notification is one of these kinds: `info`, something to look at, sent by the 
 
 Everything waiting for you is collected in the coworker's **Threads**, under **Needs you**, and in the workspace inbox.
 
-The double check at the top of the inbox opens a menu. **Mark notifications as read** takes off what only informs you: finished runs, errors and heads-ups. The requests under **Needs you** stay until you answer them or mark their own line as read. **Clear all**, offered when requests are waiting, empties the inbox after a confirmation: the requests leave it without an answer, and your coworkers keep waiting on them.
+## Mentions from a teammate
+
+In the conversation of a coworker, type `@` and pick a teammate under **People** to call them in. The message goes to the coworker as usual: it reads the mention as text and starts nothing more. The teammate gets **Alice mentioned you** (your name) in their inbox, under **Needs you**, with the start of your message and **You were mentioned** under it, and a push on their phone. Opening it takes them to the conversation, on your message. Under your message, a line says who was notified.
+
+Only the teammates who can see the coworker's [Box](/concepts) can be mentioned. The others stay in the list, greyed out with a lock and **Can't see** the Box: mentioning them would reach nobody. The mention leaves their inbox once they open the conversation.
+
+The double check at the top of the inbox opens a menu. **Mark notifications as read** takes off what only informs you: finished runs, errors, heads-ups and the mentions from a teammate. The requests under **Needs you** stay until you answer them or mark their own line as read. **Clear all**, offered when requests are waiting, empties the inbox after a confirmation: the requests leave it without an answer, and your coworkers keep waiting on them.
 
 A question, an approval or a credential can be answered from the inbox without opening the conversation. Click the update, or its line in the inbox: the card shows what the coworker wrote around its request and the same form as the chat. When a long message pushes the form out of sight, a pill at the bottom of the card says what is waiting: click it to scroll down to the form. Once you answer, it shows what was sent to the coworker and folds back. **Open conversation** takes you to the whole thread, and the arrow at the top of the card brings you back to the inbox's list where you left it. A [skill proposal](/agents/skills#skill-proposals) waiting on you shows in the same card: click **Remember** or **No** there. The other pauses (an app to connect, an MCP sign-in, a browser takeover, a spend) are answered in the conversation.
 
@@ -89,16 +95,16 @@ Open the workspace menu and click **Notifications**. The settings are yours, not
 | --- | --- |
 | **Everything** | Every run in the workspace, whoever started it |
 | **My runs and what I follow** | Runs you start, conversations you are in, coworkers you follow. Recommended, and the default |
-| **Only when I am needed** | Questions, approvals and errors in your runs. A finished run stays quiet |
+| **Only when I am needed** | Questions, approvals and errors in your runs, and mentions. A finished run stays quiet |
 | **Nothing** | You check the inbox yourself |
 
-**Per coworker** overrides that rule for one coworker: **Default** follows your setting, **All activity** sends you every run of it, **Muted** sends nothing (the board still shows it). Set it here with **Add**, or from the bell on the coworker card, which also offers **Follow its scheduled tasks** so they reach you like your own runs. A single scheduled task or trigger has its own **Notify me** switch in its editor.
+**Per coworker** overrides that rule for one coworker: **Default** follows your setting, **All activity** sends you every run of it, **Muted** sends nothing (the board still shows it). A teammate's mention reaches you even from a muted coworker: only **Nothing** keeps it quiet, and it still waits in your inbox. Set it here with **Add**, or from the bell on the coworker card, which also offers **Follow its scheduled tasks** so they reach you like your own runs. A single scheduled task or trigger has its own **Notify me** switch in its editor.
 
 **How** picks the channels:
 
 - **Toast in the app**: pops up above your inbox while Rerun is open.
-- **Sound**: only when a coworker needs you or something breaks.
-- **Email**: when a coworker asks a question, needs an approval or an app, or breaks while you are away. Off until you turn it on. One email per incident, never more than 3 a day. A run that goes well is never emailed.
+- **Sound**: only when a coworker needs you, a teammate mentions you, or something breaks.
+- **Email**: when a coworker asks a question, needs an approval or an app, or breaks while you are away. A mention is never emailed. Off until you turn it on. One email per incident, never more than 3 a day. A run that goes well is never emailed.
 
 **Account emails** turns **Trial & billing** and **Product updates** on or off. **Trial & billing** includes the alerts sent to admins when something stops coworkers: an AI account that is signed out or a key its provider refuses (one email per account, until it works again), Rerun credits that run out, and the disk of the machine once it is 80% full, then 95% full (one email each time the disk crosses the line). They are sent even when **Email** is off. A declined payment is always emailed to admins.
 
