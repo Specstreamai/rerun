@@ -80,18 +80,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
             initialWorkspaceId = workspaceId
 
             // The admin of a workspace that never went through the onboarding goes through it first,
-            // on the welcome page. Read only while the workspace is not stamped onboarded, which is
-            // never again once it is.
-            const [{ data: workspaceRow }, { data: spaces }] = await Promise.all([
-                selectMaybeSingle(supabase, 'workspaces', ['onboarded_at'] as const, { id: workspaceId }),
+            // on the welcome page. The workspace this tab opens, which a tab pinned elsewhere or a
+            // link naming another one makes different from `users.workspace_id`: checking only the
+            // latter let those tabs onto the board with no onboarding at all.
+            const [ctx, { data: spaces }] = await Promise.all([
+                requireWorkspaceContext().catch(() => null),
                 selectMany(supabase, 'spaces', ['id', 'workspace_id', 'name', 'col_start', 'row_start', 'col_end', 'row_end', 'created_at'] as const, { workspace_id: workspaceId }),
             ])
-            if (workspaceRow && !workspaceRow.onboarded_at) {
-                const ctx = await requireWorkspaceContext().catch(() => null)
-                if (ctx?.workspace.id === workspaceId && (await readWelcomeState(ctx)).needed) {
-                    const back = homeWithSearch(await searchParams)
-                    redirect(back === '/' ? '/welcome' : `/welcome?next=${encodeURIComponent(back)}`)
-                }
+            if (ctx && !ctx.workspace.onboarded_at && (await readWelcomeState(ctx)).needed) {
+                const back = homeWithSearch(await searchParams)
+                redirect(back === '/' ? '/welcome' : `/welcome?next=${encodeURIComponent(back)}`)
             }
             initialSpaces = (spaces ?? []) as SpacePublic[]
         }

@@ -10,6 +10,7 @@ import { readArrivingIntent } from '@/lib/foreman/arriving-intent'
 import { buildKickoffMarker, encodeIntent, type KickoffIntent } from '@/lib/foreman/kickoff-marker'
 import { type ForemanArrival, type ForemanPhase } from '@/lib/foreman/phase'
 import type { ForemanSurface } from '@/lib/foreman/surface'
+import { goToWelcome } from '@/lib/onboarding/go-to-welcome'
 import { arrivalPreviewPlan } from '@/lib/onboarding/intake'
 import { useBoxNameLocalizer } from '@/lib/onboarding/useBoxNameSuggestions'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -26,7 +27,7 @@ import { useSession } from '@/supabase/session/SessionProvider'
 // workspace that is already running, and the column only learns which foreman it talks to, the one
 // on the engine, or none at all when the workspace has no machine. The welcome page's hand-over
 // comes back `greet`: the foreman on the engine owes them its first words (ForemanColumn).
-type ForemanStateAnswer = { phase: ForemanPhase; firstName?: string; arrival?: ForemanArrival | null; surface: ForemanSurface; greet?: boolean; name?: string }
+type ForemanStateAnswer = { phase: ForemanPhase; firstName?: string; arrival?: ForemanArrival | null; surface: ForemanSurface; greet?: boolean; name?: string; welcome?: boolean }
 
 async function fetchForemanState(query = ''): Promise<ForemanStateAnswer | null> {
     const res = await fetch(`/api/chat/foreman/state${query}`)
@@ -103,6 +104,7 @@ export function useForemanKickoff({ send, messageCount, restoreDone }: { send: (
 
         void fetchForemanState(query)
             .then(async state => {
+                if (state?.welcome) return goToWelcome(Number(identity))
                 const store = useForemanStore.getState()
                 if (state) store.setSurface(state.surface)
                 store.setName(state?.name ?? null)

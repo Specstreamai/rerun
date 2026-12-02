@@ -33,8 +33,6 @@ export type NeedsOnboardingInput = {
     // Paying for a plan rather than trying it, or run by an organization: a running workspace is never
     // walked through a sign-up.
     paying: boolean
-    // Answered the welcome card of the onboarding chat before this page existed: it finishes there.
-    inHubFunnel: boolean
     // Came through a workspace invitation, a creator invite or an AppSumo code: they join something.
     arrivingByInvite: boolean
     // A self-hosted install without a model key on the hub has no onboarding at all.
@@ -44,6 +42,6 @@ export type NeedsOnboardingInput = {
 export function needsOnboarding(input: NeedsOnboardingInput): boolean {
     if (!input.hubForeman || input.role !== 'admin') return false
     if (input.onboardedAt || input.isSandbox || input.archived) return false
-    if (input.agentCount > 0 || input.paying || input.inHubFunnel) return false
+    if (input.agentCount > 0 || input.paying) return false
     return !input.arrivingByInvite
 }

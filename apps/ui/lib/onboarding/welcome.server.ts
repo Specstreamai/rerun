@@ -32,7 +32,6 @@ export async function readWelcomeState(ctx: WorkspaceContext): Promise<WelcomeSt
         archived: !!workspace?.boxes_archived_at,
         agentCount: agentCount ?? 0,
         paying: RERUN_CLOUD && (isPaidSubscription(status) || isLifetimePlan(ctx.workspace) || isManagedWorkspace(ctx.workspace)),
-        inHubFunnel: !!answers.foreman?.profileAt || !!answers.foreman?.plan,
         arrivingByInvite: cookieStore.has(PENDING_INVITE_COOKIE),
         hubForeman: RERUN_CLOUD || !!foremanHubApiKey(),
     })

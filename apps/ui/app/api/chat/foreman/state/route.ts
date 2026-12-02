@@ -2,6 +2,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { decodeIntent } from '@/lib/foreman/kickoff-marker'
 import { installedArrival, type ForemanArrival } from '@/lib/foreman/phase'
 import { loadForemanState } from '@/lib/foreman/state'
+import { readWelcomeState } from '@/lib/onboarding/welcome.server'
 import { resolveForemanSurface } from '@/lib/foreman/surface.server'
 
 // Where the workspace stands, for the browser. The board needs it before the first message to know
@@ -20,7 +21,11 @@ export async function GET(req: Request): Promise<Response> {
     // honest.
     const intent = decodeIntent(new URL(req.url).searchParams.get('intent'))
 
+    // A workspace that still owes the welcome page reached the board without the page's redirect:
+    // switched to in another tab, or opened by a link naming it. The column sends it there rather
+    // than opening a conversation.
     const state = await loadForemanState(ctx, null, intent)
+    if (state.phase !== 'companion' && (await readWelcomeState(ctx)).needed) return Response.json({ phase: state.phase, firstName: state.firstName, arrival: null, surface: 'onboarding', greet: false, welcome: true })
     // The first name rides along because the welcome card skips its last question for someone we
     // already know, and this is the only call it makes before showing itself. So does what they came
     // in for, which the card names above its first question: a link that could not be read loses its

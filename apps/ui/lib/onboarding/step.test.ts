@@ -40,7 +40,7 @@ describe('onboardingStep', () => {
 })
 
 describe('needsOnboarding', () => {
-    const FRESH: NeedsOnboardingInput = { role: 'admin', onboardedAt: null, isSandbox: false, archived: false, agentCount: 0, paying: false, inHubFunnel: false, arrivingByInvite: false, hubForeman: true }
+    const FRESH: NeedsOnboardingInput = { role: 'admin', onboardedAt: null, isSandbox: false, archived: false, agentCount: 0, paying: false, arrivingByInvite: false, hubForeman: true }
 
     it('walks the admin of a brand new workspace through it', () => {
         expect(needsOnboarding(FRESH)).toBe(true)
@@ -58,10 +58,6 @@ describe('needsOnboarding', () => {
         expect(needsOnboarding({ ...FRESH, paying: true })).toBe(false)
         expect(needsOnboarding({ ...FRESH, isSandbox: true })).toBe(false)
         expect(needsOnboarding({ ...FRESH, archived: true })).toBe(false)
-    })
-
-    it('lets a workspace that started the onboarding chat finish it there', () => {
-        expect(needsOnboarding({ ...FRESH, inHubFunnel: true })).toBe(false)
     })
 
     it('has no onboarding on a self-hosted install without a model key', () => {
