@@ -56,8 +56,7 @@ export function agentModelsForClient(req: Request, models: AgentModels): AgentMo
 // Both pairs are nullable already: an old build reads them as "follows the machine" and "not
 // resolved yet", which is what it can show without knowing the provider.
 export function agentViewForClient(req: Request, view: AgentView): AgentView {
-    const drawn = withoutSticker(view.agent)
-    const agent = clientReadsFreeColors(req) ? drawn : withHashedColor(drawn)
+    const agent = dressedForClient(req)(view.agent)
     const dressed = agent === view.agent ? view : { ...view, agent }
     const unknownToLegacy = unknownTo(req)
     if (!unknownToLegacy || !dressed.detail) return dressed
@@ -105,16 +104,28 @@ function withHashedColor(agent: BoardAgent): BoardAgent {
     return { ...agent, look: { ...look, color: nearestHashedCoworkerColor(look.color) } }
 }
 
-// No build draws the sticker yet, and a picture is up to 24 KB per coworker on every list.
+// A coworker's sticker is drawn by the app only since the builds these variables name: an older one
+// would carry a picture of up to 24 KB per coworker on every list for nothing. Unset, no build of that
+// platform gets one.
+const FIRST_STICKER_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_STICKER_BUILD', android: 'MOBILE_ANDROID_STICKER_BUILD' }
+
 function withoutSticker(agent: BoardAgent): BoardAgent {
     if (!agent.look?.sticker) return agent
     const { eyes, mouth, color, material } = agent.look
     return { ...agent, look: { eyes, mouth, color, ...(material && { material }) } }
 }
 
+function dressedForClient(req: Request): (agent: BoardAgent) => BoardAgent {
+    const sticker = clientAtOrPast(req, FIRST_STICKER_BUILD_ENV)
+    const freeColor = clientReadsFreeColors(req)
+    return agent => {
+        const drawn = sticker ? agent : withoutSticker(agent)
+        return freeColor ? drawn : withHashedColor(drawn)
+    }
+}
+
 export function boardAgentsForClient(req: Request, agents: BoardAgent[]): BoardAgent[] {
-    const drawn = agents.map(withoutSticker)
-    return clientReadsFreeColors(req) ? drawn : drawn.map(withHashedColor)
+    return agents.map(dressedForClient(req))
 }
 
 // A reply quotes a passage in a block at the head of its text only since the builds these variables

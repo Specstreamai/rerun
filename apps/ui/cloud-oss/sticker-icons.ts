@@ -37,11 +37,36 @@ export function loadStickerIconCatalog(): Promise<StickerIconEntry[]> {
     return catalog
 }
 
-// One icon, for a coworker on the board: a board pays for the icons its coworkers wear, never the
-// whole pack. Null when lucide has none of that name.
-export async function loadStickerIcon(name: string): Promise<StickerIconGlyph | null> {
+async function iconModuleOf(name: string) {
     if (BANNED.test(name)) return null
     const { default: imports } = await import('lucide-react/dynamicIconImports')
     const key = (Object.keys(imports) as (keyof typeof imports)[]).find(kebab => pascalOf(kebab) === name)
-    return key ? ((await imports[key]()).default as StickerIconGlyph) : null
+    return key ? imports[key]() : null
+}
+
+// One icon, for a coworker on the board: a board pays for the icons its coworkers wear, never the
+// whole pack. Null when lucide has none of that name.
+export async function loadStickerIcon(name: string): Promise<StickerIconGlyph | null> {
+    const icon = await iconModuleOf(name)
+    return icon ? (icon.default as StickerIconGlyph) : null
+}
+
+type IconNode = [tag: string, attributes: Record<string, string | number>][]
+
+const SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+const escapeAttribute = (value: string | number) => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+
+// One icon as an SVG document drawn in currentColor, for a client that cannot load React components
+// (the mobile app). Written from lucide's data: its components are client components, which a route
+// cannot render. Null when lucide has none of that name.
+export async function loadStickerIconSvg(name: string): Promise<string | null> {
+    const icon = (await iconModuleOf(name)) as { __iconData?: { node: IconNode } } | null
+    if (!icon?.__iconData) return null
+    const attributesOf = (attributes: IconNode[number][1]) =>
+        Object.entries(attributes)
+            .filter(([name]) => name !== 'key')
+            .map(([name, value]) => ` ${name}="${escapeAttribute(value)}"`)
+            .join('')
+    const shapes = icon.__iconData.node.map(([tag, attributes]) => `<${tag}${attributesOf(attributes)}/>`)
+    return `${SVG_OPEN}${shapes.join('')}</svg>`
 }

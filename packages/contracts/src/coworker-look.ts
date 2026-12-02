@@ -34,6 +34,11 @@ export const coworkerStickerSchema = z.discriminatedUnion('kind', [
 ])
 export type CoworkerSticker = z.infer<typeof coworkerStickerSchema>
 
+// An icon sticker as an SVG document, for a client that cannot load the pack's components (the
+// mobile app). Its lines are drawn in `currentColor`.
+export const stickerIconSchema = z.object({ svg: z.string() })
+export type StickerIcon = z.infer<typeof stickerIconSchema>
+
 export const coworkerLookSchema = z.object({
     eyes: z.enum(COWORKER_EYES),
     mouth: z.enum(COWORKER_MOUTHS),

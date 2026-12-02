@@ -264,14 +264,27 @@ describe('boardAgentsForClient', () => {
         expect(boardAgentsForClient(request('ios/1.0.9 (51)'), agents)[0].look?.color).toBe('#f0127f')
     })
 
-    it('leaves the sticker out for every build, none of them draws it', () => {
+    const pictured: BoardAgent = { ...orange, look: { ...orange.look!, sticker: { kind: 'image', src: 'data:image/png;base64,iVBORw0KGgo=' } } }
+
+    it('leaves the sticker out for every build while no build is named', () => {
         vi.stubEnv('MOBILE_IOS_FREE_COLOR_BUILD', '52')
-        const pictured: BoardAgent = { ...orange, look: { ...orange.look!, sticker: { kind: 'image', src: 'data:image/png;base64,iVBORw0KGgo=' } } }
-        for (const client of ['ios/1.1.0 (52)', 'ios/1.0.9 (51)']) {
+        for (const client of ['ios/1.1.0 (52)', 'ios/1.0.9 (51)', 'android/1.1.0 (40)']) {
             expect(boardAgentsForClient(request(client), [pictured])[0].look).not.toHaveProperty('sticker')
             expect(agentViewForClient(request(client), { ...agentView, agent: pictured }).agent.look).not.toHaveProperty('sticker')
         }
         expect(boardAgentsForClient(request('ios/1.1.0 (52)'), [pictured])[0].look).toEqual(orange.look)
+    })
+
+    it('hands the sticker from the build named for its platform, and only to it', () => {
+        vi.stubEnv('MOBILE_IOS_FREE_COLOR_BUILD', '52')
+        vi.stubEnv('MOBILE_IOS_STICKER_BUILD', '70')
+        vi.stubEnv('MOBILE_ANDROID_STICKER_BUILD', '35')
+        expect(boardAgentsForClient(request('ios/1.2.0 (70)'), [pictured])[0].look).toEqual(pictured.look)
+        expect(agentViewForClient(request('ios/1.2.0 (70)'), { ...agentView, agent: pictured }).agent.look?.sticker).toEqual(pictured.look?.sticker)
+        expect(boardAgentsForClient(request('ios/1.1.9 (69)'), [pictured])[0].look).not.toHaveProperty('sticker')
+        expect(boardAgentsForClient(request('android/1.2.0 (35)'), [pictured])[0].look?.sticker).toEqual(pictured.look?.sticker)
+        expect(boardAgentsForClient(request('android/1.1.9 (34)'), [pictured])[0].look).not.toHaveProperty('sticker')
+        expect(boardAgentsForClient(request(), [pictured])[0].look).not.toHaveProperty('sticker')
     })
 })
 

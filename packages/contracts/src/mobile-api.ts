@@ -29,6 +29,7 @@ import {
 } from './connection.js'
 import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationMessageSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
 import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema, takeoverResultSchema } from './desktop.js'
+import { stickerIconSchema } from './coworker-look.js'
 import { coworkerFilesSchema } from './file.js'
 import {
     foremanEngineConversationSchema,
@@ -176,6 +177,8 @@ export const mobileApi = {
     createAgent: hubEndpoint({ method: 'POST', path: '/api/v1/agents', body: createCoworkerSchema, response: createdCoworkerSchema }),
     getConversationsOverview: hubEndpoint({ method: 'GET', path: '/api/v1/agents/conversations', response: agentConversationsOverviewSchema }),
     listBoxes: hubEndpoint({ method: 'GET', path: '/api/v1/boxes', response: z.array(boxSchema) }),
+    // The icon a coworker's sticker names, in the pack of the install: 404 for a name it does not know.
+    getStickerIcon: hubEndpoint({ method: 'GET', path: '/api/v1/sticker-icons/{name}', response: stickerIconSchema, errors: { 404: hubErrorSchema } }),
 
     getAgent: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}', response: agentViewSchema }),
     renameAgent: hubEndpoint({ method: 'PATCH', path: '/api/v1/agents/{id}', body: updateCoworkerSchema, response: 'none' }),
