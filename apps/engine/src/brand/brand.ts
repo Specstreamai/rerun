@@ -39,7 +39,15 @@ export const productText = (text: string): string => brandedText(text, boxBrand(
 
 export const brandNote = (): string => brandDiscretionNote(boxBrand())
 
-const sameBrand = (a: EngineBrand, b: EngineBrand): boolean => a.name === b.name && a.whiteLabel === b.whiteLabel && a.supportEmail === b.supportEmail
+const sameBrand = (a: EngineBrand, b: EngineBrand): boolean => a.name === b.name && a.whiteLabel === b.whiteLabel && a.supportEmail === b.supportEmail && a.color === b.color && a.iconUrl === b.iconUrl
+
+const brandListeners = new Set<(brand: EngineBrand) => void>()
+
+// What is drawn under the brand (the screen of a coworker) follows it while it is open.
+export function onBrandChange(listener: (brand: EngineBrand) => void): () => void {
+    brandListeners.add(listener)
+    return () => brandListeners.delete(listener)
+}
 
 async function keep(next: EngineBrand): Promise<void> {
     if (sameBrand(boxBrand(), next)) return
@@ -49,6 +57,7 @@ async function keep(next: EngineBrand): Promise<void> {
     await writeFile(tmp, `${JSON.stringify(next, null, 4)}\n`, 'utf8')
     await rename(tmp, boxBrandPath())
     logger.info({ brand: next.name }, 'the machine runs under another brand')
+    for (const listener of brandListeners) listener(next)
 }
 
 async function askHub(): Promise<void> {

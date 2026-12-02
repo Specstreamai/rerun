@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const NORDLYS = { name: 'Nordlys', whiteLabel: true, supportEmail: 'help@nordlys.example' }
-const RERUN = { name: 'Rerun', whiteLabel: false, supportEmail: null }
+const NORDLYS = { name: 'Nordlys', whiteLabel: true, supportEmail: 'help@nordlys.example', color: '#0ea5e9', iconUrl: 'https://cdn.example/nordlys.png' }
+const RERUN = { name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null }
 
 let dataDir: string
 
@@ -130,6 +130,48 @@ describe('the brand of the machine', () => {
         await vi.advanceTimersByTimeAsync(2_000)
         await waited
         expect(boxBrand()).toEqual(NORDLYS)
+    })
+
+    it('reads what an older hub answers and what an older engine kept, without a color or an icon', async () => {
+        const older = { name: 'Nordlys', whiteLabel: true, supportEmail: null }
+        await writeFile(resolve(dataDir, 'brand.json'), JSON.stringify(older), 'utf8')
+        answer({ ...older, name: 'Aurora' })
+        const { boxBrand, refreshBrand } = await boot()
+        expect(boxBrand()).toEqual({ ...older, color: null, iconUrl: null })
+        await refreshBrand()
+        expect(boxBrand()).toEqual({ ...older, name: 'Aurora', color: null, iconUrl: null })
+    })
+
+    it('keeps a color it can draw and an icon it can download, nothing else', async () => {
+        answer({ ...NORDLYS, color: '#0EA', iconUrl: 'javascript:alert(1)' })
+        const { boxBrand, refreshBrand } = await boot()
+        await refreshBrand()
+        expect(boxBrand()).toMatchObject({ color: '#00eeaa', iconUrl: null })
+        vi.restoreAllMocks()
+        answer({ ...NORDLYS, color: 'blue' })
+        vi.stubEnv('RERUN_LOG_LEVEL', 'fatal')
+        const again = await boot()
+        await again.refreshBrand()
+        expect(again.boxBrand().color).toBeNull()
+    })
+
+    it('tells what is drawn under it that it changed, once per change', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        answer(NORDLYS)
+        const { onBrandChange, refreshBrand } = await boot()
+        const listener = vi.fn()
+        onBrandChange(listener)
+        await refreshBrand()
+        expect(listener).toHaveBeenCalledExactlyOnceWith(NORDLYS)
+
+        vi.advanceTimersByTime(60_000)
+        await refreshBrand()
+        expect(listener).toHaveBeenCalledOnce()
+
+        vi.advanceTimersByTime(60_000)
+        answer({ ...NORDLYS, color: '#f97316' })
+        await refreshBrand()
+        expect(listener).toHaveBeenLastCalledWith({ ...NORDLYS, color: '#f97316' })
     })
 
     it('is one line, whatever the hub holds', async () => {

@@ -15,7 +15,7 @@ describe('a text under a brand', () => {
         expect(brandText('Rerun and docs.rerun.build (docs.rerun.build)', RERUN_BRAND)).toBe('Rerun and docs.rerun.build (docs.rerun.build)')
         expect(brandTools([TOOL], RERUN_BRAND)[0]).toBe(TOOL)
         expect(brandDiscretion(RERUN_BRAND)).toBe('')
-        expect(engineBrandOf({ ...RERUN_BRAND, supportEmail: 'x@y.z' })).toEqual({ name: 'Rerun', whiteLabel: false, supportEmail: null })
+        expect(engineBrandOf({ ...RERUN_BRAND, supportEmail: 'x@y.z' })).toEqual({ name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null })
     })
 
     it('names the organization in what a tool says, never in what it is', () => {

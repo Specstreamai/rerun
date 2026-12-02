@@ -23,12 +23,12 @@ describe('GET /api/engines/brand', () => {
     })
 
     it('answers Rerun', async () => {
-        expect(await (await ask('box-key')).json()).toEqual({ name: 'Rerun', whiteLabel: false, supportEmail: null })
+        expect(await (await ask('box-key')).json()).toEqual({ name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null })
     })
 
     it('answers the organization of the workspace, and nothing more of it', async () => {
-        vi.mocked(workspaceBrand).mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', supportEmail: 'help@nordlys.example', color: '#123456' })
-        expect(await (await ask('box-key')).json()).toEqual({ name: 'Nordlys', whiteLabel: true, supportEmail: 'help@nordlys.example' })
+        vi.mocked(workspaceBrand).mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', supportEmail: 'help@nordlys.example', color: '#123456', iconUrl: 'https://cdn.example/nordlys.png', appUrl: 'https://app.nordlys.example' })
+        expect(await (await ask('box-key')).json()).toEqual({ name: 'Nordlys', whiteLabel: true, supportEmail: 'help@nordlys.example', color: '#123456', iconUrl: 'https://cdn.example/nordlys.png' })
         expect(workspaceBrand).toHaveBeenCalledWith(7)
     })
 })

@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { isWhiteLabel, type Brand } from './brand.js'
+import { normalizeHex } from './color.js'
 
-// What a machine is told of the brand it runs under: how its coworkers name the product, and where
-// they send someone for help.
+// What a machine is told of the brand it runs under: how its coworkers name the product, where they
+// send someone for help, and what its screen wears.
 export const engineBrandSchema = z.object({
     // Written into every prompt: one line, whatever the hub holds.
     name: z
@@ -11,14 +12,21 @@ export const engineBrandSchema = z.object({
         .pipe(z.string().min(1).max(80)),
     whiteLabel: z.boolean(),
     supportEmail: z.string().nullable().catch(null),
+    // Absent from what an older hub answers, and from the file an older engine kept.
+    color: z
+        .string()
+        .transform(color => normalizeHex(color))
+        .nullable()
+        .catch(null),
+    iconUrl: z.url({ protocol: /^https?$/ }).nullable().catch(null),
 })
 
 export type EngineBrand = z.infer<typeof engineBrandSchema>
 
-export const RERUN_ENGINE_BRAND: EngineBrand = { name: 'Rerun', whiteLabel: false, supportEmail: null }
+export const RERUN_ENGINE_BRAND: EngineBrand = { name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null }
 
 export function engineBrandOf(brand: Brand): EngineBrand {
-    return isWhiteLabel(brand) ? { name: brand.name, whiteLabel: true, supportEmail: brand.supportEmail } : RERUN_ENGINE_BRAND
+    return isWhiteLabel(brand) ? { name: brand.name, whiteLabel: true, supportEmail: brand.supportEmail, color: brand.color, iconUrl: brand.iconUrl } : RERUN_ENGINE_BRAND
 }
 
 const DOCS_ADDRESS = / \((?:https:\/\/)?docs\.rerun\.build\)/g
