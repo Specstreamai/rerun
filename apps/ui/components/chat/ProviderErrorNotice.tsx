@@ -51,7 +51,7 @@ function header(kind: NoticeKind, message: string, fallbackTitle: string, tError
 // The dead end this replaces: a raw provider stack, or "A run is already in flight on this
 // conversation." with nothing to click. Every kind here says what happened and, where there is one,
 // offers the move that fixes it.
-export function ProviderErrorNotice({ kind, message, onSwitchModel, onOpenConnections, onReconnect, onStopRun, onContinue, onRetry, onNewConversation }: { kind: NoticeKind; message: string; onSwitchModel?: () => void; onOpenConnections?: () => void; onReconnect?: () => void; onStopRun?: () => void; onContinue?: () => void; onRetry?: () => void; onNewConversation?: () => void }) {
+export function ProviderErrorNotice({ kind, message, onSwitchModel, switchDisabledReason, onOpenConnections, onReconnect, onStopRun, onContinue, onRetry, onNewConversation }: { kind: NoticeKind; message: string; onSwitchModel?: () => void; switchDisabledReason?: string; onOpenConnections?: () => void; onReconnect?: () => void; onStopRun?: () => void; onContinue?: () => void; onRetry?: () => void; onNewConversation?: () => void }) {
     const t = useTranslations('chat.providerError')
     const tErrors = useTranslations('chatErrors')
     const { title, icon } = header(kind, message, t('fallbackTitle'), tErrors)
@@ -109,6 +109,7 @@ export function ProviderErrorNotice({ kind, message, onSwitchModel, onOpenConnec
             title: t('switch.title'),
             cta: t('switch.cta'),
             description: onSwitchModel ? t('switch.descriptionModel') : t('switch.descriptionConnection'),
+            disabledReason: switchDisabledReason,
             onClick: switchModel,
         })
     }

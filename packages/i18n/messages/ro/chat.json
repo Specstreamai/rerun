@@ -445,7 +445,7 @@
         "switch": {
             "title": "Treceți la alt model",
             "cta": "Schimbați",
-            "descriptionModel": "Alegeți alt model pentru această conversație.",
+            "descriptionModel": "Alege alt model pentru acest coworker.",
             "descriptionConnection": "Alegeți altă conexiune a acestui spațiu de lucru."
         },
         "reconnect": {

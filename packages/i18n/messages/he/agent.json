@@ -507,9 +507,8 @@
         "empty": "אין מודלים זמינים",
         "workspaceDefault": "ברירת המחדל של סביבת העבודה",
         "coworkerDefault": "ברירת המחדל של העמית",
-        "setCoworkerDefault": "להגדיר כברירת מחדל של העמית",
-        "makeDefault": "להגדיר את {model} כברירת המחדל של העמית הזה",
         "refused": "{model} · {reason}. אפשר לבחור מודל אחר למטה.",
+        "refusedLocked": "{model} · {reason}. רק מנהל מערכת או מנהל של ה-Box הזה יכולים לבחור מודל אחר.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "חשיבה",
         "reasoningOf": "החשיבה של {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "לפי בחירת הספק",
         "effortLowHint": "תשובות מהירות",
         "effortMediumHint": "מאוזנת",
-        "effortHighHint": "חושב יותר זמן"
+        "effortHighHint": "חושב יותר זמן",
+        "defaultFor": "ברירת מחדל עבור {name}"
     },
     "modelPickerProviders": {
         "pitch": {

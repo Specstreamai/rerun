@@ -507,9 +507,8 @@
         "empty": "Nenhum modelo disponível",
         "workspaceDefault": "Padrão do workspace",
         "coworkerDefault": "Padrão do coworker",
-        "setCoworkerDefault": "Definir como padrão do coworker",
-        "makeDefault": "Tornar {model} o padrão deste coworker",
         "refused": "{model} · {reason}. Escolha outro modelo abaixo.",
+        "refusedLocked": "{model} · {reason}. Só um administrador ou um gestor desta Box pode escolher outro modelo.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Raciocínio",
         "reasoningOf": "Raciocínio de {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "Escolha do provedor",
         "effortLowHint": "Respostas rápidas",
         "effortMediumHint": "Equilibrado",
-        "effortHighHint": "Pensa por mais tempo"
+        "effortHighHint": "Pensa por mais tempo",
+        "defaultFor": "Padrão para {name}"
     },
     "modelPickerProviders": {
         "pitch": {

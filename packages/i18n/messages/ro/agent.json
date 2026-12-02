@@ -507,9 +507,8 @@
         "empty": "Niciun model disponibil",
         "workspaceDefault": "Implicit al spațiului de lucru",
         "coworkerDefault": "Implicit al coworkerului",
-        "setCoworkerDefault": "Setați ca implicit al coworkerului",
-        "makeDefault": "Setați {model} ca implicit pentru acest coworker",
         "refused": "{model} · {reason}. Alegeți alt model mai jos.",
+        "refusedLocked": "{model} · {reason}. Doar un admin sau un manager al acestui Box poate alege alt model.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Raționament",
         "reasoningOf": "Raționamentul modelului {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "Alegerea furnizorului",
         "effortLowHint": "Răspunsuri rapide",
         "effortMediumHint": "Echilibrat",
-        "effortHighHint": "Gândește mai mult"
+        "effortHighHint": "Gândește mai mult",
+        "defaultFor": "Implicit pentru {name}"
     },
     "modelPickerProviders": {
         "pitch": {

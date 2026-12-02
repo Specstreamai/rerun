@@ -6,15 +6,18 @@ import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { AddProviderItem, SUBSCRIPTION_PROVIDERS, SubscriptionNudge, SubscriptionPitch, type AddableProvider, type SubscriptionProvider } from '@/components/agent/ModelPickerProviders'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { ModelPillTrigger } from '@/components/agent/ModelPillTrigger'
+import { ModelPillTrigger, type PillConfirmation } from '@/components/agent/ModelPillTrigger'
 import { PlanLimitDetail, PlanLimitHint, RerunCreditHint, usePlanWindowsSummary, useRerunCreditDetail } from '@/components/agent/PlanLimitHint'
 import { ModelTierRow } from '@/components/agent/ModelTierRow'
 import { useClaudePlanOffered } from '@/components/connections/NoPlanNotice'
 import { IntelligenceLevel } from '@/components/ui/intelligence-level'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
+import { patchAgentModel } from '@/hooks/useAgentContext'
 import { readAgentModel, useAgentModel, type ModelSelection } from '@/hooks/useAgentModel'
 import { useAvailableModels, type ConnectionGroup } from '@/hooks/useAvailableModels'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
+import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
+import { useErrorText } from '@/hooks/useErrorText'
+import type { SuccessResult } from '@/lib/i18n/action-error'
 import { refusedModelReason } from '@/lib/engine/model-groups'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { pillUsage } from '@/lib/engine/ai-sources'
@@ -22,14 +25,14 @@ import { modelLabel } from '@/lib/engine/models'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { CheckIcon, ChevronDownIcon, Settings2Icon, StarIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { useBoardStore } from '@/stores/board.store'
 import { useModelPickerStore } from '@/stores/model-picker.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { track } from '@rerun/analytics/client'
 import { acceptsReasoningEffort, REASONING_EFFORT_KEY as EFFORT_KEY, REASONING_EFFORT_LEVELS as EFFORT_LEVELS, RERUN_CONNECTION_ID, type ReasoningEffort } from '@rerun/contracts'
 import { useIsMobile } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'
+import { toast } from 'sonner'
 
 const EFFORT_HINT_KEY = { default: 'effortDefaultHint', low: 'effortLowHint', medium: 'effortMediumHint', high: 'effortHighHint' } as const
 
@@ -113,6 +116,22 @@ export function ModelRowControls({ star, effortMenu, power }: { star?: ReactNode
     )
 }
 
+const CONFIRMATION_MS = 2600
+
+// The pill says "Default for Ava" for a moment after each change of the coworker's model. A change
+// made meanwhile restarts that moment and bounces the check, it never adds a second one.
+function useModelConfirmation() {
+    const [state, setState] = useState({ shown: false, key: 0 })
+    const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+    useEffect(() => () => clearTimeout(timer.current), [])
+    const confirm = useCallback(() => {
+        clearTimeout(timer.current)
+        setState(current => ({ shown: true, key: current.key + 1 }))
+        timer.current = setTimeout(() => setState(current => ({ ...current, shown: false })), CONFIRMATION_MS)
+    }, [])
+    return { ...state, confirm }
+}
+
 type ModelSelectorProps = {
     agentId: string
     // Notified whenever the effective model becomes usable (an active connection + a picked model)
@@ -130,19 +149,17 @@ type ModelSelectorProps = {
     pickerKey?: string
     // A model picked in a picker that notice opened: the chat carries the turn the notice was about on.
     onPicked?: () => void
-    // The conversation a pick belongs to (see useAgentModel). Without one the pick covers the agent.
+    // The conversation that carries a pick while the engine saves it (see useAgentModel).
     conversationId?: string
+    // Named by the confirmation the pill shows once the pick is the coworker's model.
+    agentName: string
 }
 
 // In-chat model picker shown in the prompt footer. One group per Box connection, so two Claude
-// subscriptions read as two distinct choices rather than one ambiguous "Claude". Selecting a model
-// sets a per-conversation override (see useAgentModel) that the chat transport sends with every
-// message — it does NOT mutate the agent's persisted default config; the star does that.
-//
-// The star and the "Box default" entry are statements about the agent, not choices for this
-// conversation: each clears the conversation's override too, or the chat would go on sending the
-// model the user just walked away from.
-export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, onConnectionChange, onRefusedModelChange, pickerKey, onPicked, conversationId }: ModelSelectorProps) {
+// subscriptions read as two distinct choices rather than one ambiguous "Claude". Picking a model, a
+// level or the workspace default changes the model the coworker runs, in every conversation and on
+// every device: there is no choice that covers only this chat (RER-624). The pill confirms it.
+export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnectionChange, onConnectionChange, onRefusedModelChange, pickerKey, onPicked, conversationId }: ModelSelectorProps) {
     const t = useTranslations('agent.modelSelector')
     const tShared = useTranslations('agent.modelsShared')
     const { name: brandName } = useBrand()
@@ -153,11 +170,10 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
     const { availableGroups, connectionOf, pinnedModel, pinnedConnectionId, pinnedEffort, resolvedModel, resolvedConnectionId, followsBoxDefault, supportsBoxDefault, boxDefaultPick, setDefault, followBoxDefault, refreshConnections, loading } =
         useAvailableModels(agentId)
     const { selection, select } = useAgentModel(agentId, conversationId)
-    // Picking a model for this conversation stays open: only what the coworker runs by default is
-    // managed through its Box. The foreman has no Box, so its default is left as it was.
-    const canManageCoworker = useCanManageAgent(agentId)
-    const isBoardCoworker = useBoardStore(state => state.agents.some(agent => agent.id === agentId))
-    const canSetDefault = canManageCoworker || !isBoardCoworker
+    const { shown: confirming, key: confirmationKey, confirm: confirmChange } = useModelConfirmation()
+    const errorText = useErrorText()
+    // Someone who only uses the coworker's Box sees the rows greyed.
+    const canSetDefault = useCanPickAgentModel(agentId)
     const rerunCredit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
     const addAiProvider = useWorkspaceSettingsStore(state => state.addAiProvider)
@@ -188,7 +204,7 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
     // held and the picker offers the models the plan does serve.
     const refusedReason = refusedModelReason(active, model)
     const modelText = model ? modelLabel(model, brandName) : t('select')
-    const refusedMessage = refusedReason ? t('refused', { model: modelText, reason: refusedReason }) : null
+    const refusedMessage = refusedReason ? t(canSetDefault ? 'refused' : 'refusedLocked', { model: modelText, reason: refusedReason }) : null
 
     // A pin or an override that no longer resolves (a template just imported, a connection removed)
     // is repointed at whatever the Box can actually run, the Box default first: Rerun only heads the
@@ -235,13 +251,36 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
         if (open) void refreshConnections()
     }, [open, refreshConnections])
 
+    // The conversation carries the pick until the engine has it as the coworker's model: a message sent
+    // meanwhile runs on what the pill says. A save the engine refuses puts the coworker back as it was,
+    // unless a later pick took over in the meantime.
+    // A new chat that opens its session meanwhile moves the carry there: it is looked up where the
+    // conversation is once the engine answers, not where it was at the click.
+    const carrierRef = useRef({ conversationId, select })
+    useLayoutEffect(() => {
+        carrierRef.current = { conversationId, select }
+    }, [conversationId, select])
+    const saveChoice = useCallback(
+        async (carry: ModelSelection, write: () => Promise<SuccessResult>) => {
+            const previous = { connectionId: pinnedConnectionId, model: pinnedModel, effort: pinnedEffort, resolvedConnectionId, resolvedModel }
+            select(carry)
+            const result = await write().catch((): SuccessResult => ({ success: false }))
+            const carrier = carrierRef.current
+            const latest = readAgentModel(agentId, carrier.conversationId) === carry
+            if (latest) carrier.select({})
+            if (result.success) {
+                confirmChange()
+                return
+            }
+            if (latest) patchAgentModel(agentId, previous)
+            toast.error(errorText(result))
+        },
+        [pinnedConnectionId, pinnedModel, pinnedEffort, resolvedConnectionId, resolvedModel, select, agentId, confirmChange, errorText]
+    )
+
     // One click, one statement: this agent stops choosing and follows the Box, now and whenever the
-    // Box default changes. Clearing the conversation override too, or the next message would still
-    // carry the model the user just walked away from.
-    const useBoxDefault = useCallback(() => {
-        select({})
-        closeOnPick(canSetDefault ? followBoxDefault() : undefined)
-    }, [select, followBoxDefault, canSetDefault, closeOnPick])
+    // Box default changes.
+    const useBoxDefault = useCallback(() => closeOnPick(saveChoice({}, followBoxDefault)), [closeOnPick, saveChoice, followBoxDefault])
 
     useEffect(() => {
         // Don't report "not ready" while still loading — that would block the composer and flash a
@@ -264,24 +303,10 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
         [active, model, effort, pinnedConnectionId, pinnedModel, pinnedEffort]
     )
 
-    // The conversation carries the starred model until the engine has it as the default: a message sent
-    // meanwhile, or after a save that failed, runs on what the pill says. A pick made meanwhile stays.
-    const makeDefault = useCallback(
-        async (group: ConnectionGroup, nextModel: string, nextEffort: ReasoningEffort | null) => {
-            const starred: ModelSelection = { connectionId: group.connectionId, model: nextModel, effort: nextEffort }
-            select(starred)
-            const result = await setDefault(group.connectionId, nextModel, group.provider, nextEffort).catch(() => null)
-            if (result?.success && readAgentModel(agentId, conversationId) === starred) select({})
-        },
-        [setDefault, select, agentId, conversationId]
-    )
-
     const selectModel = useCallback(
-        (group: ConnectionGroup, nextModel: string, nextEffort: ReasoningEffort | null) => {
-            select({ connectionId: group.connectionId, model: nextModel, effort: nextEffort })
-            closeOnPick()
-        },
-        [select, closeOnPick]
+        (group: ConnectionGroup, nextModel: string, nextEffort: ReasoningEffort | null) =>
+            closeOnPick(saveChoice({ connectionId: group.connectionId, model: nextModel, effort: nextEffort }, () => setDefault(group.connectionId, nextModel, group.provider, nextEffort))),
+        [closeOnPick, saveChoice, setDefault]
     )
 
     const manage = useCallback(() => {
@@ -297,59 +322,18 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
         [close, addAiProvider]
     )
 
-    // The default is a model and its level: the coworker's model on another level offers the star
-    // again, to save that level.
-    const renderStar = (group: ConnectionGroup, row: { id: string; label: string }, levelOfRow: ReasoningEffort | null) => {
-        if (pinnedConnectionId === group.connectionId && pinnedModel === row.id && levelOfRow === pinnedEffort) {
-            return <CoworkerDefaultStar />
-        }
-        if (!canSetDefault) {
-            return (
-                <TooltipDisabledReason reason={tShared('boxManageReason')}>
-                    <span
-                        className="inline-flex"
-                        onClick={e => {
-                            e.preventDefault()
-                            e.stopPropagation()
-                        }}
-                    >
-                        <button type="button" tabIndex={-1} disabled aria-label={t('makeDefault', { model: row.label })} className="shrink-0 text-muted-foreground opacity-40">
-                            <StarIcon className="size-3.5" />
-                        </button>
-                    </span>
-                </TooltipDisabledReason>
-            )
-        }
-        return (
-            <TooltipLabeled label={t('setCoworkerDefault')}>
-                <button
-                    type="button"
-                    tabIndex={-1}
-                    aria-label={t('makeDefault', { model: row.label })}
-                    className="shrink-0 text-muted-foreground opacity-40 transition-opacity group-hover/model:opacity-70 hover:text-foreground hover:opacity-100"
-                    onClick={e => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        void makeDefault(group, row.id, levelOfRow)
-                    }}
-                >
-                    <StarIcon className="size-3.5" />
-                </button>
-            </TooltipLabeled>
-        )
-    }
-
     const usage = active ? pillUsage(active, rerunCredit) : null
     const usageOfCredit = active?.connectionId === RERUN_CONNECTION_ID
     const usageLabel = !usage || !active ? null : usageOfCredit ? creditDetail(rerunCredit) : windowsSummary(usage.windows, active.provider)
     const usageDetail = !usage || !active ? null : usageOfCredit ? usageLabel : <PlanLimitDetail windows={active.planWindows} provider={active.provider} />
 
     const activeEffort = active && model ? rowEffort(active, model) : null
+    const pillConfirmation: PillConfirmation = { label: t('defaultFor', { name: agentName }), shown: confirming, key: confirmationKey }
     const label = !hasAvailable ? t('setUp') : engineResolvesModel ? t('defaultLabel', { model: modelText }) : !active ? t('select') : activeEffort ? t('pillWithEffort', { model: modelText, effort: t(EFFORT_KEY[activeEffort]) }) : modelText
 
     const trigger = (
         <PopoverTrigger asChild>
-            <ModelPillTrigger provider={active?.provider} label={label} usage={usage} usageLabel={usageLabel} className={refusedReason ? 'text-destructive hover:bg-destructive/10 hover:text-destructive aria-expanded:text-destructive' : undefined} />
+            <ModelPillTrigger provider={active?.provider} label={label} usage={usage} usageLabel={usageLabel} confirmation={pillConfirmation} className={refusedReason ? 'text-destructive hover:bg-destructive/10 hover:text-destructive aria-expanded:text-destructive' : undefined} />
         </PopoverTrigger>
     )
 
@@ -390,14 +374,14 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
                     groups={availableGroups}
                     defaultRow={
                         supportsBoxDefault && boxDefaultPick
-                            ? { model: boxDefaultPick.model, checked: showingBoxDefault, starred: followsBoxDefault, disabledReason: canSetDefault || followsBoxDefault ? undefined : tShared('boxManageReason') }
+                            ? { model: boxDefaultPick.model, checked: showingBoxDefault, disabledReason: canSetDefault ? undefined : tShared('boxManageReason') }
                             : null
                     }
                     onPickDefault={useBoxDefault}
                     isChecked={(group, rowModel) => active?.connectionId === group.connectionId && model === rowModel}
                     rowEffort={rowEffort}
                     onPick={selectModel}
-                    renderStar={renderStar}
+                    lockedReason={canSetDefault ? undefined : tShared('boxManageReason')}
                     onAddProvider={addProvider}
                     onManage={manage}
                 />
@@ -406,7 +390,7 @@ export function ModelSelector({ agentId, onReadyChange, onOwnConnectionChange, o
     )
 }
 
-type ModelPickerDefaultRow = { model: string; checked: boolean; starred: boolean; disabledReason?: string }
+type ModelPickerDefaultRow = { model: string; checked: boolean; starred?: boolean; disabledReason?: string }
 
 type ModelPickerListProps = {
     groups: ConnectionGroup[]
@@ -418,13 +402,15 @@ type ModelPickerListProps = {
     rowEffort: (group: ConnectionGroup, model: string) => ReasoningEffort | null
     onPick: (group: ConnectionGroup, model: string, effort: ReasoningEffort | null) => void
     renderStar?: (group: ConnectionGroup, model: { id: string; label: string }, effort: ReasoningEffort | null) => ReactNode
+    // Why no model row can be picked here: the person may not change what the coworker runs.
+    lockedReason?: string
     onAddProvider: (provider: AddableProvider) => void
     onManage: () => void
 }
 
 // The list of the model picker, controlled: the chat's picker for a coworker that exists, and the New
 // coworker dialog for one that does not yet.
-export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, rowEffort, onPick, renderStar, onAddProvider, onManage }: ModelPickerListProps) {
+export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, rowEffort, onPick, renderStar, lockedReason, onAddProvider, onManage }: ModelPickerListProps) {
     const t = useTranslations('agent.modelSelector')
     const tShared = useTranslations('agent.modelsShared')
     const tManaged = useTranslations('managed.credit')
@@ -453,8 +439,6 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                                     <span className="truncate">{t('workspaceDefault')}</span>
                                     <span className="truncate text-[11px] text-muted-foreground">{modelLabel(defaultRow.model, brandName)}</span>
                                 </span>
-                                {/* The star says what the agent runs by default, not what this conversation picked, so
-                                    it stays filled while an override is in force. */}
                                 <ModelRowControls star={defaultRow.starred && <CoworkerDefaultStar />} />
                             </CommandItem>
                         </TooltipDisabledReason>
@@ -473,7 +457,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                     >
                         {group.models.map(m => {
                             const levelOfRow = rowEffort(group, m.id)
-                            const disabledReason = group.connectionId !== RERUN_CONNECTION_ID ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable
+                            const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
                             if (disabledReason) {
                                 return (
                                     <TooltipDisabledReason key={m.id} reason={disabledReason} side="right" className="flex w-full">

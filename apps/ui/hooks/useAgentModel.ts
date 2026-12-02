@@ -1,17 +1,16 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, reasoningEffortSchema, type ReasoningEffort } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type ReasoningEffort } from '@rerun/contracts'
 import type { EngineModelPick } from '@/lib/engine/types'
 import { useCallback, useSyncExternalStore } from 'react'
 
-// The model picked in a conversation, sent as a per-message override. Kept in localStorage and
-// shared across mounted instances (the in-chat ModelSelector and the chat transport) via a tiny
-// external store so a switch takes effect on the very next message without mutating the agent's
-// persisted default config.
+// The model a conversation sends with its messages, shared across mounted instances (the in-chat
+// ModelSelector and the chat transport) via a tiny external store. A pick in the picker is the
+// coworker's own model (RER-624): this only carries it while the engine saves it, so a message sent
+// meanwhile runs on what the pill says, and holds the model the picker repaired when the coworker's
+// no longer resolves. Memory only: nothing outlives the tab, a choice that covered one chat is gone.
 //
-// A coworker's pick belongs to one conversation: a key per agent made a model picked in one chat the
-// model of every chat it opened next, ahead of its default (RER-284). The Chief of Staff's picker
-// knows no conversation, so its pick still covers the whole agent.
+// The Chief of Staff's picker knows no conversation, so its carry covers the whole agent.
 //
 // An empty selection ({}) means "no override" — the engine falls back to the
 // agent's configured connection and model. `effort` goes with the model: null asks for the
@@ -21,38 +20,27 @@ export type ModelSelection = { connectionId?: string; model?: string; effort?: R
 
 const DRAFT_PREFIX = 'new:'
 
-// A chat not yet sent has no session: its pick waits under the tab's id, in memory only. Asking for a
-// new chat again lands on that same tab, which forgets the pick (see useSessionTabs): a new chat always
-// opens on the coworker's default.
+// A chat not yet sent has no session: its carry waits under the tab's id. Asking for a new chat again
+// lands on that same tab, which forgets the carry (see useSessionTabs).
 export function draftConversationId(uid: string): string {
     return `${DRAFT_PREFIX}${uid}`
 }
-
-const isDraft = (conversationId: string | undefined) => !!conversationId?.startsWith(DRAFT_PREFIX)
 
 function storeKey(agentId: string, conversationId?: string) {
     return conversationId ? `${agentId}:${conversationId}` : agentId
 }
 
-function storageKey(key: string) {
-    return `rerun-agent-model-${key}`
-}
-
-// A selection written before credentials moved to the Box named a provider, not a connection, and
-// there is no telling which of two Claude subscriptions it meant. Dropped rather than guessed: the
-// agent falls back to its own default on the next message.
-function load(key: string): ModelSelection {
-    if (typeof window === 'undefined') return {}
+// Before RER-624 a pick covered one conversation and was kept in the browser: left there, it would go
+// on hiding the coworker's own model in that chat.
+const LEGACY_PREFIX = 'rerun-agent-model-'
+let legacyPurged = false
+function purgeLegacyPicks() {
+    if (legacyPurged || typeof window === 'undefined') return
+    legacyPurged = true
     try {
-        const raw = localStorage.getItem(storageKey(key))
-        if (!raw) return {}
-        const parsed = JSON.parse(raw) as ModelSelection & { provider?: string }
-        if (!parsed.connectionId) return {}
-        const effort = reasoningEffortSchema.nullable().safeParse(parsed.effort)
-        return { connectionId: parsed.connectionId, model: parsed.model, ...(effort.success ? { effort: effort.data } : {}) }
-    } catch {
-        return {}
-    }
+        const stale = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).filter(key => key?.startsWith(LEGACY_PREFIX))
+        for (const key of stale) if (key) localStorage.removeItem(key)
+    } catch {}
 }
 
 const EMPTY: ModelSelection = {}
@@ -61,12 +49,8 @@ const listeners = new Map<string, Set<() => void>>()
 
 function getSnapshot(agentId: string, conversationId?: string): ModelSelection {
     const key = storeKey(agentId, conversationId)
-    let snap = snapshots.get(key)
-    if (!snap) {
-        snap = isDraft(conversationId) ? EMPTY : load(key)
-        snapshots.set(key, snap)
-    }
-    return snap
+    purgeLegacyPicks()
+    return snapshots.get(key) ?? EMPTY
 }
 
 function emit(key: string) {
@@ -76,12 +60,6 @@ function emit(key: string) {
 function setSelection(agentId: string, selection: ModelSelection, conversationId?: string) {
     const key = storeKey(agentId, conversationId)
     snapshots.set(key, selection)
-    if (!isDraft(conversationId)) {
-        try {
-            if (selection.model) localStorage.setItem(storageKey(key), JSON.stringify(selection))
-            else localStorage.removeItem(storageKey(key))
-        } catch {}
-    }
     emit(key)
 }
 
@@ -93,16 +71,8 @@ function subscribe(agentId: string, conversationId: string | undefined, listener
         listeners.set(key, set)
     }
     set.add(listener)
-    const onStorage = (e: StorageEvent) => {
-        if (e.key === storageKey(key)) {
-            snapshots.set(key, load(key))
-            listener()
-        }
-    }
-    window.addEventListener('storage', onStorage)
     return () => {
         set.delete(listener)
-        window.removeEventListener('storage', onStorage)
     }
 }
 

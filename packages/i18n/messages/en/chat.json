@@ -572,7 +572,7 @@
         "switch": {
             "title": "Switch to another model",
             "cta": "Switch",
-            "descriptionModel": "Pick another model for this conversation.",
+            "descriptionModel": "Pick another model for this coworker.",
             "descriptionConnection": "Pick another connection of this workspace."
         },
         "reconnect": {

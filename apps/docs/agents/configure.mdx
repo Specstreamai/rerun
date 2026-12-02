@@ -56,13 +56,13 @@ A coworker your plan no longer covers stays on the board as inactive: it keeps e
 
 Click the model pill in the message box to change the model. The picker lists:
 
-- **Workspace default**, with the model it stands for. A star marks it when the coworker follows it.
+- **Workspace default**, with the model it stands for. A check marks it when the coworker follows it.
 - One group per AI connection of the workspace, under its name, with what is left of its credit or of its plan beside it. A brain at the end of each row rates the model's intelligence: the more of its four lines are lit, from the bottom up, the more capable the model. Hover it for the level (**Light**, **Balanced**, **Smart** or **Smartest**, out of 6).
 - **Add a provider**, to connect a **Subscription** (**Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok**) or an **API key** (Anthropic, OpenAI, Google, OpenRouter, or a **Custom endpoint** for your own model), and **Manage connections**.
 
 When you create a coworker, the model on the left of **Create** is the one it runs by default, its first message included. Leave it on the workspace default and the coworker follows the workspace's default model. The list is the same as in the chat, and you can still change the model afterwards.
 
-Picking a model from the chat changes it for that conversation only: a new chat starts on the coworker's default. To change what the coworker runs by default, click the star next to a model (**Set as coworker default**), or pick **Workspace default** to make it follow the workspace again. Either one also moves the conversation you are in onto the new default. Only an admin or a manager of the coworker's Box can change its default.
+Picking a model from the chat changes the model the coworker runs, in every conversation with it, on the web, the desktop app and the [iPhone and Android app](/iphone-app). Pick **Workspace default** to make it follow the workspace again. For a few seconds the pill says **Default for** and the coworker's name, then shows the model again. If the change cannot be saved, the pill goes back to the model the coworker had and a message says why. Only an admin or a manager of the coworker's Box can change its model: for anyone else the rows of the picker are greyed, with the reason when you point at one.
 
 ### Reasoning effort
 
@@ -75,9 +75,9 @@ A model that can think for more or less time has a settings icon on its row. Cli
 | **Medium** | Balanced |
 | **High** | Thinks longer, which takes more time and more of your plan or credit |
 
-Picking a level also picks that model for the conversation, and the pill shows it next to the model's name (**Opus 5.5 · High**), as does the model's row in the picker. The star saves the level with the model as the coworker's default. Switching the coworker to another model resets its level to **Default**.
+Picking a level also picks that model, and saves the model with its level as the coworker's, for every conversation. The pill shows the level next to the model's name (**Opus 5.5 · High**), as does the model's row in the picker. Switching the coworker to another model resets its level to **Default**.
 
-In the [iPhone and Android app](/iphone-app), the same settings icon sits on the model's row of the picker. Tapping a level there sets the coworker's model and level for every conversation with it, as the star does on the web, and the level shows under the model's name.
+In the [iPhone and Android app](/iphone-app), the same settings icon sits on the model's row of the picker. Tapping a model or a level there sets the coworker's model and level for every conversation with it, as on the web: the model pill of the message box says **Default for** and the coworker's name for a few seconds, and the level shows under the model's name.
 
 The setting exists for every Claude model except Haiku 4.5, through a subscription, an Anthropic key or OpenRouter, for the OpenAI models through ChatGPT, an API key or OpenRouter, for the Grok models through a Grok plan, and for the Google models through an API key or OpenRouter. The **Rerun** models, OpenCode and custom endpoints have no settings icon: they run at the level their provider picks.
 
@@ -124,10 +124,10 @@ When the Claude, ChatGPT or Grok plan a coworker runs on hits its usage limit (t
 
 - Backups are tried in their order. One on the plan that ran out, one at its own limit, one that is not connected or one whose provider turned its key or sign-in away is skipped.
 - They apply to every coworker, whether it follows the default model or has one of its own, and to scheduled runs: a schedule fires on a backup instead of waiting for the reset.
-- They also write a skill you accepted with **Remember** when the plan the conversation ran on is out, unless you picked another model in the chat or moved the coworker to one since: that model writes it. A coworker that follows a **Rerun** workspace default does not spend the credit for it.
+- They also write a skill you accepted with **Remember** when the plan the conversation ran on is out, unless you moved the coworker to another model since: that model writes it. A coworker that follows a **Rerun** workspace default does not spend the credit for it.
 - You can add up to 5 backups.
 - **Rerun credit as last resort** is off by default. Switched on, the coworker moves to Rerun only once every plan in the list is out, and the credit is never spent otherwise.
-- With no backup, the run stops on the limit and the chat offers **Switch**. Pick a model there and the coworker carries on from where it stopped, without you sending anything.
+- With no backup, the run stops on the limit and the chat offers **Switch**. Pick a model there and the coworker carries on from where it stopped, without you sending anything. **Switch** is greyed for someone who cannot change the coworker's model: an admin or a manager of its Box picks one.
 
 On a ChatGPT plan, a coworker also generates and edits images with the image tool built into Codex. On a self-hosted install, the models and providers are set up as described in [AI models](/self-host/models).
 

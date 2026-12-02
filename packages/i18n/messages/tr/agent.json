@@ -507,9 +507,8 @@
         "empty": "Kullanılabilir model yok",
         "workspaceDefault": "Çalışma alanı varsayılanı",
         "coworkerDefault": "Coworker varsayılanı",
-        "setCoworkerDefault": "Coworker varsayılanı yap",
-        "makeDefault": "{model} bu coworker'ın varsayılanı olsun",
         "refused": "{model} · {reason}. Aşağıdan başka bir model seçin.",
+        "refusedLocked": "{model} · {reason}. Başka bir modeli yalnızca bu Box'ın yöneticisi veya sorumlusu seçebilir.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Akıl yürütme",
         "reasoningOf": "{model} akıl yürütmesi",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "Sağlayıcının seçimi",
         "effortLowHint": "Hızlı yanıtlar",
         "effortMediumHint": "Dengeli",
-        "effortHighHint": "Daha uzun düşünür"
+        "effortHighHint": "Daha uzun düşünür",
+        "defaultFor": "{name} için varsayılan"
     },
     "modelPickerProviders": {
         "pitch": {

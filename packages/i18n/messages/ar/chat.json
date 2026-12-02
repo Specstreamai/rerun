@@ -445,7 +445,7 @@
         "switch": {
             "title": "التبديل إلى نموذج آخر",
             "cta": "تبديل",
-            "descriptionModel": "اختر نموذجًا آخر لهذه المحادثة.",
+            "descriptionModel": "اختر نموذجًا آخر لهذا الـ coworker.",
             "descriptionConnection": "اختر اتصالًا آخر من مساحة العمل هذه."
         },
         "reconnect": {

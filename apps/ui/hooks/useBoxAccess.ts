@@ -37,6 +37,14 @@ export function useCanManageAgent(agentId: string | null | undefined): boolean {
     return useAgentAccess(agentId) === 'manage'
 }
 
+// The model a coworker runs is managed through its Box. An agent off the board (the Chief of Staff)
+// has its model picked by every member, which the server enforces too (resolveRunTarget).
+export function useCanPickAgentModel(agentId: string): boolean {
+    const canManage = useCanManageAgent(agentId)
+    const onBoard = useBoardStore(state => state.agents.some(agent => agent.id === agentId))
+    return canManage || !onBoard
+}
+
 export function useCanManageSpace(spaceId: string | null | undefined): boolean {
     return useSpaceAccess(spaceId) === 'manage'
 }

@@ -1,12 +1,14 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
+import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { PANEL_CARD } from '@/components/ui/panel-row'
 import { ArrowRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { ReactNode } from 'react'
 
-export type NoticeAction = { key: string; leading: ReactNode; title: string; description: string; cta: string; variant?: 'default' | 'outline'; onClick: () => void }
+// `disabledReason` greys the button and says why on hover, the way out stays in sight.
+export type NoticeAction = { key: string; leading: ReactNode; title: string; description: string; cta: string; variant?: 'default' | 'outline'; disabledReason?: string; onClick: () => void }
 
 // The way out of a chat notice, as cells rather than a row of small buttons. "Switch model" sitting
 // in the corner was the only door to plugging in a Claude or ChatGPT plan, and nobody read it that
@@ -32,10 +34,18 @@ export function NoticeActions({ actions }: { actions: NoticeAction[] }) {
                         <span className="block text-sm font-medium">{action.title}</span>
                         <span className="text-xs text-muted-foreground">{action.description}</span>
                     </span>
-                    <Button size="sm" variant={action.variant ?? (index === 0 ? 'default' : 'outline')} onClick={action.onClick} className={cn('shrink-0', stacked ? 'mt-auto w-full' : 'ms-auto')}>
-                        {action.cta}
-                        <ArrowRightIcon className="size-3.5" />
-                    </Button>
+                    <TooltipDisabledReason reason={action.disabledReason} className={cn('shrink-0', stacked ? 'mt-auto w-full' : 'ms-auto')}>
+                        <Button
+                            size="sm"
+                            variant={action.variant ?? (index === 0 ? 'default' : 'outline')}
+                            disabled={Boolean(action.disabledReason)}
+                            onClick={action.onClick}
+                            className={cn('shrink-0', action.disabledReason ? 'w-full' : stacked ? 'mt-auto w-full' : 'ms-auto')}
+                        >
+                            {action.cta}
+                            <ArrowRightIcon className="size-3.5" />
+                        </Button>
+                    </TooltipDisabledReason>
                 </div>
             ))}
         </div>

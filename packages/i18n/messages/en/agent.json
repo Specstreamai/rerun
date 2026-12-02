@@ -72,6 +72,7 @@
         "modelSelector.defaultLabel": "Model picker pill when the coworker follows the workspace default model. {model} is a model name.",
         "modelSelector.loading": "Model picker pill while the models load.",
         "modelSelector.refused": "Shown in the chat composer when the AI subscription refuses the picked model. {model} is a model name, {reason} an English reason from the provider.",
+        "modelSelector.refusedLocked": "Shown in the chat composer when the AI subscription refuses the coworker's model and the person may not change it. {model} is a model name, {reason} an English reason from the provider. A Box is a group of coworkers.",
         "modelsShared.boxManageReason": "Tooltip on a disabled control: the person lacks the rights on the Box (group of coworkers) holding this coworker.",
         "modelsShared.creditNotIncluded": "Tooltip on a disabled Rerun model in the model picker: the workspace plan comes with no Rerun credits, so its models cannot run.",
         "openChatsTabs.general": "Tab of the coworker's main conversation, always open.",
@@ -109,7 +110,8 @@
         "agentPanelSkills.toBrain": "Short button: moves this skill into the Brain so every coworker can use it.",
         "memberInstructions.label": "Field in the Chief of Staff's settings where a person writes their own standing instructions to it (an AI assistant).",
         "memberInstructions.helper": "Under that field. \"it\" is the Chief of Staff. {max} is a number of characters.",
-        "memberInstructions.placeholder": "Example instructions, written by the person to the Chief of Staff, in the first person."
+        "memberInstructions.placeholder": "Example instructions, written by the person to the Chief of Staff, in the first person.",
+        "modelSelector.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name."
     },
     "agentCard": {
         "destinations": {
@@ -618,9 +620,8 @@
         "empty": "No models available",
         "workspaceDefault": "Workspace default",
         "coworkerDefault": "Coworker default",
-        "setCoworkerDefault": "Set as coworker default",
-        "makeDefault": "Make {model} this coworker's default",
         "refused": "{model} · {reason}. Pick another model below.",
+        "refusedLocked": "{model} · {reason}. Only an admin or a manager of this Box can pick another model.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Reasoning",
         "reasoningOf": "Reasoning of {model}",
@@ -631,7 +632,8 @@
         "effortDefaultHint": "Provider's choice",
         "effortLowHint": "Quick answers",
         "effortMediumHint": "Balanced",
-        "effortHighHint": "Thinks longer"
+        "effortHighHint": "Thinks longer",
+        "defaultFor": "Default for {name}"
     },
     "modelPickerProviders": {
         "pitch": {

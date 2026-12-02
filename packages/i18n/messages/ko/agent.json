@@ -507,9 +507,8 @@
         "empty": "사용할 수 있는 모델이 없어요",
         "workspaceDefault": "워크스페이스 기본값",
         "coworkerDefault": "동료 기본값",
-        "setCoworkerDefault": "동료 기본값으로 설정",
-        "makeDefault": "{model} 모델을 이 동료의 기본값으로 설정",
         "refused": "{model} · {reason}. 아래에서 다른 모델을 고르세요.",
+        "refusedLocked": "{model} · {reason}. 이 Box의 관리자나 매니저만 다른 모델을 고를 수 있어요.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "추론",
         "reasoningOf": "{model} 추론",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "제공자 기본 설정",
         "effortLowHint": "빠른 답변",
         "effortMediumHint": "균형",
-        "effortHighHint": "더 오래 생각"
+        "effortHighHint": "더 오래 생각",
+        "defaultFor": "{name}의 기본 모델"
     },
     "modelPickerProviders": {
         "pitch": {

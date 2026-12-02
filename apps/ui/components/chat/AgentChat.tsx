@@ -45,6 +45,7 @@ import { fetchSessionSnapshot, fetchSessionTranscript } from '@/lib/chat/session
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
 import { draftConversationId, readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
+import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
 import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
 import { refreshWorkspaceConnections, useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { useArriveByTop } from '@/hooks/useArriveByTop'
@@ -748,7 +749,10 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         openAiProviders()
     }, [openAiProviders])
     // A plan that is out, or that does not include the model, is fixed by picking another model for
-    // this conversation, which is the composer's picker rather than the credentials dialog.
+    // the coworker, which is the composer's picker rather than the credentials dialog. Someone who may
+    // not change the coworker's model sees the way out greyed, with the reason.
+    const canPickModel = useCanPickAgentModel(agentId)
+    const tModels = useTranslations('agent.modelsShared')
     // Only a spent plan picks the stopped turn back up on the model chosen: the other errors may have
     // failed before the engine stored the message, and Retry is what sends it again.
     const requestModelPicker = useModelPickerStore(state => state.request)
@@ -819,8 +823,8 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // A model the plan refuses has served models next to it: the picker opens on them right away.
     const blockSend = useCallback(() => {
         setHintArmed(true)
-        if (refusedModel) switchModel()
-    }, [refusedModel, switchModel])
+        if (refusedModel && canPickModel) switchModel()
+    }, [refusedModel, canPickModel, switchModel])
 
     // Run already in flight when the conversation opens: the kickoff started server-side right
     // after agent creation (see startKickoffAction), or a run a schedule / a trigger / another
@@ -1166,7 +1170,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                 )}
                                 {displayedError !== null && errorKind !== null && (
                                     <Message from="assistant">
-                                        <MessageContent>{errorKind === 'budget' ? <BudgetExhaustedNotice onConnectProvider={connectProvider} ownConnection={runOnOwnConnection} trialing={workspace?.subscription_status === 'trialing' || resumeAfterUpgrade} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} {...trialUpgrade} /> : <ProviderErrorNotice kind={errorKind} message={displayedError} onSwitchModel={errorKind === 'usage_limit' ? switchModelAndContinue : switchModel} onReconnect={reconnectProvider} onStopRun={handleStop} onContinue={continueInterruptedRun} onRetry={canRetry ? retryLastTurn : undefined} onNewConversation={onNewConversation} />}</MessageContent>
+                                        <MessageContent>{errorKind === 'budget' ? <BudgetExhaustedNotice onConnectProvider={connectProvider} ownConnection={runOnOwnConnection} trialing={workspace?.subscription_status === 'trialing' || resumeAfterUpgrade} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} {...trialUpgrade} /> : <ProviderErrorNotice kind={errorKind} message={displayedError} onSwitchModel={errorKind === 'usage_limit' ? switchModelAndContinue : switchModel} switchDisabledReason={canPickModel ? undefined : tModels('boxManageReason')} onReconnect={reconnectProvider} onStopRun={handleStop} onContinue={continueInterruptedRun} onRetry={canRetry ? retryLastTurn : undefined} onNewConversation={onNewConversation} />}</MessageContent>
                                     </Message>
                                 )}
                             </ConversationContent>
@@ -1201,7 +1205,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         onContinue={() => setup?.sessionId && onOpenInstall?.(setup.sessionId)}
                                         disabled={status === 'streaming' || status === 'submitted'}
                                         hint={modelHint}
-                                        modelSlot={<ModelSelector agentId={agentId} conversationId={conversationId} pickerKey={uid} onPicked={handlePicked} onReadyChange={setModelReady} onOwnConnectionChange={setHasOwnConnection} onConnectionChange={setActiveConnectionId} onRefusedModelChange={setRefusedModel} />}
+                                        modelSlot={<ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} onPicked={handlePicked} onReadyChange={setModelReady} onOwnConnectionChange={setHasOwnConnection} onConnectionChange={setActiveConnectionId} onRefusedModelChange={setRefusedModel} />}
                                         onStart={() => {
                                             if (!modelReady) {
                                                 blockSend()
@@ -1218,7 +1222,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                 </motion.div>
                             ) : (
                                 <motion.div key="composer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden pb-px">
-                                    <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={{ text: queued?.text ?? null, pending: stopping, enqueue: enqueueFromComposer, onSendNow: () => void sendQueuedNow(), onDiscard: clearQueued }} gate={{ ready: modelReady, onBlocked: blockSend, hint: modelHint }} modelSlot={<ModelSelector agentId={agentId} conversationId={conversationId} pickerKey={uid} onPicked={handlePicked} onReadyChange={setModelReady} onOwnConnectionChange={setHasOwnConnection} onConnectionChange={setActiveConnectionId} onRefusedModelChange={setRefusedModel} />} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
+                                    <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={{ text: queued?.text ?? null, pending: stopping, enqueue: enqueueFromComposer, onSendNow: () => void sendQueuedNow(), onDiscard: clearQueued }} gate={{ ready: modelReady, onBlocked: blockSend, hint: modelHint }} modelSlot={<ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} onPicked={handlePicked} onReadyChange={setModelReady} onOwnConnectionChange={setHasOwnConnection} onConnectionChange={setActiveConnectionId} onRefusedModelChange={setRefusedModel} />} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
                                     <ComposerSubscriptionCta open={!hasOwnConnection} claudePlanOffered={isClaudePlanOffered(workspace)} onClick={connectSubscription} />
                                 </motion.div>
                             )}

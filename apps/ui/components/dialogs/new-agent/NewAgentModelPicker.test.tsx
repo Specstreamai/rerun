@@ -27,7 +27,7 @@ vi.mock('@/supabase/session/SessionProvider', () => ({
 }))
 vi.mock('@rerun/analytics/client', () => ({ track: vi.fn() }))
 // The list lives beside the chat's picker, whose module reads the board and the Box rights.
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => true }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => true, useCanPickAgentModel: () => true }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { agents: { id: string }[] }) => unknown) => select({ agents: [] }) }))
 vi.mock('@rerun/cloud/billing', async () => ({
     ...(await vi.importActual<object>('@/cloud-oss/billing')),

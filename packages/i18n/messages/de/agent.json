@@ -507,9 +507,8 @@
         "empty": "Keine Modelle verfügbar",
         "workspaceDefault": "Workspace-Standard",
         "coworkerDefault": "Coworker-Standard",
-        "setCoworkerDefault": "Als Coworker-Standard festlegen",
-        "makeDefault": "{model} zum Standard dieses Coworkers machen",
         "refused": "{model} · {reason}. Wähle unten ein anderes Modell.",
+        "refusedLocked": "{model} · {reason}. Nur ein Admin oder ein Manager dieser Box kann ein anderes Modell wählen.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Denkaufwand",
         "reasoningOf": "Denkaufwand von {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "Wahl des Anbieters",
         "effortLowHint": "Schnelle Antworten",
         "effortMediumHint": "Ausgewogen",
-        "effortHighHint": "Denkt länger nach"
+        "effortHighHint": "Denkt länger nach",
+        "defaultFor": "Standard für {name}"
     },
     "modelPickerProviders": {
         "pitch": {

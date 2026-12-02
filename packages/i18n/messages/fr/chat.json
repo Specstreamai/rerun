@@ -445,7 +445,7 @@
         "switch": {
             "title": "Passer à un autre modèle",
             "cta": "Changer",
-            "descriptionModel": "Choisissez un autre modèle pour cette conversation.",
+            "descriptionModel": "Choisissez un autre modèle pour ce coworker.",
             "descriptionConnection": "Choisissez une autre connexion de ce workspace."
         },
         "reconnect": {

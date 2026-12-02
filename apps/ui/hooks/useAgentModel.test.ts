@@ -20,7 +20,7 @@ async function pick(agentId: string, selection: ModelSelection, conversationId?:
     act(() => root.unmount())
 }
 
-describe('useAgentModel per conversation', () => {
+describe('useAgentModel carry per conversation', () => {
     beforeEach(() => {
         vi.resetModules()
         localStorage.clear()
@@ -34,31 +34,39 @@ describe('useAgentModel per conversation', () => {
         expect(readAgentModel('coworker')).toEqual({})
     })
 
-    it('keeps the pick of a conversation across a reload', async () => {
+    it('keeps nothing in the browser: a reload is back on the coworker model', async () => {
         await pick('coworker', OPUS, 'session-a')
+        expect(localStorage.length).toBe(0)
         vi.resetModules()
         const reloaded = await import('@/hooks/useAgentModel')
-        expect(reloaded.readAgentModel('coworker', 'session-a')).toEqual(OPUS)
+        expect(reloaded.readAgentModel('coworker', 'session-a')).toEqual({})
     })
 
-    it('keeps the pick of a new chat in memory only, and hands it to the session the chat opens', async () => {
+    it('drops the picks a conversation kept in the browser before RER-624', async () => {
+        localStorage.setItem('rerun-agent-model-coworker:session-a', JSON.stringify(OPUS))
+        localStorage.setItem('rerun-agent-model-foreman', JSON.stringify(OPUS))
+        localStorage.setItem('unrelated', '1')
+        const { readAgentModel } = await import('@/hooks/useAgentModel')
+        expect(readAgentModel('coworker', 'session-a')).toEqual({})
+        expect(readAgentModel('foreman')).toEqual({})
+        expect(Object.keys(localStorage)).toEqual(['unrelated'])
+    })
+
+    it('hands the carry of a new chat to the session the chat opens', async () => {
         const { adoptDraftModel, draftConversationId, readAgentModel } = await import('@/hooks/useAgentModel')
         const draft = draftConversationId('tab-1')
         await pick('coworker', OPUS, draft)
         expect(readAgentModel('coworker', draft)).toEqual(OPUS)
-        expect(localStorage.length).toBe(0)
 
         adoptDraftModel('coworker', draft, 'session-a')
         expect(readAgentModel('coworker', 'session-a')).toEqual(OPUS)
         expect(readAgentModel('coworker', draft)).toEqual({})
-        expect(localStorage.length).toBe(1)
     })
 
     it('leaves a new chat that picked nothing on the coworker default once its session opens', async () => {
         const { adoptDraftModel, draftConversationId, readAgentModel } = await import('@/hooks/useAgentModel')
         adoptDraftModel('coworker', draftConversationId('tab-1'), 'session-a')
         expect(readAgentModel('coworker', 'session-a')).toEqual({})
-        expect(localStorage.length).toBe(0)
     })
 
     it('never writes over a pick the session already has', async () => {
@@ -69,15 +77,5 @@ describe('useAgentModel per conversation', () => {
         adoptDraftModel('coworker', draft, 'session-a')
         expect(readAgentModel('coworker', 'session-a')).toEqual(OPUS)
         expect(readAgentModel('coworker', draft)).toEqual({})
-    })
-
-    it('leaves nothing in the browser for a conversation back on the default', async () => {
-        await pick('coworker', OPUS, 'session-a')
-        expect(localStorage.length).toBe(1)
-        await pick('coworker', {}, 'session-a')
-        expect(localStorage.length).toBe(0)
-        vi.resetModules()
-        const reloaded = await import('@/hooks/useAgentModel')
-        expect(reloaded.readAgentModel('coworker', 'session-a')).toEqual({})
     })
 })

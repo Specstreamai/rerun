@@ -507,9 +507,8 @@
         "empty": "لا توجد نماذج متاحة",
         "workspaceDefault": "الافتراضي لمساحة العمل",
         "coworkerDefault": "الافتراضي للزميل",
-        "setCoworkerDefault": "تعيين كافتراضي للزميل",
-        "makeDefault": "جعل {model} الافتراضي لهذا الزميل",
         "refused": "{model} · {reason}. اختر نموذجًا آخر أدناه.",
+        "refusedLocked": "{model} · {reason}. لا يمكن اختيار نموذج آخر إلا لمسؤول أو مدير هذا الـ Box.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "الاستدلال",
         "reasoningOf": "استدلال {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "اختيار المزوّد",
         "effortLowHint": "إجابات سريعة",
         "effortMediumHint": "متوازن",
-        "effortHighHint": "يفكر لوقت أطول"
+        "effortHighHint": "يفكر لوقت أطول",
+        "defaultFor": "افتراضي لـ {name}"
     },
     "modelPickerProviders": {
         "pitch": {

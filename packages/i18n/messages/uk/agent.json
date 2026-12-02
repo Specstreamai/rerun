@@ -507,9 +507,8 @@
         "empty": "Немає доступних моделей",
         "workspaceDefault": "Типова для робочого простору",
         "coworkerDefault": "Типова для колеги",
-        "setCoworkerDefault": "Зробити типовою для колеги",
-        "makeDefault": "Зробити {model} типовою для цього колеги",
         "refused": "{model} · {reason}. Виберіть іншу модель нижче.",
+        "refusedLocked": "{model} · {reason}. Лише адміністратор або менеджер цього Box може вибрати іншу модель.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Міркування",
         "reasoningOf": "Міркування: {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "На вибір провайдера",
         "effortLowHint": "Швидкі відповіді",
         "effortMediumHint": "Збалансовано",
-        "effortHighHint": "Думає довше"
+        "effortHighHint": "Думає довше",
+        "defaultFor": "За замовчуванням для {name}"
     },
     "modelPickerProviders": {
         "pitch": {

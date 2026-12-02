@@ -507,9 +507,8 @@
         "empty": "沒有可用的模型",
         "workspaceDefault": "工作區預設",
         "coworkerDefault": "同事預設",
-        "setCoworkerDefault": "設為同事預設",
-        "makeDefault": "將 {model} 設為這位同事的預設模型",
         "refused": "{model} · {reason}。請在下方選擇其他模型。",
+        "refusedLocked": "{model} · {reason}。只有此 Box 的管理員或經理可以選擇其他模型。",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "推理",
         "reasoningOf": "{model} 的推理",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "由提供者決定",
         "effortLowHint": "快速回答",
         "effortMediumHint": "平衡",
-        "effortHighHint": "思考更久"
+        "effortHighHint": "思考更久",
+        "defaultFor": "{name} 的預設模型"
     },
     "modelPickerProviders": {
         "pitch": {

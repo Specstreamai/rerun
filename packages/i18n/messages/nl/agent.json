@@ -507,9 +507,8 @@
         "empty": "Geen modellen beschikbaar",
         "workspaceDefault": "Standaard van de workspace",
         "coworkerDefault": "Standaard van de coworker",
-        "setCoworkerDefault": "Standaard voor deze coworker",
-        "makeDefault": "{model} de standaard van deze coworker maken",
         "refused": "{model} · {reason}. Kies hieronder een ander model.",
+        "refusedLocked": "{model} · {reason}. Alleen een admin of een manager van deze Box kan een ander model kiezen.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Redeneren",
         "reasoningOf": "Redeneren van {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "Keuze van de provider",
         "effortLowHint": "Snelle antwoorden",
         "effortMediumHint": "Gebalanceerd",
-        "effortHighHint": "Denkt langer na"
+        "effortHighHint": "Denkt langer na",
+        "defaultFor": "Standaard voor {name}"
     },
     "modelPickerProviders": {
         "pitch": {

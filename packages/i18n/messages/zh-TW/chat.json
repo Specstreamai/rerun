@@ -445,7 +445,7 @@
         "switch": {
             "title": "切換到其他模型",
             "cta": "切換",
-            "descriptionModel": "為這個對話選擇其他模型。",
+            "descriptionModel": "為這個 coworker 選擇其他模型。",
             "descriptionConnection": "選擇這個工作區的其他連線。"
         },
         "reconnect": {

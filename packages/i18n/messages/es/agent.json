@@ -507,9 +507,8 @@
         "empty": "No hay modelos disponibles",
         "workspaceDefault": "Predeterminado del workspace",
         "coworkerDefault": "Predeterminado del coworker",
-        "setCoworkerDefault": "Usar como predeterminado del coworker",
-        "makeDefault": "Hacer de {model} el modelo predeterminado de este coworker",
         "refused": "{model} · {reason}. Elige otro modelo abajo.",
+        "refusedLocked": "{model} · {reason}. Solo un admin o un manager de esta Box puede elegir otro modelo.",
         "pillWithEffort": "{model} · {effort}",
         "reasoning": "Razonamiento",
         "reasoningOf": "Razonamiento de {model}",
@@ -520,7 +519,8 @@
         "effortDefaultHint": "Elección del proveedor",
         "effortLowHint": "Respuestas rápidas",
         "effortMediumHint": "Equilibrado",
-        "effortHighHint": "Piensa más tiempo"
+        "effortHighHint": "Piensa más tiempo",
+        "defaultFor": "Predeterminado para {name}"
     },
     "modelPickerProviders": {
         "pitch": {
