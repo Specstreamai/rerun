@@ -90,8 +90,7 @@
         },
         "mention": {
             "title": "{name} mentioned you",
-            "body": "In {agent} · {message}",
-            "reason": "{reason} · {box}"
+            "body": "In {agent} · {message}"
         }
     },
     "settings": {

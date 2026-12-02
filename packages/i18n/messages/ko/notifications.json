@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "{name}님이 나를 멘션했어요",
-            "body": "{agent} 대화 · {message}",
-            "reason": "{reason} · {box}"
+            "body": "{agent} 대화 · {message}"
         }
     },
     "settings": {

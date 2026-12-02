@@ -789,7 +789,7 @@ export const InboxRow = memo(function InboxRow({ item, onOpen, onMarkRead, reaso
         >
             <span aria-hidden className={cn('size-1.5 shrink-0 rounded-full bg-current', meta.color)} />
             {item.actor ? (
-                <MentionRowBody item={item} actor={item.actor} reason={reason} />
+                <MentionRowBody item={item} actor={item.actor} />
             ) : (
                 <>
                     <AttentionBuddy agentId={item.agentId} status={item.status} />
@@ -827,25 +827,18 @@ export const InboxRow = memo(function InboxRow({ item, onOpen, onMarkRead, reaso
     )
 }) as <T extends InboxEntry>(props: InboxRowProps<T>) => ReactNode
 
-// A teammate's mention: their face, what they did, the start of what they wrote on two lines, and why
-// it reached you.
-function MentionRowBody({ item, actor, reason }: { item: InboxEntry; actor: NonNullable<InboxEntry['actor']>; reason?: ReactNode }) {
+// A teammate's mention: their face, what they did, and the start of what they wrote on two lines.
+function MentionRowBody({ item, actor }: { item: InboxEntry; actor: NonNullable<InboxEntry['actor']> }) {
     const locale = useUiLocale()
     return (
         <>
-            <MemberAvatar name={actor.name} photo={actor.avatarUrl} size={28} className="self-start mt-0.5" />
+            <MemberAvatar name={actor.name} photo={actor.avatarUrl} size={28} />
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex items-baseline justify-between gap-2">
                     <span className="truncate text-sm font-medium text-foreground">{item.title}</span>
                     {item.updatedAt && <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
                 </div>
                 {item.message && <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{item.message}</span>}
-                {reason && (
-                    <span className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground/80">
-                        <BellIcon className="size-3 shrink-0" />
-                        <span className="truncate">{reason}</span>
-                    </span>
-                )}
             </div>
         </>
     )

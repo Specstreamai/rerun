@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "{name} згадує вас",
-            "body": "У {agent} · {message}",
-            "reason": "{reason} · {box}"
+            "body": "У {agent} · {message}"
         }
     },
     "settings": {

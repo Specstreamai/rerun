@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "אזכור מאת {name}",
-            "body": "בשיחה עם {agent} · {message}",
-            "reason": "{reason} · {box}"
+            "body": "בשיחה עם {agent} · {message}"
         }
     },
     "settings": {

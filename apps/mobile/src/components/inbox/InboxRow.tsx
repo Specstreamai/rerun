@@ -83,7 +83,7 @@ export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }:
                 style={({ pressed }) => ({ backgroundColor: pressed ? theme.muted : theme.background })}
             >
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg, paddingVertical: spacing.md, paddingHorizontal: spacing.xl }}>
-                    <View style={{ paddingTop: 2 }}>
+                    <View style={mention ? { alignSelf: 'center' } : { paddingTop: 2 }}>
                         {mention ? <AuthorAvatar author={{ id: mention.id, name: mention.authorName, photo: mention.authorAvatarUrl ?? undefined }} size={AVATAR} /> : <CoworkerAvatar coworker={{ id: item.agentId, kind: item.agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: moodOfInbox(item.status) }} size={AVATAR} facing="right" animated={false} />}
                     </View>
                     <View style={{ flex: 1, gap: 2 }}>

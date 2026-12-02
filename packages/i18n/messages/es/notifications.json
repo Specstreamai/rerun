@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "{name} te mencionó",
-            "body": "En {agent} · {message}",
-            "reason": "{reason} · {box}"
+            "body": "En {agent} · {message}"
         }
     },
     "settings": {

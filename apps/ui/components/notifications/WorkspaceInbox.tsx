@@ -139,10 +139,9 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     const rowReason = useCallback(
         (item: InboxItem) => {
             if (!item.reason || item.reason === 'legacy') return null
-            const sentence = reasonSentence(item.reason, item.agentName, tReasons)
-            return item.mention?.boxName ? tMentionCopy('reason', { reason: sentence, box: item.mention.boxName }) : sentence
+            return reasonSentence(item.reason, item.agentName, tReasons)
         },
-        [tReasons, tMentionCopy]
+        [tReasons]
     )
 
     if (!shown) return null

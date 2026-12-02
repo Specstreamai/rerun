@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "{name} 提及了您",
-            "body": "在 {agent} 中 · {message}",
-            "reason": "{reason} · {box}"
+            "body": "在 {agent} 中 · {message}"
         }
     },
     "settings": {

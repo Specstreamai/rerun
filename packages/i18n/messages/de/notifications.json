@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "{name} hat dich erwähnt",
-            "body": "In {agent} · {message}",
-            "reason": "{reason} · {box}"
+            "body": "In {agent} · {message}"
         }
     },
     "settings": {

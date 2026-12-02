@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "أشار إليك {name}",
-            "body": "في {agent} · {message}",
-            "reason": "{reason} · {box}"
+            "body": "في {agent} · {message}"
         }
     },
     "settings": {

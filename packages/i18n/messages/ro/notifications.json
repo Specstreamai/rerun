@@ -67,8 +67,7 @@
         },
         "mention": {
             "title": "{name} v-a menționat",
-            "body": "În {agent} · {message}",
-            "reason": "{reason} · {box}"
+            "body": "În {agent} · {message}"
         }
     },
     "settings": {
