@@ -1,4 +1,4 @@
-import { mkdtempSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -9,6 +9,7 @@ const { describe, expect, it } = await import('vitest')
 const { createClient } = await import('@libsql/client')
 const { dropVectorIndex, openStore, listTables, readTableRows, groupTableRows, deleteTableRows, dropTable, executeStore, queryStore, assertNoAttach, assertNoSqlFileAccess, assertReadOnlySql, withBusyRetry } = await import('./sqlStore.js')
 const { getAgentDb, readAgentDbSchema } = await import('./agentDb.js')
+const { agentDataDbPath } = await import('../config/paths.js')
 
 const AGENT = 'agent-data-test'
 
@@ -22,6 +23,22 @@ INSERT INTO tags (id, label) VALUES ('t1', 'urgent');
 `)
     return client
 }
+
+describe('an agent.db replaced under the engine (RER-656)', () => {
+    it('is written back from the connection that still holds it', async () => {
+        const id = 'agent-db-deleted'
+        const client = await getAgentDb(id)
+        await client.executeMultiple("CREATE TABLE rules (id INTEGER PRIMARY KEY, resolved_by TEXT); INSERT INTO rules (resolved_by) VALUES ('alice'), ('ana');")
+        rmSync(agentDataDbPath(id))
+
+        const rescued = await getAgentDb(id)
+        expect(rescued).not.toBe(client)
+        const rs = await rescued.execute('SELECT count(*) AS n FROM rules')
+        expect(Number(rs.rows[0].n)).toBe(2)
+        expect(existsSync(agentDataDbPath(id))).toBe(true)
+        expect(await getAgentDb(id)).toBe(rescued)
+    })
+})
 
 describe('sqlStore row deletion', () => {
     it('exposes __rowid on rowid tables but not as a visible column', async () => {

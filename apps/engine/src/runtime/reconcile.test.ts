@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
@@ -23,7 +23,7 @@ const { mkdir } = await import('node:fs/promises')
 const { migrate } = await import('../db/migrate.js')
 const { agentConfigSchema } = await import('../agents/types.js')
 const { writeAgentConfig } = await import('../agents/config-write.js')
-const { agentDir } = await import('../config/paths.js')
+const { agentDataDir, agentDir, systemDbPath } = await import('../config/paths.js')
 const { insertAgentIndex } = await import('../db/repos/agents.js')
 const { createSession } = await import('../db/repos/sessions.js')
 const { getRun, settleScriptRun, startRun, startScriptRun } = await import('../db/repos/runs.js')
@@ -165,5 +165,21 @@ describe('reconcileInterruptedRuns', () => {
         expect(failed?.status).toBe('failed')
         expect(failed?.error).toBe('interrupted: engine restarted')
         expect((await getSkillProposal(id, waiting.id))?.status).toBe('proposed')
+    })
+
+    // A coworker's system.db rewritten by `sed -i` stopped a box at every start: the engine exited on
+    // its first query and took every other coworker down with it (RER-656).
+    it('reconciles the other coworkers when one system.db cannot be read', async () => {
+        const unreadable = 'unreadableagent'
+        await mkdir(agentDataDir(unreadable), { recursive: true })
+        writeFileSync(systemDbPath(unreadable), Buffer.alloc(8192, 'not a database '))
+        await insertAgentIndex(unreadable, 'unreadable')
+        const session = await createSession(id, 'beside the unreadable one')
+        const run = await startRun(id, session.id)
+
+        const result = await reconcileInterruptedRuns()
+
+        expect(result.runs).toBe(1)
+        expect((await getRun(id, run.id))?.status).toBe('error')
     })
 })

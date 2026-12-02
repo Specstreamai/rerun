@@ -4,7 +4,7 @@ import { drizzle, type LibSQLDatabase } from 'drizzle-orm/libsql'
 import { agentDataDir, systemDbPath } from '../config/paths.js'
 import { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals } from './schema.js'
 import { latestVersion, migrateSqlite, type SqliteMigration } from './ladder.js'
-import { dropVectorIndex } from './sqlStore.js'
+import { dropVectorIndex, fileInode, rescueReplacedDatabase } from './sqlStore.js'
 import { scheduleBackfillPaidSources } from '../paid-data/backfill.js'
 
 const schema = { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals }
@@ -147,6 +147,9 @@ CREATE INDEX IF NOT EXISTS skill_proposals_agent_idx ON skill_proposals(agent_id
 
 const pool = new Map<string, SystemDb>()
 const opening = new Map<string, Promise<SystemDb>>()
+// The file each pooled connection was opened on: when the path points elsewhere, the database was
+// replaced under the engine (see `rescueReplacedDatabase`).
+const openedInodes = new Map<string, number | null>()
 
 async function ensureSessionSourceColumn(client: Client): Promise<void> {
     const info = await client.execute("PRAGMA table_info('sessions')")
@@ -380,16 +383,26 @@ async function open(id: string): Promise<SystemDb> {
     await migrateSystemDb(client, systemDbPath(id))
     const entry: SystemDb = { client, db: drizzle(client, { schema }) }
     pool.set(id, entry)
+    openedInodes.set(id, fileInode(systemDbPath(id)))
     scheduleBackfillPaidSources(client, id)
     return entry
 }
 
+async function rescue(id: string, replaced: SystemDb): Promise<SystemDb> {
+    if (!(await rescueReplacedDatabase(replaced.client, systemDbPath(id)))) {
+        openedInodes.set(id, fileInode(systemDbPath(id)))
+        return replaced
+    }
+    pool.delete(id)
+    return open(id)
+}
+
 export async function getSystemDb(id: string): Promise<SystemDb> {
-    const cached = pool.get(id)
-    if (cached) return cached
     const inflight = opening.get(id)
     if (inflight) return inflight
-    const promise = open(id).finally(() => opening.delete(id))
+    const cached = pool.get(id)
+    if (cached && openedInodes.get(id) === fileInode(systemDbPath(id))) return cached
+    const promise = (cached ? rescue(id, cached) : open(id)).finally(() => opening.delete(id))
     opening.set(id, promise)
     return promise
 }
@@ -402,6 +415,7 @@ export function closeSystemDb(id: string): void {
     const entry = pool.get(id)
     if (!entry) return
     pool.delete(id)
+    openedInodes.delete(id)
     try {
         entry.client.close()
     } catch {}

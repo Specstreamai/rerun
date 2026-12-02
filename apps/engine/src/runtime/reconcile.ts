@@ -26,8 +26,13 @@ export async function reconcileInterruptedRuns(now = Date.now()): Promise<Reconc
     const agentIds = [...(await listAgentIndex()).map(agent => agent.id), FOREMAN_AGENT_ID]
     for (const agentId of agentIds) {
         if (!systemDbExists(agentId)) continue
-        for (const run of await failInterruptedRuns(agentId, { keepOpenScriptJobs: remoteComputersEnabled() })) interrupted.push({ ...run, agentId })
-        proposals += await failInterruptedSkillProposals(agentId)
+        // One coworker whose system.db cannot be read must not keep the whole box from starting (RER-656).
+        try {
+            for (const run of await failInterruptedRuns(agentId, { keepOpenScriptJobs: remoteComputersEnabled() })) interrupted.push({ ...run, agentId })
+            proposals += await failInterruptedSkillProposals(agentId)
+        } catch (err) {
+            logger.error({ agent: agentId, err: String(err) }, 'interrupted runs not reconciled: system.db unreadable')
+        }
     }
     const agents = await resetBusyAgents()
 

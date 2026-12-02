@@ -83,6 +83,12 @@ agents/<id>/
 A script reaches the two SQL databases through `RERUN_AGENT_DB` and `RERUN_SHARED_DB`, and the
 workspace through `RERUN_WORKSPACE`.
 
+`system.db` and `agent.db` are binary SQLite files the engine keeps open. A tool that rewrites a file
+by renaming a new one over it (`sed -i`, an editor, a restore) leaves the engine on the old one: the
+next time it reaches the database, it writes what it still holds back at the path and keeps what
+replaced it beside it, as `system.db.replaced-<time>` (same for `-wal` and `-shm`). At start, a
+coworker whose `system.db` cannot be read is logged and left out, without stopping the others.
+
 ## Sealed credentials
 
 The credentials the engine reads itself can be sealed on disk (AES-256-GCM): the `.env` of each

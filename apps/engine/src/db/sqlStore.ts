@@ -1,9 +1,45 @@
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, renameSync, statSync } from 'node:fs'
 import { createClient, type Client } from '@libsql/client'
 import { logger } from '../lib/logger.js'
 
-const pool = new Map<string, Client>()
+type Store = { client: Client; inode: number | null }
+
+const pool = new Map<string, Store>()
 const opening = new Map<string, Promise<Client>>()
+
+export function fileInode(file: string): number | null {
+    try {
+        return statSync(file).ino
+    } catch {
+        return null
+    }
+}
+
+// `sed -i`, an editor saving a copy or a restore writes a new file and renames it over the database
+// (RER-656: a coworker's `grep -rl | xargs sed -i` over its own folder). The connection keeps reading
+// and writing the inode it opened, now gone from the folder, while the path holds a file that may not
+// even be a database any more, and the next start of the engine loses everything written since.
+// That connection still sees every row, so it writes them back at the path, and what replaced the
+// database is kept beside it.
+export async function rescueReplacedDatabase(client: Client, file: string): Promise<boolean> {
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+    const rescued = `${file}.rescue-${stamp}`
+    try {
+        await client.execute({ sql: 'VACUUM INTO ?', args: [rescued] })
+    } catch (err) {
+        logger.error({ file, err: String(err) }, 'database replaced under the engine, not rescued')
+        return false
+    }
+    try {
+        client.close()
+    } catch {}
+    for (const suffix of ['', '-wal', '-shm']) {
+        if (existsSync(file + suffix)) renameSync(file + suffix, `${file}${suffix}.replaced-${stamp}`)
+    }
+    renameSync(rescued, file)
+    logger.warn({ file }, 'database replaced under the engine, rescued from the open connection')
+    return true
+}
 
 // WAL is a persistent header flag, so posting it once also lets the sqlite3 and python processes
 // that open the same file through RERUN_AGENT_DB / RERUN_SHARED_DB read while we write.
@@ -19,26 +55,35 @@ async function open(key: string, file: string, dir: string): Promise<Client> {
         client.close()
         throw e
     }
-    pool.set(key, client)
+    pool.set(key, { client, inode: fileInode(file) })
     return client
 }
 
+async function rescue(key: string, store: Store, file: string, dir: string): Promise<Client> {
+    if (!(await rescueReplacedDatabase(store.client, file))) {
+        store.inode = fileInode(file)
+        return store.client
+    }
+    pool.delete(key)
+    return open(key, file, dir)
+}
+
 export async function openStore(key: string, file: string, dir: string): Promise<Client> {
-    const cached = pool.get(key)
-    if (cached) return cached
     const inflight = opening.get(key)
     if (inflight) return inflight
-    const promise = open(key, file, dir).finally(() => opening.delete(key))
+    const cached = pool.get(key)
+    if (cached && cached.inode === fileInode(file)) return cached.client
+    const promise = (cached ? rescue(key, cached, file, dir) : open(key, file, dir)).finally(() => opening.delete(key))
     opening.set(key, promise)
     return promise
 }
 
 export function closeStore(key: string): void {
-    const client = pool.get(key)
-    if (!client) return
+    const store = pool.get(key)
+    if (!store) return
     pool.delete(key)
     try {
-        client.close()
+        store.client.close()
     } catch {}
 }
 

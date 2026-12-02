@@ -1,6 +1,7 @@
-import { mkdirSync, mkdtempSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { Client } from '@libsql/client'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-systemdb-'))
 process.env.RERUN_API_KEY = ''
@@ -100,6 +101,85 @@ describe('getSystemDb pooling', () => {
         const entry = await getSystemDb('double-close')
         entry.client.close()
         expect(() => closeSystemDb('double-close')).not.toThrow()
+    })
+})
+
+// What `grep -rl "<from>" | xargs sed -i "s/<from>/<to>/g"` does to a binary file: a new file renamed
+// over the old one, the bytes after each match shifted by the length the text gained.
+function sedInPlace(file: string, from: string, to: string): void {
+    const bytes = readFileSync(file).toString('latin1')
+    if (!bytes.includes(from)) return
+    writeFileSync(`${file}.sedtmp`, Buffer.from(bytes.split(from).join(to), 'latin1'))
+    renameSync(`${file}.sedtmp`, file)
+}
+
+async function insertMessages(client: Client, from: number, count: number): Promise<void> {
+    for (let i = from; i < from + count; i++) {
+        const content = JSON.stringify(`update rules set resolved_by='alice' where id = ${i} ${'x'.repeat(200)}`)
+        await client.execute({ sql: "INSERT INTO messages (id, session_id, role, content_json, created_at) VALUES (?, 's', 'user', ?, 'x')", args: [`m${i}`, content] })
+    }
+}
+
+async function countMessages(client: Client): Promise<number> {
+    const rs = await client.execute('SELECT count(*) AS n FROM messages')
+    return Number(rs.rows[0].n)
+}
+
+async function integrity(file: string): Promise<string> {
+    const client = createClient({ url: `file:${file}` })
+    try {
+        const rs = await client.execute('PRAGMA integrity_check')
+        return String(Object.values(rs.rows[0])[0])
+    } catch (err) {
+        return String(err)
+    } finally {
+        client.close()
+    }
+}
+
+// Read apart from the engine's files: a connection on the replaced path would share the `-shm` the
+// engine's own connection still uses.
+async function integrityOfCopy(file: string): Promise<string> {
+    const copy = resolve(mkdtempSync(resolve(tmpdir(), 'rerun-systemdb-copy-')), 'system.db')
+    copyFileSync(file, copy)
+    if (existsSync(`${file}-wal`)) copyFileSync(`${file}-wal`, `${copy}-wal`)
+    return integrity(copy)
+}
+
+const replacedFiles = (id: string) => readdirSync(agentDataDir(id)).filter(name => name.includes('.replaced-'))
+
+describe('a system.db replaced under the engine (RER-656)', () => {
+    it('is written back from the connection that still holds it, with what came after', async () => {
+        const id = 'sed-in-place'
+        const file = systemDbPath(id)
+        const { client } = await getSystemDb(id)
+        await insertMessages(client, 0, 300)
+        await client.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+        await insertMessages(client, 300, 50)
+
+        sedInPlace(file, "resolved_by='alice'", "resolved_by='<name of the approver>'")
+        sedInPlace(`${file}-wal`, "resolved_by='alice'", "resolved_by='<name of the approver>'")
+        await client.execute("INSERT INTO messages (id, session_id, role, content_json, created_at) VALUES ('after', 's', 'user', '\"after the sed\"', 'x')")
+
+        expect(await integrityOfCopy(file)).not.toBe('ok')
+
+        const rescued = await getSystemDb(id)
+        expect(rescued.client).not.toBe(client)
+        expect(await countMessages(rescued.client)).toBe(351)
+        expect(await integrity(file)).toBe('ok')
+        expect(replacedFiles(id)).toEqual(expect.arrayContaining([expect.stringMatching(/^system\.db\.replaced-/)]))
+        expect(await getSystemDb(id)).toBe(rescued)
+    })
+
+    it('is written back when the file was deleted', async () => {
+        const id = 'deleted'
+        const { client } = await getSystemDb(id)
+        await insertMessages(client, 0, 20)
+        rmSync(systemDbPath(id))
+
+        const rescued = await getSystemDb(id)
+        expect(await countMessages(rescued.client)).toBe(20)
+        expect(await integrity(systemDbPath(id))).toBe('ok')
     })
 })
 
