@@ -508,6 +508,13 @@ html[data-reduce-motion] [data-sd-animate] {
   animation: none;
 }
 
+/* Streamdown keeps the last keyframe of every word (`both`): a long answer then holds a filter and an
+   opacity on each of its words, and the page slows to a crawl while it streams. Backwards keeps the
+   blur before a word lands and nothing after. */
+[data-sd-animate] {
+  animation-fill-mode: backwards;
+}
+
 /* Less motion, asked by the system or by the Reduce motion switch of the workspace menu
    (REDUCE_MOTION_ATTRIBUTE): every animation and transition lands on its last frame at once,
    inline ones included (the tiles falling onto the board), hence !important. Spinners and the

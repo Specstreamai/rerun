@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { setTimeout as wait } from 'node:timers/promises'
 
 // A model that speaks the OpenAI chat format (what a `custom` connection calls) and answers from a
 // script instead of a network: each request hands the script the conversation and the tools, and the
@@ -7,6 +8,8 @@ import { createServer } from 'node:http'
 //
 //   const model = await startScriptedModel(({ messages }) => ({ text: 'Hi', toolCalls: [{ name: 'remote_exec', arguments: { … } }] }))
 //   POST /connections { provider: 'custom', baseUrl: model.url, models: ['scripted'] }
+//
+// `pace: { words, everyMs }` streams the text a few words at a time, as a real model does.
 
 const textOf = message => {
     if (typeof message?.content === 'string') return message.content
@@ -58,7 +61,13 @@ export async function startScriptedModel(script) {
             }
             res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' })
             res.write(chunk(model, { role: 'assistant', content: '' }))
-            if (answer.text) res.write(chunk(model, { content: answer.text }))
+            if (answer.text && answer.pace) {
+                const pieces = answer.text.match(/\S+\s*/g) ?? []
+                for (let i = 0; i < pieces.length && !res.destroyed; i += answer.pace.words) {
+                    res.write(chunk(model, { content: pieces.slice(i, i + answer.pace.words).join('') }))
+                    await wait(answer.pace.everyMs)
+                }
+            } else if (answer.text) res.write(chunk(model, { content: answer.text }))
             for (const call of toolCalls) res.write(chunk(model, { tool_calls: [call] }))
             res.write(chunk(model, {}, toolCalls.length ? 'tool_calls' : 'stop', USAGE))
             res.write('data: [DONE]\n\n')
