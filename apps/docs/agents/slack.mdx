@@ -1,0 +1,77 @@
+---
+title: "Slack Pro"
+description: "Put a coworker in your Slack under its own name: anyone can mention it or send it a DM."
+---
+
+On Rerun Cloud, Slack Pro puts a coworker in your company's Slack as an app of its own, with its name, its face and its profile. People talk to it the way they talk to a teammate: a direct message, or `@Léa` in a channel. It answers in the thread, asks its questions and approvals with buttons, and the same conversation is in Rerun.
+
+Slack Pro is a [paid app](/billing#paid-apps): each coworker in Slack takes one slot, \$3 a month (\$36 a year). Only an admin of the workspace manages it. The free **Slack** app of the library, which connects a Slack bot token to read and post as a tool, does not change.
+
+## Connect your Slack
+
+Once per Slack, an admin of that Slack gives Rerun a configuration token, which lets Rerun create, update and remove your coworkers' apps there.
+
+1. Open the workspace pill, then **Slack Pro** under **Apps**, and click **Connect Slack**.
+2. Open [api.slack.com/apps](https://api.slack.com/apps), signed in to your Slack. At the bottom of the page, under **Your App Configuration Tokens**, click **Generate Token** and pick your Slack.
+3. Copy the **Refresh Token** (or both tokens) and paste it in Rerun, then click **Connect Slack**.
+
+Rerun checks the token at once and keeps it encrypted. A Slack configuration token lives 12 hours: Rerun renews it every day on its own. The token belongs to the person who generated it. If they leave, or the token stops working, the dialog asks for a new one: the coworkers already in Slack keep working, only adding, renaming and removing coworkers wait for it. Any admin of the same Slack can paste a new token.
+
+<Note>
+A free Slack holds 10 apps, Slack's own included. Each coworker in Slack is one of them.
+</Note>
+
+## Add a coworker
+
+1. In **Slack Pro**, click a **Free slot**, or **Add another account** when every slot holds a coworker.
+2. Pick the coworker. Rerun creates its app in your Slack.
+3. Click **Open Slack**, then **Allow** on Slack's page. The dialog follows on its own and says when the coworker is in.
+
+Until then the coworker reads **Connecting**. If your Slack asks an admin to approve new apps, it waits for that approval. A coworker nobody allows within a day is taken back out, and its slot is free again.
+
+The coworker's Slack app follows it: rename the coworker or change its look in Rerun, and its name, description and face change in Slack too. Click **Disconnect** on it in **Slack Pro**, or delete the coworker, and its app leaves your Slack. The [Chief of Staff](/chief-of-staff) does not join Slack: its conversations are each member's own.
+
+## Talk to it in Slack
+
+- **A direct message**: open the coworker under **Apps** in Slack and write. A DM goes on as one conversation until it goes quiet for two hours; the next message starts a new one.
+- **A mention in a channel**: invite it with `/invite @Léa`, then mention it. It answers in the thread of your message, and every reply in that thread goes to the same conversation, without mentioning it again.
+- **Its Home tab** says what it does, how to give it work, and its latest conversations in your Slack.
+
+While it works, the message it picked up shows 👀, then ✅ once it answered, or ❌ with a link to the conversation in Rerun if it could not finish. A long answer comes in several messages. If you write while it is still working on the same conversation, it says so with ⏳: send your message again once it has answered.
+
+Every conversation started in Slack is also in Rerun, in the coworker's conversations, marked with the Slack logo.
+
+### Who can talk to it
+
+Anyone in your Slack, members, guests and the people of a shared channel. When the email of the person in Slack is the email of a member of your workspace, the message is theirs in Rerun, in their time zone. Anyone else is named in the message the coworker reads, which treats what they ask as a request from that person, not from you.
+
+A person who can not reach a Box in Rerun can still talk in Slack to a coworker of that Box: putting the coworker in Slack opens it to the whole Slack.
+
+### Questions and approvals
+
+When the coworker asks for an approval, or asks a question with a few choices, the card comes into the thread with buttons. Anyone in the thread can answer, and the card then says who did. A request to spend money can only be approved by a member of the workspace. Several questions at once, a key to give, an app to connect or a browser to take over open in Rerun with **Open in Rerun**. A card already answered in Rerun says so when someone clicks it in Slack.
+
+## What it can do in Slack
+
+Besides answering in the thread, the coworker can:
+
+| Tool | What it does |
+| --- | --- |
+| `post_message` | Posts in a channel it was invited to, or in one of its threads |
+| `send_dm` | Sends a direct message to someone of your Slack, by their Slack id or their email |
+| `add_reaction` | Reacts to a message with an emoji |
+| `read_thread` | Reads a thread, with who wrote each message |
+| `find_user` | Finds someone by email or by part of their name |
+| `list_channels`, `read_channel` | Lists the channels it is in, and reads the latest messages of one |
+| `upload_file` | Sends a file of its folder to a channel, a thread or a person |
+
+It never calls out a whole channel (`@channel`, `@here`): such a mention goes out as plain words. Messages it posts elsewhere and files it sends count against a recommended daily pace, 200 messages and 50 files, which never blocks it.
+
+## Limits
+
+- A coworker in Slack is woken 200 times a day at most. Past that, it says so in the thread.
+- It does not wake on its own messages, on edits or deletions, or on other bots. Another Rerun coworker that mentions it does, and an exchange between coworkers stops at its third message.
+- While the slot is not paid, or the workspace is paused, the coworker says so in Slack instead of working, and comes back once the slot is paid or the workspace is back.
+- If someone uninstalls its app in Slack, the coworker reads **Sign in again** in **Slack Pro**: click **Reconnect**, then **Allow** in Slack.
+
+A self-hosted install does not offer Slack Pro. See [Open source and Cloud](/self-host/open-source-vs-cloud#linkedin-pro-whatsapp-pro-and-slack-pro).

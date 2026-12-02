@@ -46,6 +46,7 @@
               "agents/configure",
               "agents/skills",
               "agents/apps",
+              "agents/slack",
               "agents/automations",
               "agents/human-in-the-loop",
               "agents/data"

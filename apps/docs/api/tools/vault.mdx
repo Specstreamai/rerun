@@ -17,7 +17,7 @@ Lists everything the Vault holds. Takes no parameter.
 | --- | --- |
 | `available` | `false` when the workspace's machine keeps no Vault yet. Its apps are then connected coworker by coworker, with `attach_connector`. |
 | `entries` | The apps, MCP servers and secrets of the Vault |
-| `paidAccounts` | The accounts of paid apps, like LinkedIn Pro and WhatsApp Pro |
+| `paidAccounts` | The accounts of paid apps, like LinkedIn Pro and WhatsApp Pro, and the coworkers put in Slack with Slack Pro |
 | `coworkers` | The coworkers the key can see, with `canManage` when it may switch an entry on for them |
 | `canAdd` | Whether the key's member may add to the Vault |
 | `isAdmin` | Whether the key's member is an admin |
@@ -75,7 +75,7 @@ Adds an app or a custom MCP server to the Vault, lent at once to the coworkers y
   `true` to give it to every coworker, including the ones added later. Admins only.
 </ParamField>
 
-Lending to a coworker needs **Can manage** on its Box, as in the app. A secret, an MCP server that needs a key in a header and a paid app (LinkedIn Pro, WhatsApp Pro) are added in the app.
+Lending to a coworker needs **Can manage** on its Box, as in the app. A secret, an MCP server that needs a key in a header and a paid app (LinkedIn Pro, WhatsApp Pro, Slack Pro) are added in the app. A coworker's Slack Pro app is its own: it is never lent to another coworker.
 
 ## attach_vault_entry
 
