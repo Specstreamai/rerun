@@ -37,7 +37,7 @@ async function mount(value: string, pasteTarget?: RefObject<HTMLInputElement | n
     return chip
 }
 
-const showsCheck = () => !!container.querySelector('svg.text-emerald-500')
+const showsCheck = () => !!container.querySelector('svg.text-success')
 
 describe('CopyChip', () => {
     it('copies the exact value on click and confirms with a check', async () => {

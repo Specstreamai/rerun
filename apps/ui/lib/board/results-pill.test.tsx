@@ -37,7 +37,7 @@ async function renderTile(overrides: Partial<IsoAgent>, results: typeof RESULTS 
     // The countdown reads its clock once mounted, on the next tick.
     await act(async () => new Promise(resolve => setTimeout(resolve, 0)))
     const flag = [...container.querySelectorAll('svg')].find(icon => GREEN_FLAG.test(icon.getAttribute('style') ?? ''))
-    const hands = container.querySelectorAll('.text-cyan-400')
+    const hands = container.querySelectorAll('.text-info')
     return { pill: flag?.closest('.iso-buddy-label') ?? null, hands, flagged: !!flag }
 }
 

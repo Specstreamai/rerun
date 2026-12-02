@@ -14,11 +14,11 @@ export const KIND_ICONS: Record<NotificationKind, LucideIcon> = {
 }
 
 export const KIND_ICON_COLORS: Record<NotificationKind, string> = {
-    done: 'text-emerald-400',
-    error: 'text-red-400',
-    info: 'text-orange-400',
-    question: 'text-cyan-400',
-    approval: 'text-yellow-400',
+    done: 'text-success',
+    error: 'text-destructive',
+    info: 'text-info',
+    question: 'text-info',
+    approval: 'text-warning',
     connector: 'text-teal-400',
 }
 

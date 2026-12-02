@@ -48,7 +48,7 @@ export function ComputerHandle({ handle, className }: { handle: string; classNam
 }
 
 export function ComputerNote({ tone = 'orange', children }: { tone?: 'orange' | 'neutral'; children: ReactNode }) {
-    return <div className={cn('rounded-md border px-3 py-2.5 text-xs', tone === 'orange' ? 'border-orange-500/30 bg-orange-500/5' : 'border-border bg-muted/30')}>{children}</div>
+    return <div className={cn('rounded-md border px-3 py-2.5 text-xs', tone === 'orange' ? 'border-warning/30 bg-warning/5' : 'border-border bg-muted/30')}>{children}</div>
 }
 
 export function osLabel(os: RemoteOs): string {

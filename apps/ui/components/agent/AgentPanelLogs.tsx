@@ -194,7 +194,7 @@ function ToolRow({ tool }: { tool: EngineToolCall }) {
                 <ChevronRightIcon className="size-3 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90 rtl:group-data-[state=open]:-rotate-90" />
                 {createElement(toolIconOf(tool.toolName), { className: 'size-3.5 shrink-0 text-muted-foreground' })}
                 <span className="truncate font-mono">{tool.toolName}</span>
-                {isError ? <XIcon className="size-3 shrink-0 text-destructive" /> : <CheckIcon className="size-3 shrink-0 text-emerald-500" />}
+                {isError ? <XIcon className="size-3 shrink-0 text-destructive" /> : <CheckIcon className="size-3 shrink-0 text-success" />}
                 <span className="flex-1" />
                 {tool.durationMs != null && <span className="shrink-0 text-muted-foreground">{formatDuration(tool.durationMs)}</span>}
             </CollapsibleTrigger>

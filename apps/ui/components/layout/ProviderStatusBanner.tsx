@@ -60,7 +60,7 @@ function ProviderIncidentsBanner({ pages }: { pages: string[] }) {
     return (
         <div role="status" className="shrink-0 border-b border-border px-2 pb-1 md:border-b-0 md:px-0">
             <div className="relative flex flex-nowrap items-center justify-center gap-x-2 gap-y-1 py-1 ps-1 pe-8 text-center text-sm text-foreground md:flex-wrap md:gap-x-3 md:px-8">
-                <Icon icon={TriangleAlertIcon} size="xs" glyphClassName={cn(outage ? 'text-destructive' : 'text-amber-500')} />
+                <Icon icon={TriangleAlertIcon} size="xs" glyphClassName={cn(outage ? 'text-destructive' : 'text-warning')} />
                 <TextShimmer as="span" duration={5} className="min-w-0 truncate font-medium md:hidden">
                     {headline}
                 </TextShimmer>

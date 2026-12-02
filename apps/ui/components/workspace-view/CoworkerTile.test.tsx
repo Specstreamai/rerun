@@ -81,7 +81,7 @@ describe('CoworkerTile', () => {
     it('marks a waiting coworker with an orange dot, its line unchanged', async () => {
         await render({ agent: agent({ status: 'waiting_human' }), preview: preview({ title: 'Approve the renewal' }) })
         expect(lineOf('Approve the renewal')?.className).toContain('text-muted-foreground')
-        expect(statusDot('Waiting for you')?.className).toContain('bg-orange-400')
+        expect(statusDot('Waiting for you')?.className).toContain('bg-attention')
     })
 
     it('marks an unseen result with the brand dot, and lets a waiting request win', async () => {
@@ -89,7 +89,7 @@ describe('CoworkerTile', () => {
         expect(dots()[0]?.className).toContain('bg-brand')
         await render({ agent: agent({ status: 'waiting_human' }), preview: preview(), unseen: true })
         expect(dots()).toHaveLength(1)
-        expect(dots()[0]?.className).toContain('bg-orange-400')
+        expect(dots()[0]?.className).toContain('bg-attention')
     })
 
     it('shows an unseen result in front of the grey dot of a coworker asleep or paused', async () => {
@@ -113,7 +113,7 @@ describe('CoworkerTile', () => {
         await render({ agent: agent({ status: 'working' }), preview: preview(), unseen: true })
         expect(lineOf('Q4 prospects')).toBeDefined()
         expect(dots()).toHaveLength(1)
-        expect(statusDot('Working')?.className).toContain('bg-emerald-500')
+        expect(statusDot('Working')?.className).toContain('bg-success')
     })
 
     it('opens the coworker on a click and says which one is open', async () => {

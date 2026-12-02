@@ -44,7 +44,7 @@ export function SpendCard({ request, quote, onSubmit, onAddCredits, manager }: S
         <div className="@container relative space-y-3 overflow-hidden rounded-lg px-4 pt-3.5 pb-4" data-hitl="spend">
             <BorderBeam animated pattern="arcs" tone="orange" glow width={1} duration={7} />
             <div className="flex items-start gap-2.5">
-                <Icon size="sm" tone="orange" icon={CoinsIcon} className="bg-orange-500/10 text-foreground" />
+                <Icon size="sm" tone="orange" icon={CoinsIcon} className="bg-attention/10 text-foreground" />
                 <div className="min-w-0 flex-1 space-y-0.5">
                     <p className="text-sm leading-snug font-medium">{request.purpose}</p>
                     {request.soFar && <p className="text-xs text-muted-foreground">{request.soFar}</p>}
@@ -109,11 +109,11 @@ function MissingCredits({ quote }: { quote: SpendQuote }) {
         <div className="space-y-1.5">
             <div className="flex h-1.5 overflow-hidden rounded-full bg-muted">
                 <div className="h-full shrink-0 bg-foreground/70" style={{ width: covered }} />
-                <div className="h-full flex-1" style={{ backgroundImage: 'repeating-linear-gradient(-45deg, var(--color-red-500) 0 2px, transparent 2px 4px)' }} />
+                <div className="h-full flex-1" style={{ backgroundImage: 'repeating-linear-gradient(-45deg, var(--destructive) 0 2px, transparent 2px 4px)' }} />
             </div>
             <div className="flex items-baseline justify-between text-xs tabular-nums">
                 <span className="text-muted-foreground">{t('creditsLeft', { amount: formatCredits(quote.creditLeftMicros, locale), count: creditsFromMicros(quote.creditLeftMicros) })}</span>
-                <span className="text-red-500">{t('creditsMissing', { amount: formatCredits(quote.totalMicros - quote.creditLeftMicros, locale), count: creditsFromMicros(quote.totalMicros - quote.creditLeftMicros) })}</span>
+                <span className="text-destructive">{t('creditsMissing', { amount: formatCredits(quote.totalMicros - quote.creditLeftMicros, locale), count: creditsFromMicros(quote.totalMicros - quote.creditLeftMicros) })}</span>
             </div>
         </div>
     )

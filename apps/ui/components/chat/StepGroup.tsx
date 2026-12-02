@@ -94,7 +94,7 @@ export function StepGroup({ items, agentId }: { items: StepGroupItem[]; agentId?
                 >
                     <ToolStack items={items} />
                     <span className="tabular-nums">{live ? items.length : count}</span>
-                    {failed > 0 && <span className="text-red-500">{t('failed', { failed })}</span>}
+                    {failed > 0 && <span className="text-destructive">{t('failed', { failed })}</span>}
                     <ChevronRightIcon className={cn('size-3 shrink-0 transition-transform', open && 'rotate-90 rtl:-rotate-90')} />
                 </button>
             </div>

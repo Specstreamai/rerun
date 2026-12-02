@@ -175,7 +175,7 @@ export function AgentPanel() {
                             <FloatingPill label={t('agentPanel.threads')} onClick={() => toggleSurface({ kind: 'chats', filter: 'all' })} active={shownSurface?.kind === 'chats'} className="w-10 justify-center px-0">
                                 <span className="relative flex">
                                     <MessageCircle className="size-4 text-muted-foreground" />
-                                    {attentionCount > 0 && <span className="absolute -end-1 -top-1 size-2 rounded-full bg-red-500 ring-2 ring-background" />}
+                                    {attentionCount > 0 && <span className="absolute -end-1 -top-1 size-2 rounded-full bg-destructive ring-2 ring-background" />}
                                 </span>
                             </FloatingPill>
                         </div>

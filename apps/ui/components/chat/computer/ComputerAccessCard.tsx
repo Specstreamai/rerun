@@ -43,7 +43,7 @@ export function ComputerAccessCard({ request, always, warning, onSubmit }: Compu
         <div className="@container relative space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4" data-hitl="computer">
             <BorderBeam animated pattern="arcs" tone="orange" glow width={1} duration={7} />
             <div className="flex items-center gap-2.5 text-sm">
-                <Icon size="sm" tone="orange" icon={screen ? MousePointer2Icon : ShieldAlertIcon} className="bg-orange-500/10 text-foreground" />
+                <Icon size="sm" tone="orange" icon={screen ? MousePointer2Icon : ShieldAlertIcon} className="bg-warning/10 text-foreground" />
                 <span className="min-w-0 flex-1 truncate font-medium text-foreground">
                     {t.rich(title, { count: lines.length, computer: () => <ComputerHandle handle={request.computer} /> })}
                 </span>
@@ -61,7 +61,7 @@ export function ComputerAccessCard({ request, always, warning, onSubmit }: Compu
                     </div>
                 </ScrollFade>
             )}
-            {(warning ?? always?.warning) && <p className="text-xs text-orange-700 dark:text-orange-300">{warning ?? always?.warning}</p>}
+            {(warning ?? always?.warning) && <p className="text-xs text-warning">{warning ?? always?.warning}</p>}
             <div className="flex flex-wrap items-center justify-end gap-2">
                 <Button size="sm" variant="destructive" disabled={submitted} onClick={() => decide({ decision: 'declined' })} data-hitl="decline">
                     {t('deny')}

@@ -43,7 +43,7 @@ export function SidebarBoxSection({ box, members, collapsed, onToggle, onDialog,
                             <ChevronDownIcon className={cn('size-3 shrink-0 transition-transform', collapsed && '-rotate-90 rtl:rotate-90')} />
                             <span className="truncate">{label}</span>
                             <span className="shrink-0 text-muted-foreground/60 tabular-nums">{members.length}</span>
-                            {collapsed && waiting && <span className="size-1.5 shrink-0 rounded-full bg-orange-400" />}
+                            {collapsed && waiting && <span className="size-1.5 shrink-0 rounded-full bg-attention" />}
                         </button>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>

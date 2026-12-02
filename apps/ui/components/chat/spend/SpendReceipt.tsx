@@ -39,7 +39,7 @@ export function SpendReceipt({ decision, totalMicros, progress = { spentMicros: 
             {approved && totalMicros !== null && totalMicros > 0 && (
                 <div className="flex items-center gap-2.5 ps-5.5">
                     <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-                        <div className={cn('h-full rounded-full transition-[width] duration-500', running ? 'bg-orange-500' : 'bg-emerald-500')} style={{ width: `${Math.min(100, (spentMicros / totalMicros) * 100)}%` }} />
+                        <div className={cn('h-full rounded-full transition-[width] duration-500', running ? 'bg-attention' : 'bg-success')} style={{ width: `${Math.min(100, (spentMicros / totalMicros) * 100)}%` }} />
                     </div>
                     <span className="text-xs tabular-nums text-muted-foreground">
                         <SpendCount value={creditsFromMicros(spentMicros)} className="text-foreground" /> {t('ofTotal', { amount: formatCredits(totalMicros, locale), count: creditsFromMicros(totalMicros) })}

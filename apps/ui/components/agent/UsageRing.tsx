@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { planLimitTone, type PillUsage, type PlanLimitTone } from '@/lib/engine/ai-sources'
 import { cn } from '@/lib/utils'
 
-const TONE_STROKE: Record<PlanLimitTone, string> = { brand: 'var(--color-brand)', warning: 'var(--color-amber-500)', destructive: 'var(--destructive)' }
+const TONE_STROKE: Record<PlanLimitTone, string> = { brand: 'var(--color-brand)', warning: 'var(--warning)', destructive: 'var(--destructive)' }
 
 const SIZE = 18
 const CENTER = SIZE / 2

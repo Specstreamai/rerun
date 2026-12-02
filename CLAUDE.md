@@ -43,6 +43,17 @@ Every design and every UI implementation is responsive from the first version, n
 
 When a design is proposed (mockup, preview, screenshot), it shows the small-screen version too.
 
+# Colours come from the theme
+
+A colour that says how something went is a token of `packages/ui/src/theme.css`, never a Tailwind
+hue: `success` (done, saved, live), `warning` (a warning, a degraded service), `info` (a question, an
+engine waiting), `attention` (a coworker waiting for a human), `destructive` (an error, an unread dot).
+Rerun's colours are `brand`, `brand-text` and `brand-tint`.
+
+- `text-success`, `bg-warning/10 border-warning/20`: one class for both themes, no `dark:` pair.
+- A palette that says nothing about a state (categories, avatars, stars, syntax) stays as it is and
+  is listed in `DECORATIVE` of `apps/ui/lib/status-palette.test.ts`, which fails on any other hue.
+
 # Dialogs share one header
 
 Every dialog of `apps/ui` opens on the same header: `DialogHeaderBar`

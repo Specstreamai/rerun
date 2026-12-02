@@ -158,7 +158,7 @@ export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuth
 
     if (state === 'authorized') {
         return (
-            <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 py-1">
+            <div className="flex items-center gap-2 text-sm text-success py-1">
                 <CheckCircle2Icon className="size-3.5" />
                 <span>{t('connected')}</span>
             </div>

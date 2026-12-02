@@ -9,7 +9,7 @@ import type { PlanLimitWindow } from '@rerun/contracts'
 import { shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
-const TONE_CLASS: Record<PlanLimitTone, string> = { brand: 'text-muted-foreground', warning: 'text-amber-500', destructive: 'text-destructive' }
+const TONE_CLASS: Record<PlanLimitTone, string> = { brand: 'text-muted-foreground', warning: 'text-warning', destructive: 'text-destructive' }
 
 // The badge counts down without a preposition ("5m", "3h"). shortRelativeTime reads that compact form
 // for a past moment, so it is handed a "now" mirrored on the other side of the reset.

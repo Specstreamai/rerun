@@ -74,13 +74,13 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
     const { copied, copy } = useCopy()
     return (
         <Button variant="ghost" size="icon-sm" aria-label={label} className="shrink-0 text-muted-foreground" onClick={() => copy(value)}>
-            {copied ? <CheckIcon className="text-emerald-500" /> : <CopyIcon />}
+            {copied ? <CheckIcon className="text-success" /> : <CopyIcon />}
         </Button>
     )
 }
 
 export function Dot({ tone, className }: { tone: 'red' | 'amber' | 'green' | 'neutral'; className?: string }) {
-    const color = { red: 'bg-destructive', amber: 'bg-amber-500', green: 'bg-emerald-500', neutral: 'bg-muted-foreground' }[tone]
+    const color = { red: 'bg-destructive', amber: 'bg-warning', green: 'bg-success', neutral: 'bg-muted-foreground' }[tone]
     return <span aria-hidden className={cn('size-1.5 shrink-0 rounded-full', color, className)} />
 }
 

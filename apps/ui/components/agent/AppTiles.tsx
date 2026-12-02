@@ -50,7 +50,7 @@ function StatusPip({ status, label }: { status: TileStatus; label: string | null
     return (
         <TooltipLabeled label={label}>
             <span role="img" aria-label={label} className="absolute -end-1 -bottom-1 flex size-3.5 items-center justify-center rounded-full bg-background">
-                {status === 'active' ? <span className="size-2 rounded-full bg-emerald-500" /> : <AlertTriangleIcon className="size-3 text-amber-400" />}
+                {status === 'active' ? <span className="size-2 rounded-full bg-success" /> : <AlertTriangleIcon className="size-3 text-warning" />}
             </span>
         </TooltipLabeled>
     )
@@ -123,7 +123,7 @@ function MenuHead({ tile }: { tile: AppTile }) {
         <DropdownMenuLabel className="flex flex-col">
             <span>{tile.name}</span>
             {tile.account && <span className={cn('truncate text-xs font-normal text-muted-foreground', tile.kind === 'vault' && tile.item.kind === 'secret' && 'font-mono')}>{tile.account}</span>}
-            {isBroken(tile.status) && <span className="text-xs font-normal text-amber-600 dark:text-amber-400">{status.short(tile.status)}</span>}
+            {isBroken(tile.status) && <span className="text-xs font-normal text-warning">{status.short(tile.status)}</span>}
         </DropdownMenuLabel>
     )
 }
@@ -180,7 +180,7 @@ export function AppTileCard({ tiles, icon, canAddAccount, busy, readOnlyReason, 
                         <StatusPip status={worst} label={pipLabel} />
                     </span>
                     <span className="w-full truncate text-center text-xs font-medium">{first.name}</span>
-                    <span className={cn('-mt-1 w-full truncate text-center text-[10px]', broken ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground', mono && 'font-mono')}>{line}</span>
+                    <span className={cn('-mt-1 w-full truncate text-center text-[10px]', broken ? 'text-warning' : 'text-muted-foreground', mono && 'font-mono')}>{line}</span>
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" className="max-w-[min(18rem,calc(100vw-2rem))] min-w-52">
@@ -191,7 +191,7 @@ export function AppTileCard({ tiles, icon, canAddAccount, busy, readOnlyReason, 
                             <Fragment key={tile.key}>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuLabel className="flex items-center gap-1.5 py-0.5 text-xs font-normal text-muted-foreground">
-                                    <span className={cn('size-1.5 shrink-0 rounded-full', isBroken(tile.status) ? 'bg-amber-400' : 'bg-emerald-500')} />
+                                    <span className={cn('size-1.5 shrink-0 rounded-full', isBroken(tile.status) ? 'bg-warning' : 'bg-success')} />
                                     <span className="truncate">{isBroken(tile.status) ? `${tile.account ?? first.name} · ${status.short(tile.status)}` : (tile.account ?? first.name)}</span>
                                 </DropdownMenuLabel>
                                 <TileActions tile={tile} readOnly={readOnly} handlers={handlers} />

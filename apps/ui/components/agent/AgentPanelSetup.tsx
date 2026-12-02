@@ -85,7 +85,7 @@ export function AgentPanelSetup({ agentId }: { agentId: string }) {
                 <Button type="button" size="sm" onClick={save} disabled={saving || !canManage || !isSetupAnswered(draft)} className="w-full">
                     {saved ? (
                         <>
-                            <CheckIcon className="me-1.5 size-3.5 text-emerald-500" /> {t('saved')}
+                            <CheckIcon className="me-1.5 size-3.5 text-success" /> {t('saved')}
                         </>
                     ) : saving ? (
                         <>

@@ -74,7 +74,7 @@ function RuleHighlight({ line, rule, separator }: { line: string; rule?: string;
     if (!covered) return <>{line}</>
     return (
         <>
-            <mark className="bg-transparent text-green-600 underline decoration-green-500/40 decoration-dotted underline-offset-2 dark:text-green-400">{rule}</mark>
+            <mark className="bg-transparent text-success underline decoration-success/40 decoration-dotted underline-offset-2">{rule}</mark>
             {line.slice(rule.length)}
         </>
     )

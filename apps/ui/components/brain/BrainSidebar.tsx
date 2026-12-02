@@ -388,7 +388,7 @@ export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = fals
                                 label={t('proposals')}
                                 active={selection?.kind === 'proposals'}
                                 onClick={() => onSelect({ kind: 'proposals' })}
-                                trailing={openProposals > 0 && <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-medium text-white tabular-nums">{openProposals}</span>}
+                                trailing={openProposals > 0 && <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium text-white tabular-nums">{openProposals}</span>}
                             />
                             {publishedEnabled && <SidebarRow icon={GlobeIcon} label={t('published')} active={selection?.kind === 'published'} onClick={() => onSelect({ kind: 'published' })} />}
                         </div>

@@ -83,8 +83,8 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, onOpe
 type DotStatus = IsoAgent['status'] | 'paused'
 
 const DOT: Record<DotStatus, { className: string; label: 'line.working' | 'line.waiting' | 'line.error' | 'line.asleep' | 'line.paused' } | null> = {
-    working: { className: 'bg-emerald-500', label: 'line.working' },
-    waiting_human: { className: 'bg-orange-400', label: 'line.waiting' },
+    working: { className: 'bg-success', label: 'line.working' },
+    waiting_human: { className: 'bg-attention', label: 'line.waiting' },
     error: { className: 'bg-destructive', label: 'line.error' },
     offline: { className: 'bg-muted-foreground/40', label: 'line.asleep' },
     paused: { className: 'bg-muted-foreground/40', label: 'line.paused' },
@@ -101,7 +101,7 @@ function StatusDot({ status, unseen }: { status: DotStatus; unseen: boolean }) {
     return (
         <TooltipLabeled label={label}>
             <span role="img" aria-label={label} className="relative flex size-2 shrink-0">
-                {status === 'working' && <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />}
+                {status === 'working' && <span className="absolute inset-0 animate-ping rounded-full bg-success/70" />}
                 <span className={cn('relative size-2 rounded-full', dot.className)} />
             </span>
         </TooltipLabeled>

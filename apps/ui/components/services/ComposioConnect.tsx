@@ -103,7 +103,7 @@ export function ComposioConnect({ agentId, instanceKey, name, onAuthorized, auto
 
     if (state === 'authorized') {
         return (
-            <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 py-1">
+            <div className="flex items-center gap-2 text-sm text-success py-1">
                 <CheckCircle2Icon className="size-3.5" />
                 <span>{accountLabel ? t('connectedAs', { account: accountLabel }) : t('connected')}</span>
             </div>

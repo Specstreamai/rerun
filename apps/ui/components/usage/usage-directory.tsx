@@ -76,7 +76,7 @@ export function PersonAvatar({ name, photo, small }: { name: string; photo?: str
 
 export function GlyphTile({ icon: Glyph, warn, small }: { icon: ComponentType<{ className?: string }>; warn?: boolean; small?: boolean }) {
     return (
-        <span className={cn('flex shrink-0 items-center justify-center rounded-full', small ? 'size-5' : 'size-7', warn ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-muted text-muted-foreground')}>
+        <span className={cn('flex shrink-0 items-center justify-center rounded-full', small ? 'size-5' : 'size-7', warn ? 'bg-warning/15 text-warning' : 'bg-muted text-muted-foreground')}>
             <Glyph className={small ? 'size-3' : 'size-3.5'} />
         </span>
     )
@@ -178,8 +178,8 @@ export function LiveDot({ label }: { label: string }) {
     return (
         <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
             <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-500 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-success" />
             </span>
             {label}
         </span>

@@ -32,8 +32,8 @@ export function threadStateOf(status: SessionStatus): ThreadState {
 /** The same tones as the branches of a `call_agent` delegation (`SubRunTree`), plus orange for a thread waiting on us. */
 const BRANCH_TONE: Record<ThreadState, string> = {
     live: 'border-brand/70',
-    needs: 'border-orange-400/70',
-    error: 'border-red-400/70',
+    needs: 'border-attention/70',
+    error: 'border-destructive/70',
     done: 'border-border',
 }
 

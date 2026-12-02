@@ -34,3 +34,5 @@ It has no tests and no dev server of its own: a change is seen in the app that r
   The package never imports next-intl: the app hands its locale and pack down through
   `UiLocaleProvider` (`@rerun/ui/locale`).
 - An import path works only once it has its line in the `exports` of `package.json`.
+- A colour that says how something went is a token of `src/theme.css` (`success`, `warning`, `info`,
+  `attention`, `destructive`), never a Tailwind hue: `apps/ui/lib/status-palette.test.ts` fails on one.

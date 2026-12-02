@@ -232,7 +232,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
     if (installed) {
         return (
             <p className="flex items-center gap-2 text-sm font-medium">
-                <CheckCircle2Icon className="size-4 shrink-0 text-emerald-400" />
+                <CheckCircle2Icon className="size-4 shrink-0 text-success" />
                 {t('configForm.configured', { name })}
             </p>
         )

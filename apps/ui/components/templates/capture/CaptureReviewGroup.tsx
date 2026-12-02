@@ -8,7 +8,7 @@ type GroupTone = 'default' | 'warning' | 'danger'
 
 const HEADING_TONE: Record<GroupTone, string> = {
     default: 'text-muted-foreground',
-    warning: 'text-amber-500',
+    warning: 'text-warning',
     danger: 'text-destructive',
 }
 

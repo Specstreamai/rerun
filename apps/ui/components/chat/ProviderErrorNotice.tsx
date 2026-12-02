@@ -139,7 +139,7 @@ export function ProviderErrorNotice({ kind, message, onSwitchModel, switchDisabl
         <div className="relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4">
             <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />
             <div className="flex items-center gap-2.5 text-sm">
-                <Icon size="sm" tone="red" icon={icon} className="bg-red-500/10 text-foreground" />
+                <Icon size="sm" tone="red" icon={icon} className="bg-destructive/10 text-foreground" />
                 <span className="font-medium">{title}</span>
             </div>
             <p className="text-sm">{kind === 'run_in_flight' ? t('runInFlight') : friendlyError(message, tErrors)}</p>

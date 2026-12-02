@@ -14,7 +14,7 @@ export function CreatedApiKey({ value, mcpUrl, onDismiss }: { value: string; mcp
     const t = useTranslations('dialogs.apiKeys.created')
     return (
         <Alert variant="success" className="min-w-0 gap-3 p-3">
-            <p className="flex items-center gap-2 text-sm text-emerald-500">
+            <p className="flex items-center gap-2 text-sm text-success">
                 <CircleCheckIcon className="size-4 shrink-0" />
                 {t('warning')}
             </p>

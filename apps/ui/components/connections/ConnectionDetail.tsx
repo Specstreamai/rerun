@@ -133,8 +133,8 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
 
 function AlertBlock({ children }: { children: ReactNode }) {
     return (
-        <div className="flex items-start gap-3 rounded-md border border-orange-500/30 bg-orange-500/5 px-3 py-2.5">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-orange-500" />
+        <div className="flex items-start gap-3 rounded-md border border-warning/30 bg-warning/5 px-3 py-2.5">
+            <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" />
             <div className="min-w-0 flex-1 space-y-2">{children}</div>
         </div>
     )
@@ -197,7 +197,7 @@ function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedI
                     )
                 }
             >
-                <div className={cn('rounded-md border bg-muted/20 p-3', usedUp && 'border-red-500/30 bg-red-500/5')}>
+                <div className={cn('rounded-md border bg-muted/20 p-3', usedUp && 'border-destructive/30 bg-destructive/5')}>
                     <CreditsUsageBar className="mt-0" usedMicros={credit.usedMicros} budgetMicros={credit.budgetMicros} resetAt={credit.resetAt} />
                 </div>
                 <p className="text-[11px] text-muted-foreground">

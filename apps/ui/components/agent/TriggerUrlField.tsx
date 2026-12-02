@@ -70,7 +70,7 @@ export function TriggerUrlField({ agentId, slug, token, rotating, onRotate, rota
             <div className="flex items-center gap-1.5">
                 <code className="flex h-8 min-w-0 flex-1 items-center truncate rounded-md border border-input bg-muted/40 px-3 font-mono text-xs">{url}</code>
                 <Button size="icon-sm" variant="outline" aria-label={t('copy')} onClick={copy}>
-                    {copied ? <CheckIcon className="size-3.5 text-emerald-500" /> : <CopyIcon className="size-3.5" />}
+                    {copied ? <CheckIcon className="size-3.5 text-success" /> : <CopyIcon className="size-3.5" />}
                 </Button>
                 <TooltipDisabledReason reason={rotateDisabledReason}>
                     <ConfirmDialog

@@ -293,7 +293,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                             <Button variant="ghost" size="icon-sm" aria-label={tView('allConversations')} className={cn(chats && 'bg-accent')}>
                                 <span className="relative flex">
                                     <MessageCircle className="size-4" />
-                                    {chatsAttention > 0 && <span className="absolute -top-1 -end-1 size-2 rounded-full bg-red-500 ring-2 ring-background" />}
+                                    {chatsAttention > 0 && <span className="absolute -top-1 -end-1 size-2 rounded-full bg-destructive ring-2 ring-background" />}
                                 </span>
                             </Button>
                         </PopoverTrigger>

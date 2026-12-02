@@ -71,13 +71,13 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
                         <Button variant="ghost" size="icon-sm" aria-label={tHeader('conversations')} className={cn(open && 'bg-accent')}>
                             <span className="relative flex">
                                 <MessageCircle className="size-4" />
-                                {waiting && <span aria-hidden className="absolute -top-1 -end-1 size-2 rounded-full bg-red-500 ring-2 ring-background" />}
+                                {waiting && <span aria-hidden className="absolute -top-1 -end-1 size-2 rounded-full bg-destructive ring-2 ring-background" />}
                             </span>
                         </Button>
                     ) : (
                         <Button variant="ghost" size="icon-sm" aria-label={tHeader('conversations')} className="relative">
                             <HistoryIcon className="size-3.5" />
-                            {waiting && <span aria-hidden className="absolute top-1 end-1 size-1.5 rounded-full bg-amber-400" />}
+                            {waiting && <span aria-hidden className="absolute top-1 end-1 size-1.5 rounded-full bg-warning" />}
                         </Button>
                     )}
                 </PopoverTrigger>

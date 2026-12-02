@@ -8,7 +8,7 @@ export type PendingHitlSummary = {
 }
 
 const QUESTION_TONE = 'text-primary bg-primary/10'
-const DECISION_TONE = 'text-orange-500 bg-orange-500/10'
+const DECISION_TONE = 'text-attention bg-attention/10'
 const NEUTRAL_TONE = 'text-foreground bg-muted'
 
 const ICONS: Record<HitlKind, { icon: LucideIcon; tone: string }> = {

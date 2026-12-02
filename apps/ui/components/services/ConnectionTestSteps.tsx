@@ -20,7 +20,7 @@ const STRIPE: Record<Tone, string> = {
     warning: 'rgb(245 158 11 / 0.12)',
 }
 
-const TITLE_COLOR: Record<Tone, string> = { neutral: 'text-muted-foreground', success: 'text-emerald-500', danger: 'text-destructive', warning: 'text-amber-500' }
+const TITLE_COLOR: Record<Tone, string> = { neutral: 'text-muted-foreground', success: 'text-success', danger: 'text-destructive', warning: 'text-warning' }
 
 const STAGGER_MS = 160
 
@@ -99,7 +99,7 @@ export function ConnectionTestSteps({ state }: { state: ConnectionTestState }) {
                                 {value && <span className="min-w-0 truncate text-xs text-muted-foreground">{value}</span>}
                             </div>
                             {failed && problem && (
-                                <p className={cn('mt-0.5 ps-7.5 text-xs break-words', warning ? 'text-amber-500' : 'text-destructive')}>
+                                <p className={cn('mt-0.5 ps-7.5 text-xs break-words', warning ? 'text-warning' : 'text-destructive')}>
                                     <span className="font-medium">{t(`problem.${problem}.title`, params)}</span> <span className="opacity-80">{t(`problem.${problem}.detail`, params)}</span>
                                 </p>
                             )}

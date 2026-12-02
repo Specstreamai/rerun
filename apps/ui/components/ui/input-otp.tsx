@@ -30,7 +30,7 @@ function InputOTPSlot({ index, className, ...props }: React.ComponentProps<'div'
             data-slot="input-otp-slot"
             data-active={isActive}
             className={cn(
-                'relative flex h-12 w-10 items-center justify-center rounded-lg border border-input bg-background font-mono text-lg transition-all aria-invalid:border-red-500 data-[active=true]:z-10 data-[active=true]:border-primary data-[active=true]:ring-1 data-[active=true]:ring-primary',
+                'relative flex h-12 w-10 items-center justify-center rounded-lg border border-input bg-background font-mono text-lg transition-all aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-primary data-[active=true]:ring-1 data-[active=true]:ring-primary',
                 className,
             )}
             {...props}

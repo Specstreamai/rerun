@@ -131,8 +131,8 @@ function StatusDot({ status }: { status: Status }) {
     if (status === 'idle') return null
     return (
         <span className="relative flex size-2 shrink-0">
-            {status === 'working' && <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70 motion-reduce:animate-none" />}
-            <span className={cn('relative size-2 rounded-full', status === 'working' ? 'bg-emerald-500' : 'bg-orange-400')} />
+            {status === 'working' && <span className="absolute inset-0 animate-ping rounded-full bg-success/70 motion-reduce:animate-none" />}
+            <span className={cn('relative size-2 rounded-full', status === 'working' ? 'bg-success' : 'bg-attention')} />
         </span>
     )
 }

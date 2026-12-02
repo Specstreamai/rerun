@@ -559,10 +559,10 @@ function ConnectedAppIcon({ slug }: { slug: AppSlug }) {
             <AppIcon slug={slug} size="xl" tone="green" />
             <span
                 className="absolute -end-2 -bottom-2 flex size-6 items-center justify-center rounded-full ring-4 ring-popover"
-                style={{ background: 'color-mix(in oklab, var(--color-emerald-500) 18%, var(--popover))' }}
+                style={{ background: 'color-mix(in oklab, var(--success) 18%, var(--popover))' }}
             >
                 <BorderBeam pattern="ring" tone="green" glow animated={false} />
-                <CheckIcon className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <CheckIcon className="size-3.5 text-success" />
             </span>
         </div>
     )

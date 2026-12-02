@@ -21,7 +21,7 @@ export type ContextProps = {
 }
 
 function toneFor(ratio: number): string {
-    return ratio >= 0.85 ? 'text-destructive' : 'text-amber-500'
+    return ratio >= 0.85 ? 'text-destructive' : 'text-warning'
 }
 
 function UsageRow({ label, value }: { label: string; value: number }) {

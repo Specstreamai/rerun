@@ -17,11 +17,11 @@ export type PanelSection<T extends string> = {
 export type PanelSectionBadges<T extends string> = Partial<Record<T, number | 'dot'>>
 
 export function CountPastille({ count, className }: { count: number; className?: string }) {
-    return <span className={cn('flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-medium leading-none text-white', className)}>{count}</span>
+    return <span className={cn('flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium leading-none text-white', className)}>{count}</span>
 }
 
 export function DotPastille({ className }: { className?: string }) {
-    return <span className={cn('size-2 rounded-full bg-red-500', className)} />
+    return <span className={cn('size-2 rounded-full bg-destructive', className)} />
 }
 
 /** Les sections du panneau en largeur pleine, libellé sous l'icône. Un tap ouvre le premier onglet de la section. */

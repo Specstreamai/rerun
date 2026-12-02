@@ -180,7 +180,7 @@ export function CaptureAgentReviewSection({
                 </CaptureReviewGroup>
             </Collapsible>
 
-            <div className="relative -mx-3 -mb-3 mt-auto overflow-hidden border-t border-border/60 bg-amber-500/[0.02] px-3 py-2.5">
+            <div className="relative -mx-3 -mb-3 mt-auto overflow-hidden border-t border-border/60 bg-warning/[0.02] px-3 py-2.5">
                 <Stripes fade="vertical" color="rgb(245 158 11 / 0.06)" />
                 <Field
                     className="relative"

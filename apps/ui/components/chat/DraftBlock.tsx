@@ -22,7 +22,7 @@ export function DraftBlock({ code, meta, isIncomplete }: CustomRendererProps) {
             <div data-streamdown="code-block-header" className="flex h-8 items-center justify-between gap-2 text-muted-foreground text-xs">
                 <span className="ms-1 truncate">{meta?.trim() || t('draft.label')}</span>
                 <Button size="xs" variant="ghost" disabled={isIncomplete} onClick={() => copy(text)} className="text-muted-foreground">
-                    {copied ? <CheckIcon className="text-emerald-500" /> : <CopyIcon />}
+                    {copied ? <CheckIcon className="text-success" /> : <CopyIcon />}
                     {copied ? t('actions.copied') : t('actions.copy')}
                 </Button>
             </div>

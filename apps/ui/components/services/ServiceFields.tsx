@@ -65,7 +65,7 @@ export function ServiceFields({ inputs, values, onChange, faulty, readOnly }: Se
                 <div key={field.key} className="space-y-1">
                     <label className="text-xs font-medium text-muted-foreground">
                         {field.label}
-                        {field.required && <span className="text-amber-400"> *</span>}
+                        {field.required && <span className="text-warning"> *</span>}
                     </label>
                     {field.type === 'select' ? (
                         <Select value={values[field.key] ?? ''} onValueChange={v => onChange(field.key, v)}>

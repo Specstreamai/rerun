@@ -99,7 +99,7 @@ export function BudgetExhaustedNotice({
             <div className="relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4">
                 <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />
                 <div className="flex items-center gap-2.5 text-sm">
-                    <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-red-500/10 text-foreground" />
+                    <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-destructive/10 text-foreground" />
                     <span className="font-medium">{t('title')}</span>
                 </div>
                 <p className="text-sm">{t('preTrial.body', { credits: creditsLabel(TRIAL_CREDITS) })}</p>
@@ -136,7 +136,7 @@ export function BudgetExhaustedNotice({
         <div className="relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4">
             <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />
             <div className="flex items-center gap-2.5 text-sm">
-                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-red-500/10 text-foreground" />
+                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-destructive/10 text-foreground" />
                 <span className="font-medium">{t('title')}</span>
             </div>
             {ownConnection ? (
@@ -194,7 +194,7 @@ function ManagedNotice({ manager, notGiven, onConnectProvider, ownConnection }: 
         <div className={cn('relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4', notGiven && 'border border-border')}>
             {!notGiven && <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />}
             <div className="flex items-center gap-2.5 text-sm">
-                {notGiven ? <Icon size="sm" icon={CoinsIcon} /> : <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-red-500/10 text-foreground" />}
+                {notGiven ? <Icon size="sm" icon={CoinsIcon} /> : <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-destructive/10 text-foreground" />}
                 <span className="font-medium">{tManaged(notGiven ? 'noneTitle' : 'outTitle')}</span>
             </div>
             <p className="text-sm">{notGiven ? tManaged('notGiven', { manager: manager.name }) : ownConnection ? tManaged('outOwnPlan', { manager: manager.name, plan: ownConnection.label }) : tManaged('outOwnAi', { manager: manager.name })}</p>
@@ -236,7 +236,7 @@ function LifetimeNotice({ onConnectProvider, ownConnection, claudePlanOffered }:
         <div className="relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4">
             <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />
             <div className="flex items-center gap-2.5 text-sm">
-                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-red-500/10 text-foreground" />
+                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-destructive/10 text-foreground" />
                 <span className="font-medium">{t('title')}</span>
             </div>
             {ownConnection ? (
@@ -292,7 +292,7 @@ function TrialUpgradeNotice({ coworker, onPaid, resuming, onResumeNow, onConnect
     if (resuming) {
         return (
             <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-2 px-1 text-sm">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-green-500/15 text-green-500 ring-1 ring-green-500/30">
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success ring-1 ring-success/30">
                     <CheckIcon className="size-3" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -312,7 +312,7 @@ function TrialUpgradeNotice({ coworker, onPaid, resuming, onResumeNow, onConnect
         <div className="relative mb-2 space-y-3 overflow-hidden rounded-lg px-4 pt-3 pb-4">
             <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />
             <div className="flex items-start gap-2.5">
-                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-red-500/10 text-foreground" />
+                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-destructive/10 text-foreground" />
                 <div className="min-w-0 text-sm">
                     <p className="font-medium">{t('trial.title')}</p>
                     {coworker && <p className="text-muted-foreground">{t('trial.stopped', { name: coworker })}</p>}
@@ -325,7 +325,7 @@ function TrialUpgradeNotice({ coworker, onPaid, resuming, onResumeNow, onConnect
             <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
                 {NOTICE_PERKS.map(perk => (
                     <li key={perk.id} className="flex items-center gap-1.5 text-xs">
-                        <CheckIcon className="size-3.5 shrink-0 text-green-500" />
+                        <CheckIcon className="size-3.5 shrink-0 text-success" />
                         {tPerks(perk.id as 'credits' | 'coworkers' | 'team', { credits: BASE_PLAN_CREDITS })}
                     </li>
                 ))}

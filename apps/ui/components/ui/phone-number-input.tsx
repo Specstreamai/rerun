@@ -108,7 +108,7 @@ export const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputPro
                     <div
                         ref={boxRef}
                         dir="ltr"
-                        className="flex h-10 w-full items-center rounded-lg border border-input bg-background text-base transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary has-[input[aria-invalid=true]]:border-red-500 has-[input[aria-invalid=true]]:focus-within:ring-red-500 md:text-sm"
+                        className="flex h-10 w-full items-center rounded-lg border border-input bg-background text-base transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:focus-within:ring-destructive md:text-sm"
                     >
                         <label className="group flex h-full shrink-0 cursor-text items-center gap-1.5 pe-1.5 ps-3 has-disabled:cursor-not-allowed has-disabled:opacity-50">
                             <span ref={dialogProbeRef} key={country} aria-hidden className="animate-in text-base leading-none duration-200 fade-in-0 slide-in-from-bottom-1">

@@ -22,7 +22,7 @@ export function CopyBlock({ value, label, className, wrap = false }: { value: st
                 <pre className="no-scrollbar overflow-x-auto py-2.5 pe-11 ps-3 font-mono text-xs leading-5 whitespace-pre">{value}</pre>
             )}
             <Button size="icon-sm" variant="ghost" aria-label={label} onClick={() => copy(value)} className="absolute top-1.5 end-1.5">
-                {copied ? <CheckIcon className="size-3.5 text-emerald-500" /> : <CopyIcon className="size-3.5" />}
+                {copied ? <CheckIcon className="size-3.5 text-success" /> : <CopyIcon className="size-3.5" />}
             </Button>
         </div>
     )

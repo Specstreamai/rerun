@@ -37,7 +37,7 @@ export function FilePublishControl({ name, publicUrl, onPublish, onUnpublish, on
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button size="icon-sm" variant="ghost" title={withAccess ? t('publishedLink') : t('publicLink')} aria-label={withAccess ? t('publishedLink') : t('publicLink')}>
-                        <GlobeIcon className="size-4 text-emerald-400" />
+                        <GlobeIcon className="size-4 text-success" />
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-auto">

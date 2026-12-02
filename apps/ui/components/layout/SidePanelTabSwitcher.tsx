@@ -26,7 +26,7 @@ export function SidePanelTabSwitcher<T extends string>({ tabs, value, onChange }
                             <span className="flex items-center gap-1.5">
                                 <TabIcon className="size-3.5" />
                                 {tab.label}
-                                {tab.dot && <span className="size-1.5 rounded-full bg-red-500" />}
+                                {tab.dot && <span className="size-1.5 rounded-full bg-destructive" />}
                             </span>
                         ),
                     }

@@ -462,7 +462,7 @@ export function SuccessPanel({ title, body, rows, cta, onDone, loading }: { titl
     return (
         <div className="flex flex-1 flex-col">
             <div className="flex flex-1 flex-col items-center justify-center gap-4 py-6 text-center">
-                <span className="flex size-14 items-center justify-center rounded-full bg-green-500/15 text-green-500 ring-1 ring-green-500/30">
+                <span className="flex size-14 items-center justify-center rounded-full bg-success/15 text-success ring-1 ring-success/30">
                     <CheckIcon className="size-6" />
                 </span>
                 <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>

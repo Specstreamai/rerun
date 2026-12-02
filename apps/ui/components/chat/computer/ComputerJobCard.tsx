@@ -105,7 +105,7 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
                     <Skeleton className="h-4 w-14 rounded-full" />
                 )}
             </div>
-            {lines && <pre className={cn('max-h-28 overflow-hidden rounded bg-background px-2 py-1.5 font-mono text-[11px] leading-relaxed break-all whitespace-pre-wrap', state === 'failed' ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground')}>{lines}</pre>}
+            {lines && <pre className={cn('max-h-28 overflow-hidden rounded bg-background px-2 py-1.5 font-mono text-[11px] leading-relaxed break-all whitespace-pre-wrap', state === 'failed' ? 'text-destructive' : 'text-muted-foreground')}>{lines}</pre>}
             {state === 'offline' && <p className="text-xs text-muted-foreground">{t('offlineNote')}</p>}
             {state === 'lost' && <p className="text-xs text-muted-foreground">{t('lostNote')}</p>}
             {state === 'gone' && <p className="text-xs text-muted-foreground">{t('goneNote')}</p>}

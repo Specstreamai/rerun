@@ -52,7 +52,7 @@ export function CaptureStepBody({ step, flow }: { step: CaptureStep; flow: Captu
         <div className="flex flex-col gap-2">
             <p className="text-sm">{t('done', { count: flow.plans.length })}</p>
             {flow.warnings.map(warning => (
-                <p key={warning} className="text-xs text-amber-500">
+                <p key={warning} className="text-xs text-warning">
                     {warning}
                 </p>
             ))}

@@ -12,7 +12,7 @@ type ProgressProps = {
 }
 
 const HEIGHTS = { xs: 'h-0.5', sm: 'h-1', md: 'h-1.5' } as const
-const ACCENTS = { brand: 'var(--color-brand)', warning: 'var(--color-amber-500)', destructive: 'var(--destructive)' } as const
+const ACCENTS = { brand: 'var(--color-brand)', warning: 'var(--warning)', destructive: 'var(--destructive)' } as const
 
 export function Progress({ value, size = 'xs', tone = 'brand', label, className }: ProgressProps) {
     const t = useTranslations('ui.upload')

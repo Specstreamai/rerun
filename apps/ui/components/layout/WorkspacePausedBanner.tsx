@@ -207,7 +207,7 @@ function RestoringContent({ approved = false, managed = false }: { approved?: bo
                     const active = index === current
                     return (
                         <span key={step} className={cn('flex items-center gap-1.5 text-xs whitespace-nowrap', done || active ? 'text-foreground' : 'text-muted-foreground')}>
-                            {done ? <CircleCheckIcon className="size-3.5 text-emerald-500" /> : active ? <LoaderIcon className="size-3.5 animate-spin" /> : <span className="size-3.5 rounded-full border border-border" />}
+                            {done ? <CircleCheckIcon className="size-3.5 text-success" /> : active ? <LoaderIcon className="size-3.5 animate-spin" /> : <span className="size-3.5 rounded-full border border-border" />}
                             {active && step === 'machine' ? t('steps.machineActive') : t(`steps.${step}`)}
                         </span>
                     )

@@ -82,7 +82,7 @@ function Pulse({ pulse, now }: { pulse: TeamPulse; now: number }) {
                 {pulse.working > 0 && (
                     <>
                         {' · '}
-                        <span className="text-emerald-500">{t('working', { count: pulse.working })}</span>
+                        <span className="text-success">{t('working', { count: pulse.working })}</span>
                     </>
                 )}
             </span>

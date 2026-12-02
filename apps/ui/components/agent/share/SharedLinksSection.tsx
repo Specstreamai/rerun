@@ -75,7 +75,7 @@ function ShareRow({ share, revokeDisabledReason, onRevoke }: { share: WorkspaceS
             actions={
                 <>
                     <Button size="icon-sm" variant="ghost" aria-label={t('copy')} onClick={() => copy(share.url)}>
-                        {copied ? <CheckIcon className="size-3.5 text-emerald-500" /> : <CopyIcon className="size-3.5" />}
+                        {copied ? <CheckIcon className="size-3.5 text-success" /> : <CopyIcon className="size-3.5" />}
                     </Button>
                     <TooltipDisabledReason reason={revokeDisabledReason}>
                         <ConfirmDialog

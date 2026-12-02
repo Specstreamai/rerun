@@ -10,7 +10,7 @@ const PERCENT_FORMAT = { minimumFractionDigits: 1, maximumFractionDigits: 1 } as
 // `mutedColor` is the resting color, overridden to red when the budget is exhausted.
 function UsagePercent({ percent, exhausted, className, mutedColor }: { percent: number; exhausted: boolean; className?: string; mutedColor: string }) {
     const locale = useLocale()
-    return <NumberFlow value={percent} suffix="%" format={PERCENT_FORMAT} locales={locale} className={cn('font-mono leading-none font-medium tabular-nums', className, exhausted ? 'text-red-500 dark:text-red-400' : mutedColor)} />
+    return <NumberFlow value={percent} suffix="%" format={PERCENT_FORMAT} locales={locale} className={cn('font-mono leading-none font-medium tabular-nums', className, exhausted ? 'text-destructive' : mutedColor)} />
 }
 
 type CreditsUsageBarProps = {

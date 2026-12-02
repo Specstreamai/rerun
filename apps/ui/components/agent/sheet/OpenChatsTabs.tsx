@@ -196,8 +196,8 @@ export function StateDot({ state, className }: { state: TabState; className?: st
     if (state === 'quiet') return null
     return (
         <span className={cn('relative flex size-1.5 shrink-0', className)}>
-            {state === 'live' && <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />}
-            <span className={cn('relative size-1.5 rounded-full', state === 'live' ? 'bg-emerald-400' : 'bg-amber-400')} />
+            {state === 'live' && <span className="absolute inset-0 animate-ping rounded-full bg-success/70" />}
+            <span className={cn('relative size-1.5 rounded-full', state === 'live' ? 'bg-success' : 'bg-warning')} />
         </span>
     )
 }

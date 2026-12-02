@@ -18,7 +18,7 @@ export function AgentInstallBlock({ agentId, agentName, guide, installing = fals
 
     return (
         <>
-            <ThreadDividerLine flowing={installing} icon={installing ? <Box3Icon className="size-3.5" /> : <CheckCircle2Icon className="size-3.5 text-emerald-500" />}>
+            <ThreadDividerLine flowing={installing} icon={installing ? <Box3Icon className="size-3.5" /> : <CheckCircle2Icon className="size-3.5 text-success" />}>
                 {installing ? t('started') : t('complete')}
                 <ThreadDividerDot />
                 <ThreadDividerLink onClick={() => setGuideOpen(true)}>{t('viewGuide')}</ThreadDividerLink>

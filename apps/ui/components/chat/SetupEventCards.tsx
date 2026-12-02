@@ -39,7 +39,7 @@ export function SetupCompleteCard({ agentId, summary, schedules, triggers }: { a
     return (
         <div className={cn(PANEL_CARD, 'flex flex-col gap-2 px-3 py-3')}>
             <div className="flex items-center gap-2 text-xs">
-                <CheckCircle2Icon className="size-3.5 text-emerald-500" />
+                <CheckCircle2Icon className="size-3.5 text-success" />
                 <span className="font-medium text-foreground">{agentName ? t('setUp', { name: agentName }) : t('setupComplete')}</span>
             </div>
             {summary && <p className="text-sm text-foreground/90">{summary}</p>}

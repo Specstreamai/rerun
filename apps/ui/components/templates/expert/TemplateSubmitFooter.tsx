@@ -87,14 +87,14 @@ export function TemplateSubmitFooter({
     const checklist = templateSubmitChecklist(values, t, { payoutsReady })
     const metCount = checklist.filter(requirement => requirement.met).length
     const ready = metCount === checklist.length
-    const readyTone = ready ? 'text-emerald-500' : 'text-muted-foreground'
+    const readyTone = ready ? 'text-success' : 'text-muted-foreground'
     // Submitting reads the stored row, so an unsaved edit would not be part of what we review.
     const blocker = !ready ? t('completeChecklist') : formState.isDirty ? t('saveFirst') : null
 
     return (
         <footer className="flex flex-col gap-3 border-t border-border px-5 py-4">
             {reviewNote && (
-                <div className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-500">
+                <div className="rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
                     <p className="font-medium">{t('sentBack')}</p>
                     <p className="mt-0.5 whitespace-pre-line">{reviewNote}</p>
                 </div>
@@ -127,7 +127,7 @@ export function TemplateSubmitFooter({
                             className="ms-auto flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                             aria-label={t('checklistLabel', { met: metCount, total: checklist.length })}
                         >
-                            <Gauge ratio={metCount / checklist.length} complete={ready} className={cn(readyTone, ready && 'hover:text-emerald-500')} />
+                            <Gauge ratio={metCount / checklist.length} complete={ready} className={cn(readyTone, ready && 'hover:text-success')} />
                         </button>
                     </PopoverTrigger>
                     <PopoverContent align="end" className="w-64">
@@ -143,7 +143,7 @@ export function TemplateSubmitFooter({
                             {checklist.map(requirement => (
                                 <li key={requirement.id} className={cn('flex flex-col gap-0.5 text-xs', requirement.met ? 'text-foreground' : 'text-muted-foreground')}>
                                     <span className="flex items-center gap-2">
-                                        {requirement.met ? <CircleCheckIcon className="size-3.5 text-emerald-500" /> : <CircleIcon className="size-3.5" />}
+                                        {requirement.met ? <CircleCheckIcon className="size-3.5 text-success" /> : <CircleIcon className="size-3.5" />}
                                         {requirement.label}
                                     </span>
                                     {!requirement.met && requirement.id === 'payouts' && (

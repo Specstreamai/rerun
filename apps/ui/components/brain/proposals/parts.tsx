@@ -59,7 +59,7 @@ export function AllCaughtUp() {
     const t = useTranslations('brain.proposals')
     return (
         <div className="flex flex-col items-center gap-2 py-24 text-center">
-            <span className="flex size-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+            <span className="flex size-10 items-center justify-center rounded-full bg-success/10 text-success">
                 <CheckCheckIcon className="size-5" />
             </span>
             <p className="text-sm font-medium">{t('allCaughtUp')}</p>
@@ -132,7 +132,7 @@ export function FactChanges({ proposal }: { proposal: BrainProposal }) {
                     <div className="flex flex-wrap items-center gap-2">
                         {fact.before ? (
                             <>
-                                <span className="relative rounded-full bg-red-500/[0.02] px-3 py-1.5 text-sm text-red-700 line-through decoration-red-700/50 dark:text-red-400 dark:decoration-red-400/50">
+                                <span className="relative rounded-full bg-destructive/[0.02] px-3 py-1.5 text-sm text-destructive line-through decoration-destructive/50">
                                     <BorderBeam pattern="arcs" tone="red" angle={beamAngle(`${proposal.id}:${fact.label}:before`)} className="opacity-25" />
                                     {fact.before}
                                 </span>
@@ -141,11 +141,11 @@ export function FactChanges({ proposal }: { proposal: BrainProposal }) {
                                 </span>
                             </>
                         ) : (
-                            <span className="flex size-6 items-center justify-center rounded-full bg-emerald-500/10">
-                                <PlusIcon className="size-3.5 text-emerald-600" />
+                            <span className="flex size-6 items-center justify-center rounded-full bg-success/10">
+                                <PlusIcon className="size-3.5 text-success" />
                             </span>
                         )}
-                        <span className="relative rounded-full bg-emerald-500/[0.02] px-3 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                        <span className="relative rounded-full bg-success/[0.02] px-3 py-1.5 text-sm font-medium text-success">
                             <BorderBeam pattern="arcs" tone="green" angle={beamAngle(`${proposal.id}:${fact.label}:after`)} className="opacity-25" />
                             {fact.after}
                         </span>
@@ -164,9 +164,9 @@ function NowAfter({ change }: { change: SectionChange }) {
                 <p className="mb-1.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">{t('now')}</p>
                 {change.before ? <Prose markdown={change.before} className="text-muted-foreground" /> : <p className="text-sm text-muted-foreground italic">{t('nothingYet')}</p>}
             </div>
-            <div className="relative rounded-lg bg-emerald-500/[0.02] p-3">
+            <div className="relative rounded-lg bg-success/[0.02] p-3">
                 <BorderBeam pattern="arcs" tone="green" angle={beamAngle(`${change.key}:after`)} className="opacity-25" />
-                <p className="mb-1.5 text-[10px] font-medium tracking-wide text-emerald-700 uppercase dark:text-emerald-400">{t('after')}</p>
+                <p className="mb-1.5 text-[10px] font-medium tracking-wide text-success uppercase">{t('after')}</p>
                 {change.after ? <Prose markdown={change.after} /> : <p className="text-sm text-muted-foreground italic">{t('removed')}</p>}
             </div>
         </div>

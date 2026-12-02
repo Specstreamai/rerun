@@ -24,8 +24,8 @@ type Tone = 'brand' | 'green' | 'red' | 'muted'
 
 const BRANCH_TONE: Record<Tone, string> = {
     brand: 'border-brand/70',
-    green: 'border-emerald-400/70',
-    red: 'border-red-400/70',
+    green: 'border-success/70',
+    red: 'border-destructive/70',
     muted: 'border-border',
 }
 
@@ -175,7 +175,7 @@ function Outcome({ task }: { task: SubRunTask }) {
         const result = subRunOutcome(task.preview)
         if (!result) return null
         return (
-            <p className="flex h-6 items-center gap-2.5 ps-0.5 text-xs text-emerald-600 dark:text-emerald-400">
+            <p className="flex h-6 items-center gap-2.5 ps-0.5 text-xs text-success">
                 <CheckIcon className="size-3.5 shrink-0" />
                 <span className="truncate">{result}</span>
             </p>
@@ -184,7 +184,7 @@ function Outcome({ task }: { task: SubRunTask }) {
     if (task.status === 'error' || task.status === 'stopped') {
         const stoppedLabel = task.error === SUB_RUN_STOPPED_BY_USER ? t('stopped') : t('stoppedWithRun')
         return (
-            <p className={cn('flex h-6 items-center gap-2.5 ps-0.5 text-xs', task.status === 'error' ? 'text-red-500 dark:text-red-400' : 'text-muted-foreground')}>
+            <p className={cn('flex h-6 items-center gap-2.5 ps-0.5 text-xs', task.status === 'error' ? 'text-destructive' : 'text-muted-foreground')}>
                 {task.status === 'error' ? <XIcon className="size-3.5 shrink-0" /> : <SquareIcon className="size-3 shrink-0" />}
                 <span className="truncate">{task.status === 'stopped' ? stoppedLabel : task.error || t('failed')}</span>
             </p>
@@ -239,7 +239,7 @@ function StepLine({ call, tone, last, toolDisplay }: { call: SubRunCall; tone: T
     const label = (verbKey ? t(`verbs.${verbKey}`, { summary: call.summary }) : `${display.label} ${call.summary}`).trim()
     return (
         <Branch tone={call.failed ? 'red' : tone} last={last}>
-            <div className={cn('flex h-6 min-w-0 items-center gap-2.5 text-xs', call.failed ? 'text-red-500 dark:text-red-400' : 'text-muted-foreground')}>
+            <div className={cn('flex h-6 min-w-0 items-center gap-2.5 text-xs', call.failed ? 'text-destructive' : 'text-muted-foreground')}>
                 {call.failed ? <XIcon className="size-3.5 shrink-0" /> : <StepGlyph iconProps={display.iconProps} />}
                 <span className="min-w-0 flex-1 truncate">{current ? <TextShimmer className="block truncate text-xs">{label}</TextShimmer> : label}</span>
                 {call.failed && <span className="shrink-0">{t('failed')}</span>}

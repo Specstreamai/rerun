@@ -248,7 +248,7 @@ export function DestinationTile({ tab, dot = false, onClick }: { tab: CardDestin
         <Button variant="outline" onClick={onClick} className="relative h-auto flex-col gap-1 py-2 text-[11px]">
             <Glyph className="size-4" />
             {label}
-            {dot && <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-red-500 ring-2 ring-background" />}
+            {dot && <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-destructive ring-2 ring-background" />}
         </Button>
     )
 }

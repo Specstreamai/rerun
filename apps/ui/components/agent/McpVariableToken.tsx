@@ -15,8 +15,8 @@ import { useState } from 'react'
 // takes up space would drift the highlight away from the text underneath it.
 const TOKEN_BASE = 'pointer-events-auto inline cursor-pointer rounded-[3px] -mx-0.5 px-0.5 ring-1 ring-inset transition-colors'
 // Status colours rather than the brand accent, matching the tones the popover badge uses.
-const TOKEN_SET = 'bg-emerald-400/10 text-emerald-600 ring-emerald-400/40 hover:bg-emerald-400/20 dark:text-emerald-400'
-const TOKEN_UNSET = 'bg-orange-500/10 text-orange-600 ring-orange-500/40 hover:bg-orange-500/20 dark:text-orange-400'
+const TOKEN_SET = 'bg-success/10 text-success ring-success/40 hover:bg-success/20'
+const TOKEN_UNSET = 'bg-warning/10 text-warning ring-warning/40 hover:bg-warning/20'
 
 // `text` is the placeholder exactly as written (`${KEY}` or `${file:KEY}`), so the mirror stays aligned.
 export function McpVariableToken({ name, text, vars }: { name: string; text: string; vars: AgentVariables }) {

@@ -227,7 +227,7 @@ function SlugField({ slug, check, rootDomain, onChange }: { slug: string; check:
                 {rootDomain && <span className="shrink-0 pe-3 text-sm text-muted-foreground">.{rootDomain}</span>}
                 <span className="me-3 flex size-4 shrink-0 items-center justify-center empty:hidden">
                     {check === 'checking' && <Spinner />}
-                    {check === 'available' && <CheckIcon aria-label={t('slugStates.available')} className="size-4 text-emerald-500" />}
+                    {check === 'available' && <CheckIcon aria-label={t('slugStates.available')} className="size-4 text-success" />}
                     {problem && <XIcon aria-hidden className="size-4 text-destructive" />}
                 </span>
             </div>

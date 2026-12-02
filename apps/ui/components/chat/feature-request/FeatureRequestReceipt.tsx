@@ -25,7 +25,7 @@ function OutcomeRow({ icon, iconClassName, children, action }: { icon: typeof Ci
 export function FeatureRequestSentRow({ request }: { request: SentFeatureRequest }) {
     const t = useTranslations('chat.featureRequest')
     return (
-        <OutcomeRow icon={CircleCheckIcon} iconClassName="text-emerald-500">
+        <OutcomeRow icon={CircleCheckIcon} iconClassName="text-success">
             {t.rich('sent', { title: request.title, muted: chunks => <span className="text-muted-foreground">{chunks}</span> })}
         </OutcomeRow>
     )

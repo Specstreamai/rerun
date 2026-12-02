@@ -262,7 +262,7 @@ function RunwayBar({ workspace }: { workspace: ConsoleWorkspace }) {
     const percent = workspace.creditMicros <= 0 || days === null ? 0 : Math.min((days / FULL_RUNWAY_DAYS) * 100, 100)
     return (
         <span aria-hidden className="block h-1 overflow-hidden rounded-full bg-muted">
-            <span className={cn('block h-full rounded-full', days !== null && days < LOW_RUNWAY_DAYS ? 'bg-amber-500' : 'bg-foreground')} style={{ width: `${percent}%` }} />
+            <span className={cn('block h-full rounded-full', days !== null && days < LOW_RUNWAY_DAYS ? 'bg-warning' : 'bg-foreground')} style={{ width: `${percent}%` }} />
         </span>
     )
 }
@@ -303,7 +303,7 @@ function MovementLine({ movement }: { movement: CreditMovement }) {
                 {t(`kinds.${movement.kind}`, { workspace: movement.workspaceName ?? t('deletedWorkspace') })}
                 {details && <span className="ms-2 text-xs text-muted-foreground">{details}</span>}
             </span>
-            <span dir="ltr" className={cn('shrink-0 tabular-nums', movement.reversed ? 'text-muted-foreground line-through' : gained && 'text-emerald-600 dark:text-emerald-400')}>
+            <span dir="ltr" className={cn('shrink-0 tabular-nums', movement.reversed ? 'text-muted-foreground line-through' : gained && 'text-success')}>
                 {gained ? '+' : '−'}
                 {formatCredits(Math.abs(movement.micros), locale)}
             </span>

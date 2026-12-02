@@ -56,7 +56,7 @@ import { useCallback, useEffect, useState, type ComponentProps, type ReactNode }
 import { toast } from 'sonner'
 
 const BRAND_STRIPES = 'color-mix(in oklab, var(--color-brand) 6%, transparent)'
-const ORANGE_STRIPES = 'color-mix(in oklab, var(--color-orange-500) 6%, transparent)'
+const ORANGE_STRIPES = 'color-mix(in oklab, var(--warning) 6%, transparent)'
 
 type ConnectionsPage = { kind: 'list' } | { kind: 'add'; provider: AddableProvider } | { kind: 'detail'; connectionId: string; reconnect?: boolean }
 
@@ -298,7 +298,7 @@ function DefaultRow({ connections, current, credit, onPick, onFix, readOnlyReaso
         <div className="relative overflow-hidden rounded-md">
             <Stripes fade="right" color={broken ? ORANGE_STRIPES : BRAND_STRIPES} />
             <PanelRow
-                className={cn('relative', broken && 'border-orange-500/30 bg-orange-500/5')}
+                className={cn('relative', broken && 'border-warning/30 bg-warning/5')}
                 leading={<SourceAvatar provider={source?.provider ?? 'rerun'} />}
                 title={modelName(current.connectionId, current.model, brandName)}
                 description={description}

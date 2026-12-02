@@ -32,7 +32,7 @@ function Delta({ now, before }: { now: number; before: number }) {
     const up = change > 0
     const Arrow = up ? ArrowUpIcon : ArrowDownIcon
     return (
-        <span className={cn('inline-flex items-center gap-0.5 tabular-nums', up ? 'text-amber-600 dark:text-amber-400' : 'text-green-600 dark:text-green-400')}>
+        <span className={cn('inline-flex items-center gap-0.5 tabular-nums', up ? 'text-warning' : 'text-success')}>
             <Arrow className="size-3" />
             {t.rich('vsPrevious', { percent: Math.round(Math.abs(change * 100)), muted: chunks => <span className="ms-1 text-muted-foreground">{chunks}</span> })}
         </span>
@@ -100,7 +100,7 @@ export function CoverageNote({ totals }: { totals: Totals }) {
     const t = useTranslations('usage.coverage')
     if (totals.unpriced === 0 && totals.unattributed === 0) return null
     return (
-        <p className="flex items-start gap-2 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+        <p className="flex items-start gap-2 rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
             <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
             <span>
                 {totals.unpriced > 0 && t('unpriced', { count: totals.unpriced })} {totals.unattributed > 0 && t('unattributed', { count: totals.unattributed })}
@@ -179,7 +179,7 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                         )
                         const model = labels.model(row.modelKey, row.provider)
                         return (
-                            <li key={row.id} className={cn('px-3 py-2 text-sm', row.running && 'bg-green-500/5')}>
+                            <li key={row.id} className={cn('px-3 py-2 text-sm', row.running && 'bg-success/5')}>
                                 <div className={cn('hidden items-center gap-3 md:grid', GRID)}>
                                     <span className="text-xs text-muted-foreground tabular-nums">{when(row)}</span>
                                     <span className="flex min-w-0 items-center gap-2">

@@ -75,7 +75,7 @@ export function McpVarTextarea({ label, helperText, warning, value, onChange, pl
                     )}
                 </TextareaMirror>
             </div>
-            {warning && <p className="text-xs text-orange-600 dark:text-orange-400">{warning}</p>}
+            {warning && <p className="text-xs text-warning">{warning}</p>}
         </Field>
     )
 }

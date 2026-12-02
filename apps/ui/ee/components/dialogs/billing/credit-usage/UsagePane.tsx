@@ -195,7 +195,7 @@ export function UsagePane({ credit, onBack, backLabel }: { credit: CreditUsageSt
                 </div>
                 <div className="flex flex-col gap-3">
                     <UsageChart usage={usage} balance={balance} trial={trial} mode={mode} />
-                    {pace && <p className="text-xs text-orange-500 dark:text-orange-400">{pace}</p>}
+                    {pace && <p className="text-xs text-warning">{pace}</p>}
                 </div>
 
                 {usage.bySource.length === 0 ? (

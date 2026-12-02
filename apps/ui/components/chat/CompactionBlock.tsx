@@ -46,9 +46,9 @@ export function CompactionBlock({ data }: { data: CompactionData }) {
                 <div className="flex-1 min-w-0">
                     <span className="block truncate font-medium">{label}</span>
                 </div>
-                {data.status === 'running' && <Spinner className="size-3.5 shrink-0 text-amber-400" />}
-                {data.status === 'done' && <CheckCircle2Icon className="size-3.5 shrink-0 text-emerald-400" />}
-                {data.status === 'error' && <XCircleIcon className="size-3.5 shrink-0 text-red-400" />}
+                {data.status === 'running' && <Spinner className="size-3.5 shrink-0 text-warning" />}
+                {data.status === 'done' && <CheckCircle2Icon className="size-3.5 shrink-0 text-success" />}
+                {data.status === 'error' && <XCircleIcon className="size-3.5 shrink-0 text-destructive" />}
                 {hasContent && <ChevronRightIcon className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90 rtl:group-data-[state=open]:-rotate-90" />}
             </CollapsibleTrigger>
 

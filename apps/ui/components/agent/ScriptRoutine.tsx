@@ -43,9 +43,9 @@ const failed = (run: RunEnd) => run.status === 'error' || run.status === 'cancel
 const timedOut = (run: RunEnd) => run.exitCode === SCRIPT_TIMEOUT_EXIT_CODE
 
 export function RunStatusIcon({ run }: { run: RunEnd }) {
-    if (timedOut(run)) return <TimerIcon className="size-3.5 shrink-0 text-orange-500" />
+    if (timedOut(run)) return <TimerIcon className="size-3.5 shrink-0 text-warning" />
     if (failed(run)) return <XCircleIcon className="size-3.5 shrink-0 text-destructive" />
-    return <CircleCheckIcon className="size-3.5 shrink-0 text-emerald-500" />
+    return <CircleCheckIcon className="size-3.5 shrink-0 text-success" />
 }
 
 export function ScriptGlyph() {
