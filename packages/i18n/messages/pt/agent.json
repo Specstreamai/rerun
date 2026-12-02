@@ -44,6 +44,7 @@
         "startedBy": "Iniciado por {name}",
         "moreFor": "Mais opções de {title}",
         "loadOlderFailed": "Não foi possível carregar os tópicos mais antigos. Tentar novamente",
+        "fromSlack": "Iniciado no Slack",
         "archive": "Arquivar",
         "stopAndArchive": "Parar e arquivar",
         "archiveFor": "Arquivar {title}",

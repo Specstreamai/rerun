@@ -50,7 +50,7 @@ describe('POST /api/webhooks/slack/[connectionId]', () => {
         expect(res.status).toBe(200)
         expect(claimDelivery).toHaveBeenCalledWith(expect.anything(), 'slack:Ev1', 'slack')
         expect(handleSlackEvent).not.toHaveBeenCalled()
-        await vi.mocked(after).mock.calls[0][0]()
+        await (vi.mocked(after).mock.calls[0][0] as () => Promise<void>)()
         expect(handleSlackEvent).toHaveBeenCalledTimes(1)
         expect(markDeliveryProcessed).toHaveBeenCalledWith(expect.anything(), 'slack:Ev1')
     })
@@ -64,7 +64,7 @@ describe('POST /api/webhooks/slack/[connectionId]', () => {
     it('lets a failed event be handled again', async () => {
         vi.mocked(handleSlackEvent).mockRejectedValueOnce(new Error('engine down'))
         await POST(request(event), params())
-        await vi.mocked(after).mock.calls[0][0]()
+        await (vi.mocked(after).mock.calls[0][0] as () => Promise<void>)()
         expect(releaseDelivery).toHaveBeenCalledWith(expect.anything(), 'slack:Ev1')
     })
 

@@ -44,6 +44,7 @@
         "startedBy": "Lancé par {name}",
         "moreFor": "Plus d’actions pour {title}",
         "loadOlderFailed": "Impossible de charger les fils plus anciens. Réessayer",
+        "fromSlack": "Lancé dans Slack",
         "archive": "Archiver",
         "stopAndArchive": "Arrêter et archiver",
         "archiveFor": "Archiver {title}",

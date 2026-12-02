@@ -42,9 +42,11 @@ export type SessionHistoryEntry = {
     firstMessage: string | null
     // Absent on an entry drawn before archiving existed, which reads as a thread in use.
     archivedAt?: string | null
+    // A conversation started from Slack, which answers there too.
+    fromSlack?: boolean
 }
 
-const HISTORY_COLUMNS = ['id', 'title', 'status', 'updated_at', 'created_at', 'engine_session_id', 'origin_agent_id', 'source', 'automation_name', 'outcome', 'kind', 'first_message', 'archived_at'] as const
+const HISTORY_COLUMNS = ['id', 'title', 'status', 'updated_at', 'created_at', 'engine_session_id', 'origin_agent_id', 'source', 'automation_name', 'outcome', 'kind', 'first_message', 'archived_at', 'channel'] as const
 
 export const NOT_ARCHIVED = { archived_at: { isNull: true } } as const
 
@@ -123,6 +125,7 @@ export async function listAgentSessions(agentId: string, actor?: Actor, filter: 
             createdAt: s.createdAt,
             firstMessage: null,
             archivedAt: null,
+            fromSlack: false,
         })),
     ]
 
@@ -137,7 +140,7 @@ export async function listAgentSessions(agentId: string, actor?: Actor, filter: 
     }
 }
 
-type HistoryRow = { id: string; engine_session_id: string; title: string; status: SessionStatus; updated_at: string; source: SessionSource | null; origin_agent_id: string | null; automation_name: string | null; outcome: SessionOutcome | null; kind: SessionKind; created_at: string; first_message: string | null; archived_at: string | null }
+type HistoryRow = { id: string; engine_session_id: string; title: string; status: SessionStatus; updated_at: string; source: SessionSource | null; origin_agent_id: string | null; automation_name: string | null; outcome: SessionOutcome | null; kind: SessionKind; created_at: string; first_message: string | null; archived_at: string | null; channel: string | null }
 
 function historyEntryOf(r: HistoryRow, agentId: string, namesById: Map<string, string>): SessionHistoryEntry {
     return {
@@ -156,6 +159,7 @@ function historyEntryOf(r: HistoryRow, agentId: string, namesById: Map<string, s
         createdAt: r.created_at,
         firstMessage: r.first_message,
         archivedAt: r.archived_at,
+        fromSlack: !!r.channel?.startsWith('slack:'),
     }
 }
 

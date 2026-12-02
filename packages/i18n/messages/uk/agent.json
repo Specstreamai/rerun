@@ -44,6 +44,7 @@
         "startedBy": "Ініціатор: {name}",
         "moreFor": "Більше для {title}",
         "loadOlderFailed": "Не вдалося завантажити старіші гілки. Спробуйте ще раз",
+        "fromSlack": "Розпочато в Slack",
         "archive": "Архівувати",
         "stopAndArchive": "Зупинити й архівувати",
         "archiveFor": "Архівувати {title}",

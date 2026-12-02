@@ -44,6 +44,7 @@
         "startedBy": "Gestart door {name}",
         "moreFor": "Meer voor {title}",
         "loadOlderFailed": "Oudere threads laden mislukt. Probeer het opnieuw",
+        "fromSlack": "Gestart in Slack",
         "archive": "Archiveren",
         "stopAndArchive": "Stoppen en archiveren",
         "archiveFor": "{title} archiveren",

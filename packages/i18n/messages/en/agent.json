@@ -157,6 +157,7 @@
         "startedBy": "Started by {name}",
         "moreFor": "More for {title}",
         "loadOlderFailed": "Couldn't load older threads. Try again",
+        "fromSlack": "Started in Slack",
         "archive": "Archive",
         "stopAndArchive": "Stop and archive",
         "archiveFor": "Archive {title}",

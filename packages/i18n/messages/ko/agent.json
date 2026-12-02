@@ -44,6 +44,7 @@
         "startedBy": "시작한 사람: {name}",
         "moreFor": "{title} 더 보기",
         "loadOlderFailed": "이전 스레드를 불러올 수 없어요. 다시 시도하세요",
+        "fromSlack": "Slack에서 시작됨",
         "archive": "보관",
         "stopAndArchive": "중지하고 보관",
         "archiveFor": "{title} 보관",

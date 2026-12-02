@@ -44,6 +44,7 @@
         "startedBy": "Gestartet von {name}",
         "moreFor": "Mehr zu {title}",
         "loadOlderFailed": "Ältere Threads konnten nicht geladen werden. Erneut versuchen",
+        "fromSlack": "In Slack gestartet",
         "archive": "Archivieren",
         "stopAndArchive": "Stoppen und archivieren",
         "archiveFor": "{title} archivieren",

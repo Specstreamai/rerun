@@ -44,6 +44,7 @@
         "startedBy": "بدأها {name}",
         "moreFor": "المزيد لـ {title}",
         "loadOlderFailed": "تعذّر تحميل المحادثات الأقدم. حاول مجددًا",
+        "fromSlack": "بدأت في Slack",
         "archive": "أرشفة",
         "stopAndArchive": "إيقاف وأرشفة",
         "archiveFor": "أرشفة {title}",

@@ -44,6 +44,7 @@
         "startedBy": "由 {name} 发起",
         "moreFor": "{title} 的更多操作",
         "loadOlderFailed": "无法加载更早的对话，请重试",
+        "fromSlack": "从 Slack 发起",
         "archive": "归档",
         "stopAndArchive": "停止并归档",
         "archiveFor": "归档 {title}",

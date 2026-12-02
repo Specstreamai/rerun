@@ -44,6 +44,7 @@
         "startedBy": "הותחל על ידי {name}",
         "moreFor": "עוד עבור {title}",
         "loadOlderFailed": "לא הצלחנו לטעון שרשורים ישנים יותר. כדאי לנסות שוב",
+        "fromSlack": "הותחל ב-Slack",
         "archive": "לארכב",
         "stopAndArchive": "לעצור ולארכב",
         "archiveFor": "לארכב את {title}",

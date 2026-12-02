@@ -44,6 +44,7 @@
         "startedBy": "Başlatan: {name}",
         "moreFor": "Diğer işlemler: {title}",
         "loadOlderFailed": "Eski konular yüklenemedi. Tekrar dene",
+        "fromSlack": "Slack'te başlatıldı",
         "archive": "Arşivle",
         "stopAndArchive": "Durdur ve arşivle",
         "archiveFor": "Arşivle: {title}",
