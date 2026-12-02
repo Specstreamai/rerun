@@ -27,6 +27,9 @@ import {
     type ConnectOutcome,
 } from '@/app/api/_services/apps.service'
 import { appInfo } from '@/lib/apps/catalog'
+import { isLinkupSlug } from '@/lib/apps/registry'
+import { refreshTokenIn } from '@/lib/apps/slack/token-input'
+import { addCoworkerToSlack, connectSlackWorkspace, getSlackWorkspace, removeCoworkerFromSlack, type AddToSlackOutcome, type SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
 import { APP_SLUGS, type AppSlug } from '@/lib/apps/types'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
@@ -59,6 +62,8 @@ async function runAsAdmin<T>(slug: AppSlug, fallback: ErrorCode, body: () => Pro
 }
 
 const appSlug = z.enum(APP_SLUGS)
+// The sign-in, its codes and the wake-up events are Linkup's: a Slack coworker has none of them.
+const linkupAppSlug = appSlug.refine(isLinkupSlug)
 const id = z.string().uuid()
 // A coworker by its row, or the Chief of Staff by its address.
 const agentRef = z.union([z.literal(FOREMAN_AGENT_ID), id])
@@ -102,16 +107,16 @@ export async function connectWhatsappAction(input: z.input<typeof whatsappConnec
 }
 
 export async function submitAppCheckpointAction(slug: AppSlug, connectionId: string, code?: string): Promise<Result<ConnectOutcome>> {
-    return runAsAdmin(slug, 'verifyCodeFailed', () => submitAppCheckpoint(slug, id.parse(connectionId), z.string().trim().max(20).optional().parse(code)))
+    return runAsAdmin(slug, 'verifyCodeFailed', () => submitAppCheckpoint(linkupAppSlug.parse(slug), id.parse(connectionId), z.string().trim().max(20).optional().parse(code)))
 }
 
 export async function resendAppCodeAction(slug: AppSlug, connectionId: string): Promise<Result<LinkupLinkCode | null>> {
-    return runAsAdmin(slug, 'sendNewCodeFailed', () => resendAppCode(slug, id.parse(connectionId)))
+    return runAsAdmin(slug, 'sendNewCodeFailed', () => resendAppCode(linkupAppSlug.parse(slug), id.parse(connectionId)))
 }
 
 export async function cancelAppConnectAction(slug: AppSlug, connectionId: string): Promise<Result<null>> {
     return runAsAdmin(slug, 'cancelFailed', async () => {
-        await cancelAppConnect(slug, id.parse(connectionId))
+        await cancelAppConnect(linkupAppSlug.parse(slug), id.parse(connectionId))
         return null
     })
 }
@@ -144,7 +149,33 @@ export async function detachAgentFromConnectionAction(slug: AppSlug, agentId: st
 
 export async function setAgentWakeEventsAction(slug: AppSlug, agentId: string, connectionId: string, events: string[]): Promise<Result<null>> {
     return run(slug, 'saveEventsFailed', async () => {
-        await setAgentWakeEvents(slug, agentRef.parse(agentId), id.parse(connectionId), z.array(z.string()).max(10).parse(events))
+        await setAgentWakeEvents(linkupAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId), z.array(z.string()).max(10).parse(events))
+        return null
+    })
+}
+
+// --- Slack Pro ---
+
+export async function getSlackWorkspaceAction(): Promise<Result<SlackWorkspaceView>> {
+    return run('slack', 'loadAppsFailed', getSlackWorkspace)
+}
+
+// The admin pastes what api.slack.com/apps shows: both tokens, or the refresh token alone.
+export async function connectSlackWorkspaceAction(pasted: string): Promise<Result<{ teamId: string }>> {
+    return runAsAdmin('slack', 'connectionFailedRetry', async () => {
+        const refreshToken = refreshTokenIn(z.string().max(2000).parse(pasted))
+        if (!refreshToken) throw new AppActionError('refused', 'slackTokenRefused')
+        return connectSlackWorkspace(refreshToken)
+    })
+}
+
+export async function addCoworkerToSlackAction(agentId: string): Promise<Result<AddToSlackOutcome>> {
+    return runAsAdmin('slack', 'connectionFailedRetry', () => addCoworkerToSlack(id.parse(agentId)))
+}
+
+export async function removeCoworkerFromSlackAction(connectionId: string): Promise<Result<null>> {
+    return runAsAdmin('slack', 'disconnectAccountFailed', async () => {
+        await removeCoworkerFromSlack(id.parse(connectionId))
         return null
     })
 }

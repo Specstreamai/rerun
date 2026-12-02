@@ -338,6 +338,10 @@ export interface AnalyticsEventMap {
     // A lifetime workspace sent to Checkout for its first slot.
     app_slot_checkout: { app: string; trial: boolean }
     app_trial_started: { app: string }
+    // Slack Pro: the configuration token of the workspace's Slack saved, and a coworker's app created
+    // there (`allowance` as for app_connected, before anyone allowed it).
+    app_slack_token_saved: { replaced: boolean }
+    app_slack_coworker_added: { allowance: string }
     app_trial_converted: { app: string; outcome: 'charged' | 'declined' | 'nothing_to_charge' }
     // An account that just went past its recommended pace for an action: how often, and on what.
     app_quota_hit: { app: string; action: string }

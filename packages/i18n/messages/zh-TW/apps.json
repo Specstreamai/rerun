@@ -69,7 +69,8 @@
     "presentation": {
         "pitch": {
             "linkedin": "您的同事會透過您的 LinkedIn 帳號開發潛在客戶，替您撰寫訊息、建立聯繫並持續跟進。",
-            "whatsapp": "您的同事會透過您的 WhatsApp 號碼回覆，替您閱讀對話、回覆並持續跟進。"
+            "whatsapp": "您的同事會透過您的 WhatsApp 號碼回覆，替您閱讀對話、回覆並持續跟進。",
+            "slack": "您的同事會以自己的名字加入您的 Slack。任何人都能提及它們，或傳私訊給它們。"
         },
         "capabilities": {
             "linkedinMessages": {
@@ -95,6 +96,18 @@
             "whatsappCareful": {
                 "title": "謹慎使用您的號碼",
                 "text": "遵守 WhatsApp 的每日限制，絕不傳訊息給陌生人。"
+            },
+            "slackProfile": {
+                "title": "專屬個人檔案",
+                "text": "每位同事都是您 Slack 中的一個應用程式，有自己的名字和頭像。"
+            },
+            "slackThreads": {
+                "title": "在討論串中回覆",
+                "text": "提及或私訊即可啟動同事，回覆會出現在同一個討論串中。"
+            },
+            "slackApprovals": {
+                "title": "以按鈕提問",
+                "text": "核准和問題會以按鈕形式回傳，對話也會保留在 {brand} 中。"
             }
         }
     },

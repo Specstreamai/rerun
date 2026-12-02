@@ -6,11 +6,11 @@ export type AppStatus = 'active' | 'frozen' | 'uninstalled'
 
 export type AppConnectionStatus = 'connecting' | 'connected' | 'needs_reconnect' | 'paused' | 'deleted'
 
-export const APP_SLUGS = ['linkedin', 'whatsapp'] as const
+export const APP_SLUGS = ['linkedin', 'whatsapp', 'slack'] as const
 
 export type AppSlug = (typeof APP_SLUGS)[number]
 
-export const APP_ADDON_KEYS: Record<AppSlug, AddonKey> = { linkedin: 'linkedin_slot', whatsapp: 'whatsapp_slot' }
+export const APP_ADDON_KEYS: Record<AppSlug, AddonKey> = { linkedin: 'linkedin_slot', whatsapp: 'whatsapp_slot', slack: 'slack_slot' }
 
 export function isAppSlug(value: string | null | undefined): value is AppSlug {
     return !!value && (APP_SLUGS as readonly string[]).includes(value)
@@ -20,6 +20,9 @@ export function isAppSlug(value: string | null | undefined): value is AppSlug {
 // `slots_session` is the session to settle without waiting for the webhook.
 export const PAID_APP_PARAM = 'app'
 export const SLOTS_CHECKOUT_PARAM = 'slots_session'
+// Back from Slack's allow page: how it went, and for which coworker.
+export const SLACK_RESULT_PARAM = 'slack_result'
+export const SLACK_COWORKER_PARAM = 'slack_coworker'
 
 // Every connection still bound to the workspace takes a slot, the ones waiting for a reconnect or
 // paused included: the slot is what they come back into.

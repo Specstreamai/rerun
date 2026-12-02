@@ -69,7 +69,8 @@
     "presentation": {
         "pitch": {
             "linkedin": "您的同事通过您的 LinkedIn 账号开发客户。它们替您撰写消息、建立联系并跟进。",
-            "whatsapp": "您的同事通过您的 WhatsApp 号码回复消息。它们替您阅读对话、回复并跟进。"
+            "whatsapp": "您的同事通过您的 WhatsApp 号码回复消息。它们替您阅读对话、回复并跟进。",
+            "slack": "您的同事以自己的名字加入您的 Slack。任何人都可以提及它们，或给它们发私信。"
         },
         "capabilities": {
             "linkedinMessages": {
@@ -95,6 +96,18 @@
             "whatsappCareful": {
                 "title": "谨慎使用您的号码",
                 "text": "遵守 WhatsApp 的每日限额，从不给陌生人发消息。"
+            },
+            "slackProfile": {
+                "title": "专属个人资料",
+                "text": "每个同事都是您 Slack 中的一个应用，有自己的名字和头像。"
+            },
+            "slackThreads": {
+                "title": "在话题中回复",
+                "text": "提及或私信即可启动同事，回复会出现在同一话题中。"
+            },
+            "slackApprovals": {
+                "title": "问题以按钮呈现",
+                "text": "审批和问题以按钮形式返回，对话也会保留在 {brand} 中。"
             }
         }
     },

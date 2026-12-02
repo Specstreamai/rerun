@@ -10,6 +10,9 @@ import { WHATSAPP_WEBHOOK_EVENTS, whatsappProfile, whatsappSessionClosed, whatsa
 import * as whatsappEvents from './whatsapp/events'
 import * as whatsappQuotas from './whatsapp/quotas'
 import { WHATSAPP_SCOPES, WHATSAPP_TOOLS } from './whatsapp/tools'
+import { deleteSlackApp } from './slack/connections'
+import * as slackQuotas from './slack/quotas'
+import { SLACK_SCOPES, SLACK_TOOLS } from './slack/tools'
 import type { AttachmentSummary } from './attachments'
 import type { AttachmentRef } from './linkup/client'
 import type { EnvelopeKind, LinkupEnvelope, WakeAccount } from './linkup/envelope'
@@ -32,6 +35,9 @@ type PaidApp = AppInfo & {
     // Ends what the provider keeps for an account whose row is gone. The caller decides whether a
     // failure stops it.
     deleteProviderAccount: (accountId: string) => Promise<void>
+    // While the workspace is frozen: Linkup bills every day an account stays, so it is deleted and
+    // reconnected after the restore; a coworker's Slack app costs nothing and is only paused.
+    keepsAccountWhileFrozen: boolean
 }
 
 // An app reached through Linkup: it signs in with the person's own credentials, Linkup posts its
@@ -54,7 +60,11 @@ export type LinkupApp = PaidApp & {
     sessionClosed?(err: LinkupError): boolean
 }
 
-export type AppDefinition = LinkupApp
+// A coworker of its own in the customer's Slack: one Slack app per coworker, created with the
+// workspace's configuration token, woken by a DM or a mention (lib/apps/slack).
+export type SlackApp = PaidApp & { provider: 'slack' }
+
+export type AppDefinition = LinkupApp | SlackApp
 
 const APPS: Record<AppSlug, AppDefinition> = {
     linkedin: {
@@ -75,6 +85,7 @@ const APPS: Record<AppSlug, AppDefinition> = {
         profile: linkedinProfile,
         signInRefusal: linkedinSignInRefusal,
         deleteProviderAccount: deleteAccount,
+        keepsAccountWhileFrozen: false,
         readWithoutAccount: 'Public LinkedIn profiles, posts and company pages need no account: read them with paid_data.',
     },
     whatsapp: {
@@ -96,6 +107,19 @@ const APPS: Record<AppSlug, AppDefinition> = {
         signInRefusal: whatsappSignInRefusal,
         sessionClosed: whatsappSessionClosed,
         deleteProviderAccount: deleteAccount,
+        keepsAccountWhileFrozen: false,
+    },
+    slack: {
+        ...APP_INFO.slack,
+        provider: 'slack',
+        addonKey: APP_ADDON_KEYS.slack,
+        tools: SLACK_TOOLS,
+        scopes: SLACK_SCOPES,
+        quotaClaim: slackQuotas.quotaClaim,
+        quotaNotice: slackQuotas.quotaNotice,
+        quotaPace: slackQuotas.quotaPace,
+        deleteProviderAccount: deleteSlackApp,
+        keepsAccountWhileFrozen: true,
     },
 }
 
@@ -110,8 +134,12 @@ export function linkupApp(slug: AppSlug): LinkupApp {
     return app
 }
 
+export function isLinkupSlug(slug: AppSlug): boolean {
+    return APPS[slug].provider === 'linkup'
+}
+
 export function linkupSlugs(): AppSlug[] {
-    return APP_SLUGS.filter(slug => APPS[slug].provider === 'linkup')
+    return APP_SLUGS.filter(isLinkupSlug)
 }
 
 export function linkupPlatforms(): string[] {

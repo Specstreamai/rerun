@@ -35,7 +35,7 @@ export type AppPresentation = {
 
 type AppsTranslator = ReturnType<typeof useTranslations<'apps'>>
 
-export type AppCapability = 'linkedinMessages' | 'linkedinSearch' | 'linkedinReplies' | 'whatsappReplies' | 'whatsappMessages' | 'whatsappCareful'
+export type AppCapability = 'linkedinMessages' | 'linkedinSearch' | 'linkedinReplies' | 'whatsappReplies' | 'whatsappMessages' | 'whatsappCareful' | 'slackProfile' | 'slackThreads' | 'slackApprovals'
 
 function slotPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, 'slotPriceCents' | 'interval'>): string {
     return t(overview.interval === 'yearly' ? 'slotPrice.yearly' : 'slotPrice.monthly', { price: formatAmount(overview.slotPriceCents, 'usd') })

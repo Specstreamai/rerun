@@ -69,7 +69,8 @@
     "presentation": {
         "pitch": {
             "linkedin": "Je coworkers prospecteren vanuit je LinkedIn-account. Ze schrijven, connecten en volgen op voor je.",
-            "whatsapp": "Je coworkers antwoorden vanaf je WhatsApp-nummer. Ze lezen het gesprek, reageren en volgen op voor je."
+            "whatsapp": "Je coworkers antwoorden vanaf je WhatsApp-nummer. Ze lezen het gesprek, reageren en volgen op voor je.",
+            "slack": "Je coworkers komen in je Slack onder hun eigen naam. Iedereen kan ze noemen of een DM sturen."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -95,6 +96,18 @@
             "whatsappCareful": {
                 "title": "Zorgvuldig met je nummer",
                 "text": "Blijft binnen de daglimieten van WhatsApp en schrijft nooit naar onbekenden."
+            },
+            "slackProfile": {
+                "title": "Een eigen profiel",
+                "text": "Elke coworker is een app in je Slack, met een eigen naam en gezicht."
+            },
+            "slackThreads": {
+                "title": "Antwoorden in de thread",
+                "text": "Een vermelding of een DM zet de coworker aan het werk, het antwoord komt in dezelfde thread."
+            },
+            "slackApprovals": {
+                "title": "Vragen als knoppen",
+                "text": "Goedkeuringen en vragen komen terug als knoppen, het gesprek staat ook in {brand}."
             }
         }
     },

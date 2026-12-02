@@ -87,7 +87,8 @@
     "presentation": {
         "pitch": {
             "linkedin": "Your coworkers prospect from your LinkedIn account. They write, connect and follow up for you.",
-            "whatsapp": "Your coworkers answer from your WhatsApp number. They read the conversation, reply and follow up for you."
+            "whatsapp": "Your coworkers answer from your WhatsApp number. They read the conversation, reply and follow up for you.",
+            "slack": "Your coworkers join your Slack under their own name. Anyone can mention them or send them a DM."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -113,6 +114,18 @@
             "whatsappCareful": {
                 "title": "Careful with your number",
                 "text": "Stays inside WhatsApp’s daily limits and never writes to strangers."
+            },
+            "slackProfile": {
+                "title": "Their own profile",
+                "text": "Each coworker is an app of your Slack, with its name and its face."
+            },
+            "slackThreads": {
+                "title": "Answers in the thread",
+                "text": "A mention or a DM starts the coworker, the answer lands in the same thread."
+            },
+            "slackApprovals": {
+                "title": "Questions as buttons",
+                "text": "Approvals and questions come back as buttons, the conversation is also in {brand}."
             }
         }
     },

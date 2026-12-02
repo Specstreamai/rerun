@@ -16,6 +16,8 @@ type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update'
 
 type LiveConnection = { id: string; provider_account_id: string | null; status: string; pause_reason: string | null }
 
+const WORKSPACE_PAUSED = 'workspace_paused'
+
 // Deletes the provider accounts behind `connections`, one by one so a failure leaves the others
 // done. What failed stays for the daily reconciliation, which deletes any account whose row no
 // longer says connected.
@@ -45,18 +47,21 @@ async function setConnectionStatus(supabase: Client, ids: string[], update: Conn
     if (error) throw new Error(error.message)
 }
 
-// A frozen account is deleted at the provider, not merely paused: Linkup bills every day an account
-// stays connected, and a workspace that does not pay must not cost anything. Its coworker bindings
-// stay, so a reconnect after the restore puts everything back where it was.
+// A frozen Linkup account is deleted at the provider, not merely paused: Linkup bills every day an
+// account stays connected, and a workspace that does not pay must not cost anything. Its coworker
+// bindings stay, so a reconnect after the restore puts everything back where it was. An app that
+// costs nothing while it waits (a coworker's Slack app) is only paused, and comes back on its own.
 // An account already paused for want of a paid slot stays paused: turning it into one waiting for a
 // reconnect would let a new sign-in bring it back without the slot being paid.
 async function freeze(supabase: Client, workspaceId: number, slug: AppSlug): Promise<void> {
-    const connections = (await liveConnections(supabase, workspaceId, slug)).filter(connection => connection.provider_account_id)
-    await deleteProviderAccounts(slug, connections)
+    const keeps = appDefinition(slug).keepsAccountWhileFrozen
+    const live = await liveConnections(supabase, workspaceId, slug)
+    const connections = keeps ? live : live.filter(connection => connection.provider_account_id)
+    if (!keeps) await deleteProviderAccounts(slug, connections)
     await setConnectionStatus(
         supabase,
         connections.filter(connection => !(connection.status === 'paused' && (SLOT_PAUSE_REASONS as readonly string[]).includes(connection.pause_reason ?? ''))).map(connection => connection.id),
-        { status: 'needs_reconnect', paused_until: null, pause_reason: 'workspace_paused' },
+        keeps ? { status: 'paused', paused_until: null, pause_reason: WORKSPACE_PAUSED } : { status: 'needs_reconnect', paused_until: null, pause_reason: WORKSPACE_PAUSED },
     )
 }
 
@@ -64,6 +69,11 @@ async function resume(supabase: Client, workspaceId: number, slug: AppSlug): Pro
     const connections = await liveConnections(supabase, workspaceId, slug)
     if (connections.length === 0) return
     const app = appDefinition(slug)
+    if (app.keepsAccountWhileFrozen) {
+        const paused = connections.filter(connection => connection.status === 'paused' && connection.pause_reason === WORKSPACE_PAUSED)
+        await setConnectionStatus(supabase, paused.map(connection => connection.id), { status: 'connected', paused_until: null, pause_reason: null })
+        return
+    }
     await notifyWorkspace(supabase, workspaceId, {
         appName: app.name,
         message: `Your workspace is back. Reconnect your ${app.providerLabel} account from Settings → Apps so your coworkers can use it again.`,

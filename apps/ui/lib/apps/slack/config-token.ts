@@ -60,18 +60,22 @@ async function swap(supabase: Client, workspaceId: number, expected: string, nex
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
+// The daily task rotates whatever is left, so a Slack nobody adds a coworker to for weeks keeps a
+// refresh token Slack has seen within the day.
+export const ALWAYS_ROTATE_MS = Number.POSITIVE_INFINITY
+
 /**
  * A configuration token good for at least half an hour. Two callers that find it about to expire do
  * not both rotate it: the first takes a lease on the row, the other waits for the new pair, since a
  * refresh token used twice would lose one of the two pairs Slack hands back.
  */
-export async function freshConfigToken(supabase: Client, workspaceId: number, now: () => number = Date.now): Promise<string> {
+export async function freshConfigToken(supabase: Client, workspaceId: number, now: () => number = Date.now, rotateBelowMs = ROTATE_BEFORE_MS): Promise<string> {
     const deadline = now() + ROTATION_LEASE_MS + 5_000
     for (;;) {
         const sealed = await readSealed(supabase, workspaceId)
         if (!sealed) throw new SlackConfigTokenMissing('none')
         const pair = open(sealed)
-        if (pair.expiresAt - now() > ROTATE_BEFORE_MS) return pair.token
+        if (pair.expiresAt - now() > rotateBelowMs) return pair.token
 
         const leased = pair.rotatingUntil !== undefined && pair.rotatingUntil > now()
         if (leased) {

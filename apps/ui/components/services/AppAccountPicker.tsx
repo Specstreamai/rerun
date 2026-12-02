@@ -33,6 +33,7 @@ const WAKE_ROWS: Record<AppSlug, { event: LinkedinWakeEvent | WhatsappWakeEvent;
         { event: 'invitation_received', icon: UserPlus, timing: 'everyFewHours' },
     ],
     whatsapp: [{ event: 'message_received', icon: MessageSquareIcon, timing: 'rightAway' }],
+    slack: [],
 }
 
 export type AppAccountPickerViewProps = {

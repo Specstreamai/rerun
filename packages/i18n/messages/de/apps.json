@@ -69,7 +69,8 @@
     "presentation": {
         "pitch": {
             "linkedin": "Deine Coworker akquirieren über dein LinkedIn-Konto. Sie schreiben, vernetzen sich und fassen für dich nach.",
-            "whatsapp": "Deine Coworker antworten über deine WhatsApp-Nummer. Sie lesen die Unterhaltung, antworten und fassen für dich nach."
+            "whatsapp": "Deine Coworker antworten über deine WhatsApp-Nummer. Sie lesen die Unterhaltung, antworten und fassen für dich nach.",
+            "slack": "Deine Coworker kommen unter eigenem Namen in dein Slack. Alle können sie erwähnen oder ihnen eine Direktnachricht schicken."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -95,6 +96,18 @@
             "whatsappCareful": {
                 "title": "Sorgsam mit deiner Nummer",
                 "text": "Bleibt innerhalb der Tageslimits von WhatsApp und schreibt nie Fremde an."
+            },
+            "slackProfile": {
+                "title": "Ein eigenes Profil",
+                "text": "Jeder Coworker ist eine App in deinem Slack, mit eigenem Namen und Gesicht."
+            },
+            "slackThreads": {
+                "title": "Antwortet im Thread",
+                "text": "Eine Erwähnung oder eine Direktnachricht startet den Coworker, die Antwort landet im selben Thread."
+            },
+            "slackApprovals": {
+                "title": "Fragen als Buttons",
+                "text": "Freigaben und Fragen kommen als Buttons zurück, die Unterhaltung steht auch in {brand}."
             }
         }
     },

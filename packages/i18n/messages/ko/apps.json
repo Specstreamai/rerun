@@ -69,7 +69,8 @@
     "presentation": {
         "pitch": {
             "linkedin": "동료가 내 LinkedIn 계정으로 잠재 고객을 발굴해요. 메시지를 쓰고, 일촌을 맺고, 후속 연락까지 해요.",
-            "whatsapp": "동료가 내 WhatsApp 번호로 답장해요. 대화를 읽고, 답하고, 후속 연락까지 해요."
+            "whatsapp": "동료가 내 WhatsApp 번호로 답장해요. 대화를 읽고, 답하고, 후속 연락까지 해요.",
+            "slack": "동료가 각자 자기 이름으로 내 Slack에 들어와요. 누구나 동료를 멘션하거나 DM을 보낼 수 있어요."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -95,6 +96,18 @@
             "whatsappCareful": {
                 "title": "번호를 안전하게",
                 "text": "WhatsApp 일일 한도를 지키고, 모르는 사람에게는 절대 먼저 연락하지 않아요."
+            },
+            "slackProfile": {
+                "title": "각자의 프로필",
+                "text": "동료 하나하나가 내 Slack의 앱이 돼요. 이름과 얼굴도 그대로예요."
+            },
+            "slackThreads": {
+                "title": "스레드에서 답장",
+                "text": "멘션이나 DM이 오면 동료가 시작하고, 답장은 같은 스레드에 달려요."
+            },
+            "slackApprovals": {
+                "title": "질문은 버튼으로",
+                "text": "승인과 질문은 버튼으로 돌아오고, 대화는 {brand} 안에도 남아요."
             }
         }
     },

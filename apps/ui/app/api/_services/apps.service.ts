@@ -72,7 +72,7 @@ export class AppActionError extends AppError {
 
 // --- Reading the workspace's state ---
 
-type SlotState = {
+export type SlotState = {
     workspaceId: number
     subscription: Stripe.Subscription | null
     // May connect accounts at all: a plan that runs, or the full lifetime plan.
@@ -89,7 +89,7 @@ type SlotState = {
     subscriptionStatus: string | null
 }
 
-async function readSlotState(supabase: Client, workspaceId: number, slug: AppSlug): Promise<SlotState> {
+export async function readSlotState(supabase: Client, workspaceId: number, slug: AppSlug): Promise<SlotState> {
     const [{ data: workspace }, { data: app }, { data: holding }, { data: claim }] = await Promise.all([
         selectMaybeSingle(supabase, 'workspaces', [...SLOT_SUBSCRIPTION_COLUMNS, 'subscription_status', 'boxes_archived_at'] as const, { id: workspaceId }),
         selectMaybeSingle(supabase, 'workspace_apps', ['slots', 'status', 'trial_ends_at', 'trial_settled_at'] as const, { workspace_id: workspaceId, app_slug: slug }),
@@ -118,7 +118,7 @@ async function readSlotState(supabase: Client, workspaceId: number, slug: AppSlu
     }
 }
 
-function allowanceOf(state: SlotState, excludeConnectionId?: string): ConnectAllowance {
+export function allowanceOf(state: SlotState, excludeConnectionId?: string): ConnectAllowance {
     return connectAllowance({
         workspaceTrialing: state.workspaceTrialing,
         stripeSlots: state.stripeSlots,
@@ -293,13 +293,13 @@ function refusal(slug: AppSlug, err: unknown): AppActionError {
     return new AppActionError('unknown', 'connectionFailedRetry')
 }
 
-function assertCanConnect(state: SlotState, slug: AppSlug): void {
+export function assertCanConnect(state: SlotState, slug: AppSlug): void {
     const app = appDefinition(slug)
     if (!state.entitled) throw new AppActionError('not_entitled', 'appSubscribeToConnect', { provider: app.providerLabel })
     if (state.boxesArchived || state.app?.status === 'frozen') throw new AppActionError('paused', 'workspacePaused')
 }
 
-async function openConnection(supabase: Client, workspaceId: number, userId: string, slug: AppSlug): Promise<string> {
+export async function openConnection(supabase: Client, workspaceId: number, userId: string, slug: AppSlug): Promise<string> {
     const { data, error } = await supabase.from('app_connections').insert<ConnectionInsert>({ workspace_id: workspaceId, app_slug: slug, connected_by: userId, status: 'connecting' }).select('id').single()
     if (error || !data) throw new Error(error?.message ?? 'Could not open the connection')
     return data.id
@@ -307,7 +307,7 @@ async function openConnection(supabase: Client, workspaceId: number, userId: str
 
 // Each call is one attempt at somebody's LinkedIn password, or one account opened at Linkup: the
 // form must not become a way to test a list of them.
-async function claimLoginAttempt(supabase: Client, workspaceId: number, slug: AppSlug): Promise<void> {
+export async function claimLoginAttempt(supabase: Client, workspaceId: number, slug: AppSlug): Promise<void> {
     if (!(await claimQuota(supabase, workspaceScope(workspaceId), `login_attempt:${slug}`, [dayKey(new Date())], [DAILY_LOGIN_ATTEMPT_LIMIT]))) {
         throw new AppActionError('too_many_attempts', 'tooManySignInAttempts')
     }
@@ -457,14 +457,14 @@ async function finishConnection(supabase: Client, slug: AppSlug, workspaceId: nu
     return { status: 'connected', connectionId, label, trialEndsAt }
 }
 
-async function claimSubscriberTrial(supabase: Client, slug: AppSlug, workspaceId: number, memberId: string): Promise<string> {
+export async function claimSubscriberTrial(supabase: Client, slug: AppSlug, workspaceId: number, memberId: string): Promise<string> {
     const { error } = await supabase.from('app_trial_claims').insert<TrialClaimInsert>({ app_slug: slug, workspace_id: workspaceId, provider_member_id: memberId })
     if (error?.code === '23505') throw new AppActionError('trial_used', 'appTrialUsed', { provider: appDefinition(slug).providerLabel })
     if (error) throw new Error(error.message)
     return new Date(Date.now() + TRIAL_DAYS * 86_400_000).toISOString()
 }
 
-async function ensureWorkspaceApp(supabase: Client, slug: AppSlug, workspaceId: number, trialEndsAt: string | null): Promise<void> {
+export async function ensureWorkspaceApp(supabase: Client, slug: AppSlug, workspaceId: number, trialEndsAt: string | null): Promise<void> {
     const { data: existing } = await selectMaybeSingle(supabase, 'workspace_apps', ['status'] as const, { workspace_id: workspaceId, app_slug: slug })
     const now = new Date().toISOString()
     if (!existing) {
