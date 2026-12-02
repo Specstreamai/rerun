@@ -2892,6 +2892,53 @@ export type Database = {
           },
         ]
       }
+      security_events: {
+        Row: {
+          chars: number
+          confidence: number
+          content_sha256: string
+          created_at: string
+          engine_agent_id: string | null
+          id: number
+          kind: string
+          source: string
+          withheld_chars: number
+          workspace_id: number
+        }
+        Insert: {
+          chars: number
+          confidence: number
+          content_sha256: string
+          created_at?: string
+          engine_agent_id?: string | null
+          id?: never
+          kind: string
+          source: string
+          withheld_chars: number
+          workspace_id: number
+        }
+        Update: {
+          chars?: number
+          confidence?: number
+          content_sha256?: string
+          created_at?: string
+          engine_agent_id?: string | null
+          id?: never
+          kind?: string
+          source?: string
+          withheld_chars?: number
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "security_events_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       service_alternatives: {
         Row: {
           alternative_slug: string

@@ -1,5 +1,7 @@
 import { isTemplateCategory, type TemplateCategory } from '@rerun/contracts'
 
+import { decide } from '@/lib/ai/decisions'
+
 import { INDUSTRY_GLOSS } from './industry'
 
 // Which line of business, in under a second, from a domain name or from a sentence someone typed.
@@ -13,12 +15,9 @@ import { INDUSTRY_GLOSS } from './industry'
 // It does not replace `analyzeCompanyProfile`, which is the only thing that writes what the company
 // sells and to whom, and that is what the foreman designs agents from. It runs in front of it.
 //
-// OpenRouter serves this through its own alpha endpoint rather than /chat/completions, so it is a
-// hand-written fetch: `@ai-sdk/openai-compatible` has no idea this endpoint exists. Alpha also means
-// it can change shape or go away, which is why nothing here ever throws. A null sends the caller
-// back to the universal divisions and then to the full analysis.
+// A null (no key, no answer in time, see lib/ai/decisions.ts) sends the caller back to the universal
+// divisions and then to the full analysis.
 
-const DECISION_URL = 'https://openrouter.ai/api/alpha/decisions'
 const DECISION_MODEL = process.env.RERUN_DECISION_MODEL ?? 'typesafe/jev-1.13'
 
 // Past this the board would be drawing the divisions of a business this person does not run. The
@@ -34,35 +33,16 @@ const INSTRUCTIONS = 'Which line of business does the company behind this belong
 
 export type IndustryDecision = { industry: TemplateCategory; confidence: number }
 
-type DecisionsResponse = { answers?: Record<string, { choice?: unknown; confidence?: unknown }> }
-
 export async function decideIndustry(input: string): Promise<IndustryDecision | null> {
     const trimmed = input.trim()
-    const apiKey = process.env.OPENROUTER_API_KEY
-    if (!trimmed || !apiKey) return null
+    if (!trimmed) return null
 
-    try {
-        const response = await fetch(DECISION_URL, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                model: DECISION_MODEL,
-                state: { input: trimmed },
-                questions: { industry: { type: 'choice', instructions: INSTRUCTIONS, criteria: INDUSTRY_GLOSS } },
-            }),
-            signal: AbortSignal.timeout(TIMEOUT_MS),
-        })
-        if (!response.ok) return null
+    const answer = (await decide(DECISION_MODEL, { input: trimmed }, { industry: { type: 'choice', instructions: INSTRUCTIONS, criteria: INDUSTRY_GLOSS } }, TIMEOUT_MS))?.industry
+    const choice = typeof answer?.choice === 'string' ? answer.choice : null
+    // A choice outside the taxonomy is the endpoint having changed under us, not a company we
+    // cannot place: there is nothing to salvage from it.
+    if (!choice || !isTemplateCategory(choice)) return null
 
-        const answer = ((await response.json()) as DecisionsResponse).answers?.industry
-        const choice = typeof answer?.choice === 'string' ? answer.choice : null
-        // A choice outside the taxonomy is the endpoint having changed under us, not a company we
-        // cannot place: there is nothing to salvage from it.
-        if (!choice || !isTemplateCategory(choice)) return null
-
-        const confidence = typeof answer?.confidence === 'number' ? answer.confidence : 0
-        return confidence < CONFIDENCE_FLOOR ? { industry: 'other', confidence } : { industry: choice, confidence }
-    } catch {
-        return null
-    }
+    const confidence = typeof answer?.confidence === 'number' ? answer.confidence : 0
+    return confidence < CONFIDENCE_FLOOR ? { industry: 'other', confidence } : { industry: choice, confidence }
 }

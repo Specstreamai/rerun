@@ -1,15 +1,14 @@
+import { decide, type DecisionAnswer } from '@/lib/ai/decisions'
+
 import { CANCEL_REASONS, CANCEL_REASON_GLOSS, type CancelReason } from './cancel-flow'
 
 // Reads what a customer typed as their reason for cancelling: is it a reason at all, and which of
 // Stripe's feedback values it comes under.
 //
 // A decision model rather than a chat one: it returns typed choices with calibrated probabilities
-// and answers in well under a second, which is what a Continue button can afford. Same alpha
-// endpoint as lib/company/decide-industry.ts, hence the hand-written fetch and the rule that
-// nothing here throws: a null lets the customer through, since no one is kept from cancelling by a
-// model that did not answer.
+// and answers in well under a second, which is what a Continue button can afford. A null lets the
+// customer through, since no one is kept from cancelling by a model that did not answer.
 
-const DECISION_URL = 'https://openrouter.ai/api/alpha/decisions'
 const DECISION_MODEL = process.env.RERUN_DECISION_MODEL ?? 'typesafe/jev-1.13'
 const TIMEOUT_MS = 3000
 
@@ -32,45 +31,31 @@ const CATEGORY_INSTRUCTIONS = 'Which reason for cancelling does `answer` come un
 
 export type CancelReasonReading = { genuine: boolean; reason: CancelReason }
 
-type ChoiceAnswer = { choice?: unknown; confidence?: unknown }
-type DecisionsResponse = { answers?: Record<string, ChoiceAnswer> }
-
 function isCancelReason(value: unknown): value is CancelReason {
     return CANCEL_REASONS.some(reason => reason === value)
 }
 
-function confidenceOf(answer: ChoiceAnswer | undefined): number {
+function confidenceOf(answer: DecisionAnswer | undefined): number {
     return typeof answer?.confidence === 'number' ? answer.confidence : 0
 }
 
 export async function readCancelReason(text: string): Promise<CancelReasonReading | null> {
     const answer = text.trim()
-    const apiKey = process.env.OPENROUTER_API_KEY
-    if (!answer || !apiKey) return null
+    if (!answer) return null
 
-    try {
-        const response = await fetch(DECISION_URL, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                model: DECISION_MODEL,
-                state: { answer },
-                questions: {
-                    genuine: { type: 'choice', instructions: GENUINE_INSTRUCTIONS, criteria: GENUINE_CRITERIA },
-                    category: { type: 'choice', instructions: CATEGORY_INSTRUCTIONS, criteria: CANCEL_REASON_GLOSS },
-                },
-            }),
-            signal: AbortSignal.timeout(TIMEOUT_MS),
-        })
-        if (!response.ok) return null
+    const answers = await decide(
+        DECISION_MODEL,
+        { answer },
+        {
+            genuine: { type: 'choice', instructions: GENUINE_INSTRUCTIONS, criteria: GENUINE_CRITERIA },
+            category: { type: 'choice', instructions: CATEGORY_INSTRUCTIONS, criteria: CANCEL_REASON_GLOSS },
+        },
+        TIMEOUT_MS,
+    )
+    const { genuine, category } = answers ?? {}
+    if (genuine?.choice !== 'real_reason' && genuine?.choice !== 'not_a_reason') return null
+    if (genuine.choice === 'not_a_reason' && confidenceOf(genuine) >= REJECTION_FLOOR) return { genuine: false, reason: 'other' }
 
-        const { genuine, category } = ((await response.json()) as DecisionsResponse).answers ?? {}
-        if (genuine?.choice !== 'real_reason' && genuine?.choice !== 'not_a_reason') return null
-        if (genuine.choice === 'not_a_reason' && confidenceOf(genuine) >= REJECTION_FLOOR) return { genuine: false, reason: 'other' }
-
-        const reason = isCancelReason(category?.choice) && confidenceOf(category) >= CATEGORY_FLOOR ? category.choice : 'other'
-        return { genuine: true, reason }
-    } catch {
-        return null
-    }
+    const reason = isCancelReason(category?.choice) && confidenceOf(category) >= CATEGORY_FLOOR ? category.choice : 'other'
+    return { genuine: true, reason }
 }

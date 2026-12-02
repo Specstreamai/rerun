@@ -343,6 +343,9 @@ export interface AnalyticsEventMap {
     app_quota_hit: { app: string; action: string }
     // One provider event and the coworkers it woke, zero included.
     app_event_fired: { app: string; event: string; woken: number }
+    // The screening read a text a coworker read from outside as an order planted for it: its passages
+    // were withheld from the model (`tool`) or the run it would have started was held (`trigger`).
+    security_content_withheld: { kind: 'tool' | 'trigger'; source: string; confidence: number }
     // The mobile app read a hub answer only once it had left out what it could not read: the call, and
     // how many items or fields went, once per call for as long as the app runs. A hub change a shipped
     // build does not know shows here first.
