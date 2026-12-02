@@ -1,6 +1,6 @@
 import type { BoardAgent } from '@rerun/contracts'
 
-import { foremanMention, insertAtCaret, insertMention, insertTrigger, mentionAgentsOf, mentionItems, mentionQueryAt, mentionText, type MentionAgent } from './mentions'
+import { foremanMention, insertAtCaret, insertMention, insertTrigger, mentionAgentsOf, mentionItems, mentionQueryAt, mentionText, pickable, type MentionAgent } from './mentions'
 
 const agents: MentionAgent[] = [
     { id: 'b', name: 'Bob', handle: 'sales-bob' },
@@ -125,5 +125,23 @@ describe('# and the linked computers', () => {
         const query = mentionQueryAt('Run on #ren please', 11)!
         const [item] = mentionItems(query, [], [], computers)
         expect(insertMention('Run on #ren please', 11, query, item)).toEqual({ text: 'Run on #render-box  please', caret: 19 })
+    })
+})
+
+describe('teammates after @', () => {
+    const members = [
+        { id: 'u-sam', name: 'Sam Okafor', avatarUrl: null, handle: 'sam', canSee: false },
+        { id: 'u-bruno', name: 'Bruno Lefèvre', avatarUrl: null, handle: 'bruno', canSee: true },
+    ]
+
+    it('come after the coworkers, a teammate the Box is closed to kept but not pickable', () => {
+        const items = mentionItems({ trigger: '@', query: '', start: 0 }, agents, skills, [], members)
+        expect(items.map(item => item.kind)).toEqual(['agent', 'agent', 'agent', 'member', 'member'])
+        expect(items.filter(pickable).some(item => item.kind === 'member' && item.id === 'u-sam')).toBe(false)
+    })
+
+    it('are written as their handle', () => {
+        const [bruno] = mentionItems({ trigger: '@', query: 'bru', start: 0 }, agents, skills, [], members)
+        expect(mentionText(bruno)).toBe('@bruno')
     })
 })

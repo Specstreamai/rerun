@@ -122,6 +122,10 @@
             "muted": "{name} ist stummgeschaltet.",
             "settings": "Benachrichtigungseinstellungen",
             "cancel": "Abbrechen"
+        },
+        "mention": {
+            "title": "{name} hat dich erwähnt",
+            "detail": "In {agent}: {message}"
         }
     },
     "widgets": {

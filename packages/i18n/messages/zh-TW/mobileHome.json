@@ -122,6 +122,10 @@
             "muted": "已將 {name} 設為靜音。",
             "settings": "通知設定",
             "cancel": "取消"
+        },
+        "mention": {
+            "title": "{name} 提及了您",
+            "detail": "在 {agent} 中：{message}"
         }
     },
     "widgets": {

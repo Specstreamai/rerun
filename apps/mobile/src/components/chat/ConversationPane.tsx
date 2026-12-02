@@ -1,7 +1,7 @@
 import { FORMER_MEMBER, QUOTE_FROM_USER, RERUN_CONNECTION_ID, appendAttachmentsRef, authorShortName, prependQuote, threadsByMessage, authorIdOf, queuedPreview, runUsesScreen, scrollCueOf, screenSite, shouldFlush, shouldKeepQueued, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Alert, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native'
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Alert, ScrollView, StyleSheet, View, type ScrollViewInstance, type ViewInstance } from 'react-native'
 import Animated, { FadeInDown, FadeOutDown, LayoutAnimationConfig, SlideOutDown } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
@@ -31,6 +31,8 @@ import { useSkillProposals } from '@/chat/useSkillProposals'
 import { cachedBoard } from '@/data/local-cache'
 import { useMentionComputers } from '@/data/useMentionComputers'
 import { useCoworkerSkills } from '@/data/useCoworkerSkills'
+import { useMentionMembers } from '@/data/useMentionMembers'
+import { useInbox } from '@/data/InboxProvider'
 import { foremanLabel, useForemanName } from '@/data/useForemanName'
 import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
@@ -60,7 +62,7 @@ import { QueuedMessagePill } from './QueuedMessagePill'
 import { RISE_IN, ScrollToEndButton, SINK_OUT } from './ScrollToEndButton'
 import { replacesComposer } from './hitl/registry'
 import { HITL_WIDGETS } from './hitl/widgets'
-import { foremanMention, mentionAgentsOf, type MentionTrigger } from './mentions'
+import { foremanMention, mentionAgentsOf, type MentionPeople, type MentionTrigger } from './mentions'
 import { SideQuestionCard, SideQuestionStrip } from './SideQuestionCard'
 import { runPhase, stepGroupShowsActivity } from './run-phase'
 import { RunStatus } from './RunStatus'
@@ -87,6 +89,8 @@ const AT_BOTTOM = 24
 const SEEN_BAND = 24
 // A stretch of earlier messages drawn above the one on screen leaves it where it was.
 const KEEP_PLACE_ABOVE = { minIndexForVisible: 0 }
+// The transcript a conversation opens on settles at its end first; the scroll to a message comes after.
+const FOCUS_AFTER_MS = 350
 
 export type ChatCoworker = { id: string; kind: 'coworker' | 'foreman'; name: string; role: string; status: AgentView['agent']['status'] }
 
@@ -118,6 +122,8 @@ type ConversationPaneProps = {
     onOpenThread?: (sessionId: string) => void
     // Floats over the composer.
     aboveComposer?: ReactNode
+    // The message a teammate mentioned the person in: the conversation opens scrolled to it.
+    focusMessageId?: string
 }
 
 // One conversation on screen: the transcript, what waits on an answer, and the composer.
@@ -130,7 +136,7 @@ export function ConversationPane(props: ConversationPaneProps) {
     )
 }
 
-function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, updatedAt = null, onStatusChange, webUrl, onScreen = true, startedBy = null, initialMessage, canAttach = true, threads, onOpenThread, aboveComposer }: ConversationPaneProps) {
+function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, updatedAt = null, onStatusChange, webUrl, onScreen = true, startedBy = null, initialMessage, canAttach = true, threads, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
     noteRender('ConversationPane')
     const { session, me } = useAuth()
     const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
@@ -180,6 +186,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     }
     const touching = useRef(false)
     const metrics = useRef({ content: 0, viewport: 0 })
+    const focusRef = useRef<ViewInstance>(null)
+    const focusedOnce = useRef(false)
     const [blockHeight, setBlockHeight] = useState(0)
     const placeFold = (below: number, block: number) => {
         belowFold.current = below
@@ -321,6 +329,23 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         queue.clear()
     }, [restored, chat, status, queue])
 
+    // Once the transcript is laid out, the message a mention points to comes under the header, and the
+    // thread stops following its end until the person scrolls back down.
+    useEffect(() => {
+        if (!focusMessageId || focusedOnce.current || chat.history !== 'ready') return
+        const timer = setTimeout(() => {
+            const target = focusRef.current
+            const content = scroll.current?.getInnerViewRef()
+            if (!target || !content) return
+            focusedOnce.current = true
+            target.measureLayout(content, (_x: number, y: number) => {
+                stick(false)
+                scroll.current?.scrollTo({ y: Math.max(0, y - insets.top - CHAT_HEADER_HEIGHT - spacing.lg), animated: true })
+            })
+        }, FOCUS_AFTER_MS)
+        return () => clearTimeout(timer)
+    }, [focusMessageId, chat.history, chat.messages.length, insets.top])
+
     const askedRef = useRef(false)
     useEffect(() => {
         if (!initialMessage || askedRef.current || chat.history !== 'ready') return
@@ -423,6 +448,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const foremanName = useForemanName()
     const coworkerMentions = workspaceAgents ? mentionAgentsOf(workspaceAgents, boxes, isForeman ? null : coworker.id) : null
     const mentionAgents = coworkerMentions && !isForeman ? [foremanMention(foremanLabel(foremanName)), ...coworkerMentions] : coworkerMentions
+    const mentionMembers = useMentionMembers(isForeman ? null : coworker.id)
+    const coworkerBoxId = workspaceAgents?.find(agent => agent.id === coworker.id)?.spaceId
+    const selfId = me?.user.id ?? null
+    const mentionPeople: MentionPeople | null = mentionMembers.some(member => member.id !== selfId) ? { members: mentionMembers, boxName: boxes.find(box => box.id === coworkerBoxId)?.name ?? '', selfId } : null
     // The web's chat notices: a dead sign-in opens the connection the coworker runs on, used-up
     // credits open the two plans. Rerun itself has no sign-in, so it opens the list.
     const runsOn = models?.resolved?.connectionId ?? models?.boxDefault?.connectionId
@@ -478,7 +507,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         setQuoteSession(chat.sessionId)
         setQuote(null)
     }
-    const transcript = { messages: chat.messages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open }
+    const transcript = { messages: chat.messages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open, focusMessageId, focusRef }
     const placeholder = pending || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 
     return (
@@ -647,9 +676,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                 <SideQuestionStrip name={coworker.name} onExit={side.exit} />
                             </Animated.View>
                         )}
+                        <MentionsReadOnScreen sessionId={chat.sessionId} shown={onScreen && chat.history === 'ready'} />
                         {!composerReplaced && (
                             <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} canAttach={canAttach && !pending} voice={voice} autoFocus={!initialSessionId && onScreen} onScreen={onScreen} side={messageActions.editingId ? undefined : side} />
+                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} canAttach={canAttach && !pending} voice={voice} autoFocus={!initialSessionId && onScreen} onScreen={onScreen} side={messageActions.editingId ? undefined : side} />
                             </Animated.View>
                         )}
                     </View>
@@ -657,4 +687,18 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             </Animated.View>
         </QuoteReplyContext>
     )
+}
+
+// A teammate's mention leaves the inbox once its conversation is on screen. Never on a read of the
+// transcript: the Home preloads conversations nobody opened. Apart, so the inbox changing redraws
+// nothing of the conversation.
+function MentionsReadOnScreen({ sessionId, shown }: { sessionId: string | null; shown: boolean }) {
+    const inbox = useInbox()
+    const waiting = inbox.state === 'ready' && sessionId ? inbox.items.filter(item => item.status === 'mentioned' && item.sessionId === sessionId) : []
+    const waitingKey = waiting.map(item => item.id).join(',')
+    const markRead = useEffectEvent(() => inbox.markRead(waiting))
+    useEffect(() => {
+        if (shown && waitingKey) markRead()
+    }, [shown, waitingKey])
+    return null
 }

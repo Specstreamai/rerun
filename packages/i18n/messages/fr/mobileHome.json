@@ -122,6 +122,10 @@
             "muted": "{name} est en sourdine.",
             "settings": "Paramètres de notification",
             "cancel": "Annuler"
+        },
+        "mention": {
+            "title": "{name} vous a mentionné",
+            "detail": "Dans {agent} : {message}"
         }
     },
     "widgets": {

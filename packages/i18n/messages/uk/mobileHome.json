@@ -122,6 +122,10 @@
             "muted": "{name}: звук вимкнено.",
             "settings": "Налаштування сповіщень",
             "cancel": "Скасувати"
+        },
+        "mention": {
+            "title": "{name} згадує вас",
+            "detail": "У {agent}: {message}"
         }
     },
     "widgets": {

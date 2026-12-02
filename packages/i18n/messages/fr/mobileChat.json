@@ -27,7 +27,9 @@
             "coworker": {
                 "menuLabel": "@ Mentionner un coworker",
                 "description": "Faites entrer un coworker dans cette conversation",
-                "empty": "Aucun autre coworker dans ce workspace pour l'instant"
+                "empty": "Aucun autre coworker dans ce workspace pour l'instant",
+                "descriptionWithPeople": "Faites entrer un coworker, ou prévenez un membre de l'équipe",
+                "emptyWithPeople": "Aucun coworker ni membre de l'équipe ne correspond"
             },
             "skill": {
                 "menuLabel": "/ Utiliser un skill",
@@ -43,7 +45,10 @@
                 "menuLabel": "/btw Demander en passant",
                 "description": "Question rapide, votre coworker continue de travailler"
             }
-        }
+        },
+        "people": "Personnes",
+        "coworkersAndPeople": "Coworkers et personnes",
+        "cantSee": "Ne voit pas {box}"
     },
     "desktop": {
         "connecting": "Connexion à l'écran…",

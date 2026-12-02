@@ -1,4 +1,4 @@
-import { mobileApi, type CoworkerFiles, type InstalledServiceView, type RoutineKind, type RoutineView, type SkillSummary } from '@rerun/contracts'
+import { mobileApi, type CoworkerFiles, type InstalledServiceView, type MentionMember, type RoutineKind, type RoutineView, type SkillSummary } from '@rerun/contracts'
 
 import { hub } from '@/api/client'
 
@@ -26,6 +26,10 @@ export async function fetchRoutines(caller: Caller, agentId: string): Promise<Ro
 
 export async function fetchCoworkerSkills(caller: Caller, agentId: string): Promise<SkillSummary[]> {
     return (await hub(mobileApi.listAgentSkills, { ...caller, params: { id: agentId } })).skills
+}
+
+export async function fetchMentionMembers(caller: Caller, agentId: string): Promise<MentionMember[]> {
+    return hub(mobileApi.listMentionMembers, { ...caller, params: { id: agentId } })
 }
 
 export async function setRoutineEnabled(caller: Caller, agentId: string, kind: RoutineKind, slug: string, enabled: boolean): Promise<void> {

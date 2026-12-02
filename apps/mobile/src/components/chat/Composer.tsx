@@ -17,7 +17,7 @@ import { AttachmentStrip } from './AttachmentStrip'
 import { imageAttachment, type ComposerAttachment } from './attachments'
 import { AttachMenu, CONTROL, ModelChip, RoundButton, TargetPicker } from './ComposerControls'
 import { MentionSuggestions } from './MentionSuggestions'
-import { insertAtCaret, insertMention, insertTrigger, MENTION_TRIGGERS, mentionItems, mentionQueryAt, type MentionAgent, type MentionComputer, type MentionItem, type MentionTrigger } from './mentions'
+import { insertAtCaret, insertMention, insertTrigger, MENTION_TRIGGERS, mentionItems, mentionQueryAt, pickable, type MentionAgent, type MentionComputer, type MentionItem, type MentionPeople, type MentionTrigger } from './mentions'
 import { useAttachmentPicker } from './useAttachmentPicker'
 import { useVoiceMessage, type VoiceSender } from './useVoiceMessage'
 import { VoiceRecorderBar } from './VoiceRecorderBar'
@@ -46,6 +46,8 @@ type ComposerProps = {
     skills?: SkillSummary[] | null
     mentionAgents?: MentionAgent[] | null
     mentionComputers?: MentionComputer[] | null
+    // The teammates `@` offers under the coworkers, with the Box that decides who sees the conversation.
+    mentionPeople?: MentionPeople | null
     // The symbols this composer serves: the Chief of Staff has no skill, so no `/`.
     triggers?: readonly MentionTrigger[]
     autoFocus?: boolean
@@ -60,7 +62,7 @@ type ComposerProps = {
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], triggers = MENTION_TRIGGERS, autoFocus, onScreen = true, side, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, onScreen = true, side, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
@@ -83,7 +85,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     const inputText = { paddingHorizontal: expanded ? spacing.xs : canAttach ? 0 : spacing.sm, paddingVertical: (CONTROL - LINE_HEIGHT) / 2, fontFamily: fonts.regular, fontSize: 16, lineHeight: LINE_HEIGHT } as const
 
     const mention = focused && !recording ? mentionQueryAt(value, Math.min(caret, value.length), triggers) : null
-    const suggestions = mention ? mentionItems(mention, mentionAgents ?? [], skills ?? [], mentionComputers ?? []) : []
+    const suggestions = mention ? mentionItems(mention, mentionAgents ?? [], skills ?? [], mentionComputers ?? [], mentionPeople?.members.filter(member => member.id !== mentionPeople.selfId)) : []
     const listRead = (mention?.trigger === '/' ? skills : mention?.trigger === '#' ? mentionComputers : mentionAgents) !== null
     const suggestionsShown = mention !== null && (suggestions.length > 0 || mention.query === '')
 
@@ -110,7 +112,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     }
 
     const pickMention = (item: MentionItem) => {
-        if (!mention) return
+        if (!mention || !pickable(item)) return
         Haptics.selectionAsync()
         write(insertMention(value, Math.min(caret, value.length), mention, item))
     }
@@ -133,7 +135,8 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     }, [focused, canAttach])
 
     const onHardwareReturn = useEffectEvent(() => {
-        if (mention && suggestions.length > 0) pickMention(suggestions[0])
+        const first = mention ? suggestions.find(pickable) : undefined
+        if (first) pickMention(first)
         else if (canSend) onSend()
     })
     useEffect(() => {
@@ -176,7 +179,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
 
     return (
         <View style={{ gap: spacing.sm }}>
-            {mention && suggestionsShown && <MentionSuggestions trigger={mention.trigger} items={suggestions} listRead={listRead} onPick={pickMention} />}
+            {mention && suggestionsShown && <MentionSuggestions trigger={mention.trigger} items={suggestions} listRead={listRead} people={mention.trigger === '@' ? mentionPeople : null} onPick={pickMention} />}
             {/* The glass sits behind the composer rather than around it: laid again, it leaves the field and its focus alone. */}
             <View style={{ borderRadius: expanded ? radius.xl : radius.pill, borderCurve: 'continuous', paddingHorizontal: expanded ? spacing.md : spacing.sm, paddingTop: expanded ? spacing.md : spacing.sm, paddingBottom: spacing.sm, gap: spacing.sm }}>
                 <GlassSurface key={`${theme.scheme}:${arrivals.count}`} testID="composer-glass" pointerEvents="none" colorScheme={theme.scheme} glassEffectStyle={glass} style={[StyleSheet.absoluteFill, { borderRadius: expanded ? radius.xl : radius.pill, borderCurve: 'continuous' }]} />

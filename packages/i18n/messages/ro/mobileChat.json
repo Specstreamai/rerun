@@ -3,6 +3,9 @@
         "attach": "Atașați",
         "camera": "Cameră",
         "coworkers": "Coworkeri",
+        "people": "Persoane",
+        "coworkersAndPeople": "Coworkeri și persoane",
+        "cantSee": "Nu vede {box}",
         "discardRecording": "Renunțați la înregistrare",
         "files": "Fișiere",
         "modelLabel": "Model, {model}",
@@ -27,7 +30,9 @@
             "coworker": {
                 "menuLabel": "@ Menționați un coworker",
                 "description": "Aduceți un coworker în această conversație",
-                "empty": "Încă nu există alt coworker în acest spațiu de lucru"
+                "empty": "Încă nu există alt coworker în acest spațiu de lucru",
+                "descriptionWithPeople": "Aduceți un coworker sau anunțați un coleg de echipă",
+                "emptyWithPeople": "Niciun coworker sau coleg de echipă nu se potrivește"
             },
             "skill": {
                 "menuLabel": "/ Folosiți un skill",

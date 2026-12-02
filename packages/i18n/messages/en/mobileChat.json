@@ -3,6 +3,9 @@
         "attach": "Attach",
         "camera": "Camera",
         "coworkers": "Coworkers",
+        "people": "People",
+        "coworkersAndPeople": "Coworkers and people",
+        "cantSee": "Can't see {box}",
         "discardRecording": "Discard recording",
         "files": "Files",
         "modelLabel": "Model, {model}",
@@ -27,7 +30,9 @@
             "coworker": {
                 "menuLabel": "@ Mention a coworker",
                 "description": "Bring a coworker into this conversation",
-                "empty": "No other coworker in this workspace yet"
+                "empty": "No other coworker in this workspace yet",
+                "descriptionWithPeople": "Bring in a coworker, or notify a teammate",
+                "emptyWithPeople": "No coworker or teammate matches"
             },
             "skill": {
                 "menuLabel": "/ Use a skill",

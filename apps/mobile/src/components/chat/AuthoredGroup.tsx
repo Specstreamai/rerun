@@ -1,5 +1,4 @@
 import { authorShortName, type AuthorProfile } from '@rerun/contracts'
-import { Image } from 'expo-image'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
@@ -10,39 +9,12 @@ import { AppText } from '@/components/ui/AppText'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { foremanNameValues, useForemanName } from '@/data/useForemanName'
 import { useTheme } from '@/theme/theme'
-import { brand, fonts, radius, spacing, withAlpha } from '@/theme/tokens'
+import { radius, spacing } from '@/theme/tokens'
+
+import { AuthorAvatar } from './AuthorAvatar'
 
 const SIZE = 28
 const NAMED_FOR_MS = 1800
-
-// The web's `CardAvatar` tints: the initials sit on one of five, hashed from the name.
-const TINTS = [brand.base, '#0891b2', '#16a34a', '#ea580c', '#db2777']
-
-function initialsOf(name: string): string {
-    return name
-        .split(/[\s@._-]+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(part => part[0]?.toUpperCase())
-        .join('')
-}
-
-function tintOf(name: string): string {
-    let hash = 0
-    for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) | 0
-    return TINTS[Math.abs(hash) % TINTS.length]
-}
-
-export function AuthorAvatar({ author, size = SIZE }: { author: AuthorProfile; size?: number }) {
-    const [broken, setBroken] = useState(false)
-    if (author.photo && !broken) return <Image source={{ uri: author.photo }} contentFit="cover" onError={() => setBroken(true)} style={{ width: size, height: size, borderRadius: size / 2 }} />
-    const tint = tintOf(author.name)
-    return (
-        <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: withAlpha(tint, 0.15) }}>
-            <AppText style={{ fontFamily: fonts.medium, fontSize: 11, lineHeight: 14, color: tint }}>{initialsOf(author.name)}</AppText>
-        </View>
-    )
-}
 
 /**
  * The web's `AuthoredGroup`: consecutive messages one person sent, signed once by their avatar at the

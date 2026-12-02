@@ -27,7 +27,9 @@
             "coworker": {
                 "menuLabel": "@ Mencionar a un coworker",
                 "description": "Trae a un coworker a esta conversación",
-                "empty": "Aún no hay otro coworker en este workspace"
+                "empty": "Aún no hay otro coworker en este workspace",
+                "descriptionWithPeople": "Trae a un coworker o avisa a alguien del equipo",
+                "emptyWithPeople": "Ningún coworker ni miembro del equipo coincide"
             },
             "skill": {
                 "menuLabel": "/ Usar una skill",
@@ -43,7 +45,10 @@
                 "menuLabel": "/btw Preguntar al margen",
                 "description": "Pregunta rápida, tu coworker sigue trabajando"
             }
-        }
+        },
+        "people": "Personas",
+        "coworkersAndPeople": "Coworkers y personas",
+        "cantSee": "No ve {box}"
     },
     "desktop": {
         "connecting": "Conectando con la pantalla…",

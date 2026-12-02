@@ -27,7 +27,9 @@
             "coworker": {
                 "menuLabel": "@ לתייג עמית",
                 "description": "להכניס עמית לשיחה הזו",
-                "empty": "עדיין אין עמית אחר בסביבת העבודה הזו"
+                "empty": "עדיין אין עמית אחר בסביבת העבודה הזו",
+                "descriptionWithPeople": "לצרף עמית או להודיע לאיש צוות",
+                "emptyWithPeople": "אין עמית או איש צוות תואם"
             },
             "skill": {
                 "menuLabel": "/ להשתמש במיומנות",
@@ -43,7 +45,10 @@
                 "menuLabel": "/btw לשאול בצד",
                 "description": "שאלה מהירה, העמית שלך ממשיך לעבוד"
             }
-        }
+        },
+        "people": "אנשי צוות",
+        "coworkersAndPeople": "עמיתים ואנשי צוות",
+        "cantSee": "ללא גישה: {box}"
     },
     "desktop": {
         "connecting": "מתחבר למסך…",

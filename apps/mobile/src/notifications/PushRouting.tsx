@@ -9,9 +9,10 @@ import { answersInPlace } from './categories'
 import { pushDataOf } from './push'
 import { forgetShortcut, usePendingShortcut } from './shortcut-link'
 
-function hrefOf(agentId: string, conversationId: string | null): Href {
+// A mention's push carries the message it was made in, which the conversation opens on.
+function hrefOf(agentId: string, conversationId: string | null, messageId: string | null): Href {
     if (agentId === FOREMAN_AGENT_ID) return { pathname: '/chat/[id]', params: { id: conversationId ?? 'last' } }
-    return { pathname: '/chat/[id]', params: { id: conversationId ?? 'new', to: agentId } }
+    return { pathname: '/chat/[id]', params: { id: conversationId ?? 'new', to: agentId, ...(conversationId && messageId && { message: messageId }) } }
 }
 
 type Target = { id: string; workspaceId: number | null; href: Href }
@@ -59,9 +60,10 @@ export function usePushTarget() {
     const agentId = data?.agentId ?? null
     const conversationId = data?.conversationId ?? null
     const workspaceId = data?.workspaceId ?? null
+    const messageId = data?.messageId ?? null
     const target = useMemo(
-        () => (identifier !== null && identifier !== handledId && agentId !== null ? { id: identifier, workspaceId, href: hrefOf(agentId, conversationId) } : null),
-        [identifier, handledId, agentId, workspaceId, conversationId]
+        () => (identifier !== null && identifier !== handledId && agentId !== null ? { id: identifier, workspaceId, href: hrefOf(agentId, conversationId, messageId) } : null),
+        [identifier, handledId, agentId, workspaceId, conversationId, messageId]
     )
     return useTargetInItsWorkspace(target, setHandledId)
 }

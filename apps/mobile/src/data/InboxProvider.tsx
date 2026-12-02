@@ -1,18 +1,18 @@
-import type { InboxItem } from '@rerun/contracts'
+import type { InboxMention } from '@rerun/contracts'
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-import { fetchInbox, markInboxRead } from '@/api/inbox'
+import { fetchInbox, fetchInboxMentions, markInboxRead } from '@/api/inbox'
 import { useAuth } from '@/auth/AuthProvider'
-import { inboxCount } from '@/components/inbox/inbox'
+import { inboxCount, mentionRowOf, type InboxRowItem } from '@/components/inbox/inbox'
 import { cachedInbox } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
 import { setBadge } from '@/notifications/push'
 
 // `fresh`: read from the hub since the app opened, not the copy the phone kept from the last visit.
-type InboxState = { state: 'loading' } | { state: 'error' } | { state: 'ready'; items: InboxItem[]; running: number; fresh: boolean }
+type InboxState = { state: 'loading' } | { state: 'error' } | { state: 'ready'; items: InboxRowItem[]; running: number; fresh: boolean }
 
 type Inbox = InboxState & {
-    markRead: (items: InboxItem[]) => void
+    markRead: (items: InboxRowItem[]) => void
     clearAll: () => void
     reload: () => void
 }
@@ -27,6 +27,8 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     const userId = session?.user.id
     const workspaceId = me?.workspace.id
     const [read, setRead] = useState<{ workspaceId: number; inbox: InboxState } | null>(null)
+    // Teammates' mentions, read beside the inbox and never kept on the phone: they wait on someone.
+    const [mentions, setMentions] = useState<{ workspaceId: number; list: InboxMention[] } | null>(null)
     // Row id → the first read that may show it again: one started after the write landed. A read
     // already on its way when the row was marked would otherwise bring it back.
     const [hidden, setHidden] = useState<Record<string, number>>({})
@@ -42,6 +44,9 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         if (!accessToken || !workspaceId) return
         let cancelled = false
+        fetchInboxMentions({ accessToken, workspaceId })
+            .then(list => !cancelled && setMentions({ workspaceId, list }))
+            .catch(() => {})
         cachedInbox(workspaceId)
             .load(() => fetchInbox({ accessToken, workspaceId }))
             .then(inbox => {
@@ -88,10 +93,11 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     const shown = useMemo<InboxState>(() => {
         const kept = workspaceId && read?.workspaceId !== workspaceId ? cachedInbox(workspaceId).read() : null
         const inbox: InboxState = read && read.workspaceId === workspaceId ? read.inbox : kept ? { state: 'ready', ...kept, fresh: false } : { state: 'loading' }
-        return inbox.state === 'ready' ? { ...inbox, items: inbox.items.filter(item => !(item.id in hidden)) } : inbox
-    }, [read, workspaceId, hidden])
+        const mentioned = mentions && mentions.workspaceId === workspaceId ? mentions.list.map(mentionRowOf) : []
+        return inbox.state === 'ready' ? { ...inbox, items: [...mentioned, ...inbox.items].filter(item => !(item.id in hidden)) } : inbox
+    }, [read, mentions, workspaceId, hidden])
 
-    const markRead = useCallback((items: InboxItem[]) => write(items.flatMap(item => item.sessionIds), items.map(item => item.id)), [write])
+    const markRead = useCallback((items: InboxRowItem[]) => write(items.flatMap(item => item.sessionIds), items.map(item => item.id)), [write])
     const clearAll = useCallback(() => write('all', shown.state === 'ready' ? shown.items.map(item => item.id) : []), [write, shown])
 
     // The app icon shows the bell's count, never off the copy kept from the last visit, whatever screen

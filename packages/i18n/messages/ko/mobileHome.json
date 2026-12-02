@@ -122,6 +122,10 @@
             "muted": "{name} 알림을 껐어요.",
             "settings": "알림 설정",
             "cancel": "취소"
+        },
+        "mention": {
+            "title": "{name}님이 나를 멘션했어요",
+            "detail": "{agent} 대화: {message}"
         }
     },
     "widgets": {

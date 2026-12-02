@@ -27,7 +27,9 @@
             "coworker": {
                 "menuLabel": "@ 提及同事",
                 "description": "邀请一位同事加入此对话",
-                "empty": "此工作区还没有其他同事"
+                "empty": "此工作区还没有其他同事",
+                "descriptionWithPeople": "邀请一位同事，或通知一位团队成员",
+                "emptyWithPeople": "没有匹配的同事或团队成员"
             },
             "skill": {
                 "menuLabel": "/ 使用技能",
@@ -43,7 +45,10 @@
                 "menuLabel": "/btw 顺便问一下",
                 "description": "快速提问，您的同事继续工作"
             }
-        }
+        },
+        "people": "团队成员",
+        "coworkersAndPeople": "同事和团队成员",
+        "cantSee": "无法查看 {box}"
     },
     "desktop": {
         "connecting": "正在连接屏幕…",

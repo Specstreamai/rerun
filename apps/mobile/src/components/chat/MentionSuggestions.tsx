@@ -4,21 +4,25 @@ import { useTranslations } from 'use-intl'
 
 import { usePaneSize } from '@/components/layout/PaneSize'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
+import { Icon } from '@/components/ui/Icon'
 import { useGlassStyle } from '@/components/ui/GlassButton'
 import { AppText } from '@/components/ui/AppText'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
+import { AuthorAvatar } from './AuthorAvatar'
 import { GLASS_SHADOW, GLASS_TINT_ALPHA } from './glass'
-import { COMMAND_KEY, mentionText, type MentionItem, type MentionTrigger } from './mentions'
+import { COMMAND_KEY, mentionText, pickable, type MentionItem, type MentionPeople, type MentionTrigger } from './mentions'
 
 const ROW = 48
 const MAX_ROWS = 5
 
 // The web composer's mention menu, above the composer: its header says what the symbol does, a bare
 // symbol with nothing to offer says so once its list is read, and a tap puts the token in the text.
-export function MentionSuggestions({ trigger, items, listRead = true, onPick }: { trigger: MentionTrigger; items: MentionItem[]; listRead?: boolean; onPick: (item: MentionItem) => void }) {
+// With teammates to offer, `@` lists the coworkers, then the people; one the Box is closed to is greyed
+// out with a lock, and a tap does nothing.
+export function MentionSuggestions({ trigger, items, listRead = true, people = null, onPick }: { trigger: MentionTrigger; items: MentionItem[]; listRead?: boolean; people?: MentionPeople | null; onPick: (item: MentionItem) => void }) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const t = useTranslations('mobileChat.composer')
@@ -32,36 +36,55 @@ export function MentionSuggestions({ trigger, items, listRead = true, onPick }: 
                     <CommandGlyph trigger={trigger} />
                     <View style={{ flex: 1 }}>
                         <AppText variant="callout" medium numberOfLines={1}>
-                            {trigger === '/' ? t('skills') : trigger === '#' ? t('computers') : t('coworkers')}
+                            {people ? t('coworkersAndPeople') : trigger === '/' ? t('skills') : trigger === '#' ? t('computers') : t('coworkers')}
                         </AppText>
                         <AppText variant="footnote" tone="muted" numberOfLines={1}>
-                            {t(`commands.${COMMAND_KEY[trigger]}.description`)}
+                            {people ? t('commands.coworker.descriptionWithPeople') : t(`commands.${COMMAND_KEY[trigger]}.description`)}
                         </AppText>
                     </View>
                 </View>
                 {items.length === 0 ? (
                     listRead && (
                         <AppText variant="callout" tone="muted" style={{ paddingHorizontal: spacing.lg, paddingVertical: spacing.md }}>
-                            {t(`commands.${COMMAND_KEY[trigger]}.empty`)}
+                            {people ? t('commands.coworker.emptyWithPeople') : t(`commands.${COMMAND_KEY[trigger]}.empty`)}
                         </AppText>
                     )
                 ) : (
                     <ScrollView style={{ maxHeight }} keyboardShouldPersistTaps="always" contentContainerStyle={{ paddingVertical: spacing.xs }}>
-                        {items.map(item => (
-                            <Pressable key={item.kind === 'skill' ? item.slug : item.id} onPress={() => onPick(item)} accessibilityRole="button" style={({ pressed }) => ({ minHeight: ROW, justifyContent: 'center', paddingHorizontal: spacing.lg, backgroundColor: pressed ? theme.muted : 'transparent' })}>
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                                    {item.kind === 'agent' && item.look === 'orb' && <ForemanOrb size={20} animated={false} facing="right" />}
-                                    <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
-                                        <AppText variant="callout" medium numberOfLines={1} style={{ flexShrink: 1 }}>
-                                            {item.name}
+                        {items.map((item, index) => {
+                            const locked = !pickable(item)
+                            const section = people && (index === 0 || items[index - 1].kind !== item.kind) ? (item.kind === 'member' ? t('people') : t('coworkers')) : null
+                            return (
+                                <View key={item.kind === 'skill' ? item.slug : `${item.kind}:${item.id}`}>
+                                    {section && (
+                                        <AppText variant="footnote" tone="muted" medium style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs }}>
+                                            {section}
                                         </AppText>
-                                        <AppText variant="footnote" tone="muted" numberOfLines={1} style={{ flexShrink: 2 }}>
-                                            {item.kind === 'agent' && item.hint ? `${mentionText(item)} · ${item.hint}` : item.kind === 'computer' && !item.online ? `${mentionText(item)} · ${t('offline')}` : mentionText(item)}
-                                        </AppText>
-                                    </View>
+                                    )}
+                                    <Pressable
+                                        onPress={() => onPick(item)}
+                                        disabled={locked}
+                                        accessibilityRole="button"
+                                        accessibilityState={{ disabled: locked }}
+                                        style={({ pressed }) => ({ minHeight: ROW, justifyContent: 'center', paddingHorizontal: spacing.lg, backgroundColor: pressed ? theme.muted : 'transparent', opacity: locked ? 0.55 : 1 })}
+                                    >
+                                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                                            {item.kind === 'agent' && item.look === 'orb' && <ForemanOrb size={20} animated={false} facing="right" />}
+                                            {item.kind === 'member' && <AuthorAvatar author={{ id: item.id, name: item.name, photo: item.avatarUrl ?? undefined }} size={20} />}
+                                            <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
+                                                <AppText variant="callout" medium numberOfLines={1} style={{ flexShrink: 1 }}>
+                                                    {item.name}
+                                                </AppText>
+                                                <AppText variant="footnote" tone="muted" numberOfLines={1} style={{ flexShrink: 2 }}>
+                                                    {locked ? t('cantSee', { box: people?.boxName ?? '' }) : item.kind === 'agent' && item.hint ? `${mentionText(item)} · ${item.hint}` : item.kind === 'computer' && !item.online ? `${mentionText(item)} · ${t('offline')}` : mentionText(item)}
+                                                </AppText>
+                                            </View>
+                                            {locked && <Icon name="lock" size={14} color={theme.mutedForeground} />}
+                                        </View>
+                                    </Pressable>
                                 </View>
-                            </Pressable>
-                        ))}
+                            )
+                        })}
                     </ScrollView>
                 )}
             </GlassSurface>

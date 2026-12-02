@@ -58,6 +58,7 @@ jest.mock('@/data/useMentionComputers', () => {
     return { useMentionComputers: () => computers }
 })
 jest.mock('@/data/useWorkspaceAgents', () => ({ useWorkspaceAgents: () => null }))
+jest.mock('@/data/InboxProvider', () => ({ useInbox: () => ({ state: 'loading', markRead: () => {} }) }))
 jest.mock('@/data/local-cache', () => ({
     cachedBoard: () => ({ read: () => null }),
     cachedForeman: () => ({ read: () => null }),

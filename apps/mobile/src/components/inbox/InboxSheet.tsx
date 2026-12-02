@@ -1,4 +1,4 @@
-import type { CoworkerRule, InboxItem } from '@rerun/contracts'
+import type { CoworkerRule } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { Alert, ScrollView, View } from 'react-native'
 import Animated, { FadeOut } from 'react-native-reanimated'
@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
-import { inboxCount, inboxSections, splitInbox } from '@/components/inbox/inbox'
+import { inboxCount, inboxSections, splitInbox, type InboxRowItem } from '@/components/inbox/inbox'
 import { InboxRow } from '@/components/inbox/InboxRow'
 import { AppText } from '@/components/ui/AppText'
 import { GlassButton, GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
@@ -33,19 +33,21 @@ export function InboxSheet() {
     const fresh = inbox.state === 'ready' && inbox.fresh
 
     // Opening a finished run is reading it, as on the web; a request stays until it is answered.
-    const open = (item: InboxItem) => {
-        if (item.status === 'done') inbox.markRead([item])
+    // A mention is read once opened too, on the message it was made in.
+    const open = (item: InboxRowItem) => {
+        if (item.status === 'done' || item.status === 'mentioned') inbox.markRead([item])
         router.back()
-        router.push({ pathname: '/chat/[id]', params: { id: item.sessionId, to: item.agentId } })
+        const message = item.status === 'mentioned' ? item.mention.messageId : null
+        router.push({ pathname: '/chat/[id]', params: { id: item.sessionId, to: item.agentId, ...(message && { message }) } })
     }
 
-    const changeRule = (item: InboxItem, rule: CoworkerRule, done: string) => {
+    const changeRule = (item: InboxRowItem, rule: CoworkerRule, done: string) => {
         const previous = ruleOf(item.agentId)
         setCoworkerRule(item.agentId, rule)
         Alert.alert(done, undefined, [{ text: t('undo'), onPress: () => previous && setCoworkerRule(item.agentId, previous) }, { text: t('ok'), style: 'cancel' }])
     }
 
-    const openSettings = (item: InboxItem) => router.push({ pathname: '/settings/coworker/[id]', params: { id: item.agentId, name: item.agentName } })
+    const openSettings = (item: InboxRowItem) => router.push({ pathname: '/settings/coworker/[id]', params: { id: item.agentId, name: item.agentName } })
 
     const confirmClearAll = () =>
         Alert.alert(t('clearAllTitle'), t('clearAllMessage', { count: requests.length }), [

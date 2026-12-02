@@ -122,6 +122,10 @@
             "muted": "تم كتم {name}.",
             "settings": "إعدادات الإشعارات",
             "cancel": "إلغاء"
+        },
+        "mention": {
+            "title": "أشار إليك {name}",
+            "detail": "في {agent}: {message}"
         }
     },
     "widgets": {

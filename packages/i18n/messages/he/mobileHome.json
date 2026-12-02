@@ -122,6 +122,10 @@
             "muted": "{name} מושתק.",
             "settings": "הגדרות התראות",
             "cancel": "ביטול"
+        },
+        "mention": {
+            "title": "אזכור מאת {name}",
+            "detail": "בשיחה עם {agent}: {message}"
         }
     },
     "widgets": {

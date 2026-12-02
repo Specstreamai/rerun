@@ -12,7 +12,7 @@ const mockFetchInbox = jest.fn<Promise<Inbox>, []>()
 const mockMarkInboxRead = jest.fn<Promise<void>, [unknown, string[] | 'all']>()
 
 jest.mock('expo-file-system', () => ({ Directory: class {}, File: class {}, Paths: {} }))
-jest.mock('@/api/inbox', () => ({ fetchInbox: () => mockFetchInbox(), markInboxRead: (caller: unknown, ids: string[] | 'all') => mockMarkInboxRead(caller, ids) }))
+jest.mock('@/api/inbox', () => ({ fetchInbox: () => mockFetchInbox(), fetchInboxMentions: async () => [], markInboxRead: (caller: unknown, ids: string[] | 'all') => mockMarkInboxRead(caller, ids) }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't', user: { id: 'u1' } }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }) }))
 jest.mock('@/auth/supabase', () => ({ supabase: require('@/test/realtime').fakeSupabase }))
 jest.mock('@/notifications/push', () => ({ setBadge: async () => {} }))

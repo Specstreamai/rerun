@@ -1,15 +1,21 @@
-import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, type AgentKindPolicy, type BoardAgent, type Box, type SkillSummary } from '@rerun/contracts'
+import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, type AgentKindPolicy, type BoardAgent, type Box, type MentionMember, type SkillSummary } from '@rerun/contracts'
 
 // The web composer's `@` and `/` menus, same strings: the engine reads `@handle` and `/slug` from the
-// text through its prompt, nothing parses them on the way.
+// text through its prompt. The hub reads a teammate's `@handle` to notify them.
 
 // `hint` tells apart two coworkers of the same name, by the Box each lives in. `preferred` opens the
 // list: the coworkers sharing the Box of the conversation. An `orb`, the Chief of Staff, comes before them.
 export type MentionAgent = { id: string; name: string; handle: string | null; hint?: string; preferred?: boolean; look?: AgentKindPolicy['look'] }
 // A computer linked to the workspace, `#handle` in a message. Offline ones stay in the list, after the others.
 export type MentionComputer = { id: string; name: string; handle: string; online: boolean }
-export type MentionItem = ({ kind: 'agent' } & MentionAgent) | ({ kind: 'skill' } & SkillSummary) | ({ kind: 'computer' } & MentionComputer)
+export type MentionItem = ({ kind: 'agent' } & MentionAgent) | ({ kind: 'member' } & MentionMember) | ({ kind: 'skill' } & SkillSummary) | ({ kind: 'computer' } & MentionComputer)
+
+// A teammate the Box is closed to stays in the list, to say why, but is never picked.
+export const pickable = (item: MentionItem): boolean => !(item.kind === 'member' && !item.canSee)
 export type MentionTrigger = '@' | '/' | '#'
+// The teammates of a conversation, and the Box that says why one of them cannot be picked. `selfId`, the
+// person typing, is never offered.
+export type MentionPeople = { members: MentionMember[]; boxName: string; selfId: string | null }
 export type MentionQuery = { trigger: MentionTrigger; query: string; start: number }
 
 export const MENTION_TRIGGERS: readonly MentionTrigger[] = ['@', '/', '#']
@@ -24,7 +30,8 @@ export function mentionQueryAt(text: string, caret: number, triggers: readonly M
     return { trigger: match[2] as MentionTrigger, query: match[3], start: caret - match[3].length - 1 }
 }
 
-export function mentionItems(mention: MentionQuery, agents: MentionAgent[], skills: SkillSummary[], computers: MentionComputer[] = []): MentionItem[] {
+// After `@`, the coworkers, then the teammates of the conversation, oldest member first.
+export function mentionItems(mention: MentionQuery, agents: MentionAgent[], skills: SkillSummary[], computers: MentionComputer[] = [], members: MentionMember[] = []): MentionItem[] {
     const query = mention.query.toLowerCase()
     if (mention.trigger === '#')
         return computers
@@ -36,14 +43,18 @@ export function mentionItems(mention: MentionQuery, agents: MentionAgent[], skil
             .filter(skill => skill.name.toLowerCase().includes(query) || skill.slug.toLowerCase().includes(query))
             .map(skill => ({ kind: 'skill' as const, ...skill }))
             .sort((a, b) => a.name.localeCompare(b.name))
-    return agents
-        .filter(agent => [agent.name, agent.handle ?? '', agent.hint ?? ''].some(field => field.toLowerCase().includes(query)))
-        .map(agent => ({ kind: 'agent' as const, ...agent }))
-        .sort((a, b) => Number(b.look === 'orb') - Number(a.look === 'orb') || Number(b.preferred ?? false) - Number(a.preferred ?? false) || a.name.localeCompare(b.name))
+    return [
+        ...agents
+            .filter(agent => [agent.name, agent.handle ?? '', agent.hint ?? ''].some(field => field.toLowerCase().includes(query)))
+            .map(agent => ({ kind: 'agent' as const, ...agent }))
+            .sort((a, b) => Number(b.look === 'orb') - Number(a.look === 'orb') || Number(b.preferred ?? false) - Number(a.preferred ?? false) || a.name.localeCompare(b.name)),
+        ...members.filter(member => member.name.toLowerCase().includes(query) || member.handle.includes(query)).map(member => ({ kind: 'member' as const, ...member })),
+    ]
 }
 
 export function mentionText(item: MentionItem): string {
     if (item.kind === 'computer') return `#${item.handle}`
+    if (item.kind === 'member') return `@${item.handle}`
     return item.kind === 'skill' ? `/${item.slug}` : `@${item.handle || item.name}`
 }
 

@@ -122,6 +122,10 @@
             "muted": "{name} este pe silențios.",
             "settings": "Setări de notificare",
             "cancel": "Anulați"
+        },
+        "mention": {
+            "title": "{name} v-a menționat",
+            "detail": "În {agent}: {message}"
         }
     },
     "widgets": {

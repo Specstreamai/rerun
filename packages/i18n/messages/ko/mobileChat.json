@@ -27,7 +27,9 @@
             "coworker": {
                 "menuLabel": "@ 동료 멘션",
                 "description": "이 대화에 동료를 불러와요",
-                "empty": "이 워크스페이스에 아직 다른 동료가 없어요"
+                "empty": "이 워크스페이스에 아직 다른 동료가 없어요",
+                "descriptionWithPeople": "동료를 초대하거나 팀원에게 알리기",
+                "emptyWithPeople": "일치하는 동료나 팀원이 없어요"
             },
             "skill": {
                 "menuLabel": "/ 스킬 사용",
@@ -43,7 +45,10 @@
                 "menuLabel": "/btw 옆에서 질문하기",
                 "description": "빠른 질문, 코워커는 계속 작업합니다"
             }
-        }
+        },
+        "people": "팀원",
+        "coworkersAndPeople": "동료와 팀원",
+        "cantSee": "{box} 볼 수 없음"
     },
     "desktop": {
         "connecting": "화면에 연결하는 중…",

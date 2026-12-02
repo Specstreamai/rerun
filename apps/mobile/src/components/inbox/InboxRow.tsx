@@ -1,5 +1,5 @@
-import type { CoworkerRule, InboxItem } from '@rerun/contracts'
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import type { CoworkerRule } from '@rerun/contracts'
+import { firstNameOf, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useRef } from 'react'
 import { Pressable, View } from 'react-native'
 import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable'
@@ -7,7 +7,8 @@ import { useTranslations } from 'use-intl'
 
 import { AVATAR } from '@/components/home/CoworkerRow'
 import { minutesSince } from '@/components/home/board'
-import { moodOfInbox } from '@/components/inbox/inbox'
+import { AuthorAvatar } from '@/components/chat/AuthorAvatar'
+import { moodOfInbox, type InboxRowItem } from '@/components/inbox/inbox'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { Icon } from '@/components/ui/Icon'
@@ -20,13 +21,13 @@ import { brand, spacing } from '@/theme/tokens'
 const ACTION_WIDTH = 96
 
 type InboxRowProps = {
-    item: InboxItem
-    onOpen: (item: InboxItem) => void
-    onMarkRead: (item: InboxItem) => void
+    item: InboxRowItem
+    onOpen: (item: InboxRowItem) => void
+    onMarkRead: (item: InboxRowItem) => void
     // The caller's rule for the row's coworker, null until read: only the settings link is offered then.
     rule: CoworkerRule | null
-    onRule: (item: InboxItem, rule: CoworkerRule, done: string) => void
-    onSettings: (item: InboxItem) => void
+    onRule: (item: InboxRowItem, rule: CoworkerRule, done: string) => void
+    onSettings: (item: InboxRowItem) => void
 }
 
 // One row of the web's inbox. The web's hover button is a swipe here, and a long press for whoever
@@ -37,8 +38,10 @@ export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }:
     const timeAgo = useTimeAgo()
     const t = useTranslations('mobileHome.inbox')
     const minutes = minutesSince(item.updatedAt)
-    const headline = item.message ?? item.title
-    const detail = item.message ? t('row.detail', { agent: item.agentName, title: item.title }) : t(`sentences.${item.status}`, { agent: item.agentName })
+    const mention = item.status === 'mentioned' ? item.mention : null
+    // A teammate's mention reads as theirs: who called you, then where and what they wrote.
+    const headline = mention ? t('mention.title', { name: firstNameOf(mention.authorName) }) : (item.message ?? item.title)
+    const detail = mention ? t('mention.detail', { agent: item.agentName, message: mention.message }) : item.message ? t('row.detail', { agent: item.agentName, title: item.title }) : t(`sentences.${item.status as Exclude<InboxRowItem['status'], 'mentioned'>}`, { agent: item.agentName })
 
     const markRead = () => {
         Haptics.selectionAsync()
@@ -81,7 +84,7 @@ export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }:
             >
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg, paddingVertical: spacing.md, paddingHorizontal: spacing.xl }}>
                     <View style={{ paddingTop: 2 }}>
-                        <CoworkerAvatar coworker={{ id: item.agentId, kind: item.agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: moodOfInbox(item.status) }} size={AVATAR} facing="right" animated={false} />
+                        {mention ? <AuthorAvatar author={{ id: mention.id, name: mention.authorName, photo: mention.authorAvatarUrl ?? undefined }} size={AVATAR} /> : <CoworkerAvatar coworker={{ id: item.agentId, kind: item.agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: moodOfInbox(item.status) }} size={AVATAR} facing="right" animated={false} />}
                     </View>
                     <View style={{ flex: 1, gap: 2 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
@@ -95,7 +98,7 @@ export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }:
                             )}
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                            <AppText variant="footnote" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.4} style={{ flex: 1 }}>
+                            <AppText variant="footnote" tone="muted" numberOfLines={mention ? 2 : 1} maxFontSizeMultiplier={1.4} style={{ flex: 1 }}>
                                 {detail}
                             </AppText>
                             {item.count > 1 && (

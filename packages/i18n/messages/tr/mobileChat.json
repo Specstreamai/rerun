@@ -27,7 +27,9 @@
             "coworker": {
                 "menuLabel": "@ Coworker anın",
                 "description": "Bu konuşmaya bir coworker katın",
-                "empty": "Bu çalışma alanında henüz başka coworker yok"
+                "empty": "Bu çalışma alanında henüz başka coworker yok",
+                "descriptionWithPeople": "Bir coworker katın veya bir ekip arkadaşınızı bilgilendirin",
+                "emptyWithPeople": "Eşleşen coworker veya ekip arkadaşı yok"
             },
             "skill": {
                 "menuLabel": "/ Skill kullanın",
@@ -43,7 +45,10 @@
                 "menuLabel": "/btw Arada sor",
                 "description": "Kısa soru, coworker'ınız çalışmaya devam eder"
             }
-        }
+        },
+        "people": "Kişiler",
+        "coworkersAndPeople": "Coworker'lar ve kişiler",
+        "cantSee": "Erişimi yok: {box}"
     },
     "desktop": {
         "connecting": "Ekrana bağlanılıyor…",
