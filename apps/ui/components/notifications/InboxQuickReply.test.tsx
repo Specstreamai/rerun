@@ -20,7 +20,7 @@ vi.mock('motion/react', async () => {
     // One component per tag: a fresh one on each read would remount the step, and its receipt, on every render.
     const tags = new Map<string, unknown>()
     const motion = new Proxy({}, { get: (_target, tag: string) => tags.get(tag) ?? tags.set(tag, forwardRef<HTMLElement, Record<string, unknown>>((props, ref) => h(tag, { ...strip(props), ref }))).get(tag) })
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion, useIsPresent: () => presence.present }
+    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion, useIsPresent: () => presence.present, useReducedMotion: () => false }
 })
 
 vi.mock('@rerun/ui/inbox', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/ui/inbox')>()), CoworkerFace: () => null }))

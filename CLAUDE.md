@@ -54,6 +54,20 @@ Rerun's colours are `brand`, `brand-text` and `brand-tint`.
 - A palette that says nothing about a state (categories, avatars, stars, syntax) stays as it is and
   is listed in `DECORATIVE` of `apps/ui/lib/status-palette.test.ts`, which fails on any other hue.
 
+# Where a UI component lives
+
+`@rerun/ui` (`packages/ui`) is the kit of every app: the web app, the desktop app, the landing and
+the admin.
+
+- A generic component (a primitive, a menu, a form control, a skeleton) is born in `packages/ui/src`
+  (`primitives`, `forms`…) and exported from its `index.ts`. Before writing one, look there and in
+  `apps/ui/components/ui`.
+- `apps/ui/components/ui/*.tsx` holds one-line re-exports of the kit, plus the few components that
+  need the app itself (a store, uploads, the docs): the app imports `@/components/ui/x` either way.
+- The package never imports `next/*` nor next-intl: its text goes through `useKitTranslations`.
+- A component of the kit is shown in the gallery (`/render/kit` of the admin, `/brand/ui` of the
+  landing), and two components never do the same job under two names.
+
 # Dialogs share one header
 
 Every dialog of `apps/ui` opens on the same header: `DialogHeaderBar`

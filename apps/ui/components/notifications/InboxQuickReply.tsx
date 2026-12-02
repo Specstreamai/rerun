@@ -264,7 +264,7 @@ function QuickReplyDone({ pass, onBack, onOpenConversation }: { pass: QuickReply
     const which = answered > 0 && skipped > 0 ? 'both' : answered > 0 ? 'answered' : skipped > 0 ? 'skipped' : 'none'
     return (
         <div className="flex flex-col items-center gap-3 px-4 py-6 text-center">
-            <GlassCheck />
+            <GlassCheck size={56} />
             <div className="flex flex-col gap-1">
                 <p className="text-base font-semibold text-foreground">{stillWaiting.length > 0 ? t('passDone') : t('allCaughtUp')}</p>
                 {which !== 'none' && <p className="text-sm text-muted-foreground">{t('summary', { which, answered, skipped })}</p>}

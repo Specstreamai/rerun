@@ -36,3 +36,6 @@ It has no tests and no dev server of its own: a change is seen in the app that r
 - An import path works only once it has its line in the `exports` of `package.json`.
 - A colour that says how something went is a token of `src/theme.css` (`success`, `warning`, `info`,
   `attention`, `destructive`), never a Tailwind hue: `apps/ui/lib/status-palette.test.ts` fails on one.
+- A generic component is born here, never in `apps/ui/components/ui`, which only re-exports the kit
+  plus the few components that need the app itself (its dialog, uploads, docs links). Every
+  component shows in the gallery (`/brand/ui` of the landing, `/render/kit` of the admin).
