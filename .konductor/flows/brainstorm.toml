@@ -1,0 +1,17 @@
+# Konductor flow to talk a Linear issue through before deciding anything: one step that explains the issue clearly,
+# then the chat stays open to brainstorm. No plan, no code, no PR.
+# It reads no issue variable nor attach_issue, so it also starts on an existing workspace (Command palette › Run flow…).
+# Format: https://github.com/ClementJanssens/konductor/blob/master/docs/flows.md
+name = "Brainstorm"
+description = "Explains a Linear issue clearly, then the chat stays open to brainstorm it."
+match = { labels = ["Brainstorm"] }
+
+[[steps]]
+id = "explain"
+title = "Explain the issue"
+chat = "brainstorm"
+model = "opus-5-5-1m"
+prompt = """
+Lis le ticket Linear de ce workspace (son identifiant est dans la branche `{{workspace.branch}}`, sinon demande-le-moi).
+Explique-moi simplement ce qui se passe ici, puis on en discute ensemble. Rien à coder.
+"""
