@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, renameSync, statSync } from 'node:fs'
+import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readdirSync, readSync, renameSync, rmSync, statSync } from 'node:fs'
+import { basename, dirname, resolve } from 'node:path'
 import { createClient, type Client } from '@libsql/client'
 import { logger } from '../lib/logger.js'
 
@@ -27,12 +28,19 @@ export async function rescueReplacedDatabase(client: Client, file: string): Prom
     try {
         await client.execute({ sql: 'VACUUM INTO ?', args: [rescued] })
     } catch (err) {
+        rmSync(rescued, { force: true })
         logger.error({ file, err: String(err) }, 'database replaced under the engine, not rescued')
         return false
     }
     try {
         client.close()
     } catch {}
+    // Only the latest replacement is kept: a routine that runs the same `sed -i` would otherwise pile
+    // up a copy of the database at each pass.
+    const name = basename(file)
+    for (const entry of readdirSync(dirname(file))) {
+        if (entry.startsWith(name) && entry.includes('.replaced-')) rmSync(resolve(dirname(file), entry), { force: true })
+    }
     for (const suffix of ['', '-wal', '-shm']) {
         if (existsSync(file + suffix)) renameSync(file + suffix, `${file}${suffix}.replaced-${stamp}`)
     }
@@ -59,7 +67,46 @@ async function open(key: string, file: string, dir: string): Promise<Client> {
     return client
 }
 
+const SQLITE_HEADER = 'SQLite format 3\0'
+
+// Read from the bytes rather than through a connection: one opened on the path would share the `-wal`
+// and `-shm` of the connection still holding the old file. A rewrite that shifts bytes, like the
+// `sed -i` of RER-656, leaves a size that is no longer a whole number of pages.
+function looksLikeSqliteFile(file: string): boolean {
+    let fd: number
+    try {
+        fd = openSync(file, 'r')
+    } catch {
+        return false
+    }
+    try {
+        const header = Buffer.alloc(18)
+        if (readSync(fd, header, 0, 18, 0) < 18 || header.toString('latin1', 0, 16) !== SQLITE_HEADER) return false
+        const rawPageSize = header.readUInt16BE(16)
+        const pageSize = rawPageSize === 1 ? 65536 : rawPageSize
+        const size = fstatSync(fd).size
+        return pageSize >= 512 && size > 0 && size % pageSize === 0
+    } finally {
+        closeSync(fd)
+    }
+}
+
+// A coworker's script writes its database too (RERUN_AGENT_DB): a backup moved over it, or a rebuild
+// renamed in place, is what it asked for and is adopted. Only a file gone or broken is written back.
+async function adoptReplacement(key: string, store: Store, file: string, dir: string): Promise<Client> {
+    try {
+        await store.client.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+    } catch {}
+    try {
+        store.client.close()
+    } catch {}
+    pool.delete(key)
+    logger.warn({ file }, 'database replaced under the engine by another database, adopted')
+    return open(key, file, dir)
+}
+
 async function rescue(key: string, store: Store, file: string, dir: string): Promise<Client> {
+    if (looksLikeSqliteFile(file)) return adoptReplacement(key, store, file, dir)
     if (!(await rescueReplacedDatabase(store.client, file))) {
         store.inode = fileInode(file)
         return store.client

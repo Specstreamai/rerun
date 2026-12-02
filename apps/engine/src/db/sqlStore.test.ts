@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -9,7 +9,7 @@ const { describe, expect, it } = await import('vitest')
 const { createClient } = await import('@libsql/client')
 const { dropVectorIndex, openStore, listTables, readTableRows, groupTableRows, deleteTableRows, dropTable, executeStore, queryStore, assertNoAttach, assertNoSqlFileAccess, assertReadOnlySql, withBusyRetry } = await import('./sqlStore.js')
 const { getAgentDb, readAgentDbSchema } = await import('./agentDb.js')
-const { agentDataDbPath } = await import('../config/paths.js')
+const { agentDataDbPath, agentDataDir } = await import('../config/paths.js')
 
 const AGENT = 'agent-data-test'
 
@@ -37,6 +37,42 @@ describe('an agent.db replaced under the engine (RER-656)', () => {
         expect(Number(rs.rows[0].n)).toBe(2)
         expect(existsSync(agentDataDbPath(id))).toBe(true)
         expect(await getAgentDb(id)).toBe(rescued)
+    })
+
+    it('is written back when what replaced it is not a whole database', async () => {
+        const id = 'agent-db-broken'
+        const file = agentDataDbPath(id)
+        const client = await getAgentDb(id)
+        await client.executeMultiple("CREATE TABLE rules (id INTEGER PRIMARY KEY, resolved_by TEXT); INSERT INTO rules (resolved_by) VALUES ('alice'), ('ana');")
+        await client.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+        writeFileSync(`${file}.tmp`, Buffer.concat([readFileSync(file), Buffer.from(' shifted by a text edit')]))
+        renameSync(`${file}.tmp`, file)
+
+        const rescued = await getAgentDb(id)
+        const rs = await rescued.execute('SELECT count(*) AS n FROM rules')
+        expect(Number(rs.rows[0].n)).toBe(2)
+        expect(readdirSync(agentDataDir(id)).some(name => name.startsWith('agent.db.replaced-'))).toBe(true)
+    })
+
+    it('adopts another database moved over it on purpose', async () => {
+        const id = 'agent-db-restored'
+        const file = agentDataDbPath(id)
+        const client = await getAgentDb(id)
+        await client.executeMultiple("CREATE TABLE rules (id INTEGER PRIMARY KEY, resolved_by TEXT); INSERT INTO rules (resolved_by) VALUES ('alice');")
+
+        const backup = resolve(mkdtempSync(resolve(tmpdir(), 'rerun-agentdb-backup-')), 'backup.db')
+        const writer = createClient({ url: `file:${backup}` })
+        await writer.executeMultiple("CREATE TABLE rules (id INTEGER PRIMARY KEY, resolved_by TEXT); INSERT INTO rules (resolved_by) VALUES ('bob'), ('carla'), ('dan');")
+        writer.close()
+        renameSync(backup, file)
+
+        const adopted = await getAgentDb(id)
+        expect(adopted).not.toBe(client)
+        const rs = await adopted.execute('SELECT resolved_by FROM rules ORDER BY id')
+        expect(rs.rows.map(row => row.resolved_by)).toEqual(['bob', 'carla', 'dan'])
+        const check = await adopted.execute('PRAGMA integrity_check')
+        expect(Object.values(check.rows[0])[0]).toBe('ok')
+        expect(readdirSync(agentDataDir(id)).filter(name => name.includes('.replaced-'))).toEqual([])
     })
 })
 

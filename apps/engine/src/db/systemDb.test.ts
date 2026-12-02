@@ -167,6 +167,8 @@ describe('a system.db replaced under the engine (RER-656)', () => {
         expect(rescued.client).not.toBe(client)
         expect(await countMessages(rescued.client)).toBe(351)
         expect(await integrity(file)).toBe('ok')
+        const mode = await rescued.client.execute('PRAGMA journal_mode')
+        expect(Object.values(mode.rows[0])[0]).toBe('wal')
         expect(replacedFiles(id)).toEqual(expect.arrayContaining([expect.stringMatching(/^system\.db\.replaced-/)]))
         expect(await getSystemDb(id)).toBe(rescued)
     })
@@ -180,6 +182,23 @@ describe('a system.db replaced under the engine (RER-656)', () => {
         const rescued = await getSystemDb(id)
         expect(await countMessages(rescued.client)).toBe(20)
         expect(await integrity(systemDbPath(id))).toBe('ok')
+    })
+
+    it('keeps only the latest replacement beside it', async () => {
+        const id = 'replaced-twice'
+        const file = systemDbPath(id)
+        const { client } = await getSystemDb(id)
+        await insertMessages(client, 0, 20)
+        await client.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+
+        sedInPlace(file, "resolved_by='alice'", "resolved_by='bob, then someone else'")
+        const first = await getSystemDb(id)
+        sedInPlace(file, "resolved_by='alice'", "resolved_by='bob, then someone else'")
+        const second = await getSystemDb(id)
+
+        expect(second.client).not.toBe(first.client)
+        expect(await countMessages(second.client)).toBe(20)
+        expect(replacedFiles(id).filter(name => name.startsWith('system.db.replaced-'))).toHaveLength(1)
     })
 })
 

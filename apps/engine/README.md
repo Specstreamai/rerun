@@ -84,10 +84,18 @@ A script reaches the two SQL databases through `RERUN_AGENT_DB` and `RERUN_SHARE
 workspace through `RERUN_WORKSPACE`.
 
 `system.db` and `agent.db` are binary SQLite files the engine keeps open. A tool that rewrites a file
-by renaming a new one over it (`sed -i`, an editor, a restore) leaves the engine on the old one: the
-next time it reaches the database, it writes what it still holds back at the path and keeps what
-replaced it beside it, as `system.db.replaced-<time>` (same for `-wal` and `-shm`). At start, a
-coworker whose `system.db` cannot be read is logged and left out, without stopping the others.
+by renaming a new one over it (`sed -i`, an editor, a restore) leaves the engine on the old one. The
+next time the engine reaches the database:
+
+- `system.db`, which only the engine writes, is written back from what the engine still holds, in WAL
+  mode, and what replaced it is kept beside it as `system.db.replaced-<time>` (same for `-wal` and
+  `-shm`). Only the latest replacement is kept.
+- `agent.db`, which the coworker's scripts write too, is adopted when another whole database was moved
+  over it (a backup, a rebuild renamed in place). It is written back the same way only when the file is
+  gone or is no longer a whole SQLite database.
+
+At start, a coworker whose `system.db` cannot be read is logged and left out, without stopping the
+others.
 
 ## Sealed credentials
 

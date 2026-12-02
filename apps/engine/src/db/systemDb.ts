@@ -380,6 +380,9 @@ export async function migrateSystemDb(client: Client, file: string): Promise<voi
 async function open(id: string): Promise<SystemDb> {
     mkdirSync(agentDataDir(id), { recursive: true })
     const client = createClient({ url: `file:${systemDbPath(id)}` })
+    // The ladder sets WAL only on a new file: one written back by `rescueReplacedDatabase` (VACUUM INTO)
+    // arrives in rollback mode, already at the latest version.
+    await client.execute('PRAGMA journal_mode = WAL')
     await migrateSystemDb(client, systemDbPath(id))
     const entry: SystemDb = { client, db: drizzle(client, { schema }) }
     pool.set(id, entry)
