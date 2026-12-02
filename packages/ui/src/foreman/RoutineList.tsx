@@ -228,7 +228,7 @@ function StatusSubline({ routine, now, rule }: { routine: RoutineEntry; now: num
             <span
                 className={cn(
                     'flex min-w-0 items-center gap-1.5 transition-opacity duration-200 [grid-area:1/1] group-hover/status:opacity-0 group-focus-visible:opacity-0',
-                    status.tone === 'running' ? 'text-emerald-600 dark:text-emerald-400' : 'text-brand-text'
+                    status.tone === 'running' ? 'text-success' : 'text-brand-text'
                 )}
             >
                 <LiveDot tone={status.tone} />
@@ -240,7 +240,7 @@ function StatusSubline({ routine, now, rule }: { routine: RoutineEntry; now: num
 }
 
 function LiveDot({ tone }: { tone: RoutineStatus['tone'] }) {
-    const color = tone === 'running' ? 'bg-emerald-400' : 'bg-brand-text'
+    const color = tone === 'running' ? 'bg-success' : 'bg-brand-text'
     return (
         <span className="relative flex size-1.5 shrink-0">
             <span className={cn('absolute inline-flex size-full animate-ping rounded-full opacity-60', color)} />

@@ -449,7 +449,7 @@ export function InboxSurface<T extends InboxEntry>({
                             <InboxIcon className="size-4 shrink-0" />
                             <span className="min-w-0 flex-1 truncate text-start">{t('inbox.needsYouRow')}</span>
                             {needs > 0 && (
-                                <span className="relative flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-medium text-white tabular-nums">
+                                <span className="relative flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium text-white tabular-nums">
                                     {pulse > 0 && !reducedMotion && (
                                         <motion.span
                                             key={pulse}
@@ -457,7 +457,7 @@ export function InboxSurface<T extends InboxEntry>({
                                             initial={{ opacity: 0.8, scale: 1 }}
                                             animate={{ opacity: 0, scale: 1.8 }}
                                             transition={{ duration: 0.8, ease: 'easeOut' }}
-                                            className="pointer-events-none absolute inset-0 rounded-full border border-red-500"
+                                            className="pointer-events-none absolute inset-0 rounded-full border border-destructive"
                                         />
                                     )}
                                     {needs}
@@ -664,8 +664,8 @@ function AnnouncementLine({ announcement, animated }: { announcement: InboxAnnou
                 <span className="relative flex">
                     <BellIcon className="size-4" />
                     <span aria-hidden className="absolute -top-0.5 -end-0.5 flex size-2">
-                        <span className="absolute inset-0 animate-ping rounded-full bg-red-500 motion-reduce:hidden" />
-                        <span className="relative size-2 rounded-full bg-red-500 ring-2 ring-card" />
+                        <span className="absolute inset-0 animate-ping rounded-full bg-destructive motion-reduce:hidden" />
+                        <span className="relative size-2 rounded-full bg-destructive ring-2 ring-card" />
                     </span>
                 </span>
                 <span>{t.rich('inbox.newUpdates', { count: bundled, b: chunks => <span className="font-semibold tabular-nums">{chunks}</span> })}</span>
@@ -725,7 +725,7 @@ function InboxPillContent({ items, compact = false }: { items: InboxEntry[]; com
         <span className="relative flex min-w-0 items-center gap-2 text-sm font-medium whitespace-nowrap text-foreground">
             <span className="relative flex">
                 <BellIcon className="size-4" />
-                {items.length > 0 && <span aria-hidden className="absolute -top-0.5 -end-0.5 size-2 rounded-full bg-red-500 ring-2 ring-card" />}
+                {items.length > 0 && <span aria-hidden className="absolute -top-0.5 -end-0.5 size-2 rounded-full bg-destructive ring-2 ring-card" />}
             </span>
             <span className={cn('flex min-w-0 items-center gap-2', compact && 'pe-1 max-sm:hidden @max-4xl/board:hidden')}>
                 {stack.length > 0 && (
@@ -758,7 +758,7 @@ function PillCounts({ items }: { items: InboxEntry[] }) {
             )}
             {needs > 0 && done > 0 && <span className="text-muted-foreground">·</span>}
             {done > 0 && (
-                <span className="text-emerald-500">{t.rich('inbox.doneRich', { count: done, b: bold })}</span>
+                <span className="text-success">{t.rich('inbox.doneRich', { count: done, b: bold })}</span>
             )}
         </span>
     )

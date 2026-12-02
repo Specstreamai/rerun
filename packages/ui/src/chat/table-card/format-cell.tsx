@@ -30,7 +30,7 @@ export function formatCell(value: unknown, format: string | undefined, context: 
         case 'progress':
             return <Progress value={Number(value)} />
         case 'boolean':
-            return isTruthyCell(value) ? <CheckIcon className="size-3.5 text-green-500" /> : <MinusIcon className="size-3.5 text-muted-foreground/50" />
+            return isTruthyCell(value) ? <CheckIcon className="size-3.5 text-success" /> : <MinusIcon className="size-3.5 text-muted-foreground/50" />
         case 'tag':
             return (
                 <Badge size="xs" tone={toneOf(cellText(value), context.tones)} glow={false}>

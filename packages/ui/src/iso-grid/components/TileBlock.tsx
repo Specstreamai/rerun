@@ -189,7 +189,7 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                     {/* 2.5 itérations : finit pile sur la keyframe 50% (opacité 1 = base), donc le
                         gel est invisible et aucun fill-mode n'est nécessaire. */}
                     <span className="flex" style={{ animation: anim('agent-waiting-dot 1.5s ease-in-out 2.5') }}>
-                        <HandIcon className="size-3 text-cyan-400" />
+                        <HandIcon className="size-3 text-info" />
                     </span>
                 </div>
             )}

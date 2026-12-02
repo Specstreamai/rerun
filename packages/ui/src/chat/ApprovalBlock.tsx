@@ -33,9 +33,9 @@ export type ApprovalBlockProps = {
 export function ApprovalBlock({ label, icon: ToolIcon, iconSrc, message, preview, responded, loading, onChoose, renderText = text => text, className }: ApprovalBlockProps) {
     const t = useKitTranslations()
     return (
-        <div className={cn('rounded-md border border-amber-500/30 bg-amber-500/5 p-3 space-y-2', className)}>
+        <div className={cn('rounded-md border border-warning/30 bg-warning/5 p-3 space-y-2', className)}>
             <div className="flex items-center gap-2 text-sm">
-                <ShieldAlertIcon className="size-4 shrink-0 text-amber-400" />
+                <ShieldAlertIcon className="size-4 shrink-0 text-warning" />
                 {iconSrc ? (
                     <img src={iconSrc} alt="" aria-hidden className="size-3.5 shrink-0 object-contain" style={{ filter: brandIconFilter(iconSrc) }} />
                 ) : (

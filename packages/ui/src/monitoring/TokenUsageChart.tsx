@@ -140,7 +140,7 @@ export function TokenUsageChart({ metric = 'tokens', breakdown = 'total', chartT
                         <span>{metric === 'cost' ? t('monitoring.usage.totalCost') : t('monitoring.usage.totalTokens')}</span>
                         <span>·</span>
                         <span>{t('monitoring.usage.runs', { count: stat.runCount })}</span>
-                        {stat.delta !== null && <span className={stat.delta >= 0 ? 'text-emerald-500' : 'text-rose-500'}>{stat.delta >= 0 ? '▲' : '▼'} {Math.abs(stat.delta).toFixed(0)}%</span>}
+                        {stat.delta !== null && <span className={stat.delta >= 0 ? 'text-success' : 'text-destructive'}>{stat.delta >= 0 ? '▲' : '▼'} {Math.abs(stat.delta).toFixed(0)}%</span>}
                     </div>
                     <ChartContainer config={{ v: { label: metric === 'cost' ? t('monitoring.usage.cost') : t('monitoring.usage.tokens'), color: CHART_PALETTE[0] } }} className="mt-2 h-16 w-full aspect-auto">
                         <AreaChart data={stat.sparkRows} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>

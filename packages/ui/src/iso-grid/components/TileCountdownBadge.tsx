@@ -23,7 +23,7 @@ export function TileCountdownBadge({ countdown, results, waiting = false }: { co
         <span className="iso-buddy-label flex h-[11px] items-center gap-1 rounded-full px-1 text-[7px] font-medium whitespace-nowrap tabular-nums">
             {waiting && showsResults && (
                 <>
-                    <HandIcon className="size-[8px] shrink-0 text-cyan-400" />
+                    <HandIcon className="size-[8px] shrink-0 text-info" />
                     <span aria-hidden className="h-[6px] w-px shrink-0 bg-current opacity-30" />
                 </>
             )}

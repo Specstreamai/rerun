@@ -10,9 +10,9 @@ import { useKitTranslations, useUiLocale } from '../locale'
 import type { KitTranslator } from '../kit-translator'
 
 export const RUN_STATUS_META: Record<Run['status'], { icon: LucideIcon; color: string; tint: string; tone: BadgeTone }> = {
-    running: { icon: LoaderIcon, color: 'text-amber-400', tint: 'border-amber-400/20 bg-amber-400/10 text-amber-400', tone: 'orange' },
-    done: { icon: CheckIcon, color: 'text-emerald-400', tint: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-400', tone: 'green' },
-    error: { icon: AlertCircleIcon, color: 'text-red-400', tint: 'border-red-400/20 bg-red-400/10 text-red-400', tone: 'red' },
+    running: { icon: LoaderIcon, color: 'text-warning', tint: 'border-warning/20 bg-warning/10 text-warning', tone: 'orange' },
+    done: { icon: CheckIcon, color: 'text-success', tint: 'border-success/20 bg-success/10 text-success', tone: 'green' },
+    error: { icon: AlertCircleIcon, color: 'text-destructive', tint: 'border-destructive/20 bg-destructive/10 text-destructive', tone: 'red' },
     cancelled: { icon: BanIcon, color: 'text-muted-foreground', tint: 'border-muted-foreground/20 bg-muted-foreground/10 text-muted-foreground', tone: 'neutral' },
 }
 

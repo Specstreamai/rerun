@@ -201,7 +201,7 @@ export function StoryActivityCard({
                                 </div>
                             ) : (
                                 <p className="flex items-center gap-1.5 truncate text-[13px] font-medium text-foreground">
-                                    <Check className="size-3.5 shrink-0 text-emerald-500" />
+                                    <Check className="size-3.5 shrink-0 text-success" />
                                     {actions.at(-1)}
                                 </p>
                             )}
@@ -239,7 +239,7 @@ function RunningLine({ action, told, count }: { action: string; told: number; co
     return (
         <>
             <div className="flex min-w-0 items-center gap-2">
-                <SpinnerIcon className="size-3 shrink-0 animate-spin text-orange-500" />
+                <SpinnerIcon className="size-3 shrink-0 animate-spin text-attention" />
                 <TextShimmer className="max-w-full truncate text-[13px] font-medium [--shimmer-base:color-mix(in_oklab,var(--foreground)_72%,transparent)]" duration={1.4} spread={20}>
                     {action}
                 </TextShimmer>
@@ -247,7 +247,7 @@ function RunningLine({ action, told, count }: { action: string; told: number; co
             <div className="mt-1.5 flex items-center gap-2">
                 <div className="flex flex-1 gap-0.5">
                     {Array.from({ length: count }, (_, index) => (
-                        <span key={index} className={cn('h-[3px] flex-1 rounded-full transition-colors duration-300', index <= told ? 'bg-orange-500/80' : 'bg-foreground/10')} />
+                        <span key={index} className={cn('h-[3px] flex-1 rounded-full transition-colors duration-300', index <= told ? 'bg-attention/80' : 'bg-foreground/10')} />
                     ))}
                 </div>
                 <span className="font-mono text-[9px] text-foreground/40 tabular-nums">

@@ -104,7 +104,7 @@ export function ActionApprovalBlock({ approvals, onSubmit, disabled, inline, cla
         <div className={cn('relative space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4', !inline && 'mb-2', className)}>
             <BorderBeam animated pattern="arcs" tone="orange" glow width={1} duration={7} />
             <div className="flex items-center gap-2.5 text-sm">
-                <Icon size="sm" tone="orange" icon={ShieldAlertIcon} className="bg-orange-500/10 text-foreground" />
+                <Icon size="sm" tone="orange" icon={ShieldAlertIcon} className="bg-attention/10 text-foreground" />
                 <span className="font-medium text-foreground">{t('chat.actionApproval.title')}</span>
             </div>
             <AnimatePresence mode="wait" initial={false}>
