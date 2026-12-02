@@ -32,6 +32,8 @@ export type AppDefinition = AppInfo & {
     wakePayload(event: string, envelope: LinkupEnvelope, account: WakeAccount, attachments: AttachmentSummary[]): Record<string, unknown>
     // The ids a file of this envelope is downloaded with, besides its own.
     attachmentBase(envelope: LinkupEnvelope): AttachmentRef
+    // Who wrote, for an app whose account routes each sender to a coworker of their own.
+    senderNumber?(envelope: LinkupEnvelope): string | null
     wakeTrigger: { name: string; description(brandName: string): string; prompt(events: string[]): string }
     // What the account is called in the app, and the id that tells one person from another across
     // reconnects: the free trial is claimed on it.
@@ -78,6 +80,7 @@ const APPS: Record<AppSlug, AppDefinition> = {
         envelopeKind: whatsappEvents.envelopeKind,
         wakePayload: whatsappEvents.wakePayload,
         attachmentBase: whatsappEvents.attachmentBase,
+        senderNumber: whatsappEvents.senderNumber,
         wakeTrigger: { name: 'WhatsApp messages', description: brandName => `Created by WhatsApp Pro. Fired by ${brandName} when a message reaches the WhatsApp number.`, prompt: whatsappEvents.wakeTriggerPrompt },
         profile: whatsappProfile,
         signInRefusal: whatsappSignInRefusal,

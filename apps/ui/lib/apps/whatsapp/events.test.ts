@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseEnvelope } from '@/lib/apps/linkup/envelope'
 import type { AttachmentSummary } from '@/lib/apps/attachments'
-import { attachmentBase, envelopeKind, wakePayload } from './events'
+import { attachmentBase, envelopeKind, senderNumber, wakePayload } from './events'
 
 const MESSAGE = JSON.stringify({
     event_id: 'evt_wa_1',
@@ -70,5 +70,21 @@ describe('attachments', () => {
         const voice: AttachmentSummary = { type: 'audio', name: 'audio-3EB0.ogg', mimeType: 'audio/ogg', byteSize: 41_000, durationMs: 12_000, downloadUrl: '/v2/messages/attachment?message_id=3EB0', url: 'https://app.rerun.build/api/public/attachments/t/audio-3EB0.ogg', expiresAt: '2026-10-29T09:12:00.000Z', transcript: 'On se voit demain' }
         expect(wakePayload('message_received', parseEnvelope(MESSAGE)!, NOBODY, [voice]).attachments).toEqual([voice])
         expect(wakePayload('message_received', parseEnvelope(MESSAGE)!, NOBODY)).not.toHaveProperty('attachments')
+    })
+})
+
+describe('senderNumber', () => {
+    it('is the number the coworker is told the message came from', () => {
+        const envelope = parseEnvelope(MESSAGE)!
+        expect(senderNumber(envelope)).toBe('+33612345678')
+        expect(senderNumber(envelope)).toBe((wakePayload('message_received', envelope, NOBODY).from as { phoneNumber: string }).phoneNumber)
+    })
+
+    it('reads a direct chat from its conversation when the sender says nothing', () => {
+        expect(senderNumber({ account_id: 'a', event: { type: 'message', conversation_id: '905320001001@s.whatsapp.net' } })).toBe('+905320001001')
+    })
+
+    it('has none for a group that does not say who wrote', () => {
+        expect(senderNumber({ account_id: 'a', event: { type: 'message', conversation_id: '1203630@g.us' } })).toBeNull()
     })
 })

@@ -316,12 +316,51 @@ export type Database = {
           },
         ]
       }
+      app_connection_routes: {
+        Row: {
+          agent_id: string
+          connection_id: string
+          created_at: string
+          id: string
+          sender_name: string | null
+          sender_number: string
+          updated_at: string
+        }
+        Insert: {
+          agent_id: string
+          connection_id: string
+          created_at?: string
+          id?: string
+          sender_name?: string | null
+          sender_number: string
+          updated_at?: string
+        }
+        Update: {
+          agent_id?: string
+          connection_id?: string
+          created_at?: string
+          id?: string
+          sender_name?: string | null
+          sender_number?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_connection_routes_agent_id_connection_id_fkey"
+            columns: ["agent_id", "connection_id"]
+            isOneToOne: false
+            referencedRelation: "app_connection_agents"
+            referencedColumns: ["agent_id", "connection_id"]
+          },
+        ]
+      }
       app_connections: {
         Row: {
           app_slug: string
           connected_by: string | null
           created_at: string
           id: string
+          ignore_unlisted: boolean
           label: string | null
           last_event_at: string | null
           pause_reason: string | null
@@ -331,6 +370,7 @@ export type Database = {
           provider_webhook_id: string | null
           provider_webhook_secret: string | null
           status: string
+          unlisted_agent_id: string | null
           updated_at: string
           workspace_id: number
         }
@@ -339,6 +379,7 @@ export type Database = {
           connected_by?: string | null
           created_at?: string
           id?: string
+          ignore_unlisted?: boolean
           label?: string | null
           last_event_at?: string | null
           pause_reason?: string | null
@@ -348,6 +389,7 @@ export type Database = {
           provider_webhook_id?: string | null
           provider_webhook_secret?: string | null
           status?: string
+          unlisted_agent_id?: string | null
           updated_at?: string
           workspace_id: number
         }
@@ -356,6 +398,7 @@ export type Database = {
           connected_by?: string | null
           created_at?: string
           id?: string
+          ignore_unlisted?: boolean
           label?: string | null
           last_event_at?: string | null
           pause_reason?: string | null
@@ -365,6 +408,7 @@ export type Database = {
           provider_webhook_id?: string | null
           provider_webhook_secret?: string | null
           status?: string
+          unlisted_agent_id?: string | null
           updated_at?: string
           workspace_id?: number
         }
@@ -375,6 +419,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "users"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_connections_unlisted_agent_fkey"
+            columns: ["unlisted_agent_id", "id"]
+            isOneToOne: false
+            referencedRelation: "app_connection_agents"
+            referencedColumns: ["agent_id", "connection_id"]
           },
           {
             foreignKeyName: "app_connections_workspace_id_fkey"

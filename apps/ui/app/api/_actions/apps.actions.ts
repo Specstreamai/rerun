@@ -26,6 +26,7 @@ import {
     type AppsOverview,
     type ConnectOutcome,
 } from '@/app/api/_services/apps.service'
+import { addSenderRoute, getSenderRouting, removeSenderRoute, setSenderRouteAgent, setUnlistedRoute, type SenderRoutingView, type UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import { appInfo } from '@/lib/apps/catalog'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
 import { APP_SLUGS, type AppSlug } from '@/lib/apps/types'
@@ -95,7 +96,8 @@ export async function connectLinkedinAction(input: z.input<typeof linkedinConnec
 }
 
 // E.164: a plus, a country code that never starts with 0, then digits.
-const whatsappConnectSchema = z.object({ connectionId: id.optional(), phoneNumber: z.string().trim().regex(/^\+[1-9]\d{6,14}$/), pairingCode: z.boolean() })
+const e164 = z.string().trim().regex(/^\+[1-9]\d{6,14}$/)
+const whatsappConnectSchema = z.object({ connectionId: id.optional(), phoneNumber: e164, pairingCode: z.boolean() })
 
 export async function connectWhatsappAction(input: z.input<typeof whatsappConnectSchema>): Promise<Result<ConnectOutcome>> {
     return runAsAdmin('whatsapp', 'linkWhatsappFailed', () => connectWhatsapp(whatsappConnectSchema.parse(input)))
@@ -147,4 +149,31 @@ export async function setAgentWakeEventsAction(slug: AppSlug, agentId: string, c
         await setAgentWakeEvents(slug, agentRef.parse(agentId), id.parse(connectionId), z.array(z.string()).max(10).parse(events))
         return null
     })
+}
+
+// Who answers on a WhatsApp number, sender by sender: a setting of the number, so an admin's.
+const senderRouteSchema = z.object({ number: e164, name: z.string().trim().max(80).nullable(), agentId: id })
+const unlistedRouteSchema = z.discriminatedUnion('kind', [z.object({ kind: z.literal('everyone') }), z.object({ kind: z.literal('nobody') }), z.object({ kind: z.literal('agent'), agentId: id })])
+
+export async function getSenderRoutingAction(connectionId: string): Promise<Result<SenderRoutingView>> {
+    return runAsAdmin('whatsapp', 'loadSenderRoutesFailed', () => getSenderRouting(id.parse(connectionId)))
+}
+
+export async function addSenderRouteAction(connectionId: string, input: z.input<typeof senderRouteSchema>): Promise<Result<SenderRoutingView>> {
+    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => {
+        const route = senderRouteSchema.parse(input)
+        return addSenderRoute(id.parse(connectionId), { ...route, name: route.name || null })
+    })
+}
+
+export async function setSenderRouteAgentAction(routeId: string, agentId: string): Promise<Result<SenderRoutingView>> {
+    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => setSenderRouteAgent(id.parse(routeId), id.parse(agentId)))
+}
+
+export async function removeSenderRouteAction(routeId: string): Promise<Result<SenderRoutingView>> {
+    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => removeSenderRoute(id.parse(routeId)))
+}
+
+export async function setUnlistedRouteAction(connectionId: string, unlisted: UnlistedRoute): Promise<Result<SenderRoutingView>> {
+    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => setUnlistedRoute(id.parse(connectionId), unlistedRouteSchema.parse(unlisted)))
 }

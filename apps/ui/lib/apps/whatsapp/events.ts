@@ -34,19 +34,31 @@ export function attachmentBase(envelope: LinkupEnvelope): AttachmentRef {
     return messageId ? { message_id: messageId } : {}
 }
 
+function conversationOf(envelope: LinkupEnvelope): { conversationId: string | null; groupChat: boolean } {
+    const { event: body } = envelope
+    const conversationId = body.conversation_id ?? body.metadata?.conversation_id ?? body.metadata?.conversation_urn ?? null
+    return { conversationId, groupChat: body.is_group_chat ?? body.conversation?.is_group_chat ?? conversationId?.endsWith('@g.us') ?? false }
+}
+
+// The number the message came from, E.164: what the coworker is told and what the number's routes
+// are matched on. A group may not say who wrote in it.
+export function senderNumber(envelope: LinkupEnvelope): string | null {
+    const { conversationId, groupChat } = conversationOf(envelope)
+    return numberOf(envelope.event.sender?.phone_number ?? envelope.event.sender?.jid) ?? (groupChat ? null : numberOf(conversationId ?? undefined))
+}
+
 // What the coworker reads in its trigger payload: who wrote, from which number, and what. The
 // number is what every WhatsApp tool takes.
 export function wakePayload(event: WakeEvent, envelope: LinkupEnvelope, account: WakeAccount, attachments: AttachmentSummary[] = []): Record<string, unknown> {
     const { event: body } = envelope
-    const conversationId = body.conversation_id ?? body.metadata?.conversation_id ?? body.metadata?.conversation_urn ?? null
-    const groupChat = body.is_group_chat ?? body.conversation?.is_group_chat ?? conversationId?.endsWith('@g.us') ?? false
+    const { conversationId, groupChat } = conversationOf(envelope)
     return {
         app: 'whatsapp',
         event,
         account: account.label,
         accountId: account.id,
         at: body.timestamp ?? envelope.timestamp ?? null,
-        from: { name: body.sender?.name ?? null, phoneNumber: numberOf(body.sender?.phone_number ?? body.sender?.jid) ?? (groupChat ? null : numberOf(conversationId ?? undefined)) },
+        from: { name: body.sender?.name ?? null, phoneNumber: senderNumber(envelope) },
         text: body.message_text ?? '',
         ...(body.reply_to?.message_text ? { inReplyTo: body.reply_to.message_text } : {}),
         ...(attachments.length ? { attachments } : {}),
