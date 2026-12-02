@@ -127,18 +127,27 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const surface = useForemanStore(state => state.surface)
     const inThread = useForemanStore(selectForemanInThread)
     const hasThreads = surface === 'engine'
-    const { threads, entries: threadEntries } = useForemanThreads(open === true && hasThreads)
+    const { threads, entries: threadEntries, archived: archivedThreadEntries, refresh: refreshThreads } = useForemanThreads(open === true && hasThreads)
     const threadWaiting = useMemo(() => threads.some(thread => threadStateOf(thread.status) === 'needs'), [threads])
     const [historyOpen, setHistoryOpen] = useState(false)
     const openThread = useCallback((id: string) => useForemanStore.getState().openThread(id), [])
     const leaveThread = useCallback(() => useForemanStore.getState().showGeneral(), [])
     const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, untitled: tThreads('untitled'), onScreen: open === true && hasThreads && !onRoutines, onShowGeneral: leaveThread, onOpenThread: openThread })
     const { showGeneral: backToGeneral, resume, dismissResume } = conversations
+    const threadGone = useCallback(
+        (id: string) => {
+            const index = conversations.tabs.findIndex(tab => tab.id === id)
+            if (index !== -1) conversations.close(index)
+            else if (inThread && sessionId === id) backToGeneral()
+        },
+        [conversations, inThread, sessionId, backToGeneral]
+    )
     const threadOnScreen = useMemo(() => {
         if (!inThread) return null
-        const row = threads.find(thread => thread.id === sessionId)
+        // An archived thread opened from the Archived section is not among the threads in use.
+        const row = threads.find(thread => thread.id === sessionId) ?? archivedThreadEntries.find(entry => entry.id === sessionId)
         return { title: row?.title ?? tThreads('untitled'), status: row?.status ?? null }
-    }, [inThread, threads, sessionId, tThreads])
+    }, [inThread, threads, archivedThreadEntries, sessionId, tThreads])
     const [uploading, setUploading] = useState(false)
     // Where a coworker's chat names who it is talking to, or the thread it answers in.
     const tAgent = useTranslations('agent.agentSheetChat')
@@ -434,7 +443,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             onNewTask={startNewChat}
                             active={open === true}
                             start={<DetailsToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} />}
-                            history={hasThreads && <ForemanHistory inBar open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} />}
+                            history={hasThreads && <ForemanHistory inBar open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} archived={archivedThreadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} />}
                         />
                     ) : (
                         <ForemanHeader
@@ -444,7 +453,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             onNewChat={startNewChat}
                             thread={threadOnScreen}
                             onBackToGeneral={backToGeneral}
-                            history={hasThreads && <ForemanHistory open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} />}
+                            history={hasThreads && <ForemanHistory open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} archived={archivedThreadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} />}
                         />
                     )}
                     {/* Masqués et pas démontés hors de l'onglet Assistant : un aller-retour sur Routines

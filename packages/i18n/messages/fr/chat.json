@@ -432,6 +432,11 @@
             "cta": "Nouvelle conversation",
             "description": "Ouvre une nouvelle conversation avec ce coworker."
         },
+        "restore": {
+            "title": "Restaurer ce fil",
+            "cta": "Restaurer",
+            "description": "Le remet dans la liste et renvoie votre message."
+        },
         "continue": {
             "title": "Reprendre l'exécution",
             "cta": "Continuer",

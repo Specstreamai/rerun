@@ -43,7 +43,25 @@
         "running": "Bezig",
         "startedBy": "Gestart door {name}",
         "moreFor": "Meer voor {title}",
-        "loadOlderFailed": "Oudere threads laden mislukt. Probeer het opnieuw"
+        "loadOlderFailed": "Oudere threads laden mislukt. Probeer het opnieuw",
+        "archive": "Archiveren",
+        "stopAndArchive": "Stoppen en archiveren",
+        "archiveFor": "{title} archiveren",
+        "restore": "Terugzetten",
+        "delete": "Verwijderen",
+        "archived": "Gearchiveerd",
+        "toast": {
+            "archived": "Thread gearchiveerd",
+            "restored": "Thread teruggezet",
+            "deleted": "Thread verwijderd",
+            "undo": "Ongedaan maken",
+            "dismiss": "Sluiten"
+        },
+        "deleteConfirm": {
+            "title": "Deze thread verwijderen?",
+            "description": "De berichten zijn dan voorgoed weg. Archiveer hem liever om ze te bewaren.",
+            "confirm": "Verwijderen"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Aan het werk op zijn computer",

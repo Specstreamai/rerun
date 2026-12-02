@@ -43,7 +43,25 @@
         "running": "Läuft",
         "startedBy": "Gestartet von {name}",
         "moreFor": "Mehr zu {title}",
-        "loadOlderFailed": "Ältere Threads konnten nicht geladen werden. Erneut versuchen"
+        "loadOlderFailed": "Ältere Threads konnten nicht geladen werden. Erneut versuchen",
+        "archive": "Archivieren",
+        "stopAndArchive": "Stoppen und archivieren",
+        "archiveFor": "{title} archivieren",
+        "restore": "Wiederherstellen",
+        "delete": "Löschen",
+        "archived": "Archiviert",
+        "toast": {
+            "archived": "Thread archiviert",
+            "restored": "Thread wiederhergestellt",
+            "deleted": "Thread gelöscht",
+            "undo": "Rückgängig",
+            "dismiss": "Schließen"
+        },
+        "deleteConfirm": {
+            "title": "Diesen Thread löschen?",
+            "description": "Seine Nachrichten sind dann endgültig weg. Archiviere ihn stattdessen, um sie zu behalten.",
+            "confirm": "Löschen"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Arbeitet an seinem Computer",

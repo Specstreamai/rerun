@@ -432,6 +432,11 @@
             "cta": "Conversație nouă",
             "description": "Deschide o conversație nouă cu acest coworker."
         },
+        "restore": {
+            "title": "Restaurați această conversație",
+            "cta": "Restaurați",
+            "description": "O readuce în listă și vă retrimite mesajul."
+        },
         "continue": {
             "title": "Continuați rularea",
             "cta": "Continuați",

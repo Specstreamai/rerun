@@ -559,6 +559,11 @@
             "cta": "New conversation",
             "description": "Opens a fresh conversation with this coworker."
         },
+        "restore": {
+            "title": "Restore this thread",
+            "cta": "Restore",
+            "description": "Brings it back to the list and sends your message again."
+        },
         "continue": {
             "title": "Continue the run",
             "cta": "Continue",

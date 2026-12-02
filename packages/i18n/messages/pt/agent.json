@@ -43,7 +43,25 @@
         "running": "Em execução",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Mais opções de {title}",
-        "loadOlderFailed": "Não foi possível carregar os tópicos mais antigos. Tentar novamente"
+        "loadOlderFailed": "Não foi possível carregar os tópicos mais antigos. Tentar novamente",
+        "archive": "Arquivar",
+        "stopAndArchive": "Parar e arquivar",
+        "archiveFor": "Arquivar {title}",
+        "restore": "Restaurar",
+        "delete": "Excluir",
+        "archived": "Arquivados",
+        "toast": {
+            "archived": "Tópico arquivado",
+            "restored": "Tópico restaurado",
+            "deleted": "Tópico excluído",
+            "undo": "Desfazer",
+            "dismiss": "Dispensar"
+        },
+        "deleteConfirm": {
+            "title": "Excluir este tópico?",
+            "description": "As mensagens dele somem para sempre. Arquive-o em vez disso para mantê-las.",
+            "confirm": "Excluir"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Trabalhando no computador",

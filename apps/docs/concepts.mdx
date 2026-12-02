@@ -154,6 +154,20 @@ The threads you leave open on a coworker, up to 8, are the same on all your devi
 
 Rename a thread wherever you use Rerun, and the new name shows on every device. On the web and in the [desktop app](/desktop-app), double-click its tab, or right-click the tab and pick **Rename**; in the coworker's **Threads**, open the **…** menu of its row and pick **Rename**. In the [iPhone and Android app](/iphone-app), pick **Rename** in the speech bubble menu. **General** keeps its name, and a new thread can be renamed once it has its first message.
 
+### Archive and delete a thread
+
+Closing a tab only takes the thread off your tabs: it stays in **Threads**. To set a finished thread aside, archive it. In the coworker's **Threads**, hover its row and click the archive button (on a touch screen it always shows), or pick **Archive** in its **…** menu; a thread that is still running reads **Stop and archive**. An archived thread:
+
+- leaves **Threads**, **Needs you** and the line under the coworker, and its tab closes on every device;
+- stops its run, and never runs again until you restore it: no message, no answer to one of its cards, no job of a linked computer waking it. A message sent to it is refused, with **Restore** to bring it back and send the message again;
+- keeps everything said in it.
+
+The toast at the bottom of the list offers **Undo** for a few seconds. Archived threads fold into **Archived** at the bottom of **Threads**: open it, then the **…** menu of a row for **Restore**.
+
+**Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never archived nor deleted.
+
+The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the speech bubble menu. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
+
 ### Edit, delete and copy a message
 
 Click a message to select it, or press <kbd>↑</kbd> in an empty message box to select the last one, then <kbd>↑</kbd> and <kbd>↓</kbd> to move between messages and <kbd>Esc</kbd> or a click anywhere else to let go. A bar under the selected message, and the menu of a right click (a long press on a touch screen), offer:

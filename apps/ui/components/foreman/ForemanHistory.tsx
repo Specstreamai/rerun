@@ -4,8 +4,11 @@ import { needsHuman } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
+import { renameSessionAction } from '@/app/api/_actions/session.actions'
 import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
-import { ChatRow, groupByDay } from '@/components/agent/sheet/AgentChatsList'
+import { ChatListRow, groupByDay } from '@/components/agent/sheet/AgentChatsList'
+import { useSessionRename } from '@/components/agent/sheet/SessionRename'
+import { ArchivedThreads, useThreadArchive } from '@/components/agent/sheet/ThreadArchive'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -19,17 +22,22 @@ type ForemanHistoryProps = {
     // A thread waits on the person: the button's dot.
     waiting: boolean
     entries: SessionHistoryEntry[]
+    archived: SessionHistoryEntry[]
     /** The conversation on screen, null on General. */
     activeThreadId: string | null
     onOpenGeneral: () => void
     onOpenThread: (sessionId: string) => void
     onNewTask: () => void
+    /** Archived or deleted: its tab closes, and the column goes back to General if it was on screen. */
+    onThreadGone: (sessionId: string) => void
+    /** A thread renamed, archived, restored or deleted: the list is read again. */
+    onChanged: () => void
     /** At the start of the bar over the chat, where a coworker keeps its conversations: their button, and the list opens under it. */
     inBar?: boolean
 }
 
 /** Every conversation with the Chief of Staff, under its button in the header: General pinned on top, its threads by day. */
-export function ForemanHistory({ open, onOpenChange, waiting, entries, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, inBar = false }: ForemanHistoryProps) {
+export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntries, archived: archivedEntries, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, onThreadGone, onChanged, inBar = false }: ForemanHistoryProps) {
     const t = useTranslations('foreman.history')
     const tThreads = useTranslations('foreman.threads')
     const tHeader = useTranslations('foreman.header')
@@ -37,6 +45,16 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries, activeThr
     const locale = useLocale()
     // As a coworker's list: every thread, or the ones waiting on the person.
     const [filter, setFilter] = useState<'all' | 'needs'>('all')
+    const threadArchive = useThreadArchive({ live: liveEntries, archived: archivedEntries, archivedTotal: archivedEntries.length, onGone: onThreadGone, onSettled: onChanged })
+    const threads = threadArchive
+    const entries = threads.live
+    const rename = useSessionRename(async (engineSessionId, title) => {
+        const entry = entries.find(candidate => candidate.engineSessionId === engineSessionId)
+        if (!entry?.id) return false
+        const renamed = await renameSessionAction(entry.id, title)
+        if (renamed) onChanged()
+        return renamed
+    })
     const waitingEntries = entries.filter(entry => needsHuman(entry.status))
     const days = groupByDay(filter === 'needs' ? waitingEntries : entries, locale)
     const onClose = () => onOpenChange(false)
@@ -66,7 +84,7 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries, activeThr
             </TooltipLabeled>
             {/* A React child of the header, whose pointer down drags the column and resizes its sheet: a press in the list stops here. */}
             <PopoverContent align="end" onPointerDown={event => event.stopPropagation()} className="max-h-[min(32rem,var(--radix-popover-content-available-height))] w-[min(360px,calc(100vw-1.5rem))] gap-0 overflow-hidden p-0">
-                <div className="flex min-h-0 flex-col">
+                <div className="relative flex min-h-0 flex-col">
                     <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1">
                         <span className="flex items-center gap-2 ps-1 text-sm font-semibold">
                             <MessageCircle className="size-4 text-muted-foreground" />
@@ -105,12 +123,20 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries, activeThr
                             <div key={day} className="pb-1">
                                 <p className="px-2.5 pt-2 pb-1 text-[11px] font-medium text-muted-foreground">{day}</p>
                                 {dayEntries.map(entry => (
-                                    <ChatRow key={entry.engineSessionId} entry={entry} active={entry.id === activeThreadId} running={entry.status === 'working'} adopting={false} onOpen={pick(() => entry.id && onOpenThread(entry.id))} />
+                                    <ChatListRow key={entry.engineSessionId} entry={entry} active={entry.id === activeThreadId} running={entry.status === 'working'} adopting={false} onOpen={pick(() => entry.id && onOpenThread(entry.id))} rename={rename} actions={threadArchive.actionsFor(entry)} />
                                 ))}
                             </div>
                         ))}
                         {days.length === 0 && <p className="px-3 py-6 text-center text-xs text-muted-foreground">{filter === 'needs' ? tList('emptyNeeds') : t('empty')}</p>}
+                        {filter === 'all' && (
+                            <ArchivedThreads count={threads.archivedCount}>
+                                {threads.archived.map(entry => (
+                                    <ChatListRow key={entry.engineSessionId} entry={entry} active={entry.id === activeThreadId} running={false} adopting={false} onOpen={pick(() => entry.id && onOpenThread(entry.id))} rename={rename} actions={threadArchive.actionsFor(entry)} />
+                                ))}
+                            </ArchivedThreads>
+                        )}
                     </div>
+                    {threadArchive.dialogs}
                 </div>
             </PopoverContent>
         </Popover>

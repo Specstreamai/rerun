@@ -40,7 +40,7 @@ import { FeatureRequestConversationProvider } from '@/components/chat/feature-re
 import { SkeletonChat } from '@/components/ui/skeleton'
 
 import { cancelRunAction, getRunAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
-import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionActiveRun, fetchSessionMessages, finalizeSessionAction } from '@/app/api/_actions/session.actions'
+import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionActiveRun, fetchSessionMessages, finalizeSessionAction, restoreConversationAction } from '@/app/api/_actions/session.actions'
 import { fetchSessionSnapshot, fetchSessionTranscript } from '@/lib/chat/session-snapshot'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
@@ -990,6 +990,12 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         void regenerate({ messageId: turnOpenerId(messagesRef.current) })
     }, [regenerate, status])
     const canRetry = messages.some(message => message.role === 'user')
+    // A message sent to an archived thread: restoring it sends that message again.
+    const restoreAndRetry = useCallback(async () => {
+        if (!sessionId) return
+        const restored = await restoreConversationAction(sessionId)
+        if (restored.ok) retryLastTurn()
+    }, [sessionId, retryLastTurn])
 
     const enqueueFromComposer = useCallback(
         (text: string) => {
@@ -1170,7 +1176,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                 )}
                                 {displayedError !== null && errorKind !== null && (
                                     <Message from="assistant">
-                                        <MessageContent>{errorKind === 'budget' ? <BudgetExhaustedNotice onConnectProvider={connectProvider} ownConnection={runOnOwnConnection} trialing={workspace?.subscription_status === 'trialing' || resumeAfterUpgrade} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} {...trialUpgrade} /> : <ProviderErrorNotice kind={errorKind} message={displayedError} onSwitchModel={errorKind === 'usage_limit' ? switchModelAndContinue : switchModel} switchDisabledReason={canPickModel ? undefined : tModels('boxManageReason')} onReconnect={reconnectProvider} onStopRun={handleStop} onContinue={continueInterruptedRun} onRetry={canRetry ? retryLastTurn : undefined} onNewConversation={onNewConversation} />}</MessageContent>
+                                        <MessageContent>{errorKind === 'budget' ? <BudgetExhaustedNotice onConnectProvider={connectProvider} ownConnection={runOnOwnConnection} trialing={workspace?.subscription_status === 'trialing' || resumeAfterUpgrade} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} {...trialUpgrade} /> : <ProviderErrorNotice kind={errorKind} message={displayedError} onSwitchModel={errorKind === 'usage_limit' ? switchModelAndContinue : switchModel} switchDisabledReason={canPickModel ? undefined : tModels('boxManageReason')} onReconnect={reconnectProvider} onStopRun={handleStop} onContinue={continueInterruptedRun} onRetry={canRetry ? retryLastTurn : undefined} onNewConversation={onNewConversation} onRestore={sessionId ? () => void restoreAndRetry() : undefined} />}</MessageContent>
                                     </Message>
                                 )}
                             </ConversationContent>

@@ -43,7 +43,25 @@
         "running": "En cours",
         "startedBy": "Lancé par {name}",
         "moreFor": "Plus d’actions pour {title}",
-        "loadOlderFailed": "Impossible de charger les fils plus anciens. Réessayer"
+        "loadOlderFailed": "Impossible de charger les fils plus anciens. Réessayer",
+        "archive": "Archiver",
+        "stopAndArchive": "Arrêter et archiver",
+        "archiveFor": "Archiver {title}",
+        "restore": "Restaurer",
+        "delete": "Supprimer",
+        "archived": "Archivés",
+        "toast": {
+            "archived": "Fil archivé",
+            "restored": "Fil restauré",
+            "deleted": "Fil supprimé",
+            "undo": "Annuler",
+            "dismiss": "Fermer"
+        },
+        "deleteConfirm": {
+            "title": "Supprimer ce fil ?",
+            "description": "Ses messages disparaissent pour de bon. Archivez-le plutôt pour les garder.",
+            "confirm": "Supprimer"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Travaille sur son ordinateur",

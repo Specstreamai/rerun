@@ -432,6 +432,11 @@
             "cta": "Yeni konuşma",
             "description": "Bu coworker ile yeni bir konuşma açar."
         },
+        "restore": {
+            "title": "Bu konuyu geri yükleyin",
+            "cta": "Geri yükle",
+            "description": "Konuyu listeye geri getirir ve mesajınızı yeniden gönderir."
+        },
         "continue": {
             "title": "Çalıştırmaya devam edin",
             "cta": "Devam et",

@@ -43,7 +43,25 @@
         "running": "运行中",
         "startedBy": "由 {name} 发起",
         "moreFor": "{title} 的更多操作",
-        "loadOlderFailed": "无法加载更早的对话，请重试"
+        "loadOlderFailed": "无法加载更早的对话，请重试",
+        "archive": "归档",
+        "stopAndArchive": "停止并归档",
+        "archiveFor": "归档 {title}",
+        "restore": "恢复",
+        "delete": "删除",
+        "archived": "已归档",
+        "toast": {
+            "archived": "对话已归档",
+            "restored": "对话已恢复",
+            "deleted": "对话已删除",
+            "undo": "撤销",
+            "dismiss": "关闭"
+        },
+        "deleteConfirm": {
+            "title": "删除此对话？",
+            "description": "其中的消息将被永久删除。如需保留，请改为归档。",
+            "confirm": "删除"
+        }
     },
     "agentComputerThumbnail": {
         "working": "正在使用电脑工作",

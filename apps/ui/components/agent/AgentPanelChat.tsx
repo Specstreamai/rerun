@@ -275,6 +275,10 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                 onCloseChats()
             }}
             onRename={renameSession}
+            onThreadGone={sessionId => {
+                const index = tabs.findIndex(tab => tab.id === sessionId)
+                if (index >= 0) closeTab(index)
+            }}
             onCreateNew={() => {
                 createNew()
                 onCloseChats()

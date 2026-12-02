@@ -432,6 +432,11 @@
             "cta": "Neue Unterhaltung",
             "description": "Öffnet eine neue Unterhaltung mit diesem Coworker."
         },
+        "restore": {
+            "title": "Diesen Thread wiederherstellen",
+            "cta": "Wiederherstellen",
+            "description": "Holt ihn zurück in die Liste und sendet deine Nachricht erneut."
+        },
         "continue": {
             "title": "Ausführung fortsetzen",
             "cta": "Weiter",

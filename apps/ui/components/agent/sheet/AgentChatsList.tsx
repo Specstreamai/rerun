@@ -5,24 +5,28 @@ import { Badge, ScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { adoptEngineSessionAction, listAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { adoptEngineSessionAction, listAgentSessionsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
+import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
 import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
 import { isAutomatedSource, sourcesOf } from '@/lib/chat/history-filter'
-import { CalendarClock, CheckCheckIcon, EllipsisIcon, LoaderIcon, MessageCircle, PencilIcon, PlusIcon, WebhookIcon, XIcon } from '@/lib/icons'
+import { ArchiveIcon, CalendarClock, CheckCheckIcon, EllipsisIcon, InboxIcon, LoaderIcon, MessageCircle, PencilIcon, PlusIcon, Trash2Icon, WebhookIcon, XIcon } from '@/lib/icons'
 import { messageDayLabel, messageTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
 import { ChatRowRenameField, useSessionRename, type SessionRename } from './SessionRename'
+import { ArchivedThreads, InboxThreadActions, InboxThreadMenu, useThreadArchive, type ThreadRowActions } from './ThreadArchive'
 
 export type ChatsFilter = 'all' | 'chats' | 'automations' | 'needs'
+
+const NO_ENTRIES: SessionHistoryEntry[] = []
 
 const isAutomated = (entry: SessionHistoryEntry) => isAutomatedSource(entry.source)
 
@@ -33,6 +37,8 @@ type AgentChatsListProps = {
     initialFilter: ChatsFilter
     onSelect: (sessionId: string, title: string) => void
     onRename: (sessionId: string, title: string) => Promise<boolean>
+    // Archived or deleted: its tab closes.
+    onThreadGone: (sessionId: string) => void
     onCreateNew: () => void
     onClose: () => void
 }
@@ -42,7 +48,7 @@ type AgentChatsListProps = {
  * any other, only marked, and opening it leads back into it. General is not listed: it has its own
  * tab, always there. The filter replaces the inbox the panel used to carry beside the chat.
  */
-export function AgentChatsList({ agentId, agentName, activeSessionId, initialFilter, onSelect, onRename, onCreateNew, onClose }: AgentChatsListProps) {
+export function AgentChatsList({ agentId, agentName, activeSessionId, initialFilter, onSelect, onRename, onThreadGone, onCreateNew, onClose }: AgentChatsListProps) {
     const t = useTranslations('agent.agentChatsList')
     const [filter, setFilter] = useState<ChatsFilter>(initialFilter)
     const [history, setHistory] = useState<SessionHistoryEntry[] | null>(null)
@@ -86,6 +92,17 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         setFilter(next)
     }
 
+    // The archived ones fold at the bottom of every chip but Needs you, read once when the list opens.
+    const [archivedPage, setArchivedPage] = useState<{ entries: SessionHistoryEntry[]; total: number }>({ entries: [], total: 0 })
+    useEffect(() => {
+        let alive = true
+        listArchivedAgentSessionsAction(agentId).then(page => alive && setArchivedPage(page))
+        return () => {
+            alive = false
+        }
+    }, [agentId])
+
+
     const loadOlder = useCallback(async () => {
         if (!historyFilter || !olderBefore || loadingOlderRef.current) return
         loadingOlderRef.current = true
@@ -113,11 +130,25 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
 
     const waitingIds = useMemo(() => new Set(attention.map(item => item.id)), [attention])
     const runningIds = useMemo(() => new Set(sessions.filter(s => s.agentId === agentId && s.status === 'working').map(s => s.id)), [sessions, agentId])
-    const others = (history ?? []).filter(entry => entry.kind !== 'general' && (!entry.id || !waitingIds.has(entry.id)))
-    const inboxItems = attention.map(item => ({ ...item, agentName }))
-    const listsHistory = filter !== 'needs'
     const kept = historyFilter ? sourcesOf(historyFilter) : undefined
-    const shown = others.filter(entry => !kept || kept.includes(entry.source))
+    const inFilter = (entry: SessionHistoryEntry) => !kept || kept.includes(entry.source)
+    const adopt = (entry: SessionHistoryEntry) => adoptEngineSessionAction(agentId, entry.engineSessionId, entry.title)
+    const threadArchive = useThreadArchive({ live: history ?? NO_ENTRIES, archived: archivedPage.entries.filter(inFilter), archivedTotal: archivedPage.total, resolveId: adopt, onGone: onThreadGone })
+    const threads = threadArchive
+    const others = threads.live.filter(entry => entry.kind !== 'general' && (!entry.id || !waitingIds.has(entry.id)))
+    const inboxItems = attention.filter(item => !threadArchive.isGone(item.engineSessionId ?? item.id)).map(item => ({ ...item, agentName }))
+    // A thread waiting on the person, a failed one first among them, is archived like any other.
+    const inboxActions = (sessionId: string) => {
+        const item = attention.find(candidate => candidate.id === sessionId)
+        if (!item) return null
+        const known = history?.find(entry => entry.id === sessionId)
+        const entry: SessionHistoryEntry = known ?? { id: item.id, agentId, engineSessionId: item.engineSessionId ?? item.id, title: item.title, status: item.status, updatedAt: item.updatedAt ?? new Date().toISOString(), source: 'dashboard', originAgentId: null, originAgentName: null, automationName: null, outcome: null, kind: 'thread', createdAt: item.updatedAt ?? new Date().toISOString(), firstMessage: null, archivedAt: null }
+        return threadArchive.actionsFor(entry)
+    }
+    const listsHistory = filter !== 'needs'
+    const shown = others.filter(inFilter)
+    // All counts every archived thread; a chip that narrows the list counts the ones it unfolds.
+    const archivedShown = threads.archived.filter(inFilter)
     const locale = useLocale()
     const days = groupByDay(shown, locale)
 
@@ -138,17 +169,18 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
 
     // The history is not read again while the list is open: the new title is written into it.
     const rename = useSessionRename(async (engineSessionId, title) => {
-        const entry = history?.find(candidate => candidate.engineSessionId === engineSessionId)
+        const entry = [...(history ?? []), ...archivedPage.entries].find(candidate => candidate.engineSessionId === engineSessionId)
         if (!entry) return false
         // Like opening it: a conversation that lives on the engine only gets its row first.
         const sessionId = entry.id ?? (await adoptEngineSessionAction(agentId, engineSessionId, entry.title))
         if (!(await onRename(sessionId, title))) return false
         setHistory(entries => entries?.map(candidate => (candidate.engineSessionId === engineSessionId ? { ...candidate, id: sessionId, title } : candidate)) ?? entries)
+        setArchivedPage(page => ({ ...page, entries: page.entries.map(candidate => (candidate.engineSessionId === engineSessionId ? { ...candidate, id: sessionId, title } : candidate)) }))
         return true
     })
 
     return (
-        <div className="flex min-h-0 flex-col">
+        <div className="relative flex min-h-0 flex-col">
             <div className="flex shrink-0 items-center justify-between gap-2 px-3 pb-1 pt-3">
                 <span className="flex items-center gap-2 ps-1 text-sm font-semibold">
                     <MessageCircle className="size-4 text-muted-foreground" />
@@ -195,7 +227,11 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
             <ScrollFade scrollRef={scrollRef} className="max-h-[420px] min-h-0 px-2 pb-2">
                 <div className="space-y-0.5">
                     {(filter === 'all' || filter === 'needs') &&
-                        inboxItems.map(item => <InboxRow key={item.id} item={item} onOpen={() => onSelect(item.id, item.title)} onMarkRead={() => setSessionStatus(item.id, 'idle')} />)}
+                        inboxItems.map(item => (
+                            <InboxThreadActions key={item.id} value={inboxActions}>
+                                <InboxRow item={item} onOpen={() => onSelect(item.id, item.title)} onMarkRead={() => setSessionStatus(item.id, 'idle')} Menu={InboxThreadMenu} />
+                            </InboxThreadActions>
+                        ))}
                     {filter === 'needs' && inboxItems.length === 0 && <p className="px-3 py-6 text-center text-xs text-muted-foreground">{t('emptyNeeds')}</p>}
                     {listsHistory && history === null && <ChatsSkeleton />}
                     {listsHistory &&
@@ -211,6 +247,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                                         adopting={adopting === entry.engineSessionId}
                                         onOpen={() => void open(entry)}
                                         rename={rename}
+                                        actions={threadArchive.actionsFor(entry)}
                                     />
                                 ))}
                             </div>
@@ -231,8 +268,25 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                     {(filter === 'chats' || filter === 'automations') && history !== null && shown.length === 0 && (
                         <p className="px-3 py-6 text-center text-xs text-muted-foreground">{filter === 'chats' ? t('emptyThreads') : t('emptyAutomations')}</p>
                     )}
+                    {listsHistory && history !== null && (
+                        <ArchivedThreads count={filter === 'all' ? threads.archivedCount : archivedShown.length}>
+                            {archivedShown.map(entry => (
+                                <ChatListRow
+                                    key={entry.engineSessionId}
+                                    entry={entry}
+                                    active={!!entry.id && entry.id === activeSessionId}
+                                    running={false}
+                                    adopting={false}
+                                    onOpen={() => void open(entry)}
+                                    rename={rename}
+                                    actions={threadArchive.actionsFor(entry)}
+                                />
+                            ))}
+                        </ArchivedThreads>
+                    )}
                 </div>
             </ScrollFade>
+            {threadArchive.dialogs}
         </div>
     )
 }
@@ -254,37 +308,81 @@ type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: bool
 
 /**
  * A row of the list with what can be done to it. The row is one button from edge to edge, so its
- * menu sits beside it, over the time, rather than inside it. Renaming turns the row into a field.
+ * buttons sit beside it, over the time, rather than inside it: Archive in one click, and the menu.
+ * Renaming turns the row into a field. An archived row offers Restore and Delete only.
  */
-export function ChatListRow({ rename, ...row }: ChatRowProps & { rename: SessionRename }) {
+export function ChatListRow({ rename, actions, ...row }: ChatRowProps & { rename: SessionRename; actions?: ThreadRowActions }) {
     const t = useTranslations('agent.agentChatsList')
     const tRename = useTranslations('agent.sessionRename')
-    const { entry } = row
+    const { entry, running } = row
+    const archived = !!entry.archivedAt
     const renaming = rename.rename?.id === entry.engineSessionId ? rename.rename : null
     if (renaming) {
         return <ChatRowRenameField title={entry.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(entry.engineSessionId, title)} onCancel={rename.cancel} />
     }
+    const archiveLabel = running ? t('stopAndArchive') : t('archive')
     return (
-        <div className="group/row relative [@media(hover:none)]:pe-8">
+        <div className={cn('group/row relative', archived || !actions ? '[@media(hover:none)]:pe-8' : '[@media(hover:none)]:pe-16 [&:focus-within>button>span:last-child]:invisible [&:hover>button>span:last-child]:invisible')}>
             <ChatRow {...row} />
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button
-                        aria-label={t('moreFor', { title: entry.title })}
-                        variant="ghost"
-                        size="icon-sm"
-                        className="absolute end-1.5 top-1/2 -translate-y-1/2 bg-background opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 [@media(hover:none)]:end-0 [@media(hover:none)]:bg-transparent [@media(hover:none)]:opacity-100"
-                    >
-                        <EllipsisIcon className="size-4" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-auto">
-                    <DropdownMenuItem onSelect={() => rename.start(entry.engineSessionId)}>
-                        <PencilIcon />
-                        {tRename('rename')}
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
+            <div className="absolute end-1.5 top-1/2 flex -translate-y-1/2 items-center [@media(hover:none)]:end-0">
+                {actions && !archived && (
+                    <TooltipLabeled label={archiveLabel} side="top">
+                        <Button
+                            aria-label={t('archiveFor', { title: entry.title })}
+                            variant="ghost"
+                            size="icon-sm"
+                            onClick={actions.onArchive}
+                            className="bg-background opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:bg-transparent [@media(hover:none)]:opacity-100"
+                        >
+                            <ArchiveIcon className="size-4" />
+                        </Button>
+                    </TooltipLabeled>
+                )}
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button
+                            aria-label={t('moreFor', { title: entry.title })}
+                            variant="ghost"
+                            size="icon-sm"
+                            className="bg-background opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 [@media(hover:none)]:bg-transparent [@media(hover:none)]:opacity-100"
+                        >
+                            <EllipsisIcon className="size-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-auto">
+                        {actions && archived ? (
+                            <DropdownMenuItem onSelect={actions.onRestore}>
+                                <InboxIcon />
+                                {t('restore')}
+                            </DropdownMenuItem>
+                        ) : (
+                            <>
+                                <DropdownMenuItem onSelect={() => rename.start(entry.engineSessionId)}>
+                                    <PencilIcon />
+                                    {tRename('rename')}
+                                </DropdownMenuItem>
+                                {actions && (
+                                    <DropdownMenuItem onSelect={actions.onArchive}>
+                                        <ArchiveIcon />
+                                        {archiveLabel}
+                                    </DropdownMenuItem>
+                                )}
+                            </>
+                        )}
+                        {actions && (
+                            <>
+                                <DropdownMenuSeparator />
+                                <TooltipDisabledReason reason={actions.deleteLockedReason} side="left" className="flex w-full">
+                                    <DropdownMenuItem variant="destructive" disabled={!!actions.deleteLockedReason} onSelect={actions.onDelete} className="w-full">
+                                        <Trash2Icon />
+                                        {t('delete')}
+                                    </DropdownMenuItem>
+                                </TooltipDisabledReason>
+                            </>
+                        )}
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
         </div>
     )
 }

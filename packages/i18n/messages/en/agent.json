@@ -156,7 +156,25 @@
         "running": "Running",
         "startedBy": "Started by {name}",
         "moreFor": "More for {title}",
-        "loadOlderFailed": "Couldn't load older threads. Try again"
+        "loadOlderFailed": "Couldn't load older threads. Try again",
+        "archive": "Archive",
+        "stopAndArchive": "Stop and archive",
+        "archiveFor": "Archive {title}",
+        "restore": "Restore",
+        "delete": "Delete",
+        "archived": "Archived",
+        "toast": {
+            "archived": "Thread archived",
+            "restored": "Thread restored",
+            "deleted": "Thread deleted",
+            "undo": "Undo",
+            "dismiss": "Dismiss"
+        },
+        "deleteConfirm": {
+            "title": "Delete this thread?",
+            "description": "Its messages are gone for good. Archive it instead to keep them.",
+            "confirm": "Delete"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Working on its computer",

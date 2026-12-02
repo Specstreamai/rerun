@@ -43,7 +43,25 @@
         "running": "قيد التشغيل",
         "startedBy": "بدأها {name}",
         "moreFor": "المزيد لـ {title}",
-        "loadOlderFailed": "تعذّر تحميل المحادثات الأقدم. حاول مجددًا"
+        "loadOlderFailed": "تعذّر تحميل المحادثات الأقدم. حاول مجددًا",
+        "archive": "أرشفة",
+        "stopAndArchive": "إيقاف وأرشفة",
+        "archiveFor": "أرشفة {title}",
+        "restore": "استعادة",
+        "delete": "حذف",
+        "archived": "المؤرشفة",
+        "toast": {
+            "archived": "تمت أرشفة المحادثة",
+            "restored": "تمت استعادة المحادثة",
+            "deleted": "تم حذف المحادثة",
+            "undo": "تراجع",
+            "dismiss": "إغلاق"
+        },
+        "deleteConfirm": {
+            "title": "حذف هذه المحادثة؟",
+            "description": "ستُحذف رسائلها نهائيًا. أرشفها بدلًا من ذلك للاحتفاظ بها.",
+            "confirm": "حذف"
+        }
     },
     "agentComputerThumbnail": {
         "working": "يعمل على حاسوبه",

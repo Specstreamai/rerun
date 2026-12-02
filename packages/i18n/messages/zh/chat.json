@@ -432,6 +432,11 @@
             "cta": "新对话",
             "description": "与此同事开启一个全新的对话。"
         },
+        "restore": {
+            "title": "恢复此对话",
+            "cta": "恢复",
+            "description": "将其放回列表并重新发送您的消息。"
+        },
         "continue": {
             "title": "继续运行",
             "cta": "继续",

@@ -43,7 +43,25 @@
         "running": "Çalışıyor",
         "startedBy": "Başlatan: {name}",
         "moreFor": "Diğer işlemler: {title}",
-        "loadOlderFailed": "Eski konular yüklenemedi. Tekrar dene"
+        "loadOlderFailed": "Eski konular yüklenemedi. Tekrar dene",
+        "archive": "Arşivle",
+        "stopAndArchive": "Durdur ve arşivle",
+        "archiveFor": "Arşivle: {title}",
+        "restore": "Geri yükle",
+        "delete": "Sil",
+        "archived": "Arşivlenenler",
+        "toast": {
+            "archived": "Konu arşivlendi",
+            "restored": "Konu geri yüklendi",
+            "deleted": "Konu silindi",
+            "undo": "Geri al",
+            "dismiss": "Kapat"
+        },
+        "deleteConfirm": {
+            "title": "Bu konu silinsin mi?",
+            "description": "Mesajları kalıcı olarak silinir. Saklamak için bunun yerine arşivleyin.",
+            "confirm": "Sil"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Bilgisayarında çalışıyor",

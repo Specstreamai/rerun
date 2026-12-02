@@ -432,6 +432,11 @@
             "cta": "새 대화",
             "description": "이 동료와 새 대화를 열어요."
         },
+        "restore": {
+            "title": "이 스레드 복원",
+            "cta": "복원",
+            "description": "목록에 다시 표시하고 메시지를 다시 보내요."
+        },
         "continue": {
             "title": "실행 이어가기",
             "cta": "계속",

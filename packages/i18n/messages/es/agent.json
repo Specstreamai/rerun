@@ -43,7 +43,25 @@
         "running": "En curso",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Más opciones de {title}",
-        "loadOlderFailed": "No se pudieron cargar los hilos anteriores. Reintentar"
+        "loadOlderFailed": "No se pudieron cargar los hilos anteriores. Reintentar",
+        "archive": "Archivar",
+        "stopAndArchive": "Detener y archivar",
+        "archiveFor": "Archivar {title}",
+        "restore": "Restaurar",
+        "delete": "Eliminar",
+        "archived": "Archivados",
+        "toast": {
+            "archived": "Hilo archivado",
+            "restored": "Hilo restaurado",
+            "deleted": "Hilo eliminado",
+            "undo": "Deshacer",
+            "dismiss": "Cerrar"
+        },
+        "deleteConfirm": {
+            "title": "¿Eliminar este hilo?",
+            "description": "Sus mensajes desaparecen para siempre. Archívalo en su lugar para conservarlos.",
+            "confirm": "Eliminar"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Trabajando en su computadora",

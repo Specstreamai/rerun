@@ -432,6 +432,11 @@
             "cta": "Nieuw gesprek",
             "description": "Opent een nieuw gesprek met deze coworker."
         },
+        "restore": {
+            "title": "Deze thread terugzetten",
+            "cta": "Terugzetten",
+            "description": "Zet hem terug in de lijst en verstuurt je bericht opnieuw."
+        },
         "continue": {
             "title": "De run voortzetten",
             "cta": "Doorgaan",

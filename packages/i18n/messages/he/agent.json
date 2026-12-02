@@ -43,7 +43,25 @@
         "running": "פועל",
         "startedBy": "הותחל על ידי {name}",
         "moreFor": "עוד עבור {title}",
-        "loadOlderFailed": "לא הצלחנו לטעון שרשורים ישנים יותר. כדאי לנסות שוב"
+        "loadOlderFailed": "לא הצלחנו לטעון שרשורים ישנים יותר. כדאי לנסות שוב",
+        "archive": "לארכב",
+        "stopAndArchive": "לעצור ולארכב",
+        "archiveFor": "לארכב את {title}",
+        "restore": "לשחזר",
+        "delete": "למחוק",
+        "archived": "בארכיון",
+        "toast": {
+            "archived": "השרשור הועבר לארכיון",
+            "restored": "השרשור שוחזר",
+            "deleted": "השרשור נמחק",
+            "undo": "ביטול",
+            "dismiss": "סגירה"
+        },
+        "deleteConfirm": {
+            "title": "למחוק את השרשור הזה?",
+            "description": "ההודעות שלו יימחקו לתמיד. כדי לשמור אותן, אפשר להעביר אותו לארכיון במקום.",
+            "confirm": "למחוק"
+        }
     },
     "agentComputerThumbnail": {
         "working": "עובד על המחשב שלו",

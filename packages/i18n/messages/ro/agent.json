@@ -43,7 +43,25 @@
         "running": "În desfășurare",
         "startedBy": "Începută de {name}",
         "moreFor": "Mai multe pentru {title}",
-        "loadOlderFailed": "Conversațiile mai vechi nu au putut fi încărcate. Încercați din nou"
+        "loadOlderFailed": "Conversațiile mai vechi nu au putut fi încărcate. Încercați din nou",
+        "archive": "Arhivați",
+        "stopAndArchive": "Opriți și arhivați",
+        "archiveFor": "Arhivați {title}",
+        "restore": "Restaurați",
+        "delete": "Ștergeți",
+        "archived": "Arhivate",
+        "toast": {
+            "archived": "Conversație arhivată",
+            "restored": "Conversație restaurată",
+            "deleted": "Conversație ștearsă",
+            "undo": "Anulați",
+            "dismiss": "Închideți"
+        },
+        "deleteConfirm": {
+            "title": "Ștergeți această conversație?",
+            "description": "Mesajele ei dispar definitiv. Arhivați-o în schimb pentru a le păstra.",
+            "confirm": "Ștergeți"
+        }
     },
     "agentComputerThumbnail": {
         "working": "Lucrează pe computerul său",
