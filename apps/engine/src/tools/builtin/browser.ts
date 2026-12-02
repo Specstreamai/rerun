@@ -34,6 +34,9 @@ const PROFILE_IN_USE = /ProcessSingleton|profile appears to be in use/i
 // A Chromium window no longer falls back to software WebGL by itself (headless still does), and patchright
 // adds this switch on macOS only: on a box without a GPU, Figma and every WebGL app refused to open (RER-514).
 const SOFTWARE_WEBGL_ARG = '--enable-unsafe-swiftshader'
+// Served by an extension installed in the profile, never by the network: a web page only reaches the
+// files that extension exposes to it, as in any Chrome. Aborting them left the extension blank (RER-633).
+const EXTENSION_SCHEME = 'chrome-extension:'
 
 const CONSENT_SELECTORS = [
     '#L2AGLb',
@@ -85,6 +88,7 @@ export function publicRequestsOnly({ blockHeavyResources = false }: ContextGuard
     return async route => {
         const request = route.request()
         const url = request.url()
+        if (url.startsWith(EXTENSION_SCHEME)) return route.continue()
         if (!isHttpUrl(url)) return route.abort('blockedbyclient')
         const reachable = isLoopbackSpelling(url) ? reachesLoopbackOnItsOwn(request) : await allowed(new URL(url).hostname)
         if (!reachable) return route.abort('blockedbyclient')

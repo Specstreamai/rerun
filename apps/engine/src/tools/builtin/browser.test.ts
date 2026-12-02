@@ -325,6 +325,21 @@ describe('browser_navigate', () => {
             expect(await verdict('ftp://example.com/x', 'other')).toBe('abort:blockedbyclient')
         })
 
+        it('lets the pages of an installed extension load, scripts, styles and fonts included (RER-633)', async () => {
+            const handler = publicRequestsOnly({ blockHeavyResources: true })
+            const extension = 'chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd'
+            expect(await decide(handler, `${extension}/panel/index.html`, 'document')).toBe('continue')
+            expect(await decide(handler, `${extension}/assets/panel.js`, 'script', { from: `${extension}/panel/index.html` })).toBe('continue')
+            expect(await decide(handler, `${extension}/assets/brand.woff2`, 'font', { from: `${extension}/panel/index.html` })).toBe('continue')
+            expect(dns.lookups).toEqual([])
+        })
+
+        it('still judges what the page of an extension asks from the network', async () => {
+            const from = 'chrome-extension://abc/options.html'
+            expect(await decide(publicRequestsOnly(), 'http://10.0.0.5/', 'fetch', { from })).toBe('abort:blockedbyclient')
+            expect(await decide(publicRequestsOnly(), 'https://example.com/api', 'fetch', { from })).toBe('continue')
+        })
+
         it('resolves each hostname once for the life of the browser', async () => {
             await navigate(ctxWith(), { url: 'https://example.com/' })
             dns.lookups.length = 0
