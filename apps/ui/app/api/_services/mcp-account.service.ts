@@ -849,8 +849,8 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
                 bodyBytes,
             })
 
-            if (outcome.status === 405) throw new Error(`This trigger does not accept ${method}. It accepts: ${(outcome.allow ?? trigger.methods).join(', ')}.`)
-            if (outcome.status !== 202 || !outcome.runId) throw new Error(`The engine turned the call away (${outcome.status}). A trigger disabled or deleted in the meantime answers exactly like a missing one.`)
+            if (!outcome.fired && outcome.status === 405) throw new Error(`This trigger does not accept ${method}. It accepts: ${(outcome.allow ?? trigger.methods).join(', ')}.`)
+            if (!outcome.fired) throw new Error(`The engine turned the call away (${outcome.status}). A trigger disabled or deleted in the meantime answers exactly like a missing one.`)
 
             return { slug, method, runId: outcome.runId, sessionId: outcome.sessionId, note: 'The run started. Read the outcome with get_run.' }
         }

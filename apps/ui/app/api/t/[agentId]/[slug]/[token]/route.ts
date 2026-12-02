@@ -56,14 +56,14 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
             },
             AbortSignal.timeout(FIRE_TIMEOUT_MS),
         )
-        if (outcome.status === 405) {
+        if (!outcome.fired) {
+            if (outcome.status !== 405) return notFound()
             const allow = outcome.allow ?? []
             return Response.json({ error: 'Method not allowed' }, { status: 405, headers: allow.length ? { Allow: allow.join(', ') } : undefined })
         }
-        if (outcome.status !== 202 || !outcome.runId) return notFound()
         const { runId, sessionId } = outcome
         const { workspaceId } = target.conn
-        // After the 202: the engine verified the token, so this call really reached the trigger.
+        // Once fired: the engine verified the token, so this call really reached the trigger.
         if (workspaceId)
             after(() =>
                 emitCoworkerEvent(
@@ -75,7 +75,7 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
                     },
                 ),
             )
-        return Response.json({ runId: outcome.runId, sessionId: outcome.sessionId, trigger: slug }, { status: 202 })
+        return Response.json({ runId: outcome.runId, sessionId: outcome.sessionId, trigger: slug }, { status: 200 })
     } catch (err) {
         console.error(`[trigger] ${agentId}/${slug} failed:`, err instanceof Error ? err.message : err)
         return notFound()

@@ -89,7 +89,7 @@ async function wakeSubscribers(supabase: Client, connection: InboundConnection, 
                 console.warn(`[apps:${connection.app_slug}] could not wake agent ${binding.agent_id}`, err instanceof Error ? err.message : err)
                 return null
             })
-            return outcome?.status === 202
+            return outcome?.fired === true
         }),
     )
     return fired.filter(Boolean).length

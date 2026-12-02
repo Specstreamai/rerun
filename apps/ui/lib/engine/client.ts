@@ -1031,7 +1031,7 @@ export async function deleteSchedule(conn: EngineConnection, agentId: string, sl
 export type TriggerCreateParams = { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null }
 export type TriggerUpdateParams = { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null }
 export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number }
-export type TriggerFireOutcome = { status: number; runId?: string; sessionId?: string; allow?: EngineTriggerMethod[] }
+export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string } | { fired: false; status: number; allow?: EngineTriggerMethod[] }
 
 export async function listTriggers(conn: EngineConnection, agentId: string): Promise<EngineTrigger[]> {
     return request(conn, `/agents/${encodeURIComponent(agentId)}/triggers`, { method: 'GET' }, d => engineTriggersListSchema.parse(d).triggers)
@@ -1071,7 +1071,10 @@ export async function fireTrigger(conn: EngineConnection, agentId: string, slug:
         signal: signal ?? AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
     })
     const data = (await res.json().catch(() => ({}))) as { runId?: string; sessionId?: string; allow?: EngineTriggerMethod[] }
-    return { status: res.status, runId: data.runId, sessionId: data.sessionId, allow: data.allow }
+    // The engine answers 202 to a fired trigger. A 200 counts too, so the engine can move to it later
+    // without breaking a hub that is already deployed: the hub ships before the fleet updates.
+    if ((res.status === 200 || res.status === 202) && data.runId) return { fired: true, status: res.status, runId: data.runId, sessionId: data.sessionId }
+    return { fired: false, status: res.status, allow: data.allow }
 }
 
 // --- Health & self-update ---
