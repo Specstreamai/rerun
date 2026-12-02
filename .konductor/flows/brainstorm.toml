@@ -1,5 +1,6 @@
-# Konductor flow to talk a Linear issue through before deciding anything: one step that explains the issue clearly,
-# then the chat stays open to brainstorm. No plan, no code, no PR.
+# Konductor flow to talk a Linear issue through before deciding anything: one step that explains the issue clearly
+# (running /investigate-bug first when the issue is about a bug), then the chat stays open to brainstorm.
+# No plan, no code, no PR.
 # It reads no issue variable nor attach_issue, so it also starts on an existing workspace (Command palette › Run flow…).
 # Format: https://github.com/ClementJanssens/konductor/blob/master/docs/flows.md
 name = "Brainstorm"
@@ -13,5 +14,10 @@ chat = "brainstorm"
 model = "opus-5-5-1m"
 prompt = """
 Lis le ticket Linear de ce workspace (son identifiant est dans la branche `{{workspace.branch}}`, sinon demande-le-moi).
+
+Si le ticket parle d'un bug, d'un comportement inattendu ou d'une plainte client, lance d'abord `/investigate-bug` sur
+le ticket pour bien comprendre ce qui se passe : preuves, reproduction si possible, cause racine. Tu peux te connecter
+en SSH à l'engine et lire les logs dans PostHog ou Supabase. Tu t'arrêtes au diagnostic, sans corriger.
+
 Explique-moi simplement ce qui se passe ici, puis on en discute ensemble. Rien à coder.
 """
