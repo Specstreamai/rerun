@@ -96,9 +96,9 @@ describe('useCoworkerConversations', () => {
         mockFetchConversations.mockResolvedValueOnce([general]).mockResolvedValue([general, startedOnTheWeb])
         const { result } = await renderHook(() => useForemanConversations())
         await act(async () => {})
-        expect(realtime.live().flatMap(channel => channel.bindings)).toContainEqual(expect.objectContaining({ table: 'foreman_conversations', filter: 'user_id=eq.u1' }))
+        expect(realtime.live().flatMap(channel => channel.bindings)).toContainEqual(expect.objectContaining({ table: 'sessions', filter: 'owner_user_id=eq.u1' }))
 
-        await act(async () => realtime.change('foreman_conversations'))
+        await act(async () => realtime.change('sessions'))
         await act(async () => jest.advanceTimersByTime(BURST_MS))
 
         expect(result.current.conversations.map(c => c.id)).toEqual(['from-the-web', 'general'])

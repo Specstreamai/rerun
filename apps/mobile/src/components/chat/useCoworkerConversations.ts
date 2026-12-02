@@ -52,10 +52,11 @@ function useLiveConversations(agentId: string): LiveConversations {
     // on a schedule): the header's menu sorts them by state, so every row of the coworker is followed live.
     // A new one (a routine's run, a webhook, another coworker's request, a chat started on the web)
     // takes its place in General.
+    // The Chief of Staff's are the rows this person owns: the app never holds the id of its agent row.
     useLiveReload(
-        foreman && !userId ? null : `conversations:${agentId}:${channelId}`,
+        foreman && !userId ? null : `conversations:${agentId}:${foreman ? userId : ''}:${channelId}`,
         (channel, changed) => {
-            const rows = foreman ? ({ schema: 'public', table: 'foreman_conversations', filter: `user_id=eq.${userId}` } as const) : ({ schema: 'public', table: 'sessions', filter: `agent_id=eq.${agentId}` } as const)
+            const rows = { schema: 'public', table: 'sessions', filter: foreman ? `owner_user_id=eq.${userId}` : `agent_id=eq.${agentId}` } as const
             channel.on('postgres_changes', { event: 'INSERT', ...rows }, changed).on('postgres_changes', { event: 'UPDATE', ...rows }, changed)
         },
         reloadSoon

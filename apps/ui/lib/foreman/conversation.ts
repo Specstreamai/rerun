@@ -51,29 +51,22 @@ async function ownedBy(ctx: WorkspaceContext): Promise<{ agent_id: string; owner
     return { agent_id: await ensureForemanAgentRow(createServiceRoleClient(), ctx.workspace.id), owner_user_id: ctx.userId }
 }
 
-// The builds of the app shipped before this move listen to `foreman_conversations` to know when to
-// read the list again, and a hub rolled back to before it reads that table: every write to a
-// conversation of the Chief of Staff is copied there, under the same id. Never thrown: the copy is a
-// convenience for them, the conversation lives in `sessions`.
+// The builds of the app from before 03/12/2026 listen to `foreman_conversations` to know when to read
+// the list again: every write to a conversation of the Chief of Staff touches its row there, under the
+// same id. Only what that signal needs is written, never a title nor a line of the conversation, which
+// they read from the hub. Never thrown: the conversation lives in `sessions`.
 export async function copyToShippedForemanRow(sessionId: string): Promise<void> {
     const supabase = createServiceRoleClient()
     try {
         const { data: session } = await selectMaybeSingleWithJoins(
             supabase,
             'sessions',
-            ['id', 'owner_user_id', 'engine_session_id', 'kind', 'title', 'status', 'first_message', 'created_at', 'updated_at'] as const,
+            ['id', 'owner_user_id', 'engine_session_id', 'kind', 'status', 'created_at', 'updated_at'] as const,
             { agent: { table: 'agents', foreignKey: 'agents!sessions_agent_id_fkey', columns: ['workspace_id', 'kind'] } } as const,
             { id: sessionId },
         )
         if (!session?.owner_user_id || session.agent?.kind !== 'foreman') return
-        const copy = {
-            engine_session_id: session.engine_session_id,
-            kind: session.kind,
-            title: session.kind === 'general' ? null : session.title,
-            status: session.status,
-            first_message: session.first_message,
-            updated_at: session.updated_at,
-        }
+        const copy = { engine_session_id: session.engine_session_id, kind: session.kind, status: session.status, updated_at: session.updated_at }
         const owner = { id: session.id, workspace_id: session.agent.workspace_id, user_id: session.owner_user_id }
         // The id comes from the client: a row of that id that is not this conversation's copy (someone
         // else's, or a conversation the hub kept) is never taken over.
@@ -83,9 +76,9 @@ export async function copyToShippedForemanRow(sessionId: string): Promise<void> 
         const { error } = inserted.error
             ? inserted
             : await supabase.from('foreman_conversations').update<ConversationUpdate>(copy).eq('id', owner.id).eq('workspace_id', owner.workspace_id).eq('user_id', owner.user_id).eq('backend', 'engine')
-        if (error) console.error('[foreman] failed to copy the conversation for the shipped builds', error)
+        if (error) console.error('[foreman] failed to signal the conversation to the shipped builds', error)
     } catch (err) {
-        console.error('[foreman] failed to copy the conversation for the shipped builds', err)
+        console.error('[foreman] failed to signal the conversation to the shipped builds', err)
     }
 }
 
