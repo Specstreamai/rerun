@@ -58,6 +58,8 @@ export type QuestionFormProps = {
     // Rendered in the conversation's own scroll rather than pinned above the composer: no dock
     // margin, and no autofocus, which would yank the thread down to the block.
     inline?: boolean
+    /** False drops Skip, which sends an empty answer: where the coworker must hear nothing, like a Quick reply pass. */
+    skippable?: boolean
     className?: string
     textareaRef?: RefObject<HTMLTextAreaElement | null>
     textareaProps?: Pick<ComponentProps<'textarea'>, 'onChange' | 'onSelect' | 'onKeyDown'>
@@ -67,7 +69,7 @@ type QuestionAnswer = { selected: string[]; custom: string }
 
 const EMPTY_ANSWER: QuestionAnswer = { selected: [], custom: '' }
 
-export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, renderText = text => text, attachments, voice, inline, className, textareaRef, textareaProps }: QuestionFormProps) {
+export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, renderText = text => text, attachments, voice, inline, skippable = true, className, textareaRef, textareaProps }: QuestionFormProps) {
     const t = useKitTranslations()
     const form = useForm<Record<string, QuestionAnswer>>({ defaultValues: {} })
     const answers = form.watch()
@@ -170,8 +172,17 @@ export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, ren
         onCancel?.()
     }
 
+    // Read from the form, not the render: an option picked calls this right after setting its answer.
+    const answeredNow = (i: number) => valuesAt(i, form.getValues()).length > 0 || (attachments?.count(i) ?? 0) > 0
+
     const advance = () => {
         if (disabled || submittedRef.current) return
+        // Without Skip, an empty answer is no way out either: it would reach the coworker as « skipped ».
+        if (!skippable) {
+            if (!answeredNow(current)) return
+            const missing = current === last ? questions.findIndex((_, i) => !answeredNow(i)) : -1
+            if (missing !== -1) return setCurrent(missing)
+        }
         if (current < last) setCurrent(c => c + 1)
         else void submit()
     }
@@ -386,10 +397,12 @@ export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, ren
                             {recordButton}
                         </div>
                     )}
-                    <Button size="sm" variant="outline" disabled={locked || recording} onClick={skip} data-hitl="skip">
-                        {t('chat.question.skip')}
-                    </Button>
-                    <Button size="icon-sm" disabled={locked || recording} onClick={() => advance()} aria-label={current === last ? t('chat.question.submit') : t('chat.question.next')} data-hitl="next">
+                    {skippable && (
+                        <Button size="sm" variant="outline" disabled={locked || recording} onClick={skip} data-hitl="skip">
+                            {t('chat.question.skip')}
+                        </Button>
+                    )}
+                    <Button size="icon-sm" disabled={locked || recording || (!skippable && !hasAnswer(current))} onClick={() => advance()} aria-label={current === last ? t('chat.question.submit') : t('chat.question.next')} data-hitl="next">
                         <ArrowRight className="size-4" />
                     </Button>
                 </div>

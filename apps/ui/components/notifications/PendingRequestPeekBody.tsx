@@ -1,7 +1,7 @@
 'use client'
 
 import type { SkillProposal, SkillProposalDecision } from '@rerun/contracts'
-import { Skeleton } from '@rerun/ui/primitives'
+import { Button, Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 
@@ -13,8 +13,9 @@ import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
 import { SkillProposalBlock } from '@/components/chat/SkillProposalBlock'
 import type { InboxPeek, PeekAnswerOutcome, PeekDecisionOutcome } from '@/hooks/useInboxPeek'
 import { HITL_CANCELLED, parseHitlReply, pendingApprovals, pendingQuestions, pendingSecrets, serializeApprovalDecisions } from '@/lib/chat-hitl'
+import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { ChevronDown } from '@/lib/icons'
+import { ArrowRight, ChevronDown } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 const RECEIPT_MS = 2600
@@ -46,7 +47,7 @@ export function isAnswerable(pending: PendingRequest): boolean {
  * moment, then hands over to `onDone`. A card that leaves keeps its receipt while it goes; one that
  * stays calls `rearm` for the next request, and when the request it was showing is gone.
  */
-export function usePeekAnswer({ answer, decide }: PeekActions, onDone: (rearm: () => void) => void) {
+export function usePeekAnswer({ answer, decide }: PeekActions, onDone: (rearm: () => void) => void, receiptMs = RECEIPT_MS) {
     const [phase, setPhase] = useState<PeekPhase>({ step: 'asking' })
     const [notice, setNotice] = useState<PeekNotice | null>(null)
     // A widget latches once submitted: a failed send gives a fresh one back.
@@ -64,9 +65,9 @@ export function usePeekAnswer({ answer, decide }: PeekActions, onDone: (rearm: (
 
     useEffect(() => {
         if (phase.step !== 'sent' && phase.step !== 'decided') return
-        const timer = setTimeout(() => onDoneRef.current(rearm), RECEIPT_MS)
+        const timer = setTimeout(() => onDoneRef.current(rearm), receiptMs)
         return () => clearTimeout(timer)
-    }, [phase.step, rearm])
+    }, [phase.step, rearm, receiptMs])
 
     const fail = (outcome: PeekNotice) => {
         setNotice(outcome)
@@ -109,10 +110,14 @@ type PeekRequestProps = {
     onDecide: (proposalId: string, decision: SkillProposalDecision) => void
     /** The credential block's own close button: it only puts the request away. */
     onDismiss: () => void
+    /** False drops the forms' own Skip, which tells the coworker: a Quick reply pass skips without a word. */
+    skippable?: boolean
+    /** A pause answered in the conversation gets a button named after what it needs, which opens it. */
+    onOpenConversation?: () => void
 }
 
 /** What a conversation waits on, with the form that answers it: the context, the widget or why it cannot be answered here, and a failed send. */
-export function PeekRequest({ peek, phase, notice, attempt, agentId, agentName, widgetRef, onSubmit, onDecide, onDismiss }: PeekRequestProps) {
+export function PeekRequest({ peek, phase, notice, attempt, agentId, agentName, widgetRef, onSubmit, onDecide, onDismiss, skippable = true, onOpenConversation }: PeekRequestProps) {
     const t = useTranslations('notifications.inbox.peek')
     const pending = peek.state === 'ready' ? peek.peek.pending : null
     // A request that pauses the run comes first: the proposal still waits in the chat's dock.
@@ -125,10 +130,12 @@ export function PeekRequest({ peek, phase, notice, attempt, agentId, agentName, 
                 <PeekNote>{t('stale')}</PeekNote>
             ) : pending && isAnswerable(pending) && peek.state === 'ready' ? (
                 <div ref={widgetRef} className={cn(sending && 'pointer-events-none opacity-60')}>
-                    <PeekWidget key={attempt} pending={pending} agentId={agentId} sessionId={peek.sessionId} onSubmit={onSubmit} onDismiss={onDismiss} />
+                    <PeekWidget key={attempt} pending={pending} agentId={agentId} sessionId={peek.sessionId} onSubmit={onSubmit} onDismiss={onDismiss} skippable={skippable} />
                 </div>
             ) : proposal ? (
                 <SkillProposalBlock key={attempt} agentId={agentId} proposal={proposal} pinned pending={sending} onDecide={onDecide} />
+            ) : pending && onOpenConversation ? (
+                <InConversationRequest pending={pending} onOpenConversation={onOpenConversation} />
             ) : (
                 <PeekNote>{t('openToAnswer')}</PeekNote>
             )}
@@ -154,10 +161,26 @@ export function PeekReceipt({ phase, pending, agentId, agentName }: { phase: Pee
     )
 }
 
-export function PeekWidget({ pending, agentId, sessionId, onSubmit, onDismiss }: { pending: PendingRequest; agentId: string; sessionId: string; onSubmit: (text: string) => void; onDismiss: () => void }) {
-    if (pending.kind === 'question') return <QuestionForm inline target={{ kind: 'agent', agentId }} questions={pendingQuestions(pending.input)} onSend={onSubmit} />
+export function PeekWidget({ pending, agentId, sessionId, onSubmit, onDismiss, skippable = true }: { pending: PendingRequest; agentId: string; sessionId: string; onSubmit: (text: string) => void; onDismiss: () => void; skippable?: boolean }) {
+    if (pending.kind === 'question') return <QuestionForm inline skippable={skippable} target={{ kind: 'agent', agentId }} questions={pendingQuestions(pending.input)} onSend={onSubmit} />
     if (pending.kind === 'approval') return <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} onSubmit={decisions => onSubmit(serializeApprovalDecisions(decisions))} />
-    return <SecretRequestBlock inline agentId={agentId} sessionId={sessionId} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={onSubmit} onSkip={() => onSubmit(HITL_CANCELLED.secret)} onDismiss={onDismiss} />
+    return <SecretRequestBlock inline agentId={agentId} sessionId={sessionId} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={onSubmit} {...(skippable && { onSkip: () => onSubmit(HITL_CANCELLED.secret), onDismiss })} />
+}
+
+// An app to connect, a sign-in, the browser, a spend: the chat holds what answers it.
+function InConversationRequest({ pending, onOpenConversation }: { pending: PendingRequest; onOpenConversation: () => void }) {
+    const t = useTranslations('notifications.inbox.peek')
+    const tHitlCue = useTranslations('chat.hitlCue')
+    const { label } = summarizePendingHitl(pending.kind, pending.input, tHitlCue)
+    return (
+        <div className="flex flex-col items-start gap-3 rounded-lg border border-border p-3">
+            <p className="text-sm text-muted-foreground">{t('answeredInConversation')}</p>
+            <Button size="sm" variant="outline" onClick={onOpenConversation} className="max-w-full">
+                <span className="truncate">{label}</span>
+                <ArrowRight className="size-3.5" />
+            </Button>
+        </div>
+    )
 }
 
 // The agent's turn before the ask folds to two lines until asked for.

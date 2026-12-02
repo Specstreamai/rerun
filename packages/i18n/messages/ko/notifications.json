@@ -34,8 +34,23 @@
             "sent": "{agent}에게 보냈어요",
             "stale": "이미 답변한 요청이에요.",
             "openToAnswer": "답변하려면 대화를 여세요.",
+            "answeredInConversation": "이 요청은 대화에서 답변해요.",
             "busy": "{agent} 동료가 아직 작업 중이에요. 잠시 후 다시 시도하세요.",
             "failed": "답변을 보내지 못했어요. 다시 시도하세요."
+        },
+        "quickReply": {
+            "start": "빠른 답변",
+            "title": "확인 필요",
+            "progress": "{position} / {total}",
+            "progressLabel": "전체 {total}건 중 {position}번째 요청",
+            "skip": "건너뛰기",
+            "waitingInConversation": "{agent} 동료가 대화에서 기다리고 있어요.",
+            "allCaughtUp": "모두 확인했어요",
+            "passDone": "다 살펴봤어요",
+            "summary": "{which, select, both {{answered, plural, other {답변 #건}} · {skipped, plural, other {건너뜀 #건}}} answered {{answered, plural, other {답변 #건}}} skipped {{skipped, plural, other {건너뜀 #건}}} other {}}",
+            "stillWaiting": "아직 확인 필요",
+            "backToInbox": "받은편지함으로 돌아가기",
+            "goThroughSkipped": "건너뛴 요청 보기"
         },
         "markAll": {
             "label": "알림 읽음으로 표시",

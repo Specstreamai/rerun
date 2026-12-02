@@ -24,7 +24,7 @@ const renderMarkdown = (text: string) => <MessageResponse>{text}</MessageRespons
 
 type AttachedFile = { uploadId: string; file: FileUIPart & { id: string } }
 
-type QuestionFormProps = Pick<QuestionFormBaseProps, 'ref' | 'textareaRef' | 'textareaProps' | 'inline'> & {
+type QuestionFormProps = Pick<QuestionFormBaseProps, 'ref' | 'textareaRef' | 'textareaProps' | 'inline' | 'skippable'> & {
     /** Where a joined file lands. Null when none can reach the coworker: no paperclip then. */
     target: UploadTarget | null
     maxFileSize?: number
@@ -51,7 +51,7 @@ function revokePreview(entry: AttachedFile) {
     if (entry.file.url) URL.revokeObjectURL(entry.file.url)
 }
 
-export function QuestionForm({ ref, target, maxFileSize = MAX_UPLOAD_FILE_BYTES, questions, onSend, onCancel, disabled, inline, textareaRef, textareaProps }: QuestionFormProps) {
+export function QuestionForm({ ref, target, maxFileSize = MAX_UPLOAD_FILE_BYTES, questions, onSend, onCancel, disabled, inline, skippable, textareaRef, textareaProps }: QuestionFormProps) {
     const t = useTranslations('chat.question')
     const tUpload = useTranslations('files.uploadOutcome')
     const uploads = useFileUploads({
@@ -155,5 +155,5 @@ export function QuestionForm({ ref, target, maxFileSize = MAX_UPLOAD_FILE_BYTES,
         onCancel?.()
     }
 
-    return <QuestionFormBase ref={ref} questions={questions} onSubmit={submit} onCancel={onCancel ? cancel : undefined} disabled={disabled} inline={inline} renderText={renderMarkdown} attachments={target ? attachments : undefined} voice={voice} textareaRef={textareaRef} textareaProps={textareaProps} />
+    return <QuestionFormBase ref={ref} questions={questions} onSubmit={submit} onCancel={onCancel ? cancel : undefined} disabled={disabled} inline={inline} skippable={skippable} renderText={renderMarkdown} attachments={target ? attachments : undefined} voice={voice} textareaRef={textareaRef} textareaProps={textareaProps} />
 }

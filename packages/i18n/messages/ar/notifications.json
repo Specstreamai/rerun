@@ -34,8 +34,23 @@
             "sent": "أُرسل إلى {agent}",
             "stale": "تمت الإجابة عن هذا بالفعل.",
             "openToAnswer": "افتح المحادثة للإجابة.",
+            "answeredInConversation": "تتم الإجابة عن هذا الطلب في المحادثة.",
             "busy": "{agent} لا يزال يعمل. حاول مرة أخرى بعد قليل.",
             "failed": "لم تصل إجابتك. حاول مرة أخرى."
+        },
+        "quickReply": {
+            "start": "رد سريع",
+            "title": "بانتظارك",
+            "progress": "{position} / {total}",
+            "progressLabel": "الطلب {position} من {total}",
+            "skip": "تخطي",
+            "waitingInConversation": "{agent} بانتظارك في المحادثة.",
+            "allCaughtUp": "لا شيء بانتظارك",
+            "passDone": "انتهت الجولة",
+            "summary": "{which, select, both {{answered, plural, zero {تمت الإجابة: #} one {تمت الإجابة: #} two {تمت الإجابة: #} few {تمت الإجابة: #} many {تمت الإجابة: #} other {تمت الإجابة: #}} · {skipped, plural, zero {تم التخطي: #} one {تم التخطي: #} two {تم التخطي: #} few {تم التخطي: #} many {تم التخطي: #} other {تم التخطي: #}}} answered {{answered, plural, zero {تمت الإجابة: #} one {تمت الإجابة: #} two {تمت الإجابة: #} few {تمت الإجابة: #} many {تمت الإجابة: #} other {تمت الإجابة: #}}} skipped {{skipped, plural, zero {تم التخطي: #} one {تم التخطي: #} two {تم التخطي: #} few {تم التخطي: #} many {تم التخطي: #} other {تم التخطي: #}}} other {}}",
+            "stillWaiting": "لا يزال بانتظارك",
+            "backToInbox": "العودة إلى صندوق الوارد",
+            "goThroughSkipped": "مراجعة الطلبات المتخطاة"
         },
         "markAll": {
             "label": "تعيين الإشعارات كمقروءة",

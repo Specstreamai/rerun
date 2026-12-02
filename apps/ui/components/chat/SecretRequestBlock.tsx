@@ -20,8 +20,9 @@ type SecretRequestBlockProps = {
     // Called once the credentials are stored on the engine, with the summary chat message that
     // resumes the run. It only ever carries variable names, never a value.
     onDone: (summary: string) => void
-    onSkip: () => void
-    onDismiss: () => void
+    /** Left out where the coworker must hear nothing: Skip would tell it the credentials were refused. */
+    onSkip?: () => void
+    onDismiss?: () => void
     inline?: boolean
 }
 

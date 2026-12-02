@@ -129,9 +129,10 @@ describe('InboxPeekCard', () => {
         expect(container.querySelector<HTMLButtonElement>('[data-hitl="approve"]')?.disabled).toBe(false)
     })
 
-    it('offers only the conversation for a request the card cannot answer', () => {
+    it('offers only the conversation for a request the card cannot answer, by what it needs', () => {
         render({ state: 'ready', sessionId: 'session-1', peek: { pending: { kind: 'service', toolCallId: 'call-3', input: { services: [{ slug: 'stripe' }] } }, ask: 'Connect Stripe so I can read invoices.', before: null, proposal: null } })
-        expect(container.textContent).toContain('Open the conversation to answer.')
+        expect(container.textContent).toContain('This one is answered in the conversation.')
+        expect([...container.querySelectorAll('button')].some(button => button.textContent === 'App to connect')).toBe(true)
     })
 
     it('goes back to the list without closing the inbox', async () => {
@@ -171,7 +172,7 @@ describe('InboxPeekCard', () => {
     it('has no pill for a request answered in the conversation only', () => {
         visibility.current = 'out-of-view'
         render({ state: 'ready', sessionId: 'session-1', peek: { pending: { kind: 'service', toolCallId: 'call-3', input: { services: [{ slug: 'stripe' }] } }, ask: 'Connect Stripe.', before: null, proposal: null } })
-        expect(container.textContent).not.toContain('App to connect')
+        expect(container.querySelector('button[aria-label="App to connect, go to it"]')).toBeNull()
     })
 
     it('offers a skill proposal to decide on the spot instead of calling it answered', () => {

@@ -34,8 +34,23 @@
             "sent": "已傳送給 {agent}",
             "stale": "這已經有人回答了。",
             "openToAnswer": "開啟對話以回答。",
+            "answeredInConversation": "這個請求需要在對話中回答。",
             "busy": "{agent} 仍在工作中，請稍後再試。",
             "failed": "您的回答未能送出，請再試一次。"
+        },
+        "quickReply": {
+            "start": "快速回覆",
+            "title": "待您處理",
+            "progress": "{position} / {total}",
+            "progressLabel": "第 {position} 個請求，共 {total} 個",
+            "skip": "略過",
+            "waitingInConversation": "{agent} 正在對話中等您回覆。",
+            "allCaughtUp": "全部處理完畢",
+            "passDone": "本輪已完成",
+            "summary": "{which, select, both {{answered, plural, other {已回答 # 個}} · {skipped, plural, other {已略過 # 個}}} answered {{answered, plural, other {已回答 # 個}}} skipped {{skipped, plural, other {已略過 # 個}}} other {}}",
+            "stillWaiting": "仍待您處理",
+            "backToInbox": "返回收件匣",
+            "goThroughSkipped": "處理已略過的請求"
         },
         "markAll": {
             "label": "將通知標示為已讀",

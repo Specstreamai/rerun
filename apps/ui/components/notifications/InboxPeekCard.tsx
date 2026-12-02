@@ -7,14 +7,15 @@ import { shortRelativeTime } from '@rerun/ui/time'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 import { CUE_MOTION, PendingHitlPill } from '@/components/chat/PendingHitlPill'
-import { isAnswerable, PeekReceipt, PeekRequest, PeekSkeleton, usePeekAnswer } from '@/components/notifications/PendingRequestPeekBody'
+import { isAnswerable, PeekReceipt, PeekRequest, PeekSkeleton, usePeekAnswer, type PendingRequest } from '@/components/notifications/PendingRequestPeekBody'
 import type { InboxPeek, PeekAnswerOutcome, PeekDecisionOutcome } from '@/hooks/useInboxPeek'
 import { usePendingInView } from '@/hooks/usePendingInView'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import { ArrowLeftIcon, ArrowRight, XIcon } from '@/lib/icons'
+import { cn } from '@/lib/utils'
 
 const MAX_HEIGHT = 576
 const EDGE_GAP = 12
@@ -40,16 +41,6 @@ export function InboxPeekCard({ entry, peek, onAnswer, onDecide, onClose, onBack
     const t = useTranslations('notifications.inbox.peek')
     const locale = useLocale()
     const { phase, notice, attempt, submit, submitDecision } = usePeekAnswer({ answer: onAnswer, decide: onDecide }, onClose)
-    const [bodyEl, setBodyEl] = useState<HTMLDivElement | null>(null)
-    const bodyRef = useRef<HTMLDivElement | null>(null)
-    const setBody = useCallback((element: HTMLDivElement | null) => {
-        bodyRef.current = element
-        setBodyEl(element)
-    }, [])
-    const widgetRef = useRef<HTMLDivElement>(null)
-    const mask = useScrollFade(bodyEl)
-    const reducedMotion = usePrefersReducedMotion()
-    const tHitlCue = useTranslations('chat.hitlCue')
     const maxHeight = useRoomToGrow(anchor)
 
     const subtitle = [entry.title, entry.updatedAt && shortRelativeTime(entry.updatedAt, locale)].filter(Boolean).join(' · ')
@@ -57,20 +48,6 @@ export function InboxPeekCard({ entry, peek, onAnswer, onDecide, onClose, onBack
     const answerable = pending !== null && isAnswerable(pending)
     const sent = phase.step === 'sent' || phase.step === 'decided'
     const waiting = answerable && peek.state === 'ready' && phase.step === 'asking' ? pending : null
-    const widgetVisibility = usePendingInView(bodyRef, widgetRef, waiting?.toolCallId ?? null)
-    const cue = useMemo(() => (waiting ? summarizePendingHitl(waiting.kind, waiting.input, tHitlCue) : null), [waiting, tHitlCue])
-
-    // Scrolls just enough to show the whole request, its top first when it is taller than the card.
-    const jumpToWidget = () => {
-        const body = bodyRef.current
-        const widget = widgetRef.current
-        if (!body || !widget) return
-        const bodyRect = body.getBoundingClientRect()
-        const widgetRect = widget.getBoundingClientRect()
-        const bottomIn = widgetRect.bottom - bodyRect.bottom + JUMP_GAP
-        const topIn = widgetRect.top - bodyRect.top - JUMP_GAP
-        body.scrollTo({ top: body.scrollTop + Math.min(bottomIn, topIn), behavior: reducedMotion ? 'auto' : 'smooth' })
-    }
 
     return (
         <div ref={maxHeight.ref} style={{ maxHeight: maxHeight.value }} className="flex flex-col">
@@ -100,18 +77,11 @@ export function InboxPeekCard({ entry, peek, onAnswer, onDecide, onClose, onBack
                         </motion.div>
                     ) : (
                         <motion.div key="ask" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="relative flex min-h-0 flex-1 flex-col">
-                            <div ref={setBody} style={{ maskImage: mask, WebkitMaskImage: mask }} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-3 pb-3">
-                                <PeekRequest peek={peek} phase={phase} notice={notice} attempt={attempt} agentId={entry.agentId} agentName={entry.agentName} widgetRef={widgetRef} onSubmit={text => void submit(text)} onDecide={(id, decision) => void submitDecision(id, decision)} onDismiss={onClose} />
-                            </div>
-                            <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
-                                <AnimatePresence initial={false}>
-                                    {cue && widgetVisibility === 'out-of-view' && (
-                                        <motion.div key="pending" {...CUE_MOTION} className="pointer-events-auto flex max-w-full justify-center">
-                                            <PendingHitlPill summary={cue} onJump={jumpToWidget} />
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
+                            <PeekScrollArea waiting={waiting}>
+                                {widgetRef => (
+                                    <PeekRequest peek={peek} phase={phase} notice={notice} attempt={attempt} agentId={entry.agentId} agentName={entry.agentName} widgetRef={widgetRef} onSubmit={text => void submit(text)} onDecide={(id, decision) => void submitDecision(id, decision)} onDismiss={onClose} onOpenConversation={onOpenConversation} />
+                                )}
+                            </PeekScrollArea>
                         </motion.div>
                     )}
                 </AnimatePresence>
@@ -129,9 +99,57 @@ export function InboxPeekCard({ entry, peek, onAnswer, onDecide, onClose, onBack
     )
 }
 
+/**
+ * The scrolling part of a card that shows a request: its fade, and the pill that says what waits once a
+ * long message has pushed the form out of sight. `waiting` is the request still to answer, if any.
+ */
+export function PeekScrollArea({ waiting, className, children }: { waiting: PendingRequest | null; className?: string; children: (widgetRef: RefObject<HTMLDivElement | null>) => ReactNode }) {
+    const [bodyEl, setBodyEl] = useState<HTMLDivElement | null>(null)
+    const bodyRef = useRef<HTMLDivElement | null>(null)
+    const setBody = useCallback((element: HTMLDivElement | null) => {
+        bodyRef.current = element
+        setBodyEl(element)
+    }, [])
+    const widgetRef = useRef<HTMLDivElement>(null)
+    const mask = useScrollFade(bodyEl)
+    const reducedMotion = usePrefersReducedMotion()
+    const tHitlCue = useTranslations('chat.hitlCue')
+    const widgetVisibility = usePendingInView(bodyRef, widgetRef, waiting?.toolCallId ?? null)
+    const cue = useMemo(() => (waiting ? summarizePendingHitl(waiting.kind, waiting.input, tHitlCue) : null), [waiting, tHitlCue])
+
+    // Scrolls just enough to show the whole request, its top first when it is taller than the card.
+    const jumpToWidget = () => {
+        const body = bodyRef.current
+        const widget = widgetRef.current
+        if (!body || !widget) return
+        const bodyRect = body.getBoundingClientRect()
+        const widgetRect = widget.getBoundingClientRect()
+        const bottomIn = widgetRect.bottom - bodyRect.bottom + JUMP_GAP
+        const topIn = widgetRect.top - bodyRect.top - JUMP_GAP
+        body.scrollTo({ top: body.scrollTop + Math.min(bottomIn, topIn), behavior: reducedMotion ? 'auto' : 'smooth' })
+    }
+
+    return (
+        <>
+            <div ref={setBody} style={{ maskImage: mask, WebkitMaskImage: mask }} className={cn('flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-3 pb-3', className)}>
+                {children(widgetRef)}
+            </div>
+            <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
+                <AnimatePresence initial={false}>
+                    {cue && widgetVisibility === 'out-of-view' && (
+                        <motion.div key="pending" {...CUE_MOTION} className="pointer-events-auto flex max-w-full justify-center">
+                            <PendingHitlPill summary={cue} onJump={jumpToWidget} />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+        </>
+    )
+}
+
 // The pill is not always at the foot of the window: on a phone it sits above the chat sheet. The card
 // grows away from the side it is pinned by, up to the window's edge, and scrolls inside past that.
-function useRoomToGrow(anchor: 'bottom' | 'top') {
+export function useRoomToGrow(anchor: 'bottom' | 'top') {
     const [element, setElement] = useState<HTMLDivElement | null>(null)
     const [value, setValue] = useState(MAX_HEIGHT)
     useLayoutEffect(() => {

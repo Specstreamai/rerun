@@ -34,8 +34,23 @@
             "sent": "Enviado a {agent}",
             "stale": "Esta solicitud ya tiene respuesta.",
             "openToAnswer": "Abre la conversación para responder.",
+            "answeredInConversation": "Esta se responde en la conversación.",
             "busy": "{agent} todavía está trabajando. Vuelve a intentarlo en un momento.",
             "failed": "Tu respuesta no se envió. Vuelve a intentarlo."
+        },
+        "quickReply": {
+            "start": "Respuesta rápida",
+            "title": "Te necesitan",
+            "progress": "{position} / {total}",
+            "progressLabel": "Solicitud {position} de {total}",
+            "skip": "Omitir",
+            "waitingInConversation": "{agent} te espera en la conversación.",
+            "allCaughtUp": "Estás al día",
+            "passDone": "Ronda terminada",
+            "summary": "{which, select, both {{answered, plural, one {# respondida} other {# respondidas}} · {skipped, plural, one {# omitida} other {# omitidas}}} answered {{answered, plural, one {# respondida} other {# respondidas}}} skipped {{skipped, plural, one {# omitida} other {# omitidas}}} other {}}",
+            "stillWaiting": "Todavía te necesitan",
+            "backToInbox": "Volver a la bandeja de entrada",
+            "goThroughSkipped": "Revisar las omitidas"
         },
         "markAll": {
             "label": "Marcar las notificaciones como leídas",

@@ -34,8 +34,23 @@
             "sent": "Trimis către {agent}",
             "stale": "S-a răspuns deja la aceasta.",
             "openToAnswer": "Deschideți conversația ca să răspundeți.",
+            "answeredInConversation": "La aceasta se răspunde în conversație.",
             "busy": "{agent} încă lucrează. Încercați din nou peste câteva momente.",
             "failed": "Răspunsul nu a fost trimis. Încercați din nou."
+        },
+        "quickReply": {
+            "start": "Răspuns rapid",
+            "title": "Vă așteaptă",
+            "progress": "{position} / {total}",
+            "progressLabel": "Cererea {position} din {total}",
+            "skip": "Omiteți",
+            "waitingInConversation": "{agent} vă așteaptă în conversație.",
+            "allCaughtUp": "Sunteți la zi",
+            "passDone": "Tură încheiată",
+            "summary": "{which, select, both {{answered, plural, one {Cu răspuns: #} few {Cu răspuns: #} other {Cu răspuns: #}} · {skipped, plural, one {Omise: #} few {Omise: #} other {Omise: #}}} answered {{answered, plural, one {Cu răspuns: #} few {Cu răspuns: #} other {Cu răspuns: #}}} skipped {{skipped, plural, one {Omise: #} few {Omise: #} other {Omise: #}}} other {}}",
+            "stillWaiting": "Încă vă așteaptă",
+            "backToInbox": "Înapoi la inbox",
+            "goThroughSkipped": "Parcurgeți cererile omise"
         },
         "markAll": {
             "label": "Marcați notificările ca citite",

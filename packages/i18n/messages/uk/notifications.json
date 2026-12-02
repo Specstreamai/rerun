@@ -34,8 +34,23 @@
             "sent": "Надіслано: {agent}",
             "stale": "На це вже відповіли.",
             "openToAnswer": "Відкрийте розмову, щоб відповісти.",
+            "answeredInConversation": "На цей запит відповідають у розмові.",
             "busy": "{agent} ще працює. Спробуйте за мить.",
             "failed": "Вашу відповідь не надіслано. Спробуйте ще раз."
+        },
+        "quickReply": {
+            "start": "Швидка відповідь",
+            "title": "Чекає на вас",
+            "progress": "{position} / {total}",
+            "progressLabel": "Запит {position} з {total}",
+            "skip": "Пропустити",
+            "waitingInConversation": "{agent} чекає на вас у розмові.",
+            "allCaughtUp": "Усе опрацьовано",
+            "passDone": "Перегляд завершено",
+            "summary": "{which, select, both {{answered, plural, one {З відповіддю: #} few {З відповіддю: #} many {З відповіддю: #} other {З відповіддю: #}} · {skipped, plural, one {Пропущено: #} few {Пропущено: #} many {Пропущено: #} other {Пропущено: #}}} answered {{answered, plural, one {З відповіддю: #} few {З відповіддю: #} many {З відповіддю: #} other {З відповіддю: #}}} skipped {{skipped, plural, one {Пропущено: #} few {Пропущено: #} many {Пропущено: #} other {Пропущено: #}}} other {}}",
+            "stillWaiting": "Досі чекає на вас",
+            "backToInbox": "Назад до вхідних",
+            "goThroughSkipped": "Переглянути пропущені"
         },
         "markAll": {
             "label": "Позначити сповіщення прочитаними",

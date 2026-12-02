@@ -1,18 +1,22 @@
 'use client'
 
 import { InboxSurface as SharedInboxSurface, type InboxAnnouncement, type InboxEntry, type InboxSurfaceProps, type RowMenuProps } from '@rerun/ui/inbox'
+import { Button } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { InboxDetailCard } from '@/components/notifications/InboxDetailCard'
 import { InboxClearAllDialog, InboxMarkAllMenu } from '@/components/notifications/InboxMarkAllMenu'
 import { InboxPeekCard } from '@/components/notifications/InboxPeekCard'
+import { InboxQuickReply } from '@/components/notifications/InboxQuickReply'
 import { InboxRowMenu } from '@/components/notifications/InboxRowMenu'
 import { useInboxAnnouncer } from '@/hooks/useInboxAnnouncer'
 import { inboxCount, useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
 import { useInboxPeek, type InboxPeekTarget } from '@/hooks/useInboxPeek'
+import { hasQuickReply } from '@/hooks/useQuickReplyPass'
 import { useTabSignals } from '@/hooks/useTabSignals'
 import { PEEK_STATUSES } from '@/lib/chat/pending-request-peek'
+import { ArrowRight } from '@/lib/icons'
 import type { AnnouncedNotification } from '@/lib/notifications/announcement'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { markInboxItemRead, openForemanConversation, openInboxItem, openMention } from '@/lib/notifications/open-inbox-item'
@@ -29,7 +33,7 @@ function InboxItemMenu({ item, onOpenChange }: RowMenuProps<InboxItem>) {
 
 type Peek = { entry: InboxEntry; target: InboxPeekTarget; engineRunId: string | null }
 
-type View = null | 'hub' | { notification: AnnouncedNotification } | { peek: Peek }
+type View = null | 'hub' | 'quickReply' | { notification: AnnouncedNotification } | { peek: Peek }
 
 /** Every agent's « To handle » list in one place: a pill in the board's bottom-left corner, or a row at the top of the Simple view's list. */
 export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' }) {
@@ -131,6 +135,11 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
         board.focusAgentOnBoard(agentId, 'chat')
         board.setPendingOpenSession({ agentId, sessionId, runId: peek.engineRunId })
     }, [])
+    const openItemConversation = useCallback(
+        (item: InboxItem) => openPeekConversation({ entry: item, target: { agentId: item.agentId, sessionId: item.id, engineSessionId: item.engineSessionId }, engineRunId: null }),
+        [openPeekConversation]
+    )
+    const canQuickReply = useMemo(() => hasQuickReply(items), [items])
     const openSettings = useCallback(() => {
         setView(null)
         useNotificationsStore.getState().openNotifications()
@@ -146,14 +155,18 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
 
     if (!shown) return null
 
-    const peeking = view !== null && view !== 'hub' && 'peek' in view
+    const quickReplying = view === 'quickReply'
+    const peeking = quickReplying || (view !== null && view !== 'hub' && 'peek' in view)
     // The peek card holds a widget and the thread around it: wider than the plain detail, never wider
     // than the board it sits on, which the chat column narrows on a tablet.
     const detailClassName = peeking ? (trigger === 'row' ? 'w-[min(26rem,calc(100vw-1.5rem))]' : 'w-[min(420px,calc(100cqw-2rem))]') : trigger === 'row' ? 'w-[min(22rem,calc(100vw-1.5rem))]' : undefined
 
     let detail: ReactNode = null
     let detailKey: string | undefined
-    if (view !== null && view !== 'hub' && 'peek' in view) {
+    if (view === 'quickReply') {
+        detailKey = 'quick-reply'
+        detail = <InboxQuickReply items={items} anchor={trigger === 'row' ? 'top' : 'bottom'} onBack={() => setView('hub')} onClose={() => setView(null)} onOpenConversation={openItemConversation} />
+    } else if (view !== null && view !== 'hub' && 'peek' in view) {
         const { peek } = view
         detailKey = peek.entry.id
         detail = (
@@ -221,8 +234,17 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
             detailKey={detailKey}
             trigger={trigger}
             detailClassName={detailClassName}
+            footerAction={
+                canQuickReply ? (
+                    <Button size="xs" variant="outline" onClick={() => setView('quickReply')} className="rounded-full">
+                        {t('quickReply.start')}
+                        <ArrowRight className="size-3" />
+                    </Button>
+                ) : null
+            }
             // Dropped from the top of the list, the card may reach over the chat, never past the window.
-            {...(trigger === 'row' && { resizable: false, listMaxHeight: 'min(28rem, calc(100dvh - 14rem))', cardClassName: 'w-[min(24rem,calc(100vw-1.5rem))]' })}
+            // Risen from the board's corner, never wider than the board, which the chat column narrows on a tablet.
+            {...(trigger === 'row' ? { resizable: false, listMaxHeight: 'min(28rem, calc(100dvh - 14rem))', cardClassName: 'w-[min(24rem,calc(100vw-1.5rem))]' } : { cardClassName: 'w-[min(24rem,calc(100cqw-2rem))]' })}
         />
     )
 }

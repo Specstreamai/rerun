@@ -20,7 +20,13 @@
         "toast.scheduledTask": "Title of a notification from a scheduled run. {name} is the coworker.",
         "inbox.reasons": "Line under a notification row: why it reached the user. {agentName} is a coworker.",
         "notices.managedCreditOut": "{manager} is the name of the organization (an agency) that runs the workspace and gives it its AI credits.",
-        "notices.managedCreditNotGiven": "{manager} is the name of the organization (an agency) that runs the workspace. It gave the workspace no AI credits: its people run their coworkers on their own Claude or ChatGPT."
+        "notices.managedCreditNotGiven": "{manager} is the name of the organization (an agency) that runs the workspace. It gave the workspace no AI credits: its people run their coworkers on their own Claude or ChatGPT.",
+        "inbox.quickReply.start": "Small button beside the « 5 need you » count of the inbox: answers every waiting request one after the other, like flashcards, without opening the conversations.",
+        "inbox.quickReply.progress": "Counter of a Quick reply pass: {position} is the request on screen, {total} how many the pass holds.",
+        "inbox.quickReply.skip": "Leaves the request waiting and moves to the next one. Nothing is sent to the coworker.",
+        "inbox.quickReply.summary": "End of a Quick reply pass: how many requests were answered and how many skipped. {which} says which of the two counts show: both, answered or skipped.",
+        "inbox.quickReply.passDone": "End of a Quick reply pass when some requests were skipped and still wait.",
+        "inbox.quickReply.waitingInConversation": "{agent} is a coworker. Shown when its pause (an update to read, a message) is not a form that can be answered from the inbox."
     },
     "toast": {
         "close": "Close notification",
@@ -57,8 +63,23 @@
             "sent": "Sent to {agent}",
             "stale": "This was already answered.",
             "openToAnswer": "Open the conversation to answer.",
+            "answeredInConversation": "This one is answered in the conversation.",
             "busy": "{agent} is still working. Try again in a moment.",
             "failed": "Your answer did not go through. Try again."
+        },
+        "quickReply": {
+            "start": "Quick reply",
+            "title": "Needs you",
+            "progress": "{position} / {total}",
+            "progressLabel": "Request {position} of {total}",
+            "skip": "Skip",
+            "waitingInConversation": "{agent} is waiting on you in the conversation.",
+            "allCaughtUp": "You’re all caught up",
+            "passDone": "Pass done",
+            "summary": "{which, select, both {{answered, plural, one {# answered} other {# answered}} · {skipped, plural, one {# skipped} other {# skipped}}} answered {{answered, plural, one {# answered} other {# answered}}} skipped {{skipped, plural, one {# skipped} other {# skipped}}} other {}}",
+            "stillWaiting": "Still waiting on you",
+            "backToInbox": "Back to the inbox",
+            "goThroughSkipped": "Go through skipped"
         },
         "markAll": {
             "label": "Mark notifications as read",

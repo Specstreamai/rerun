@@ -34,8 +34,23 @@
             "sent": "已发送给 {agent}",
             "stale": "此问题已有人回答。",
             "openToAnswer": "打开对话进行回答。",
+            "answeredInConversation": "此请求需在对话中回答。",
             "busy": "{agent} 仍在工作，请稍后重试。",
             "failed": "您的回答未能发送，请重试。"
+        },
+        "quickReply": {
+            "start": "快速回复",
+            "title": "需要您处理",
+            "progress": "{position} / {total}",
+            "progressLabel": "第 {position} 个请求，共 {total} 个",
+            "skip": "跳过",
+            "waitingInConversation": "{agent} 正在对话中等您回复。",
+            "allCaughtUp": "已全部处理",
+            "passDone": "本轮已完成",
+            "summary": "{which, select, both {{answered, plural, other {已回答 # 个}} · {skipped, plural, other {已跳过 # 个}}} answered {{answered, plural, other {已回答 # 个}}} skipped {{skipped, plural, other {已跳过 # 个}}} other {}}",
+            "stillWaiting": "仍需要您处理",
+            "backToInbox": "返回收件箱",
+            "goThroughSkipped": "处理已跳过的请求"
         },
         "markAll": {
             "label": "将通知标为已读",

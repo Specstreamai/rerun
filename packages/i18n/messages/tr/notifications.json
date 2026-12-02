@@ -34,8 +34,23 @@
             "sent": "Gönderildi: {agent}",
             "stale": "Bu zaten yanıtlandı.",
             "openToAnswer": "Yanıtlamak için sohbeti açın.",
+            "answeredInConversation": "Bu istek sohbette yanıtlanır.",
             "busy": "{agent} hâlâ çalışıyor. Birazdan tekrar deneyin.",
             "failed": "Yanıtınız iletilemedi. Tekrar deneyin."
+        },
+        "quickReply": {
+            "start": "Hızlı yanıt",
+            "title": "Sizi bekliyor",
+            "progress": "{position} / {total}",
+            "progressLabel": "İstek {position} / {total}",
+            "skip": "Atla",
+            "waitingInConversation": "{agent} sohbette sizi bekliyor.",
+            "allCaughtUp": "Bekleyen bir şey yok",
+            "passDone": "Tur tamamlandı",
+            "summary": "{which, select, both {{answered, plural, one {# yanıtlandı} other {# yanıtlandı}} · {skipped, plural, one {# atlandı} other {# atlandı}}} answered {{answered, plural, one {# yanıtlandı} other {# yanıtlandı}}} skipped {{skipped, plural, one {# atlandı} other {# atlandı}}} other {}}",
+            "stillWaiting": "Hâlâ sizi bekliyor",
+            "backToInbox": "Gelen kutusuna dön",
+            "goThroughSkipped": "Atlananları gözden geçir"
         },
         "markAll": {
             "label": "Bildirimleri okundu işaretle",

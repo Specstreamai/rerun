@@ -34,8 +34,23 @@
             "sent": "Envoyé à {agent}",
             "stale": "Cette demande a déjà reçu une réponse.",
             "openToAnswer": "Ouvrez la conversation pour répondre.",
+            "answeredInConversation": "Pour celle-ci, répondez dans la conversation.",
             "busy": "{agent} travaille encore. Réessayez dans un instant.",
             "failed": "Votre réponse n'est pas partie. Réessayez."
+        },
+        "quickReply": {
+            "start": "Réponse rapide",
+            "title": "Vous attendent",
+            "progress": "{position} / {total}",
+            "progressLabel": "Demande {position} sur {total}",
+            "skip": "Passer",
+            "waitingInConversation": "{agent} vous attend dans la conversation.",
+            "allCaughtUp": "Vous êtes à jour",
+            "passDone": "Tour terminé",
+            "summary": "{which, select, both {{answered, plural, one {# répondue} other {# répondues}} · {skipped, plural, one {# passée} other {# passées}}} answered {{answered, plural, one {# répondue} other {# répondues}}} skipped {{skipped, plural, one {# passée} other {# passées}}} other {}}",
+            "stillWaiting": "Vous attendent encore",
+            "backToInbox": "Retour à la boîte de réception",
+            "goThroughSkipped": "Reprendre les demandes passées"
         },
         "markAll": {
             "label": "Marquer les notifications comme lues",

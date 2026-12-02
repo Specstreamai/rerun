@@ -34,8 +34,23 @@
             "sent": "Verstuurd naar {agent}",
             "stale": "Dit is al beantwoord.",
             "openToAnswer": "Open het gesprek om te antwoorden.",
+            "answeredInConversation": "Deze beantwoord je in het gesprek.",
             "busy": "{agent} is nog bezig. Probeer het zo opnieuw.",
             "failed": "Je antwoord is niet aangekomen. Probeer het opnieuw."
+        },
+        "quickReply": {
+            "start": "Snel antwoorden",
+            "title": "Wacht op jou",
+            "progress": "{position} / {total}",
+            "progressLabel": "Verzoek {position} van {total}",
+            "skip": "Overslaan",
+            "waitingInConversation": "{agent} wacht in het gesprek op jou.",
+            "allCaughtUp": "Je bent helemaal bij",
+            "passDone": "Ronde klaar",
+            "summary": "{which, select, both {{answered, plural, one {# beantwoord} other {# beantwoord}} · {skipped, plural, one {# overgeslagen} other {# overgeslagen}}} answered {{answered, plural, one {# beantwoord} other {# beantwoord}}} skipped {{skipped, plural, one {# overgeslagen} other {# overgeslagen}}} other {}}",
+            "stillWaiting": "Wacht nog op jou",
+            "backToInbox": "Terug naar de inbox",
+            "goThroughSkipped": "Overgeslagen afwerken"
         },
         "markAll": {
             "label": "Meldingen markeren als gelezen",

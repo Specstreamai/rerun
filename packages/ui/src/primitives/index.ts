@@ -27,6 +27,7 @@ export { PAGE_UNATTENDED_ATTRIBUTE, usePageUnattended } from './use-page-unatten
 export { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupInput, InputGroupTextarea } from './input-group'
 export { Chip } from './chip'
 export { Skeleton } from './skeleton'
+export { GlassCheck } from './glass-check'
 export { EmptyState } from './empty-state'
 export { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs'
 export { PANEL_CARD, PANEL_CARD_INTERACTIVE, PanelRow } from './panel-row'

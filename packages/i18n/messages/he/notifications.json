@@ -34,8 +34,23 @@
             "sent": "נשלח אל {agent}",
             "stale": "כבר ענו על זה.",
             "openToAnswer": "אפשר לפתוח את השיחה כדי לענות.",
+            "answeredInConversation": "על הבקשה הזו עונים בשיחה.",
             "busy": "{agent} עדיין עובד. כדאי לנסות שוב בעוד רגע.",
             "failed": "התשובה שלך לא נשלחה. כדאי לנסות שוב."
+        },
+        "quickReply": {
+            "start": "מענה מהיר",
+            "title": "מחכה לך",
+            "progress": "{position} / {total}",
+            "progressLabel": "בקשה {position} מתוך {total}",
+            "skip": "לדלג",
+            "waitingInConversation": "{agent} מחכה לך בשיחה.",
+            "allCaughtUp": "הכול מעודכן",
+            "passDone": "הסבב הסתיים",
+            "summary": "{which, select, both {{answered, plural, one {בקשה אחת נענתה} two {שתי בקשות נענו} other {# נענו}} · {skipped, plural, one {בקשה אחת דולגה} two {שתי בקשות דולגו} other {# דולגו}}} answered {{answered, plural, one {בקשה אחת נענתה} two {שתי בקשות נענו} other {# נענו}}} skipped {{skipped, plural, one {בקשה אחת דולגה} two {שתי בקשות דולגו} other {# דולגו}}} other {}}",
+            "stillWaiting": "עדיין מחכה לך",
+            "backToInbox": "חזרה לתיבת הדואר",
+            "goThroughSkipped": "לעבור על הבקשות שדולגו"
         },
         "markAll": {
             "label": "לסמן התראות כנקראו",

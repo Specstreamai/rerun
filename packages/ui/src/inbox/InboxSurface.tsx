@@ -123,6 +123,8 @@ export type InboxSurfaceProps<T extends InboxEntry> = {
     detailClassName?: string
     /** `pill`: the board's corner, the pill grows into the card. `row`: a line of a list's header, the card drops under it. */
     trigger?: 'pill' | 'row'
+    /** At the right of the open card's footer, beside the counts that fold it back. A `row` card only has a footer when it is set. */
+    footerAction?: ReactNode
 }
 
 /**
@@ -156,6 +158,7 @@ export function InboxSurface<T extends InboxEntry>({
     detailKey = '',
     detailClassName = 'w-[calc(100vw-2rem)] sm:w-[340px]',
     trigger = 'pill',
+    footerAction = null,
 }: InboxSurfaceProps<T>) {
     const t = useKitTranslations()
     const reducedMotion = usePrefersReducedMotion()
@@ -362,8 +365,8 @@ export function InboxSurface<T extends InboxEntry>({
             )}
 
             <div className={cn('flex items-center justify-between gap-3 px-4 pb-2', resizable ? 'pt-5' : 'pt-4')}>
-                <h2 className="text-base font-semibold text-foreground">{t('inbox.title')}</h2>
-                <div className="flex items-center gap-1.5">
+                <h2 className="min-w-0 truncate text-base font-semibold text-foreground">{t('inbox.title')}</h2>
+                <div className="flex shrink-0 items-center gap-1.5">
                     {!showSettings ? null : onOpenSettings ? (
                         <Button size="sm" variant="ghost" onClick={onOpenSettings}>
                             {t('inbox.preferences')}
@@ -509,7 +512,21 @@ export function InboxSurface<T extends InboxEntry>({
                 >
                     <AnimatedSize axis="both" transition={resize}>
                         <StepTransition stepKey={stepKey} direction={stepDirection}>
-                            {showsDetail ? <div className={cn('relative', shown.detailClassName)}>{shown.detail}</div> : <div className={cn('relative flex flex-col', cardClassName, dragging && 'select-none')}>{listBody}</div>}
+                            {showsDetail ? (
+                                <div className={cn('relative', shown.detailClassName)}>{shown.detail}</div>
+                            ) : (
+                                <div className={cn('relative flex flex-col', cardClassName, dragging && 'select-none')}>
+                                    {listBody}
+                                    {footerAction && (
+                                        <div className="@container/inbox-footer flex h-[calc(var(--chrome-size)-2px)] shrink-0 items-center border-t border-border">
+                                            <button type="button" aria-label={t('inbox.close')} onClick={() => onOpenChange(false)} className="flex h-full min-w-0 flex-1 items-center overflow-hidden ps-[11px] transition-colors hover:bg-accent">
+                                                <InboxPillContent items={items} />
+                                            </button>
+                                            <div className="flex shrink-0 items-center pe-2 ps-1">{footerAction}</div>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </StepTransition>
                     </AnimatedSize>
                 </PopoverContent>
@@ -570,6 +587,7 @@ export function InboxSurface<T extends InboxEntry>({
                     // Folded to the pill's size, the card shows only its footer, which is the pill itself.
                     <motion.div
                         id={cardId}
+                        data-inbox-card
                         role="region"
                         aria-label={t('inbox.title')}
                         initial={folded}
@@ -589,9 +607,12 @@ export function InboxSurface<T extends InboxEntry>({
                                     <div className={cn('relative flex flex-col', cardClassName, dragging && 'select-none')}>
                                         {listBody}
 
-                                        <button type="button" aria-label={t('inbox.close')} onClick={closeToPill} className="flex h-[calc(var(--chrome-size)-2px)] shrink-0 items-center pe-[15px] ps-[11px] transition-colors hover:bg-accent">
-                                            <InboxPillContent items={items} />
-                                        </button>
+                                        <div className="@container/inbox-footer flex h-[calc(var(--chrome-size)-2px)] shrink-0 items-center">
+                                            <button type="button" aria-label={t('inbox.close')} onClick={closeToPill} className={cn('flex h-full min-w-0 flex-1 items-center overflow-hidden ps-[11px] transition-colors hover:bg-accent', footerAction ? 'pe-1' : 'pe-[15px]')}>
+                                                <InboxPillContent items={items} />
+                                            </button>
+                                            {footerAction && <div className="flex shrink-0 items-center pe-2 ps-1">{footerAction}</div>}
+                                        </div>
                                     </div>
                                 )}
                             </StepTransition>
@@ -701,14 +722,15 @@ function InboxPillContent({ items, compact = false }: { items: InboxEntry[]; com
     const t = useKitTranslations()
     const stack = [...new Set(items.map(item => item.agentId).filter(Boolean))].slice(0, PILL_STACK_SIZE)
     return (
-        <span className="relative flex items-center gap-2 text-sm font-medium text-foreground">
+        <span className="relative flex min-w-0 items-center gap-2 text-sm font-medium whitespace-nowrap text-foreground">
             <span className="relative flex">
                 <BellIcon className="size-4" />
                 {items.length > 0 && <span aria-hidden className="absolute -top-0.5 -end-0.5 size-2 rounded-full bg-red-500 ring-2 ring-card" />}
             </span>
-            <span className={cn('flex items-center gap-2', compact && 'pe-1 max-sm:hidden @max-4xl/board:hidden')}>
+            <span className={cn('flex min-w-0 items-center gap-2', compact && 'pe-1 max-sm:hidden @max-4xl/board:hidden')}>
                 {stack.length > 0 && (
-                    <span aria-hidden className="flex -space-x-1.5">
+                    // A narrow footer keeps its words whole before the faces.
+                    <span aria-hidden className="flex -space-x-1.5 @max-xs/inbox-footer:hidden">
                         {stack.map(agentId => (
                             <CoworkerFace key={agentId} agentId={agentId} size={20} />
                         ))}

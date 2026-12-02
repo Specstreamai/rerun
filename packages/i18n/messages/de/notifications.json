@@ -34,8 +34,23 @@
             "sent": "An {agent} gesendet",
             "stale": "Diese Anfrage wurde bereits beantwortet.",
             "openToAnswer": "Öffne die Unterhaltung, um zu antworten.",
+            "answeredInConversation": "Diese Anfrage beantwortest du in der Unterhaltung.",
             "busy": "{agent} arbeitet noch. Versuch es gleich noch einmal.",
             "failed": "Deine Antwort wurde nicht gesendet. Versuch es noch einmal."
+        },
+        "quickReply": {
+            "start": "Schnell antworten",
+            "title": "Braucht dich",
+            "progress": "{position} / {total}",
+            "progressLabel": "Anfrage {position} von {total}",
+            "skip": "Überspringen",
+            "waitingInConversation": "{agent} wartet in der Unterhaltung auf dich.",
+            "allCaughtUp": "Alles erledigt",
+            "passDone": "Durchgang beendet",
+            "summary": "{which, select, both {{answered, plural, one {# beantwortet} other {# beantwortet}} · {skipped, plural, one {# übersprungen} other {# übersprungen}}} answered {{answered, plural, one {# beantwortet} other {# beantwortet}}} skipped {{skipped, plural, one {# übersprungen} other {# übersprungen}}} other {}}",
+            "stillWaiting": "Braucht dich noch",
+            "backToInbox": "Zurück zum Posteingang",
+            "goThroughSkipped": "Übersprungene durchgehen"
         },
         "markAll": {
             "label": "Benachrichtigungen als gelesen markieren",
