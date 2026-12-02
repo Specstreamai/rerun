@@ -356,7 +356,11 @@
         "sendNow": "지금 보내기",
         "sendNowLabel": "대기 중인 메시지 지금 보내기",
         "remove": "삭제",
-        "removeLabel": "대기 중인 메시지 삭제"
+        "removeLabel": "대기 중인 메시지 삭제",
+        "badgeCount": "대기 중 · {count}",
+        "order": "순서대로 하나씩 보냄",
+        "clear": "지우기",
+        "clearLabel": "대기 중인 메시지 모두 삭제"
     },
     "side": {
         "command": "옆에서 질문하기",

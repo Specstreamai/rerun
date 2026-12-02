@@ -356,7 +356,11 @@
         "sendNow": "立即傳送",
         "sendNowLabel": "立即傳送佇列中的訊息",
         "remove": "移除",
-        "removeLabel": "移除佇列中的訊息"
+        "removeLabel": "移除佇列中的訊息",
+        "badgeCount": "已排入佇列 · {count}",
+        "order": "依序逐則傳送",
+        "clear": "清除",
+        "clearLabel": "移除所有佇列中的訊息"
     },
     "side": {
         "command": "順便問一下",

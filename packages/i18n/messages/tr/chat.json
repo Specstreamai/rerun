@@ -356,7 +356,11 @@
         "sendNow": "Şimdi gönder",
         "sendNowLabel": "Sıradaki mesajı şimdi gönder",
         "remove": "Kaldır",
-        "removeLabel": "Sıradaki mesajı kaldır"
+        "removeLabel": "Sıradaki mesajı kaldır",
+        "badgeCount": "Sırada · {count}",
+        "order": "Sırayla, tek tek gönderilir",
+        "clear": "Temizle",
+        "clearLabel": "Sıradaki tüm mesajları kaldır"
     },
     "side": {
         "command": "Arada sor",

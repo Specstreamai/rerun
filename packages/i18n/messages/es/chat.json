@@ -356,7 +356,11 @@
         "sendNow": "Enviar ahora",
         "sendNowLabel": "Enviar ahora el mensaje en cola",
         "remove": "Quitar",
-        "removeLabel": "Quitar el mensaje en cola"
+        "removeLabel": "Quitar el mensaje en cola",
+        "badgeCount": "En cola · {count}",
+        "order": "Se envían uno a uno, en orden",
+        "clear": "Borrar",
+        "clearLabel": "Quitar todos los mensajes en cola"
     },
     "side": {
         "command": "Preguntar al margen",

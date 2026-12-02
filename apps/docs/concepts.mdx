@@ -168,6 +168,12 @@ The toast at the bottom of the list offers **Undo** for a few seconds. Archived 
 
 The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the speech bubble menu. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
 
+### Write while it works
+
+A message you send while the coworker is still answering waits above the message box, marked **Queued**, and leaves on its own once the run ends. Write as many as you like: each waits on its own line, in the order you wrote them, under **Queued** with their count. They leave one by one: the first once the run ends, the next once the coworker has answered the first, and so on. They stay in line if you reload the page or close the app meanwhile.
+
+On each line, the arrow stops the run and sends that message at once, the others keep waiting; the cross removes it. **Clear** removes them all. When you come back to a conversation whose run is over, what was still waiting does not leave on its own: it goes back into the message box, as one message, for you to read again and send. If you already started writing there, it stays in line instead, and its arrow sends it.
+
 ### Edit, delete and copy a message
 
 Click a message to select it, or press <kbd>↑</kbd> in an empty message box to select the last one, then <kbd>↑</kbd> and <kbd>↓</kbd> to move between messages and <kbd>Esc</kbd> or a click anywhere else to let go. A bar under the selected message, and the menu of a right click (a long press on a touch screen), offer:

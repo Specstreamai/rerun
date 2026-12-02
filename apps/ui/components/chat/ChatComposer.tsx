@@ -27,6 +27,7 @@ import type { SideQuestionController } from '@/hooks/useSideQuestion'
 import { useVoiceMessage } from '@/hooks/useVoiceMessage'
 import { appendAttachmentsRef, buildAttachmentsRef, CHAT_ATTACHMENTS_DIR, uniqueAttachmentName } from '@/lib/chat/attachments-marker'
 import type { ComposerMention } from '@/lib/chat/composer-links'
+import type { QueuedMessage } from '@/lib/chat/queued-message'
 import { isLongMessage } from '@/lib/composer'
 import type { UploadEntry } from '@/lib/files/upload'
 import { Maximize2Icon, SendIcon, SquareIcon } from '@/lib/icons'
@@ -47,14 +48,15 @@ class SubmitBlocked extends Error {
     }
 }
 
-/** The single message waiting behind the run in flight, owned by the caller (see useQueuedMessage). */
+/** The messages waiting behind the run in flight, in the order they leave, owned by the caller (see useQueuedMessage). */
 export type ComposerQueue = {
-    text: string | null
-    /** A stop is under way: the pill waits rather than firing twice. */
+    items: QueuedMessage[]
+    /** A stop is under way: the strip waits rather than firing twice. */
     pending: boolean
     enqueue: (text: string) => void
-    onSendNow: () => void
-    onDiscard: () => void
+    onSendNow: (id: string) => void
+    onRemove: (id: string) => void
+    onClear: () => void
 }
 
 /** A composer that may refuse to send: the agent chat does, until a usable model is picked. */
@@ -438,7 +440,7 @@ export function ChatComposer({
         <>
             {side?.current && <SideQuestionCard side={side.current} name={side.name} active={active} onClose={side.close} />}
             {gate?.hint && <div className="mb-2">{gate.hint}</div>}
-            <QueuedMessagePill text={queue?.text ?? null} busy={busy} pending={queue?.pending ?? false} onSendNow={() => queue?.onSendNow()} onDiscard={() => queue?.onDiscard()} />
+            <QueuedMessagePill items={queue?.items ?? []} busy={busy} pending={queue?.pending ?? false} onSendNow={id => queue?.onSendNow(id)} onRemove={id => queue?.onRemove(id)} onClear={() => queue?.onClear()} />
             {side && <SideQuestionStrip visible={sideMode} name={side.name} onExit={side.exit} />}
             {onClearQuote && <QuoteStrip quote={quote} onRemove={onClearQuote} onShowSource={source => onShowQuoteSource?.(source)} />}
             <PromptInput

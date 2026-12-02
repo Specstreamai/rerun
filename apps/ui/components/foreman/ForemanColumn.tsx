@@ -40,7 +40,7 @@ import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { classifyChatError, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
-import { shouldFlush } from '@/lib/chat/queued-message'
+import { mergeQueued, shouldFlush } from '@/lib/chat/queued-message'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
 import { keepsComposer } from '@/lib/foreman/pending-widget'
 import { agentFileRawUrl, foremanFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
@@ -111,7 +111,13 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const transcriptProposals = useMemo(() => (hasCard ? { proposals, pinnedIds, pendingId: decidingProposalId, decide: decideProposal, onOpenSkill: openCardSkill } : undefined), [hasCard, proposals, pinnedIds, decidingProposalId, decideProposal, openCardSkill])
     useHoldAppBoot(open !== false && !restoreDone)
 
-    const { queued, restoredId: restoredQueuedId, enqueue: enqueueMessage, clear: clearQueued } = useQueuedMessage('foreman')
+    const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, clear: clearQueued, claimFlush } = useQueuedMessage('foreman')
+    const queued = queuedItems[0] ?? null
+    // What was already waiting when the column opened never leaves on its own (see below), unless
+    // the user sends it now: `releasedRef` then names that queue.
+    const restoredQueue = queuedItems.some(item => restoredQueuedIds.includes(item.id))
+    const restoredKey = restoredQueuedIds.join(' ')
+    const releasedRef = useRef<string | null>(null)
     const composerRef = useRef<ChatComposerHandle | null>(null)
     const draftId = useForemanStore(state => state.draftId)
     const threadOpenRequest = useForemanStore(state => state.threadOpenRequest)
@@ -248,13 +254,21 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
 
     // `stopping` holds the message until the stop has answered, whichever button asked for it.
     const canFlush = shouldFlush({ queued, busy: busy || stopping, uploading, status, hasError: displayedError !== null })
+    const [flushRetry, setFlushRetry] = useState(0)
     useEffect(() => {
         if (!canFlush || !queued || flushingRef.current) return
+        if (restoredQueue && releasedRef.current !== restoredKey) return
+        // Another tab holds the hand: asked again once its hold runs out, in case that tab is gone.
+        const wait = claimFlush()
+        if (wait > 0) {
+            const timer = setTimeout(() => setFlushRetry(count => count + 1), wait)
+            return () => clearTimeout(timer)
+        }
         if (!sendMessage({ text: queued.text }, { queued: true })) return
         flushingRef.current = queued.id
         lastSent.current = { text: queued.text, queued: true }
-        clearQueued()
-    }, [canFlush, queued, clearQueued, sendMessage])
+        removeQueued(queued.id)
+    }, [canFlush, queued, restoredQueue, restoredKey, claimFlush, removeQueued, sendMessage, flushRetry])
 
     // The engine refused the send because the conversation still holds a run. A queued message goes
     // back to waiting, it left on its own and will leave on its own again; a typed one goes back to
@@ -264,33 +278,40 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         const sent = lastSent.current
         lastSent.current = null
         if (!sent) return
-        if (sent.queued) enqueueMessage(sent.text, null)
+        if (sent.queued) enqueueMessage(sent.text, null, { front: true })
         else composerRef.current?.restore(sent.text)
     }, [error, enqueueMessage])
 
-    // Un message trouvé en attente à l'ouverture ne part jamais tout seul : le tour derrière lequel
-    // il patientait est mort avec le flux, donc il retourne dans le composer plutôt que de surgir
-    // des jours plus tard.
+    // A queue found waiting when the column opened never leaves on its own: the turn it waited behind
+    // died with the stream, so it goes back to the composer as one draft rather than surfacing days
+    // later.
     useEffect(() => {
-        if (!open || !queued || queued.id !== restoredQueuedId || busy || flushingRef.current || stopping) return
-        if (!composerRef.current?.restore(queued.text)) return
+        if (!open || !restoredQueue || releasedRef.current === restoredKey || busy || flushingRef.current || stopping) return
+        if (!composerRef.current?.restore(mergeQueued(queuedItems))) return
         clearQueued()
-    }, [open, queued, restoredQueuedId, busy, stopping, clearQueued])
+    }, [open, queuedItems, restoredQueue, restoredKey, busy, stopping, clearQueued])
 
-    const sendQueuedNow = useCallback(async () => {
-        if (!queued) return
-        await stop()
-    }, [queued, stop])
+    const sendQueuedNow = useCallback(
+        async (id: string) => {
+            if (!queued) return
+            // A queue found at load that a draft kept out of the composer: the click lets it go.
+            if (restoredQueue) releasedRef.current = restoredKey
+            promoteQueued(id)
+            await stop()
+        },
+        [queued, restoredQueue, restoredKey, promoteQueued, stop]
+    )
 
     const queue = useMemo(
         () => ({
-            text: queued?.text ?? null,
+            items: queuedItems,
             pending: stopping,
             enqueue: (text: string) => enqueueMessage(text, null),
-            onSendNow: () => void sendQueuedNow(),
-            onDiscard: clearQueued,
+            onSendNow: (id: string) => void sendQueuedNow(id),
+            onRemove: removeQueued,
+            onClear: clearQueued,
         }),
-        [queued, stopping, enqueueMessage, sendQueuedNow, clearQueued]
+        [queuedItems, stopping, enqueueMessage, sendQueuedNow, removeQueued, clearQueued]
     )
 
     // Les fichiers du Foreman ne vivent pas sur une Box : les vignettes, la lightbox et la lecture

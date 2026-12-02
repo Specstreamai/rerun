@@ -483,7 +483,11 @@
         "sendNow": "Send now",
         "sendNowLabel": "Send queued message now",
         "remove": "Remove",
-        "removeLabel": "Remove queued message"
+        "removeLabel": "Remove queued message",
+        "badgeCount": "Queued · {count}",
+        "order": "Sent one by one, in order",
+        "clear": "Clear",
+        "clearLabel": "Remove all queued messages"
     },
     "side": {
         "command": "Ask on the side",

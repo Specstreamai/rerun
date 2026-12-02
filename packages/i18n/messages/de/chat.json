@@ -356,7 +356,11 @@
         "sendNow": "Jetzt senden",
         "sendNowLabel": "Wartende Nachricht jetzt senden",
         "remove": "Entfernen",
-        "removeLabel": "Wartende Nachricht entfernen"
+        "removeLabel": "Wartende Nachricht entfernen",
+        "badgeCount": "In Warteschlange · {count}",
+        "order": "Werden der Reihe nach gesendet",
+        "clear": "Leeren",
+        "clearLabel": "Alle wartenden Nachrichten entfernen"
     },
     "side": {
         "command": "Nebenbei fragen",

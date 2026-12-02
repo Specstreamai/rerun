@@ -68,7 +68,7 @@ import { contextStatsOf } from '@/lib/chat/context-stats'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import { turnRanOutOfPaidCredit } from '@/lib/chat/paid-data-credit'
 import { authorIdOf, authorShortName, authorTurnsOf, FORMER_MEMBER } from '@/lib/chat/message-author'
-import { shouldFlush, shouldKeepQueued } from '@/lib/chat/queued-message'
+import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
 import { classifyChatError, installInFlightOf, teammateRunOf, unwrapChatError } from '@/lib/chat-error'
 import { findPendingAlert, findPendingHitl, HITL_CANCELLED, pendingApprovals, pendingFeatureRequest, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingTakeover, serializeApprovalDecisions, serializeSpendDecision, type SpendDecision } from '@/lib/chat-hitl'
 import { lastUserText } from '@/lib/chat-payload'
@@ -168,7 +168,17 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const onRunFinishedRef = useRef(onRunFinished)
     onRunFinishedRef.current = onRunFinished
 
-    const { queued, restoredId: restoredQueuedId, enqueue: enqueueMessage, clear: clearQueued } = useQueuedMessage(uid)
+    const { queue, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, rebind: rebindQueue, clear: clearQueued, claimFlush } = useQueuedMessage(uid)
+    const queued = queue[0] ?? null
+    const queueLengthRef = useRef(queue.length)
+    queueLengthRef.current = queue.length
+    const rebindQueueRef = useRef(rebindQueue)
+    rebindQueueRef.current = rebindQueue
+    // What was already waiting when the chat opened, and whether it was judged still worth sending
+    // (see the effect that judges it, further down).
+    const restoredKey = restoredQueuedIds.join(' ')
+    const restoredQueue = queue.some(item => restoredQueuedIds.includes(item.id))
+    const restoredJudgedRef = useRef<{ key: string; kept: boolean } | null>(null)
 
     // The composer owns its own text, draft and attachments (see ChatComposer). What is left here
     // is the handle, for the two paths that hand a message back to it.
@@ -233,7 +243,10 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                 onSessionInsertedRef.current?.({ id: newSessionId, agentId, originAgentId: null, status: 'working' })
             }
             const runId = res.headers.get('X-Run-Id')
-            if (runId) activeRunIdRef.current = runId
+            if (runId) {
+                activeRunIdRef.current = runId
+                if (queueLengthRef.current > 0) rebindQueueRef.current(runId)
+            }
             return res
         },
         [agentId]
@@ -518,6 +531,9 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         if (active && sessionId && mentionedHere) useMentionsStore.getState().readConversation(sessionId)
     }, [active, sessionId, mentionedHere])
 
+    // The run the engine said holds the conversation when its history was read: what a queue found
+    // waiting at load is judged against, before the board has read its sessions.
+    const [snapshotRun, setSnapshotRun] = useState<{ sessionId: string; runId: string | null } | null>(null)
     useEffect(() => {
         if (!active || !sessionId || historyLoadedRef.current === sessionId || messages.length > 0) return
         // Session de kickoff : l'effet de rattachement plus bas possède le chargement initial
@@ -536,6 +552,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                 if (snapshot.usage) setSeededUsage(snapshot.usage)
                 seedProposalsRef.current(sessionId, snapshot.proposals)
                 proposalsLoadedRef.current = sessionId
+                setSnapshotRun({ sessionId, runId: snapshot.activeRunId ?? null })
                 if (sessionIdRef.current !== sessionId) return
                 // The engine never writes a failure into the transcript, so without this a run that
                 // died before answering leaves the conversation looking like nothing ever happened.
@@ -690,14 +707,19 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // Sending a queued message right away means ending the run holding the conversation. The send
     // itself is left to the flush effect: starting a request in the same tick as `stopStream()`
     // would leave two streams writing into the same transcript.
-    const sendQueuedNow = useCallback(async () => {
+    const sendQueuedNow = useCallback(async (id: string) => {
         if (!queued) return
+        // A queue found at load and not judged yet (a draft kept it out of the composer) is the
+        // user's to send: the click decides, or the stop would leave nothing behind it.
+        if (restoredQueue) restoredJudgedRef.current = { key: restoredKey, kept: true }
+        // Only the message picked leaves: it goes first in line, the others keep waiting behind it.
+        promoteQueued(id)
         // The banner of a run that already failed would otherwise keep the flush from firing, and
         // this click is the user saying they want the message out regardless.
         setRunError(null)
         const stopped = await stopRun()
         if (!stopped) toast.error(t('stopFailed'))
-    }, [queued, stopRun, setRunError, t])
+    }, [queued, restoredQueue, restoredKey, promoteQueued, stopRun, setRunError, t])
 
     // The install this tab just asked for already runs in another conversation, started from a tab
     // or a device this one had not heard of yet. Nothing was sent: the tab goes back to blank and
@@ -721,13 +743,14 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         lastSentTextRef.current = null
         if (!text) return
         // A queued message goes back to waiting rather than into the composer: it left on its own
-        // and it will leave on its own again, without asking the user to press send a second time.
-        // So does a message that ran into a teammate's run: it is new to the agent, and the run
-        // holding the conversation is not this person's to stop.
+        // and it will leave on its own again, without asking the user to press send a second time,
+        // still first in line. So does a message that ran into a teammate's run: it is new to the
+        // agent, and the run holding the conversation is not this person's to stop.
         const teammateRun = teammateRunOf(error.message)
         if (lastSendQueuedRef.current || teammateRun) {
+            const wasQueued = lastSendQueuedRef.current
             lastSendQueuedRef.current = false
-            enqueueMessage(text, teammateRun?.runId ?? activeRunIdRef.current)
+            enqueueMessage(text, teammateRun?.runId ?? activeRunIdRef.current, { front: wasQueued })
             return
         }
         composerRef.current?.restore(text)
@@ -1033,38 +1056,57 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const errorKind = displayedError === null ? null : classifyChatError(displayedError)
     const outOfPaidCredit = useMemo(() => turnRanOutOfPaidCredit(messages), [messages])
 
+    // A queue found waiting when the chat opened only stays waiting while the run it was queued
+    // behind is still the one running. Otherwise a tab reopened days later would fire off, on its
+    // own, messages nobody is expecting anymore: they go back to the composer instead, as one draft.
+    // Judged once, before anything of it may leave: kept, it then leaves one message per run, while
+    // `attachRunId` still names the first run long after the next ones have started.
+    useEffect(() => {
+        if (!active || !restoredQueue || restoredJudgedRef.current?.key === restoredKey || flushingRef.current || stopping) return
+        const engineRunId = snapshotRun && snapshotRun.sessionId === sessionId ? snapshotRun.runId : undefined
+        const activeRunId = attachRunId ?? activeRunIdRef.current ?? engineRunId ?? null
+        // A reload reads the conversation as busy before it knows which run is holding it, and knows
+        // nothing of it before the engine has answered: only then may the queue go back.
+        if (activeRunId === null && (showLoader || engineRunId === undefined)) return
+        if (shouldKeepQueue(queue, activeRunId)) {
+            restoredJudgedRef.current = { key: restoredKey, kept: true }
+            return
+        }
+        // A composer the user already typed in keeps the queue on screen, for them to decide.
+        if (!composerRef.current?.restore(mergeQueued(queue))) return
+        restoredJudgedRef.current = { key: restoredKey, kept: false }
+        clearQueued()
+    }, [queue, restoredQueue, restoredKey, active, sessionId, attachRunId, snapshotRun, showLoader, stopping, clearQueued])
+
     // The queued message leaves as soon as the conversation is free again. The engine only drops
     // its session claim once the run has torn its provider down, well after this stream closed, so
-    // the send often lands on a 409 first: the route retries, and the effect above puts the message
-    // back in the queue if it never got through.
+    // the send often lands on a 409 first: the route retries, and the run_in_flight effect puts the
+    // message back in the queue if it never got through.
     // `stopping` holds it until the stop has answered, whichever button asked for it: `stopStream()`
     // frees this tab at once, while the engine is still cancelling the session's runs, the one this
     // message would start included.
     const canFlush = shouldFlush({ queued, busy: showLoader || stopping, uploading, status, hasError: displayedError !== null })
+    const [flushRetry, setFlushRetry] = useState(0)
     useEffect(() => {
         if (!canFlush || !queued || flushingRef.current) return
+        if (restoredQueue && !(restoredJudgedRef.current?.key === restoredKey && restoredJudgedRef.current.kept)) return
+        // Another tab on this conversation may be letting the queue go: one tab does, or the next
+        // message would leave into the run the first one just started. Asked again once its hold
+        // runs out, in case that tab is gone.
+        const wait = claimFlush()
+        if (wait > 0) {
+            const timer = setTimeout(() => setFlushRetry(count => count + 1), wait)
+            return () => clearTimeout(timer)
+        }
         flushingRef.current = queued.id
         // Only let go of the message once the send has actually been taken.
         if (!sendMessage({ text: queued.text }, { body: { queued: true } })) {
             flushingRef.current = null
             return
         }
-        clearQueued()
+        removeQueued(queued.id)
         onMessageSentRef.current?.()
-    }, [canFlush, queued, clearQueued, sendMessage])
-
-    // A message found waiting when the chat opened only stays waiting while the run it was queued
-    // behind is still the one running. Otherwise a tab reopened days later would fire off, on its
-    // own, a message nobody is expecting anymore: it goes back to the composer instead.
-    useEffect(() => {
-        if (!active || !queued || queued.id !== restoredQueuedId || flushingRef.current || stopping) return
-        const activeRunId = attachRunId ?? activeRunIdRef.current
-        // A reload reads the conversation as busy before it knows which run is holding it.
-        if (activeRunId === null && showLoader) return
-        if (shouldKeepQueued(queued, activeRunId)) return
-        if (!composerRef.current?.restore(queued.text)) return
-        clearQueued()
-    }, [queued, restoredQueuedId, active, attachRunId, showLoader, stopping, clearQueued])
+    }, [canFlush, queued, restoredQueue, restoredKey, claimFlush, removeQueued, sendMessage, flushRetry])
 
     // A request for the Rerun team leaves the composer in place: the person may skip it by just
     // going on with the conversation.
@@ -1228,7 +1270,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                 </motion.div>
                             ) : (
                                 <motion.div key="composer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden pb-px">
-                                    <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={{ text: queued?.text ?? null, pending: stopping, enqueue: enqueueFromComposer, onSendNow: () => void sendQueuedNow(), onDiscard: clearQueued }} gate={{ ready: modelReady, onBlocked: blockSend, hint: modelHint }} modelSlot={<ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} onPicked={handlePicked} onReadyChange={setModelReady} onOwnConnectionChange={setHasOwnConnection} onConnectionChange={setActiveConnectionId} onRefusedModelChange={setRefusedModel} />} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
+                                    <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={{ items: queue, pending: stopping, enqueue: enqueueFromComposer, onSendNow: id => void sendQueuedNow(id), onRemove: removeQueued, onClear: clearQueued }} gate={{ ready: modelReady, onBlocked: blockSend, hint: modelHint }} modelSlot={<ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} onPicked={handlePicked} onReadyChange={setModelReady} onOwnConnectionChange={setHasOwnConnection} onConnectionChange={setActiveConnectionId} onRefusedModelChange={setRefusedModel} />} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
                                     <ComposerSubscriptionCta open={!hasOwnConnection} claudePlanOffered={isClaudePlanOffered(workspace)} onClick={connectSubscription} />
                                 </motion.div>
                             )}

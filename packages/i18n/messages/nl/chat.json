@@ -356,7 +356,11 @@
         "sendNow": "Nu versturen",
         "sendNowLabel": "Bericht in de wachtrij nu versturen",
         "remove": "Verwijderen",
-        "removeLabel": "Uit de wachtrij verwijderen"
+        "removeLabel": "Uit de wachtrij verwijderen",
+        "badgeCount": "In de wachtrij · {count}",
+        "order": "Eén voor één verstuurd, op volgorde",
+        "clear": "Alles wissen",
+        "clearLabel": "Alle berichten uit de wachtrij verwijderen"
     },
     "side": {
         "command": "Tussendoor vragen",

@@ -356,7 +356,11 @@
         "sendNow": "立即发送",
         "sendNowLabel": "立即发送排队的消息",
         "remove": "移除",
-        "removeLabel": "移除排队的消息"
+        "removeLabel": "移除排队的消息",
+        "badgeCount": "排队中 · {count}",
+        "order": "按顺序逐条发送",
+        "clear": "清空",
+        "clearLabel": "移除所有排队的消息"
     },
     "side": {
         "command": "顺便问一下",

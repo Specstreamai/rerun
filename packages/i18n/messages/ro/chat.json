@@ -356,7 +356,11 @@
         "sendNow": "Trimiteți acum",
         "sendNowLabel": "Trimiteți acum mesajul din coadă",
         "remove": "Eliminați",
-        "removeLabel": "Eliminați mesajul din coadă"
+        "removeLabel": "Eliminați mesajul din coadă",
+        "badgeCount": "În coadă · {count}",
+        "order": "Trimise pe rând, în ordine",
+        "clear": "Golește",
+        "clearLabel": "Elimină toate mesajele în așteptare"
     },
     "side": {
         "command": "Întrebați în paralel",

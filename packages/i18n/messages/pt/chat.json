@@ -356,7 +356,11 @@
         "sendNow": "Enviar agora",
         "sendNowLabel": "Enviar agora a mensagem na fila",
         "remove": "Remover",
-        "removeLabel": "Remover a mensagem da fila"
+        "removeLabel": "Remover a mensagem da fila",
+        "badgeCount": "Na fila · {count}",
+        "order": "Enviadas uma a uma, por ordem",
+        "clear": "Limpar",
+        "clearLabel": "Remover todas as mensagens na fila"
     },
     "side": {
         "command": "Perguntar de passagem",

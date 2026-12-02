@@ -356,7 +356,11 @@
         "sendNow": "Envoyer maintenant",
         "sendNowLabel": "Envoyer le message en attente maintenant",
         "remove": "Retirer",
-        "removeLabel": "Retirer le message en attente"
+        "removeLabel": "Retirer le message en attente",
+        "badgeCount": "En attente · {count}",
+        "order": "Envoyés un par un, dans l'ordre",
+        "clear": "Tout retirer",
+        "clearLabel": "Retirer tous les messages en attente"
     },
     "side": {
         "command": "Demander en passant",
