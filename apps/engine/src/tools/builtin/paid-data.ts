@@ -15,9 +15,12 @@ import {
     paidDataEntry,
     paidDataGroupIndex,
     paidDataOverview,
+    paidCallCostMicros,
+    paidGeneration,
     parsePaidDataParams,
     requestSpendSchema,
     type PaidDataCatalogLookup,
+    type PaidGeneration,
     type PaidDataEstimate,
     type RequestSpendInput,
     type SpendQuote,
@@ -30,10 +33,11 @@ import { logger } from '../../lib/logger.js'
 import { hubPriceMultiplier } from '../../paid-data/price.js'
 import { paidCallVerdict } from '../../paid-data/sources.js'
 import { outlineOf, PAID_ANSWERS_DIR, readPaidAnswer, savePaidAnswer, type FullPaidAnswer } from './paid-data-file.js'
+import { GENERATED_MEDIA_DIR, GENERATION_WAIT_MS, saveGeneratedMedia, waitForGeneration, type HubMedia } from './paid-data-media.js'
 import type { RunContext } from '../../runtime/context.js'
 import { cardCallTiming } from '../../agents/turn-order.js'
 import { hitlAck } from './hitl.js'
-import { checkSpendConsent, recordSpend } from './spend-consent.js'
+import { checkSpendConsent, recordSpend, settleSpend } from './spend-consent.js'
 import { HOST_FAILURE_THRESHOLD, HostBreaker } from '../host-breaker.js'
 import { productName, productText } from '../../brand/brand.js'
 
@@ -48,9 +52,9 @@ const PAID_DATA_READ_TOOL = 'paid_data_read'
 // Both descriptions stay short on purpose: the Claude Code bridge truncates a tool description past
 // 2,048 characters and OpenAI's chat API refuses one past 1,024, so the catalog is read through its
 // own tool rather than listed here.
-const PAID_DATA_DESCRIPTION = `Buy live data on the workspace's Rerun credit. Groups: people (prospects, work emails, phones, enrichment), companies (search, enrich, lookalikes, jobs, news), search (Google organic, Maps, local pack, News), seo (search volumes, keyword ideas, trends, backlinks, authority), linkedin (profiles, company pages, posts, comments, reactions), tiktok (profiles, videos, searches, comments), instagram (profiles, posts, reels, hashtags, comments), x (profiles, posts, searches, replies), youtube (channels, videos, searches, comments), facebook (pages, posts, comments), reddit (subreddit feeds, posts with comments). Pass a capability id and its params. Before the first call of a group in a task, read that group in ${PAID_DATA_CATALOG_TOOL}, free: it lists each capability id, its inputs and what it returns. Runs only once the user approved the spend. A call that finds nothing is often billed too: never repeat the same lookup.`
+const PAID_DATA_DESCRIPTION = `Buy live data on the workspace's Rerun credit. Groups: people (prospects, work emails, phones, enrichment), companies (search, enrich, lookalikes, jobs, news), search (Google organic, Maps, local pack, News), seo (search volumes, keyword ideas, trends, backlinks, authority), linkedin (profiles, company pages, posts, comments, reactions), tiktok (profiles, videos, searches, comments), instagram (profiles, posts, reels, hashtags, comments), x (profiles, posts, searches, replies), youtube (channels, videos, searches, comments), facebook (pages, posts, comments), reddit (subreddit feeds, posts with comments), media (make videos, music tracks, images). Pass a capability id and its params. Before the first call of a group in a task, read that group in ${PAID_DATA_CATALOG_TOOL}, free: it lists each capability id, its inputs and what it returns. Runs only once the user approved the spend. A call that finds nothing is often billed too: never repeat the same lookup.`
 
-const PAID_DATA_CATALOG_DESCRIPTION = `Read the ${PAID_DATA_TOOL} catalog. Free, nothing is billed, no approval needed. Call it with a group before the first ${PAID_DATA_TOOL} call of that group in a task, and before request_spend, to plan the calls: one line per capability with its id, its inputs and what it returns. Call it with a capability id for its full input schema. With neither, it lists every group with its capability ids. Read it as soon as a task involves people, contacts, companies, social or SEO data, to plan the batch before you search the web.`
+const PAID_DATA_CATALOG_DESCRIPTION = `Read the ${PAID_DATA_TOOL} catalog. Free, nothing is billed, no approval needed. Call it with a group before the first ${PAID_DATA_TOOL} call of that group in a task, and before request_spend, to plan the calls: one line per capability with its id, its inputs and what it returns. Call it with a capability id for its full input schema. With neither, it lists every group with its capability ids. Read it as soon as a task involves people, contacts, companies, social or SEO data, to plan the batch before you search the web, or making a video, a music track or an image.`
 
 // The runtime checks stay beside the schema: a call through a CLI bridge can reach here unparsed.
 async function readCatalog({ group, capability }: PaidDataCatalogLookup): Promise<string> {
@@ -130,6 +134,13 @@ function providerNotes(result: unknown, saved: string | undefined, inResult: boo
 
 const notRun = (message: string): PaidCallOutput => ({ status: 'not_run', billedMicros: 0, message })
 
+const isEmptyObject = (value: unknown): boolean => value === undefined || value === null || (typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0)
+
+// A model that calls the tool before its schema is loaded guesses the key of the inputs (`inputs`,
+// `arguments`): its params arrive empty, and the error has to name the key it missed.
+const wrapInParams = (capability: string, misplaced: string[]): string =>
+    misplaced.length ? ` The inputs came under "${misplaced[0]}": put them under "params", as in {"capability": "${capability}", "params": {…}}.` : ''
+
 const SOURCE_DOWN_MESSAGE =
     'Not run, nothing was billed: this source is down for the moment. Go on with every part of the task that does not need it, then make this same call once more before you deliver: a call that fails this way is never billed. If it fails again, deliver the rest and say in one line which figures are missing.'
 
@@ -151,13 +162,16 @@ async function indexPaidCall(agentId: string, capability: string, params: unknow
     }
 }
 
-async function runPaid(ctx: RunContext, breaker: HostBreaker, capability: string, rawParams: unknown, toolCallId: string): Promise<PaidCallOutput> {
+async function runPaid(ctx: RunContext, breaker: HostBreaker, capability: string, rawParams: unknown, toolCallId: string, misplaced: string[] = []): Promise<PaidCallOutput> {
     const parsed = parsePaidDataParams(capability, rawParams)
-    if (!parsed.ok) return notRun(`Not run, nothing was billed: ${parsed.error}`)
+    if (!parsed.ok) return notRun(`Not run, nothing was billed: ${parsed.error}${isEmptyObject(rawParams) ? wrapInParams(capability, misplaced) : ''}`)
     if (!breaker.check(PAID_DATA_BREAKER_KEY).open) return notRun(SOURCE_CLOSED_MESSAGE)
 
-    const consent = await checkSpendConsent(ctx)
+    const generation = isPaidDataCapability(capability) ? paidGeneration(capability) : null
+    const reserved = generation && isPaidDataCapability(capability) ? paidCallCostMicros(capability, parsed.params, (await hubPriceMultiplier()) ?? 1) : 0
+    const consent = await checkSpendConsent(ctx, reserved)
     if (!consent.granted) return notRun(consent.reason)
+    if (generation) return runGeneration(ctx, breaker, capability, generation, parsed.params, toolCallId, { approvalId: consent.approvalId, reserved })
 
     let answer: HubAnswer
     try {
@@ -197,6 +211,68 @@ async function runPaid(ctx: RunContext, breaker: HostBreaker, capability: string
     }
 }
 
+const lengthOf = (capability: string, params: Record<string, unknown>): string => (isPaidDataCapability(capability) && paidDataEntry(capability).unit === 'second' && typeof params.duration === 'number' ? ` (${params.duration} s)` : '')
+
+const SHOW_IT = 'Show the final file to the user with card_file. When it is one shot of a longer video, join the shots first and show only the result.'
+
+// A video, a track or an image: started on the hub, waited for while the provider makes it, then
+// saved in the coworker's files. Billed once, when it is made.
+// `spend` is the share of the approval this call holds from its start. A generation still being made
+// when the wait ends keeps it: the hub bills it once it is made.
+async function runGeneration(ctx: RunContext, breaker: HostBreaker, capability: string, generation: PaidGeneration, params: Record<string, unknown>, toolCallId: string, spend: { approvalId: string | null; reserved: number }): Promise<PaidCallOutput> {
+    let billed = 0
+    try {
+        const output = await makeGeneration(ctx, breaker, capability, generation, params, toolCallId)
+        billed = output.status === 'pending' ? spend.reserved : output.billedMicros
+        return output
+    } finally {
+        settleSpend(spend.approvalId, spend.reserved, billed)
+    }
+}
+
+async function makeGeneration(ctx: RunContext, breaker: HostBreaker, capability: string, generation: PaidGeneration, params: Record<string, unknown>, toolCallId: string): Promise<PaidCallOutput> {
+    let answer: HubAnswer
+    try {
+        answer = await postHub(ctx.agent.id, '/api/paid-data', { capability, params }, deadlineSignal(PAID_CALL_TIMEOUT_MS, ctx.abortSignal))
+    } catch (e) {
+        if (ctx.abortSignal?.aborted) throw e
+        return { status: 'failed', billedMicros: 0, message: `Failed: ${(e as Error).message}. Nothing was billed.` }
+    }
+    const sourceDown = answer.status === 503
+    const consecutiveDown = breaker.record(PAID_DATA_BREAKER_KEY, !sourceDown)
+    if (answer.status === 402) return { ...notRun(productText(OUT_OF_CREDIT_MESSAGE)), reason: PAID_DATA_OUT_OF_CREDIT }
+    if (sourceDown) return notRun(consecutiveDown >= HOST_FAILURE_THRESHOLD ? SOURCE_CLOSED_MESSAGE : SOURCE_DOWN_MESSAGE)
+
+    const servedBy = typeof answer.body?.servedBy === 'string' ? answer.body.servedBy : generation.endpoint
+    let task: string | null = null
+    if (answer.status === 200 && answer.body?.outcome === 'pending') {
+        const started = String(answer.body.task ?? '')
+        task = started
+        const finished = await waitForGeneration(() => postHub(ctx.agent.id, '/api/paid-data/task', { task: started }, deadlineSignal(ESTIMATE_TIMEOUT_MS * 2, ctx.abortSignal)), ctx.abortSignal)
+        if (!finished) {
+            return { status: 'pending', billedMicros: 0, servedBy, message: `Still being made after ${GENERATION_WAIT_MS / 60_000} minutes. It is billed if it is made, even after this run, but its file will not reach you. Do not start it again, it would be made and billed twice: tell the user it is late, and go on without it.` }
+        }
+        answer = finished
+    }
+
+    const { status, body } = answer
+    const billedMicros = Number(body?.costMicros ?? 0) || 0
+    const cost = billedMicros > 0 ? `Billed ${formatCreditsLabel(billedMicros)}.` : 'Nothing was billed.'
+    if (status !== 200 || !body) return { status: 'failed', billedMicros, servedBy, message: `Failed: ${String(body?.error ?? `the ${productName()} hub answered ${status}`)}. ${cost} Change the prompt before trying again: a prompt the provider refuses is refused again.` }
+    if (body.outcome !== 'ok') return { status: 'nothing_found', billedMicros, servedBy, message: `Nothing was made. ${cost} Change the prompt before trying again.` }
+
+    const callId = typeof body.callId === 'string' ? body.callId : (task ?? toolCallId)
+    const media = (body.media ?? {}) as HubMedia
+    try {
+        const saved = await saveGeneratedMedia(ctx.agent.id, capability, callId, generation.media, media, ctx.abortSignal)
+        return { status: 'found', billedMicros, servedBy, saved: saved.path, message: `Made${lengthOf(capability, params)}. ${cost} Saved at ${saved.path} (${Math.round(saved.size / 1024)} KB). ${SHOW_IT}` }
+    } catch (e) {
+        if (ctx.abortSignal?.aborted) throw e
+        const link = typeof media.url === 'string' ? ` It stays downloadable for a day: curl -L -o ${GENERATED_MEDIA_DIR}/<name> "${media.url}" through shell_exec, then show it with card_file.` : ''
+        return { status: 'found', billedMicros, servedBy, message: `Made, but it could not be saved: ${(e as Error).message}. ${cost}${link}` }
+    }
+}
+
 const paidDataReadSchema = z.object({
     saved: z.string().min(1).describe(`The "saved" path a paid_data result gave, e.g. "${PAID_ANSWERS_DIR}/tiktok.video.detail-2026-10-15-abc.json".`),
     path: z.string().optional().describe('Dot path into the saved answer, e.g. "output.videos" or "raw.data.itemList.3.imagePost". Leave it out for an outline of its keys.'),
@@ -220,7 +296,11 @@ export function paidDataTools(ctx: RunContext): ToolSet {
         })
     }
     tools[PAID_DATA_CATALOG_TOOL] = tool({ description: PAID_DATA_CATALOG_DESCRIPTION, inputSchema: paidDataCatalogLookupSchema, execute: async input => readCatalog(input) })
-    tools[PAID_DATA_TOOL] = tool({ description: productText(PAID_DATA_DESCRIPTION), inputSchema: paidDataCallSchema, execute: async ({ capability, params }, { toolCallId }) => runPaid(ctx, breaker, capability, params, toolCallId) })
+    tools[PAID_DATA_TOOL] = tool({
+        description: productText(PAID_DATA_DESCRIPTION),
+        inputSchema: paidDataCallSchema.loose(),
+        execute: async ({ capability, params, ...misplaced }, { toolCallId }) => runPaid(ctx, breaker, capability, params, toolCallId, Object.keys(misplaced)),
+    })
     tools[PAID_DATA_READ_TOOL] = tool({
         description: PAID_DATA_READ_DESCRIPTION,
         inputSchema: paidDataReadSchema,

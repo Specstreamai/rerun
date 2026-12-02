@@ -11,7 +11,7 @@ vi.mock('../../db/repos/messages.js', async importOriginal => ({
     },
 }))
 
-const { checkSpendConsent, findSpendApproval, recordSpend, SPEND_OVERRUN_FACTOR } = await import('./spend-consent.js')
+const { checkSpendConsent, findSpendApproval, recordSpend, settleSpend, spentAgainst, SPEND_OVERRUN_FACTOR } = await import('./spend-consent.js')
 
 const PURPOSE = 'Find the emails of 40 restaurant owners'
 
@@ -129,6 +129,22 @@ describe('checkSpendConsent', () => {
         const consent = await checkSpendConsent(ctx())
         expect(consent.granted).toBe(false)
         expect(!consent.granted && consent.reason).toContain('300 credits went on it already')
+    })
+
+    it('holds what a call reserves from its check, so calls started side by side stop at the overrun', async () => {
+        const { rows, toolCallId } = spendRequest()
+        stored.rows = [...rows, userReply('approved')]
+        const run = ctx()
+
+        const shots = await Promise.all(Array.from({ length: 5 }, () => checkSpendConsent(run, 1_200_000)))
+
+        // 3,000,000 is 1.5 times the 2,000,000 approved: the third shot starts at 2,400,000 and is the last.
+        expect(shots.map(shot => shot.granted)).toEqual([true, true, true, false, false])
+        expect(spentAgainst(toolCallId)).toBe(3_600_000)
+
+        settleSpend(toolCallId, 1_200_000, 700_000)
+        settleSpend(toolCallId, 1_200_000, 0)
+        expect(spentAgainst(toolCallId)).toBe(1_900_000)
     })
 
     it('opens a fresh count with a new approval', async () => {
