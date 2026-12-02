@@ -339,6 +339,7 @@ describe('layoutFiles and installLayout', () => {
         expect(unit.content).toContain('OOMPolicy=continue\n')
         expect(unit.content).toContain('Delegate=cpu memory pids\n')
         expect(unit.content).toContain('RestartMode=direct\n')
+        expect(unit.content).toContain('RuntimeDirectory=rerun\nRuntimeDirectoryMode=0700\n')
         expect(rollback.content).toContain('ROOT="/opt/rerun"')
         expect(rollback.content).toContain('rm -f "$ROOT/previous"')
         expect(rollback.content).toContain('systemctl start "$SERVICE"')

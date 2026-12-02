@@ -30,6 +30,7 @@ import { refreshStaleGrokModels } from '../../connections/grok-models.js'
 import { env, remoteComputersEnabled } from '../../config/env.js'
 import { logger } from '../../lib/logger.js'
 import { closeAllMcp } from '../../tools/mcp-pool.js'
+import { resetCredentialFiles } from '../../tools/mcp-file-secrets.js'
 import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
 import { settleLastUpdateOnBoot } from '../../runtime/last-update.js'
 import { dropPreviousReleaseOnceSettled } from '../../runtime/previous-release.js'
@@ -74,6 +75,7 @@ export async function runCommand(): Promise<void> {
     if (secrets.state === 'locked') logger.warn({ sealedFiles: secrets.sealedFiles, reason: secrets.reason }, 'credentials sealed and no key yet: serving /health, every route that needs a credential answers 503 until the app hands it')
     else logger.info({ state: secrets.state, reason: secrets.reason }, 'credentials')
     await prepareDataDir()
+    await resetCredentialFiles()
     const lastUpdate = settleLastUpdateOnBoot()
     if (lastUpdate?.status === 'error') logger.warn({ error: lastUpdate.error, commit: lastUpdate.commit }, 'last update did not land')
     dropPreviousReleaseOnceSettled(lastUpdate)

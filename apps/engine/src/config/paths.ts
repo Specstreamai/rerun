@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { env } from './env.js'
 import { badRequest } from '../lib/errors.js'
@@ -98,14 +100,26 @@ export const boxBrandPath = () => resolve(dataDir(), 'brand.json')
 // The MCP servers an agent declares as `npx <package>`, installed once so a run does not fetch them again.
 export const mcpPackagesDir = () => resolve(dataDir(), 'mcp-packages')
 
-// The files a `${file:VAR}` of an MCP server points at, one folder per coworker and per Vault item,
-// written again from its `.env` at each launch. A sibling of `agents/` and `vault/`: no archive, no
-// template and no copy of a coworker carries them, and no file route reaches them.
+// Where the files a `${file:VAR}` of an MCP server points at lived before they moved to memory. Still
+// what data-dir step 11 creates; the engine empties it at start.
 export const mcpCredentialsDir = () => resolve(dataDir(), 'mcp-credentials')
 
-export const agentMcpCredentialsDir = (id: string) => resolve(mcpCredentialsDir(), 'agents', pathSegment(id, 'agent id'))
+// The files a `${file:VAR}` of an MCP server points at, one folder per coworker and per Vault item,
+// written again from its `.env` at each launch. In memory, never on the data-dir's disk: the runtime
+// directory systemd gives the service, else a tmpfs folder of this uid and data-dir, else (a machine
+// without /dev/shm) the data-dir, where no archive, template, copy of a coworker nor file route
+// reaches them. Emptied at each start.
+export function mcpCredentialsRuntimeDir(): string {
+    const runtime = process.env.RUNTIME_DIRECTORY?.split(':')[0]
+    if (runtime) return resolve(runtime, 'mcp-credentials')
+    if (!existsSync('/dev/shm')) return mcpCredentialsDir()
+    const owner = `${process.getuid?.() ?? 'user'}-${createHash('sha256').update(dataDir()).digest('hex').slice(0, 12)}`
+    return resolve('/dev/shm', `rerun-${owner}`, 'mcp-credentials')
+}
 
-export const vaultMcpCredentialsDir = (id: string) => resolve(mcpCredentialsDir(), 'vault', pathSegment(id, 'vault item id'))
+export const agentMcpCredentialsDir = (id: string) => resolve(mcpCredentialsRuntimeDir(), 'agents', pathSegment(id, 'agent id'))
+
+export const vaultMcpCredentialsDir = (id: string) => resolve(mcpCredentialsRuntimeDir(), 'vault', pathSegment(id, 'vault item id'))
 
 export const soulPath = (id: string) => resolve(agentDir(id), 'SOUL.md')
 

@@ -274,6 +274,9 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 // Otherwise systemd 254+ runs OnFailure on every crash, not only once the start limit is reached.
                 'RestartMode=direct',
                 'RestartSec=3',
+                // In memory, gone when the service stops: the files an MCP server reads its credentials from.
+                `RuntimeDirectory=${options.service}`,
+                'RuntimeDirectoryMode=0700',
                 '',
                 '[Install]',
                 'WantedBy=multi-user.target',

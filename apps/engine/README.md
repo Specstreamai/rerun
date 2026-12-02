@@ -52,8 +52,7 @@ brain/<slug>.md             pages of the company brain, the source of truth
 brain-db/brain.db           brain index: chunks and embeddings, links, proposals, revisions
 brain-skills/<slug>/        skills of the Brain every coworker uses, beside .brain-skills.json (author, date)
 mcp-packages/               MCP servers declared as `npx <package>`, installed once
-mcp-credentials/            files a `${file:VAR}` of an MCP server points at (0600), per coworker
-                            (agents/<id>/) and per Vault item (vault/<id>/), written again at each launch
+mcp-credentials/            empty since the files of `${file:VAR}` moved to memory; removed at start
 ```
 
 One coworker:
@@ -175,6 +174,11 @@ rerun start | stop | restart    Control the systemd service
 rerun status                    Show the service status
 rerun logs [--no-follow]        Tail the service logs
 ```
+
+The files a `${file:VAR}` of an MCP server points at (0600, per coworker and per Vault item, written
+again at each launch) live in memory: `$RUNTIME_DIRECTORY/mcp-credentials` under the systemd unit
+(`RuntimeDirectory=`), else `/dev/shm/rerun-<uid>-<hash of the data-dir>/mcp-credentials`, else the
+data-dir on a machine without `/dev/shm`. Emptied at each start.
 
 `rerun run` also installs a missing Chromium, desktop packages, pip or Codex CLI in the background.
 

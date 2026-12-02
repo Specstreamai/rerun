@@ -92,3 +92,32 @@ describe('prepareMcpServer with a ${file:VAR}', () => {
         expect(await readFile(prepared.env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8')).toBe(SERVICE_ACCOUNT)
     })
 })
+describe('the folder of the credential files', () => {
+    it('lives in the runtime directory systemd gives the service, else in memory, never on the data-dir', async () => {
+        const { mcpCredentialsDir, mcpCredentialsRuntimeDir } = await import('../config/paths.js')
+        const before = process.env.RUNTIME_DIRECTORY
+        try {
+            process.env.RUNTIME_DIRECTORY = '/run/rerun:/run/other'
+            expect(mcpCredentialsRuntimeDir()).toBe('/run/rerun/mcp-credentials')
+            delete process.env.RUNTIME_DIRECTORY
+            if (existsSync('/dev/shm')) expect(mcpCredentialsRuntimeDir()).toMatch(/^\/dev\/shm\/rerun-[\w-]+\/mcp-credentials$/)
+            else expect(mcpCredentialsRuntimeDir()).toBe(mcpCredentialsDir())
+        } finally {
+            if (before === undefined) delete process.env.RUNTIME_DIRECTORY
+            else process.env.RUNTIME_DIRECTORY = before
+        }
+    })
+
+    it('is emptied at start, and the old folder of the data-dir goes', async () => {
+        const { mkdir, writeFile } = await import('node:fs/promises')
+        const { mcpCredentialsDir, mcpCredentialsRuntimeDir } = await import('../config/paths.js')
+        const { resetCredentialFiles } = await import('./mcp-file-secrets.js')
+        await materializeFileSecrets(firebase(), { FIREBASE_SA: SERVICE_ACCOUNT }, agentMcpCredentialsDir('agent-reset'))
+        await mkdir(mcpCredentialsDir(), { recursive: true })
+        await writeFile(resolve(mcpCredentialsDir(), 'left.json'), 'old')
+        await resetCredentialFiles()
+        expect(await readdir(mcpCredentialsRuntimeDir())).toEqual([])
+        expect(await mode(mcpCredentialsRuntimeDir())).toBe(0o700)
+        if (mcpCredentialsRuntimeDir() !== mcpCredentialsDir()) expect(existsSync(mcpCredentialsDir())).toBe(false)
+    })
+})
