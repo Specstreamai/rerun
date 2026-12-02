@@ -10,6 +10,7 @@ import { engineClientSecret } from '@/lib/mcp-oauth'
 import { claimSignIn, SIGN_IN_EXPIRED, SignInClaimError, type ParkedSignIn } from '@/lib/oauth/pending-grant'
 import { refusal } from '@/lib/i18n/action-error'
 import { discardVaultComposioAccount } from './vault-sign-in.service'
+import { emitConnectionEvent } from '@/lib/webhooks/hub-events'
 
 type Claimant = { agentId: string; workspaceId: number; userId: string }
 
@@ -27,6 +28,11 @@ export async function claimParkedSignIn(claim: string, claimant: Claimant): Prom
 // callback does, once the person who started the sign-in asked for it with their bearer. A catalog
 // service reached through a plain MCP sign-in is flipped by its route, which knows the key.
 export async function finishParkedSignIn(agentId: string, actor: Actor, parked: ParkedSignIn): Promise<void> {
+    await storeParkedSignIn(agentId, actor, parked)
+    void emitConnectionEvent({ agentId }, 'connection.connected', parked.kind === 'mcp' ? { kind: 'mcp', key: parked.serverName } : { kind: 'app', key: parked.key })
+}
+
+async function storeParkedSignIn(agentId: string, actor: Actor, parked: ParkedSignIn): Promise<void> {
     if (parked.kind === 'composio') {
         await markComposioAuthorized(agentId, parked.key, parked.connectedAccountId, parked.accountLabel, actor)
         return

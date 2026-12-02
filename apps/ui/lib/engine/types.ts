@@ -316,4 +316,18 @@ export type EngineCreatedEvent = z.infer<typeof engineCreatedEventSchema>
 
 // A Vault entry whose token can no longer be refreshed. The entry itself now says `needs_auth`, which
 // is what the Vault and the coworkers using it show: the event only has to be taken, not stored.
-export const engineVaultSignedOutSchema = z.object({ event: z.literal('box.vault.signed_out') })
+export const engineVaultSignedOutSchema = z.object({ event: z.literal('box.vault.signed_out'), message: z.string().nullable().optional(), metadata: z.record(z.string(), z.unknown()).nullable().optional() })
+
+// What a box tells the hub only so the workspace's outgoing webhooks hear of it: a run that started,
+// a schedule that could not start, a change proposed to the Brain. Nothing is stored nor shown.
+export const engineWebhookEventSchema = z.object({
+    event: z.enum(['agent.run.started', 'agent.schedule.skipped', 'agent.brain.proposed']),
+    agentId: z.string().min(1),
+    sessionId: z.string().nullable().optional(),
+    runId: z.string().nullable().optional(),
+    message: z.string().max(16_000),
+    metadata: z.record(z.string(), z.unknown()).nullable().optional(),
+    title: z.string().max(200).nullable().optional(),
+    source: z.string().nullable().optional(),
+})
+export type EngineWebhookEvent = z.infer<typeof engineWebhookEventSchema>

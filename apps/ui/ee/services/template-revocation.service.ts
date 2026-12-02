@@ -2,6 +2,7 @@ import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { pauseAgentSchedules, resumeAgentSchedules } from '@/app/api/_services/agent.service'
+import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 
 // A recurring template stops being owned the moment its subscription ends, and what it installed
 // has to stop with it.
@@ -30,12 +31,14 @@ export async function revokeTemplateAccess(workspaceId: number, templateId: stri
         .eq('workspace_id', workspaceId)
         .eq('template_id', templateId)
 
-    await supabase
+    const { data: revoked } = await supabase
         .from('agents')
         .update<AgentUpdate>({ disabled_at: now, disabled_reason: revocationReason(templateId) })
         .eq('workspace_id', workspaceId)
         .eq('template_id', templateId)
         .is('disabled_at', null)
+        .select('id')
+    for (const agent of revoked ?? []) void emitCoworkerChange(agent.id, 'coworker.paused', { reason: 'template_revoked', template_id: templateId })
 }
 
 // The Trigger task's job: the agents are already flagged, this is what actually stops them.
@@ -70,6 +73,7 @@ export async function reenableAgentsForTemplate(workspaceId: number, templateId:
         .eq('disabled_reason', reason)
 
     for (const agent of agents) {
+        void emitCoworkerChange(agent.id, 'coworker.resumed', { reason: 'template_purchased', template_id: templateId })
         try {
             await resumeAgentSchedules(agent.id)
         } catch (err) {

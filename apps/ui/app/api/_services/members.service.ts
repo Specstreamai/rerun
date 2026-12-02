@@ -18,6 +18,7 @@ import { accountLabel } from '@/lib/auth/placeholder-email'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { emailTranslator } from '@rerun/emails/i18n'
+import { emitMemberEvent } from '@/lib/webhooks/hub-events'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
@@ -123,6 +124,13 @@ export async function revokeInvitation(supabase: SupabaseClient<Database>, works
     return error ? { ok: false, error: error.message } : { ok: true }
 }
 
+// Told to the workspace's webhooks once an invitation became a membership: an ordinary member, whom
+// the workspace already lists, never someone of the organization's team.
+export async function announceMemberJoined(supabase: SupabaseClient<Database>, workspaceId: number, userId: string, role: string): Promise<void> {
+    const identity = (await resolveMemberIdentities(supabase, [userId]).catch(() => null))?.get(userId)
+    await emitMemberEvent(workspaceId, 'member.joined', { id: userId, email: identity?.email, name: identity?.name, role })
+}
+
 // `openOne`: someone whose only workspace is this one gets a new one of their own, rather than being
 // kept in it.
 export async function removeMember(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, { openOne }: { openOne: boolean }): Promise<MemberChange> {
@@ -131,8 +139,10 @@ export async function removeMember(supabase: SupabaseClient<Database>, workspace
     if (await isLastAdmin(supabase, workspaceId, targetUserId)) return failure('needsAdmin')
     if (!(await moveToOtherWorkspace(supabase, targetUserId, workspaceId, { openOne }))) return failure('onlyWorkspaceOfUser')
 
+    const identity = (await resolveMemberIdentities(supabase, [targetUserId])).get(targetUserId)
     const { error } = await supabase.from('workspace_members').delete().eq('user_id', targetUserId).eq('workspace_id', workspaceId)
     if (error) return { ok: false, error: error.message }
+    void emitMemberEvent(workspaceId, 'member.removed', { id: targetUserId, email: identity?.email, name: identity?.name })
     await revokeMemberComputers(workspaceId, targetUserId).catch(err => console.warn('[members] computers of a removed member left linked until they reconnect', err))
     return { ok: true }
 }

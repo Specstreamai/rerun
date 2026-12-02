@@ -12,6 +12,7 @@ import type { EngineAgentConfigPatch, EngineConnection } from '@/lib/engine/type
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { RERUN_CONNECTION_ID, type AgentModels, type ModelChoice, type PinnedModel, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
+import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 
 // A coworker's model is part of what it is: setting it takes `manage`. On one whose conversations are
 // each member's own it stays every member's to set, as the web's picker has it.
@@ -58,11 +59,8 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
 // refuses the field on the Chief of Staff.
 export async function setAgentModel(ctx: WorkspaceContext, agentId: string, choice: SetAgentModelInput): Promise<void> {
     const { conn, engineAgentId } = await targetOf(ctx, agentId, 'manage')
-    if (choice.model === null) {
-        await enginePatchAgent(conn, engineAgentId, { connectionId: null, provider: null, model: null })
-        return
-    }
-    await enginePatchAgent(conn, engineAgentId, await modelPinOnMachine(conn, choice))
+    await enginePatchAgent(conn, engineAgentId, choice.model === null ? { connectionId: null, provider: null, model: null } : await modelPinOnMachine(conn, choice))
+    void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['model'], model: choice.model })
 }
 
 // The config fields that pin a coworker to a model, once the machine is known to hold its connection,

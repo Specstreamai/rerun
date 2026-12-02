@@ -1,8 +1,12 @@
+import { after } from 'next/server'
+
 import { resolveAgentTargetForTrigger } from '@/app/api/_services/chat.service'
 import { fireTrigger } from '@/lib/engine/client'
 import type { EngineTriggerMethod } from '@/lib/engine/types'
 import { isPassiveVisit } from '@/lib/triggers/passive-visit'
 import { MAX_TRIGGER_BODY_BYTES, readBodyCapped } from '@/lib/triggers/webhook'
+import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
+import { conversationUrl } from '@/lib/webhooks/payload'
 
 // Public webhook endpoint. It is the front door of a trigger: it resolves the agent, forwards the
 // caller's payload to the space's engine, and answers immediately with the run id. The engine owns
@@ -57,6 +61,20 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
             return Response.json({ error: 'Method not allowed' }, { status: 405, headers: allow.length ? { Allow: allow.join(', ') } : undefined })
         }
         if (outcome.status !== 202 || !outcome.runId) return notFound()
+        const { runId, sessionId } = outcome
+        const { workspaceId } = target.conn
+        // After the 202: the engine verified the token, so this call really reached the trigger.
+        if (workspaceId)
+            after(() =>
+                emitCoworkerEvent(
+                    { workspaceId, engineAgentId: target.engineAgentId },
+                    {
+                        type: 'trigger.received',
+                        dedupKey: `trig:${runId}`,
+                        data: (origin, rowId) => ({ trigger: { slug, method: req.method, body_bytes: bodyBytes, run_id: runId, conversation_id: sessionId ?? null, url: sessionId ? conversationUrl(origin, rowId, sessionId) : null } }),
+                    },
+                ),
+            )
         return Response.json({ runId: outcome.runId, sessionId: outcome.sessionId, trigger: slug }, { status: 202 })
     } catch (err) {
         console.error(`[trigger] ${agentId}/${slug} failed:`, err instanceof Error ? err.message : err)

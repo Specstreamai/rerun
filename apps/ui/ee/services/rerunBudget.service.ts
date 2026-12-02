@@ -4,6 +4,7 @@ import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.se
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { emitWebhookEvent, workspaceListensTo } from '@/lib/webhooks/emit'
 
 export type WorkspaceBudget = {
     workspaceId: number
@@ -119,6 +120,34 @@ export async function recordRerunUsage(params: RerunUsage): Promise<void> {
     // signup allowance from being wiped by the plan's budget landing on the row.
     await createServiceRoleClient().rpc('consume_rerun_credit', { p_workspace_id: params.workspaceId, p_micros: params.costMicros })
     await insertRerunUsage(params, true)
+    void announceLowCredit(params.workspaceId, params.costMicros)
+}
+
+// Under this share of the month's credit, what is left is worth a warning before it runs out.
+const LOW_CREDIT_SHARE = 0.2
+
+// Told once, on the call that crosses the line: the one before it still had more than the share.
+export function crossesLowCredit(budget: Pick<WorkspaceBudget, 'budgetMicros' | 'usedMicros' | 'topupMicros'>, spentMicros: number): boolean {
+    const total = budget.budgetMicros + budget.topupMicros
+    if (total <= 0 || spentMicros <= 0) return false
+    const threshold = total * LOW_CREDIT_SHARE
+    const after = remainingMicros(budget)
+    return after < threshold && after + spentMicros >= threshold
+}
+
+async function announceLowCredit(workspaceId: number, spentMicros: number): Promise<void> {
+    try {
+        if (!(await workspaceListensTo(workspaceId, 'credit.low'))) return
+        const budget = await getWorkspaceBudget(workspaceId)
+        if (!budget || !crossesLowCredit(budget, spentMicros)) return
+        await emitWebhookEvent(workspaceId, {
+            type: 'credit.low',
+            dedupKey: `credit:low:${budget.periodAnchor ?? 'none'}:${budget.topupMicros}`,
+            data: { credit: { remaining_micros: remainingMicros(budget), budget_micros: budget.budgetMicros, topup_micros: budget.topupMicros, resets_at: creditResetsAt(budget)?.toISOString() ?? null } },
+        })
+    } catch (err) {
+        console.error('[credit] failed to announce low credit', err)
+    }
 }
 
 // What Rerun paid OpenRouter, without taking it off the workspace's credit: the onboarding foreman

@@ -20,6 +20,7 @@ import { adminsToAlert, resolveAlert, sendAlert } from './admin-alert.service'
 import { sendAccountSignedOutEmail } from './email.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
+import { aiAccountStateKey, emitConnectionEvent } from '@/lib/webhooks/hub-events'
 
 type Client = SupabaseClient<Database>
 
@@ -44,7 +45,9 @@ export async function alertSignedOutAccounts(workspaceId: number, provider: stri
         const { connections } = await listConnections(engine.conn)
         const supabase = createServiceRoleClient()
         for (const connection of connections) {
-            if (isRejected(connection) && (!provider || connection.provider === provider)) await alertSignedOut(supabase, workspaceId, engine.conn, connection)
+            if (!isRejected(connection) || (provider && connection.provider !== provider)) continue
+            void emitConnectionEvent({ workspaceId, stateKey: aiAccountStateKey(connection.provider) }, 'connection.expired', { kind: 'ai_provider', key: connection.id, label: planName(connection) })
+            await alertSignedOut(supabase, workspaceId, engine.conn, connection)
         }
     } catch (err) {
         console.error('[ai-account] failed to alert about an account', workspaceId, err)

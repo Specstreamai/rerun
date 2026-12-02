@@ -16,6 +16,7 @@ vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: async
 vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {} }))
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: async () => 'session-1' }))
+vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: async () => {}, workspaceHasWebhooks: async () => false }))
 
 const WORKSPACE = 24
 const MEMBER = '00000000-0000-4000-8000-0000000c0001'
@@ -51,7 +52,8 @@ const routineEnd = {
     metadata: { source: 'schedule', status: 'done', provider: 'codex', model: 'gpt-6-luna', stepCount: 1, sourceName: 'Work approved briefs', scheduleSlug: 'work-approved-briefs' },
 }
 
-const record = async (payload: object) => (await import('./notification.service')).recordNotification('token', payload as never)
+const { recordNotification } = await import('./notification.service')
+const record = (payload: object) => recordNotification('token', payload as never)
 
 beforeEach(() => {
     state.pushed = []

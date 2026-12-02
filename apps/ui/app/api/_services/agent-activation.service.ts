@@ -6,6 +6,7 @@ import { pauseAgentSchedules, resumeAgentSchedules } from './agent.service'
 import { PLAN_LIMIT_REASON, activeAgentLimit, hasFreeAgentSlot, isPlanLimited } from './capacity.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 import { AppError } from '@/lib/i18n/action-error'
+import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 
 // Losing a plan never destroys work: a downgrade or a cancellation switches agents off and leaves
 // them where they are, and buying the capacity back is what lets the user switch them on again.
@@ -36,6 +37,7 @@ export async function reconcileAgentActivation(workspaceId: number): Promise<str
         .update<AgentUpdate>({ disabled_at: new Date().toISOString(), disabled_reason: PLAN_LIMIT_REASON })
         .in('id', excess)
 
+    for (const agentId of excess) void emitCoworkerChange(agentId, 'coworker.paused', { reason: PLAN_LIMIT_REASON })
     return excess
 }
 
@@ -56,6 +58,7 @@ export async function wakePlanLimitedAgents(workspaceId: number): Promise<{ woke
     const woken = (switchedOff ?? []).slice(0, freeSlots).map(agent => agent.id)
 
     if (woken.length > 0) await supabase.from('agents').update<AgentUpdate>({ disabled_at: null, disabled_reason: null }).in('id', woken)
+    for (const agentId of woken) void emitCoworkerChange(agentId, 'coworker.resumed', { reason: 'plan' })
     return { woken, active: (active ?? []).map(agent => agent.id) }
 }
 
@@ -87,6 +90,7 @@ export async function activateAgent(agentId: string): Promise<void> {
     if (!(await hasFreeAgentSlot(agent.workspace_id))) throw new AppError('noFreeCoworkerSlot')
 
     await supabase.from('agents').update<AgentUpdate>({ disabled_at: null, disabled_reason: null }).eq('id', agentId)
+    void emitCoworkerChange(agentId, 'coworker.resumed', { reason: 'activated' })
 
     // The flag above is what every gate reads, so the agent is usable from here on. Reaching its
     // box can still fail (asleep, updating), and that must not read as a failed activation: the

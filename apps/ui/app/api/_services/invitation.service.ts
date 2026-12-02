@@ -6,6 +6,8 @@ import { countWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
+import { announceMemberJoined } from './members.service'
+
 type Client = SupabaseClient<Database>
 type InvitationUpdate = Database['public']['Tables']['workspace_invitations']['Update']
 type MemberInsert = Database['public']['Tables']['workspace_members']['Insert']
@@ -44,7 +46,10 @@ export async function takeInvitation(supabase: Client, userId: string, invitatio
 
     const membership = { role: invitation.role, box_scope: toBoxScope(invitation.box_scope) }
     const refused = (await beforeMember?.()) ?? (await writeMember(supabase, userId, invitation.workspace_id, membership, !!existing))
-    if (refused === null) return { ok: true }
+    if (refused === null) {
+        void announceMemberJoined(supabase, invitation.workspace_id, userId, invitation.role)
+        return { ok: true }
+    }
     await release()
     return { ok: false, reason: 'failed', message: refused }
 }

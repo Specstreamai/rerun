@@ -1,6 +1,7 @@
 import { offersTeamRequests } from '@/lib/brand/connection'
 import { chat } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
+import { emitReplyWebhook } from '@/lib/webhooks/hub-events'
 
 export type ChatParams = Parameters<typeof chat>[2]
 
@@ -18,5 +19,7 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
         await new Promise(resolve => setTimeout(resolve, delay))
         res = await chat(conn, engineAgentId, params)
     }
+    // Every answer to a card goes through here, from the web, the app and the API alike.
+    if (res.ok) void emitReplyWebhook({ workspaceId: conn.workspaceId, engineAgentId, engineSessionId: chatParams.sessionId, text: chatParams.message, author: chatParams.author })
     return res
 }

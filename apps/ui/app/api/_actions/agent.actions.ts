@@ -10,6 +10,7 @@ import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/works
 import { followCoworker, participantIdOf } from '@/app/api/_services/notification-audience.service'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { deleteAgent, duplicateAgent, moveAgentToBox, renameAgent, setAgentLook } from '@/app/api/_services/agent.service'
+import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 import {
     type ScheduleCreateParams,
     type ScheduleUpdateParams,
@@ -193,6 +194,7 @@ export async function updateAgentConfigAction(agentId: string, patch: EngineAgen
         const onlyTheModel = Object.keys(patch).every(field => MODEL_FIELDS.has(field))
         const { conn, engineAgentId } = onlyTheModel ? await resolveRunTarget(agentId, 'manage') : await resolveAgentTarget(agentId, 'manage')
         await enginePatchAgent(conn, engineAgentId, patch)
+        void emitCoworkerChange(agentId, 'coworker.updated', { fields: Object.keys(patch) })
         return { success: true }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'updateCoworkerFailed') }

@@ -15,6 +15,7 @@ import { selectMany } from '@/supabase/supabase-helpers'
 import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageSummary, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type SkillSummary } from '@rerun/contracts'
 import { failure, failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal } from '@/lib/i18n/action-error'
 import { sitsInABox } from '@/lib/agents/in-box'
+import { brainProposalPayload, emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 
 // A box that predates the brain answers 404 on every /brain route: the dialog shows an "update
 // your box" state rather than an error.
@@ -23,7 +24,7 @@ const isMissingRoute = (err: unknown) => err instanceof engine.EngineRequestErro
 async function authorContext() {
     const ctx = await requireWorkspaceContext()
     const [conn, author] = await Promise.all([getWorkspaceConnection(ctx.workspace.id), brainAuthorOf({ ...ctx, email: ctx.userEmail })])
-    return { conn, author }
+    return { conn, author, workspaceId: ctx.workspace.id }
 }
 
 // A workspace gets its machine when its first coworker is built: until then, an onboarding user who
@@ -216,8 +217,13 @@ export async function decideBrainProposalAction(
     edits: BrainProposalEdits = {}
 ): Promise<{ ok: true; proposal: BrainProposal } | ActionFailure> {
     try {
-        const { conn, author } = await authorContext()
+        const { conn, author, workspaceId } = await authorContext()
         const proposal = await engine.decideBrainProposal(conn, proposalId, decision, decision === 'accept' ? { ...edits, decidedBy: author } : { decidedBy: author })
+        const type = decision === 'accept' ? 'brain_proposal.accepted' : 'brain_proposal.dismissed'
+        void emitCoworkerEvent(
+            { workspaceId, engineAgentId: proposal.agentId },
+            { type, dedupKey: `brain:${proposal.id}:${type}`, data: (origin, agentId) => ({ brain_proposal: brainProposalPayload(proposal, origin, agentId) }) },
+        )
         return { ok: true, proposal }
     } catch (err) {
         return failureOf(err, 'updateBrainProposalFailed')

@@ -4,6 +4,7 @@ import { selectMany } from '@/supabase/supabase-helpers'
 import { notifyWorkspace } from './notify'
 import { appDefinition } from './registry'
 import { APP_CONNECTION_COLUMNS, type AppSlug } from './types'
+import { emitConnectionEvent } from '@/lib/webhooks/hub-events'
 
 type Client = SupabaseClient<Database>
 type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update']
@@ -108,6 +109,7 @@ export async function pauseForRateLimit(supabase: Client, connection: { id: stri
 
 export async function markNeedsReconnect(supabase: Client, connection: { id: string; workspace_id: number; label: string | null }, slug: AppSlug, reason: string): Promise<void> {
     await updateConnection(supabase, connection.id, { status: 'needs_reconnect', pause_reason: reason, paused_until: null })
+    void emitConnectionEvent({ workspaceId: connection.workspace_id }, 'connection.expired', { kind: 'app', key: slug, label: connection.label })
     const app = appDefinition(slug)
     await notifyWorkspace(supabase, connection.workspace_id, {
         appName: app.name,

@@ -5,7 +5,8 @@ import { recordGettingStartedEvent } from '@/app/api/_services/getting-started.s
 import { followAuthorOfCreatedTask } from '@/app/api/_services/notification-audience.service'
 import { recordNotification } from '@/app/api/_services/notification.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
-import { engineCreatedEventSchema, engineVaultSignedOutSchema, notificationPayloadSchema } from '@/lib/engine/types'
+import { engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
+import { aiAccountStateKey, emitConnectionEvent, emitEngineWebhook } from '@/lib/webhooks/hub-events'
 
 export async function POST(req: Request) {
     const header = req.headers.get('authorization') ?? ''
@@ -25,11 +26,28 @@ export async function POST(req: Request) {
     if (created.success) {
         await Promise.all([recordGettingStartedEvent(engine.workspaceId, created.data.event), followAuthorOfCreatedTask(engine.workspaceId, created.data)])
         // After the response: it asks the machine that is waiting for it.
-        if (created.data.event === 'box.connection.connected') after(() => Promise.all([closeReconnectedAccounts(engine.workspaceId), releaseSignedOutSessions(engine.workspaceId, created.data.message ?? null)]))
+        if (created.data.event === 'box.connection.connected') {
+            const provider = created.data.message ?? null
+            after(() => Promise.all([closeReconnectedAccounts(engine.workspaceId), releaseSignedOutSessions(engine.workspaceId, provider)]))
+            if (provider) after(() => emitConnectionEvent({ workspaceId: engine.workspaceId, stateKey: aiAccountStateKey(provider) }, 'connection.connected', { kind: 'ai_provider', key: provider }))
+        }
         return Response.json({ ok: true }, { status: 202 })
     }
 
-    if (engineVaultSignedOutSchema.safeParse(body).success) return Response.json({ ok: true }, { status: 202 })
+    const forwarded = engineWebhookEventSchema.safeParse(body)
+    if (forwarded.success) {
+        const event = forwarded.data
+        after(() => emitEngineWebhook(engine.workspaceId, event))
+        return Response.json({ ok: true }, { status: 202 })
+    }
+
+    const signedOut = engineVaultSignedOutSchema.safeParse(body)
+    if (signedOut.success) {
+        const { message, metadata } = signedOut.data
+        const key = typeof metadata?.slug === 'string' ? metadata.slug : typeof metadata?.itemId === 'string' ? metadata.itemId : 'vault'
+        after(() => emitConnectionEvent({ workspaceId: engine.workspaceId }, 'connection.expired', { kind: 'vault', key, label: message ?? null }))
+        return Response.json({ ok: true }, { status: 202 })
+    }
 
     const parsed = notificationPayloadSchema.safeParse(body)
     if (!parsed.success) return Response.json({ error: 'Invalid payload' }, { status: 400 })

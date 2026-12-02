@@ -38,6 +38,9 @@ import { loadPresence } from './presence.service'
 import { authenticateEngineToken } from './workspace-engine.service'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { resolveWorkspaceMemberEmail, resolveWorkspaceOwner } from './workspace-owner.service'
+import { emitWebhookEvent, workspaceHasWebhooks } from '@/lib/webhooks/emit'
+import { webhookEventsOfNotification } from '@/lib/webhooks/engine-events'
+import { webhookOrigin } from '@/lib/webhooks/payload'
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 import { emailTranslator } from '@rerun/emails/i18n'
 
@@ -62,6 +65,8 @@ export async function recordNotification(token: string, payload: NotificationPay
     // The Chief of Staff's conversations are each member's own: without its row, nothing says whose
     // this one is, and it is dropped rather than sent to the whole workspace.
     if (!agent && agentKindOfEngineId(payload.agentId) === 'foreman') return { ok: true }
+    // The Chief of Staff is no coworker a webhook can name. After the response: the engine waits for it.
+    if (agent && agent.kind !== 'foreman') after(() => emitNotificationWebhooks(engine.workspaceId, agent, payload))
 
     if (payload.event === 'agent.session.created') {
         if (agent?.kind === 'foreman') await openForemanSession(engine, payload)
@@ -134,6 +139,12 @@ export async function recordNotification(token: string, payload: NotificationPay
     }
 
     return { ok: true }
+}
+
+async function emitNotificationWebhooks(workspaceId: number, agent: { id: string }, payload: NotificationPayload): Promise<void> {
+    if (!(await workspaceHasWebhooks(workspaceId))) return
+    const origin = await webhookOrigin(workspaceId)
+    for (const event of webhookEventsOfNotification(payload, agent, origin)) await emitWebhookEvent(workspaceId, event)
 }
 
 // Chat runs only: schedules and triggers run on their own and say nothing about whether someone is

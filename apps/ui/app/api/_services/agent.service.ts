@@ -25,6 +25,7 @@ import { PLAN_LIMIT_REASON, hasFreeAgentSlot } from './capacity.service'
 import { getSpaceConnection } from './space.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
+import { emitCoworkerChange, emitCoworkerDeleted } from '@/lib/webhooks/hub-events'
 
 type CreateAgentParams = {
     name: string
@@ -114,6 +115,7 @@ export async function moveAgentToBox(agentId: string, spaceId: string, actor: Ac
     // What it already added to the Brain stays filed under the Box it was in; what it adds next
     // goes under this one.
     await syncCoworkerBoxes(actor.workspaceId)
+    void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['box'], box_id: spaceId })
     return { ok: true, position }
 }
 
@@ -206,6 +208,7 @@ export async function createAgent(params: CreateAgentParams) {
     }
 
     await syncCoworkerBoxes(workspaceId)
+    void emitCoworkerChange(agent.id, 'coworker.created', { how: 'built', enabled })
     return agent
 }
 
@@ -272,6 +275,7 @@ export async function importAgent(params: ImportAgentParams) {
     if (!enabled) await pauseAgentSchedules(agent.id).catch(err => console.error('[activation] failed to pause the schedules of an imported agent', agent.id, err))
 
     await syncCoworkerBoxes(workspaceId)
+    void emitCoworkerChange(agent.id, 'coworker.created', { how: templateId ? 'template' : 'imported', template_id: templateId ?? null, enabled })
     return { agent, imported }
 }
 
@@ -358,6 +362,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
     // on them, same rule as an import.
     if (!enabled) await pauseAgentSchedules(agent.id).catch(err => console.error('[activation] failed to pause the schedules of a duplicated agent', agent.id, err))
 
+    void emitCoworkerChange(agent.id, 'coworker.created', { how: 'duplicated', duplicated_from: agentRowId, enabled })
     return { agent, schedules: copy.schedules, triggers: copy.triggers }
 }
 
@@ -419,6 +424,7 @@ export async function renameAgent(id: string, newName: string) {
 
     const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ name: newName, handle }).eq('id', id)
     if (error) throw new Error(`Failed to rename agent: ${error.message}`)
+    void emitCoworkerChange(id, 'coworker.updated', { fields: handle !== agent.handle ? ['name', 'handle'] : ['name'], handle })
 
     return { name: newName, handle, handleChanged: handle !== agent.handle }
 }
@@ -458,6 +464,7 @@ export async function changeAgentHandle(id: string, requestedHandle: string) {
 
     const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ handle }).eq('id', id)
     if (error) throw new Error(`Failed to change the handle: ${error.message}`)
+    void emitCoworkerChange(id, 'coworker.updated', { fields: ['handle'], handle })
 
     return { name: agent.name, handle }
 }
@@ -465,7 +472,7 @@ export async function changeAgentHandle(id: string, requestedHandle: string) {
 export async function deleteAgent(id: string) {
     const supabase = createServiceRoleClient()
 
-    const { data: agent } = await selectSingle(supabase, 'agents', ['engine_agent_id', 'workspace_id', 'kind'] as const, { id })
+    const { data: agent } = await selectSingle(supabase, 'agents', ['engine_agent_id', 'workspace_id', 'kind', 'name'] as const, { id })
 
     if (!agent || !agentKindPolicy(agent.kind).deletable) {
         throw new AppError(COWORKER_NOT_FOUND)
@@ -477,6 +484,7 @@ export async function deleteAgent(id: string) {
     }
 
     await supabase.from('agents').delete().eq('id', id)
+    void emitCoworkerDeleted(agent.workspace_id, { id, name: agent.name })
 
     return { success: true }
 }

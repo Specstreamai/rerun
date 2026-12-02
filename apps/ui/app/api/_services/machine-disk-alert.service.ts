@@ -12,6 +12,7 @@ import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { emitWebhookEvent, stateDedupKey } from '@/lib/webhooks/emit'
 
 type Client = SupabaseClient<Database>
 
@@ -39,10 +40,16 @@ export function planDiskEmails(usedDiskGib: number, diskGib: number): DiskEmailP
 
 type DiskWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; organization_id: string | null }
 
-export async function alertMachineDisk(supabase: Client, workspace: DiskWorkspace, machine: MachineReading, openKeys: ReadonlySet<string>): Promise<DiskEmailTier | null> {
+// `toldWebhooks`: the tiers whose last webhook event was an alert, read by `diskAlertKey`. The webhooks
+// keep their own account rather than the admins' alert, which stays closed when nobody can be mailed.
+export async function alertMachineDisk(supabase: Client, workspace: DiskWorkspace, machine: MachineReading, openKeys: ReadonlySet<string>, toldWebhooks: ReadonlySet<string>): Promise<DiskEmailTier | null> {
     if (machine.usedDiskGib === null || machine.diskGib <= 0) return null
     const plan = planDiskEmails(machine.usedDiskGib, machine.diskGib)
-    for (const tier of plan.close) if (openKeys.has(diskAlertKey(workspace.id, tier))) await resolveAlert(supabase, diskAlertKey(workspace.id, tier))
+    for (const tier of plan.close) {
+        if (toldWebhooks.has(diskAlertKey(workspace.id, tier))) await emitDiskEvent(workspace.id, 'machine.recovered', tier, machine)
+        if (openKeys.has(diskAlertKey(workspace.id, tier))) await resolveAlert(supabase, diskAlertKey(workspace.id, tier))
+    }
+    if (plan.email && !toldWebhooks.has(diskAlertKey(workspace.id, plan.email))) await emitDiskEvent(workspace.id, 'machine.alert', plan.email, machine)
     if (!plan.email || openKeys.has(diskAlertKey(workspace.id, plan.email))) return null
 
     const brand = await workspaceBrand(workspace.id)
@@ -73,6 +80,32 @@ export async function alertMachineDisk(supabase: Client, workspace: DiskWorkspac
     return plan.email
 }
 
+const diskStateKey = (tier: DiskEmailTier) => `disk-${tier}`
+
+// Waited for: the sweep is a task, whose process may stop as soon as it returns.
+function emitDiskEvent(workspaceId: number, type: 'machine.alert' | 'machine.recovered', tier: DiskEmailTier, machine: MachineReading): Promise<void> {
+    return emitWebhookEvent(
+        workspaceId,
+        { type, dedupKey: stateDedupKey(diskStateKey(tier), type), data: { machine: { kind: 'disk', threshold_percent: tier, used_gib: machine.usedDiskGib, total_gib: machine.diskGib } } },
+        { waitForFirstAttempt: true },
+    )
+}
+
+// One read per sweep: the last disk event each workspace's webhooks got, tier by tier.
+async function diskAlertsToldToWebhooks(supabase: Client): Promise<Set<string>> {
+    const { data, error } = await selectAll(supabase, 'webhook_events', ['workspace_id', 'type', 'dedup_key'] as const, { type: ['machine.alert', 'machine.recovered'] }, { column: 'created_at', ascending: true })
+    if (error) throw new Error(error.message)
+    const told = new Set<string>()
+    for (const event of data) {
+        const tier = DISK_EMAIL_TIERS.find(candidate => event.dedup_key.startsWith(`state:${diskStateKey(candidate)}:`))
+        if (!tier) continue
+        const key = diskAlertKey(event.workspace_id, tier)
+        if (event.type === 'machine.alert') told.add(key)
+        else told.delete(key)
+    }
+    return told
+}
+
 export type DiskSweep = { checked: number; raised: { workspaceId: number; tier: DiskEmailTier }[] }
 
 // Every claimed machine, from the disk it last reported. A self-hosted install has no reading
@@ -85,6 +118,7 @@ export async function sweepMachineDisks(supabase: Client): Promise<DiskSweep> {
     if (error) throw new Error(error.message)
     if (openError) throw new Error(openError.message)
     const openKeys = new Set((open ?? []).map(incident => incident.source_key))
+    const toldWebhooks = await diskAlertsToldToWebhooks(supabase)
     const workspaceIds = [...new Set(boxes.map(box => box.claimed_by_workspace_id).filter((id): id is number => id !== null))]
     const sweep: DiskSweep = { checked: 0, raised: [] }
     for (const workspaceId of workspaceIds) {
@@ -92,10 +126,10 @@ export async function sweepMachineDisks(supabase: Client): Promise<DiskSweep> {
             const machine = await readMachine(workspaceId)
             if (!machine) continue
             sweep.checked += 1
-            if (machine.usedDiskGib === null || (machine.usedDiskGib / machine.diskGib) * 100 < DISK_EMAIL_TIERS[0] - REARM_POINTS && !hasOpenTier(openKeys, workspaceId)) continue
+            if (machine.usedDiskGib === null || (machine.usedDiskGib / machine.diskGib) * 100 < DISK_EMAIL_TIERS[0] - REARM_POINTS && !hasOpenTier(openKeys, workspaceId) && !hasOpenTier(toldWebhooks, workspaceId)) continue
             const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
             if (!workspace) continue
-            const tier = await alertMachineDisk(supabase, workspace, machine, openKeys)
+            const tier = await alertMachineDisk(supabase, workspace, machine, openKeys, toldWebhooks)
             if (tier) sweep.raised.push({ workspaceId, tier })
         } catch (err) {
             console.error('[machine-disk] alert failed', workspaceId, err)

@@ -14,6 +14,8 @@ import { participantIdOf, recordSessionParticipant, recordSessionRead, type Mess
 import { recordSentMessage } from './session-preview.service'
 import { findWorkspaceEngine, NoEngineError, type WorkspaceEngine } from './workspace-engine.service'
 import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
+import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
+import { conversationUrl } from '@/lib/webhooks/payload'
 
 export type AgentChatTarget = {
     engineAgentId: string
@@ -159,6 +161,11 @@ export async function createSessionRow(agentId: string, engineSessionId: string,
         throw new Error('Failed to create session')
     }
 
+    void emitCoworkerEvent(agentId, {
+        type: 'conversation.created',
+        dedupKey: `conv:${agentId}:${engineSessionId}`,
+        data: origin => ({ conversation: { id: engineSessionId, title: kind === 'general' ? GENERAL_SESSION_TITLE : seedSessionTitle(title), source: source ?? 'dashboard', url: conversationUrl(origin, agentId, engineSessionId) } }),
+    })
     return session.id
 }
 
@@ -258,6 +265,12 @@ export async function decideCoworkerSkillProposal(target: SessionEngineContext, 
     await resolveAgentTarget(target.agentId, 'manage', actor)
     const proposal = await decideSkillProposal(target.conn, target.engineAgentId, proposalId, decision, model)
     await clearSkillProposalAttention(sessionId, target.agentId, target.engineSessionId).catch(() => {})
+    const type = decision === 'accept' ? 'skill_proposal.accepted' : 'skill_proposal.dismissed'
+    void emitCoworkerEvent(target.agentId, {
+        type,
+        dedupKey: `skill:${proposal.id}:${type}`,
+        data: origin => ({ skill_proposal: { id: proposal.id, title: proposal.title, summary: proposal.summary, status: proposal.status, skill: proposal.appliedSlug ?? proposal.slug, conversation_id: proposal.sessionId, url: conversationUrl(origin, target.agentId, proposal.sessionId) } }),
+    })
     return proposal
 }
 

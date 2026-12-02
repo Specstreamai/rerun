@@ -27,6 +27,7 @@ import { hubBaseUrl } from '@/lib/services/hub'
 import type { PublishResult, PublishedFile } from '@/lib/services/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
+import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 
 // File publishing. An agent publishes a file from its engine workspace; the bytes are copied
 // server-to-server (engine /raw → Supabase Storage), NEVER through the LLM context. A
@@ -316,6 +317,14 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
         .from('published_files')
         .upsert<Database['public']['Tables']['published_files']['Insert']>(row, { onConflict: 'agent_id,source_path' })
     if (rowErr) throw new Error(`Failed to record published file: ${rowErr.message}`)
+
+    // A republish keeps its link: only the first one is news.
+    if (!existing)
+        void emitCoworkerEvent(agentId, {
+            type: 'published.created',
+            dedupKey: `pub:${slug}`,
+            data: () => ({ published: { slug, url, kind: uploaded.kind, title: uploaded.title, path: cleanPath, access: resolution.access } }),
+        })
 
     // Whatever the previous publish left behind and this one no longer points at, the old
     // thumbnail included: it showed the previous bytes.

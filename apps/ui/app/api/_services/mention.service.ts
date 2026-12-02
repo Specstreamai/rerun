@@ -17,6 +17,8 @@ import { recipientReason, type NotificationRecipients } from '@/lib/notification
 import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
+import { clipText, conversationUrl } from '@/lib/webhooks/payload'
 
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
 type NotificationUpdate = Database['public']['Tables']['notifications']['Update']
@@ -130,6 +132,19 @@ export async function notifyMentions(sent: SentMention): Promise<void> {
     const message = stripVoiceMarker(stripAttachmentsRef(words)).trim() || words
     const metadata: MentionMetadata = { authorId: sent.author.id, authorName, agentName: agent.name, boxName: space?.name ?? null, conversationId: sent.conversationId, messageId }
     const now = new Date().toISOString()
+    void emitCoworkerEvent(agent.id, {
+        type: 'mention.created',
+        dedupKey: `mention:${messageId ?? `${sent.conversationId}:${now}`}`,
+        data: (origin, agentId) => ({
+            mention: {
+                by: { id: sent.author.id, name: authorName },
+                members: mentioned.map(member => ({ id: member.id, name: member.name, handle: member.handle })),
+                text: clipText(message),
+                conversation_id: engineSessionId,
+                url: engineSessionId ? conversationUrl(origin, agentId, engineSessionId) : null,
+            },
+        }),
+    })
 
     const waitingIds = [...new Set(mentioned.flatMap(member => (unread.has(member.id) ? [unread.get(member.id) as string] : [])))]
     if (waitingIds.length > 0) {

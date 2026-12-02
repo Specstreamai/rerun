@@ -18,6 +18,7 @@ import { isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { rerunCreditOf } from '@/lib/engine/ai-sources'
 import { sendBudgetExhaustedEmail } from '@/app/api/_services/email.service'
 import type { NoticeCopy } from '@/lib/notifications/notice-copy'
+import { emitWebhookEvent } from '@/lib/webhooks/emit'
 
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
 
@@ -79,6 +80,8 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
 
         const { insert, email } = decideBudgetNotice({ recentNoticeExists: (recent?.length ?? 0) > 0, isSandbox: workspace.is_sandbox })
         if (!insert) return
+        // Told with the notice, once each time the credit runs out, never for a sandbox.
+        void emitWebhookEvent(workspaceId, { type: 'credit.exhausted', dedupKey: `credit:out:${new Date().toISOString().slice(0, 10)}`, data: { credit: { remaining_micros: 0, managed: !!workspace.organization_id } } })
 
         const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
         const recipients = Object.fromEntries((members ?? []).map(member => [member.user_id, 'workspace' satisfies NotificationReason]))

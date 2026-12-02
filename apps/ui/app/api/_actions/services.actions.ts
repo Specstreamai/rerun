@@ -8,6 +8,7 @@ import { arePaidAppsOffered } from '@/ee/lib/billing/plans'
 import type { InstallResult, ResetConnectionResult, ServiceAlternative, ServiceChecklistItem, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
 import { failureOf, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
 import { pinnedModelSchema, type PinnedModel } from '@rerun/contracts'
+import { emitConnectionEvent } from '@/lib/webhooks/hub-events'
 
 // Install (or configure) a service on an agent. Used by both the chat config form and
 // the Services settings tab — the same compile path either way. Returns needs_config
@@ -23,6 +24,7 @@ export async function installServiceAction(
     try {
         const { actor } = await assertAgentAccess(agentId, 'manage')
         const result = await installService(agentId, key, values, authMethodId, actor, opts)
+        if (result.status === 'installed') void emitConnectionEvent({ agentId }, 'connection.connected', { kind: 'app', key: result.key, label: result.name })
         return { ok: true, result }
     } catch (err) {
         return failureOf(err, 'installServiceFailed')
@@ -84,6 +86,7 @@ export async function markServiceAuthorizedAction(agentId: string, key: string):
     try {
         const { actor } = await assertAgentAccess(agentId, 'manage')
         await markServiceAuthorized(agentId, key, actor)
+        void emitConnectionEvent({ agentId }, 'connection.connected', { kind: 'app', key })
         return { success: true }
     } catch {
         return { success: false }
