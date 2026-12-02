@@ -88,12 +88,24 @@ export function hubTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ query: z.string().describe('e.g. "webhook trigger token"') }),
             execute: ({ query }) => call('search_docs', { query }),
         }),
+        rerun_hub_list_threads: tool({
+            description: 'List your threads, newest first, archived ones left out. Pass `before` from the answer for older ones.',
+            inputSchema: z.object({ before: z.string().optional() }),
+            execute: ({ before }) => call('list_threads', { before }),
+        }),
+        rerun_hub_archive_thread: tool({
+            description:
+                'Archive a finished thread of yours (a test, a setup, a failure dealt with): it leaves the list and never runs again until a person restores it. Never your current thread, a running one, or one a routine or trigger opened unless asked for exactly that (automation: true).',
+            inputSchema: z.object({ sessionId: z.string(), automation: z.boolean().optional() }),
+            execute: ({ sessionId, automation }) => call('archive_thread', { sessionId, automation, currentSessionId: ctx.sessionId }),
+        }),
     }
 }
 
 // The foreman searches and installs from the catalog on itself, and publishes its files, like a
 // coworker. Its docs search is the search_docs of its brief.
+// Its threads are each member's own: archiving them is the member's, in the app.
 export function foremanHubTools(ctx: RunContext): ToolSet {
-    const { rerun_hub_search_docs: _searchDocs, ...coworkerTools } = hubTools(ctx)
+    const { rerun_hub_search_docs: _searchDocs, rerun_hub_list_threads: _listThreads, rerun_hub_archive_thread: _archiveThread, ...coworkerTools } = hubTools(ctx)
     return coworkerTools
 }

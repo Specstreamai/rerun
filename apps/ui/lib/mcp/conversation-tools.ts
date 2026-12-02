@@ -8,12 +8,13 @@ export const MAX_CONVERSATION_MESSAGES = 200
 export const CONVERSATION_TOOL_DEFS = [
     {
         name: 'list_conversations',
-        description: `List the conversations of a coworker, newest first: its chats with members, the runs its scheduled tasks and triggers opened, and the ones another coworker opened on it. Each gives its \`conversationId\` (what read_conversation takes, null for one another coworker opened that nobody opened in the app yet), its \`sessionId\` (what send_message takes to continue it), title, status (idle, working, waiting on a person, error…), where it came from and when it last moved. Up to 200 per page: pass \`before\` from the answer for older ones. With agentId "${FOREMAN_AGENT_ID}" it lists your own conversations with the Chief of Staff, never another member's.`,
+        description: `List the conversations of a coworker, newest first: its chats with members, the runs its scheduled tasks and triggers opened, and the ones another coworker opened on it. Each gives its \`conversationId\` (what read_conversation takes, null for one another coworker opened that nobody opened in the app yet), its \`sessionId\` (what send_message takes to continue it), title, status (idle, working, waiting on a person, error…), where it came from and when it last moved. Up to 200 per page: pass \`before\` from the answer for older ones. Archived conversations are left out unless includeArchived is true; they then come after the others, with \`archivedAt\`. With agentId "${FOREMAN_AGENT_ID}" it lists your own conversations with the Chief of Staff, never another member's.`,
         inputSchema: {
             type: 'object',
             properties: {
                 agentId: { type: 'string' },
                 before: { type: 'string', description: 'From the previous answer, to read the next, older page.' },
+                includeArchived: { type: 'boolean', description: 'Also give the archived conversations (up to 200, newest first), on the first page.' },
             },
             required: ['agentId'],
         },
@@ -40,6 +41,35 @@ export const CONVERSATION_TOOL_DEFS = [
                 query: { type: 'string' },
                 agentId: { type: 'string', description: `Only this coworker, or "${FOREMAN_AGENT_ID}" for your conversations with the Chief of Staff.` },
             },
+        },
+    },
+    {
+        name: 'archive_conversation',
+        description:
+            'Archive a conversation of a coworker or one of yours with the Chief of Staff: it leaves the lists of the app, its run in flight stops, and it never runs again (no message, no card answer, no job waking it) until restore_conversation brings it back. Everything said in it stays. Never archive the runs of a scheduled task or a trigger unless the person asked for exactly that. General, the conversation every coworker opens on, is never archived.',
+        inputSchema: {
+            type: 'object',
+            properties: { conversationId: { type: 'string', description: 'From list_conversations or search_conversations. One another coworker opened that nobody opened in the app has none yet: it cannot be archived from here.' } },
+            required: ['conversationId'],
+        },
+    },
+    {
+        name: 'restore_conversation',
+        description: 'Bring an archived conversation back into the lists, where it can be continued again. list_conversations with includeArchived: true gives the archived ones.',
+        inputSchema: {
+            type: 'object',
+            properties: { conversationId: { type: 'string' } },
+            required: ['conversationId'],
+        },
+    },
+    {
+        name: 'delete_conversation',
+        description:
+            "Delete a conversation for good: its messages, the inputs and results of its tools and its pending cards go, and it cannot be brought back. Prefer archive_conversation, which keeps them. Needs confirm: true once the person agreed. General is never deleted; a machine that has not updated yet refuses it.",
+        inputSchema: {
+            type: 'object',
+            properties: { conversationId: { type: 'string' }, confirm: { type: 'boolean' } },
+            required: ['conversationId', 'confirm'],
         },
     },
     {

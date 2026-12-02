@@ -6,6 +6,10 @@ const mocks = vi.hoisted(() => ({
     listAgentSessions: vi.fn(),
     readSessionTranscript: vi.fn(),
     searchConversationsAs: vi.fn(),
+    listArchivedAgentSessions: vi.fn(),
+    archiveConversation: vi.fn(),
+    restoreConversation: vi.fn(),
+    deleteConversation: vi.fn(),
     resolveRunTarget: vi.fn(),
     runSessionsInReach: vi.fn(),
     getRun: vi.fn(),
@@ -14,7 +18,15 @@ const mocks = vi.hoisted(() => ({
     dispatchPublishTool: vi.fn(),
 }))
 
-vi.mock('./conversation.service', () => ({ listAgentSessions: mocks.listAgentSessions, readSessionTranscript: mocks.readSessionTranscript, searchConversationsAs: mocks.searchConversationsAs }))
+vi.mock('./conversation.service', () => ({
+    listAgentSessions: mocks.listAgentSessions,
+    readSessionTranscript: mocks.readSessionTranscript,
+    searchConversationsAs: mocks.searchConversationsAs,
+    listArchivedAgentSessions: mocks.listArchivedAgentSessions,
+    archiveConversation: mocks.archiveConversation,
+    restoreConversation: mocks.restoreConversation,
+    deleteConversation: mocks.deleteConversation,
+}))
 vi.mock('./chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
 vi.mock('./mcp-publish.service', () => ({ dispatchPublishTool: mocks.dispatchPublishTool }))
 vi.mock('@/lib/foreman/inbox-tools', () => ({ dispatchInboxTool: mocks.dispatchInboxTool }))
@@ -75,6 +87,37 @@ describe('reading conversations', () => {
         await expect(dispatchConversationTool(MEMBER, 'search_conversations', { query: 'pric' })).resolves.toEqual({ conversations: [{ conversationId: 'conv-1', agentId: 'agent-lea', title: 'Pricing', status: 'idle', updatedAt: '2026-11-26' }] })
         expect(mocks.searchConversationsAs).toHaveBeenCalledWith(MEMBER, 'pric', undefined)
         await expect(dispatchConversationTool(MEMBER, 'search_conversations', {})).rejects.toThrow('Pass a query')
+    })
+})
+
+describe('archiving, restoring and deleting a conversation', () => {
+    it('lists the archived ones after the others only when asked, on the first page', async () => {
+        mocks.listAgentSessions.mockResolvedValue({ entries: [{ id: 'live', agentId: 'agent-lea', engineSessionId: 'e1', title: 'Live', status: 'idle', updatedAt: '2026-11-26', source: 'dashboard', originAgentName: null, automationName: null, kind: 'thread', createdAt: '2026-11-25', archivedAt: null }], before: null })
+        mocks.listArchivedAgentSessions.mockResolvedValue({ entries: [{ id: 'old', agentId: 'agent-lea', engineSessionId: 'e2', title: 'Old', status: 'idle', updatedAt: '2026-11-20', source: 'dashboard', originAgentName: null, automationName: null, kind: 'thread', createdAt: '2026-11-19', archivedAt: '2026-11-26T10:00:00Z' }], total: 3 })
+        await expect(dispatchConversationTool(MEMBER, 'list_conversations', { agentId: 'agent-lea', includeArchived: true })).resolves.toMatchObject({
+            conversations: [{ conversationId: 'live' }, { conversationId: 'old', archivedAt: '2026-11-26T10:00:00Z' }],
+            archivedTotal: 3,
+        })
+        await dispatchConversationTool(MEMBER, 'list_conversations', { agentId: 'agent-lea' })
+        await dispatchConversationTool(MEMBER, 'list_conversations', { agentId: 'agent-lea', includeArchived: true, before: '2026-11-01' })
+        expect(mocks.listArchivedAgentSessions).toHaveBeenCalledTimes(1)
+    })
+
+    it('archives and restores as the caller, and refuses General', async () => {
+        mocks.archiveConversation.mockResolvedValueOnce(true).mockResolvedValueOnce(false)
+        mocks.restoreConversation.mockResolvedValue(true)
+        await expect(dispatchConversationTool(MEMBER, 'archive_conversation', { conversationId: 'conv-1' })).resolves.toEqual({ conversationId: 'conv-1', archived: true })
+        expect(mocks.archiveConversation).toHaveBeenCalledWith('conv-1', MEMBER)
+        await expect(dispatchConversationTool(MEMBER, 'archive_conversation', { conversationId: 'general' })).rejects.toThrow(/General/)
+        await expect(dispatchConversationTool(MEMBER, 'restore_conversation', { conversationId: 'conv-1' })).resolves.toEqual({ conversationId: 'conv-1', archived: false })
+    })
+
+    it('deletes only once the person agreed', async () => {
+        mocks.deleteConversation.mockResolvedValue(true)
+        await expect(dispatchConversationTool(MEMBER, 'delete_conversation', { conversationId: 'conv-1' })).rejects.toThrow(/confirm: true/)
+        expect(mocks.deleteConversation).not.toHaveBeenCalled()
+        await expect(dispatchConversationTool(MEMBER, 'delete_conversation', { conversationId: 'conv-1', confirm: true })).resolves.toEqual({ conversationId: 'conv-1', deleted: true })
+        expect(mocks.deleteConversation).toHaveBeenCalledWith('conv-1', MEMBER)
     })
 })
 

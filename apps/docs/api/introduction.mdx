@@ -9,7 +9,7 @@ Rerun exposes two programmatic surfaces, and only two.
 
 <CardGroup cols={2}>
   <Card title="The MCP server" icon="plug" href="/api/protocol">
-    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 88 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links, the template library and template authoring.
+    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 91 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links, the template library and template authoring.
   </Card>
   <Card title="Webhook triggers" icon="bolt" href="/api/webhooks">
     A public URL per trigger. Anything that can send an HTTP request can start a coworker run, with no SDK and no key exchange.
@@ -69,7 +69,7 @@ An API key belongs to one workspace and acts with the access of the member who c
     `send_message` `list_runs` `get_run` `cancel_run`
   </Card>
   <Card title="Conversations and cards" icon="inbox" href="/api/tools/conversations">
-    `list_conversations` `read_conversation` `search_conversations` `list_pending_cards` `answer_card`
+    `list_conversations` `read_conversation` `search_conversations` `archive_conversation` `restore_conversation` `delete_conversation` `list_pending_cards` `answer_card`
   </Card>
   <Card title="Databases" icon="database" href="/api/tools/databases">
     `list_tables` `db_query` `db_execute` `list_space_tables` `space_db_query` `space_db_execute`

@@ -89,7 +89,7 @@ beforeEach(() => {
 // The schemas of the tools sent ride along on every step of every run: the budget is what they may
 // cost a prompt (a ratchet, set just above what the list weighs today and lowered as families move
 // on demand), and the per-tool cap is what the OpenAI chat API accepts for a description.
-const TOOL_PAYLOAD_CHARS_BUDGET = 56_600
+const TOOL_PAYLOAD_CHARS_BUDGET = 56_650
 const TOOL_DESCRIPTION_CHARS_CAP = 1_024
 
 describe('tool payload', () => {

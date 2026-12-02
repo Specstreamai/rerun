@@ -6,12 +6,12 @@ import { assertRunInReach, runSessionsInReach, type Actor } from '@/app/api/_aut
 import type { HistoryMessage } from '@/lib/chat/engine-history'
 import { cancelRun, getRun } from '@/lib/engine/client'
 import { dispatchInboxTool } from '@/lib/foreman/inbox-tools'
-import { asNumber, asString, clamp, requireString } from '@/lib/mcp/args'
+import { asNumber, asString, clamp, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { DEFAULT_CONVERSATION_MESSAGES, MAX_CONVERSATION_MESSAGES } from '@/lib/mcp/conversation-tools'
 import { projectRun } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
 import { resolveRunTarget } from './chat.service'
-import { listAgentSessions, readSessionTranscript, searchConversationsAs, type SessionHistoryEntry } from './conversation.service'
+import { archiveConversation, deleteConversation, listAgentSessions, listArchivedAgentSessions, readSessionTranscript, restoreConversation, searchConversationsAs, type SessionHistoryEntry } from './conversation.service'
 import { dispatchPublishTool } from './mcp-publish.service'
 
 // `sessionId` is what send_message takes to continue it: the engine's id for a coworker, the
@@ -29,6 +29,7 @@ function conversationView(entry: SessionHistoryEntry) {
         ...(entry.automationName ? { automation: entry.automationName } : {}),
         createdAt: entry.createdAt,
         updatedAt: entry.updatedAt,
+        ...(entry.archivedAt ? { archivedAt: entry.archivedAt } : {}),
     }
 }
 
@@ -54,8 +55,31 @@ function messageView(message: HistoryMessage) {
 }
 
 async function listConversations(actor: Actor, args: Record<string, unknown>) {
-    const page = await listAgentSessions(requireString(args.agentId, 'agentId'), actor, 'all', asString(args.before))
-    return { conversations: page.entries.map(conversationView), before: page.before }
+    const agentId = requireString(args.agentId, 'agentId')
+    const before = asString(args.before)
+    const [page, archived] = await Promise.all([listAgentSessions(agentId, actor, 'all', before), args.includeArchived === true && !before ? listArchivedAgentSessions(agentId, actor) : null])
+    return { conversations: [...page.entries, ...(archived?.entries ?? [])].map(conversationView), before: page.before, ...(archived ? { archivedTotal: archived.total } : {}) }
+}
+
+const GENERAL_REFUSED = 'General, the conversation every coworker opens on, is never archived nor deleted.'
+
+async function archiveConversationTool(actor: Actor, args: Record<string, unknown>) {
+    const conversationId = requireString(args.conversationId, 'conversationId')
+    if (!(await archiveConversation(conversationId, actor))) throw new Error(GENERAL_REFUSED)
+    return { conversationId, archived: true }
+}
+
+async function restoreConversationTool(actor: Actor, args: Record<string, unknown>) {
+    const conversationId = requireString(args.conversationId, 'conversationId')
+    if (!(await restoreConversation(conversationId, actor))) throw new Error(GENERAL_REFUSED)
+    return { conversationId, archived: false }
+}
+
+async function deleteConversationTool(actor: Actor, args: Record<string, unknown>) {
+    const conversationId = requireString(args.conversationId, 'conversationId')
+    requireConfirmation(args, 'the conversation and everything said in it')
+    if (!(await deleteConversation(conversationId, actor))) throw new Error(GENERAL_REFUSED)
+    return { conversationId, deleted: true }
 }
 
 async function readConversation(actor: Actor, args: Record<string, unknown>) {
@@ -100,6 +124,12 @@ export async function dispatchConversationTool(actor: Actor, name: string, args:
             return searchConversations(actor, args)
         case 'cancel_run':
             return cancelAgentRun(actor, args)
+        case 'archive_conversation':
+            return archiveConversationTool(actor, args)
+        case 'restore_conversation':
+            return restoreConversationTool(actor, args)
+        case 'delete_conversation':
+            return deleteConversationTool(actor, args)
         case 'list_pending_cards':
         case 'answer_card':
             return dispatchInboxTool(actor, name, args, 'api')

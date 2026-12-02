@@ -15,7 +15,7 @@ describe('the tool groups of a key', () => {
     })
 
     it('gives a read only key nothing that changes, deletes, runs or messages', () => {
-        const changes = /^(create_|update_|upsert_|delete_|detach_|attach_|add_|rename_|share_|revoke_|rotate_|run_|test_|send_message|cancel_run|answer_card|write_|upload_|publish_|unpublish_|install_|submit_|withdraw_|capture_|remove_|set_|db_execute|space_db_execute)/
+        const changes = /^(create_|update_|upsert_|delete_|detach_|attach_|add_|archive_|restore_|rename_|share_|revoke_|rotate_|run_|test_|send_message|cancel_run|answer_card|write_|upload_|publish_|unpublish_|install_|submit_|withdraw_|capture_|remove_|set_|db_execute|space_db_execute)/
         expect(scopedToolDefs(READ_ONLY, ACCOUNT_TOOL_DEFS).filter(tool => changes.test(tool.name)).map(tool => tool.name)).toEqual([])
         expect(scopedToolDefs(READ_ONLY, ACCOUNT_TOOL_DEFS).map(tool => tool.name)).toEqual(expect.arrayContaining(['list_agents', 'get_agent', 'read_conversation', 'recall_memories', 'db_query', 'space_db_query', 'list_vault']))
     })

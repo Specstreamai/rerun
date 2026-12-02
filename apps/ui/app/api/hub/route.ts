@@ -5,6 +5,7 @@ import { isAiStatusHubTool, readRerunCredit } from '@/app/api/_services/ai-statu
 import { dispatchForemanHubTool } from '@/app/api/_services/foreman-hub.service'
 import { dispatchHubTool } from '@/app/api/_services/services.service'
 import { dispatchTeamHubTool, isTeamHubTool } from '@/app/api/_services/team-hub.service'
+import { dispatchThreadHubTool, isThreadHubTool } from '@/app/api/_services/thread-hub.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { brandText } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -89,9 +90,11 @@ export async function POST(req: Request): Promise<Response> {
                 ? await dispatchForemanHubTool(actor, tool, args)
                 : isTeamHubTool(tool)
                   ? await dispatchTeamHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
-                  : isAiStatusHubTool(tool)
-                    ? await readRerunCredit(engine.workspaceId)
-                    : await dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor)
+                  : isThreadHubTool(tool)
+                    ? await dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args)
+                    : isAiStatusHubTool(tool)
+                      ? await readRerunCredit(engine.workspaceId)
+                      : await dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor)
         return Response.json(out)
     } catch (err) {
         const message = err instanceof Error ? err.message : 'Hub tool failed'

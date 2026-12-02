@@ -19,6 +19,10 @@ Lists the conversations of a coworker, newest first, 200 per page.
   From the previous answer, to read the next, older page.
 </ParamField>
 
+<ParamField body="includeArchived" type="boolean">
+  Also return the archived conversations, up to 200, newest first, after the others and on the first page only. Each carries `archivedAt`, and the answer `archivedTotal`. Archived conversations are left out otherwise.
+</ParamField>
+
 ```json Response
 {
   "conversations": [
@@ -58,6 +62,34 @@ Finds conversations by their title, newest first, across every coworker the key 
 
 <ParamField body="agentId" type="string">
   Only this coworker, or `foreman` for your conversations with the Chief of Staff. With an `agentId` and no `query`, it returns that coworker's 8 latest conversations.
+</ParamField>
+
+## archive_conversation
+
+Archives a conversation: it leaves the lists of the app, its run in flight stops, and it never runs again until it is restored. A message sent to it with `send_message`, or an answer to one of its cards, is refused. Nothing said in it is lost. General is never archived. See [Archive and delete a thread](/concepts#archive-and-delete-a-thread).
+
+<ParamField body="conversationId" type="string" required>
+  From `list_conversations` or `search_conversations`. A conversation another coworker opened that nobody opened in the app has none yet.
+</ParamField>
+
+```json Response
+{ "conversationId": "…", "archived": true }
+```
+
+## restore_conversation
+
+Brings an archived conversation back into the lists, where it can be continued.
+
+<ParamField body="conversationId" type="string" required />
+
+## delete_conversation
+
+Deletes a conversation for good: its messages, the inputs and results of its tool calls and its cards. It cannot be brought back; the tokens its runs used still count in [Usage](/usage). General is never deleted, and a machine that has not updated yet refuses it.
+
+<ParamField body="conversationId" type="string" required />
+
+<ParamField body="confirm" type="boolean" required>
+  `true` once the person agreed.
 </ParamField>
 
 ## list_pending_cards
