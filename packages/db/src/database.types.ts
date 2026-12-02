@@ -3051,6 +3051,7 @@ export type Database = {
           archived_at: string | null
           automation_name: string | null
           channel: string | null
+          channel_run_id: string | null
           created_at: string
           engine_session_id: string
           first_message: string | null
@@ -3073,6 +3074,7 @@ export type Database = {
           archived_at?: string | null
           automation_name?: string | null
           channel?: string | null
+          channel_run_id?: string | null
           created_at?: string
           engine_session_id: string
           first_message?: string | null
@@ -3095,6 +3097,7 @@ export type Database = {
           archived_at?: string | null
           automation_name?: string | null
           channel?: string | null
+          channel_run_id?: string | null
           created_at?: string
           engine_session_id?: string
           first_message?: string | null

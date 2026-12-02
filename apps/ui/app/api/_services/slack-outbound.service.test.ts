@@ -19,7 +19,7 @@ beforeAll(() => {
 function workspace(channel: string | null) {
     return fakeSupabase(
         tableResolver({
-            sessions: [{ id: 'row-1', agent_id: 'agent-1', channel }],
+            sessions: [{ id: 'row-1', agent_id: 'agent-1', channel, channel_run_id: 'run-1' }],
             app_connection_agents: [{ agent_id: 'agent-1', app_slug: 'slack', connection_id: 'c1' }],
             app_connections: [{ id: 'c1', workspace_id: 7, status: 'connected', provider_member_id: 'U_LEA', provider_credentials: sealAppSecrets({ clientId: '1', clientSecret: 's', botToken: 'xoxb-lea' }) }],
         }),
@@ -81,11 +81,25 @@ describe('relayToSlack', () => {
     })
 
     it('posts a card the coworker raised, with its buttons', async () => {
+        vi.mocked(getRun).mockResolvedValue({ output: 'Here is the draft: **Hello Ada**' } as never)
         const card = done({ event: 'agent.notification', kind: 'approval', message: 'Send the email', metadata: { toolCallId: 'call-1', toolName: 'request_approval', input: { approvals: [{ action: 'Send the email' }] } } })
         await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(card))
-        const posted = calls('chat.postMessage')[0]
+        const [draft, posted] = calls('chat.postMessage')
+        expect(draft.text).toBe('Here is the draft: *Hello Ada*')
         expect(posted).toMatchObject({ channel: 'C1', thread_ts: '1765000000.000100', text: 'I need an approval: Send the email' })
         expect(JSON.stringify(posted.blocks)).toContain('Approve')
+    })
+
+    it('keeps in Rerun a run someone started there, in a conversation born in Slack', async () => {
+        vi.mocked(getRun).mockResolvedValue({ output: 'A private answer' } as never)
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done({ runId: 'run-from-rerun' })))
+        expect(slackApi).not.toHaveBeenCalled()
         expect(getRun).not.toHaveBeenCalled()
+    })
+
+    it('never calls out the whole channel in an answer', async () => {
+        vi.mocked(getRun).mockResolvedValue({ output: 'Done <!channel> and @here' } as never)
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done()))
+        expect(calls('chat.postMessage')[0].text).toBe('Done channel and here')
     })
 })

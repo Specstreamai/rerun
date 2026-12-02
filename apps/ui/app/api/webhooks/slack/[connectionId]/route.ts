@@ -1,6 +1,6 @@
 import { after } from 'next/server'
 import { handleSlackEvent, type SlackEnvelope } from '@/app/api/_services/slack-inbound.service'
-import { claimDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/inbound'
+import { claimDelivery, claimNewDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/inbound'
 import { SLACK_APP_SLUG } from '@/lib/apps/slack/config-token'
 import { verifySlackSignature } from '@/lib/apps/slack/signature'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -35,8 +35,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ connect
     if (payload.type === 'url_verification') return Response.json({ challenge: payload.challenge })
     if (payload.type !== 'event_callback' || !payload.event_id || connection.status === 'deleted') return Response.json({ ok: true })
 
-    const deliveryId = `slack:${payload.event_id}`
-    if (!(await claimDelivery(supabase, deliveryId, 'slack'))) return Response.json({ duplicate: true })
+    // Per connection: two coworkers in the same channel may receive the same event. A retry arrives
+    // while the first delivery may still be handled after its answer: it is never run twice.
+    const deliveryId = `slack:${connection.id}:${payload.event_id}`
+    const claimed = req.headers.get('x-slack-retry-num') ? await claimNewDelivery(supabase, deliveryId, 'slack') : await claimDelivery(supabase, deliveryId, 'slack')
+    if (!claimed) return Response.json({ duplicate: true })
 
     after(async () => {
         try {

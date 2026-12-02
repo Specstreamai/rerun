@@ -57,7 +57,7 @@ beforeEach(() => {
     tables = {
         app_connection_agents: [{ agent_id: 'agent-1', connection_id: 'c1' }],
         agents: [{ id: 'agent-1', workspace_id: 7, name: 'Léa', kind: 'coworker', space_id: 'box-1', engine_agent_id: 'eng-lea', disabled_at: null }],
-        workspace_apps: [{ workspace_id: 7, app_slug: 'slack', status: 'active' }],
+        workspace_apps: [{ workspace_id: 7, app_slug: 'slack', status: 'active', provider_team_id: 'T1' }],
         workspace_members: [{ workspace_id: 7, user_id: 'user-paul', organization_staff: false }],
         sessions: [],
         app_connections: [{ id: 'c1' }],
@@ -124,6 +124,32 @@ describe('handleSlackEvent', () => {
         expect(ensureSessionRow).not.toHaveBeenCalled()
     })
 
+    it('records the run it started, the only one whose end goes back to Slack', async () => {
+        tables.sessions.push({ id: 'row-new', agent_id: 'agent-1' })
+        await handleSlackEvent(database(), connection(), mention)
+        expect(tables.sessions[0]).toMatchObject({ channel: 'slack:T1:C1:1765000000.000100', channel_run_id: 'run-1' })
+    })
+
+    it('says in the thread it could not start when the engine is out of reach', async () => {
+        vi.mocked(startChat).mockRejectedValueOnce(new Error('fetch failed'))
+        await handleSlackEvent(database(), connection(), mention)
+        expect(calls('reactions.add').map(call => call.name)).toEqual(['eyes', 'x'])
+        expect(calls('chat.postMessage')[0].text).toContain('could not start')
+    })
+
+    it('never takes someone of another company for a member, whatever their email', async () => {
+        vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { team_id: 'T_OTHER', real_name: 'Paul Martin', profile: { email: 'paul@acme.test' } } } : {}) as never)
+        await handleSlackEvent(database(), connection(), mention)
+        const params = vi.mocked(startChat).mock.calls[0][2]
+        expect(params.author).toBeUndefined()
+        expect(params.message).toContain('someone outside the company')
+    })
+
+    it('keeps a coworker paused for its slot paused when its app is uninstalled', async () => {
+        await handleSlackEvent(database(), connection({ status: 'paused', pause_reason: 'slots' }), { team_id: 'T1', event_id: 'Ev4', event: { type: 'app_uninstalled' } })
+        expect(markNeedsReconnect).not.toHaveBeenCalled()
+    })
+
     it('signs the coworker out when Slack uninstalls its app', async () => {
         await handleSlackEvent(database(), connection(), { team_id: 'T1', event_id: 'Ev2', event: { type: 'app_uninstalled' } })
         expect(markNeedsReconnect).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: 'c1' }), 'slack', 'uninstalled')
@@ -131,10 +157,14 @@ describe('handleSlackEvent', () => {
 
     it('draws its Home tab for whoever opens it', async () => {
         tables.agents[0].description = 'Sales assistant.'
+        tables.sessions.push({ agent_id: 'agent-1', title: 'My brief', updated_at: '2026-12-02T08:00:00Z', channel: 'slack:T1:D_PAUL:1765000000.000100' }, { agent_id: 'agent-1', title: 'Someone else asked', updated_at: '2026-12-02T08:00:00Z', channel: 'slack:T1:D_KARIM:1765000000.000100' })
+        vi.mocked(slackApi).mockImplementation(async method => (method === 'conversations.open' ? { channel: { id: 'D_PAUL' } } : {}) as never)
         await handleSlackEvent(database(), connection(), { team_id: 'T1', event_id: 'Ev3', event: { type: 'app_home_opened', user: 'U_PAUL', tab: 'home' } })
         const published = calls('views.publish')[0]
         expect(published.user_id).toBe('U_PAUL')
         expect(JSON.stringify(published.view)).toContain('Sales assistant.')
+        expect(JSON.stringify(published.view)).toContain('My brief')
+        expect(JSON.stringify(published.view)).not.toContain('Someone else asked')
         expect(startChat).not.toHaveBeenCalled()
     })
 
@@ -160,6 +190,7 @@ describe('handleSlackInteraction', () => {
         withSession()
         await handleSlackInteraction(database(), clicking(), click('approval', 'approve'))
         expect(memberActor).toHaveBeenCalledWith(7, 'user-paul')
+        expect(tables.sessions[0].channel_run_id).toBe('run-2')
         expect(replyAs).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-paul' }), { id: 'user-paul', name: 'Paul Martin', timezone: 'Europe/Paris' }, 'row-1', { action: 'approve', toolCallId: 'call-1' })
         const update = calls('chat.update')[0]
         expect(update).toMatchObject({ channel: 'C1', ts: '1765000500.000100' })
@@ -171,6 +202,14 @@ describe('handleSlackInteraction', () => {
         vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { real_name: 'Karim', profile: { email: 'karim@client.test' } } } : {}) as never)
         await handleSlackInteraction(database(), clicking(), click('question', 'answer', 'Hot leads'))
         expect(replyAs).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-admin' }), expect.objectContaining({ id: 'user-admin', name: 'Karim (Slack)' }), 'row-1', { action: 'reply', toolCallId: 'call-1', text: 'Hot leads' })
+    })
+
+    it('lets nobody of another company approve', async () => {
+        withSession()
+        vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { team_id: 'T_OTHER', real_name: 'Eve' } } : {}) as never)
+        await handleSlackInteraction(database(), clicking(), click('approval', 'approve'))
+        expect(replyAs).not.toHaveBeenCalled()
+        expect(calls('chat.postEphemeral')[0].text).toContain('Only people of this Slack')
     })
 
     it('keeps a spend to the members of the workspace', async () => {

@@ -4,8 +4,8 @@ import { fetchRawFile } from '@/lib/engine/client'
 import { AppToolRefusal, type AppScope, type AppTool, type AppToolContext } from '../tools'
 import { SlackApiError, slackApi } from './client'
 import { openAppSecrets } from './connections'
-import { RERUN_METADATA_TYPE } from './events'
-import { markdownToMrkdwn } from './mrkdwn'
+import { MAX_COWORKER_HOPS, RERUN_METADATA_TYPE } from './events'
+import { markdownToMrkdwn, stripBroadcasts } from './mrkdwn'
 import type { QuotaAction } from './quotas'
 
 // What a coworker does in Slack besides answering the thread it was asked in, which the hub posts on
@@ -42,11 +42,6 @@ function refusalOf(err: unknown): never {
         if (err.code === 'ratelimited') throw new AppToolRefusal(`Slack asked you to slow down. Wait ${err.retryAfter ?? 30} seconds before the next Slack call.`)
     }
     throw err
-}
-
-// Nobody asked the coworker to call out a whole channel: the broadcast mentions go out as plain words.
-function withoutBroadcasts(markdown: string): string {
-    return markdown.replace(/<!(channel|here|everyone)(\|[^>]*)?>/g, '@$1').replace(/(^|\s)@(channel|here|everyone)\b/g, '$1$2')
 }
 
 async function channelId(botToken: string, value: unknown): Promise<string> {
@@ -99,9 +94,11 @@ async function post(context: AppToolContext, params: Record<string, unknown>, ch
         const posted = await slackApi<{ ts: string; channel: string }>('chat.postMessage', botToken, {
             channel: target,
             thread_ts: params.thread_ts,
-            text: markdownToMrkdwn(withoutBroadcasts(String(params.text))),
+            text: markdownToMrkdwn(stripBroadcasts(String(params.text))),
             unfurl_links: false,
-            metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops: 1 } },
+            // A tool post may wake another coworker once, never start an exchange: the hop count it
+            // carries leaves that coworker's answer at the limit.
+            metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops: MAX_COWORKER_HOPS - 1 } },
         })
         const link = await slackApi<{ permalink: string }>('chat.getPermalink', botToken, { channel: posted.channel, message_ts: posted.ts }).catch(() => null)
         return { sent: true, channel: posted.channel, ts: posted.ts, ...(link ? { link: link.permalink } : {}) }
@@ -254,7 +251,7 @@ export const SLACK_TOOLS: SlackTool[] = [
                     files: [{ id: slot.file_id, title: name }],
                     channel_id: target,
                     thread_ts: params.thread_ts,
-                    initial_comment: params.comment ? markdownToMrkdwn(withoutBroadcasts(String(params.comment))) : undefined,
+                    initial_comment: params.comment ? markdownToMrkdwn(stripBroadcasts(String(params.comment))) : undefined,
                 })
                 return { sent: true, file: name, channel: target }
             } catch (err) {

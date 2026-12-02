@@ -59,7 +59,7 @@ export async function postInThread(botToken: string, channel: string, threadTs: 
     await slackApi('chat.postMessage', botToken, { channel, thread_ts: threadTs, text, metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops } } })
 }
 
-type SlackUser = { real_name?: string; name?: string; is_bot?: boolean; is_restricted?: boolean; is_ultra_restricted?: boolean; is_stranger?: boolean; tz?: string; profile?: { email?: string; display_name?: string; real_name?: string } }
+type SlackUser = { team_id?: string; real_name?: string; name?: string; is_bot?: boolean; is_restricted?: boolean; is_ultra_restricted?: boolean; is_stranger?: boolean; tz?: string; profile?: { email?: string; display_name?: string; real_name?: string } }
 
 async function slackUser(botToken: string, userId: string): Promise<SlackUser | null> {
     return slackApi<{ user: SlackUser }>('users.info', botToken, { user: userId }).then(
@@ -95,17 +95,22 @@ async function memberIdsByEmail(supabase: Client, workspaceId: number): Promise<
 
 type Sender = SlackSender & { memberId: string | null; timezone: string | null }
 
-async function senderOf(supabase: Client, workspaceId: number, botToken: string, event: SlackMessageEvent): Promise<Sender> {
+// Someone of another company in a shared channel (Slack Connect) belongs to another team; a guest
+// is restricted in the customer's own. Only a full member of the customer's Slack is matched to a
+// member of the workspace by email: another company's Slack could hand out any email it likes.
+async function senderOf(supabase: Client, workspaceId: number, botToken: string, event: SlackMessageEvent, teamId: string): Promise<Sender> {
     if (!event.user) return { name: event.bot_profile?.name ?? 'A Rerun coworker', email: null, member: false, guest: false, external: false, bot: true, memberId: null, timezone: null }
     const user = await slackUser(botToken, event.user)
     const email = user?.profile?.email?.toLowerCase() ?? null
-    const memberId = email ? ((await memberIdsByEmail(supabase, workspaceId)).get(email) ?? null) : null
+    const external = !!user?.is_stranger || (!!user?.team_id && user.team_id !== teamId)
+    const guest = !!(user?.is_restricted || user?.is_ultra_restricted)
+    const memberId = email && !external && !guest ? ((await memberIdsByEmail(supabase, workspaceId)).get(email) ?? null) : null
     return {
         name: user?.profile?.real_name || user?.real_name || user?.profile?.display_name || user?.name || 'Someone in Slack',
         email,
         member: !!memberId,
-        guest: !!(user?.is_restricted || user?.is_ultra_restricted),
-        external: !!user?.is_stranger,
+        guest,
+        external,
         bot: !!user?.is_bot,
         memberId,
         timezone: user?.tz ?? null,
@@ -159,7 +164,8 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
 
     if (event.type === 'app_uninstalled' || event.type === 'tokens_revoked') {
         // A removal of ours deletes the row first: its own uninstall event is no news.
-        if (connection.status === 'connected' || connection.status === 'paused') await markNeedsReconnect(supabase, { ...connection, label: null }, 'slack', 'uninstalled')
+        // A coworker paused for its slot stays paused: allowed again, it would come back unpaid.
+        if (connection.status === 'connected') await markNeedsReconnect(supabase, { ...connection, label: null }, 'slack', 'uninstalled')
         return
     }
 
@@ -197,28 +203,37 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     }
 
     await react(botToken, event.channel, event.ts, 'eyes')
-    const sender = await senderOf(supabase, connection.workspace_id, botToken, event)
+    const sender = await senderOf(supabase, connection.workspace_id, botToken, event, teamId)
     const text = readableSlackText(event.text ?? '', { botUserId: connection.provider_member_id, coworkerName: agent.name })
     const channelLabel = decision.reason === 'dm' ? 'a direct message' : `the channel ${event.channel}`
     const message = frameSlackMessage({ text, sender, channelLabel, at: new Date((envelope.event_time ?? now.getTime() / 1000) * 1000), reason: decision.reason, files: event.files ?? [] })
     const author: MessageAuthor | undefined = sender.memberId ? { id: sender.memberId, name: sender.name.slice(0, 80), ...(sender.timezone ? { timezone: sender.timezone } : {}) } : undefined
 
     const conversation = await conversationOf(supabase, agent.id, teamId, event, decision.reason, now)
-    const conn = await getWorkspaceConnection(connection.workspace_id)
-    const res = await startChat(conn, agent.engine_agent_id, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, callableAgentIds: await callableFromSlack(supabase, connection.workspace_id, agent.space_id) }, QUEUED_RETRY_DELAYS_MS)
-    await res.body?.cancel().catch(() => {})
+    let res: Response
+    try {
+        const conn = await getWorkspaceConnection(connection.workspace_id)
+        res = await startChat(conn, agent.engine_agent_id, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, callableAgentIds: await callableFromSlack(supabase, connection.workspace_id, agent.space_id) }, QUEUED_RETRY_DELAYS_MS)
+        await res.body?.cancel().catch(() => {})
+        if (!res.ok && res.status !== 409) throw new Error(`The engine refused the Slack message: ${res.status}`)
+    } catch (err) {
+        // Slack does not deliver an event again once it was answered: the person hears it failed.
+        console.error('[apps:slack] could not start the coworker', err)
+        await react(botToken, event.channel, event.ts, 'x')
+        await postInThread(botToken, event.channel, replyThread, 'I could not start on this one. Try again in a minute.', decision.hops + 1).catch(() => {})
+        return
+    }
 
     if (res.status === 409) {
         await react(botToken, event.channel, event.ts, 'hourglass_flowing_sand')
         await postInThread(botToken, event.channel, replyThread, 'I am still working on the previous message here. Send this again once I have answered it.', decision.hops + 1).catch(() => {})
         return
     }
-    if (!res.ok) throw new Error(`The engine refused the Slack message: ${res.status}`)
 
     const engineSessionId = res.headers.get('x-session-id') ?? conversation.engineSessionId
     const rowId = conversation.rowId ?? (engineSessionId ? await ensureSessionRow(agent.id, engineSessionId, conversationTitle(text), { source: 'api', status: 'working' }) : null)
-    if (rowId && !conversation.rowId) {
-        const { error } = await supabase.from('sessions').update<SessionUpdate>({ channel: conversation.key }).eq('id', rowId)
+    if (rowId) {
+        const { error } = await supabase.from('sessions').update<SessionUpdate>({ channel: conversation.key, channel_run_id: res.headers.get('x-run-id') }).eq('id', rowId)
         if (error) console.error('[apps:slack] could not tie the conversation to its thread', error)
     }
     if (rowId && sender.memberId) await recordSessionParticipant(rowId, sender.memberId)
@@ -259,7 +274,12 @@ export async function handleSlackInteraction(supabase: Client, connection: Slack
     const { data: session } = binding ? await selectMaybeSingle(supabase, 'sessions', ['id', 'channel'] as const, { id: action.conversationId, agent_id: binding.agent_id }) : { data: null }
     if (!session?.channel?.includes(`:${channel}:`)) return
 
-    const sender = await senderOf(supabase, connection.workspace_id, botToken, { type: 'message', user: clicker })
+    const { data: app } = await selectMaybeSingle(supabase, 'workspace_apps', ['provider_team_id'] as const, { workspace_id: connection.workspace_id, app_slug: 'slack' })
+    const sender = await senderOf(supabase, connection.workspace_id, botToken, { type: 'message', user: clicker }, app?.provider_team_id ?? '')
+    if (sender.external && action.kind !== 'question') {
+        await ephemeral(botToken, channel, clicker, 'Only people of this Slack can approve here. Ask one of them, or answer in Rerun.')
+        return
+    }
     if (action.kind === 'spend' && !sender.memberId) {
         await ephemeral(botToken, channel, clicker, 'Only a member of the Rerun workspace can approve a spend. Ask one of them, or answer in Rerun.')
         return
@@ -274,7 +294,8 @@ export async function handleSlackInteraction(supabase: Client, connection: Slack
     const reply = action.decision === 'answer' ? { action: 'reply' as const, toolCallId: action.toolCallId, text: action.answer ?? '' } : { action: action.decision, toolCallId: action.toolCallId }
 
     try {
-        await replyAs(actor, author, session.id, reply)
+        const { runId } = await replyAs(actor, author, session.id, reply)
+        await supabase.from('sessions').update<SessionUpdate>({ channel_run_id: runId }).eq('id', session.id)
     } catch (err) {
         if (err instanceof ApiError && err.status === 409) {
             await slackApi('chat.update', botToken, { channel, ts, text: 'Already answered', blocks: answeredCard(payload.message ?? {}, action, 'someone else, already') }).catch(() => {})
@@ -296,7 +317,11 @@ async function publishSlackHome(supabase: Client, connection: SlackConnection, v
     if (!binding) return
     const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['id', 'name', 'description'] as const, { id: binding.agent_id })
     if (!agent) return
-    const { data: recent } = await selectMany(supabase, 'sessions', ['title', 'updated_at'] as const, { agent_id: agent.id, channel: { ilike: 'slack:%' } }, { column: 'updated_at', ascending: false }, 5)
+    // Only the viewer's own DM conversations: a title says what someone asked, and the Home tab is
+    // open to everyone in the Slack.
+    const { data: app } = await selectMaybeSingle(supabase, 'workspace_apps', ['provider_team_id'] as const, { workspace_id: connection.workspace_id, app_slug: 'slack' })
+    const dm = await slackApi<{ channel: { id: string } }>('conversations.open', botToken, { users: viewer }).catch(() => null)
+    const { data: recent } = app?.provider_team_id && dm ? await selectMany(supabase, 'sessions', ['title', 'updated_at'] as const, { agent_id: agent.id, channel: { ilike: `${dmKeyPrefix(app.provider_team_id, dm.channel.id)}%` } }, { column: 'updated_at', ascending: false }, 5) : { data: [] }
     const brand = await workspaceBrand(connection.workspace_id)
     const coworkerUrl = `${brandAppUrl(brand).replace(/\/$/, '')}/?${new URLSearchParams({ agent: agent.id })}`
     const view = homeView({ name: agent.name, role: agent.description, botUserId: connection.provider_member_id, brandName: brand.name, recent: (recent ?? []).map(row => ({ title: row.title, updatedAt: row.updated_at })), coworkerUrl })

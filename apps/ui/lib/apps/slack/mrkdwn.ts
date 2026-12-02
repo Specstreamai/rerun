@@ -8,6 +8,11 @@ export const SLACK_CHUNK_MAX = 3500
 
 const FENCE = /^```/
 
+// Nobody asked the coworker to call out a whole channel: the broadcast mentions go out as plain words.
+export function stripBroadcasts(markdown: string): string {
+    return markdown.replace(/<!(channel|here|everyone)(\|[^>]*)?>/g, '@$1').replace(/(^|\s)@(channel|here|everyone)\b/g, '$1$2')
+}
+
 function escapeText(text: string): string {
     return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
@@ -16,7 +21,7 @@ function escapeText(text: string): string {
 function convertProse(line: string): string {
     const codeSpans: string[] = []
     let out = line.replace(/`[^`]+`/g, span => {
-        codeSpans.push(span)
+        codeSpans.push(escapeText(span))
         return `\u0000${codeSpans.length - 1}\u0000`
     })
     const links: string[] = []

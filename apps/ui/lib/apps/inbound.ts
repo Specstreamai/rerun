@@ -43,6 +43,13 @@ export async function claimDelivery(supabase: Client, eventId: string, slug: App
     return !data?.processed_at
 }
 
+// Only a delivery never seen before: for a provider that redelivers while the first one may still be
+// running.
+export async function claimNewDelivery(supabase: Client, eventId: string, slug: AppSlug): Promise<boolean> {
+    const { error } = await supabase.from('app_webhook_events').insert<WebhookEventInsert>({ event_id: eventId, app_slug: slug })
+    return !error
+}
+
 export async function markDeliveryProcessed(supabase: Client, eventId: string): Promise<void> {
     await supabase.from('app_webhook_events').update<WebhookEventUpdate>({ processed_at: new Date().toISOString() }).eq('event_id', eventId)
 }

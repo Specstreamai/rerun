@@ -56,7 +56,9 @@ async function setConnectionStatus(supabase: Client, ids: string[], update: Conn
 async function freeze(supabase: Client, workspaceId: number, slug: AppSlug): Promise<void> {
     const keeps = appDefinition(slug).keepsAccountWhileFrozen
     const live = await liveConnections(supabase, workspaceId, slug)
-    const connections = keeps ? live : live.filter(connection => connection.provider_account_id)
+    // A coworker's Slack app waiting to be allowed, or allowed again, is left as it is: only one that
+    // works is paused, and only those come back with the workspace.
+    const connections = keeps ? live.filter(connection => connection.status === 'connected') : live.filter(connection => connection.provider_account_id)
     if (!keeps) await deleteProviderAccounts(slug, connections)
     await setConnectionStatus(
         supabase,
