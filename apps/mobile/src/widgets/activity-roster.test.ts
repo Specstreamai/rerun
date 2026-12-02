@@ -15,6 +15,15 @@ jest.mock('expo-file-system', () => ({
             return mockOnDisk.has(this.mockUri)
         }
     },
+    Directory: class {
+        mockPath: string
+        constructor(mockPath: string) {
+            this.mockPath = mockPath
+        }
+        list() {
+            return [...mockOnDisk].filter(uri => uri.startsWith(`${this.mockPath}/`)).map(uri => ({ name: uri.slice(this.mockPath.length + 1) }))
+        }
+    },
 }))
 
 const t = translatorFor('mobileHome')
@@ -40,9 +49,9 @@ describe('finaleOf', () => {
         const finale = finaleOf(crew(), roster, t)
         expect(finale.headline).toBe('All done')
         expect(finale.members.map(entry => [entry.name, entry.state, entry.badge, entry.face, entry.since])).toEqual([
-            ['closer', 'done', 'Done', 'file:///group/widgets/buddy-closer-done-64.png', null],
-            ['scout', 'done', 'Done', 'file:///group/widgets/buddy-scout-done-64.png', null],
-            ['writer', 'done', 'Done', 'file:///group/widgets/buddy-writer-done-64.png', null],
+            ['closer', 'done', 'Done', 'file:///group/widgets/buddy-closer-done-0-64.png', null],
+            ['scout', 'done', 'Done', 'file:///group/widgets/buddy-scout-done-0-64.png', null],
+            ['writer', 'done', 'Done', 'file:///group/widgets/buddy-writer-done-0-64.png', null],
         ])
         expect(finale.members.every(entry => entry.name && entry.url)).toBe(true)
     })
@@ -59,7 +68,7 @@ describe('finaleOf', () => {
 
     it('drops what a lone coworker was doing once it finished, and finds its resting face without the last one', () => {
         const [lone] = finaleOf(crew(), [{ ...member('scout', 'working'), face: '' }], t).members
-        expect([lone.state, lone.line, lone.face]).toEqual(['done', '', 'file:///group/widgets/buddy-scout-done-64.png'])
+        expect([lone.state, lone.line, lone.face]).toEqual(['done', '', 'file:///group/widgets/buddy-scout-done-0-64.png'])
     })
 
     it('keeps the line of whoever stopped', () => {
@@ -77,10 +86,28 @@ describe('finaleOf', () => {
 })
 
 describe('withDrawnFaces', () => {
+    beforeEach(() => mockOnDisk.clear())
+
     it('leaves out a face or a logo not on disk yet', () => {
         mockOnDisk.add('file:///group/widgets/buddy-scout-done-64.png')
         const props = withDrawnFaces({ ...crew(member('scout', 'done'), member('closer', 'done')), logo: 'file:///group/widgets/rerun-logo-48.png' })
         expect(props.logo).toBe('')
         expect(props.members.map(entry => entry.face)).toEqual(['file:///group/widgets/buddy-scout-done-64.png', ''])
+    })
+
+    it('keeps the face of the look a coworker wore before, until the one it wears now is drawn', () => {
+        const wears = (mark: string) => ({ ...member('scout', 'working'), face: `file:///group/widgets/buddy-scout-working-${mark}-64.png` })
+        mockOnDisk.add('file:///group/widgets/buddy-scout-working-64.png')
+        mockOnDisk.add('file:///group/widgets/buddy-scout-done-former-64.png')
+        expect(withDrawnFaces(crew(wears('now'))).members[0].face).toBe('file:///group/widgets/buddy-scout-working-64.png')
+
+        mockOnDisk.add('file:///group/widgets/buddy-scout-working-now-64.png')
+        expect(withDrawnFaces(crew(wears('now'))).members[0].face).toBe('file:///group/widgets/buddy-scout-working-now-64.png')
+    })
+
+    it('finds the resting face the Live Activity closes on, whatever look it was drawn in', () => {
+        mockOnDisk.add('file:///group/widgets/buddy-scout-done-1x2y3z-64.png')
+        const finale = withDrawnFaces(finaleOf(crew(), [member('scout', 'working')], t))
+        expect(finale.members[0].face).toBe('file:///group/widgets/buddy-scout-done-1x2y3z-64.png')
     })
 })

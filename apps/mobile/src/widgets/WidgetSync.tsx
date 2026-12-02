@@ -5,11 +5,12 @@ import type Svg from 'react-native-svg'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import type { HomeCoworker } from '@/components/home/board'
+import { useAnsweredStickerIcons } from '@/data/sticker-icons'
 import { translatorFor } from '@/i18n/translator'
 
 import CrewWidget from './CrewWidget'
 import { facesDirectory, withDrawnFaces } from './activity-roster'
-import { crewWidgetPropsOf, FACE_SIZE, faceFileName, isStaleFace, LOGO_FILE_NAME, type CrewWidgetMember, type CrewWidgetProps, type CrewWidgetState } from './crew-props'
+import { crewWidgetPropsOf, FACE_SIZE, faceFileName, faceFilePrefix, isStaleFace, LOGO_FILE_NAME, type CrewWidgetMember, type CrewWidgetProps, type CrewWidgetState } from './crew-props'
 import { syncCrewActivity } from './live-activity'
 
 // The buddy grows into place when it mounts: drawn before then, the picture would catch it halfway.
@@ -24,17 +25,32 @@ type Face = { id: string; state: CrewWidgetState; file: File }
 // A coworker that finished rests: the closing state of the Live Activity draws it idle.
 const MOOD_OF = { waiting: 'waiting', error: 'error', working: 'working', done: 'idle' } as const
 
-// The faces still to draw, for the states `statesOf` picks for each coworker. A face that could not be saved is
-// not drawn again until the next launch: the widget goes without it.
-function missingFaces(props: CrewWidgetProps, tried: ReadonlySet<string>, statesOf: (member: CrewWidgetMember) => CrewWidgetState[]): Face[] {
+// The faces still to draw, for the states `statesOf` picks for each coworker: the ones with no picture of the
+// look it wears. A face that could not be saved is not drawn again until the next launch: the widget goes
+// without it. `drawable` holds back a coworker whose sticker's icon the hub has not answered yet.
+function missingFaces(props: CrewWidgetProps, coworkers: ReadonlyMap<string, HomeCoworker>, tried: ReadonlySet<string>, drawable: (coworker: HomeCoworker | undefined) => boolean, statesOf: (member: CrewWidgetMember) => CrewWidgetState[]): Face[] {
     if (!facesDirectory) return []
     const directory = facesDirectory
-    return props.members.flatMap(member =>
-        statesOf(member).flatMap(state => {
-            const file = new File(directory, faceFileName(member.id, state))
+    return props.members.flatMap(member => {
+        const coworker = coworkers.get(member.id)
+        if (!drawable(coworker)) return []
+        return statesOf(member).flatMap(state => {
+            const file = new File(directory, faceFileName(member.id, state, coworker?.look))
             return file.exists || tried.has(file.uri) ? [] : [{ id: member.id, state, file }]
         })
-    )
+    })
+}
+
+// The faces of the looks this coworker wore before, in this state: the one just saved replaces them.
+function deleteFormerFaces({ id, state, file }: Face) {
+    if (!facesDirectory) return
+    try {
+        for (const entry of new Directory(facesDirectory).list()) {
+            if (entry instanceof File && entry.name !== file.name && entry.name.startsWith(faceFilePrefix(id, state))) entry.delete()
+        }
+    } catch (error) {
+        console.warn('[widgets] former faces were not deleted', error)
+    }
 }
 
 const WIDGET_LOGO = require('../../assets/images/widget-logo.png') as number
@@ -61,7 +77,11 @@ function FacePicture({ face, onDone }: { face: Face; onDone: (uri: string) => vo
             if (!drawing) return onDone(face.file.uri)
             drawing.toDataURL(
                 base64 => {
-                    face.file.write(base64, { encoding: 'base64' }).catch(error => console.warn('[widgets] a face was not saved', error)).finally(() => onDone(face.file.uri))
+                    face.file
+                        .write(base64, { encoding: 'base64' })
+                        .then(() => deleteFormerFaces(face))
+                        .catch(error => console.warn('[widgets] a face was not saved', error))
+                        .finally(() => onDone(face.file.uri))
                 },
                 { width: FACE_EXPORT_SIZE, height: FACE_EXPORT_SIZE }
             )
@@ -89,8 +109,17 @@ export function WidgetSync({ coworkers }: { coworkers: HomeCoworker[] }) {
     const [tried, setTried] = useState<ReadonlySet<string>>(() => new Set())
     // The faces of each coworker's state first, sent as soon as they are drawn; then the resting face the Live
     // Activity closes on, drawn ahead because it can end from a push in the background, where nothing draws.
-    const current = useMemo(() => missingFaces(props, tried, member => [member.state]), [props, tried])
-    const closing = useMemo(() => missingFaces(props, tried, member => (member.state === 'done' ? [] : ['done'])), [props, tried])
+    const byId = useMemo(() => new Map(coworkers.map(coworker => [coworker.id, coworker])), [coworkers])
+    const answeredIcons = useAnsweredStickerIcons()
+    const drawable = useCallback(
+        (coworker: HomeCoworker | undefined) => {
+            const sticker = coworker?.look?.sticker
+            return sticker?.kind !== 'icon' || answeredIcons.has(sticker.icon)
+        },
+        [answeredIcons]
+    )
+    const current = useMemo(() => missingFaces(props, byId, tried, drawable, member => [member.state]), [props, byId, tried, drawable])
+    const closing = useMemo(() => missingFaces(props, byId, tried, drawable, member => (member.state === 'done' ? [] : ['done'])), [props, byId, tried, drawable])
     const next = current[0] ?? closing[0] ?? null
     const facesReady = current.length === 0
     const pushed = useRef('')

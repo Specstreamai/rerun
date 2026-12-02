@@ -1,10 +1,10 @@
 import { CREW_MEMBERS_MAX } from '@rerun/contracts'
-import { File } from 'expo-file-system'
+import { Directory, File } from 'expo-file-system'
 import { widgetsDirectory } from 'expo-widgets'
 
 import type { HomeTranslator } from '@/components/home/board'
 
-import { facePathOf, finishedHeadlineOf, type CrewWidgetMember, type CrewWidgetProps } from './crew-props'
+import { faceFilePrefix, facePathOf, finishedHeadlineOf, type CrewWidgetMember, type CrewWidgetProps } from './crew-props'
 
 export const facesDirectory = widgetsDirectory?.replace(/\/$/, '') ?? null
 
@@ -23,7 +23,8 @@ export function rosterOf(seen: readonly CrewWidgetMember[], members: readonly Cr
 const FINALE_ORDER: Record<CrewWidgetMember['state'], number> = { error: 0, done: 1, waiting: 2, working: 2 }
 
 // The closing state of the Live Activity: the crew it showed, each one done or stopped, whoever stopped first.
-// A finished coworker drops the line of what it was doing: the lone row would still say "Working".
+// A finished coworker drops the line of what it was doing: the lone row would still say "Working". The roster
+// keeps no look: `withDrawnFaces` finds the resting face drawn in the one each coworker wears.
 export function finaleOf(props: CrewWidgetProps, roster: readonly CrewWidgetMember[], t: HomeTranslator): CrewWidgetProps {
     const stopped = new Map(props.members.filter(member => member.state === 'error').map(member => [member.id, member]))
     const members = rosterOf(roster, props.members)
@@ -35,9 +36,26 @@ export function finaleOf(props: CrewWidgetProps, roster: readonly CrewWidgetMemb
 
 const onDisk = (uri: string) => (uri && new File(uri).exists ? uri : '')
 
-// A face or a logo not on disk yet is left out rather than shown blank: nothing draws a buddy away from the Home.
+function drawnFaceNames(): string[] {
+    if (!facesDirectory) return []
+    try {
+        return new Directory(facesDirectory).list().map(entry => entry.name)
+    } catch {
+        return []
+    }
+}
+
+// A face or a logo not on disk yet is left out rather than shown blank: nothing draws a buddy away from the
+// Home. A coworker whose look changed since the app last drew it keeps the face of its former look until then.
 export function withDrawnFaces(props: CrewWidgetProps): CrewWidgetProps {
-    return { ...props, logo: onDisk(props.logo), members: props.members.map(member => ({ ...member, face: onDisk(member.face) })) }
+    let names: string[] | null = null
+    const faceOf = ({ id, state, face }: CrewWidgetMember) => {
+        if (!face || onDisk(face)) return face
+        names ??= drawnFaceNames()
+        const former = names.find(name => name.startsWith(faceFilePrefix(id, state)))
+        return former ? `${facesDirectory}/${former}` : ''
+    }
+    return { ...props, logo: onDisk(props.logo), members: props.members.map(member => ({ ...member, face: faceOf(member) })) }
 }
 
 export async function readRoster(): Promise<CrewWidgetMember[]> {

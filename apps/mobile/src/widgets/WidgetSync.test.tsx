@@ -25,6 +25,8 @@ jest.mock('@/components/buddy/AgentBuddy', () => ({
     },
 }))
 jest.mock('expo-widgets', () => ({ widgetsDirectory: 'file:///group/widgets/' }))
+let mockAnsweredIcons: ReadonlyMap<string, string | null> = new Map()
+jest.mock('@/data/sticker-icons', () => ({ useAnsweredStickerIcons: () => mockAnsweredIcons }))
 jest.mock('./CrewWidget', () => ({ __esModule: true, default: { updateSnapshot: jest.fn() } }))
 jest.mock('./live-activity', () => ({ syncCrewActivity: jest.fn(async () => {}) }))
 const mockDeleted: string[] = []
@@ -33,12 +35,16 @@ jest.mock('expo-file-system', () => {
     class File {
         uri: string
         name: string
-        exists = false
         constructor(directory: string, name: string) {
             this.uri = `${directory}/${name}`
             this.name = name
         }
-        write = jest.fn(async () => {})
+        get exists() {
+            return mockOnDisk.includes(this.name)
+        }
+        write = jest.fn(async () => {
+            mockOnDisk.push(this.name)
+        })
         copy = jest.fn(async () => {})
         delete() {
             mockDeleted.push(this.name)
@@ -59,7 +65,12 @@ jest.mock('expo-file-system', () => {
 const closer: HomeCoworker = { id: 'closer', name: 'Closer', handle: null, description: null, status: 'waiting_human', paused: false, spaceId: 'box', latest: { id: 'conv-closer', title: 'Approve 12 emails', updatedAt: '2026-11-19T11:59:00Z' } as HomeCoworker['latest'], pending: 0, generalSessionId: null }
 
 describe('WidgetSync', () => {
-    beforeEach(() => jest.useFakeTimers())
+    beforeEach(() => {
+        jest.useFakeTimers()
+        mockOnDisk.length = 0
+        mockDeleted.length = 0
+        mockAnsweredIcons = new Map()
+    })
     afterEach(() => jest.useRealTimers())
 
     it('saves each face whole, small enough for WidgetKit to show', async () => {
@@ -94,5 +105,43 @@ describe('WidgetSync', () => {
         mockOnDisk.push('buddy-closer-waiting.png', 'buddy-closer-waiting-1.png', faceFileName('closer', 'waiting'), 'timeline.json')
         await render(<WidgetSync coworkers={[closer]} />)
         expect(mockDeleted).toEqual(['buddy-closer-waiting.png', 'buddy-closer-waiting-1.png'])
+    })
+
+    it('draws a coworker again in the look it now wears, and deletes the face of the former one', async () => {
+        const look = { eyes: 'heart', mouth: 'cat', color: '#00b862', sticker: { kind: 'emoji', emoji: '🦊' } } as const
+        mockOnDisk.push(faceFileName('closer', 'waiting'), faceFileName('closer', 'done'))
+        mockToDataURL.mockClear()
+        const view = await render(<WidgetSync coworkers={[closer]} />)
+        await act(async () => {
+            jest.advanceTimersByTime(1000)
+        })
+        expect(mockToDataURL).not.toHaveBeenCalled()
+
+        await view.rerender(<WidgetSync coworkers={[{ ...closer, look }]} />)
+        await act(async () => {
+            jest.advanceTimersByTime(1000)
+        })
+        await act(async () => {
+            jest.advanceTimersByTime(1000)
+        })
+        expect(mockOnDisk).toEqual(expect.arrayContaining([faceFileName('closer', 'waiting', look), faceFileName('closer', 'done', look)]))
+        expect(mockDeleted).toEqual([faceFileName('closer', 'waiting'), faceFileName('closer', 'done')])
+    })
+
+    it('waits for the icon of a sticker before it draws the face that wears it', async () => {
+        const wearing: HomeCoworker = { ...closer, look: { eyes: 'heart', mouth: 'cat', color: '#00b862', sticker: { kind: 'icon', icon: 'Rocket' } } }
+        mockToDataURL.mockClear()
+        const view = await render(<WidgetSync coworkers={[wearing]} />)
+        await act(async () => {
+            jest.advanceTimersByTime(1000)
+        })
+        expect(mockToDataURL).not.toHaveBeenCalled()
+
+        mockAnsweredIcons = new Map([['Rocket', '<svg/>']])
+        await view.rerender(<WidgetSync coworkers={[wearing]} />)
+        await act(async () => {
+            jest.advanceTimersByTime(1000)
+        })
+        expect(mockToDataURL).toHaveBeenCalledTimes(1)
     })
 })

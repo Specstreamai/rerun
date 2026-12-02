@@ -33,11 +33,17 @@ function ask(names: readonly string[], caller: Caller) {
     }
 }
 
-// The icons the hub answered, a new map each time one more arrives. A name still without an answer
-// is asked again when the app comes back to the foreground, when the token changes and when
-// `hubAnswers` does: the hub answers again after a read that failed.
-export function useStickerIcons(names: readonly string[], caller: Caller | null, hubAnswers: boolean): ReadonlyMap<string, string | null> {
+// The icons the hub answered this launch, a new map each time one more arrives.
+export function useAnsweredStickerIcons(): ReadonlyMap<string, string | null> {
     const count = useSyncExternalStore(subscribe, () => answered.size)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `answered` is filled in place: its size says it grew
+    return useMemo(() => new Map(answered), [count])
+}
+
+// Asks the hub for the icons named. A name still without an answer is asked again when the app comes
+// back to the foreground, when the token changes and when `hubAnswers` does: the hub answers again
+// after a read that failed.
+export function useStickerIcons(names: readonly string[], caller: Caller | null, hubAnswers: boolean): ReadonlyMap<string, string | null> {
     const wanted = names.join(' ')
     const accessToken = caller?.accessToken
     const workspaceId = caller?.workspaceId
@@ -50,6 +56,5 @@ export function useStickerIcons(names: readonly string[], caller: Caller | null,
         })
         return () => foreground.remove()
     }, [wanted, accessToken, workspaceId, hubAnswers])
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `answered` is filled in place: its size says it grew
-    return useMemo(() => new Map(answered), [count])
+    return useAnsweredStickerIcons()
 }

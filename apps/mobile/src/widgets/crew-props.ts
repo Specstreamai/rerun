@@ -1,6 +1,7 @@
-import { crewSnapshotOf, type CrewMember, type CrewState } from '@rerun/contracts'
+import { crewSnapshotOf, type CoworkerLook, type CrewMember, type CrewState } from '@rerun/contracts'
 
 import { minutesSince, type HomeCoworker, type HomeTranslator } from '@/components/home/board'
+import { digestOf } from '@/lib/digest'
 
 // `done` is the widget's own: a coworker that finished while the Live Activity ran, kept on its closing state.
 // The crew the hub sends never carries it.
@@ -43,10 +44,26 @@ export const EMPTY_CREW_WIDGET: CrewWidgetProps = { headline: '', crewLabel: '',
 // the 104 pt face of the small widget is a little soft rather than missing.
 export const FACE_SIZE = 64
 
-// The size is in the name so that a face saved at another size is drawn again rather than kept.
-export const faceFileName = (agentId: string, state: CrewWidgetState) => `buddy-${agentId.replace(/[^\w-]/g, '')}-${state}-${FACE_SIZE}.png`
+type FaceLook = CoworkerLook | null | undefined
 
-export const facePathOf = (facesDirectory: string | null, agentId: string, state: CrewWidgetState) => (facesDirectory ? `${facesDirectory}/${faceFileName(agentId, state)}` : '')
+// Everything of a look that shows in the drawing, in a few characters.
+function faceMarkOf(look: FaceLook): string {
+    if (!look) return '0'
+    const { eyes, mouth, color, material = 'classic', sticker } = look
+    const printed = sticker ? [sticker.kind, sticker.kind === 'icon' ? sticker.icon : sticker.kind === 'emoji' ? sticker.emoji : sticker.src] : []
+    return digestOf([eyes, mouth, color, material, ...printed].join(' '))
+}
+
+const faceIdOf = (agentId: string) => agentId.replace(/[^\w-]/g, '')
+
+// What every face of a coworker in one state starts with, whatever look it was drawn in.
+export const faceFilePrefix = (agentId: string, state: CrewWidgetState) => `buddy-${faceIdOf(agentId)}-${state}-`
+
+// The look and the size are in the name, so that a face drawn in another look or at another size is drawn
+// again rather than kept.
+export const faceFileName = (agentId: string, state: CrewWidgetState, look?: FaceLook) => `${faceFilePrefix(agentId, state)}${faceMarkOf(look)}-${FACE_SIZE}.png`
+
+export const facePathOf = (facesDirectory: string | null, agentId: string, state: CrewWidgetState, look?: FaceLook) => (facesDirectory ? `${facesDirectory}/${faceFileName(agentId, state, look)}` : '')
 
 // The app's icon, copied next to the faces once.
 export const LOGO_FILE_NAME = 'rerun-logo-48.png'
@@ -77,6 +94,7 @@ function badgeOf(member: CrewMember, now: number, t: HomeTranslator): string {
 export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTranslator, facesDirectory: string | null, now = Date.now()): CrewWidgetProps {
     const snapshot = crewSnapshotOf(coworkers, t)
     const conversationOf = new Map(coworkers.map(coworker => [coworker.id, coworker.latest?.id ?? coworker.generalSessionId ?? 'new']))
+    const lookOf = new Map(coworkers.map(coworker => [coworker.id, coworker.look]))
     const members = snapshot.members.map(
         (member): CrewWidgetMember => ({
             id: member.id,
@@ -84,7 +102,7 @@ export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTra
             state: member.state,
             line: member.line,
             badge: badgeOf(member, now, t),
-            face: facePathOf(facesDirectory, member.id, member.state),
+            face: facePathOf(facesDirectory, member.id, member.state, lookOf.get(member.id)),
             url: `rerun://chat/${conversationOf.get(member.id)}?to=${encodeURIComponent(member.id)}`,
             since: member.since,
         })

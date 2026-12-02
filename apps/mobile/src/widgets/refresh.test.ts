@@ -16,6 +16,15 @@ jest.mock('expo-file-system', () => ({
             return mockDrawn.has(this.mockUri)
         }
     },
+    Directory: class {
+        mockPath: string
+        constructor(mockPath: string) {
+            this.mockPath = mockPath
+        }
+        list() {
+            return [...mockDrawn].filter(uri => uri.startsWith(`${this.mockPath}/`)).map(uri => ({ name: uri.slice(this.mockPath.length + 1) }))
+        }
+    },
 }))
 const mockBoard = jest.fn()
 jest.mock('@/api/board', () => ({ fetchBoard: (caller: unknown) => mockBoard(caller) }))
@@ -24,7 +33,7 @@ const agent = (id: string, status: string) => ({ id, name: id, handle: null, des
 const overview = (agentId: string) => ({ agentId, latest: { id: `conv-${agentId}`, title: 'Task', updatedAt: '2026-11-19T11:00:00Z' }, pending: 0 })
 
 describe('refreshWidgets', () => {
-    it('reads the crew of the caller and keeps only the faces already drawn', async () => {
+    it('reads the crew of the caller and keeps only the faces already drawn, be it in a former look', async () => {
         mockBoard.mockResolvedValue({ agents: [agent('closer', 'waiting_human'), agent('scout', 'working')], overview: [overview('closer'), overview('scout')], boxes: [] })
         await refreshWidgets({ accessToken: 'token', workspaceId: 7 })
         expect(mockBoard).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 })

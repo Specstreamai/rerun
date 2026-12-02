@@ -7,6 +7,7 @@ import { toHomeCoworkers, type HomeCoworker } from '@/components/home/board'
 import { useHub } from '@/data/hub-store'
 import { cachedBoard } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
+import { digestOf } from '@/lib/digest'
 
 // `fresh`: read from the hub since the screen opened, not the copy the phone kept from the last visit.
 type Board = { state: 'loading' } | { state: 'error' } | { state: 'ready'; coworkers: HomeCoworker[]; boxes: Box[]; fresh: boolean }
@@ -26,12 +27,6 @@ const FILTERED_AGENTS_MAX = 100
 export function sessionsFilterOf(agentIds: readonly string[]): string | undefined {
     if (agentIds.length === 0 || agentIds.length > FILTERED_AGENTS_MAX) return undefined
     return `agent_id=in.(${[...agentIds].sort().join(',')})`
-}
-
-function digestOf(text: string): string {
-    let hash = 5381
-    for (let index = 0; index < text.length; index++) hash = ((hash * 33) ^ text.charCodeAt(index)) | 0
-    return (hash >>> 0).toString(36)
 }
 
 // The coworkers of the active workspace with their latest conversation, read again whenever an agent
