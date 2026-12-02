@@ -6,7 +6,7 @@ import { summarizeAttachments } from '@/lib/apps/attachments'
 import { claimQuota, connectionScope, markNeedsReconnect } from '@/lib/apps/connections'
 import type { LinkupEnvelope } from '@/lib/apps/linkup/envelope'
 import { DAILY_WAKE_LIMIT, dayKey } from '@/lib/apps/quotas'
-import { appDefinition } from '@/lib/apps/registry'
+import { linkupApp, linkupSlugs } from '@/lib/apps/registry'
 import { isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { fireTrigger } from '@/lib/engine/client'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -25,9 +25,10 @@ const MIN_FIRE_TIMEOUT_MS = 2_000
 
 export type InboundConnection = { id: string; workspace_id: number; app_slug: AppSlug; label: string | null; provider_member_id: string | null; status: string; provider_webhook_secret: string | null }
 
-// Linkup's account ids are unique across its platforms, so the account alone names the app.
+// Linkup's account ids are unique across its platforms, so the account alone names the app among
+// the Linkup ones.
 export async function connectionForAccount(supabase: Client, accountId: string): Promise<InboundConnection | null> {
-    const { data } = await selectMany(supabase, 'app_connections', ['id', 'workspace_id', 'app_slug', 'label', 'provider_member_id', 'status', 'provider_webhook_secret'] as const, { provider_account_id: accountId, status: { neq: 'deleted' } }, { column: 'created_at', ascending: false }, 1)
+    const { data } = await selectMany(supabase, 'app_connections', ['id', 'workspace_id', 'app_slug', 'label', 'provider_member_id', 'status', 'provider_webhook_secret'] as const, { provider_account_id: accountId, app_slug: linkupSlugs(), status: { neq: 'deleted' } }, { column: 'created_at', ascending: false }, 1)
     const row = data?.[0]
     if (!row || !isAppSlug(row.app_slug)) return null
     return { ...row, app_slug: row.app_slug }
@@ -62,7 +63,7 @@ async function wakeSubscribers(supabase: Client, connection: InboundConnection, 
     const { data: agents } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'disabled_at'] as const, { id: subscribers.map(binding => binding.agent_id) })
     const agentById = new Map((agents ?? []).map(agent => [agent.id, agent]))
     const conn = await getWorkspaceConnection(connection.workspace_id)
-    const definition = appDefinition(connection.app_slug)
+    const definition = linkupApp(connection.app_slug)
     const attachments = await summarizeAttachments({
         accountId: envelope.account_id,
         connectionId: connection.id,
@@ -97,7 +98,7 @@ async function wakeSubscribers(supabase: Client, connection: InboundConnection, 
 
 // Handles one verified, deduplicated delivery. Throws only on what a retry could fix.
 export async function handleLinkupEnvelope(supabase: Client, connection: InboundConnection, envelope: LinkupEnvelope): Promise<void> {
-    const kind = appDefinition(connection.app_slug).envelopeKind(envelope)
+    const kind = linkupApp(connection.app_slug).envelopeKind(envelope)
     if (kind.kind === 'ignored') return
 
     if (kind.kind === 'disconnection') {

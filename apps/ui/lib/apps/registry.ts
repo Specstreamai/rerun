@@ -14,20 +14,32 @@ import type { AttachmentSummary } from './attachments'
 import type { AttachmentRef } from './linkup/client'
 import type { EnvelopeKind, LinkupEnvelope, WakeAccount } from './linkup/envelope'
 import type { AppScope, AppTool } from './tools'
-import { APP_ADDON_KEYS, type AppSlug } from './types'
+import { APP_ADDON_KEYS, APP_SLUGS, type AppSlug } from './types'
 
-// What the socle needs to know about one paid app on the server. Adding an app is one entry here,
-// its row in catalog.ts, and its folder of tools, quotas and events. Methods rather than function
-// properties: each app narrows its own actions and events, which a method signature accepts.
-export type AppDefinition = AppInfo & {
+// What every paid app shares, whoever provides it: what is sold, the tools a coworker calls and how
+// fast. Adding an app is one entry here, its row in catalog.ts, and its folder of tools, quotas and
+// events. Methods rather than function properties: each app narrows its own actions and events,
+// which a method signature accepts.
+type PaidApp = AppInfo & {
     addonKey: AddonKey
-    platform: LinkupPlatform
-    webhookEvents: readonly string[]
     tools: AppTool[]
     scopes: Record<string, AppScope>
     quotaClaim(action: string, at: Date): { periods: string[]; maxes: number[] }
     quotaNotice(action: string, counts: number[]): string | null
     quotaPace(action: string): string
+    // What a coworker without an account can still read elsewhere, told when it is refused one.
+    readWithoutAccount?: string
+    // Ends what the provider keeps for an account whose row is gone. The caller decides whether a
+    // failure stops it.
+    deleteProviderAccount: (accountId: string) => Promise<void>
+}
+
+// An app reached through Linkup: it signs in with the person's own credentials, Linkup posts its
+// events to /api/webhooks/linkup, and a coworker is woken by a trigger on the engine.
+export type LinkupApp = PaidApp & {
+    provider: 'linkup'
+    platform: LinkupPlatform
+    webhookEvents: readonly string[]
     envelopeKind(envelope: LinkupEnvelope): EnvelopeKind
     wakePayload(event: string, envelope: LinkupEnvelope, account: WakeAccount, attachments: AttachmentSummary[]): Record<string, unknown>
     // The ids a file of this envelope is downloaded with, besides its own.
@@ -40,14 +52,14 @@ export type AppDefinition = AppInfo & {
     signInRefusal(message: string): { code: ErrorCode; params?: ErrorParams }
     // A provider failure that means the account is gone, which the provider does not say as such.
     sessionClosed?(err: LinkupError): boolean
-    // What a coworker without an account can still read elsewhere, told when it is refused one.
-    readWithoutAccount?: string
-    deleteProviderAccount: (accountId: string) => Promise<void>
 }
+
+export type AppDefinition = LinkupApp
 
 const APPS: Record<AppSlug, AppDefinition> = {
     linkedin: {
         ...APP_INFO.linkedin,
+        provider: 'linkup',
         addonKey: APP_ADDON_KEYS.linkedin,
         platform: 'linkedin',
         webhookEvents: LINKEDIN_WEBHOOK_EVENTS,
@@ -67,6 +79,7 @@ const APPS: Record<AppSlug, AppDefinition> = {
     },
     whatsapp: {
         ...APP_INFO.whatsapp,
+        provider: 'linkup',
         addonKey: APP_ADDON_KEYS.whatsapp,
         platform: 'whatsapp',
         webhookEvents: WHATSAPP_WEBHOOK_EVENTS,
@@ -90,6 +103,17 @@ export function appDefinition(slug: AppSlug): AppDefinition {
     return APPS[slug]
 }
 
+// For what only a Linkup app has: its sign-in, its envelopes, its wake-up trigger.
+export function linkupApp(slug: AppSlug): LinkupApp {
+    const app = APPS[slug]
+    if (app.provider !== 'linkup') throw new Error(`${slug} is not reached through Linkup`)
+    return app
+}
+
+export function linkupSlugs(): AppSlug[] {
+    return APP_SLUGS.filter(slug => APPS[slug].provider === 'linkup')
+}
+
 export function linkupPlatforms(): string[] {
-    return Object.values(APPS).map(app => app.platform)
+    return linkupSlugs().map(slug => linkupApp(slug).platform)
 }

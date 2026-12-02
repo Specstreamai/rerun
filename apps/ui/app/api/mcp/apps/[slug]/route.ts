@@ -3,9 +3,10 @@ import { brandTools } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { APP_LIST_TOOLS, APP_RUN_TOOL } from '@/lib/apps/catalog'
-import { agentConnections, connectionScope, countUsage, markNeedsReconnect, pauseForRateLimit, pickConnection, updateConnection } from '@/lib/apps/connections'
+import { agentConnections, connectionScope, countUsage, pickConnection, updateConnection } from '@/lib/apps/connections'
 import { listedTools, readDirectory, resolveRunTool, takeAccount } from '@/lib/apps/directory'
-import { LinkupError, runAction } from '@/lib/apps/linkup/client'
+import { runAction } from '@/lib/apps/linkup/client'
+import { linkupToolFailure } from '@/lib/apps/linkup/tool-failure'
 import { appDefinition } from '@/lib/apps/registry'
 import { AppToolRefusal, missingRequired, toolParams } from '@/lib/apps/tools'
 import { isAppSlug } from '@/lib/apps/types'
@@ -123,29 +124,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         return toolResult(id, result, notes)
     } catch (err) {
         if (err instanceof AppToolRefusal) return toolError(id, err.message)
-        if (!(err instanceof LinkupError)) {
-            console.error(`[apps:${slug}] ${tool.name} failed`, err)
-            return toolError(id, `${app.providerLabel} is unavailable right now. Nothing was sent. Try again later.`)
-        }
-        if (err.code === 'RATE_LIMITED') {
-            await pauseForRateLimit(supabase, connection, slug)
-            return toolError(id, `${app.providerLabel} asked this account to slow down. It rests for 24 hours: stop every ${app.providerLabel} action for today and tell the user.`)
-        }
-        // Linkup's own word for a passing cut: retry later and do not re-link the number.
-        if (err.code === 'ACCOUNT_INACTIVE' && err.subCode === 'NOT_CONNECTED') {
-            return toolError(id, `${app.providerLabel} is reopening the connection of this account. Nothing was sent. Try again in a few minutes.`)
-        }
-        const sessionClosed = app.sessionClosed?.(err) === true
-        if (sessionClosed || err.code === 'ACCOUNT_INACTIVE' || err.code === 'INVALID_ACCOUNT') {
-            await markNeedsReconnect(supabase, connection, slug, sessionClosed ? 'connection_closed' : err.code.toLowerCase())
-            return toolError(id, `This ${app.providerLabel} account was signed out. The user has been asked to reconnect it. Nothing was sent.`)
-        }
-        if (err.code === 'INVALID_PARAMS' || err.code === 'CHANNEL_ERROR') return toolError(id, `${app.providerLabel} refused: ${err.message}`)
-        if (err.code === 'INSUFFICIENT_CREDITS') {
-            console.error(`[apps:${slug}] Linkup is out of credits`)
-            return toolError(id, `${app.name} is out of credits for this action right now. Nothing was done. Tell the user and try again later.`)
-        }
-        console.error(`[apps:${slug}] ${tool.name} failed with ${err.code}`, err.message)
-        return toolError(id, `${app.providerLabel} is unavailable right now. Nothing was sent. Try again later.`)
+        return toolError(id, await linkupToolFailure(supabase, err, { slug, toolName: tool.name, connection }))
     }
 }

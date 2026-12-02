@@ -6,7 +6,7 @@ import { deleteAccount, listAccounts, type LinkupAccount } from '@/lib/apps/link
 import { linkupNamespace } from '@/lib/apps/linkup/namespace'
 import { LINKUP_ACCOUNT_MONTHLY_USD } from '@rerun/cloud/supplier-costs'
 import { CONNECTING_GRACE_MS, accountsToDelete, resumeCandidates, type ConnectionRef } from '@/lib/apps/reconcile'
-import { appDefinition, linkupPlatforms } from '@/lib/apps/registry'
+import { appDefinition, linkupApp, linkupPlatforms, linkupSlugs } from '@/lib/apps/registry'
 import { SLOT_SUBSCRIPTION_COLUMNS, slotQuantity, slotSubscriptionId } from '@/lib/apps/stripe-slots'
 import { sweepSubscriberTrials } from '@/lib/apps/trials'
 import { APP_SLUGS, SLOT_HOLDING_STATUSES, isAppSlug } from '@/lib/apps/types'
@@ -52,7 +52,7 @@ async function resumeRecovered(supabase: SupabaseClient<Database>, accounts: Lin
     for (const connection of resumeCandidates(accounts, connections, linkupNamespace(), linkupPlatforms())) {
         if (!connection.provider_account_id || !isAppSlug(connection.app_slug)) continue
         try {
-            await appDefinition(connection.app_slug).profile(connection.provider_account_id)
+            await linkupApp(connection.app_slug).profile(connection.provider_account_id)
         } catch (err) {
             logger.log('paid apps: account listed as connected still refuses a call', { connection: connection.id, error: err instanceof Error ? err.message : String(err) })
             continue
@@ -74,7 +74,7 @@ async function reconcile({ dryRun = false }: ReconcilePayload) {
     const supabase = createServiceRoleClient()
     const now = new Date()
     const accounts = await listAccounts()
-    const { data: connections } = await selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'app_slug', 'provider_account_id', 'status', 'pause_reason', 'label', 'updated_at'] as const, { provider_account_id: { notNull: true } })
+    const { data: connections } = await selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'app_slug', 'provider_account_id', 'status', 'pause_reason', 'label', 'updated_at'] as const, { app_slug: linkupSlugs(), provider_account_id: { notNull: true } })
     const resumed = await resumeRecovered(supabase, accounts, connections ?? [], dryRun)
     // A row resumed a moment ago was read signed out: past its day of grace it would be deleted with it.
     const verdicts = accountsToDelete(accounts, connections ?? [], now, linkupNamespace(), linkupPlatforms()).filter(verdict => !verdict.connectionId || !resumed.includes(verdict.connectionId))
@@ -102,7 +102,7 @@ async function reconcile({ dryRun = false }: ReconcilePayload) {
 
         // A connection that crashed before Linkup even answered holds a slot with no account behind it.
         const cutoff = new Date(now.getTime() - CONNECTING_GRACE_MS).toISOString()
-        const { data: stuck } = await selectAll(supabase, 'app_connections', ['id', 'label'] as const, { status: 'connecting', provider_account_id: { isNull: true }, updated_at: { lt: cutoff } })
+        const { data: stuck } = await selectAll(supabase, 'app_connections', ['id', 'label'] as const, { app_slug: linkupSlugs(), status: 'connecting', provider_account_id: { isNull: true }, updated_at: { lt: cutoff } })
         for (const row of stuck ?? []) await updateConnection(supabase, row.id, row.label ? { status: 'needs_reconnect' } : { status: 'deleted' })
     }
 

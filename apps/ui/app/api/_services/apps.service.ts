@@ -16,7 +16,7 @@ import { loginWhatsapp } from '@/lib/apps/whatsapp/connect'
 import { LinkupError, createWebhook, deleteAccount, resendCheckpointCode, submitCheckpoint, type LinkupLinkCode, type LinkupLoginResult } from '@/lib/apps/linkup/client'
 import { linkupNamespace } from '@/lib/apps/linkup/namespace'
 import { DAILY_LOGIN_ATTEMPT_LIMIT, dayKey } from '@/lib/apps/quotas'
-import { appDefinition } from '@/lib/apps/registry'
+import { appDefinition, linkupApp } from '@/lib/apps/registry'
 import { canRemoveSlot, connectAllowance, type ConnectAllowance } from '@/lib/apps/slots'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
 import { SLOT_SUBSCRIPTION_COLUMNS, addPaidSlot, addTrialSlot, slotQuantity, slotSubscriptionId } from '@/lib/apps/stripe-slots'
@@ -280,7 +280,7 @@ export type ConnectOutcome =
 
 function refusal(slug: AppSlug, err: unknown): AppActionError {
     if (err instanceof AppActionError) return err
-    const app = appDefinition(slug)
+    const app = linkupApp(slug)
     if (err instanceof LinkupError) {
         if (err.code === 'CHANNEL_ERROR' || err.code === 'INVALID_PARAMS') {
             const signIn = app.signInRefusal(err.message)
@@ -426,7 +426,7 @@ async function advance(supabase: Client, slug: AppSlug, workspaceId: number, use
 }
 
 async function finishConnection(supabase: Client, slug: AppSlug, workspaceId: number, userId: string, connectionId: string, accountId: string, reconnecting: boolean, webhookKept: boolean): Promise<ConnectOutcome> {
-    const app = appDefinition(slug)
+    const app = linkupApp(slug)
     const { label, memberId } = await app.profile(accountId)
 
     const { data: twin } = await selectMany(supabase, 'app_connections', ['id'] as const, { workspace_id: workspaceId, app_slug: slug, provider_member_id: memberId, status: [...SLOT_HOLDING_STATUSES], id: { neq: connectionId } }, undefined, 1)
@@ -488,7 +488,7 @@ export async function disconnectConnection(slug: AppSlug, connectionId: string):
     const { workspace, supabase } = await requireWorkspaceContext()
     const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['provider_account_id', 'status'] as const, { id: connectionId, workspace_id: workspace.id, app_slug: slug })
     if (!connection || connection.status === 'deleted') throw new AuthorizationError('accountNotFound')
-    if (connection.provider_account_id) await deleteAccount(connection.provider_account_id)
+    if (connection.provider_account_id) await appDefinition(slug).deleteProviderAccount(connection.provider_account_id)
     await unbindConnection(supabase, workspace.id, connectionId, slug)
     await updateConnection(supabase, connectionId, { status: 'deleted', pause_reason: null, paused_until: null })
 }
@@ -534,7 +534,7 @@ export async function detachAgentFromConnection(slug: AppSlug, agentId: string, 
 export async function setAgentWakeEvents(slug: AppSlug, agentId: string, connectionId: string, events: string[]): Promise<void> {
     const owned = await assertAgentInWorkspace(agentId, 'manage')
     const { workspace, supabase } = await requireWorkspaceContext()
-    const app = appDefinition(slug)
+    const app = linkupApp(slug)
     const wanted = [...new Set(events.filter(event => isWakeEventOf(slug, event)))]
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id', 'trigger_slug'] as const, { agent_id: owned.id, app_slug: slug })
     const binding = bindings?.find(candidate => candidate.connection_id === connectionId)
