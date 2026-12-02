@@ -146,6 +146,8 @@
         "reconnect": "Reconnect",
         "resume": "Resume",
         "disconnectLabel": "Disconnect {name}",
+        "routing": "Who answers on {name}",
+        "routingTooltip": "Who answers",
         "disconnectTitle": "Disconnect {name}?",
         "disconnectDescription": "Its coworkers lose their {provider} tools right away. The slot stays on your plan until you remove it from Billing.",
         "disconnectDescriptionLifetime": "Its coworkers lose their {provider} tools right away. The slot stays yours until you give it back here.",

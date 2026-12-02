@@ -128,6 +128,8 @@
         "reconnect": "Reconectar",
         "resume": "Reativar",
         "disconnectLabel": "Desconectar {name}",
+        "routing": "Quem responde em {name}",
+        "routingTooltip": "Quem responde",
         "disconnectTitle": "Desconectar {name}?",
         "disconnectDescription": "Os coworkers dela perdem as ferramentas {provider} na hora. A vaga continua no seu plano até você removê-la em Cobrança.",
         "disconnectDescriptionLifetime": "Os coworkers dela perdem as ferramentas {provider} na hora. A vaga continua sua até você devolvê-la aqui.",

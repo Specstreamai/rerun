@@ -790,6 +790,28 @@
         "link": {
             "title": "Telefon verknüpfen",
             "hint": "WhatsApp fügt {brand} als verknüpftes Gerät hinzu"
+        },
+        "routing": {
+            "title": "Wer antwortet",
+            "description": "Jeder Absender von {account} weckt seinen Coworker",
+            "senders": "Absender",
+            "coworkerOf": "Coworker, der {name} antwortet",
+            "remove": "{name} entfernen",
+            "addSender": "Absender hinzufügen",
+            "number": "Nummer",
+            "invalidNumber": "Prüf die Nummer, mit Ländervorwahl.",
+            "name": "Name",
+            "namePlaceholder": "Wer darüber schreibt",
+            "answeredBy": "Coworker, der antwortet",
+            "pickCoworker": "Coworker wählen",
+            "coworkerMissing": "Wähl den Coworker, der dieser Person antwortet.",
+            "cancel": "Abbrechen",
+            "add": "Hinzufügen",
+            "anyoneElse": "Alle anderen",
+            "unlistedTitle": "Eine nicht gelistete Nummer",
+            "unlistedHint": "Kunden, Lieferanten, alle Neuen",
+            "everyone": "Alle Coworker der Nummer",
+            "nobody": "Niemand, ignorieren"
         }
     },
     "subscriptionOffer": {

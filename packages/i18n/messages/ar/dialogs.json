@@ -790,6 +790,28 @@
         "link": {
             "title": "ربط الهاتف",
             "hint": "يضيف WhatsApp تطبيق {brand} كجهاز مرتبط"
+        },
+        "routing": {
+            "title": "من يرد",
+            "description": "كل مرسل إلى {account} يوقظ زميله",
+            "senders": "المرسلون",
+            "coworkerOf": "الزميل الذي يرد على {name}",
+            "remove": "إزالة {name}",
+            "addSender": "إضافة مرسل",
+            "number": "الرقم",
+            "invalidNumber": "تحقق من الرقم مع رمز الدولة.",
+            "name": "الاسم",
+            "namePlaceholder": "من يكتب منه",
+            "answeredBy": "يرد عليه",
+            "pickCoworker": "اختر زميلًا",
+            "coworkerMissing": "اختر الزميل الذي يرد عليه.",
+            "cancel": "إلغاء",
+            "add": "إضافة",
+            "anyoneElse": "أي شخص آخر",
+            "unlistedTitle": "رقم غير مدرج أعلاه",
+            "unlistedHint": "العملاء، الموردون، أي شخص جديد",
+            "everyone": "كل الزملاء على هذا الرقم",
+            "nobody": "لا أحد، تجاهله"
         }
     },
     "subscriptionOffer": {

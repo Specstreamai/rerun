@@ -790,6 +790,28 @@
         "link": {
             "title": "連結手機",
             "hint": "WhatsApp 會將 {brand} 新增為已連結的裝置"
+        },
+        "routing": {
+            "title": "由誰回覆",
+            "description": "{account} 的每位傳送者會喚醒對應的同事",
+            "senders": "傳送者",
+            "coworkerOf": "回覆 {name} 的同事",
+            "remove": "移除 {name}",
+            "addSender": "新增傳送者",
+            "number": "號碼",
+            "invalidNumber": "請檢查號碼，並包含國碼。",
+            "name": "名稱",
+            "namePlaceholder": "誰用它傳訊息",
+            "answeredBy": "回覆者",
+            "pickCoworker": "選擇一位同事",
+            "coworkerMissing": "請選擇回覆此人的同事。",
+            "cancel": "取消",
+            "add": "新增",
+            "anyoneElse": "其他人",
+            "unlistedTitle": "未列在上方的號碼",
+            "unlistedHint": "客戶、供應商或任何新聯絡人",
+            "everyone": "這個號碼上的所有同事",
+            "nobody": "無人回覆，忽略"
         }
     },
     "subscriptionOffer": {

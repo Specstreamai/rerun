@@ -128,6 +128,8 @@
         "reconnect": "Opnieuw koppelen",
         "resume": "Hervatten",
         "disconnectLabel": "{name} ontkoppelen",
+        "routing": "Wie antwoordt op {name}",
+        "routingTooltip": "Wie antwoordt",
         "disconnectTitle": "{name} ontkoppelen?",
         "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft in je abonnement tot je hem verwijdert via Facturatie.",
         "disconnectDescriptionLifetime": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft van jou tot je hem hier teruggeeft.",

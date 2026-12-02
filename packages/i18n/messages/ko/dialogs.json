@@ -790,6 +790,28 @@
         "link": {
             "title": "휴대폰 연결",
             "hint": "WhatsApp에 {brand} 앱이 연결된 기기로 추가돼요"
+        },
+        "routing": {
+            "title": "답장 담당",
+            "description": "{account} 계정에서는 발신자마다 담당 동료가 깨어나요",
+            "senders": "발신자",
+            "coworkerOf": "{name} 담당 동료",
+            "remove": "{name} 제거",
+            "addSender": "발신자 추가",
+            "number": "번호",
+            "invalidNumber": "국가 번호를 포함해 번호를 확인하세요.",
+            "name": "이름",
+            "namePlaceholder": "이 번호로 보내는 사람",
+            "answeredBy": "담당 동료",
+            "pickCoworker": "동료 선택",
+            "coworkerMissing": "이 사람에게 답할 동료를 선택하세요.",
+            "cancel": "취소",
+            "add": "추가",
+            "anyoneElse": "그 외 발신자",
+            "unlistedTitle": "위 목록에 없는 번호",
+            "unlistedHint": "고객, 공급업체, 새로운 연락처",
+            "everyone": "이 번호의 모든 동료",
+            "nobody": "답장 안 함, 무시"
         }
     },
     "subscriptionOffer": {

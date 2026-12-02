@@ -790,6 +790,28 @@
         "link": {
             "title": "לקשר את הטלפון",
             "hint": "WhatsApp מוסיפה את {brand} כמכשיר מקושר"
+        },
+        "routing": {
+            "title": "מי עונה",
+            "description": "כל שולח אל {account} מעיר את העמית שלו",
+            "senders": "שולחים",
+            "coworkerOf": "העמית שעונה לאיש הקשר {name}",
+            "remove": "להסיר את {name}",
+            "addSender": "להוסיף שולח",
+            "number": "מספר",
+            "invalidNumber": "יש לבדוק את המספר עם קידומת המדינה.",
+            "name": "שם",
+            "namePlaceholder": "מי כותב ממנו",
+            "answeredBy": "עונה",
+            "pickCoworker": "לבחור עמית",
+            "coworkerMissing": "יש לבחור את העמית שעונה לאיש הקשר.",
+            "cancel": "ביטול",
+            "add": "להוסיף",
+            "anyoneElse": "כל השאר",
+            "unlistedTitle": "מספר שלא מופיע ברשימה למעלה",
+            "unlistedHint": "לקוחות, ספקים, כל מי שחדש",
+            "everyone": "כל העמיתים במספר הזה",
+            "nobody": "אף אחד, להתעלם"
         }
     },
     "subscriptionOffer": {

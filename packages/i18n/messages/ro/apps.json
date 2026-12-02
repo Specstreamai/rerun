@@ -128,6 +128,8 @@
         "reconnect": "Reconectați",
         "resume": "Reluați",
         "disconnectLabel": "Deconectați {name}",
+        "routing": "Cine răspunde pe {name}",
+        "routingTooltip": "Cine răspunde",
         "disconnectTitle": "Deconectați {name}?",
         "disconnectDescription": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne în planul dvs. până îl eliminați din Facturare.",
         "disconnectDescriptionLifetime": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne al dvs. până îl returnați de aici.",

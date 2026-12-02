@@ -128,6 +128,8 @@
         "reconnect": "重新连接",
         "resume": "恢复",
         "disconnectLabel": "断开 {name}",
+        "routing": "谁在 {name} 上回复",
+        "routingTooltip": "谁来回复",
         "disconnectTitle": "断开 {name}？",
         "disconnectDescription": "使用它的同事将立即失去其 {provider} 工具。在您从账单中移除之前，该名额仍保留在您的套餐中。",
         "disconnectDescriptionLifetime": "使用它的同事将立即失去其 {provider} 工具。在您于此处退还之前，该名额仍归您所有。",

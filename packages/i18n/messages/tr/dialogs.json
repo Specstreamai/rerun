@@ -790,6 +790,28 @@
         "link": {
             "title": "Telefonu bağla",
             "hint": "WhatsApp, {brand}'ı bağlı cihaz olarak ekler"
+        },
+        "routing": {
+            "title": "Kim yanıtlar",
+            "description": "{account} hesabına yazan herkes kendi coworker'ını uyandırır",
+            "senders": "Gönderenler",
+            "coworkerOf": "{name} kişisine yanıt veren coworker",
+            "remove": "Kaldır: {name}",
+            "addSender": "Gönderen ekle",
+            "number": "Numara",
+            "invalidNumber": "Numarayı ülke koduyla birlikte kontrol edin.",
+            "name": "Ad",
+            "namePlaceholder": "Bu numaradan kim yazıyor",
+            "answeredBy": "Yanıtlayan",
+            "pickCoworker": "Bir coworker seçin",
+            "coworkerMissing": "Bu kişiye yanıt veren coworker'ı seçin.",
+            "cancel": "İptal",
+            "add": "Ekle",
+            "anyoneElse": "Diğer herkes",
+            "unlistedTitle": "Yukarıda listelenmeyen bir numara",
+            "unlistedHint": "Müşteriler, tedarikçiler, yeni gelen herkes",
+            "everyone": "Numaradaki tüm coworker'lar",
+            "nobody": "Hiç kimse, yok say"
         }
     },
     "subscriptionOffer": {

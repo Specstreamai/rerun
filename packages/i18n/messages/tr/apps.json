@@ -128,6 +128,8 @@
         "reconnect": "Yeniden bağla",
         "resume": "Yeniden etkinleştir",
         "disconnectLabel": "Bağlantıyı kes: {name}",
+        "routing": "Kim yanıtlar: {name}",
+        "routingTooltip": "Kim yanıtlar",
         "disconnectTitle": "{name} bağlantısı kesilsin mi?",
         "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yer, Faturalandırma'dan kaldırana kadar planınızda kalır.",
         "disconnectDescriptionLifetime": "Coworker'ları {provider} araçlarını hemen kaybeder. Yer, buradan iade edene kadar sizin kalır.",

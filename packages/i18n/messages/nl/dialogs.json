@@ -790,6 +790,28 @@
         "link": {
             "title": "Telefoon koppelen",
             "hint": "WhatsApp voegt {brand} toe als gekoppeld apparaat"
+        },
+        "routing": {
+            "title": "Wie antwoordt",
+            "description": "Elke afzender van {account} wekt de eigen coworker",
+            "senders": "Afzenders",
+            "coworkerOf": "Coworker die {name} antwoordt",
+            "remove": "{name} verwijderen",
+            "addSender": "Afzender toevoegen",
+            "number": "Nummer",
+            "invalidNumber": "Controleer het nummer, met landcode.",
+            "name": "Naam",
+            "namePlaceholder": "Wie ermee schrijft",
+            "answeredBy": "Coworker die antwoordt",
+            "pickCoworker": "Kies een coworker",
+            "coworkerMissing": "Kies de coworker die deze persoon antwoordt.",
+            "cancel": "Annuleren",
+            "add": "Toevoegen",
+            "anyoneElse": "Alle anderen",
+            "unlistedTitle": "Een nummer dat niet in de lijst staat",
+            "unlistedHint": "Klanten, leveranciers, nieuwe contacten",
+            "everyone": "Elke coworker op dit nummer",
+            "nobody": "Niemand, negeren"
         }
     },
     "subscriptionOffer": {

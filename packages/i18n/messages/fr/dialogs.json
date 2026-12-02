@@ -790,6 +790,28 @@
         "link": {
             "title": "Lier le téléphone",
             "hint": "WhatsApp ajoute {brand} comme appareil lié"
+        },
+        "routing": {
+            "title": "Qui répond",
+            "description": "Chaque expéditeur de {account} réveille son coworker",
+            "senders": "Expéditeurs",
+            "coworkerOf": "Coworker qui répond à {name}",
+            "remove": "Retirer {name}",
+            "addSender": "Ajouter un expéditeur",
+            "number": "Numéro",
+            "invalidNumber": "Vérifiez le numéro, avec son indicatif pays.",
+            "name": "Nom",
+            "namePlaceholder": "Qui écrit depuis ce numéro",
+            "answeredBy": "Coworker qui répond",
+            "pickCoworker": "Choisir un coworker",
+            "coworkerMissing": "Choisissez le coworker qui lui répond.",
+            "cancel": "Annuler",
+            "add": "Ajouter",
+            "anyoneElse": "Tous les autres",
+            "unlistedTitle": "Un numéro absent de la liste",
+            "unlistedHint": "Clients, fournisseurs, nouveaux contacts",
+            "everyone": "Tous les coworkers du numéro",
+            "nobody": "Personne, l’ignorer"
         }
     },
     "subscriptionOffer": {

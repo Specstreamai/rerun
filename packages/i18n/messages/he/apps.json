@@ -128,6 +128,8 @@
         "reconnect": "לחבר מחדש",
         "resume": "לחדש",
         "disconnectLabel": "לנתק את {name}",
+        "routing": "מי עונה בחשבון {name}",
+        "routingTooltip": "מי עונה",
         "disconnectTitle": "לנתק את {name}?",
         "disconnectDescription": "העמיתים שלו מאבדים מיד את כלי ה-{provider} שלהם. המשבצת נשארת בתוכנית שלך עד שמסירים אותה בחיוב.",
         "disconnectDescriptionLifetime": "העמיתים שלו מאבדים מיד את כלי ה-{provider} שלהם. המשבצת נשארת שלך עד שמחזירים אותה כאן.",

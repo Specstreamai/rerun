@@ -2,8 +2,21 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { cancelAppConnectAction, connectWhatsappAction, disconnectAppConnectionAction, getAppsOverviewAction, submitAppCheckpointAction } from '@/app/api/_actions/apps.actions'
+import {
+    addSenderRouteAction,
+    cancelAppConnectAction,
+    connectWhatsappAction,
+    disconnectAppConnectionAction,
+    getAppsOverviewAction,
+    getSenderRoutingAction,
+    removeSenderRouteAction,
+    setSenderRouteAgentAction,
+    setUnlistedRouteAction,
+    submitAppCheckpointAction,
+} from '@/app/api/_actions/apps.actions'
 import type { AppConnectionView, AppsOverview, ConnectOutcome } from '@/app/api/_services/apps.service'
+import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
+import type { NewSender } from '@/components/apps/WhatsappRoutingScreen'
 import type { WhatsappConnectInput, WhatsappLinkMethod } from '@/components/apps/WhatsappProViews'
 import { WhatsappProDialogView, type WhatsappProScreen } from '@/components/dialogs/WhatsappProDialogView'
 import { countryFromLocale } from '@/lib/phone/normalize'
@@ -16,6 +29,7 @@ const POLL_MS = 3_000
 const DEFAULT_CODE_LIFETIME_S = 180
 
 type CheckpointResult = Awaited<ReturnType<typeof submitAppCheckpointAction>>
+type RoutingResult = Awaited<ReturnType<typeof getSenderRoutingAction>>
 type LinkRequest = WhatsappConnectInput & { reconnect: { id: string; label: string | null } | null }
 
 // On a phone the QR code would be on the very screen that has to scan it.
@@ -34,6 +48,7 @@ export function WhatsappProDialog() {
     const [screen, setScreen] = useState<WhatsappProScreen>(ACCOUNTS)
     const [pending, setPending] = useState<string | null>(null)
     const [error, setError] = useState<string | null>(null)
+    const [routing, setRouting] = useState<SenderRoutingView | null>(null)
     const [defaultMethod, setDefaultMethod] = useState<WhatsappLinkMethod>('qr')
     const [defaultCountry] = useState(() => countryFromLocale(typeof navigator === 'undefined' ? undefined : navigator.language))
     // What the link screen was opened with, to ask for a new code or switch method with the same.
@@ -127,6 +142,7 @@ export function WhatsappProDialog() {
         abandonLink()
         closeApp()
         setOverview(null)
+        setRouting(null)
         setError(null)
         setScreen(ACCOUNTS)
         lastRequest.current = null
@@ -177,7 +193,46 @@ export function WhatsappProDialog() {
     const back = () => {
         setError(null)
         if (screen.kind === 'link') void cancelAppConnectAction(SLUG, screen.connectionId).then(() => load())
+        // Picking a coworker for a sender may have given it the account: the list says who uses it.
+        if (screen.kind === 'routing') void load()
         setScreen(ACCOUNTS)
+    }
+
+    const openRouting = async (connection: AppConnectionView) => {
+        setError(null)
+        setRouting(null)
+        setScreen({ kind: 'routing', connectionId: connection.id, label: connection.label })
+        const result = await getSenderRoutingAction(connection.id)
+        if (result.ok) setRouting(result.value)
+        else setError(errorText(result))
+    }
+
+    // Shown as picked straight away, then as the server saved it, or back as it was.
+    const saveRouting = async (key: string, optimistic: ((current: SenderRoutingView) => SenderRoutingView) | null, call: () => Promise<RoutingResult>): Promise<boolean> => {
+        const before = routing
+        setPending(key)
+        setError(null)
+        if (optimistic) setRouting(current => (current ? optimistic(current) : current))
+        const result = await call()
+        setPending(null)
+        if (result.ok) {
+            setRouting(result.value)
+            return true
+        }
+        setRouting(before)
+        setError(errorText(result))
+        return false
+    }
+
+    const addSender = (sender: NewSender) => (screen.kind === 'routing' ? saveRouting('add', null, () => addSenderRouteAction(screen.connectionId, sender)) : Promise.resolve(false))
+
+    const routeAgent = (route: SenderRoute, agentId: string) =>
+        void saveRouting(route.id, current => ({ ...current, senders: current.senders.map(other => (other.id === route.id ? { ...other, agentId } : other)) }), () => setSenderRouteAgentAction(route.id, agentId))
+
+    const removeSender = (route: SenderRoute) => void saveRouting(route.id, current => ({ ...current, senders: current.senders.filter(other => other.id !== route.id) }), () => removeSenderRouteAction(route.id))
+
+    const chooseUnlisted = (unlisted: UnlistedRoute) => {
+        if (screen.kind === 'routing') void saveRouting('unlisted', current => ({ ...current, unlisted }), () => setUnlistedRouteAction(screen.connectionId, unlisted))
     }
 
     const disconnect = async (connection: AppConnectionView) => {
@@ -217,6 +272,7 @@ export function WhatsappProDialog() {
             onNewCode={newCode}
             onSwitchMethod={switchMethod}
             onDone={() => setScreen(ACCOUNTS)}
+            senderRouting={{ view: routing, onOpen: connection => void openRouting(connection), onAdd: addSender, onRouteAgent: routeAgent, onRemove: removeSender, onUnlisted: chooseUnlisted }}
         />
     )
 }

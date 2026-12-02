@@ -882,6 +882,28 @@
         "link": {
             "title": "Link the phone",
             "hint": "WhatsApp adds {brand} as a linked device"
+        },
+        "routing": {
+            "title": "Who answers",
+            "description": "Each sender of {account} wakes their coworker",
+            "senders": "Senders",
+            "coworkerOf": "Coworker who answers {name}",
+            "remove": "Remove {name}",
+            "addSender": "Add a sender",
+            "number": "Number",
+            "invalidNumber": "Check the number, with its country code.",
+            "name": "Name",
+            "namePlaceholder": "Who writes from it",
+            "answeredBy": "Answered by",
+            "pickCoworker": "Pick a coworker",
+            "coworkerMissing": "Pick the coworker who answers them.",
+            "cancel": "Cancel",
+            "add": "Add",
+            "anyoneElse": "Anyone else",
+            "unlistedTitle": "A number not listed above",
+            "unlistedHint": "Customers, suppliers, anyone new",
+            "everyone": "Every coworker on it",
+            "nobody": "Nobody, ignore it"
         }
     },
     "subscriptionOffer": {

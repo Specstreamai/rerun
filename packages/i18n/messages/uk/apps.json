@@ -128,6 +128,8 @@
         "reconnect": "Перепідключити",
         "resume": "Відновити",
         "disconnectLabel": "Відключити {name}",
+        "routing": "Хто відповідає на {name}",
+        "routingTooltip": "Хто відповідає",
         "disconnectTitle": "Відключити {name}?",
         "disconnectDescription": "Його колеги одразу втратять інструменти {provider}. Слот залишиться у вашому плані, доки ви не видалите його в розділі «Оплата».",
         "disconnectDescriptionLifetime": "Його колеги одразу втратять інструменти {provider}. Слот залишиться вашим, доки ви не повернете його тут.",

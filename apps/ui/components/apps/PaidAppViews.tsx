@@ -210,10 +210,12 @@ type AccountsScreenProps = {
     onAddSlot: () => void
     // A lifetime workspace gives a slot back from here, having no billing dialog to do it in.
     onRemoveSlot: () => void
+    // An app whose number the team shares opens who answers on it.
+    onRouting?: (connection: AppConnectionView) => void
 }
 
 // Every account and every slot in one list: a slot is either an account or a dashed place for one.
-export function AccountsScreen({ overview, pending, onConnectStart, onReconnect, onDisconnect, onAddSlot, onRemoveSlot }: AccountsScreenProps) {
+export function AccountsScreen({ overview, pending, onConnectStart, onReconnect, onDisconnect, onAddSlot, onRemoveSlot, onRouting }: AccountsScreenProps) {
     const t = useTranslations('apps')
     const locale = useLocale()
     const { providerLabel } = appInfo(overview.slug)
@@ -248,6 +250,7 @@ export function AccountsScreen({ overview, pending, onConnectStart, onReconnect,
                             onReconnect={onReconnect}
                             onDisconnect={onDisconnect}
                             onAddSlot={onAddSlot}
+                            onRouting={onRouting}
                         />
                     ))}
                     {Array.from({ length: freeSlots }, (_, index) => (
@@ -423,6 +426,7 @@ function AccountRow({
     onReconnect,
     onDisconnect,
     onAddSlot,
+    onRouting,
 }: {
     overview: AppsOverview
     connection: AppConnectionView
@@ -434,6 +438,7 @@ function AccountRow({
     onReconnect: (connection: AppConnectionView) => void
     onDisconnect: (connection: AppConnectionView) => void
     onAddSlot: () => void
+    onRouting?: (connection: AppConnectionView) => void
 }) {
     const t = useTranslations('apps')
     const { slug, lifetime } = overview
@@ -468,6 +473,25 @@ function AccountRow({
                             </Button>
                         </TooltipDisabledReason>
                     )}
+                    {onRouting &&
+                        (adminOnly ? (
+                            <TooltipDisabledReason reason={adminOnly}>
+                                <Button size="icon-sm" variant="ghost" className="text-muted-foreground" disabled aria-label={t('accounts.routing', { name })}>
+                                    <UsersIcon />
+                                </Button>
+                            </TooltipDisabledReason>
+                        ) : (
+                            <TooltipProvider>
+                                <Tooltip>
+                                    <TooltipTrigger asChild>
+                                        <Button size="icon-sm" variant="ghost" className="text-muted-foreground" aria-label={t('accounts.routing', { name })} onClick={() => onRouting(connection)}>
+                                            <UsersIcon />
+                                        </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>{t('accounts.routingTooltip')}</TooltipContent>
+                                </Tooltip>
+                            </TooltipProvider>
+                        ))}
                     {adminOnly ? (
                         <TooltipDisabledReason reason={adminOnly}>
                             <Button size="icon-sm" variant="ghost" className="text-muted-foreground" disabled aria-label={t('accounts.disconnectLabel', { name })}>

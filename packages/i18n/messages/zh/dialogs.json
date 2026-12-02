@@ -790,6 +790,28 @@
         "link": {
             "title": "关联手机",
             "hint": "WhatsApp 会将 {brand} 添加为已关联设备"
+        },
+        "routing": {
+            "title": "谁来回复",
+            "description": "{account} 的每位发送者会唤醒对应的同事",
+            "senders": "发送者",
+            "coworkerOf": "回复 {name} 的同事",
+            "remove": "移除 {name}",
+            "addSender": "添加发送者",
+            "number": "号码",
+            "invalidNumber": "请检查号码，需包含国家或地区代码。",
+            "name": "名称",
+            "namePlaceholder": "谁用它发消息",
+            "answeredBy": "回复者",
+            "pickCoworker": "选择一位同事",
+            "coworkerMissing": "请选择回复此人的同事。",
+            "cancel": "取消",
+            "add": "添加",
+            "anyoneElse": "其他人",
+            "unlistedTitle": "未在上方列出的号码",
+            "unlistedHint": "客户、供应商或任何新联系人",
+            "everyone": "该号码上的所有同事",
+            "nobody": "无人回复，忽略"
         }
     },
     "subscriptionOffer": {

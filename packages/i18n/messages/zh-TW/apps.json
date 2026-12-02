@@ -128,6 +128,8 @@
         "reconnect": "重新連結",
         "resume": "恢復",
         "disconnectLabel": "中斷連結 {name}",
+        "routing": "由誰在 {name} 上回覆",
+        "routingTooltip": "由誰回覆",
         "disconnectTitle": "要中斷連結 {name} 嗎？",
         "disconnectDescription": "使用此帳號的同事會立即失去 {provider} 工具。在您從「帳單」中移除之前，名額會保留在您的方案中。",
         "disconnectDescriptionLifetime": "使用此帳號的同事會立即失去 {provider} 工具。在您於此處歸還之前，名額仍屬於您。",

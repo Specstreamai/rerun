@@ -3,7 +3,9 @@
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import type { CountryCode } from 'libphonenumber-js/min'
 import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
+import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import { AccountsScreen, AccountsSkeleton, AppIcon, IntroScreen, SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
+import { WhatsappRoutingScreen, type NewSender } from '@/components/apps/WhatsappRoutingScreen'
 import { WHATSAPP_PRESENTATION, WhatsappConnectScreen, WhatsappLinkScreen, type WhatsappConnectInput, type WhatsappLinkMethod } from '@/components/apps/WhatsappProViews'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -16,8 +18,9 @@ export type WhatsappProScreen =
     | { kind: 'connect'; reconnect: { id: string; label: string | null } | null }
     | { kind: 'link'; connectionId: string; method: WhatsappLinkMethod; phoneNumber: string; link: LinkupLinkCode | null; expired: boolean }
     | { kind: 'success'; label: string | null }
+    | { kind: 'routing'; connectionId: string; label: string | null }
 
-const SCREEN_DEPTH: Record<WhatsappProScreen['kind'], number> = { accounts: 0, connect: 1, link: 2, success: 3 }
+const SCREEN_DEPTH: Record<WhatsappProScreen['kind'], number> = { accounts: 0, connect: 1, routing: 1, link: 2, success: 3 }
 
 export type WhatsappProDialogViewProps = {
     open: boolean
@@ -38,11 +41,27 @@ export type WhatsappProDialogViewProps = {
     onNewCode: () => void
     onSwitchMethod: () => void
     onDone: () => void
+    // Who answers on each number. Without it, the accounts open nothing more.
+    senderRouting?: SenderRoutingProps
+}
+
+export type SenderRoutingProps = {
+    view: SenderRoutingView | null
+    onOpen: (connection: AppConnectionView) => void
+    onAdd: (sender: NewSender) => Promise<boolean>
+    onRouteAgent: (route: SenderRoute, agentId: string) => void
+    onRemove: (route: SenderRoute) => void
+    onUnlisted: (unlisted: UnlistedRoute) => void
 }
 
 // The number a reconnect links again, read back from its label: "Jane (+33612345678)" or the bare number.
 function numberInLabel(label: string | null | undefined): string {
     return label?.match(/\+\d{7,15}/)?.[0] ?? ''
+}
+
+// The name a number goes by, without the number its label ends with: "Jane (+33612345678)" reads "Jane".
+function nameInLabel(label: string | null): string {
+    return label?.replace(/\s*\(\+\d{7,15}\)$/, '') || label || 'WhatsApp'
 }
 
 export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
@@ -56,7 +75,9 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
             ? { title: screen.reconnect ? t('connect.reconnectTitle') : t('connect.title'), description: connectHint(overview, screen.reconnect?.label), onBack: props.onBack, backLabel: 'WhatsApp Pro' }
             : screen.kind === 'link'
               ? { title: t('link.title'), description: t('link.hint'), onBack: props.onBack, backLabel: t('connect.title') }
-              : screen.kind === 'accounts' && !intro
+              : screen.kind === 'routing'
+                ? { title: t('routing.title'), description: t('routing.description', { account: nameInLabel(screen.label) }), onBack: props.onBack, backLabel: 'WhatsApp Pro' }
+                : screen.kind === 'accounts' && !intro
                 ? { title: 'WhatsApp Pro', description: t('description') }
                 : null
 
@@ -82,7 +103,16 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
                                 ) : intro ? (
                                     <IntroScreen presentation={WHATSAPP_PRESENTATION} overview={overview} pending={pending} onConnectStart={props.onConnectStart} onAddSlot={props.onAddSlot} onRemoveSlot={props.onRemoveSlot} />
                                 ) : (
-                                    <AccountsScreen overview={overview} pending={pending} onConnectStart={props.onConnectStart} onReconnect={props.onReconnect} onDisconnect={props.onDisconnect} onAddSlot={props.onAddSlot} onRemoveSlot={props.onRemoveSlot} />
+                                    <AccountsScreen
+                                        overview={overview}
+                                        pending={pending}
+                                        onConnectStart={props.onConnectStart}
+                                        onReconnect={props.onReconnect}
+                                        onDisconnect={props.onDisconnect}
+                                        onAddSlot={props.onAddSlot}
+                                        onRemoveSlot={props.onRemoveSlot}
+                                        onRouting={props.senderRouting?.onOpen}
+                                    />
                                 )}
                             </>
                         )}
@@ -106,6 +136,18 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
                                 error={error}
                                 onNewCode={props.onNewCode}
                                 onSwitchMethod={props.onSwitchMethod}
+                            />
+                        )}
+                        {screen.kind === 'routing' && props.senderRouting && (
+                            <WhatsappRoutingScreen
+                                routing={props.senderRouting.view?.connectionId === screen.connectionId ? props.senderRouting.view : null}
+                                defaultCountry={props.defaultCountry}
+                                pending={pending}
+                                error={error}
+                                onAdd={props.senderRouting.onAdd}
+                                onRouteAgent={props.senderRouting.onRouteAgent}
+                                onRemove={props.senderRouting.onRemove}
+                                onUnlisted={props.senderRouting.onUnlisted}
                             />
                         )}
                         {screen.kind === 'success' && <SuccessScreen slug="whatsapp" label={screen.label} onDone={props.onDone} />}

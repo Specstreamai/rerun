@@ -790,6 +790,28 @@
         "link": {
             "title": "Asociați telefonul",
             "hint": "WhatsApp adaugă {brand} ca dispozitiv asociat"
+        },
+        "routing": {
+            "title": "Cine răspunde",
+            "description": "Fiecare expeditor de pe {account} își trezește coworkerul",
+            "senders": "Expeditori",
+            "coworkerOf": "Coworkerul care îi răspunde lui {name}",
+            "remove": "Eliminați {name}",
+            "addSender": "Adăugați un expeditor",
+            "number": "Număr",
+            "invalidNumber": "Verificați numărul, cu prefixul țării.",
+            "name": "Nume",
+            "namePlaceholder": "Cine scrie de pe el",
+            "answeredBy": "Coworkerul care răspunde",
+            "pickCoworker": "Alegeți un coworker",
+            "coworkerMissing": "Alegeți coworkerul care îi răspunde.",
+            "cancel": "Anulați",
+            "add": "Adăugați",
+            "anyoneElse": "Oricine altcineva",
+            "unlistedTitle": "Un număr care nu este listat mai sus",
+            "unlistedHint": "Clienți, furnizori, oricine nou",
+            "everyone": "Toți coworkerii de pe el",
+            "nobody": "Nimeni, ignorați-l"
         }
     },
     "subscriptionOffer": {

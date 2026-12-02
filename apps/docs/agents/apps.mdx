@@ -138,6 +138,16 @@ When WhatsApp only drops the connection of a number for a moment, nothing change
 
 An account is connected once for the workspace. Once it is, its app shows under **Apps** in the workspace menu, where you add a slot, reconnect or disconnect it. A LinkedIn profile or a WhatsApp number is connected to one workspace at a time: to move it to another workspace, disconnect it under **Apps** in the first one, then connect it in the new one. A paid app is attached coworker by coworker: in the **Apps** of each coworker that should use it, click the app's tile, then **Account**, and tick its accounts under **Acts as**. When every account a coworker acts with is signed out, its tile reads **Needs sign-in** and **Connect** opens the same list, the account marked **Needs attention**: reconnect it under **Apps** in the workspace menu. Each ticked account has its own **Wake this coworker when**, where you choose which events start a run. An account already connected costs nothing more, whatever the number of coworkers that use it. To remove the last account of a coworker, uninstall the app from it. With several accounts, the coworker names the one it acts with at every step: when you have not said which one, nothing is sent and it asks you. See [Automations](/agents/automations#wake-on-a-reply).
 
+### One WhatsApp number for the team
+
+A number the whole team writes to can send each person to their own coworker. Under **Apps** in the workspace menu, open **WhatsApp Pro** and click the people icon of the number: **Who answers** lists the senders. **Add a sender** takes their number, with its country code, a name and the coworker who answers them. A message from that number wakes only that coworker, and it answers from the team's number. **Anyone else** decides what a number not listed does:
+
+- a coworker: it alone answers customers, suppliers and anyone new;
+- **Every coworker on it**: every coworker that wakes on the number, as when nobody is listed (the default);
+- **Nobody, ignore it**: no coworker wakes.
+
+A coworker you pick there gets WhatsApp Pro if it did not have it, the number, and its **A message arrives** turned on. If you turn that off on the coworker later, its senders wake nobody. Taking the number off a coworker removes its senders from the list, and **Anyone else** goes back to **Every coworker on it** if it was that coworker. A group message that does not say who wrote counts as **Anyone else**. Only an admin can change who answers.
+
 A self-hosted install does not offer paid apps.
 
 ## Where credentials live

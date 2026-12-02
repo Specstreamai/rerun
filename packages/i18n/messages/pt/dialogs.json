@@ -790,6 +790,28 @@
         "link": {
             "title": "Vincular o celular",
             "hint": "O WhatsApp adiciona o {brand} como aparelho conectado"
+        },
+        "routing": {
+            "title": "Quem responde",
+            "description": "Cada remetente de {account} aciona o coworker dele",
+            "senders": "Remetentes",
+            "coworkerOf": "Coworker que responde a {name}",
+            "remove": "Remover {name}",
+            "addSender": "Adicionar remetente",
+            "number": "Número",
+            "invalidNumber": "Confira o número, com o código do país.",
+            "name": "Nome",
+            "namePlaceholder": "Quem escreve por ele",
+            "answeredBy": "Coworker que responde",
+            "pickCoworker": "Escolha um coworker",
+            "coworkerMissing": "Escolha o coworker que responde a essa pessoa.",
+            "cancel": "Cancelar",
+            "add": "Adicionar",
+            "anyoneElse": "Qualquer outro",
+            "unlistedTitle": "Um número fora da lista",
+            "unlistedHint": "Clientes, fornecedores, contatos novos",
+            "everyone": "Todos os coworkers do número",
+            "nobody": "Ninguém, ignorar"
         }
     },
     "subscriptionOffer": {

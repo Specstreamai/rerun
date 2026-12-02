@@ -128,6 +128,8 @@
         "reconnect": "Reconnecter",
         "resume": "Réactiver",
         "disconnectLabel": "Déconnecter {name}",
+        "routing": "Qui répond sur {name}",
+        "routingTooltip": "Qui répond",
         "disconnectTitle": "Déconnecter {name} ?",
         "disconnectDescription": "Ses coworkers perdent leurs outils {provider} immédiatement. L’emplacement reste sur votre plan jusqu’à ce que vous le retiriez dans Facturation.",
         "disconnectDescriptionLifetime": "Ses coworkers perdent aussitôt leurs outils {provider}. L’emplacement reste à vous jusqu’à ce que vous le rendiez ici.",
