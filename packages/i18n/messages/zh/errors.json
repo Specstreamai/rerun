@@ -224,6 +224,7 @@
     "uploadBannerFailed": "无法上传您的横幅。",
     "serverUnreachable": "应用无法访问您位于 {url} 的服务器。请向应用开放端口，或将两者置于同一网络（Tailscale 可行）。",
     "serverRefusedKey": "您位于 {url} 的服务器有响应，但拒绝了密钥。请在不手动设置密钥的情况下重启它，或输入它打印出的密钥。",
+    "serverOpenWithoutKey": "你位于 {url} 的服务器接受任何密钥，任何能访问到它的人都可以使用它。请将 RERUN_API_KEY 设置为一串较长的随机字符串后重新启动它，然后输入该密钥。",
     "pairingTokenInvalid": "此配对令牌无效。",
     "serverSentNoKey": "服务器未发送密钥。",
     "serverSentNoUrl": "服务器未说明访问地址。请在服务器上设置 RERUN_PUBLIC_URL。",

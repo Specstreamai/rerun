@@ -224,6 +224,7 @@
     "uploadBannerFailed": "Impossible d'envoyer votre bannière.",
     "serverUnreachable": "L'app ne parvient pas à joindre votre serveur à {url}. Ouvrez le port à l'app, ou placez les deux sur le même réseau (Tailscale fonctionne).",
     "serverRefusedKey": "Votre serveur à {url} répond, mais a refusé la clé. Redémarrez-le sans clé définie à la main, ou saisissez la clé qu'il affiche.",
+    "serverOpenWithoutKey": "Votre serveur à {url} accepte n'importe quelle clé : toute personne qui l'atteint peut s'en servir. Redémarrez-le avec RERUN_API_KEY défini sur une longue chaîne aléatoire, puis saisissez cette clé.",
     "pairingTokenInvalid": "Ce jeton d'appairage n'est pas valide.",
     "serverSentNoKey": "Le serveur n'a envoyé aucune clé.",
     "serverSentNoUrl": "Le serveur n'a pas indiqué où le joindre. Définissez RERUN_PUBLIC_URL dessus.",

@@ -48,13 +48,15 @@ sequenceDiagram
   E->>A: POST /api/engines/pair with the key and the token
   A->>E: GET /health
   A->>E: a call that needs the key
+  A->>E: the same call with a key it cannot know
+  E-->>A: 401
   A->>A: attach the server, spend the token
   A-->>Y: Connected
 ```
 
 1. The engine starts and makes up its own key. It keeps it in its data-dir, at `/data/engine.key`. The key never appears in the command nor in a URL.
 2. It sends the key and the token to your app, at `RERUN_HUB_URL/api/engines/pair`.
-3. The app checks it can reach the server: first `GET /health`, then a call that needs the key.
+3. The app checks it can reach the server: first `GET /health`, then a call that needs the key, then the same call with a random key, which the server must refuse.
 4. Only then does the app attach the server to the workspace, and spend the token.
 
 The address the app uses is `RERUN_PUBLIC_URL` when you set it. Without it, the app takes the IP address the pairing request came from, as `http://` on port 3000: right for a server on your network that publishes the engine on 3000, wrong behind a proxy, a NAT or a tunnel, and never `https://`. Set it in those cases.
@@ -75,6 +77,7 @@ The usual messages, and the fix for each:
 | --- | --- |
 | The app cannot reach your server at ... | Open the port to the app, or put both on the same network. See [Networking](#networking). |
 | Your server at ... answers, but refused the key | Something else answers on that address, or the engine was started with another key. |
+| Your server at ... answers any key | The engine runs without a key. Restart it with `RERUN_API_KEY` set to a long random string, then enter that key. |
 | This pairing token has expired | Click **Add server** again for a new command. |
 | This pairing token is not valid, or was already used | Same: a token works once. |
 | This workspace already has a server | Remove the current one first. |
@@ -85,7 +88,7 @@ The server also needs to reach the app. `RERUN_HUB_URL` is your `NEXT_PUBLIC_APP
 
 ### Enter a server by hand
 
-For an engine you start without a pairing token, click **Enter address and key** instead of **Add server**. Fill the address and the key, and click **Connect**. The app runs the same two checks before attaching it.
+For an engine you start without a pairing token, click **Enter address and key** instead of **Add server**. Fill the address and the key, and click **Connect**. The app runs the same checks before attaching it.
 
 Such an engine does not learn the app's address from a pairing, so start it with two variables of your own:
 

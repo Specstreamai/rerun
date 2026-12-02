@@ -60,7 +60,20 @@ async function checkReachable(baseUrl: string, apiKey: string): Promise<EngineHe
         const waitsForItsKey = err instanceof EngineRequestError && err.status === 503 && health.secrets?.state === 'locked'
         if (!waitsForItsKey) throw new ServerPairingError('serverRefusedKey', 422, { url: baseUrl })
     }
+    if (await answersAnyKey(baseUrl)) throw new ServerPairingError('serverOpenWithoutKey', 422, { url: baseUrl })
     return health
+}
+
+// An engine started without a key takes whatever key it is handed: proven by one it cannot know. Only
+// a 401 proves the key is checked: an engine without a key whose credentials are sealed answers 503.
+async function answersAnyKey(baseUrl: string): Promise<boolean> {
+    try {
+        await listConnections({ baseUrl, apiKey: randomBytes(32).toString('hex') }, { signal: AbortSignal.timeout(5000) })
+        return true
+    } catch (err) {
+        if (!(err instanceof EngineRequestError)) throw new ServerPairingError('serverUnreachable', 422, { url: baseUrl })
+        return err.status !== 401
+    }
 }
 
 // The address an engine is reached at: what it says when it says one, else where its request came

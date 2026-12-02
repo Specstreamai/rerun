@@ -224,6 +224,7 @@
     "uploadBannerFailed": "배너를 업로드하지 못했어요.",
     "serverUnreachable": "앱이 {url} 서버에 연결할 수 없어요. 앱에 포트를 열거나 두 기기를 같은 네트워크에 두세요 (Tailscale 사용 가능).",
     "serverRefusedKey": "{url} 서버가 응답했지만 키를 거부했어요. 직접 설정한 키 없이 다시 시작하거나, 서버가 출력한 키를 입력하세요.",
+    "serverOpenWithoutKey": "{url}의 서버가 어떤 키든 받아들이므로, 서버에 접근할 수 있는 누구나 사용할 수 있습니다. RERUN_API_KEY를 길고 무작위인 문자열로 설정해 다시 시작한 뒤 그 키를 입력하세요.",
     "pairingTokenInvalid": "유효하지 않은 페어링 토큰이에요.",
     "serverSentNoKey": "서버가 키를 보내지 않았어요.",
     "serverSentNoUrl": "서버가 접속 주소를 알려 주지 않았어요. 서버에 RERUN_PUBLIC_URL을 설정하세요.",

@@ -224,6 +224,7 @@
     "uploadBannerFailed": "Banner'ınız yüklenemedi.",
     "serverUnreachable": "Uygulama şu adresteki sunucunuza ulaşamıyor: {url}. Portu uygulamaya açın veya ikisini aynı ağa koyun (Tailscale işe yarar).",
     "serverRefusedKey": "Şu adresteki sunucunuz yanıt veriyor ama anahtarı reddetti: {url}. Elle ayarlanmış anahtar olmadan yeniden başlatın veya yazdırdığı anahtarı girin.",
+    "serverOpenWithoutKey": "{url} adresindeki sunucunuz her anahtarı kabul ediyor, bu yüzden ona ulaşan herkes onu kullanabilir. RERUN_API_KEY uzun ve rastgele bir dizeye ayarlı olarak yeniden başlatın, ardından bu anahtarı girin.",
     "pairingTokenInvalid": "Bu eşleştirme token'ı geçerli değil.",
     "serverSentNoKey": "Sunucu anahtar göndermedi.",
     "serverSentNoUrl": "Sunucu nereden ulaşılabileceğini bildirmedi. Sunucuda RERUN_PUBLIC_URL değerini ayarlayın.",

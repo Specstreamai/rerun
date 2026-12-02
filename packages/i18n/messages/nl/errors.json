@@ -224,6 +224,7 @@
     "uploadBannerFailed": "Kan je banner niet uploaden.",
     "serverUnreachable": "De app kan je server op {url} niet bereiken. Open de poort voor de app, of zet ze allebei op hetzelfde netwerk (Tailscale werkt).",
     "serverRefusedKey": "Je server op {url} antwoordt, maar weigerde de sleutel. Start hem opnieuw zonder handmatig ingestelde sleutel, of vul de sleutel in die hij toont.",
+    "serverOpenWithoutKey": "Je server op {url} accepteert elke sleutel, dus iedereen die hem bereikt kan hem gebruiken. Start hem opnieuw met RERUN_API_KEY ingesteld op een lange willekeurige reeks en vul dan die sleutel in.",
     "pairingTokenInvalid": "Dit koppeltoken is ongeldig.",
     "serverSentNoKey": "De server stuurde geen sleutel.",
     "serverSentNoUrl": "De server gaf niet aan waar hij bereikbaar is. Stel RERUN_PUBLIC_URL erop in.",

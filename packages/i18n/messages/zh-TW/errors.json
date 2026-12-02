@@ -224,6 +224,7 @@
     "uploadBannerFailed": "無法上傳您的橫幅。",
     "serverUnreachable": "App 無法連線至您位於 {url} 的伺服器。請對 App 開放連接埠，或將兩者放在同一個網路上（Tailscale 可行）。",
     "serverRefusedKey": "您位於 {url} 的伺服器有回應，但拒絕了金鑰。請在未手動設定金鑰的情況下重新啟動，或輸入它顯示的金鑰。",
+    "serverOpenWithoutKey": "你位於 {url} 的伺服器接受任何金鑰，任何能連到它的人都可以使用它。請將 RERUN_API_KEY 設為一串較長的隨機字串後重新啟動它，然後輸入該金鑰。",
     "pairingTokenInvalid": "此配對權杖無效。",
     "serverSentNoKey": "伺服器沒有傳送金鑰。",
     "serverSentNoUrl": "伺服器沒有提供它的連線位址。請在伺服器上設定 RERUN_PUBLIC_URL。",

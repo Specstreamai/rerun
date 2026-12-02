@@ -224,6 +224,7 @@
     "uploadBannerFailed": "Bannerul nu a putut fi încărcat.",
     "serverUnreachable": "Aplicația nu poate accesa serverul dumneavoastră la {url}. Deschideți portul pentru aplicație sau puneți-le pe amândouă în aceeași rețea (Tailscale funcționează).",
     "serverRefusedKey": "Serverul de la {url} răspunde, dar a refuzat cheia. Reporniți-l fără o cheie setată manual sau introduceți cheia pe care o afișează.",
+    "serverOpenWithoutKey": "Serverul tău de la {url} acceptă orice cheie, deci oricine ajunge la el îl poate folosi. Repornește-l cu RERUN_API_KEY setată la un șir lung și aleatoriu, apoi introdu acea cheie.",
     "pairingTokenInvalid": "Acest token de asociere nu este valid.",
     "serverSentNoKey": "Serverul nu a trimis nicio cheie.",
     "serverSentNoUrl": "Serverul nu a indicat unde poate fi accesat. Setați RERUN_PUBLIC_URL pe el.",

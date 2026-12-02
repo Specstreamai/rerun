@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { EngineHealth } from '@/lib/engine/types'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
@@ -10,11 +11,14 @@ vi.mock('@/lib/engine/client', async importOriginal => ({ EngineRequestError: (a
 const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { attachCustomEngine, findWorkspaceEngine } = await import('@/app/api/_services/workspace-engine.service')
 const { EngineRequestError, getEngineHealth, listConnections } = await import('@/lib/engine/client')
-const { createPairingToken, detachWorkspaceServer, engineAddress, redeemPairingToken } = await import('./servers.service')
+const { attachServerManually, createPairingToken, detachWorkspaceServer, engineAddress, redeemPairingToken } = await import('./servers.service')
 
 const TOKEN = 'rrn_pair_abc'
 const KEY = 'k'.repeat(64)
 const URL = 'http://10.0.0.5:3000'
+const LOCKED: EngineHealth = { status: 'ok', activeAgents: 0, capabilities: [], secrets: { state: 'locked', sealedFiles: 3, callerMatches: null, reason: 'unlinked' } }
+const refused = () => new EngineRequestError('rerun-engine GET /connections failed: 401 Unauthorized', 401)
+const sealed = () => new EngineRequestError('rerun-engine GET /connections failed: 503 {"code":"secrets_locked"}', 503)
 
 let db: FakeSupabase
 let tokenRow: Record<string, unknown> | null
@@ -33,7 +37,10 @@ beforeEach(() => {
     vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
     vi.mocked(findWorkspaceEngine).mockResolvedValue(null)
     vi.mocked(getEngineHealth).mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [] })
-    vi.mocked(listConnections).mockResolvedValue({ connections: [] } as never)
+    vi.mocked(listConnections).mockImplementation(async conn => {
+        if (conn.apiKey !== KEY) throw refused()
+        return { connections: [] } as never
+    })
 })
 
 describe('createPairingToken', () => {
@@ -56,16 +63,34 @@ describe('redeemPairingToken', () => {
     })
 
     it('attaches a server whose credentials wait for the key of the workspace', async () => {
-        vi.mocked(getEngineHealth).mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [], secrets: { state: 'locked', sealedFiles: 3, callerMatches: null, reason: 'unlinked' } })
-        vi.mocked(listConnections).mockRejectedValue(new EngineRequestError('rerun-engine GET /connections failed: 503 {"code":"secrets_locked"}', 503))
+        vi.mocked(getEngineHealth).mockResolvedValue(LOCKED)
+        vi.mocked(listConnections).mockImplementation(async conn => {
+            throw conn.apiKey === KEY ? sealed() : refused()
+        })
         await expect(redeemPairingToken({ token: TOKEN, url: URL, apiKey: KEY })).resolves.toEqual({ workspaceId: 7 })
         expect(attachCustomEngine).toHaveBeenCalled()
     })
 
     it('still refuses a key the server refuses, sealed or not', async () => {
-        vi.mocked(getEngineHealth).mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [], secrets: { state: 'locked', sealedFiles: 3, callerMatches: null, reason: 'unlinked' } })
-        vi.mocked(listConnections).mockRejectedValue(new EngineRequestError('rerun-engine GET /connections failed: 401 Unauthorized', 401))
+        vi.mocked(getEngineHealth).mockResolvedValue(LOCKED)
+        vi.mocked(listConnections).mockRejectedValue(refused())
         await expect(redeemPairingToken({ token: TOKEN, url: URL, apiKey: KEY })).rejects.toMatchObject({ status: 422 })
+        expect(attachCustomEngine).not.toHaveBeenCalled()
+    })
+
+    it('refuses a server that answers any key, and leaves the token for another try', async () => {
+        vi.mocked(listConnections).mockResolvedValue({ connections: [] } as never)
+
+        await expect(redeemPairingToken({ token: TOKEN, url: URL, apiKey: KEY })).rejects.toThrow('answers any key')
+        expect(attachCustomEngine).not.toHaveBeenCalled()
+        expect(db.writes('engine_pairing_tokens')).toHaveLength(0)
+    })
+
+    it('refuses a sealed server that answers any key with its 503', async () => {
+        vi.mocked(getEngineHealth).mockResolvedValue(LOCKED)
+        vi.mocked(listConnections).mockRejectedValue(sealed())
+
+        await expect(redeemPairingToken({ token: TOKEN, url: URL, apiKey: KEY })).rejects.toThrow('answers any key')
         expect(attachCustomEngine).not.toHaveBeenCalled()
     })
 
@@ -95,6 +120,21 @@ describe('redeemPairingToken', () => {
         spend = { data: [] }
 
         await expect(redeemPairingToken({ token: TOKEN, url: URL, apiKey: KEY })).rejects.toThrow('already used')
+        expect(attachCustomEngine).not.toHaveBeenCalled()
+    })
+})
+
+describe('attachServerManually', () => {
+    it('attaches a server that asks for the key it was given', async () => {
+        await attachServerManually(7, { url: URL, apiKey: KEY })
+
+        expect(attachCustomEngine).toHaveBeenCalledWith(7, { engineHost: URL, engineApiKey: KEY })
+    })
+
+    it('refuses a server that answers any key', async () => {
+        vi.mocked(listConnections).mockResolvedValue({ connections: [] } as never)
+
+        await expect(attachServerManually(7, { url: URL, apiKey: 'anything' })).rejects.toThrow('answers any key')
         expect(attachCustomEngine).not.toHaveBeenCalled()
     })
 })

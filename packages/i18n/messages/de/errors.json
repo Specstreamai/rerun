@@ -224,6 +224,7 @@
     "uploadBannerFailed": "Dein Banner konnte nicht hochgeladen werden.",
     "serverUnreachable": "Die App erreicht deinen Server unter {url} nicht. Öffne den Port für die App oder bring beide ins selbe Netzwerk (Tailscale funktioniert).",
     "serverRefusedKey": "Dein Server unter {url} antwortet, hat aber den Schlüssel abgelehnt. Starte ihn ohne manuell gesetzten Schlüssel neu oder gib den Schlüssel ein, den er ausgibt.",
+    "serverOpenWithoutKey": "Dein Server unter {url} akzeptiert jeden Schlüssel, also kann ihn jeder nutzen, der ihn erreicht. Starte ihn mit RERUN_API_KEY auf einer langen zufälligen Zeichenfolge neu und gib dann diesen Schlüssel ein.",
     "pairingTokenInvalid": "Dieses Kopplungstoken ist nicht gültig.",
     "serverSentNoKey": "Der Server hat keinen Schlüssel gesendet.",
     "serverSentNoUrl": "Der Server hat nicht angegeben, wo er erreichbar ist. Setze dort RERUN_PUBLIC_URL.",

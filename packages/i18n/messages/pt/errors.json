@@ -224,6 +224,7 @@
     "uploadBannerFailed": "Falha ao enviar seu banner.",
     "serverUnreachable": "O app não consegue acessar seu servidor em {url}. Abra a porta para o app ou coloque os dois na mesma rede (Tailscale funciona).",
     "serverRefusedKey": "Seu servidor em {url} responde, mas recusou a chave. Reinicie-o sem uma chave definida à mão ou digite a chave que ele mostra.",
+    "serverOpenWithoutKey": "Seu servidor em {url} aceita qualquer chave, então qualquer pessoa que o alcance pode usá-lo. Reinicie-o com RERUN_API_KEY definida como uma sequência longa e aleatória e depois insira essa chave.",
     "pairingTokenInvalid": "Este token de pareamento não é válido.",
     "serverSentNoKey": "O servidor não enviou nenhuma chave.",
     "serverSentNoUrl": "O servidor não informou onde pode ser acessado. Defina RERUN_PUBLIC_URL nele.",

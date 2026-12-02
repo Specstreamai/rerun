@@ -300,6 +300,7 @@
     "uploadBannerFailed": "Failed to upload your banner.",
     "serverUnreachable": "The app cannot reach your server at {url}. Open the port to the app, or put both on the same network (Tailscale works).",
     "serverRefusedKey": "Your server at {url} answers, but refused the key. Restart it without a key set by hand, or enter the key it prints.",
+    "serverOpenWithoutKey": "Your server at {url} answers any key, so anyone who reaches it can use it. Restart it with RERUN_API_KEY set to a long random string, then enter that key.",
     "pairingTokenInvalid": "This pairing token is not valid.",
     "serverSentNoKey": "The server sent no key.",
     "serverSentNoUrl": "The server did not say where it can be reached. Set RERUN_PUBLIC_URL on it.",
