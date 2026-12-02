@@ -28,6 +28,7 @@
         "i18n:index": "node scripts/i18n-index.mjs",
         "i18n:translate": "node scripts/i18n-translate.mjs",
         "security:start": "node scripts/security-start.mjs",
+        "slack:lab": "cd apps/ui && ../engine/node_modules/.bin/tsx scripts/slack-lab.mts",
         "dev:landing": "pnpm --dir cloud/apps/landing dev",
         "dev:emails": "pnpm build:contracts && pnpm --filter @rerun/emails dev",
         "dev:docs": "cd apps/docs && npx --yes mint dev --port 3333",
