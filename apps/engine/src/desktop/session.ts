@@ -3,14 +3,16 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { delimiter, resolve } from 'node:path'
 import { connect } from 'node:net'
-import { fileURLToPath } from 'node:url'
+import type { EngineBrand } from '@rerun/contracts'
 import { readAgentConfig } from '../agents/loader.js'
+import { boxBrand, onBrandChange, refreshBrand } from '../brand/brand.js'
 import { desktopEnabled, env } from '../config/env.js'
 import { holdDisplay } from '../tools/virtual-display.js'
 import { inheritedEnv } from '../lib/child-env.js'
 import { HttpError } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 import { INTERACTIVE_ENV } from '../runtime/resources/cgroups.js'
+import { DESKTOP_ASSETS_DIR, desktopLook, GROUND, type DesktopLook } from './look.js'
 import { barConfig, dockConfig, openboxConfig } from './panels.js'
 
 // The X convention: display :N is served on 5900 + N, so two agents never share a port.
@@ -19,7 +21,6 @@ const REQUIRED_BINARIES = ['openbox', 'x11vnc', 'xdotool']
 // Without these the screen still works, bare: the app then draws the launcher itself.
 const PANEL_BINARIES = ['tint2', 'curl']
 export const SCREEN_CAPTURE_BINARY = 'maim'
-const ASSETS_DIR = fileURLToPath(new URL('../../assets/desktop', import.meta.url))
 const DEFAULT_DATA_DIRS = '/usr/local/share:/usr/share'
 const IDLE_STOP_MS = 5 * 60_000
 // Long enough to cover the pause between two clicks, short enough that the agent picks its work back up.
@@ -32,7 +33,7 @@ const KILL_GRACE_MS = 2_000
 const PORT_FREE_TIMEOUT_MS = KILL_GRACE_MS + 500
 
 export type Desktop = { display: string; vncPort: number }
-type RunningDesktop = Desktop & { children: ChildProcess[]; releaseDisplay: () => void }
+type RunningDesktop = Desktop & { children: ChildProcess[]; releaseDisplay: () => void; dockPanel: ChildProcess | null }
 type Screen = { desktop: Promise<RunningDesktop> | null; viewers: number; drivers: number; lastDriverInput: number; holds: number; idleTimer: NodeJS.Timeout | null; dock: boolean }
 export type DesktopOptions = { timeZone?: string }
 
@@ -42,6 +43,7 @@ const liveChildren = new Set<ChildProcess>()
 let available = false
 let computer = false
 let exitHooked = false
+let followingBrand = false
 
 export function onPath(binary: string): boolean {
     return (process.env.PATH ?? '').split(delimiter).some(dir => dir && existsSync(resolve(dir, binary)))
@@ -136,9 +138,45 @@ function writeConfig(name: string, content: string): string {
     return file
 }
 
+// The brand is asked again as a screen opens: the first screen of an organization's machine, opened
+// before any run, must not show Rerun.
+const lookOfTheBrand = (): Promise<DesktopLook> => refreshBrand().then(() => desktopLook(boxBrand()))
+
+const writeDockConfig = (look: DesktopLook): string => writeConfig('dock.tint2rc', dockConfig(look.iconsDir, look.accent))
+
+// The panels fake their transparency from the picture on the root window, so it is painted first.
+function paintWallpaper(display: string, look: DesktopLook): void {
+    if (!onPath('hsetroot')) return
+    const picture = look.wallpaper ? ['-cover', look.wallpaper] : ['-solid', GROUND]
+    spawn('hsetroot', picture, { stdio: 'ignore', env: desktopEnv(display) }).once('error', () => {})
+}
+
+// A screen left open while its brand changes takes the new one on: hsetroot paints over the old
+// picture, and tint2 reads its configuration again on SIGUSR1.
+async function wearBrand(brand: EngineBrand): Promise<void> {
+    const look = await desktopLook(brand)
+    let dockConfigWritten = false
+    for (const screen of screens.values()) {
+        const running = await screen.desktop?.catch(() => null)
+        if (!running) continue
+        paintWallpaper(running.display, look)
+        if (!running.dockPanel || hasExited(running.dockPanel)) continue
+        if (!dockConfigWritten) writeDockConfig(look)
+        dockConfigWritten = true
+        running.dockPanel.kill('SIGUSR1')
+    }
+}
+
+function followBrand(): void {
+    if (followingBrand) return
+    followingBrand = true
+    onBrandChange(brand => void wearBrand(brand).catch(err => logger.warn({ err: String(err) }, 'the screen could not take the new brand on')))
+}
+
 // The dock asks this engine to open what is clicked, so each panel is told whose screen it sits on.
 // The panels are the one child given the engine's key: their click handler authenticates with it.
-async function startPanels(agentId: string, display: string, timeZone?: string): Promise<ChildProcess[]> {
+// The dock comes first.
+async function startPanels(agentId: string, display: string, look: DesktopLook, timeZone?: string): Promise<ChildProcess[]> {
     const apiKey = env().RERUN_API_KEY
     const panelEnv = {
         ...desktopEnv(display),
@@ -148,12 +186,13 @@ async function startPanels(agentId: string, display: string, timeZone?: string):
         RERUN_DESKTOP_ENGINE: `http://127.0.0.1:${env().RERUN_PORT}`,
         ...(timeZone ? { TZ: timeZone } : {}),
     }
-    const configs = [writeConfig('dock.tint2rc', dockConfig(resolve(ASSETS_DIR, 'icons'))), writeConfig('bar.tint2rc', barConfig())]
+    const configs = [writeDockConfig(look), writeConfig('bar.tint2rc', barConfig())]
     return configs.map(config => spawn('tint2', ['-c', config], { stdio: 'ignore', env: panelEnv }))
 }
 
 async function start(agentId: string, { timeZone }: DesktopOptions): Promise<RunningDesktop> {
-    const { display, release: releaseDisplay } = await holdDisplay(agentId)
+    followBrand()
+    const [{ display, release: releaseDisplay }, look] = await Promise.all([holdDisplay(agentId), lookOfTheBrand()])
     if (!display) {
         releaseDisplay()
         throw new HttpError(503, 'This box has no display.')
@@ -166,9 +205,8 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
         throw new HttpError(503, 'The desktop did not start.')
     }
     const options = { stdio: 'ignore' as const, env: desktopEnv(display) }
-    const themed = { ...options, env: { ...options.env, XDG_DATA_DIRS: `${ASSETS_DIR}:${process.env.XDG_DATA_DIRS || DEFAULT_DATA_DIRS}` } }
-    // The panels fake their transparency from the picture on the root window, so it is painted first.
-    if (onPath('hsetroot')) spawn('hsetroot', ['-cover', resolve(ASSETS_DIR, 'wallpaper.png')], options).once('error', () => {})
+    const themed = { ...options, env: { ...options.env, XDG_DATA_DIRS: `${DESKTOP_ASSETS_DIR}:${process.env.XDG_DATA_DIRS || DEFAULT_DATA_DIRS}` } }
+    paintWallpaper(display, look)
     const children = [
         spawn('openbox', ['--config-file', writeConfig('openbox.xml', openboxConfig())], themed),
         // -noprimary: only a copy reaches the viewer's clipboard, not every selection made on the screen.
@@ -182,7 +220,7 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
         })
         liveChildren.add(child)
     }
-    const panels = PANEL_BINARIES.every(onPath) ? await startPanels(agentId, display, timeZone) : []
+    const panels = PANEL_BINARIES.every(onPath) ? await startPanels(agentId, display, look, timeZone) : []
     for (const panel of panels) {
         panel.once('error', err => logger.warn({ err: String(err), agentId }, 'desktop panel failed'))
         // A screen that lost its dock stays up: the app goes back to drawing the launcher.
@@ -204,7 +242,7 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
         throw err
     }
     logger.info({ agentId, display, vncPort }, 'desktop started')
-    return { display, vncPort, children, releaseDisplay }
+    return { display, vncPort, children, releaseDisplay, dockPanel: panels[0] ?? null }
 }
 
 function armIdleStop(agentId: string): void {

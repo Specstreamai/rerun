@@ -14,6 +14,9 @@ const state = vi.hoisted(() => ({
     vncUp: true,
     portTaken: false,
     vncLingerMs: 0,
+    brand: { name: 'Rerun', whiteLabel: false, supportEmail: null, color: null as string | null, iconUrl: null },
+    brandListeners: [] as Array<(brand: unknown) => void>,
+    drawFails: false,
 }))
 
 function fakeChild(): FakeChild {
@@ -68,6 +71,20 @@ vi.mock('../tools/virtual-display.js', () => ({
     },
 }))
 vi.mock('../lib/logger.js', () => ({ logger: { info() {}, warn() {} } }))
+vi.mock('../brand/brand.js', () => ({
+    boxBrand: () => state.brand,
+    refreshBrand: async () => {},
+    onBrandChange: (listener: (brand: unknown) => void) => state.brandListeners.push(listener),
+}))
+vi.mock('./look.js', () => ({
+    DESKTOP_ASSETS_DIR: '/opt/rerun/apps/engine/assets/desktop',
+    GROUND: '#0a0a0a',
+    desktopLook: async (brand: typeof state.brand) => {
+        if (!brand.whiteLabel) return { wallpaper: '/opt/rerun/apps/engine/assets/desktop/wallpaper.png', iconsDir: '/opt/rerun/apps/engine/assets/desktop/icons', accent: '#4d34f7' }
+        if (state.drawFails) return { wallpaper: null, iconsDir: '/opt/rerun/apps/engine/assets/desktop/icons', accent: brand.color ?? '#3a3a3a' }
+        return { wallpaper: `/tmp/rerun-desktop/look-${brand.name}/wallpaper.png`, iconsDir: `/tmp/rerun-desktop/look-${brand.name}/icons`, accent: brand.color ?? '#3a3a3a' }
+    },
+}))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 
@@ -89,6 +106,9 @@ beforeEach(() => {
     state.vncUp = true
     state.portTaken = false
     state.vncLingerMs = 0
+    state.brand = { name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null }
+    state.brandListeners = []
+    state.drawFails = false
     vi.stubEnv('PATH', '/usr/bin')
     vi.stubEnv('RERUN_DESKTOP', 'on')
     vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
@@ -283,6 +303,43 @@ describe('desktop session', () => {
         })
         expect(state.spawns[4]!.env.RERUN_API_KEY).toBe('engine-key')
         expect(session.runningDesktops()).toEqual([{ agentId: 'a1', viewers: 0, dock: true }])
+    })
+
+    it('wears the brand of an organization, and never Rerun when its picture could not be drawn', async () => {
+        state.panels = true
+        state.brand = { name: 'Northwind', whiteLabel: true, supportEmail: null, color: '#0ea5e9', iconUrl: null }
+        const session = await freshModule()
+        await session.ensureDesktop('a1')
+        expect(state.spawns[0]).toMatchObject({ command: 'hsetroot', args: ['-cover', '/tmp/rerun-desktop/look-Northwind/wallpaper.png'] })
+
+        state.drawFails = true
+        state.brand = { ...state.brand, name: 'Aurora' }
+        await session.ensureDesktop('a2')
+        expect(state.spawns.filter(s => s.command === 'hsetroot').at(-1)!.args).toEqual(['-solid', '#0a0a0a'])
+    })
+
+    it('takes a new brand on while the screen is open, without starting it again', async () => {
+        state.panels = true
+        const session = await freshModule()
+        await session.ensureDesktop('a1')
+        await session.ensureDesktop('a2')
+        const before = state.spawns.length
+        const children = state.children as FakeChild[]
+
+        state.brand = { name: 'Northwind', whiteLabel: true, supportEmail: null, color: '#0ea5e9', iconUrl: null }
+        for (const listener of state.brandListeners) listener(state.brand)
+        await vi.advanceTimersByTimeAsync(0)
+
+        expect(state.brandListeners).toHaveLength(1)
+        expect(state.spawns.slice(before).map(s => [s.command, s.env.DISPLAY, ...s.args])).toEqual([
+            ['hsetroot', ':42', '-cover', '/tmp/rerun-desktop/look-Northwind/wallpaper.png'],
+            ['hsetroot', ':43', '-cover', '/tmp/rerun-desktop/look-Northwind/wallpaper.png'],
+        ])
+        expect(children.slice(0, 10).map(child => child.signals)).toEqual([[], [], [], ['SIGUSR1'], [], [], [], [], ['SIGUSR1'], []])
+        expect(session.runningDesktops()).toEqual([
+            { agentId: 'a1', viewers: 0, dock: true },
+            { agentId: 'a2', viewers: 0, dock: true },
+        ])
     })
 
     it('stays up when the wallpaper is painted or the dock dies, and then says it has no dock', async () => {

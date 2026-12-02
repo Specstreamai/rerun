@@ -195,7 +195,9 @@ programs by name (`pkill -f`, `killall`) stops them for every agent of the engin
 
 Where `tint2` and `hsetroot` are installed too, the screen is a small computer: a wallpaper, a top
 bar with the agent's name and the time, and a dock that opens the browser, the files and the
-terminal. A screen reports it as `dock: true`; without it the caller draws its own launcher.
+terminal. A screen reports it as `dock: true`; without it the caller draws its own launcher. Under
+an organization's brand, the wallpaper carries its icon and its name, and its color lights the
+wallpaper and the tiles of the dock.
 
 Every route under `/agents/:id/desktop` answers `404` for an unknown agent.
 
