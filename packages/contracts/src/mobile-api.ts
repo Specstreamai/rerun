@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { featureRequestSendSchema } from './chat-hitl.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
@@ -232,6 +233,8 @@ export const mobileApi = {
     replyToConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/reply', body: conversationReplySchema, response: conversationReplyResultSchema, errors: { 409: hubErrorSchema } }),
     listSkillProposals: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/skill-proposals', response: skillProposalsListSchema }),
     decideSkillProposal: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/skill-proposals', body: skillProposalDecideRequestSchema, response: skillProposalDecidedSchema }),
+    // The request a coworker or the Chief of Staff drafted for the Rerun team, as the card sends it.
+    sendFeatureRequest: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/feature-requests', body: featureRequestSendSchema, response: 'none' }),
     getPublishedLink: hubEndpoint({ method: 'GET', path: '/api/v1/published/{slug}', response: publishedLinkReadSchema }),
     makePublishedLinkPublic: hubEndpoint({ method: 'PATCH', path: '/api/v1/published/{slug}', body: makePublishedPublicSchema, response: publishedLinkChangedSchema }),
     dismissPublishedAccessRequest: hubEndpoint({ method: 'DELETE', path: '/api/v1/published/{slug}/access-request', response: 'none' }),

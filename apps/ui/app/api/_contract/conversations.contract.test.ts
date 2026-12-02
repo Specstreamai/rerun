@@ -30,6 +30,13 @@ const engine = vi.hoisted(() => ({
 }))
 
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
+// Rerun Cloud has a team at the other end of a request; a self-hosted install has none.
+const cloud = vi.hoisted(() => ({ featureRequests: true }))
+vi.mock('@rerun/cloud/feature-requests', () => ({
+    get FEATURE_REQUESTS_ENABLED() {
+        return cloud.featureRequests
+    },
+}))
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
     requireWorkspaceContext: async () => state.ctx,
@@ -500,6 +507,45 @@ describe('a conversation in the mobile app', () => {
                     ],
                 },
             ])
+        })
+    })
+
+    describe('a request to the Rerun team', () => {
+        const request = { toolCallId: 'toolu_request', kind: 'bug', title: 'Request cards do not show on Android', description: 'The card the Chief of Staff drafts never shows in the app.', workaround: 'Open the chat on the web.' } as const
+
+        it('sends the card of the Chief of Staff, edited, with a copy of the conversation', async () => {
+            const { POST } = await import('@/app/api/v1/conversations/[id]/feature-requests/route')
+            await expectContract(mobileApi.sendFeatureRequest, await callRoute(POST, mobileApi.sendFeatureRequest, { params: { id: CHIEF_MINE }, body: { scope: 'foreman', ...request } }))
+            const [write] = state.db?.writes('feature_requests') ?? []
+            expect(write.method).toBe('upsert')
+            expect(write.payload).toMatchObject({ workspace_id: 7, user_id: 'user-ada', foreman_conversation_id: CHIEF_MINE, tool_call_id: 'toolu_request', kind: 'bug', title: 'Request cards do not show on Android', workaround: 'Open the chat on the web.' })
+            expect((write.payload as { transcript: unknown[] }).transcript).toHaveLength(3)
+        })
+
+        it("sends a coworker's card from its session", async () => {
+            const { POST } = await import('@/app/api/v1/conversations/[id]/feature-requests/route')
+            await expectContract(mobileApi.sendFeatureRequest, await callRoute(POST, mobileApi.sendFeatureRequest, { params: { id: BAKERIES }, body: request }))
+            expect(state.db?.writes('feature_requests')).toMatchObject([{ payload: { agent_id: AGENT, session_id: BAKERIES, tool_call_id: 'toolu_request' } }])
+        })
+
+        it('answers 404 for a conversation of another workspace', async () => {
+            const { POST } = await import('@/app/api/v1/conversations/[id]/feature-requests/route')
+            const res = await callRoute(POST, mobileApi.sendFeatureRequest, { params: { id: ELSEWHERE }, body: request })
+            expect(res.status).toBe(404)
+            await expectContract(mobileApi.sendFeatureRequest, res, 404)
+            expect(state.db?.writes('feature_requests')).toEqual([])
+        })
+
+        it('answers 403 where no team receives requests', async () => {
+            cloud.featureRequests = false
+            try {
+                const { POST } = await import('@/app/api/v1/conversations/[id]/feature-requests/route')
+                const res = await callRoute(POST, mobileApi.sendFeatureRequest, { params: { id: CHIEF_MINE }, body: { scope: 'foreman', ...request } })
+                expect(await expectContract(mobileApi.sendFeatureRequest, res, 403)).toMatchObject({ code: 'featureRequestsUnavailable' })
+                expect(state.db?.writes('feature_requests')).toEqual([])
+            } finally {
+                cloud.featureRequests = true
+            }
         })
     })
 

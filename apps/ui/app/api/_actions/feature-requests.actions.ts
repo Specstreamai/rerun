@@ -7,7 +7,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { failure, type ActionFailure } from '@/lib/i18n/action-error'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { FEATURE_REQUESTS_ENABLED } from '@rerun/cloud/feature-requests'
-import { FEATURE_REQUEST_KINDS, FEATURE_REQUEST_LIMITS, isWhiteLabel } from '@rerun/contracts'
+import { featureRequestSendSchema, isWhiteLabel } from '@rerun/contracts'
 import { z } from 'zod'
 
 type FeatureRequestInsert = Database['public']['Tables']['feature_requests']['Insert']
@@ -16,15 +16,7 @@ export type SendFeatureRequestResult = { ok: true } | ActionFailure
 
 const toolCallIdSchema = z.string().min(1).max(200)
 
-const sendSchema = z.object({
-    sessionId: z.string().uuid(),
-    scope: z.enum(['agent', 'foreman']).default('agent'),
-    toolCallId: toolCallIdSchema,
-    kind: z.enum(FEATURE_REQUEST_KINDS),
-    title: z.string().trim().min(1).max(FEATURE_REQUEST_LIMITS.title),
-    description: z.string().trim().max(FEATURE_REQUEST_LIMITS.description),
-    workaround: z.string().trim().max(FEATURE_REQUEST_LIMITS.workaround).optional(),
-})
+const sendSchema = featureRequestSendSchema.extend({ sessionId: z.string().uuid() })
 
 // What the person sent from the card, edited or not, lands where the Rerun team reads it, with the
 // conversation copied beside it: the Box holding it may be gone by the time anyone opens it.

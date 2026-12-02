@@ -8648,6 +8648,88 @@
                 "x-mobile-api": "getActiveRun"
             }
         },
+        "/api/v1/conversations/{id}/feature-requests": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "description": {
+                                        "maxLength": 5000,
+                                        "type": "string"
+                                    },
+                                    "kind": {
+                                        "enum": [
+                                            "feature",
+                                            "bug",
+                                            "improvement"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "scope": {
+                                        "default": "agent",
+                                        "enum": [
+                                            "agent",
+                                            "foreman"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "maxLength": 200,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "toolCallId": {
+                                        "maxLength": 200,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "workaround": {
+                                        "maxLength": 1000,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "toolCallId",
+                                    "kind",
+                                    "title",
+                                    "description"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "sendFeatureRequest"
+            }
+        },
         "/api/v1/conversations/{id}/feedback": {
             "get": {
                 "parameters": [

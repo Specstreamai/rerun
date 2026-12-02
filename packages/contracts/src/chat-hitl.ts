@@ -1,6 +1,8 @@
 // The shape of every human-in-the-loop tool call the engine can pause on, read back from the raw
 // tool input. Lives here because the web chat and the iOS one both parse it, and because the
 // strings sent back are a protocol the agent reads: two wordings would be two protocols.
+import { z } from 'zod'
+
 import { appendAttachmentsRef, attachmentDisplayName, buildAttachmentsRef, parseAttachments } from './chat-attachments.js'
 import { stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
 import type { TakeoverResult } from './desktop.js'
@@ -65,6 +67,17 @@ export const FEATURE_REQUEST_KINDS = ['feature', 'bug', 'improvement'] as const 
 
 // What the hub accepts once the person has edited the draft: the card's fields stop there too.
 export const FEATURE_REQUEST_LIMITS = { title: 200, description: 5_000, workaround: 1_000 } as const
+
+// What a card sends, from the web or the app. The conversation it came from is named apart: `scope`
+// says whether it is a coworker's session or one of the Chief of Staff's.
+export const featureRequestSendSchema = z.object({
+    scope: z.enum(['agent', 'foreman']).default('agent'),
+    toolCallId: z.string().min(1).max(200),
+    kind: z.enum(FEATURE_REQUEST_KINDS),
+    title: z.string().trim().min(1).max(FEATURE_REQUEST_LIMITS.title),
+    description: z.string().trim().max(FEATURE_REQUEST_LIMITS.description),
+    workaround: z.string().trim().max(FEATURE_REQUEST_LIMITS.workaround).optional(),
+})
 
 // `workaround`: what the person can already do today, when there is a way around the gap.
 export type FeatureRequestDraft = { kind: FeatureRequestKind; title: string; description: string; workaround?: string }
