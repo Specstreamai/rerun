@@ -1,7 +1,7 @@
 import { readFile, rm } from 'node:fs/promises'
 import { env } from '../../config/env.js'
 import { openSecretsForCommand } from '../secrets.js'
-import { dataKeys } from '../../secrets/keyring.js'
+import { dataKeys, holdsDataKey, secretsHealth, type KeyReason } from '../../secrets/keyring.js'
 import { listSecretFiles } from '../../secrets/paths.js'
 import { openContent, sealedKeyId, secretFileKind, SEALED_ENV_KEY, SealedSecretError } from '../../secrets/seal.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
@@ -26,10 +26,20 @@ async function forget(path: string, content: string): Promise<void> {
     await writeFileAtomic(path, kept.join('\n'), { mode: 0o600 })
 }
 
+// Why the app handed no key, when its key may still come: nothing is given up on those, the app has
+// not said that no key opens the files.
+const KEY_MAY_STILL_COME: Partial<Record<KeyReason, string>> = {
+    'no-hub': 'this engine knows no app to ask for its key',
+    unlinked: 'the app links this engine to no workspace yet',
+    refused: 'the app refused this engine its key',
+    unreachable: 'the app did not answer',
+}
+
 // Puts every sealed credential back in clear, before going back to an engine that cannot read them or
 // moving the data-dir to another workspace. Run with the engine stopped: it writes the files the engine
 // would be writing too. `--forget` gives up what no key of the hub opens (a data-dir moved to another
-// workspace), so the box starts again with those credentials to enter anew.
+// workspace), so the box starts again with those credentials to enter anew. It gives up nothing until
+// the app has answered: an app out of reach for a moment must not cost every credential.
 export async function unsealCommand(args: string[]): Promise<void> {
     const forgetUnopened = args.includes('--forget')
     if (await engineAnswers()) {
@@ -38,6 +48,7 @@ export async function unsealCommand(args: string[]): Promise<void> {
         return
     }
     await openSecretsForCommand()
+    const keyMayStillCome = holdsDataKey() ? undefined : KEY_MAY_STILL_COME[secretsHealth().reason as KeyReason]
     let opened = 0
     let forgotten = 0
     const unopened: string[] = []
@@ -50,7 +61,7 @@ export async function unsealCommand(args: string[]): Promise<void> {
             opened += 1
         } catch (err) {
             if (!(err instanceof SealedSecretError)) throw err
-            if (!forgetUnopened) {
+            if (!forgetUnopened || keyMayStillCome) {
                 unopened.push(path)
                 continue
             }
@@ -60,7 +71,12 @@ export async function unsealCommand(args: string[]): Promise<void> {
     }
     process.stdout.write(`${opened} file(s) put back in clear${forgotten ? `, ${forgotten} given up` : ''}.\n`)
     if (unopened.length) {
-        process.stderr.write(`${unopened.length} file(s) open with no key the app hands this engine:\n${unopened.map(path => `  ${path}`).join('\n')}\nRun rerun unseal --forget to give them up.\n`)
+        const files = unopened.map(path => `  ${path}`).join('\n')
+        process.stderr.write(
+            keyMayStillCome
+                ? `${unopened.length} sealed file(s) left as they are, ${keyMayStillCome}:\n${files}\nRun rerun unseal again once the app hands this engine its key.\n`
+                : `${unopened.length} file(s) open with no key the app hands this engine:\n${files}\nRun rerun unseal --forget to give them up.\n`,
+        )
         process.exitCode = 1
     }
 }

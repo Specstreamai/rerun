@@ -26,13 +26,28 @@ let out = ''
 let err = ''
 
 function hubHands(keys: Array<{ id: string; key: Buffer }>) {
+    hubAnswers(async () => new Response(JSON.stringify({ keys: keys.map(k => ({ id: k.id, key: k.key.toString('base64') })), callerMatches: true }), { status: 200 }))
+}
+
+function hubAnswers(answer: () => Promise<Response>) {
     vi.stubGlobal(
         'fetch',
         vi.fn(async (url: string) => {
             if (url.startsWith('http://127.0.0.1')) throw new Error('connection refused')
-            return new Response(JSON.stringify({ keys: keys.map(k => ({ id: k.id, key: k.key.toString('base64') })), callerMatches: true }), { status: 200 })
+            return answer()
         }),
     )
+}
+
+async function expectNothingGivenUp(why: RegExp) {
+    await unsealCommand(['--forget'])
+    expect((await readFile(envPath(), 'utf8')).startsWith('RERUN_SEALED_V1=')).toBe(true)
+    expect(existsSync(mcpTokenPath('a1', 'linear'))).toBe(true)
+    expect(existsSync(mcpTokenPath('a1', 'notion'))).toBe(true)
+    expect(out).toMatch(/0 file\(s\) put back in clear\./)
+    expect(err).toMatch(why)
+    expect(err).not.toMatch(/--forget/)
+    expect(process.exitCode).toBe(1)
 }
 
 beforeEach(async () => {
@@ -88,5 +103,17 @@ describe('rerun unseal', () => {
         expect(existsSync(mcpTokenPath('a1', 'notion'))).toBe(false)
         expect(out).toMatch(/0 file\(s\) put back in clear, 3 given up/)
         expect(process.exitCode).toBeUndefined()
+    })
+
+    it('gives up nothing with --forget while the app does not answer', async () => {
+        hubAnswers(async () => {
+            throw new Error('fetch failed')
+        })
+        await expectNothingGivenUp(/the app did not answer/)
+    })
+
+    it('gives up nothing with --forget on an engine the app links to no workspace yet', async () => {
+        hubAnswers(async () => new Response('Unauthorized', { status: 401 }))
+        await expectNothingGivenUp(/links this engine to no workspace yet/)
     })
 })

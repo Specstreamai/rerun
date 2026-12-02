@@ -104,17 +104,23 @@ export const mcpPackagesDir = () => resolve(dataDir(), 'mcp-packages')
 // what data-dir step 11 creates; the engine empties it at start.
 export const mcpCredentialsDir = () => resolve(dataDir(), 'mcp-credentials')
 
+// The tmpfs folder of this uid and data-dir: where a process systemd gave no runtime directory keeps
+// those files, a CLI command run beside the service included. Null on a machine without /dev/shm.
+export function mcpCredentialsSharedMemoryDir(): string | null {
+    if (!existsSync('/dev/shm')) return null
+    const owner = `${process.getuid?.() ?? 'user'}-${createHash('sha256').update(dataDir()).digest('hex').slice(0, 12)}`
+    return resolve('/dev/shm', `rerun-${owner}`, 'mcp-credentials')
+}
+
 // The files a `${file:VAR}` of an MCP server points at, one folder per coworker and per Vault item,
 // written again from its `.env` at each launch. In memory, never on the data-dir's disk: the runtime
-// directory systemd gives the service, else a tmpfs folder of this uid and data-dir, else (a machine
-// without /dev/shm) the data-dir, where no archive, template, copy of a coworker nor file route
-// reaches them. Emptied at each start.
+// directory systemd gives the service, else the tmpfs folder above, else (a machine without /dev/shm)
+// the data-dir, where no archive, template, copy of a coworker nor file route reaches them. Emptied at
+// each start.
 export function mcpCredentialsRuntimeDir(): string {
     const runtime = process.env.RUNTIME_DIRECTORY?.split(':')[0]
     if (runtime) return resolve(runtime, 'mcp-credentials')
-    if (!existsSync('/dev/shm')) return mcpCredentialsDir()
-    const owner = `${process.getuid?.() ?? 'user'}-${createHash('sha256').update(dataDir()).digest('hex').slice(0, 12)}`
-    return resolve('/dev/shm', `rerun-${owner}`, 'mcp-credentials')
+    return mcpCredentialsSharedMemoryDir() ?? mcpCredentialsDir()
 }
 
 export const agentMcpCredentialsDir = (id: string) => resolve(mcpCredentialsRuntimeDir(), 'agents', pathSegment(id, 'agent id'))

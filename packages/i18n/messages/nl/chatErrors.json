@@ -25,7 +25,8 @@
         "session_gone": "Gesprek niet beschikbaar",
         "machine_memory": "Geheugen van de machine vol",
         "machine_disk": "Schijf van de machine vol",
-        "machine_busy": "Machine te druk"
+        "machine_busy": "Machine te druk",
+        "machine_starting": "Machine start op"
     },
     "messages": {
         "budget": "Je {brand}-tegoed is op voor deze periode. Voeg credits toe of wacht op de maandelijkse reset.",
@@ -38,7 +39,8 @@
         "session_gone": "Deze coworker kan dit gesprek niet meer bereiken, dus het bericht is niet verstuurd. Begin een nieuw gesprek om verder te gaan.",
         "machine_memory": "Het geheugen van je machine liep vol en een opdracht is gestopt. Sluit de browsers die de coworkers niet meer nodig hebben, geef ze kleinere stappen, of stap over op een grotere machine.",
         "machine_disk": "De schijf van je machine is vol, dus er kan niets meer worden opgeslagen. Verwijder bestanden die de coworkers niet meer nodig hebben, of voeg opslag toe.",
-        "machine_busy": "Je machine had het te druk om op tijd te antwoorden: er draait te veel tegelijk op. Probeer het zo opnieuw, of stap over op een grotere machine."
+        "machine_busy": "Je machine had het te druk om op tijd te antwoorden: er draait te veel tegelijk op. Probeer het zo opnieuw, of stap over op een grotere machine.",
+        "machine_starting": "Je machine start opnieuw op en is nog niet klaar. Probeer het zo opnieuw."
     },
     "limits": {
         "titles": {

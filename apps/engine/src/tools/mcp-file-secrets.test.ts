@@ -120,4 +120,20 @@ describe('the folder of the credential files', () => {
         expect(await mode(mcpCredentialsRuntimeDir())).toBe(0o700)
         if (mcpCredentialsRuntimeDir() !== mcpCredentialsDir()) expect(existsSync(mcpCredentialsDir())).toBe(false)
     })
+
+    it.skipIf(!existsSync('/dev/shm'))('empties, under systemd, what a command run beside the service left in memory', async () => {
+        const { mcpCredentialsSharedMemoryDir } = await import('../config/paths.js')
+        const { resetCredentialFiles } = await import('./mcp-file-secrets.js')
+        const fromCommand = await materializeFileSecrets(firebase(), { FIREBASE_SA: SERVICE_ACCOUNT }, agentMcpCredentialsDir('agent-cli'))
+        const before = process.env.RUNTIME_DIRECTORY
+        try {
+            process.env.RUNTIME_DIRECTORY = mkdtempSync(resolve(tmpdir(), 'rerun-runtime-'))
+            await resetCredentialFiles()
+            expect(existsSync(fromCommand.env.GOOGLE_APPLICATION_CREDENTIALS)).toBe(false)
+            expect(existsSync(mcpCredentialsSharedMemoryDir()!)).toBe(false)
+        } finally {
+            if (before === undefined) delete process.env.RUNTIME_DIRECTORY
+            else process.env.RUNTIME_DIRECTORY = before
+        }
+    })
 })

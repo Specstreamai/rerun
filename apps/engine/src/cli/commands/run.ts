@@ -40,16 +40,24 @@ import { startResourceMonitor } from '../../runtime/resources/monitor.js'
 // One ask before anything reads a credential, bounded so a hub down never holds the boot.
 const BOOT_KEY_TIMEOUT_MS = 10_000
 
-// What needs the credentials open. Run at boot when they are, or the moment the hub hands their key.
-// Never a reason to exit: five failed starts would send systemd back to the previous release.
-async function startWithSecrets(): Promise<() => void> {
-    // Here and not in prepareDataDir: the CLI commands that also prepare the folder run beside a live
-    // engine, and the skills it writes take locks that only hold inside one process.
-    await reconcileVault()
+// What needs the credentials open: at boot when they are, or the moment the hub hands their key.
+function startScheduling(): () => void {
     void refreshPlanLimitsOnBoot()
     const stop = startScheduler()
     logger.info('scheduler started')
     return stop
+}
+
+// What the boot held back while the credentials were sealed. At boot a step that fails ends the
+// process and systemd starts it again; here nothing would, so a failed step is logged and the
+// scheduler starts all the same.
+async function startHeldBack(): Promise<() => void> {
+    forgetVaultCache()
+    forgetConnectionCache()
+    for (const [step, run] of [['connections', reconcileConnections], ['vault', reconcileVault]] as const) {
+        await run().catch(err => logger.error({ step, err: String(err) }, 'a step held back until the credentials opened failed: the scheduler starts without it'))
+    }
+    return startScheduling()
 }
 
 function refreshPlanLimitsOnBoot(): Promise<void> {
@@ -90,13 +98,13 @@ export async function runCommand(): Promise<void> {
     let stopScheduler = () => {}
     if (secrets.state === 'locked') {
         onSecretsUnlocked(async () => {
-            forgetVaultCache()
-            forgetConnectionCache()
-            await reconcileConnections()
-            stopScheduler = await startWithSecrets()
+            stopScheduler = await startHeldBack()
         })
     } else {
-        stopScheduler = await startWithSecrets()
+        // Here and not in prepareDataDir: the CLI commands that also prepare the folder run beside a live
+        // engine, and the skills it writes take locks that only hold inside one process.
+        await reconcileVault()
+        stopScheduler = startScheduling()
     }
     // Also what gives its key to a box of the pool linked after it started, and to a server that
     // pairs after it started.

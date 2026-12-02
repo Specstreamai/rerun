@@ -1,6 +1,8 @@
+import { ENGINE_SECRETS_LOCKED_CODE } from './engine-data-key.js'
+
 // What the chat can say something useful about. `generic` is the catch-all, and still gets a block
 // of its own rather than the raw provider text.
-export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'generic'
+export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'machine_starting' | 'generic'
 
 // The AI SDK throws `new Error(await response.text())` on a failed /api/chat request, so
 // what reaches the UI is the raw response body: the `Response.json({ error })` envelope of
@@ -124,9 +126,7 @@ export const CONTEXT_WINDOW = /context.?window|too many tokens|prompt is too lon
 // it has measured it.
 export const MACHINE_MEMORY = /memory of the machine (is full|filled up)|cannot allocate memory|\benomem\b/i
 export const MACHINE_DISK = /disk of the machine is full|sqlite_full|database or disk is full|\bdisk_full\b/i
-// An engine that restarted while the app was out of reach waits for the key of its credentials: the
-// same answer as a busy machine, a moment and it is back.
-export const MACHINE_BUSY = /machine was too busy|\bsecrets_locked\b/i
+export const MACHINE_BUSY = /machine was too busy/i
 
 // The API quotes the field names ("Invalid `signature` in `thinking` block"), a copy pasted out of a
 // chat often loses the backticks.
@@ -167,6 +167,9 @@ export function classifyChatError(message: string): ChatErrorKind {
     if (MACHINE_DISK.test(m)) return 'machine_disk'
     if (MACHINE_MEMORY.test(m)) return 'machine_memory'
     if (MACHINE_BUSY.test(m)) return 'machine_busy'
+    // An engine that restarted while the app was out of reach waits for the key of its credentials: a
+    // moment and it is back, whatever the size of the machine.
+    if (m.includes(ENGINE_SECRETS_LOCKED_CODE)) return 'machine_starting'
     if (PROVIDER_OVERLOADED.test(m)) return 'overloaded'
     if (CONTEXT_WINDOW.test(m)) return 'context_window'
     // OpenRouter's own wording when the model provider behind it refuses the request. The refusal

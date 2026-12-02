@@ -32,6 +32,7 @@ const ICONS: Record<NoticeKind, ComponentType<{ className?: string }>> = {
     machine_memory: ServerIcon,
     machine_disk: ServerIcon,
     machine_busy: ServerIcon,
+    machine_starting: ServerIcon,
     generic: AlertTriangleIcon,
 }
 
@@ -88,8 +89,9 @@ export function ProviderErrorNotice({ kind, message, onSwitchModel, onOpenConnec
     }
     // A refusal repeats on every send, so only a transient failure is offered a retry. A rejected
     // thinking replay is the engine's, and a fresh run does not carry it. A busy machine or a full
-    // memory clears up as the load drops; a full disk stays full until someone frees it.
-    if ((kind === 'overloaded' || kind === 'generic' || kind === 'thinking_replay' || kind === 'machine_busy' || kind === 'machine_memory') && onRetry) {
+    // memory clears up as the load drops, a machine that restarts is back in a moment; a full disk
+    // stays full until someone frees it.
+    if ((kind === 'overloaded' || kind === 'generic' || kind === 'thinking_replay' || kind === 'machine_busy' || kind === 'machine_starting' || kind === 'machine_memory') && onRetry) {
         actions.push({
             key: 'retry',
             leading: <Icon icon={RotateCwIcon} size="sm" />,

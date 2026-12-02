@@ -194,7 +194,7 @@ vector support: yes
 
 A failed check reads `FAIL <name>: <what is wrong>`, for example `FAIL agents-on-disk: folder without an index row: a2`.
 
-`secrets` fails only when the app refuses this engine its key, or hands one that opens none of the sealed files (a data-dir moved to another workspace). Sealed credentials without any key, on a machine the app does not know, pass: the data-dir is intact and opens once its engine is linked again. `rerun unseal` puts every sealed file back in clear with the key the app hands, the engine stopped; `rerun unseal --forget` gives up what no key opens, so those credentials are entered anew.
+`secrets` fails only when the app refuses this engine its key, or hands one that opens none of the sealed files (a data-dir moved to another workspace). Sealed credentials without any key, on a machine the app does not know, pass: the data-dir is intact and opens once its engine is linked again. `rerun unseal` puts every sealed file back in clear with the key the app hands, the engine stopped; `rerun unseal --forget` gives up what no key opens, so those credentials are entered anew. It gives up nothing until the app has answered: with the app out of reach, an engine it refuses or one it links to no workspace yet, the files stay sealed and the command exits 1.
 
 ---
 

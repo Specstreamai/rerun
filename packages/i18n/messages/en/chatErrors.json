@@ -47,7 +47,8 @@
         "session_gone": "Conversation unavailable",
         "machine_memory": "Machine out of memory",
         "machine_disk": "Machine disk full",
-        "machine_busy": "Machine too busy"
+        "machine_busy": "Machine too busy",
+        "machine_starting": "Machine starting up"
     },
     "messages": {
         "budget": "{brand} credits used up for this period. Add credits or wait for the monthly reset.",
@@ -60,7 +61,8 @@
         "session_gone": "This coworker cannot reach this conversation anymore, so the message was not sent. Start a new conversation to keep going.",
         "machine_memory": "The memory of your machine filled up and a command was stopped. Close the browsers the coworkers no longer need, give them smaller steps, or move to a larger machine.",
         "machine_disk": "The disk of your machine is full, so nothing more can be saved. Delete files the coworkers no longer need, or add storage.",
-        "machine_busy": "Your machine was too busy to answer in time: too much runs on it at once. Try again in a moment, or move to a larger machine."
+        "machine_busy": "Your machine was too busy to answer in time: too much runs on it at once. Try again in a moment, or move to a larger machine.",
+        "machine_starting": "Your machine is restarting and is not ready yet. Try again in a moment."
     },
     "limits": {
         "titles": {

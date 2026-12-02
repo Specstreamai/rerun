@@ -25,7 +25,8 @@
         "session_gone": "Unterhaltung nicht verfügbar",
         "machine_memory": "Arbeitsspeicher der Maschine voll",
         "machine_disk": "Festplatte der Maschine voll",
-        "machine_busy": "Maschine überlastet"
+        "machine_busy": "Maschine überlastet",
+        "machine_starting": "Maschine startet"
     },
     "messages": {
         "budget": "{brand}-Guthaben für diesen Zeitraum aufgebraucht. Lade Guthaben auf oder warte auf die monatliche Erneuerung.",
@@ -38,7 +39,8 @@
         "session_gone": "Dieser Coworker erreicht diese Unterhaltung nicht mehr, daher wurde die Nachricht nicht gesendet. Starte eine neue Unterhaltung, um weiterzumachen.",
         "machine_memory": "Der Arbeitsspeicher deiner Maschine ist voll gelaufen, und ein Befehl wurde gestoppt. Schließe die Browser, die die Coworker nicht mehr brauchen, gib ihnen kleinere Schritte oder wechsle zu einer größeren Maschine.",
         "machine_disk": "Die Festplatte deiner Maschine ist voll, es kann nichts mehr gespeichert werden. Lösche Dateien, die die Coworker nicht mehr brauchen, oder füge Speicher hinzu.",
-        "machine_busy": "Deine Maschine war zu ausgelastet, um rechtzeitig zu antworten: Zu viel läuft gleichzeitig. Versuche es gleich noch einmal oder wechsle zu einer größeren Maschine."
+        "machine_busy": "Deine Maschine war zu ausgelastet, um rechtzeitig zu antworten: Zu viel läuft gleichzeitig. Versuche es gleich noch einmal oder wechsle zu einer größeren Maschine.",
+        "machine_starting": "Deine Maschine startet neu und ist noch nicht bereit. Versuche es gleich noch einmal."
     },
     "limits": {
         "titles": {

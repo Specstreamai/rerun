@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { chmod, mkdir, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { MCP_PLACEHOLDER } from '@rerun/contracts'
-import { mcpCredentialsDir, mcpCredentialsRuntimeDir } from '../config/paths.js'
+import { mcpCredentialsDir, mcpCredentialsRuntimeDir, mcpCredentialsSharedMemoryDir } from '../config/paths.js'
 import type { McpServer } from '../agents/types.js'
 import { logger } from '../lib/logger.js'
 
@@ -35,14 +35,17 @@ async function writeCredentialFile(dir: string, name: string, value: string): Pr
     return path
 }
 
-// At start: what an earlier process wrote is written again by the first launch that needs it, and the
-// folder the files lived in on the data-dir's disk, before they moved to memory, goes.
+// At start: what an earlier process wrote is written again by the first launch that needs it. The
+// folders this process does not use go too: the one of the data-dir's disk, where the files lived
+// before they moved to memory, and the tmpfs one a CLI command run beside the service wrote in.
 export async function resetCredentialFiles(): Promise<void> {
     const runtime = mcpCredentialsRuntimeDir()
     await rm(runtime, { recursive: true, force: true })
     await mkdir(runtime, { recursive: true, mode: 0o700 })
     await chmod(runtime, 0o700)
-    if (runtime !== mcpCredentialsDir()) await rm(mcpCredentialsDir(), { recursive: true, force: true })
+    for (const unused of [mcpCredentialsDir(), mcpCredentialsSharedMemoryDir()]) {
+        if (unused && unused !== runtime) await rm(unused, { recursive: true, force: true })
+    }
 }
 
 // A file lives as long as its variable holds the same value in the `.env` it was written from: a key

@@ -25,7 +25,8 @@
         "session_gone": "Conversation indisponible",
         "machine_memory": "Mémoire de la machine pleine",
         "machine_disk": "Disque de la machine plein",
-        "machine_busy": "Machine trop occupée"
+        "machine_busy": "Machine trop occupée",
+        "machine_starting": "Machine en cours de démarrage"
     },
     "messages": {
         "budget": "Crédits {brand} épuisés pour cette période. Ajoutez des crédits ou attendez la remise à zéro mensuelle.",
@@ -38,7 +39,8 @@
         "session_gone": "Ce coworker n'a plus accès à cette conversation, le message n'a donc pas été envoyé. Démarrez une nouvelle conversation pour continuer.",
         "machine_memory": "La mémoire de votre machine s’est remplie et une commande a été arrêtée. Fermez les navigateurs dont les coworkers n’ont plus besoin, donnez-leur des étapes plus petites, ou passez à une machine plus grande.",
         "machine_disk": "Le disque de votre machine est plein : plus rien ne peut être enregistré. Supprimez les fichiers dont les coworkers n’ont plus besoin, ou ajoutez du stockage.",
-        "machine_busy": "Votre machine était trop occupée pour répondre à temps : trop de choses y tournent à la fois. Réessayez dans un instant, ou passez à une machine plus grande."
+        "machine_busy": "Votre machine était trop occupée pour répondre à temps : trop de choses y tournent à la fois. Réessayez dans un instant, ou passez à une machine plus grande.",
+        "machine_starting": "Votre machine redémarre et n’est pas encore prête. Réessayez dans un instant."
     },
     "limits": {
         "titles": {

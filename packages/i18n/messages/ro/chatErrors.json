@@ -25,7 +25,8 @@
         "session_gone": "Conversație indisponibilă",
         "machine_memory": "Mașina nu mai are memorie",
         "machine_disk": "Discul mașinii este plin",
-        "machine_busy": "Mașina este prea ocupată"
+        "machine_busy": "Mașina este prea ocupată",
+        "machine_starting": "Mașina pornește"
     },
     "messages": {
         "budget": "Creditele {brand} s-au epuizat pentru această perioadă. Adăugați credite sau așteptați resetarea lunară.",
@@ -38,7 +39,8 @@
         "session_gone": "Acest coworker nu mai poate accesa această conversație, așa că mesajul nu a fost trimis. Începeți o conversație nouă pentru a continua.",
         "machine_memory": "Memoria mașinii dumneavoastră s-a umplut și o comandă a fost oprită. Închideți browserele de care coworkerii nu mai au nevoie, dați-le pași mai mici sau treceți la o mașină mai mare.",
         "machine_disk": "Discul mașinii dumneavoastră este plin, așa că nu se mai poate salva nimic. Ștergeți fișierele de care coworkerii nu mai au nevoie sau adăugați spațiu de stocare.",
-        "machine_busy": "Mașina dumneavoastră a fost prea ocupată pentru a răspunde la timp: rulează prea multe lucruri simultan. Încercați din nou peste câteva momente sau treceți la o mașină mai mare."
+        "machine_busy": "Mașina dumneavoastră a fost prea ocupată pentru a răspunde la timp: rulează prea multe lucruri simultan. Încercați din nou peste câteva momente sau treceți la o mașină mai mare.",
+        "machine_starting": "Mașina dumneavoastră repornește și nu este încă pregătită. Încercați din nou peste câteva momente."
     },
     "limits": {
         "titles": {

@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { parseEnvFile, serializeEnv } from '../lib/env-file.js'
+import { parseEnvFile } from '../lib/env-file.js'
 import { SEALED_ENV_KEY, SEALED_JSON_PREFIX, SealedSecretError, openContent, openPayload, payloadKeyId, sealContent, sealPayload, sealedKeyId, secretFileKind } from './seal.js'
 
 const key = { id: 'aaaaaaaaaaaaaaaa', key: randomBytes(32) }
@@ -55,7 +55,8 @@ describe('sealed files', () => {
         expect(sealed.split('\n').filter(Boolean)).toHaveLength(1)
         const asAnOldEngineReadsIt = parseEnvFile(sealed)
         expect(Object.keys(asAnOldEngineReadsIt)).toEqual([SEALED_ENV_KEY])
-        const rewritten = serializeEnv({ ...asAnOldEngineReadsIt, C: '3' })
+        const asAnOldEngineWritesIt = (env: Record<string, string>) => Object.entries(env).map(([name, value]) => `${name}=${value}`).join('\n')
+        const rewritten = asAnOldEngineWritesIt({ ...asAnOldEngineReadsIt, C: '3' })
         expect(parseEnvFile(openContent(rewritten, 'env', [key]))).toEqual({ A: '1', B: '2', C: '3' })
     })
 

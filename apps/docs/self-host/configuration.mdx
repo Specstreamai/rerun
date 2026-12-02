@@ -133,7 +133,7 @@ An engine keeps the credentials of its workspace on its disk: the keys of the AI
 
 - Never lose it. Without it, an engine whose credentials are sealed cannot open them: every credential of every workspace would have to be entered again.
 - To rotate it, put the new key in front of the old one (`new,old`) and keep the old one until no engine holds a file sealed under it.
-- An engine that cannot reach the app at its start serves its health check and refuses everything that needs a credential (`503 secrets_locked`) until the app answers. It asks again on its own, every few seconds at first, then every minute.
+- An engine whose credentials are sealed and that cannot reach the app at its start serves its health check and refuses everything that needs a credential (`503 secrets_locked`) until the app answers. It asks again on its own, every few seconds at first, then every minute. A conversation sent meanwhile says **Machine starting up** and offers to try again. An engine with nothing sealed starts and works without the app, as before.
 - An engine started without the app (no `RERUN_HUB_BASE_URL`), or an app without `ENGINE_DATA_SEAL_KEY`, keeps its credentials in clear, as before.
 - The key protects a copy of the data-dir, a stolen disk or snapshot, and a plain read of the files. It does not protect a coworker that reads its own environment, nor someone with `sudo` on the engine's machine. A paired engine keeps its own key to the app (`engine.key`) in its data-dir: a full backup of that folder can ask the app for its key again.
 

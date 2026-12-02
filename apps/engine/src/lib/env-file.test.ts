@@ -48,6 +48,10 @@ describe('serializeEnv', () => {
     it.each(['', 'A=B', 'A\nB'])('refuses the key %j', key => {
         expect(() => serializeEnv({ [key]: 'x' })).toThrow(expect.objectContaining({ status: 400 }))
     })
+
+    it.each(['RERUN_SEALED_V1', ' RERUN_SEALED_V1'])('refuses the name of the sealed line (%j), which would read back as a sealed file', key => {
+        expect(() => serializeEnv({ A: '1', [key]: 'abc:def' })).toThrow(expect.objectContaining({ status: 400 }))
+    })
 })
 
 describe('readEnvFile / writeEnvFile', () => {

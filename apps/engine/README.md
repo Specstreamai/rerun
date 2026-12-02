@@ -111,7 +111,12 @@ reads sealed files and writes in clear.
 `migrate`, `restore-finalize`, `doctor`, `agent` and `mcp` ask the app for the key for 5 s, then go on
 without it. `rerun unseal` (engine stopped) puts every sealed file back in clear, before going back to
 an engine that cannot read them or moving the data-dir to another workspace; `--forget` gives up what
-no key the app hands opens. A data-dir step that reads a credential must expect to run without its key.
+no key the app hands opens. It gives up nothing until the app has answered: while the app is out of
+reach, refuses this engine, or links it to no workspace yet, the sealed files stay as they are and the
+command exits 1. A data-dir step that reads a credential must expect to run without its key.
+
+`RERUN_SEALED_V1` is a name the engine keeps for itself: a variable of that name is refused (`400`) in
+the keys of a coworker, a connection or a Vault item, since its line would read back as a sealed file.
 
 ## Data-dir migrations
 
@@ -178,7 +183,9 @@ rerun logs [--no-follow]        Tail the service logs
 The files a `${file:VAR}` of an MCP server points at (0600, per coworker and per Vault item, written
 again at each launch) live in memory: `$RUNTIME_DIRECTORY/mcp-credentials` under the systemd unit
 (`RuntimeDirectory=`), else `/dev/shm/rerun-<uid>-<hash of the data-dir>/mcp-credentials`, else the
-data-dir on a machine without `/dev/shm`. Emptied at each start.
+data-dir on a machine without `/dev/shm`. Emptied at each start. A command run from a shell beside the
+service (`rerun mcp status`) has no runtime directory and writes under `/dev/shm`: the service empties
+that folder too at its next start, for a command run under its own user.
 
 `rerun run` also installs a missing Chromium, desktop packages, pip or Codex CLI in the background.
 
