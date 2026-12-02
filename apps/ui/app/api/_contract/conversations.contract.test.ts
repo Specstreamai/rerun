@@ -513,13 +513,13 @@ describe('a conversation in the mobile app', () => {
     describe('a request to the Rerun team', () => {
         const request = { toolCallId: 'toolu_request', kind: 'bug', title: 'Request cards do not show on Android', description: 'The card the Chief of Staff drafts never shows in the app.', workaround: 'Open the chat on the web.' } as const
 
-        it('sends the card of the Chief of Staff, edited, with a copy of the conversation', async () => {
+        it('sends the card of the Chief of Staff, edited, pointing at its conversation without copying it', async () => {
             const { POST } = await import('@/app/api/v1/conversations/[id]/feature-requests/route')
             await expectContract(mobileApi.sendFeatureRequest, await callRoute(POST, mobileApi.sendFeatureRequest, { params: { id: CHIEF_MINE }, body: { scope: 'foreman', ...request } }))
             const [write] = state.db?.writes('feature_requests') ?? []
             expect(write.method).toBe('upsert')
-            expect(write.payload).toMatchObject({ workspace_id: 7, user_id: 'user-ada', foreman_conversation_id: CHIEF_MINE, tool_call_id: 'toolu_request', kind: 'bug', title: 'Request cards do not show on Android', workaround: 'Open the chat on the web.' })
-            expect((write.payload as { transcript: unknown[] }).transcript).toHaveLength(3)
+            expect(write.payload).toMatchObject({ workspace_id: 7, user_id: 'user-ada', session_id: CHIEF_MINE, tool_call_id: 'toolu_request', kind: 'bug', title: 'Request cards do not show on Android', workaround: 'Open the chat on the web.' })
+            expect(write.payload).not.toHaveProperty('transcript')
         })
 
         it("sends a coworker's card from its session", async () => {
@@ -555,14 +555,15 @@ describe('a conversation in the mobile app', () => {
             expect(await expectContract(mobileApi.listMessageFeedback, await callRoute(GET, mobileApi.listMessageFeedback, { params: { id: BAKERIES } }))).toEqual({ feedback: [{ id: FEEDBACK, messageId: 'engine-msg-a2', rating: 'up' }] })
         })
 
-        it('records a vote with a copy of the transcript', async () => {
+        it('records a vote that points at the message, without copying the conversation', async () => {
             const { POST } = await import('@/app/api/v1/conversations/[id]/feedback/route')
             const body = { messageId: 'engine-msg-a2', rating: 'down', messageText: 'Boulangerie Saint-Louis is not in your list yet.' } as const
             expect(await expectContract(mobileApi.rateMessage, await callRoute(POST, mobileApi.rateMessage, { params: { id: BAKERIES }, body }))).toEqual({ id: FEEDBACK })
             const [write] = state.db?.writes('message_feedback') ?? []
             expect(write.method).toBe('upsert')
             expect(write.payload).toMatchObject({ workspace_id: 7, user_id: 'user-ada', agent_id: AGENT, session_id: BAKERIES, message_id: 'engine-msg-a2', rating: 'down' })
-            expect((write.payload as { transcript: unknown[] }).transcript).toHaveLength(3)
+            expect(write.payload).not.toHaveProperty('transcript')
+            expect(write.payload).not.toHaveProperty('message_text')
         })
 
         it('answers 404 for a vote on a conversation of another workspace', async () => {

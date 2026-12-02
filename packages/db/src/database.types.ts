@@ -1269,14 +1269,12 @@ export type Database = {
           agent_id: string | null
           created_at: string
           description: string
-          foreman_conversation_id: string | null
           id: string
           kind: string
           session_id: string | null
           status: string
           title: string
           tool_call_id: string
-          transcript: Json
           user_id: string | null
           workaround: string | null
           workspace_id: number
@@ -1285,14 +1283,12 @@ export type Database = {
           agent_id?: string | null
           created_at?: string
           description: string
-          foreman_conversation_id?: string | null
           id?: string
           kind: string
           session_id?: string | null
           status?: string
           title: string
           tool_call_id: string
-          transcript?: Json
           user_id?: string | null
           workaround?: string | null
           workspace_id: number
@@ -1301,14 +1297,12 @@ export type Database = {
           agent_id?: string | null
           created_at?: string
           description?: string
-          foreman_conversation_id?: string | null
           id?: string
           kind?: string
           session_id?: string | null
           status?: string
           title?: string
           tool_call_id?: string
-          transcript?: Json
           user_id?: string | null
           workaround?: string | null
           workspace_id?: number
@@ -1319,13 +1313,6 @@ export type Database = {
             columns: ["agent_id"]
             isOneToOne: false
             referencedRelation: "agents"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "feature_requests_foreman_conversation_id_fkey"
-            columns: ["foreman_conversation_id"]
-            isOneToOne: false
-            referencedRelation: "foreman_conversations"
             referencedColumns: ["id"]
           },
           {
@@ -1547,13 +1534,10 @@ export type Database = {
           category: string | null
           created_at: string
           details: string | null
-          foreman_conversation_id: string | null
           id: string
           message_id: string
-          message_text: string
           rating: string
           session_id: string | null
-          transcript: Json
           updated_at: string
           user_id: string | null
           workspace_id: number
@@ -1563,13 +1547,10 @@ export type Database = {
           category?: string | null
           created_at?: string
           details?: string | null
-          foreman_conversation_id?: string | null
           id?: string
           message_id: string
-          message_text: string
           rating: string
           session_id?: string | null
-          transcript?: Json
           updated_at?: string
           user_id?: string | null
           workspace_id: number
@@ -1579,13 +1560,10 @@ export type Database = {
           category?: string | null
           created_at?: string
           details?: string | null
-          foreman_conversation_id?: string | null
           id?: string
           message_id?: string
-          message_text?: string
           rating?: string
           session_id?: string | null
-          transcript?: Json
           updated_at?: string
           user_id?: string | null
           workspace_id?: number
@@ -1596,13 +1574,6 @@ export type Database = {
             columns: ["agent_id"]
             isOneToOne: false
             referencedRelation: "agents"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "message_feedback_foreman_conversation_id_fkey"
-            columns: ["foreman_conversation_id"]
-            isOneToOne: false
-            referencedRelation: "foreman_conversations"
             referencedColumns: ["id"]
           },
           {

@@ -8,8 +8,8 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-// The row id is a promise: the vote shows on the click, while the server is still copying the
-// transcript off the engine, and both the dialog and an undo have to wait for that row.
+// The row id is a promise: the vote shows on the click, while the server is still writing it, and
+// both the dialog and an undo have to wait for that row.
 type Vote = { rating: MessageFeedbackRating; feedbackId: Promise<string | null> }
 
 // Kept once closed so the dialog does not change title while it animates out.
@@ -64,7 +64,7 @@ export function useMessageFeedback(sessionId: string | null | undefined, scope: 
     )
 
     const rate = useCallback(
-        (messageId: string, rating: MessageFeedbackRating, messageText: string) => {
+        (messageId: string, rating: MessageFeedbackRating) => {
             if (!sessionId) return
             const previous = votesRef.current.get(messageId)
 
@@ -82,7 +82,7 @@ export function useMessageFeedback(sessionId: string | null | undefined, scope: 
                 return
             }
 
-            const feedbackId = rateMessageAction({ sessionId, scope, messageId, rating, messageText })
+            const feedbackId = rateMessageAction({ sessionId, scope, messageId, rating })
                 .then(res => (res.ok ? res.id : null))
                 .catch(() => null)
             setVote(messageId, { rating, feedbackId })

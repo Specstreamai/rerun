@@ -48,8 +48,8 @@ beforeEach(() => {
 })
 
 describe('rateMessageAction', () => {
-    it('upserts the vote with a snapshot of the conversation and resets earlier details', async () => {
-        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'engine-1', rating: 'down', messageText: 'Done.' })).resolves.toEqual({ ok: true, id: FEEDBACK_ID })
+    it('upserts the vote pointing at the message, without copying the conversation, and resets earlier details', async () => {
+        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'engine-1', rating: 'down' })).resolves.toEqual({ ok: true, id: FEEDBACK_ID })
         expect(mocks.assertSessionInWorkspace).toHaveBeenCalledWith(SESSION_ID, expect.objectContaining({ kind: 'user', userId: 'user-me', workspaceId: WORKSPACE_ID }))
 
         const [write] = db.writes('message_feedback')
@@ -63,44 +63,39 @@ describe('rateMessageAction', () => {
             rating: 'down',
             category: null,
             details: null,
-            transcript: TRANSCRIPT,
         })
+        expect(write.payload).not.toHaveProperty('transcript')
+        expect(write.payload).not.toHaveProperty('message_text')
+        expect(db.chainsOn('message_feedback')[0].find(call => call.method === 'upsert')?.args[1]).toEqual({ onConflict: 'session_id,message_id' })
     })
 
-    it('records the vote when a tool of the conversation printed a binary file', async () => {
-        mocks.readSessionMessages.mockResolvedValue([{ id: 'engine-1', role: 'assistant', parts: [{ type: 'tool-fs_read', output: '%PDF\u0000x' }] }])
-
-        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'engine-1', rating: 'down', messageText: 'Done.' })).resolves.toEqual({ ok: true, id: FEEDBACK_ID })
-        expect(db.writes('message_feedback')[0].payload).toMatchObject({ transcript: [{ id: 'engine-1', parts: [{ type: 'tool-fs_read', output: '%PDFx' }] }] })
-    })
-
-    it('copies no conversation of an organization’s client for Rerun’s team to read', async () => {
+    it('opens no conversation of an organization’s client to Rerun’s team', async () => {
         mocks.workspaceBrand.mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys' })
-        expect(await rateMessageAction({ sessionId: SESSION_ID, messageId: 'engine-1', rating: 'down', messageText: 'Done.' })).toMatchObject({ ok: false, code: 'feedbackUnavailable' })
+        expect(await rateMessageAction({ sessionId: SESSION_ID, messageId: 'engine-1', rating: 'down' })).toMatchObject({ ok: false, code: 'feedbackUnavailable' })
         expect(db.writes('message_feedback')).toEqual([])
     })
 
     it('refuses a vote on a message the conversation does not hold, without writing', async () => {
-        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'made-up', rating: 'up', messageText: 'Hi' })).resolves.toEqual({ ok: false, error: 'Message not found', code: 'messageNotFound' })
+        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'made-up', rating: 'up' })).resolves.toEqual({ ok: false, error: 'Message not found', code: 'messageNotFound' })
         expect(db.writes('message_feedback')).toHaveLength(0)
     })
 
     it('still records the vote when the engine cannot be reached', async () => {
         mocks.readSessionMessages.mockRejectedValue(new Error('box down'))
 
-        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'm1', rating: 'up', messageText: 'Hi' })).resolves.toEqual({ ok: true, id: FEEDBACK_ID })
-        expect(db.writes('message_feedback')[0].payload).toMatchObject({ transcript: [] })
+        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'm1', rating: 'up' })).resolves.toEqual({ ok: true, id: FEEDBACK_ID })
+        expect(db.writes('message_feedback')[0].payload).toMatchObject({ session_id: SESSION_ID, message_id: 'm1' })
     })
 
     it('refuses a session outside the workspace without writing', async () => {
         mocks.assertSessionInWorkspace.mockRejectedValue(new Error('Session not found'))
 
-        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'm1', rating: 'up', messageText: 'Hi' })).rejects.toThrow('Session not found')
+        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'm1', rating: 'up' })).rejects.toThrow('Session not found')
         expect(db.writes('message_feedback')).toHaveLength(0)
     })
 
     it('refuses an unknown rating', async () => {
-        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'm1', rating: 'meh' as never, messageText: 'Hi' })).resolves.toEqual({ ok: false, error: 'Invalid feedback', code: 'invalidFeedback' })
+        await expect(rateMessageAction({ sessionId: SESSION_ID, messageId: 'm1', rating: 'meh' as never })).resolves.toEqual({ ok: false, error: 'Invalid feedback', code: 'invalidFeedback' })
         expect(db.writes('message_feedback')).toHaveLength(0)
     })
 })
