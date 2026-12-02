@@ -287,6 +287,13 @@
     animation: iso-buddy-sweep 2.6s ease-in-out infinite;
 }
 
+/* A sticker icon on a buddy a few pixels wide. Both packs draw their line at 1/12 of their view box
+   (lucide 2 of 24, Nucleo 1.5 of 18), and a percentage is read against that view box: this doubles it
+   in either pack. A rule beats the stroke-width attribute each Nucleo path carries. */
+.iso-buddy-sticker-bold * {
+    stroke-width: 16.7%;
+}
+
 /* Un clignement, et rien d'autre : useBuddyBlinks pose data-blink sur le visage le temps de ces
    0,368 s, toutes les 4,6 s (les 8 % de fin de l'ancien cycle infini, mêmes courbes). Une animation
    infinie, même immobile, faisait produire une image au navigateur à chaque rafraîchissement. */

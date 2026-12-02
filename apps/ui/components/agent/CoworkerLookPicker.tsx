@@ -261,7 +261,7 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
         <div className="flex w-full flex-col gap-4" style={{ '--look-surface': 'var(--background)' } as CSSProperties}>
             <div className="flex flex-wrap items-center gap-4">
                 <div className="flex shrink-0 items-center justify-center rounded-xl bg-muted/50 p-2">
-                    <AgentBuddy agentId={agentId} look={shown} size={80} alive showSticker />
+                    <AgentBuddy agentId={agentId} look={shown} size={80} alive />
                 </div>
                 {actions}
             </div>
