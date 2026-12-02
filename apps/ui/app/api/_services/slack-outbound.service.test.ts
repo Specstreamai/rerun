@@ -4,7 +4,7 @@ import { sealAppSecrets } from '@/lib/apps/slack/connections'
 import { getRun } from '@/lib/engine/client'
 import type { StoredNotification } from '@/lib/notifications/inbound'
 import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
-import { relayRunEnd } from './slack-outbound.service'
+import { relayToSlack } from './slack-outbound.service'
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine', apiKey: 'k' })) }))
@@ -37,10 +37,10 @@ beforeEach(() => {
     )
 })
 
-describe('relayRunEnd', () => {
+describe('relayToSlack', () => {
     it('posts the whole answer in the thread, as mrkdwn, and turns 👀 into ✅', async () => {
         vi.mocked(getRun).mockResolvedValue({ output: '**Done.** 20 leads, see [the sheet](https://acme.test/s).' } as never)
-        await relayRunEnd(workspace('slack:T1:C1:1765000000.000100'), input(done()))
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done()))
 
         expect(calls('chat.postMessage')).toEqual([expect.objectContaining({ channel: 'C1', thread_ts: '1765000000.000100', text: '*Done.* 20 leads, see <https://acme.test/s|the sheet>.', metadata: { event_type: 'rerun_coworker', event_payload: { hops: 1 } } })])
         expect(calls('reactions.remove')).toEqual([{ channel: 'C1', timestamp: '1765000000.000100', name: 'eyes' }])
@@ -49,26 +49,26 @@ describe('relayRunEnd', () => {
 
     it('answers a DM flat, without a thread', async () => {
         vi.mocked(getRun).mockResolvedValue({ output: 'Sure.' } as never)
-        await relayRunEnd(workspace('slack:T1:D1:1765000000.000100'), input(done()))
+        await relayToSlack(workspace('slack:T1:D1:1765000000.000100'), input(done()))
         expect(calls('chat.postMessage')[0]).toMatchObject({ channel: 'D1', thread_ts: undefined, text: 'Sure.' })
         expect(calls('conversations.history')).toHaveLength(1)
     })
 
     it('cuts a long answer into several messages', async () => {
         vi.mocked(getRun).mockResolvedValue({ output: Array.from({ length: 200 }, (_v, i) => `Line ${i}: ${'x'.repeat(40)}`).join('\n') } as never)
-        await relayRunEnd(workspace('slack:T1:C1:1765000000.000100'), input(done()))
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done()))
         expect(calls('chat.postMessage').length).toBeGreaterThan(2)
     })
 
     it('says a failed run failed, with a link to the conversation, and marks it ❌', async () => {
-        await relayRunEnd(workspace('slack:T1:C1:1765000000.000100'), input(done({ kind: 'error', message: 'Message failed: boom' })))
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done({ kind: 'error', message: 'Message failed: boom' })))
         expect(getRun).not.toHaveBeenCalled()
         expect(calls('chat.postMessage')[0].text).toContain('<https://app.rerun.test/?agent=agent-1&session=row-1|open it>')
         expect(calls('reactions.add')).toEqual([{ channel: 'C1', timestamp: '1765000000.000100', name: 'x' }])
     })
 
     it('leaves alone a conversation that did not start in Slack', async () => {
-        await relayRunEnd(workspace(null), input(done()))
+        await relayToSlack(workspace(null), input(done()))
         expect(slackApi).not.toHaveBeenCalled()
         expect(getRun).not.toHaveBeenCalled()
     })
@@ -76,7 +76,16 @@ describe('relayRunEnd', () => {
     it('carries the hop count one further than the message that woke it', async () => {
         vi.mocked(slackApi).mockImplementation(async method => (method === 'conversations.replies' ? { messages: [{ ts: '1765000000.000100', bot_id: 'B_MARC', metadata: { event_type: 'rerun_coworker', event_payload: { hops: 1 } }, reactions: [{ name: 'eyes', users: ['U_LEA'] }] }] } : {}) as never)
         vi.mocked(getRun).mockResolvedValue({ output: 'ok' } as never)
-        await relayRunEnd(workspace('slack:T1:C1:1765000000.000100'), input(done()))
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done()))
         expect(calls('chat.postMessage')[0].metadata).toEqual({ event_type: 'rerun_coworker', event_payload: { hops: 2 } })
+    })
+
+    it('posts a card the coworker raised, with its buttons', async () => {
+        const card = done({ event: 'agent.notification', kind: 'approval', message: 'Send the email', metadata: { toolCallId: 'call-1', toolName: 'request_approval', input: { approvals: [{ action: 'Send the email' }] } } })
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(card))
+        const posted = calls('chat.postMessage')[0]
+        expect(posted).toMatchObject({ channel: 'C1', thread_ts: '1765000000.000100', text: 'I need an approval: Send the email' })
+        expect(JSON.stringify(posted.blocks)).toContain('Approve')
+        expect(getRun).not.toHaveBeenCalled()
     })
 })

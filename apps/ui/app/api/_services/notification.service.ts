@@ -5,7 +5,7 @@ import { memberActor } from '@/app/api/_auth/access'
 import { membersReachingBox } from '@/app/api/_auth/box-reach'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
-import { relayRunEnd } from '@/app/api/_services/slack-outbound.service'
+import { relayToSlack } from '@/app/api/_services/slack-outbound.service'
 import { BANNER_WARM_INLINE_MS, alertBanner, buildUnsubscribeUrl, emailPortrait, pushNotification, sendNotificationEmail } from '@rerun/cloud/email'
 import { notificationUrl } from '@/lib/app-url'
 import { brandAppUrl } from '@/lib/brand/urls'
@@ -136,7 +136,7 @@ export async function recordNotification(token: string, payload: NotificationPay
     if (!engine.isSandbox && notification.kind === 'done' && isRunCompletion(notification.event) && provider && provider !== RERUN_CONNECTION_ID) after(() => closeReconnectedAccounts(engine.workspaceId, provider))
     // A conversation started in Slack answers there too, from the coworker's own app.
     const conversationId = audience.conversationId
-    if (agent && conversationId) after(() => relayRunEnd(supabase, { workspaceId: engine.workspaceId, agent: { id: agent.id, engine_agent_id: payload.agentId }, conversationId, notification }).catch(err => console.error('[apps:slack] the answer did not reach Slack', err)))
+    if (agent && conversationId) after(() => relayToSlack(supabase, { workspaceId: engine.workspaceId, agent: { id: agent.id, engine_agent_id: payload.agentId }, conversationId, notification }).catch(err => console.error('[apps:slack] the answer did not reach Slack', err)))
     if (!engine.isSandbox && !isSilentRoutineEnd(notification)) {
         const sourceKey = incidentKeyFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId })
         await pushNotification(supabase, { workspaceId: engine.workspaceId, agentId: address, agentName: agent?.name ?? 'your coworker', conversationId: audience.conversationId, sourceKey, notification, recipients, members: audience.members })

@@ -5,6 +5,7 @@ import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.ser
 import { slackApi } from '@/lib/apps/slack/client'
 import { openAppSecrets } from '@/lib/apps/slack/connections'
 import { RERUN_METADATA_TYPE, hopsOf, isDmChannel, parseChannelKey, type SlackAddress, type SlackMessageEvent } from '@/lib/apps/slack/events'
+import { slackCardOf } from '@/lib/apps/slack/cards'
 import { markdownToMrkdwn, splitForSlack } from '@/lib/apps/slack/mrkdwn'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -65,16 +66,14 @@ export async function postToThread(relay: SlackRelay, text: string, hops: number
     return posted.ts ?? null
 }
 
-/**
+/*
  * Posts what a run of a conversation started in Slack has to say there: its whole answer once it
  * ends (the webhook only carries its first 200 characters), cut into messages Slack takes, or a line
  * and a link to the conversation when it failed. The 👀 on the message that woke the coworker becomes
  * ✅ or ❌.
  */
-export async function relayRunEnd(supabase: Client, { workspaceId, agent, conversationId, notification }: { workspaceId: number; agent: { id: string; engine_agent_id: string | null }; conversationId: string; notification: StoredNotification }): Promise<void> {
-    if (notification.event !== 'agent.message.completed' || !agent.engine_agent_id) return
-    const relay = await slackRelayOf(supabase, workspaceId, agent.id, conversationId)
-    if (!relay) return
+async function relayRunEnd(relay: SlackRelay, { workspaceId, agent, notification }: RelayInput): Promise<void> {
+    if (!agent.engine_agent_id) return
     const incoming = await lastIncoming(relay)
     const hops = (incoming ? hopsOf(incoming) : 0) + 1
 
@@ -89,4 +88,29 @@ export async function relayRunEnd(supabase: Client, { workspaceId, agent, conver
     const text = markdownToMrkdwn(run.output ?? '')
     for (const chunk of splitForSlack(text)) await postToThread(relay, chunk, hops)
     await settleReaction(relay, incoming, 'white_check_mark')
+}
+
+// A card the coworker raised: buttons when a click answers it, a link to Rerun otherwise.
+async function relayCard(relay: SlackRelay, { conversationId, notification }: RelayInput): Promise<void> {
+    const { toolCallId, toolName, input } = notification.metadata ?? {}
+    if (typeof toolCallId !== 'string' || typeof toolName !== 'string') return
+    const card = slackCardOf({ toolName, toolCallId, input: input && typeof input === 'object' ? (input as Record<string, unknown>) : {}, summary: notification.message, conversationId, conversationUrl: relay.conversationUrl })
+    if (!card) return
+    const incoming = await lastIncoming(relay)
+    await postToThread(relay, card.text, (incoming ? hopsOf(incoming) : 0) + 1, card.blocks)
+}
+
+type RelayInput = { workspaceId: number; agent: { id: string; engine_agent_id: string | null }; conversationId: string; notification: StoredNotification }
+
+/**
+ * What a conversation started in Slack has to say there, from the engine webhook: the answer once a
+ * run ends, a card when the coworker waits on someone.
+ */
+export async function relayToSlack(supabase: Client, input: RelayInput): Promise<void> {
+    const { event } = input.notification
+    if (event !== 'agent.message.completed' && event !== 'agent.notification') return
+    const relay = await slackRelayOf(supabase, input.workspaceId, input.agent.id, input.conversationId)
+    if (!relay) return
+    if (event === 'agent.message.completed') await relayRunEnd(relay, input)
+    else await relayCard(relay, input)
 }

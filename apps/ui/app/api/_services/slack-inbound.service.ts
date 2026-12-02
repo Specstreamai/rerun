@@ -2,13 +2,17 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { agentKindPolicy, FOREMAN_AGENT_ID, type MessageAuthor } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
+import { memberActor } from '@/app/api/_auth/access'
+import { ApiError } from '@/lib/api-error'
 import { ensureSessionRow } from '@/app/api/_services/chat.service'
+import { replyAs } from '@/app/api/_services/reply.service'
 import { recordSessionParticipant } from '@/app/api/_services/notification-audience.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { claimQuota, connectionScope, markNeedsReconnect } from '@/lib/apps/connections'
 import { DAILY_WAKE_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { slackApi } from '@/lib/apps/slack/client'
+import { answeredCard, decodeCardAction } from '@/lib/apps/slack/cards'
 import { openAppSecrets } from '@/lib/apps/slack/connections'
 import {
     RERUN_METADATA_TYPE,
@@ -212,4 +216,64 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     if (rowId && sender.memberId) await recordSessionParticipant(rowId, sender.memberId)
     await supabase.from('app_connections').update<ConnectionUpdate>({ last_event_at: now.toISOString() }).eq('id', connection.id)
     await reportWorkspaceEvent(supabase, connection.workspace_id, 'app_event_fired', { app: 'slack', event: decision.reason, woken: 1 })
+}
+
+// --- A click on a card ---
+
+export type SlackInteraction = {
+    type?: string
+    user?: { id?: string }
+    channel?: { id?: string }
+    message?: { ts?: string; blocks?: object[] }
+    actions?: { value?: string }[]
+}
+
+async function ephemeral(botToken: string, channel: string, user: string, text: string): Promise<void> {
+    await slackApi('chat.postEphemeral', botToken, { channel, user, text }).catch(() => {})
+}
+
+/**
+ * Answers the card a button names, as the person who clicked: a member of the workspace answers in
+ * their own name, anyone else of the Slack through the admin who put the coworker there, who vouches
+ * for the Slack. A spend is a member's call only. The card loses its buttons and says who answered;
+ * one already answered (in Rerun, or by a quicker click) says so instead.
+ */
+export async function handleSlackInteraction(supabase: Client, connection: SlackConnection & { connected_by: string | null }, payload: SlackInteraction): Promise<void> {
+    if (payload.type !== 'block_actions') return
+    const action = decodeCardAction(payload.actions?.[0]?.value)
+    const botToken = openAppSecrets(connection.provider_credentials)?.botToken
+    const channel = payload.channel?.id
+    const clicker = payload.user?.id
+    const ts = payload.message?.ts
+    if (!action || !botToken || !channel || !clicker || !ts) return
+
+    const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id'] as const, { connection_id: connection.id })
+    const { data: session } = binding ? await selectMaybeSingle(supabase, 'sessions', ['id', 'channel'] as const, { id: action.conversationId, agent_id: binding.agent_id }) : { data: null }
+    if (!session?.channel?.includes(`:${channel}:`)) return
+
+    const sender = await senderOf(supabase, connection.workspace_id, botToken, { type: 'message', user: clicker })
+    if (action.kind === 'spend' && !sender.memberId) {
+        await ephemeral(botToken, channel, clicker, 'Only a member of the Rerun workspace can approve a spend. Ask one of them, or answer in Rerun.')
+        return
+    }
+    const actingId = sender.memberId ?? connection.connected_by
+    const actor = actingId ? await memberActor(connection.workspace_id, actingId) : null
+    if (!actor) {
+        await ephemeral(botToken, channel, clicker, 'This card can only be answered in Rerun now.')
+        return
+    }
+    const author: MessageAuthor = { id: actor.userId, name: (sender.memberId ? sender.name : `${sender.name} (Slack)`).slice(0, 80), ...(sender.timezone ? { timezone: sender.timezone } : {}) }
+    const reply = action.decision === 'answer' ? { action: 'reply' as const, toolCallId: action.toolCallId, text: action.answer ?? '' } : { action: action.decision, toolCallId: action.toolCallId }
+
+    try {
+        await replyAs(actor, author, session.id, reply)
+    } catch (err) {
+        if (err instanceof ApiError && err.status === 409) {
+            await slackApi('chat.update', botToken, { channel, ts, text: 'Already answered', blocks: answeredCard(payload.message ?? {}, action, 'someone else, already') }).catch(() => {})
+            return
+        }
+        await ephemeral(botToken, channel, clicker, 'Your answer did not reach the coworker. Try again, or answer in Rerun.')
+        throw err
+    }
+    await slackApi('chat.update', botToken, { channel, ts, text: 'Answered', blocks: answeredCard(payload.message ?? {}, action, `<@${clicker}>`) }).catch(() => {})
 }

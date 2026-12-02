@@ -5,7 +5,11 @@ import { slackApi } from '@/lib/apps/slack/client'
 import { sealAppSecrets } from '@/lib/apps/slack/connections'
 import { startChat } from '@/lib/chat/start-chat'
 import { fakeSupabase, keeps, writeMethodOf } from '@/test/supabase-fake'
-import { handleSlackEvent, type SlackConnection } from './slack-inbound.service'
+import { memberActor } from '@/app/api/_auth/access'
+import { replyAs } from '@/app/api/_services/reply.service'
+import { ApiError } from '@/lib/api-error'
+import { encodeCardAction } from '@/lib/apps/slack/cards'
+import { handleSlackEvent, handleSlackInteraction, type SlackConnection } from './slack-inbound.service'
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: vi.fn(async () => 'row-new') }))
@@ -15,6 +19,8 @@ vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: vi.fn(async () => true), connectionScope: (id: string) => `connection:${id}`, markNeedsReconnect: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), slackApi: vi.fn() }))
 vi.mock('@/lib/chat/start-chat', () => ({ QUEUED_RETRY_DELAYS_MS: [], startChat: vi.fn() }))
+vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
+vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(async (workspaceId: number, userId: string) => ({ kind: 'user', userId, workspaceId, role: 'admin', boxScope: 'all' })) }))
 
 beforeAll(() => {
     vi.stubEnv('TWO_STEP_SEAL_KEY', 'slack-inbound-test-key')
@@ -126,5 +132,55 @@ describe('handleSlackEvent', () => {
         await handleSlackEvent(database(), connection(), { ...mention, event: { ...mention.event, type: 'message', text: 'lunch?' } })
         expect(startChat).not.toHaveBeenCalled()
         expect(slackApi).not.toHaveBeenCalled()
+    })
+})
+
+describe('handleSlackInteraction', () => {
+    const click = (kind: 'approval' | 'spend' | 'question', decision: 'approve' | 'deny' | 'answer', answer?: string, conversationId = 'row-1') => ({
+        type: 'block_actions',
+        user: { id: 'U_PAUL' },
+        channel: { id: 'C1' },
+        message: { ts: '1765000500.000100', blocks: [{ type: 'section', text: { type: 'mrkdwn', text: '*I need an approval*' } }, { type: 'actions', elements: [] }] },
+        actions: [{ value: encodeCardAction({ conversationId, toolCallId: 'call-1', kind, decision, answer }) }],
+    })
+    const withSession = () => tables.sessions.push({ id: 'row-1', agent_id: 'agent-1', channel: 'slack:T1:C1:1765000000.000100' })
+    const clicking = () => ({ ...connection(), connected_by: 'user-admin' })
+
+    it('answers as the member who clicked, and says so on the card', async () => {
+        withSession()
+        await handleSlackInteraction(database(), clicking(), click('approval', 'approve'))
+        expect(memberActor).toHaveBeenCalledWith(7, 'user-paul')
+        expect(replyAs).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-paul' }), { id: 'user-paul', name: 'Paul Martin', timezone: 'Europe/Paris' }, 'row-1', { action: 'approve', toolCallId: 'call-1' })
+        const update = calls('chat.update')[0]
+        expect(update).toMatchObject({ channel: 'C1', ts: '1765000500.000100' })
+        expect(JSON.stringify(update.blocks)).toContain('Approved by <@U_PAUL>')
+    })
+
+    it('lets someone who is not a member answer a question, through the admin who added the coworker', async () => {
+        withSession()
+        vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { real_name: 'Karim', profile: { email: 'karim@client.test' } } } : {}) as never)
+        await handleSlackInteraction(database(), clicking(), click('question', 'answer', 'Hot leads'))
+        expect(replyAs).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-admin' }), expect.objectContaining({ id: 'user-admin', name: 'Karim (Slack)' }), 'row-1', { action: 'reply', toolCallId: 'call-1', text: 'Hot leads' })
+    })
+
+    it('keeps a spend to the members of the workspace', async () => {
+        withSession()
+        vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { real_name: 'Karim', profile: { email: 'karim@client.test' } } } : {}) as never)
+        await handleSlackInteraction(database(), clicking(), click('spend', 'approve'))
+        expect(replyAs).not.toHaveBeenCalled()
+        expect(calls('chat.postEphemeral')[0]).toMatchObject({ channel: 'C1', user: 'U_PAUL', text: expect.stringContaining('member') })
+    })
+
+    it('says a card answered elsewhere was already answered', async () => {
+        withSession()
+        vi.mocked(replyAs).mockRejectedValueOnce(new ApiError(409, 'requestAlreadyAnswered'))
+        await handleSlackInteraction(database(), clicking(), click('approval', 'deny'))
+        expect(JSON.stringify(calls('chat.update')[0].blocks)).toContain('already')
+    })
+
+    it('ignores a button that names a conversation of another thread', async () => {
+        tables.sessions.push({ id: 'row-9', agent_id: 'agent-1', channel: 'slack:T1:C9:1765000000.000100' })
+        await handleSlackInteraction(database(), clicking(), click('approval', 'approve', undefined, 'row-9'))
+        expect(replyAs).not.toHaveBeenCalled()
     })
 })
