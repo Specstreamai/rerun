@@ -46,6 +46,7 @@ describe('machine errors', () => {
         expect(classifyChatError('SQLITE_FULL: database or disk is full')).toBe('machine_disk')
         expect(classifyChatError("ENOSPC: System limit for number of file watchers reached, watch '/home/rerun/app'")).toBe('generic')
         expect(classifyChatError('The machine was too busy to finish this request in time: too much runs on it at once.')).toBe('machine_busy')
+        expect(classifyChatError('rerun-engine POST /agents/a1/chat failed: 503 {"error":"The credentials of this engine are sealed and the app has not handed their key yet.","code":"secrets_locked"}')).toBe('machine_busy')
         expect(classifyChatError('Cannot connect to API: Headers Timeout Error')).toBe('generic')
         expect(classifyChatError('TypeError: fetch failed (UND_ERR_BODY_TIMEOUT: Body Timeout Error)')).toBe('generic')
         expect(classifyChatError('The provider is overloaded')).toBe('overloaded')

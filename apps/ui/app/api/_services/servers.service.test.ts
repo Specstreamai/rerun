@@ -5,11 +5,11 @@ import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } f
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ attachCustomEngine: vi.fn(), findWorkspaceEngine: vi.fn() }))
-vi.mock('@/lib/engine/client', () => ({ getEngineHealth: vi.fn(), listConnections: vi.fn() }))
+vi.mock('@/lib/engine/client', async importOriginal => ({ EngineRequestError: (await importOriginal<typeof import('@/lib/engine/client')>()).EngineRequestError, getEngineHealth: vi.fn(), listConnections: vi.fn() }))
 
 const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { attachCustomEngine, findWorkspaceEngine } = await import('@/app/api/_services/workspace-engine.service')
-const { getEngineHealth, listConnections } = await import('@/lib/engine/client')
+const { EngineRequestError, getEngineHealth, listConnections } = await import('@/lib/engine/client')
 const { createPairingToken, detachWorkspaceServer, engineAddress, redeemPairingToken } = await import('./servers.service')
 
 const TOKEN = 'rrn_pair_abc'
@@ -53,6 +53,20 @@ describe('redeemPairingToken', () => {
 
         expect(listConnections).toHaveBeenCalledWith({ baseUrl: URL, apiKey: KEY }, expect.anything())
         expect(attachCustomEngine).toHaveBeenCalledWith(7, { engineHost: URL, engineApiKey: KEY })
+    })
+
+    it('attaches a server whose credentials wait for the key of the workspace', async () => {
+        vi.mocked(getEngineHealth).mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [], secrets: { state: 'locked', sealedFiles: 3, callerMatches: null, reason: 'unlinked' } })
+        vi.mocked(listConnections).mockRejectedValue(new EngineRequestError('rerun-engine GET /connections failed: 503 {"code":"secrets_locked"}', 503))
+        await expect(redeemPairingToken({ token: TOKEN, url: URL, apiKey: KEY })).resolves.toEqual({ workspaceId: 7 })
+        expect(attachCustomEngine).toHaveBeenCalled()
+    })
+
+    it('still refuses a key the server refuses, sealed or not', async () => {
+        vi.mocked(getEngineHealth).mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [], secrets: { state: 'locked', sealedFiles: 3, callerMatches: null, reason: 'unlinked' } })
+        vi.mocked(listConnections).mockRejectedValue(new EngineRequestError('rerun-engine GET /connections failed: 401 Unauthorized', 401))
+        await expect(redeemPairingToken({ token: TOKEN, url: URL, apiKey: KEY })).rejects.toMatchObject({ status: 422 })
+        expect(attachCustomEngine).not.toHaveBeenCalled()
     })
 
     it('refuses a token that expired, or was already used', async () => {

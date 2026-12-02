@@ -5,7 +5,7 @@ import type { Database } from '@/app/api/database.types'
 import { attachCustomEngine, findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { forgetMachine } from '@/lib/engine/engine-memory'
 import { buildBaseUrl } from '@/lib/engine/base-url'
-import { getEngineHealth, listConnections } from '@/lib/engine/client'
+import { EngineRequestError, getEngineHealth, listConnections } from '@/lib/engine/client'
 import type { EngineHealth } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -54,8 +54,11 @@ async function checkReachable(baseUrl: string, apiKey: string): Promise<EngineHe
     }
     try {
         await listConnections(conn, { signal: AbortSignal.timeout(5000) })
-    } catch {
-        throw new ServerPairingError('serverRefusedKey', 422, { url: baseUrl })
+    } catch (err) {
+        // The key passed (a wrong one answers 401 first): the engine only waits for the key of its
+        // credentials, which it gets once it is attached to the workspace.
+        const waitsForItsKey = err instanceof EngineRequestError && err.status === 503 && health.secrets?.state === 'locked'
+        if (!waitsForItsKey) throw new ServerPairingError('serverRefusedKey', 422, { url: baseUrl })
     }
     return health
 }

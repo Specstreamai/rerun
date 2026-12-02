@@ -124,7 +124,9 @@ export const CONTEXT_WINDOW = /context.?window|too many tokens|prompt is too lon
 // it has measured it.
 export const MACHINE_MEMORY = /memory of the machine (is full|filled up)|cannot allocate memory|\benomem\b/i
 export const MACHINE_DISK = /disk of the machine is full|sqlite_full|database or disk is full|\bdisk_full\b/i
-export const MACHINE_BUSY = /machine was too busy/i
+// An engine that restarted while the app was out of reach waits for the key of its credentials: the
+// same answer as a busy machine, a moment and it is back.
+export const MACHINE_BUSY = /machine was too busy|\bsecrets_locked\b/i
 
 // The API quotes the field names ("Invalid `signature` in `thinking` block"), a copy pasted out of a
 // chat often loses the backticks.
