@@ -864,7 +864,6 @@
     },
     "agentPanel": {
         "threads": "Hilos",
-        "threadsRunning": "{count, plural, one {Hilos, # en curso} other {Hilos, # en curso}}",
         "coworkerCard": "Ficha del coworker"
     },
     "agentAccessRow": {

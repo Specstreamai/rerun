@@ -864,7 +864,6 @@
     },
     "agentPanel": {
         "threads": "Гілки",
-        "threadsRunning": "{count, plural, one {Гілки, # активна} few {Гілки, # активні} many {Гілки, # активних} other {Гілки, # активної}}",
         "coworkerCard": "Картка колеги"
     },
     "agentAccessRow": {

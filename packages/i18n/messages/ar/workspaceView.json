@@ -22,7 +22,6 @@
     },
     "chat": {
         "allConversations": "كل المحادثات",
-        "allConversationsRunning": "{count, plural, one {كل المحادثات، # جارية} other {كل المحادثات، # جارية}}",
         "pick": "اختر زميلًا من القائمة.",
         "card": "بطاقة الزميل"
     },

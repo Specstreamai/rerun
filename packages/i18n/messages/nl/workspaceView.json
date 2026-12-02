@@ -22,7 +22,6 @@
     },
     "chat": {
         "allConversations": "Alle gesprekken",
-        "allConversationsRunning": "{count, plural, one {Alle gesprekken, # actief} other {Alle gesprekken, # actief}}",
         "pick": "Kies links een coworker.",
         "card": "Coworker-kaart"
     },

@@ -22,7 +22,6 @@
     },
     "chat": {
         "allConversations": "Tüm konuşmalar",
-        "allConversationsRunning": "{count, plural, other {Tüm konuşmalar, # devam ediyor}}",
         "pick": "Soldan bir coworker seçin.",
         "card": "Coworker kartı"
     },

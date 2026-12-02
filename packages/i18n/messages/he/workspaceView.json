@@ -22,7 +22,6 @@
     },
     "chat": {
         "allConversations": "כל השיחות",
-        "allConversationsRunning": "{count, plural, one {כל השיחות, # פעילה} other {כל השיחות, # פעילות}}",
         "pick": "אפשר לבחור עמית מצד שמאל.",
         "card": "כרטיס העמית"
     },

@@ -864,7 +864,6 @@
     },
     "agentPanel": {
         "threads": "Conversații",
-        "threadsRunning": "{count, plural, one {Conversații, # în curs} few {Conversații, # în curs} other {Conversații, # în curs}}",
         "coworkerCard": "Fișa coworkerului"
     },
     "agentAccessRow": {

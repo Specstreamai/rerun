@@ -22,7 +22,6 @@
     },
     "chat": {
         "allConversations": "Alle Unterhaltungen",
-        "allConversationsRunning": "{count, plural, one {Alle Unterhaltungen, # läuft} other {Alle Unterhaltungen, # laufen}}",
         "pick": "Wähle links einen Coworker aus.",
         "card": "Coworker-Karte"
     },

@@ -46,7 +46,6 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
     // A coworker switched off, or a paused workspace, has nothing to show: its thread would describe one that runs.
     const locked = !!agent && (access !== 'live' || !!agent.disabledAt)
     const attentionCount = useMemo(() => sessions.filter(s => s.agentId === selectedAgentId && ATTENTION_STATUSES.has(s.status)).length, [sessions, selectedAgentId])
-    const runningCount = useMemo(() => sessions.filter(s => s.agentId === selectedAgentId && s.status === 'working').length, [sessions, selectedAgentId])
 
     return (
         <section aria-label={agent?.name} className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col bg-background">
@@ -61,7 +60,6 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
                         onCloseChats={() => onChatsChange(null)}
                         onOpenChats={() => onChatsChange('all')}
                         chatsAttention={selectedAgentId === id ? attentionCount : 0}
-                        chatsRunning={selectedAgentId === id ? runningCount : 0}
                         headerStart={<DetailsToggle label={t('card')} avatar={<AgentBuddy agentId={id} size={28} facing="right" />} />}
                         openSessionRequest={selectedAgentId === id ? openSessionRequest : null}
                         onOpenSessionConsumed={onOpenSessionConsumed}

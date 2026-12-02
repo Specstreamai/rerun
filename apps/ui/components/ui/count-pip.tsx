@@ -3,12 +3,11 @@ import { cn } from '@/lib/utils'
 const COUNT_PIP_TONES = {
     brand: 'bg-brand text-brand-ink',
     error: 'bg-destructive text-white',
-    working: 'bg-emerald-500 text-white',
 } as const
 
 export type CountPipTone = keyof typeof COUNT_PIP_TONES
 
-// The round counter pinned on an icon or an avatar. `working`: the green of what is running now.
+// The round counter pinned on an icon or an avatar.
 export function CountPip({ count, tone = 'brand', className }: { count: number; tone?: CountPipTone; className?: string }) {
     if (count <= 0) return null
     return (

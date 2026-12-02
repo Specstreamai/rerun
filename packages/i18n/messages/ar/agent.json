@@ -864,7 +864,6 @@
     },
     "agentPanel": {
         "threads": "المحادثات",
-        "threadsRunning": "{count, plural, one {المحادثات، # جارية} other {المحادثات، # جارية}}",
         "coworkerCard": "بطاقة الزميل"
     },
     "agentAccessRow": {

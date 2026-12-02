@@ -864,7 +864,6 @@
     },
     "agentPanel": {
         "threads": "Konular",
-        "threadsRunning": "{count, plural, other {Konular, # devam ediyor}}",
         "coworkerCard": "Coworker kartı"
     },
     "agentAccessRow": {

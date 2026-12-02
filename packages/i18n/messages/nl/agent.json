@@ -864,7 +864,6 @@
     },
     "agentPanel": {
         "threads": "Threads",
-        "threadsRunning": "{count, plural, one {Threads, # bezig} other {Threads, # bezig}}",
         "coworkerCard": "Coworker-kaart"
     },
     "agentAccessRow": {

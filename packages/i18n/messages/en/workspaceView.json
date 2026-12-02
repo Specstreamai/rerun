@@ -54,7 +54,6 @@
     },
     "chat": {
         "allConversations": "All conversations",
-        "allConversationsRunning": "{count, plural, one {All conversations, # running} other {All conversations, # running}}",
         "pick": "Pick a coworker on the left.",
         "card": "Coworker card"
     },
