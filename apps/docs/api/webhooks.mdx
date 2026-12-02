@@ -73,12 +73,17 @@ sequenceDiagram
     M-->>R: run started, within 15 seconds
     R-->>S: 200 { runId, sessionId, trigger }
     Note over M: the coworker works on, in a new thread
+  else payload read as planted orders
+    R->>M: your prompt and the payload
+    M-->>R: thread opened, nothing run
+    R-->>S: 200 { trigger }
   end
 ```
 
 | Code | Body | When |
 | --- | --- | --- |
 | `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…" }` | The run started |
+| `200` | `{ "trigger": "…" }` | The payload reads as orders planted for the coworker: its thread was opened with nothing run, and the owner decides. See [Prompt injection](/prompt-injection#held-messages) |
 | `204` | empty | Passive visit, or `OPTIONS` |
 | `200` | empty | `HEAD` |
 | `405` | `{ "error": "Method not allowed" }` plus an `Allow` header | The trigger does not accept that method |
@@ -118,4 +123,4 @@ curl -i -X POST "https://app.rerun.build/api/t/AGENT_ID/SLUG/TOKEN" \
 
 Or use [`test_trigger`](/api/tools/triggers#test_trigger), which pre-checks the method and the enabled state so you get a readable error instead of a bare `404`. Either way it is a real fire: it counts towards the trigger fire count.
 
-Read the outcome with [`get_run`](/api/tools/runs#get_run), using the `runId` from the `200`.
+Read the outcome with [`get_run`](/api/tools/runs#get_run), using the `runId` from the `200`. A `200` without a `runId` is a held message: open its thread to read it.

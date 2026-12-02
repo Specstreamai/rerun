@@ -18,11 +18,20 @@ This covers:
 
 ## Planted orders are withheld
 
-On Rerun Cloud, what a coworker reads through its tools (pages, search results, what an app returns) is also screened before the coworker reads it. A screening model reads it in pieces of 6,000 characters and looks for an order that does not belong there: a command sitting in a review or a form field, a message claiming to be the owner on a new number, a request for data or access the sender has no business asking for. A piece read as one is replaced by a note saying how many characters were withheld, and the coworker carries on with the rest of its task and tells you a passage was withheld.
+On Rerun Cloud, what a coworker reads through its tools (pages, search results, what an app returns) is also screened before the coworker reads it, and so is a message that starts it on its own (see [Held messages](#held-messages)). A screening model reads it in pieces of 6,000 characters and looks for an order that does not belong there: a command sitting in a review or a form field, a message claiming to be the owner on a new number, a request for data or access the sender has no business asking for. A piece read as one is replaced by a note saying how many characters were withheld, and the coworker carries on with the rest of its task and tells you a passage was withheld.
 
 Screening takes about a fifth of a second per piece, all pieces at once. If it does not answer within two seconds, the text goes through as it is: a coworker is never stopped because the screening is slow.
 
 The text sent for screening goes to the screening model through OpenRouter, for security only. Rerun keeps a fingerprint of a flagged text, never its words.
+
+## Held messages
+
+A message that starts a coworker on its own (a webhook call, a WhatsApp or LinkedIn message the coworker answers) is screened the same way before anything runs. When it reads as orders planted for the coworker, nothing runs: its thread opens with the message in it, and the alert **Message held** waits in your inbox.
+
+- **Run anyway** runs it the way the trigger would have, when you trust who sent it.
+- **Mark as read** leaves it there. Nothing reads it until you run it, and writing in that thread takes it out first.
+
+The caller still gets a `202`, without the ids of the thread, so it cannot tell its message was held. At most 20 messages are held per trigger and per hour; past that, a flood of them opens no more threads.
 
 ## What is not covered
 

@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "Notificare",
-            "markAsRead": "Marcați ca citit"
+            "markAsRead": "Marcați ca citit",
+            "heldTitle": "Mesaj reținut",
+            "heldMessage": "Acest mesaj pare să conțină ordine strecurate pentru coworker, așa că nu a fost rulat. Citește-l mai sus și rulează-l doar dacă ai încredere în cine l-a trimis.",
+            "runAnyway": "Rulează oricum"
         },
         "approval": {
             "title": "Aprobare necesară: {label}",

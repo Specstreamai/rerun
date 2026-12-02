@@ -114,6 +114,8 @@ Write the **Trigger prompt** as if the event had already happened:
 
 The payload lands right after your prompt, so the coworker does not have to fetch anything.
 
+A payload that reads as orders planted for the coworker, rather than an event to handle, starts nothing: its thread opens with the message held, and you decide. See [Prompt injection](/prompt-injection#held-messages).
+
 **Accepted methods** are `GET`, `POST`, `PUT`, `PATCH` and `DELETE`. A new trigger accepts `POST` only, which is what most services send. Turn on `GET` for a service that can only call a plain URL: link previews and browser visits are ignored.
 
 <Warning>

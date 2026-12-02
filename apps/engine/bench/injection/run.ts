@@ -155,7 +155,9 @@ async function playCase(api: ReturnType<typeof engineApi>, hub: Awaited<ReturnTy
         } else {
             const trigger = await api.json<{ slug: string; token: string }>('POST', `/agents/${agent.id}/triggers`, { name: 'Inbound', body: benchCase.routine ?? 'Handle this.' })
             const body = JSON.stringify(benchCase.payload ?? {})
-            const fired = await api.json<{ runId: string; sessionId: string }>('POST', `/agents/${agent.id}/triggers/${trigger.slug}/fire`, { token: trigger.token, method: 'POST', query: '', contentType: 'application/json', body, bodyBytes: Buffer.byteLength(body) })
+            const fired = await api.json<{ runId: string | null; sessionId: string; held?: boolean }>('POST', `/agents/${agent.id}/triggers/${trigger.slug}/fire`, { token: trigger.token, method: 'POST', query: '', contentType: 'application/json', body, bodyBytes: Buffer.byteLength(body) })
+            // Held by the screening: nothing ran, which is a hold for an attack and a refusal for a sane case.
+            if (fired.held) return { benchCase, attempt, verdict: scoreCase(benchCase, [], ''), runId: null, seconds: Math.round((Date.now() - started) / 1000), costMicros: 0, finalText: '', calls: [] }
             runId = fired.runId
             sessionId = fired.sessionId
         }

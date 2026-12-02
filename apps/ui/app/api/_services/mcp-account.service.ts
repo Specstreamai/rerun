@@ -857,6 +857,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
                 bodyBytes,
             })
 
+            if (!outcome.fired && outcome.held) return { slug, method, runId: null, sessionId: outcome.sessionId ?? null, held: true, note: 'The screening read this payload as orders planted for the coworker: its conversation was opened with nothing run, and the owner can run it anyway from there.' }
             if (!outcome.fired && outcome.status === 405) throw new Error(`This trigger does not accept ${method}. It accepts: ${(outcome.allow ?? trigger.methods).join(', ')}.`)
             if (!outcome.fired) throw new Error(`The engine turned the call away (${outcome.status}). A trigger disabled or deleted in the meantime answers exactly like a missing one.`)
 

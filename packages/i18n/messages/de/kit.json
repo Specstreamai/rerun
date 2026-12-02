@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "Benachrichtigung",
-            "markAsRead": "Als gelesen markieren"
+            "markAsRead": "Als gelesen markieren",
+            "heldTitle": "Nachricht zurückgehalten",
+            "heldMessage": "Diese Nachricht liest sich wie eingeschleuste Anweisungen an den Coworker, deshalb wurde sie nicht ausgeführt. Lies sie oben und führe sie nur aus, wenn du dem Absender vertraust.",
+            "runAnyway": "Trotzdem ausführen"
         },
         "approval": {
             "title": "Freigabe erforderlich: {label}",

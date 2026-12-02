@@ -243,26 +243,31 @@ describe('findPendingAlert', () => {
                 { role: 'assistant', parts: [alertCall('First alert')] },
                 { role: 'assistant', parts: [alertCall('The Stripe quota is nearly out', 'call-2'), { type: 'tool-fs_write', toolCallId: 'call-3', toolName: 'fs_write', input: {} }] },
             ])
-        ).toEqual({ toolCallId: 'call-2', message: 'The Stripe quota is nearly out' })
+        ).toEqual({ toolCallId: 'call-2', message: 'The Stripe quota is nearly out', held: false })
     })
 
     it('reads the call through the CLI bridge prefix', () => {
-        expect(findPendingAlert([{ role: 'assistant', parts: [{ type: 'tool-mcp__rerun__notify_user', toolCallId: 'call-9', input: { kind: 'info', message: 'Look at this' } }] }])).toEqual({ toolCallId: 'call-9', message: 'Look at this' })
+        expect(findPendingAlert([{ role: 'assistant', parts: [{ type: 'tool-mcp__rerun__notify_user', toolCallId: 'call-9', input: { kind: 'info', message: 'Look at this' } }] }])).toEqual({ toolCallId: 'call-9', message: 'Look at this', held: false })
     })
 
     it('reads a call that left the kind out, since it defaults to info', () => {
-        expect(findPendingAlert([{ role: 'assistant', parts: [{ type: 'tool-notify_user', toolCallId: 'call-7', toolName: 'notify_user', input: { message: 'Look at this' } }] }])).toEqual({ toolCallId: 'call-7', message: 'Look at this' })
+        expect(findPendingAlert([{ role: 'assistant', parts: [{ type: 'tool-notify_user', toolCallId: 'call-7', toolName: 'notify_user', input: { message: 'Look at this' } }] }])).toEqual({ toolCallId: 'call-7', message: 'Look at this', held: false })
     })
 
     it('ignores a notify_user of any other kind', () => {
         expect(findPendingAlert([{ role: 'assistant', parts: [{ type: 'tool-notify_user', toolCallId: 'call-4', toolName: 'notify_user', input: { kind: 'done', message: 'Finished' } }] }])).toEqual({
             toolCallId: null,
             message: 'The coworker sent you a notification.',
+            held: false,
         })
     })
 
     it('falls back when the transcript no longer holds the call', () => {
-        expect(findPendingAlert([{ role: 'user', parts: [{ type: 'text', text: 'hello' }] }])).toEqual({ toolCallId: null, message: 'The coworker sent you a notification.' })
+        expect(findPendingAlert([{ role: 'user', parts: [{ type: 'text', text: 'hello' }] }])).toEqual({ toolCallId: null, message: 'The coworker sent you a notification.', held: false })
+    })
+
+    it('says when the alert is a message the screening held, which can be run anyway', () => {
+        expect(findPendingAlert([{ role: 'assistant', parts: [{ type: 'tool-notify_user', toolCallId: 'held-1', toolName: 'notify_user', input: { kind: 'info', message: 'A message was held.', held: true } }] }])).toEqual({ toolCallId: 'held-1', message: 'A message was held.', held: true })
     })
 })
 

@@ -6,6 +6,7 @@ import { deleteConversationMessage, listMessages } from '../../db/repos/messages
 import { forgetCodexThread } from '../../agents/codex-threads.js'
 import { newId } from '../../lib/ids.js'
 import { abortRun, claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
+import { runHeldTrigger } from '../../runtime/held-trigger.js'
 
 export const sessionRoutes = new Hono()
 
@@ -26,6 +27,15 @@ sessionRoutes.get('/:sid/messages', async c => {
     const sid = c.req.param('sid')
     if (!(await sessionBelongsToAgent(sid, agentId))) return c.json({ error: 'session not found' }, 404)
     return c.json({ messages: await listMessages(agentId, sid) })
+})
+
+// The message the screening held, run as its trigger would have run it, on the person's word.
+sessionRoutes.post('/:sid/held/run', async c => {
+    const agentId = c.req.param('id')!
+    const sid = c.req.param('sid')
+    if (!(await sessionBelongsToAgent(sid, agentId))) return c.json({ error: 'session not found' }, 404)
+    if (sessionClaim(sid)) return c.json({ error: 'a run is already in flight on this session', code: 'run_in_flight' }, 409)
+    return c.json(await runHeldTrigger(agentId, sid), 202)
 })
 
 sessionRoutes.delete('/:sid/messages/:mid', async c => {

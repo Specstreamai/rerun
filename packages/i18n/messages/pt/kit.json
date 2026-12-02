@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "Notificação",
-            "markAsRead": "Marcar como lida"
+            "markAsRead": "Marcar como lida",
+            "heldTitle": "Mensagem retida",
+            "heldMessage": "Esta mensagem parece conter ordens plantadas para o coworker, por isso não foi executada. Leia-a acima e execute-a só se confiar em quem a enviou.",
+            "runAnyway": "Executar mesmo assim"
         },
         "approval": {
             "title": "Aprovação necessária: {label}",

@@ -4,7 +4,7 @@ import type { Database } from '@/app/api/database.types'
 import type { SessionStatus } from '@/lib/board/types'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { parseTriggerTarget } from '@/lib/triggers/trigger-path'
-import { decideSkillProposal, getRunSteps, listRuns } from '@/lib/engine/client'
+import { decideSkillProposal, getRunSteps, listRuns, runHeldMessage } from '@/lib/engine/client'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
 import { FOREMAN_AGENT_ID, agentKindPolicy, type AgentKind, type SessionKind, type Usage } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -246,6 +246,22 @@ export async function recordMessageSent(sessionId: string, sender: MessageSender
 export async function clearSessionAlert(sessionId: string) {
     const supabase = createServiceRoleClient()
     await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).eq('status', 'awaiting_ack')
+}
+
+// A message the screening held, run anyway by a member who may use the coworker. The status is the
+// lock, as for a card: a second tap, or one after the alert was read, finds nothing left to run.
+export async function runHeldSessionMessage(sessionId: string, actor?: Actor): Promise<boolean> {
+    const context = await getSessionEngineContext(sessionId, actor)
+    if (!context?.engineSessionId) return false
+    await resolveAgentTarget(context.agentId, 'use', actor)
+    if (!(await claimWaitingSession(sessionId, 'awaiting_ack'))) return false
+    try {
+        await runHeldMessage(context.conn, context.engineAgentId, context.engineSessionId)
+        return true
+    } catch (err) {
+        await updateSessionStatus(sessionId, 'awaiting_ack')
+        throw err
+    }
 }
 
 // A decided skill proposal only clears the wait it raised itself. The status alone cannot tell: a

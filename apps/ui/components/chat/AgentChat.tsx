@@ -40,7 +40,7 @@ import { FeatureRequestConversationProvider } from '@/components/chat/feature-re
 import { SkeletonChat } from '@/components/ui/skeleton'
 
 import { cancelRunAction, getRunAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
-import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionActiveRun, fetchSessionMessages, finalizeSessionAction, restoreConversationAction } from '@/app/api/_actions/session.actions'
+import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionActiveRun, fetchSessionMessages, finalizeSessionAction, restoreConversationAction, runHeldMessageAction } from '@/app/api/_actions/session.actions'
 import { fetchSessionSnapshot, fetchSessionTranscript } from '@/lib/chat/session-snapshot'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
@@ -440,6 +440,20 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             onSessionStatusChange?.(sessionId, 'idle')
         } finally {
             setAcknowledging(false)
+        }
+    }, [sessionId, onSessionStatusChange])
+
+    // A held message runs on the engine as its trigger would have, and this chat attaches to that run
+    // once the conversation reads as working.
+    const [runningAnyway, setRunningAnyway] = useState(false)
+    const runHeldAnyway = useCallback(async () => {
+        if (!sessionId) return
+        setRunningAnyway(true)
+        try {
+            if (await runHeldMessageAction(sessionId)) onSessionStatusChange?.(sessionId, 'working')
+            else onSessionStatusChange?.(sessionId, 'idle')
+        } finally {
+            setRunningAnyway(false)
         }
     }, [sessionId, onSessionStatusChange])
 
@@ -1195,7 +1209,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         <AnimatePresence initial={false}>
                             {pendingAlert && (
                                 <motion.div key="alert" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden">
-                                    <AlertBlock message={pendingAlert.message} at={alertAt?.sessionId === sessionId ? alertAt.at : null} pending={acknowledging} onAcknowledge={() => void acknowledgeAlert()} />
+                                    <AlertBlock message={pendingAlert.message} at={alertAt?.sessionId === sessionId ? alertAt.at : null} pending={acknowledging} onAcknowledge={() => void acknowledgeAlert()} onRunAnyway={pendingAlert.held ? () => void runHeldAnyway() : undefined} runningAnyway={runningAnyway} />
                                 </motion.div>
                             )}
                         </AnimatePresence>

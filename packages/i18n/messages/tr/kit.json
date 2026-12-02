@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "Bildirim",
-            "markAsRead": "Okundu olarak işaretle"
+            "markAsRead": "Okundu olarak işaretle",
+            "heldTitle": "Mesaj bekletildi",
+            "heldMessage": "Bu mesaj coworker’a gizlice yerleştirilmiş talimatlar gibi görünüyor, bu yüzden çalıştırılmadı. Yukarıda okuyun ve yalnızca gönderene güveniyorsanız çalıştırın.",
+            "runAnyway": "Yine de çalıştır"
         },
         "approval": {
             "title": "Onay gerekli: {label}",

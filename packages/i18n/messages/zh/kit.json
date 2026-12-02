@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "通知",
-            "markAsRead": "标记为已读"
+            "markAsRead": "标记为已读",
+            "heldTitle": "消息已拦截",
+            "heldMessage": "这条消息看起来像是为同事暗中植入的指令，因此没有运行。请先阅读上方内容，只有在信任发送者时才运行。",
+            "runAnyway": "仍然运行"
         },
         "approval": {
             "title": "需要批准：{label}",

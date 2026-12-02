@@ -2,7 +2,7 @@
 
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { clearSessionAlert, findIdleSessions, findSessionActiveRun } from '@/app/api/_services/chat.service'
+import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
 import { ApiError } from '@/lib/api-error'
 import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { historyCursorSchema, sessionHistoryFilterSchema, type SessionHistoryFilter } from '@/lib/chat/history-filter'
@@ -16,6 +16,11 @@ export async function finalizeSessionAction(sessionId: string, status: 'idle' | 
 export async function acknowledgeSessionAlertAction(sessionId: string): Promise<void> {
     await assertSessionInWorkspace(sessionId)
     await clearSessionAlert(sessionId)
+}
+
+// False when there was nothing left to run: another member ran it or marked it read first.
+export async function runHeldMessageAction(sessionId: string): Promise<boolean> {
+    return runHeldSessionMessage(sessionId)
 }
 
 export async function listAgentSessionsAction(agentId: string, filter: SessionHistoryFilter = 'all', before?: string): Promise<SessionHistoryPage> {

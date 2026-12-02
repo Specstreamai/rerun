@@ -57,6 +57,8 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
             AbortSignal.timeout(FIRE_TIMEOUT_MS),
         )
         if (!outcome.fired) {
+            // A held message answers like any accepted one, without the ids of its conversation.
+            if (outcome.held) return Response.json({ trigger: slug }, { status: 200 })
             if (outcome.status !== 405) return notFound()
             const allow = outcome.allow ?? []
             return Response.json({ error: 'Method not allowed' }, { status: 405, headers: allow.length ? { Allow: allow.join(', ') } : undefined })

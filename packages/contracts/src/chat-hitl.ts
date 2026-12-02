@@ -422,7 +422,11 @@ export function findUnknownPendingCall(messages: readonly { role: string; parts:
     return null
 }
 
-export type PendingAlert = { toolCallId: string | null; message: string }
+// `held`: the alert a message held by the screening raised (apps/engine/src/runtime/held-trigger.ts),
+// which the person may run anyway rather than only mark as read.
+export type PendingAlert = { toolCallId: string | null; message: string; held: boolean }
+
+export const HELD_ALERT_FLAG = 'held'
 
 const ALERT_FALLBACK_MESSAGE = 'The coworker sent you a notification.'
 
@@ -440,10 +444,10 @@ export function findPendingAlert(messages: readonly { role: string; parts: reado
             const input = (part.input ?? {}) as Record<string, unknown>
             // `kind` defaults to `info` in the tool schema, so a call that left it out is one of these.
             if ((input.kind ?? 'info') !== 'info') continue
-            return { toolCallId: part.toolCallId ?? null, message: typeof input.message === 'string' && input.message.trim() ? input.message : ALERT_FALLBACK_MESSAGE }
+            return { toolCallId: part.toolCallId ?? null, message: typeof input.message === 'string' && input.message.trim() ? input.message : ALERT_FALLBACK_MESSAGE, held: input[HELD_ALERT_FLAG] === true }
         }
     }
-    return { toolCallId: null, message: ALERT_FALLBACK_MESSAGE }
+    return { toolCallId: null, message: ALERT_FALLBACK_MESSAGE, held: false }
 }
 
 export function serializeApprovalDecisions(decisions: ApprovalDecision[]): string {

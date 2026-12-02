@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "Notification",
-            "markAsRead": "Marquer comme lu"
+            "markAsRead": "Marquer comme lu",
+            "heldTitle": "Message retenu",
+            "heldMessage": "Ce message ressemble à des ordres glissés pour le coworker, il n’a donc pas été lancé. Lisez-le ci-dessus, et lancez-le seulement si vous faites confiance à son expéditeur.",
+            "runAnyway": "Lancer quand même"
         },
         "approval": {
             "title": "Approbation requise : {label}",

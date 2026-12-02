@@ -173,6 +173,15 @@ describe('/api/t/[agentId]/[slug]/[token]', () => {
         expect(emitCoworkerEvent).not.toHaveBeenCalled()
     })
 
+    it('answers a held message as an accepted call, without the ids of its conversation', async () => {
+        vi.mocked(fireTrigger).mockResolvedValue({ fired: false, status: 202, sessionId: 'session-1', held: true })
+
+        const response = await POST(request(), context())
+
+        expect(response.status).toBe(200)
+        expect(await response.json()).toEqual({ trigger: expect.any(String) })
+    })
+
     it('hides an engine failure behind an opaque 404', async () => {
         vi.mocked(fireTrigger).mockRejectedValue(new Error('connect ECONNREFUSED 10.0.0.4:3000'))
 

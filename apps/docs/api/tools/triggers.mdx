@@ -88,6 +88,8 @@ Fires a trigger yourself with a sample payload, to check the instruction before 
   This is a real fire, not a dry run. It counts towards the trigger fire count and updates its last-fired date. It also needs the trigger to be enabled: unlike `run_schedule_now`, firing a disabled trigger fails, because the engine answers a disabled trigger exactly like a missing one.
 </Warning>
 
+A payload that reads as orders planted for the coworker comes back with `held: true` and no `runId`: its thread was opened with nothing run. See [Prompt injection](/prompt-injection#held-messages).
+
 Returns the `slug`, the `method` used, `runId` and `sessionId`. Read the outcome with [`get_run`](/api/tools/runs#get_run).
 
 ## rotate_trigger_token

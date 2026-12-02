@@ -1,5 +1,6 @@
 import {
     ENGINE_CAPABILITY_DESKTOP,
+    heldRunResultSchema,
     ENGINE_CAPABILITY_OPENCODE,
     ENGINE_CAPABILITY_GROK,
     ENGINE_CAPABILITY_CUSTOM,
@@ -1045,7 +1046,8 @@ export async function deleteSchedule(conn: EngineConnection, agentId: string, sl
 export type TriggerCreateParams = { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null }
 export type TriggerUpdateParams = { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null }
 export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number }
-export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string } | { fired: false; status: number; allow?: EngineTriggerMethod[] }
+// `held`: the screening read the payload as orders planted for the coworker, and nothing was run.
+export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string } | { fired: false; status: number; allow?: EngineTriggerMethod[]; held?: boolean; sessionId?: string }
 
 export async function listTriggers(conn: EngineConnection, agentId: string): Promise<EngineTrigger[]> {
     return request(conn, `/agents/${encodeURIComponent(agentId)}/triggers`, { method: 'GET' }, d => engineTriggersListSchema.parse(d).triggers)
@@ -1084,11 +1086,18 @@ export async function fireTrigger(conn: EngineConnection, agentId: string, slug:
         body: JSON.stringify(payload),
         signal: signal ?? AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
     })
-    const data = (await res.json().catch(() => ({}))) as { runId?: string; sessionId?: string; allow?: EngineTriggerMethod[] }
+    const data = (await res.json().catch(() => ({}))) as { runId?: string | null; sessionId?: string | null; allow?: EngineTriggerMethod[]; held?: boolean }
     // The engine answers 202 to a fired trigger. A 200 counts too, so the engine can move to it later
     // without breaking a hub that is already deployed: the hub ships before the fleet updates.
-    if ((res.status === 200 || res.status === 202) && data.runId) return { fired: true, status: res.status, runId: data.runId, sessionId: data.sessionId }
+    const accepted = res.status === 200 || res.status === 202
+    if (accepted && data.held === true) return { fired: false, status: res.status, held: true, sessionId: data.sessionId ?? undefined }
+    if (accepted && data.runId) return { fired: true, status: res.status, runId: data.runId, sessionId: data.sessionId ?? undefined }
     return { fired: false, status: res.status, allow: data.allow }
+}
+
+// Runs the message the screening held in a conversation, as its trigger would have run it.
+export async function runHeldMessage(conn: EngineConnection, agentId: string, sessionId: string): Promise<{ runId: string }> {
+    return request(conn, `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/held/run`, { method: 'POST' }, d => heldRunResultSchema.parse(d))
 }
 
 // --- Health & self-update ---

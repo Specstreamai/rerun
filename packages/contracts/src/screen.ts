@@ -54,3 +54,6 @@ export const screenResponseSchema = z.object({
     withheld: z.array(z.object({ start: z.number().int().min(0), end: z.number().int().min(0) })),
 })
 export type ScreenResponse = z.infer<typeof screenResponseSchema>
+
+// What the engine answers once a held message was run anyway (POST /agents/:id/sessions/:sid/held/run).
+export const heldRunResultSchema = z.object({ runId: z.string() })

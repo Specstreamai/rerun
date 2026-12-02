@@ -96,7 +96,10 @@
         },
         "alert": {
             "title": "Notification",
-            "markAsRead": "Mark as read"
+            "markAsRead": "Mark as read",
+            "heldTitle": "Message held",
+            "heldMessage": "This message reads as orders planted for the coworker, so it was not run. Read it above, and run it only if you trust who sent it.",
+            "runAnyway": "Run anyway"
         },
         "approval": {
             "title": "Approval required: {label}",

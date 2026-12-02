@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "Notificación",
-            "markAsRead": "Marcar como leído"
+            "markAsRead": "Marcar como leído",
+            "heldTitle": "Mensaje retenido",
+            "heldMessage": "Este mensaje parece contener órdenes colocadas para el coworker, así que no se ejecutó. Léelo arriba y ejecútalo solo si confías en quien lo envió.",
+            "runAnyway": "Ejecutar de todos modos"
         },
         "approval": {
             "title": "Se requiere aprobación: {label}",
