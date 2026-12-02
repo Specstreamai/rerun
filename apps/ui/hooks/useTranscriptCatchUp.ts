@@ -15,7 +15,7 @@ type CatchUpSource<M extends MessageLike> = {
     fetchMessages: () => Promise<unknown[]>
     setMessages: (messages: M[]) => void
     // The row a run updates when it starts and ends in that conversation.
-    row: { table: 'sessions' | 'foreman_conversations'; id: string | null | undefined; channelId: string; enabled: boolean }
+    row: { table: 'sessions'; id: string | null | undefined; channelId: string; enabled: boolean }
 }
 
 /**

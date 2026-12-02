@@ -1359,7 +1359,6 @@ export type Database = {
           first_message: string | null
           id: string
           kind: Database["public"]["Enums"]["session_kind"]
-          messages: Json
           status: Database["public"]["Enums"]["session_status"]
           title: string | null
           updated_at: string
@@ -1373,7 +1372,6 @@ export type Database = {
           first_message?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["session_kind"]
-          messages?: Json
           status?: Database["public"]["Enums"]["session_status"]
           title?: string | null
           updated_at?: string
@@ -1387,7 +1385,6 @@ export type Database = {
           first_message?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["session_kind"]
-          messages?: Json
           status?: Database["public"]["Enums"]["session_status"]
           title?: string | null
           updated_at?: string

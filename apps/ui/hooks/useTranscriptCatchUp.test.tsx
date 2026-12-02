@@ -47,7 +47,7 @@ function subscription() {
     return { table, options }
 }
 
-type Row = { table: 'sessions' | 'foreman_conversations'; id: string | null; channelId: string; enabled: boolean }
+type Row = { table: 'sessions'; id: string | null; channelId: string; enabled: boolean }
 const sessionRow: Row = { table: 'sessions', id: 'session-1', channelId: 'session-transcript-1', enabled: true }
 
 // The channel's first join is already behind a mounted chat, as it is a moment after a conversation opens.
