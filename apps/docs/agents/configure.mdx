@@ -181,7 +181,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | **Use linked computers** | `remoteComputers` | Run commands, use files and start long jobs on the computers people linked from the desktop app, with their yes. On by default. See [Computers](/computers) |
 | **Notify** | `notify` | Ask you to look at something without pausing |
 | **Hub** | `hub` | Search and install apps, publish files to links (and [pages that read your tables](/agents/data#pages-that-use-your-data)), and search the Rerun documentation |
-| **Leads, SEO & social data** | `paidData` | Buy live data, paid from your Rerun credits. See below |
+| **Leads, data & media** | `paidData` | Buy live data and make videos, music and images, paid from your Rerun credits. See below |
 | **Show cards in chat** | `cards` | Drop a preview of one of its tables or files in the conversation |
 | **Suggest replies** | `quickReplies` | End a message with up to three short replies you send in one click |
 | **Ask you questions** | `askUser` | Ask you a question and pause until you answer |
@@ -194,7 +194,18 @@ See [Human in the loop](/agents/human-in-the-loop) for the families that pause t
 
 ### Paid data
 
-On Rerun Cloud, **Leads, SEO & social data** lets a coworker find prospects with their work emails, phone numbers and company data, check search volumes, keyword ideas and backlinks, read Google results and local businesses, and read public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit. Each call is paid from your [Rerun credits](/billing#rerun-credits). A self-hosted install does not sell paid data, so the card does not show there.
+On Rerun Cloud, **Leads, data & media** lets a coworker find prospects with their work emails, phone numbers and company data, check search volumes, keyword ideas and backlinks, read Google results and local businesses, and read public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit. Each call is paid from your [Rerun credits](/billing#rerun-credits). A self-hosted install does not sell paid data, so the card does not show there.
+
+The same card lets a coworker make media on request, with no Pika or fal.ai account:
+
+| What | Model | Length | Billed |
+| --- | --- | --- | --- |
+| A silent video shot | Seedance 1 Lite | 4 to 12 seconds, up to 1080p | Per second of video |
+| A video shot with its own sound (speech, effects) | Veo 3.1 Fast | 4 to 8 seconds | Per second of video, about four times the silent shot |
+| A music track | Lyria 3 | 30 seconds, MP3 | Per track |
+| An image | Flux Schnell | One PNG | Per image |
+
+Before it makes anything, the coworker asks what the request leaves open: the format (16:9 for a site, 9:16 for Reels and TikTok, 1:1 for a feed), the length, the sound and the style, and a photo of your product to start from. A video longer than one shot is made of several shots, joined with the music on its computer. The file lands in the coworker's `generated-media` folder and shows in the chat, where a video plays with its sound. A generation is billed only once it is made.
 
 A coworker with [LinkedIn Pro](/agents/apps#paid-apps) reads LinkedIn with your account first, at no credit. It buys LinkedIn data only for what your account cannot read, or offers it as the safer way once your account is past its recommended daily pace of reading, and tells you why.
 
