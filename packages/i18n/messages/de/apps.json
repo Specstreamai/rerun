@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "Monatlich abgerechnet, getrennt von deinem Lifetime-Plan"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Danach {price} pro Coworker, mit deinem Plan abgerechnet",
+            "workspaceTrial": "Danach {price} pro Coworker, mit deinem Plan abgerechnet",
+            "lifetimeTrial": "Danach {price} pro Coworker, monatlich abgerechnet",
+            "buySlot": "{price} pro Coworker"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "Verbinde ein Konto, {days} Tage kostenlos",
             "workspaceTrial": "Verbinde ein Konto, 0 $ während deiner Testphase",
-            "default": "Verbinde ein {provider}-Konto, um ihn zu belegen"
+            "default": "Verbinde ein {provider}-Konto, um ihn zu belegen",
+            "slack": "Füge einen Coworker zu Slack hinzu, um ihn zu belegen"
         },
         "addAnother": "Weiteres Konto hinzufügen",
+        "addAnotherCoworker": "Weiteren Coworker hinzufügen",
         "addAnotherHint": "Fügt deinem Plan einen Platz für {price} hinzu",
         "addAnotherHintLifetime": "Fügt einen Platz für {price} hinzu",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "Pausiert einen Tag, {provider} hat um weniger Tempo gebeten",
             "unpaid": "Sein Platz ist nicht bezahlt",
             "unused": "Noch kein Coworker nutzt es. Wähle es in den Services eines Coworkers aus.",
-            "usedBy": "Genutzt von {names}"
+            "usedBy": "Genutzt von {names}",
+            "slackIn": "In Slack",
+            "slackWaiting": "Wartet auf Freigabe in Slack",
+            "slackRemoved": "Aus Slack entfernt, erneut zulassen"
         },
         "defaultName": "{provider}-Konto",
         "reconnect": "Neu verbinden",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} verbunden",
         "title": "{app} ist aktiv",
         "body": "<b>{label}</b> ist verbunden. Wähle es in den Services eines Coworkers aus, um es einzusetzen.",
+        "bodySlack": "<b>{label}</b> ist in deinem Slack. Schick ihm eine DM oder lade ihn in einen Channel ein und erwähne ihn.",
         "yourAccount": "Dein Konto",
         "done": "Fertig"
     },

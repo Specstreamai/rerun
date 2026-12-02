@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "Facturat lunar, separat de planul pe viață"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Apoi {price} per coworker, facturat împreună cu planul dumneavoastră",
+            "workspaceTrial": "Apoi {price} per coworker, facturat împreună cu planul dumneavoastră",
+            "lifetimeTrial": "Apoi {price} per coworker, facturat lunar",
+            "buySlot": "{price} per coworker"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "Conectați un cont, gratuit timp de {days} zile",
             "workspaceTrial": "Conectați un cont, $0 în perioada de probă",
-            "default": "Conectați un cont {provider} pentru a-l ocupa"
+            "default": "Conectați un cont {provider} pentru a-l ocupa",
+            "slack": "Adăugați un coworker în Slack ca să ocupați locul"
         },
         "addAnother": "Adăugați încă un cont",
+        "addAnotherCoworker": "Adăugați încă un coworker",
         "addAnotherHint": "Adaugă un loc de {price} la planul dvs.",
         "addAnotherHintLifetime": "Adaugă un loc de {price}",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "În pauză o zi, {provider} a cerut încetinirea activității",
             "unpaid": "Locul său nu este plătit",
             "unused": "Niciun coworker nu îl folosește încă. Alegeți-l în Serviciile unui coworker.",
-            "usedBy": "Folosit de {names}"
+            "usedBy": "Folosit de {names}",
+            "slackIn": "În Slack",
+            "slackWaiting": "Așteaptă permisiunea în Slack",
+            "slackRemoved": "Scos din Slack, permiteți-l din nou"
         },
         "defaultName": "Cont {provider}",
         "reconnect": "Reconectați",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} conectat",
         "title": "{app} este activ",
         "body": "<b>{label}</b> este conectat. Alegeți-l în Serviciile unui coworker pentru a-l pune la treabă.",
+        "bodySlack": "<b>{label}</b> este în Slack-ul dumneavoastră. Trimiteți-i un DM sau invitați-l într-un canal și menționați-l.",
         "yourAccount": "Contul dvs.",
         "done": "Gata"
     },

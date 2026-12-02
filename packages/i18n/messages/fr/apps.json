@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "Facturé chaque mois, à part de votre plan à vie"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Puis {price} par coworker, facturé avec votre plan",
+            "workspaceTrial": "Puis {price} par coworker, facturé avec votre plan",
+            "lifetimeTrial": "Puis {price} par coworker, facturé chaque mois",
+            "buySlot": "{price} par coworker"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "Connectez un compte, gratuit pendant {days} jours",
             "workspaceTrial": "Connectez un compte, 0 $ pendant votre essai",
-            "default": "Connectez un compte {provider} pour le remplir"
+            "default": "Connectez un compte {provider} pour le remplir",
+            "slack": "Ajoutez un coworker à Slack pour le remplir"
         },
         "addAnother": "Ajouter un autre compte",
+        "addAnotherCoworker": "Ajouter un autre coworker",
         "addAnotherHint": "Ajoute un emplacement à {price} à votre plan",
         "addAnotherHintLifetime": "Ajoute un emplacement à {price}",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "Au repos pour la journée, {provider} lui a demandé de ralentir",
             "unpaid": "Son emplacement n’est pas payé",
             "unused": "Aucun coworker ne l’utilise encore. Choisissez-le dans les Services d’un coworker.",
-            "usedBy": "Utilisé par {names}"
+            "usedBy": "Utilisé par {names}",
+            "slackIn": "Dans Slack",
+            "slackWaiting": "En attente d’autorisation dans Slack",
+            "slackRemoved": "Retiré de Slack, autorisez-le à nouveau"
         },
         "defaultName": "Compte {provider}",
         "reconnect": "Reconnecter",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} connecté",
         "title": "{app} est activé",
         "body": "<b>{label}</b> est connecté. Choisissez-le dans les Services d’un coworker pour le mettre au travail.",
+        "bodySlack": "<b>{label}</b> est dans votre Slack. Envoyez-lui un DM, ou invitez-le dans un canal et mentionnez-le.",
         "yourAccount": "Votre compte",
         "done": "Terminé"
     },

@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "평생 요금제와 별도로 매달 청구"
+        },
+        "perCoworker": {
+            "subscriberTrial": "이후 동료당 {price}, 플랜과 함께 청구",
+            "workspaceTrial": "이후 동료당 {price}, 플랜과 함께 청구",
+            "lifetimeTrial": "이후 동료당 {price}, 매월 청구",
+            "buySlot": "동료당 {price}"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "계정을 연결하세요, {days}일 무료",
             "workspaceTrial": "계정을 연결하세요, 체험 중 $0",
-            "default": "{provider} 계정을 연결해 채우세요"
+            "default": "{provider} 계정을 연결해 채우세요",
+            "slack": "Slack에 동료를 추가해 이 슬롯을 채우세요"
         },
         "addAnother": "다른 계정 추가",
+        "addAnotherCoworker": "다른 동료 추가",
         "addAnotherHint": "요금제에 {price} 슬롯 추가",
         "addAnotherHintLifetime": "{price} 슬롯 추가",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "{provider}의 속도 제한으로 하루 동안 쉬는 중",
             "unpaid": "슬롯이 결제되지 않았어요",
             "unused": "아직 쓰는 동료가 없어요. 동료의 서비스에서 선택하세요.",
-            "usedBy": "사용 중인 동료: {names}"
+            "usedBy": "사용 중인 동료: {names}",
+            "slackIn": "Slack에 있어요",
+            "slackWaiting": "Slack에서 허용을 기다리는 중",
+            "slackRemoved": "Slack에서 제거됨, 다시 허용하세요"
         },
         "defaultName": "{provider} 계정",
         "reconnect": "다시 연결",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} 연결됨",
         "title": "{app} 켜짐",
         "body": "<b>{label}</b> 연결 완료. 동료의 서비스에서 선택하면 바로 쓸 수 있어요.",
+        "bodySlack": "<b>{label}</b>이(가) Slack에 들어왔어요. DM을 보내거나, 채널에 초대한 뒤 멘션하세요.",
         "yourAccount": "내 계정",
         "done": "완료"
     },

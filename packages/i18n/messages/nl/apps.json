@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "Maandelijks gefactureerd, los van je lifetime-abonnement"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Daarna {price} per coworker, gefactureerd met je abonnement",
+            "workspaceTrial": "Daarna {price} per coworker, gefactureerd met je abonnement",
+            "lifetimeTrial": "Daarna {price} per coworker, maandelijks gefactureerd",
+            "buySlot": "{price} per coworker"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "Koppel een account, {days} dagen gratis",
             "workspaceTrial": "Koppel een account, $0 tijdens je proefperiode",
-            "default": "Koppel een {provider}-account om hem te vullen"
+            "default": "Koppel een {provider}-account om hem te vullen",
+            "slack": "Voeg een coworker toe aan Slack om hem te vullen"
         },
         "addAnother": "Nog een account toevoegen",
+        "addAnotherCoworker": "Nog een coworker toevoegen",
         "addAnotherHint": "Voegt een plek van {price} toe aan je abonnement",
         "addAnotherHintLifetime": "Voegt een plek van {price} toe",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "Rust een dag, {provider} vroeg om rustiger aan te doen",
             "unpaid": "De plek is niet betaald",
             "unused": "Nog geen coworker gebruikt het. Kies het bij Services van een coworker.",
-            "usedBy": "Gebruikt door {names}"
+            "usedBy": "Gebruikt door {names}",
+            "slackIn": "In Slack",
+            "slackWaiting": "Wacht op toestemming in Slack",
+            "slackRemoved": "Uit Slack verwijderd, geef opnieuw toestemming"
         },
         "defaultName": "{provider}-account",
         "reconnect": "Opnieuw koppelen",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} gekoppeld",
         "title": "{app} staat aan",
         "body": "<b>{label}</b> is gekoppeld. Kies het bij Services van een coworker om het aan het werk te zetten.",
+        "bodySlack": "<b>{label}</b> zit in je Slack. Stuur een DM, of nodig hem uit in een kanaal en noem hem.",
         "yourAccount": "Je account",
         "done": "Klaar"
     },

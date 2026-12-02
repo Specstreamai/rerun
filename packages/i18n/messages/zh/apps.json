@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "按月计费，独立于您的终身套餐"
+        },
+        "perCoworker": {
+            "subscriberTrial": "之后每位同事 {price}，随您的套餐计费",
+            "workspaceTrial": "之后每位同事 {price}，随您的套餐计费",
+            "lifetimeTrial": "之后每位同事 {price}，按月计费",
+            "buySlot": "每位同事 {price}"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "连接一个账号，免费 {days} 天",
             "workspaceTrial": "连接一个账号，试用期内 $0",
-            "default": "连接一个 {provider} 账号来使用它"
+            "default": "连接一个 {provider} 账号来使用它",
+            "slack": "将同事添加到 Slack 以占用此名额"
         },
         "addAnother": "添加另一个账号",
+        "addAnotherCoworker": "添加另一位同事",
         "addAnotherHint": "为您的套餐添加一个 {price} 的名额",
         "addAnotherHintLifetime": "添加一个 {price} 的名额",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "休息一天，{provider} 要求放慢速度",
             "unpaid": "其名额尚未付费",
             "unused": "还没有同事使用它。请在同事的服务中选择它。",
-            "usedBy": "使用者：{names}"
+            "usedBy": "使用者：{names}",
+            "slackIn": "已在 Slack 中",
+            "slackWaiting": "等待在 Slack 中授权",
+            "slackRemoved": "已从 Slack 移除，请重新授权"
         },
         "defaultName": "{provider} 账号",
         "reconnect": "重新连接",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} 已连接",
         "title": "{app} 已开启",
         "body": "<b>{label}</b> 已连接。在同事的服务中选择它，即可投入使用。",
+        "bodySlack": "<b>{label}</b> 已加入您的 Slack。给它发私信，或邀请它进入频道并提及它。",
         "yourAccount": "您的账号",
         "done": "完成"
     },

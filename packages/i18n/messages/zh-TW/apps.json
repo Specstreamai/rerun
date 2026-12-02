@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "按月計費，與您的終身方案分開"
+        },
+        "perCoworker": {
+            "subscriberTrial": "之後每位同事 {price}，隨您的方案計費",
+            "workspaceTrial": "之後每位同事 {price}，隨您的方案計費",
+            "lifetimeTrial": "之後每位同事 {price}，按月計費",
+            "buySlot": "每位同事 {price}"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "連結一個帳號，免費 {days} 天",
             "workspaceTrial": "連結一個帳號，試用期間 $0",
-            "default": "連結一個 {provider} 帳號以使用此名額"
+            "default": "連結一個 {provider} 帳號以使用此名額",
+            "slack": "將同事加入 Slack 以使用此名額"
         },
         "addAnother": "新增其他帳號",
+        "addAnotherCoworker": "新增另一位同事",
         "addAnotherHint": "在您的方案中新增一個 {price} 的名額",
         "addAnotherHintLifetime": "新增一個 {price} 的名額",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "{provider} 要求放慢速度，暫停一天",
             "unpaid": "此名額尚未付費",
             "unused": "尚無同事使用。請在同事的「服務」中選擇它。",
-            "usedBy": "使用者：{names}"
+            "usedBy": "使用者：{names}",
+            "slackIn": "已在 Slack 中",
+            "slackWaiting": "等待在 Slack 中允許",
+            "slackRemoved": "已從 Slack 移除，請重新允許"
         },
         "defaultName": "{provider} 帳號",
         "reconnect": "重新連結",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} 已連結",
         "title": "{app} 已啟用",
         "body": "<b>{label}</b> 已連結。請在同事的「服務」中選擇它，讓它開始工作。",
+        "bodySlack": "<b>{label}</b> 已加入您的 Slack。傳私訊給它，或邀請它進入頻道並提及它。",
         "yourAccount": "您的帳號",
         "done": "完成"
     },

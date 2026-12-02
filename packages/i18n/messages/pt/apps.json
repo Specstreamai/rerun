@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "Cobrado mensalmente, à parte do seu plano vitalício"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Depois {price} por coworker, cobrado com seu plano",
+            "workspaceTrial": "Depois {price} por coworker, cobrado com seu plano",
+            "lifetimeTrial": "Depois {price} por coworker, cobrado mensalmente",
+            "buySlot": "{price} por coworker"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "Conecte uma conta, grátis por {days} dias",
             "workspaceTrial": "Conecte uma conta, US$ 0 durante o teste",
-            "default": "Conecte uma conta {provider} para preenchê-la"
+            "default": "Conecte uma conta {provider} para preenchê-la",
+            "slack": "Adicione um coworker ao Slack para ocupá-la"
         },
         "addAnother": "Adicionar outra conta",
+        "addAnotherCoworker": "Adicionar outro coworker",
         "addAnotherHint": "Adiciona uma vaga de {price} ao seu plano",
         "addAnotherHintLifetime": "Adiciona uma vaga por {price}",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "Descansando por um dia, {provider} pediu para ir mais devagar",
             "unpaid": "A vaga dela não está paga",
             "unused": "Nenhum coworker a usa ainda. Escolha-a nos Serviços de um coworker.",
-            "usedBy": "Usada por {names}"
+            "usedBy": "Usada por {names}",
+            "slackIn": "No Slack",
+            "slackWaiting": "Aguardando autorização no Slack",
+            "slackRemoved": "Removido do Slack, autorize de novo"
         },
         "defaultName": "Conta {provider}",
         "reconnect": "Reconectar",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} conectado",
         "title": "{app} está ativo",
         "body": "<b>{label}</b> está conectada. Escolha-a nos Serviços de um coworker para colocá-la para trabalhar.",
+        "bodySlack": "<b>{label}</b> está no seu Slack. Envie-lhe uma DM, ou convide-o para um canal e mencione-o.",
         "yourAccount": "Sua conta",
         "done": "Concluído"
     },

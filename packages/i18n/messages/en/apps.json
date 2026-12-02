@@ -65,6 +65,12 @@
         },
         "lifetimeSlot": {
             "detail": "Billed monthly, apart from your lifetime plan"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Then {price} per coworker, billed with your plan",
+            "workspaceTrial": "Then {price} per coworker, billed with your plan",
+            "lifetimeTrial": "Then {price} per coworker, billed monthly",
+            "buySlot": "{price} per coworker"
         }
     },
     "connectHint": {
@@ -135,9 +141,11 @@
         "freeSlotHint": {
             "subscriberTrial": "Connect an account, free for {days} days",
             "workspaceTrial": "Connect an account, $0 during your trial",
-            "default": "Connect a {provider} account to fill it"
+            "default": "Connect a {provider} account to fill it",
+            "slack": "Add a coworker to Slack to fill it"
         },
         "addAnother": "Add another account",
+        "addAnotherCoworker": "Add another coworker",
         "addAnotherHint": "Adds a slot at {price} to your plan",
         "addAnotherHintLifetime": "Adds a slot at {price}",
         "status": {
@@ -153,7 +161,10 @@
             "rateLimited": "Resting for a day, {provider} asked it to slow down",
             "unpaid": "Its slot is not paid for",
             "unused": "No coworker uses it yet. Pick it in a coworker’s Services.",
-            "usedBy": "Used by {names}"
+            "usedBy": "Used by {names}",
+            "slackIn": "In Slack",
+            "slackWaiting": "Waiting to be allowed in Slack",
+            "slackRemoved": "Removed from Slack, allow it again"
         },
         "defaultName": "{provider} account",
         "reconnect": "Reconnect",
@@ -172,6 +183,7 @@
         "connectedIcon": "{provider} connected",
         "title": "{app} is on",
         "body": "<b>{label}</b> is connected. Pick it in a coworker’s Services to put it to work.",
+        "bodySlack": "<b>{label}</b> is in your Slack. Send it a DM, or invite it to a channel and mention it.",
         "yourAccount": "Your account",
         "done": "Done"
     },

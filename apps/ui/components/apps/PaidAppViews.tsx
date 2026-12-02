@@ -82,12 +82,16 @@ function slotsDescription(t: AppsTranslator, overview: AppsOverview, locale: str
 
 function offer(t: AppsTranslator, overview: AppsOverview, locale: string): { headline: string; detail: string } {
     const price = slotPriceLabel(t, overview)
-    if (overview.slotsCheckoutTrialDays > 0) return { headline: t('offer.subscriberTrial.headline', { days: overview.slotsCheckoutTrialDays }), detail: t('offer.lifetimeTrial.detail', { price }) }
-    if (overview.lifetime && overview.allowance === 'buy_slot') return { headline: t('offer.buySlot.headline', { price }), detail: t('offer.lifetimeSlot.detail') }
-    if (overview.allowance === 'subscriber_trial') return { headline: t('offer.subscriberTrial.headline', { days: TRIAL_DAYS }), detail: t('offer.subscriberTrial.detail', { price }) }
-    if (overview.allowance === 'workspace_trial_slot') return { headline: t('offer.workspaceTrial.headline'), detail: t('offer.workspaceTrial.detail', { price }) }
+    // A Slack Pro slot holds a coworker, not an account of someone's.
+    const perCoworker = overview.slug === 'slack'
+    const thenPrice = (plan: 'subscriberTrial' | 'workspaceTrial' | 'lifetimeTrial') => (perCoworker ? t(`offer.perCoworker.${plan}`, { price }) : t(`offer.${plan}.detail`, { price }))
+    const slotPrice = perCoworker ? t('offer.perCoworker.buySlot', { price }) : t('offer.buySlot.headline', { price })
+    if (overview.slotsCheckoutTrialDays > 0) return { headline: t('offer.subscriberTrial.headline', { days: overview.slotsCheckoutTrialDays }), detail: thenPrice('lifetimeTrial') }
+    if (overview.lifetime && overview.allowance === 'buy_slot') return { headline: slotPrice, detail: t('offer.lifetimeSlot.detail') }
+    if (overview.allowance === 'subscriber_trial') return { headline: t('offer.subscriberTrial.headline', { days: TRIAL_DAYS }), detail: thenPrice('subscriberTrial') }
+    if (overview.allowance === 'workspace_trial_slot') return { headline: t('offer.workspaceTrial.headline'), detail: thenPrice('workspaceTrial') }
     if (overview.allowance === 'free_slot') return { headline: t('offer.freeSlot.headline'), detail: freeSlotDetail(t, overview, locale) }
-    return { headline: t('offer.buySlot.headline', { price }), detail: t('offer.buySlot.detail') }
+    return { headline: slotPrice, detail: t('offer.buySlot.detail') }
 }
 
 function freeSlotDetail(t: AppsTranslator, overview: AppsOverview, locale: string): string {
@@ -278,6 +282,7 @@ export function AccountsScreen({ overview, pending, onConnectStart, onReconnect,
 function freeSlotHint(t: AppsTranslator, overview: AppsOverview): string {
     if (overview.allowance === 'subscriber_trial') return t('accounts.freeSlotHint.subscriberTrial', { days: TRIAL_DAYS })
     if (overview.allowance === 'workspace_trial_slot') return t('accounts.freeSlotHint.workspaceTrial')
+    if (overview.slug === 'slack') return t('accounts.freeSlotHint.slack')
     return t('accounts.freeSlotHint.default', { provider: appInfo(overview.slug).providerLabel })
 }
 
@@ -334,7 +339,7 @@ function GiveBackSlot({ overview, pending, onConfirm }: { overview: AppsOverview
 
 function AddSlotRow({ overview, blocked, pending, onAddSlot }: { overview: AppsOverview; blocked?: string; pending: boolean; onAddSlot: () => void }) {
     const t = useTranslations('apps')
-    const title = t('accounts.addAnother')
+    const title = overview.slug === 'slack' ? t('accounts.addAnotherCoworker') : t('accounts.addAnother')
     const description = t(overview.lifetime ? 'accounts.addAnotherHintLifetime' : 'accounts.addAnotherHint', { price: slotPriceLabel(t, overview) })
     if (blocked) {
         return (
@@ -403,7 +408,17 @@ function isAwaitingSlot(connection: AppConnectionView): boolean {
     return connection.status === 'paused' && connection.pauseReason !== 'rate_limited'
 }
 
+// In Slack Pro a row is a coworker, named after itself: it says where the coworker stands in Slack.
+function slackSummary(t: AppsTranslator, connection: AppConnectionView): string | null {
+    if (connection.status === 'connected') return t('accounts.summary.slackIn')
+    if (connection.status === 'connecting') return t('accounts.summary.slackWaiting')
+    if (connection.status === 'needs_reconnect' && connection.pauseReason !== 'workspace_paused') return t('accounts.summary.slackRemoved')
+    return null
+}
+
 function accountSummary(t: AppsTranslator, slug: AppSlug, connection: AppConnectionView): string {
+    const slack = slug === 'slack' ? slackSummary(t, connection) : null
+    if (slack) return slack
     const provider = appInfo(slug).providerLabel
     if (connection.status === 'needs_reconnect') return connection.pauseReason === 'workspace_paused' ? t('accounts.summary.signedOutWhilePaused') : t('accounts.summary.signedOut', { provider })
     if (isAwaitingSlot(connection)) return t('accounts.summary.unpaid')
@@ -550,7 +565,7 @@ export function SuccessScreen({ slug, label, onDone }: { slug: AppSlug; label: s
         <>
             <PanelScroller className="flex flex-col justify-center px-5 pb-6">
                 <StepHero visual={<ConnectedAppIcon slug={slug} />} title={t('title', { app: appInfo(slug).name })}>
-                    {t.rich('body', { label: label ?? t('yourAccount'), b: chunks => <span className="font-medium text-foreground">{chunks}</span> })}
+                    {t.rich(slug === 'slack' ? 'bodySlack' : 'body', { label: label ?? t('yourAccount'), b: chunks => <span className="font-medium text-foreground">{chunks}</span> })}
                 </StepHero>
             </PanelScroller>
             <footer className="flex justify-end border-t px-4 py-3">

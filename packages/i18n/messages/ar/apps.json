@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "تُفوتر شهريًا، بمعزل عن خطتك مدى الحياة"
+        },
+        "perCoworker": {
+            "subscriberTrial": "ثم {price} لكل زميل، تُفوتر مع خطتك",
+            "workspaceTrial": "ثم {price} لكل زميل، تُفوتر مع خطتك",
+            "lifetimeTrial": "ثم {price} لكل زميل، تُفوتر شهريًا",
+            "buySlot": "{price} لكل زميل"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "اربط حسابًا، مجانًا لمدة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
             "workspaceTrial": "اربط حسابًا، $0 خلال فترتك التجريبية",
-            "default": "اربط حساب {provider} لملئها"
+            "default": "اربط حساب {provider} لملئها",
+            "slack": "أضف زميلًا إلى Slack لملء هذه الخانة"
         },
         "addAnother": "إضافة حساب آخر",
+        "addAnotherCoworker": "إضافة زميل آخر",
         "addAnotherHint": "يضيف خانة بسعر {price} إلى خطتك",
         "addAnotherHintLifetime": "يضيف خانة بسعر {price}",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "في استراحة ليوم واحد، طلب {provider} إبطاء النشاط",
             "unpaid": "خانته غير مدفوعة",
             "unused": "لا يستخدمه أي زميل بعد. اختره من خدمات أحد الزملاء.",
-            "usedBy": "يستخدمه {names}"
+            "usedBy": "يستخدمه {names}",
+            "slackIn": "في Slack",
+            "slackWaiting": "بانتظار السماح في Slack",
+            "slackRemoved": "أُزيل من Slack، اسمح له من جديد"
         },
         "defaultName": "حساب {provider}",
         "reconnect": "إعادة الربط",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} مربوط",
         "title": "{app} مفعّل",
         "body": "<b>{label}</b> مربوط. اختره من خدمات أحد الزملاء ليبدأ العمل.",
+        "bodySlack": "<b>{label}</b> موجود في Slack الخاص بك. أرسل له رسالة مباشرة، أو ادعه إلى قناة واذكره.",
         "yourAccount": "حسابك",
         "done": "تم"
     },

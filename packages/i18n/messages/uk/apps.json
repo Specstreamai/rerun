@@ -47,6 +47,12 @@
         },
         "lifetimeSlot": {
             "detail": "Оплата щомісяця, окремо від довічного плану"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Потім {price} за колегу, оплата разом із вашим планом",
+            "workspaceTrial": "Потім {price} за колегу, оплата разом із вашим планом",
+            "lifetimeTrial": "Потім {price} за колегу, щомісячна оплата",
+            "buySlot": "{price} за колегу"
         }
     },
     "connectHint": {
@@ -117,9 +123,11 @@
         "freeSlotHint": {
             "subscriberTrial": "Підключіть акаунт, безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
             "workspaceTrial": "Підключіть акаунт, $0 під час пробного періоду",
-            "default": "Підключіть акаунт {provider}, щоб заповнити його"
+            "default": "Підключіть акаунт {provider}, щоб заповнити його",
+            "slack": "Додайте колегу до Slack, щоб зайняти слот"
         },
         "addAnother": "Додати ще акаунт",
+        "addAnotherCoworker": "Додати ще колегу",
         "addAnotherHint": "Додає до плану слот за {price}",
         "addAnotherHintLifetime": "Додає слот за {price}",
         "status": {
@@ -135,7 +143,10 @@
             "rateLimited": "Відпочиває добу: {provider} попросив зменшити активність",
             "unpaid": "Його слот не оплачено",
             "unused": "Жоден колега його ще не використовує. Виберіть його в розділі «Сервіси» колеги.",
-            "usedBy": "Використовують: {names}"
+            "usedBy": "Використовують: {names}",
+            "slackIn": "У Slack",
+            "slackWaiting": "Очікує дозволу в Slack",
+            "slackRemoved": "Вилучено зі Slack, дозвольте знову"
         },
         "defaultName": "Акаунт {provider}",
         "reconnect": "Перепідключити",
@@ -154,6 +165,7 @@
         "connectedIcon": "{provider} підключено",
         "title": "{app} увімкнено",
         "body": "<b>{label}</b> підключено. Виберіть його в розділі «Сервіси» колеги, щоб почати роботу.",
+        "bodySlack": "<b>{label}</b> уже у вашому Slack. Надішліть йому DM або запросіть у канал і згадайте його.",
         "yourAccount": "Ваш акаунт",
         "done": "Готово"
     },
