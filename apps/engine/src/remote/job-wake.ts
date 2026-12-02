@@ -5,6 +5,7 @@ import { env } from '../config/env.js'
 import { signatureOf, signedWith } from '../lib/signed-ticket.js'
 import { getAgent } from '../agents/registry.js'
 import { listMessages } from '../db/repos/messages.js'
+import { getSession, isArchived } from '../db/repos/sessions.js'
 import { claimRemoteJobWake, getRemoteJob, recordRemoteJob, settleRemoteJob } from '../db/repos/remote-jobs.js'
 import { logger } from '../lib/logger.js'
 import { startHeadlessRun } from '../runtime/headless-run.js'
@@ -98,6 +99,7 @@ async function wakeWhenFree(context: JobContext, message: string, trigger: { com
         await new Promise(resolve => setTimeout(resolve, deps.pollMs ?? POLL_MS))
     }
     if (!agentExists(context.agentId)) return
+    if (isArchived(await getSession(context.agentId, context.sessionId))) return logger.info({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation is archived')
     // Once, across restarts too: the end may be told again after a wake that was already delivered.
     if (!(await claimRemoteJobWake(context.agentId, trigger.jobId, new Date().toISOString()))) return
     const agent = await getAgent(context.agentId)

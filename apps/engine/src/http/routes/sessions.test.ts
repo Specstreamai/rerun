@@ -13,7 +13,10 @@ const { writeAgentConfig } = await import('../../agents/config-write.js')
 const { agentDir } = await import('../../config/paths.js')
 const { createSession, touchSession } = await import('../../db/repos/sessions.js')
 const { appendMessage } = await import('../../db/repos/messages.js')
-const { claimSession, releaseSession } = await import('../../runtime/run-control.js')
+const { claimSession, registerRunAbort, releaseSession, sessionClaim } = await import('../../runtime/run-control.js')
+const { getSession } = await import('../../db/repos/sessions.js')
+const { listMessages } = await import('../../db/repos/messages.js')
+const { startRun, getRun } = await import('../../db/repos/runs.js')
 
 const id = 'sessionagent'
 const app = createServer()
@@ -143,5 +146,61 @@ describe('DELETE /agents/:id/sessions/:sid/messages/:mid', () => {
         const foreign = await createSession('otheragent', 'not yours')
         const theirs = await appendMessage('otheragent', foreign.id, { role: 'user', content: 'mine' })
         expect((await remove(foreign.id, theirs.id)).status).toBe(404)
+    })
+})
+
+describe('PATCH /agents/:id/sessions/:sid', () => {
+    const patch = (sid: string, body: unknown) => app.request(`/agents/${id}/sessions/${sid}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+
+    it('archives a conversation and restores it', async () => {
+        const session = await createSession(id, 'to archive')
+        const archived = await patch(session.id, { archived: true })
+        expect(archived.status).toBe(200)
+        expect(await archived.json()).toMatchObject({ id: session.id, status: 'archived' })
+        expect((await getSession(id, session.id))?.status).toBe('archived')
+
+        expect(await (await patch(session.id, { archived: false })).json()).toMatchObject({ status: 'open' })
+    })
+
+    it('stops the run in flight before archiving', async () => {
+        const session = await createSession(id, 'working')
+        const run = await startRun(id, session.id)
+        const controller = registerRunAbort(run.id, id)
+        claimSession(session.id, run.id)
+        expect((await patch(session.id, { archived: true })).status).toBe(200)
+        expect(controller.signal.aborted).toBe(true)
+        expect(sessionClaim(session.id)).toBeNull()
+    })
+
+    it('404s on a session of another agent', async () => {
+        const foreign = await createSession('otheragent', 'not yours')
+        expect((await patch(foreign.id, { archived: true })).status).toBe(404)
+        expect((await getSession('otheragent', foreign.id))?.status).toBe('open')
+    })
+})
+
+describe('DELETE /agents/:id/sessions/:sid', () => {
+    const remove = (sid: string) => app.request(`/agents/${id}/sessions/${sid}`, { method: 'DELETE' })
+
+    it('deletes the conversation and its messages, and keeps its runs for the usage', async () => {
+        const session = await createSession(id, 'to delete')
+        await appendMessage(id, session.id, { role: 'user', content: 'hello' })
+        const run = await startRun(id, session.id)
+        expect((await remove(session.id)).status).toBe(204)
+        expect(await getSession(id, session.id)).toBeUndefined()
+        expect(await listMessages(id, session.id)).toEqual([])
+        expect(await getRun(id, run.id)).toBeDefined()
+        expect((await remove(session.id)).status).toBe(404)
+    })
+
+    it('stops the run in flight first', async () => {
+        const session = await createSession(id, 'busy')
+        const run = await startRun(id, session.id)
+        const controller = registerRunAbort(run.id, id)
+        claimSession(session.id, run.id)
+        expect((await remove(session.id)).status).toBe(204)
+        expect(controller.signal.aborted).toBe(true)
+        expect(sessionClaim(session.id)).toBeNull()
+        releaseSession(run.id)
     })
 })

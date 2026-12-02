@@ -1,10 +1,11 @@
 import { MESSAGE_NOT_FOUND } from '@rerun/contracts'
 import { Hono } from 'hono'
-import { getSession, listSessions, sessionBelongsToAgent } from '../../db/repos/sessions.js'
+import { z } from 'zod'
+import { deleteSession, getSession, listSessions, sessionBelongsToAgent, setSessionArchived } from '../../db/repos/sessions.js'
 import { deleteConversationMessage, listMessages } from '../../db/repos/messages.js'
 import { forgetCodexThread } from '../../agents/codex-threads.js'
 import { newId } from '../../lib/ids.js'
-import { claimSession, releaseSession } from '../../runtime/run-control.js'
+import { abortRun, claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
 
 export const sessionRoutes = new Hono()
 
@@ -41,6 +42,40 @@ sessionRoutes.delete('/:sid/messages/:mid', async c => {
         if (!deletedIds) return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
         forgetCodexThread(agentId, sid)
         return c.json({ deletedIds })
+    } finally {
+        releaseSession(holdId)
+    }
+})
+
+const sessionPatchSchema = z.object({ archived: z.boolean() })
+
+// An archived conversation refuses every run until it is restored: the one in flight is stopped first,
+// so archiving a working thread is "stop and archive".
+sessionRoutes.patch('/:sid', async c => {
+    const agentId = c.req.param('id')!
+    const sid = c.req.param('sid')
+    const { archived } = sessionPatchSchema.parse(await c.req.json())
+    if (!(await sessionBelongsToAgent(sid, agentId))) return c.json({ error: 'session not found' }, 404)
+    if (archived) {
+        const holder = sessionClaim(sid)
+        if (holder) await abortRun(holder.runId)
+    }
+    await setSessionArchived(agentId, sid, archived)
+    return c.json(await getSession(agentId, sid))
+})
+
+sessionRoutes.delete('/:sid', async c => {
+    const agentId = c.req.param('id')!
+    const sid = c.req.param('sid')
+    if (!(await sessionBelongsToAgent(sid, agentId))) return c.json({ error: 'session not found' }, 404)
+    const running = sessionClaim(sid)
+    if (running) await abortRun(running.runId)
+    const holdId = `delete-${newId()}`
+    if (claimSession(sid, holdId)) return c.json({ error: 'a run is in flight on this session', code: 'run_in_flight' }, 409)
+    try {
+        await deleteSession(agentId, sid)
+        forgetCodexThread(agentId, sid)
+        return c.body(null, 204)
     } finally {
         releaseSession(holdId)
     }

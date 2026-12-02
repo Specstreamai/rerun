@@ -6,7 +6,9 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-sessions-'))
 process.env.RERUN_API_KEY = ''
 
 const { afterEach, describe, expect, it, vi } = await import('vitest')
-const { createSession, getSession, listSessions, sessionBelongsToAgent, touchSession } = await import('./sessions.js')
+const { createSession, deleteSession, getSession, isArchived, listSessions, sessionBelongsToAgent, setSessionArchived, touchSession } = await import('./sessions.js')
+const { appendMessage, listMessages } = await import('./messages.js')
+const { getSystemDb } = await import('../systemDb.js')
 
 afterEach(() => {
     vi.useRealTimers()
@@ -74,5 +76,34 @@ describe('sessionBelongsToAgent', () => {
         expect(await sessionBelongsToAgent(session.id, 'owner')).toBe(true)
         expect(await sessionBelongsToAgent('ghost', 'owner')).toBe(false)
         expect(await sessionBelongsToAgent(session.id, 'intruder')).toBe(false)
+    })
+})
+
+describe('setSessionArchived', () => {
+    it('archives and restores only a session of that agent', async () => {
+        const session = await createSession('archive')
+        expect(await setSessionArchived('archive', session.id, true)).toBe(true)
+        expect(isArchived(await getSession('archive', session.id))).toBe(true)
+        expect(await setSessionArchived('intruder', session.id, false)).toBe(false)
+        expect(isArchived(await getSession('archive', session.id))).toBe(true)
+        expect(await setSessionArchived('archive', session.id, false)).toBe(true)
+        expect(await getSession('archive', session.id)).toMatchObject({ status: 'open' })
+    })
+})
+
+describe('deleteSession', () => {
+    it('deletes the session, its messages and their search index', async () => {
+        const kept = await createSession('erase')
+        const gone = await createSession('erase')
+        await appendMessage('erase', kept.id, { role: 'user', content: 'pineapple kept' })
+        await appendMessage('erase', gone.id, { role: 'user', content: 'pineapple gone' })
+        expect(await deleteSession('erase', gone.id)).toBe(true)
+        expect(await getSession('erase', gone.id)).toBeUndefined()
+        expect(await listMessages('erase', gone.id)).toEqual([])
+        expect(await listMessages('erase', kept.id)).toHaveLength(1)
+        const { client } = await getSystemDb('erase')
+        const indexed = await client.execute({ sql: 'SELECT content FROM messages_fts WHERE messages_fts MATCH ?', args: ['pineapple'] })
+        expect(indexed.rows.map(row => row.content)).toEqual(['pineapple kept'])
+        expect(await deleteSession('erase', gone.id)).toBe(false)
     })
 })

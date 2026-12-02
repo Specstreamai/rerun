@@ -63,7 +63,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -113,7 +113,7 @@ version the folder is at against the one this build takes it to.
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `mcp.file-secrets`
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
   (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
-  (`POST /agents/:id/side-question`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
+  (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
   and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
@@ -954,6 +954,8 @@ Errors, before the stream opens:
   while another run holds the session: one run per conversation at a time.
 - `409 { "error": "...", "code": "install_in_flight", "sessionId" }` for an `install` while the
   setup already runs in another conversation.
+- `409 { "error": "this conversation is archived", "code": "session_archived", "sessionId" }` for a
+  session archived with `PATCH /agents/:id/sessions/:sid`, until it is restored.
 
 A client that lost the stream picks it up with `GET /agents/:id/runs/:rid/stream`.
 
@@ -1016,6 +1018,21 @@ its result. The search index rows and the compaction summaries that covered them
 
 `404` when the session or the message is not there, `409 { "code": "run_in_flight" }` while a run
 holds the conversation.
+
+### `PATCH /agents/:id/sessions/:sid`
+
+Archives or restores a session: `{ "archived": true }` or `{ "archived": false }`. Archiving stops the
+run in flight first. An archived session has `"status": "archived"` (`"open"` once restored) and
+refuses every run until it is restored: `POST /agents/:id/chat` answers
+`409 { "error": "this conversation is archived", "code": "session_archived", "sessionId" }`, and the
+end of a job on a linked computer no longer wakes it. Answers the session, `404` when it belongs to
+another agent.
+
+### `DELETE /agents/:id/sessions/:sid`
+
+Deletes a session for good, stopping its run in flight first: its messages and their search index
+rows, its tool calls, its compaction summaries, its skill proposals and its jobs on linked computers.
+Its runs and their steps stay, for the usage they count. `204`, `404` when it belongs to another agent.
 
 ---
 

@@ -133,6 +133,10 @@ export const ENGINE_CAPABILITY_SIDE_QUESTION = 'chat.side-question'
 // each of their turns and saves them with save_instructions. A hub shows the field only to a box that says so.
 export const ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS = 'members.instructions'
 
+// `PATCH /agents/:id/sessions/:sid` archives or restores a conversation, which then refuses every run,
+// and `DELETE /agents/:id/sessions/:sid` deletes it.
+export const ENGINE_CAPABILITY_SESSION_ARCHIVE = 'sessions.archive'
+
 // What the last `rerun update` on a box did, as `/health` reports it.
 export const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),

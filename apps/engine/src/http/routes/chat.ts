@@ -1,9 +1,9 @@
-import { chatRequestSchema, ENGINE_SESSION_NOT_FOUND, MESSAGE_NOT_FOUND, type SessionSource } from '@rerun/contracts'
+import { chatRequestSchema, ENGINE_SESSION_NOT_FOUND, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type SessionSource } from '@rerun/contracts'
 import { Hono } from 'hono'
 import { getAgent } from '../../agents/registry.js'
 import { claimInstallSession } from '../../agents/setup.js'
 import { touchMember } from '../../db/repos/members.js'
-import { createSession, getSession } from '../../db/repos/sessions.js'
+import { createSession, getSession, isArchived } from '../../db/repos/sessions.js'
 import { truncateSessionFrom } from '../../db/repos/messages.js'
 import { forgetCodexThread } from '../../agents/codex-threads.js'
 import { startRun } from '../../db/repos/runs.js'
@@ -37,6 +37,7 @@ chatRoutes.post('/chat', async c => {
     if (claim && 'inFlight' in claim) return c.json({ error: 'the installation is already under way in another conversation', code: 'install_in_flight', sessionId: claim.inFlight }, 409)
     const session = claim ? claim.session : await resolveSession(agentId, body.sessionId, source)
     if (!session) return c.json({ error: ENGINE_SESSION_NOT_FOUND }, 404)
+    if (isArchived(session)) return c.json({ error: 'this conversation is archived', code: SESSION_ARCHIVED, sessionId: session.id }, 409)
     const override = { connectionId: body.connectionId, provider: body.provider, model: body.model, effort: body.effort }
     const runId = newId()
     const holder = claimSession(session.id, runId, body.author?.id)
