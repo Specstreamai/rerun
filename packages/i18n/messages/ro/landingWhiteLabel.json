@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "Pe AI-ul clienților sau pe al dumneavoastră",
-            "body": "Conectați abonamentul <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> sau <opencode>OpenCode</opencode> al clientului, propriile chei API sau creditele Rerun incluse."
+            "body": "Conectați abonamentul <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> sau <opencode>OpenCode</opencode> al clientului, propriile chei API sau credit Rerun pe care îl cumpărați și îl împărțiți."
         },
         "team": {
             "title": "Echipa dumneavoastră și a lor",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "Conectați AI-ul clientului",
-                "body": "Contul său Claude sau ChatGPT, o singură conectare. Sau cheia dumneavoastră, ori creditul inclus în plan."
+                "body": "Contul său Claude sau ChatGPT, o singură conectare. Sau cheia dumneavoastră, ori credit Rerun pe care îl cumpărați și i-l dați."
             },
             "hire": {
                 "title": "Adăugați coworkerii",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "Cine plătește AI-ul?",
-                "answer": "Fiecare spațiu de lucru rulează pe AI-ul pe care îl alegeți pentru el: abonamentul ChatGPT sau Claude al clientului, propriile chei API sau creditele Rerun incluse."
+                "answer": "Fiecare spațiu de lucru rulează pe AI-ul pe care îl alegeți pentru el: abonamentul ChatGPT sau Claude al clientului, propriile chei API sau credit Rerun. Cumpărați acest credit o singură dată, fără abonament, și îl împărțiți singur între spațiile de lucru. Prețul white label nu include niciun credit."
             }
         }
     },

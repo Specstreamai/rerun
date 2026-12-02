@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "使用客戶的 AI，或是您的",
-            "body": "接上客戶的 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode> 方案、您自己的 API 金鑰，或是內含的 Rerun 點數。"
+            "body": "接上客戶的 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode> 方案、您自己的 API 金鑰，或是您購買並分配的 Rerun 點數。"
         },
         "team": {
             "title": "您的團隊和他們的團隊",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "連結客戶的 AI",
-                "body": "客戶的 Claude 或 ChatGPT 帳號，登入一次即可。或使用您的金鑰，或方案內含的點數。"
+                "body": "客戶的 Claude 或 ChatGPT 帳號，登入一次即可。或使用您的金鑰，或您購買後分給它的 Rerun 點數。"
             },
             "hire": {
                 "title": "放入您的同事",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "AI 的費用由誰支付？",
-                "answer": "每個工作區都使用您為它選擇的 AI：客戶的 ChatGPT 或 Claude 方案、您自己的 API 金鑰，或是內含的 Rerun 點數。"
+                "answer": "每個工作區都使用您為它選擇的 AI：客戶的 ChatGPT 或 Claude 方案、您自己的 API 金鑰，或是 Rerun 點數。點數由您一次購買，不需訂閱，再由您自行分配給各個工作區。白牌方案的價格不含任何點數。"
             }
         }
     },

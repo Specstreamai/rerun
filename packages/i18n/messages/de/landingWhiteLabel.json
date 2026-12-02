@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "Läuft mit der KI deiner Kunden oder mit deiner",
-            "body": "Verbinde das Abo deines Kunden bei <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> oder <opencode>OpenCode</opencode>, deine API-Schlüssel oder das inklusive Rerun Guthaben."
+            "body": "Verbinde das Abo deines Kunden bei <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> oder <opencode>OpenCode</opencode>, deine API-Schlüssel oder Rerun Guthaben, das du kaufst und verteilst."
         },
         "team": {
             "title": "Dein Team und ihres",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "Verbinde die KI des Kunden",
-                "body": "Sein Claude- oder ChatGPT-Konto, einmal anmelden. Oder dein Schlüssel, oder das Guthaben aus dem Tarif."
+                "body": "Sein Claude- oder ChatGPT-Konto, einmal anmelden. Oder dein Schlüssel, oder Rerun Guthaben, das du kaufst und ihm gibst."
             },
             "hire": {
                 "title": "Zieh deine Coworker rein",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "Wer bezahlt die KI?",
-                "answer": "Jeder Workspace läuft mit der KI, die du dafür wählst: das ChatGPT- oder Claude-Abo des Kunden, deine eigenen API-Schlüssel oder das inklusive Rerun Guthaben."
+                "answer": "Jeder Workspace läuft mit der KI, die du dafür wählst: das ChatGPT- oder Claude-Abo des Kunden, deine eigenen API-Schlüssel oder Rerun Guthaben. Du kaufst es einmalig, ohne Abo, und verteilst es selbst auf deine Workspaces. Im White-Label-Preis ist kein Guthaben enthalten."
             }
         }
     },

@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "Avec l’IA de vos clients, ou la vôtre",
-            "body": "Branchez l’abonnement <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> ou <opencode>OpenCode</opencode> du client, vos clés d’API, ou les crédits Rerun inclus."
+            "body": "Branchez l’abonnement <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> ou <opencode>OpenCode</opencode> du client, vos clés d’API, ou du crédit Rerun que vous achetez et répartissez."
         },
         "team": {
             "title": "Votre équipe et la leur",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "Connectez l’IA du client",
-                "body": "Son compte Claude ou ChatGPT, en une connexion. Ou votre clé, ou le crédit inclus dans l’offre."
+                "body": "Son compte Claude ou ChatGPT, en une connexion. Ou votre clé, ou du crédit Rerun que vous achetez et lui donnez."
             },
             "hire": {
                 "title": "Déposez vos Coworkers",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "Qui paie l’IA ?",
-                "answer": "Chaque workspace tourne sur l’IA que vous choisissez pour lui : l’abonnement ChatGPT ou Claude du client, vos clés d’API, ou les crédits Rerun inclus."
+                "answer": "Chaque workspace tourne sur l’IA que vous choisissez pour lui : l’abonnement ChatGPT ou Claude du client, vos clés d’API, ou du crédit Rerun. Vous achetez ce crédit en une fois, sans abonnement, et le répartissez vous-même entre vos workspaces. Le prix de la marque blanche ne comprend aucun crédit."
             }
         }
     },

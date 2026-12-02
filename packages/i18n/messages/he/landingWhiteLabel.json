@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "רץ על ה-AI של הלקוחות, או שלך",
-            "body": "לחבר את המינוי של הלקוח ל-<chatgpt>ChatGPT</chatgpt>, ל-<claude>Claude</claude> או ל-<opencode>OpenCode</opencode>, מפתחות API משלך, או את הקרדיטים של Rerun הכלולים."
+            "body": "לחבר את המינוי של הלקוח ל-<chatgpt>ChatGPT</chatgpt>, ל-<claude>Claude</claude> או ל-<opencode>OpenCode</opencode>, מפתחות API משלך, או קרדיט של Rerun שאתה קונה ומחלק."
         },
         "team": {
             "title": "הצוות שלך והצוות שלהם",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "לחבר את ה-AI של הלקוח",
-                "body": "חשבון Claude או ChatGPT שלו, בהתחברות אחת. או מפתח שלך, או הקרדיט שמגיע עם התוכנית."
+                "body": "חשבון Claude או ChatGPT שלו, בהתחברות אחת. או מפתח שלך, או קרדיט של Rerun שאתה קונה ונותן לו."
             },
             "hire": {
                 "title": "להוסיף את העמיתים שלך",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "מי משלם על ה-AI?",
-                "answer": "כל סביבת עבודה רצה על ה-AI שתבחר לה: מינוי ה-ChatGPT או ה-Claude של הלקוח, מפתחות API משלך, או הקרדיטים של Rerun הכלולים."
+                "answer": "כל סביבת עבודה רצה על ה-AI שתבחר לה: מינוי ה-ChatGPT או ה-Claude של הלקוח, מפתחות API משלך, או קרדיט של Rerun. את הקרדיט קונים פעם אחת, בלי מינוי, ואתה מחלק אותו בעצמך בין סביבות העבודה שלך. מחיר ה-White Label לא כולל קרדיט."
             }
         }
     },

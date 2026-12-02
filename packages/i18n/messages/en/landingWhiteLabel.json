@@ -118,7 +118,7 @@
     "plan": {
         "model": {
             "title": "Runs on your clients' AI, or yours",
-            "body": "Plug in the client's <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> or <opencode>OpenCode</opencode> plan, your own API keys, or the Rerun credits included."
+            "body": "Plug in the client's <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> or <opencode>OpenCode</opencode> plan, your own API keys, or Rerun credit you buy and hand out."
         },
         "team": {
             "title": "Your team and theirs",
@@ -138,7 +138,7 @@
         "items": {
             "connect": {
                 "title": "Connect the client's AI",
-                "body": "Its Claude or ChatGPT account, one sign-in. Or your key, or the credit that comes with the plan."
+                "body": "Its Claude or ChatGPT account, one sign-in. Or your key, or Rerun credit you buy and give it."
             },
             "hire": {
                 "title": "Drop in your Coworkers",
@@ -203,7 +203,7 @@
             },
             "ai": {
                 "question": "Who pays for the AI?",
-                "answer": "Each workspace runs on the AI you choose for it: the client's ChatGPT or Claude plan, your own API keys, or the Rerun credits included."
+                "answer": "Each workspace runs on the AI you choose for it: the client's ChatGPT or Claude plan, your own API keys, or Rerun credit. You buy that credit once, with no subscription, and hand it out to your workspaces yourself. The white label price includes no credit."
             }
         }
     },

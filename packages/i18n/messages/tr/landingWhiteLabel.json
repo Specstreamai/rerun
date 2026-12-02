@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "Müşterinizin AI'ıyla veya sizinkiyle",
-            "body": "Müşterinin <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> veya <opencode>OpenCode</opencode> planını, kendi API anahtarlarınızı ya da dahil olan Rerun kredilerini kullanın."
+            "body": "Müşterinin <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> veya <opencode>OpenCode</opencode> planını, kendi API anahtarlarınızı ya da satın alıp dağıttığınız Rerun kredisini kullanın."
         },
         "team": {
             "title": "Sizin ekibiniz ve onlarınki",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "Müşterinin AI'ını bağlayın",
-                "body": "Claude veya ChatGPT hesabı, tek bir oturum açma. Ya da sizin anahtarınız veya plana dahil kredi."
+                "body": "Claude veya ChatGPT hesabı, tek bir oturum açma. Ya da sizin anahtarınız veya satın alıp ona verdiğiniz Rerun kredisi."
             },
             "hire": {
                 "title": "Coworker'larınızı yerleştirin",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "AI'ın ücretini kim öder?",
-                "answer": "Her çalışma alanı seçtiğiniz AI ile çalışır: müşterinin ChatGPT veya Claude planı, kendi API anahtarlarınız ya da dahil olan Rerun kredileri."
+                "answer": "Her çalışma alanı seçtiğiniz AI ile çalışır: müşterinin ChatGPT veya Claude planı, kendi API anahtarlarınız ya da Rerun kredisi. Bu krediyi abonelik olmadan tek seferde satın alır ve çalışma alanlarınıza kendiniz dağıtırsınız. Beyaz etiket fiyatına kredi dahil değildir."
             }
         }
     },

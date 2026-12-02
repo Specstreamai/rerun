@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "Roda na IA dos seus clientes, ou na sua",
-            "body": "Conecte o plano do <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> ou <opencode>OpenCode</opencode> do cliente, suas chaves de API ou os créditos Rerun incluídos."
+            "body": "Conecte o plano do <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> ou <opencode>OpenCode</opencode> do cliente, suas chaves de API ou crédito Rerun que você compra e distribui."
         },
         "team": {
             "title": "A sua equipe e a deles",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "Conecte a IA do cliente",
-                "body": "A conta dele do Claude ou do ChatGPT, com um só login. Ou a sua chave, ou o crédito que vem com o plano."
+                "body": "A conta dele do Claude ou do ChatGPT, com um só login. Ou a sua chave, ou crédito Rerun que você compra e dá a ele."
             },
             "hire": {
                 "title": "Arraste seus Coworkers",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "Quem paga pela IA?",
-                "answer": "Cada workspace roda na IA que você escolher para ele: o plano do ChatGPT ou do Claude do cliente, suas chaves de API ou os créditos Rerun incluídos."
+                "answer": "Cada workspace roda na IA que você escolher para ele: o plano do ChatGPT ou do Claude do cliente, suas chaves de API ou crédito Rerun. Você compra esse crédito uma única vez, sem assinatura, e você mesmo o distribui entre seus workspaces. O preço do white label não inclui crédito."
             }
         }
     },

@@ -88,7 +88,7 @@
     "plan": {
         "model": {
             "title": "用客户的 AI，或您的 AI",
-            "body": "接入客户的 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode> 套餐、您自己的 API 密钥，或使用附带的 Rerun 积分。"
+            "body": "接入客户的 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode> 套餐、您自己的 API 密钥，或您购买并分配的 Rerun 积分。"
         },
         "team": {
             "title": "您的团队和客户的团队",
@@ -108,7 +108,7 @@
         "items": {
             "connect": {
                 "title": "连接客户的 AI",
-                "body": "客户的 Claude 或 ChatGPT 账号，登录一次即可。也可以用您的密钥，或套餐附带的积分。"
+                "body": "客户的 Claude 或 ChatGPT 账号，登录一次即可。也可以用您的密钥，或您购买后分给它的 Rerun 积分。"
             },
             "hire": {
                 "title": "放入您的同事",
@@ -173,7 +173,7 @@
             },
             "ai": {
                 "question": "AI 的费用由谁承担？",
-                "answer": "每个工作区都使用您为它选择的 AI：客户的 ChatGPT 或 Claude 套餐、您自己的 API 密钥，或附带的 Rerun 积分。"
+                "answer": "每个工作区都使用您为它选择的 AI：客户的 ChatGPT 或 Claude 套餐、您自己的 API 密钥，或 Rerun 积分。积分由您一次性购买，无需订阅，再由您自己分配给各个工作区。白标价格不含任何积分。"
             }
         }
     },
