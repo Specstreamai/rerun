@@ -936,8 +936,7 @@
         },
         "delete": "동료 삭제",
         "saved": "저장됨",
-        "save": "변경 사항 저장",
-        "appearance": "외형"
+        "save": "변경 사항 저장"
     },
     "coworkerLook": {
         "color": "색상",

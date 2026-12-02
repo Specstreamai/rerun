@@ -936,8 +936,7 @@
         },
         "delete": "Coworker'ı sil",
         "saved": "Kaydedildi",
-        "save": "Değişiklikleri kaydet",
-        "appearance": "Görünüm"
+        "save": "Değişiklikleri kaydet"
     },
     "coworkerLook": {
         "color": "Renk",

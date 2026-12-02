@@ -936,8 +936,7 @@
         },
         "delete": "刪除同事",
         "saved": "已儲存",
-        "save": "儲存變更",
-        "appearance": "外觀"
+        "save": "儲存變更"
     },
     "coworkerLook": {
         "color": "顏色",

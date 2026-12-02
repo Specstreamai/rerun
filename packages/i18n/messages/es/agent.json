@@ -936,8 +936,7 @@
         },
         "delete": "Eliminar coworker",
         "saved": "Guardado",
-        "save": "Guardar cambios",
-        "appearance": "Apariencia"
+        "save": "Guardar cambios"
     },
     "coworkerLook": {
         "color": "Color",
