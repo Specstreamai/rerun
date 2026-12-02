@@ -1,5 +1,5 @@
-# Konductor flow for a Linear issue labeled Feature or Improvement: context, then a design in a render lab until you validate
-# it only when the issue creates or redesigns an interface, design brief, plan and build in a new Opus 5.5 chat, review,
+# Konductor flow for a Linear issue labeled Feature or Improvement: context, then a design written in place in apps/ui
+# (shown through a thin admin lab page) until you validate it, only when the issue creates or redesigns an interface, design brief, plan and build in a new Opus 5.5 chat, review,
 # review fixes, summary, wait for the PR you open and merge, then close the card.
 # The design step ends on its own, without a lab, when there is nothing to draw: the brief and the rest of the flow are the same.
 # Plan and build are one step: an approved plan is built in the same turn, so a separate Build step would start after it.
@@ -25,8 +25,14 @@ Décide ensuite s'il faut un design :
   Dis-le en une ligne avec la raison et termine ton tour : l'étape suivante part toute seule.
 - en cas de doute, une seule question AskUserQuestion : « Design » ou « Pas de design ».
 
-S'il faut un design, fais un render lab de preview (`cloud/apps/admin/app/render/lab/<sujet>`) avec 2 ou 3 variantes,
-et donne-moi l'URL et les captures.
+S'il faut un design, il s'écrit à sa place finale (« Un design s'écrit à sa place finale », `apps/ui/AGENTS.md`) :
+- un nouvel élément : écris le vrai composant dans `apps/ui/components/<domaine>/`, avec le kit et les composants de
+  l'app, en 2 ou 3 variantes (props ou fichiers voisins), plus une page de lab mince
+  `cloud/apps/admin/app/render/lab/<sujet>` qui l'importe avec ses fixtures, ses états et le toggle de thème ;
+- la retouche d'un écran existant : modifie l'écran lui-même dans l'app, sans lab, et montre-le avec les captures de
+  `pnpm verify:ui` (sous-agent `verifier`) ;
+- jamais un lab existant comme point de départ, jamais de markup qui redessine un élément que l'app possède déjà.
+Donne-moi l'URL et les captures.
 Le serveur du lab tourne toujours sur ce Mac, jamais sur deb1 ni Namespace (un tunnel qui se coupe oblige à tout
 relancer), sans poser « Où tester ? » et sans toucher à `remote prefer` : lance en arrière-plan
 `remote run --platform local --no-queue -- 'export ADMIN_PORT=$((CONDUCTOR_PORT + 2)); pnpm cloud env:local >/dev/null 2>&1; [ -f cloud/apps/admin/.env.local ] || cp apps/ui/.env cloud/apps/admin/.env.local; pnpm --dir cloud/apps/admin dev'`,
@@ -41,8 +47,9 @@ id = "brief"
 title = "Brief"
 chat = "design"
 prompt = """
-Écris {{run.dir}}/design.md : le besoin, le contexte du code et l'existant à réutiliser, puis le design validé (render
-lab, URL, captures), mes retours et les décisions. Sans design, écris « Pas de design » avec la raison à la place.
+Supprime d'abord les variantes non retenues du composant et de sa page de lab.
+Écris {{run.dir}}/design.md : le besoin, le contexte du code et l'existant à réutiliser, puis le design validé (le
+composant et ses fichiers dans `apps/ui`, la page de lab s'il y en a une, URL, captures), mes retours et les décisions. Sans design, écris « Pas de design » avec la raison à la place.
 La conversation suivante ne verra que ce fichier. Réponds avec son chemin.
 """
 
@@ -57,6 +64,7 @@ approve = "auto"
 prompt = """
 Lis {{run.dir}}/design.md, le render lab qu'il cite s'il y en a un, et le ticket {{issue.file}}, puis planifie
 {{issue.identifier}}.
+Le composant du design est déjà à sa place dans `apps/ui` : branche-le et complète-le, ne le réécris jamais ailleurs.
 S'il y a un render lab, il fait foi : le résultat doit lui ressembler.
 Une fois le plan approuvé, construis-le, lance les tests à distance et vérifie dans l'app avec verify-in-app si ça se
 voit, en comparant au render lab s'il y en a un. Ne crée ni commit, ni push, ni pull request.

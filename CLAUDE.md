@@ -60,6 +60,20 @@ description and a line under it, with the same padding in every frame. A wizard 
 
 Follow the `create-dialog` skill.
 
+# A design is written where it ships
+
+The design of a new screen, dialog, panel or component is written from the start as the real
+component in `apps/ui/components/<domain>/`, with the kit and the app's own components: its 2 or 3
+variants are props or sibling files, the ones not chosen are deleted once the design is validated, and
+the build carries on with that same component.
+
+- Its lab page (`cloud/apps/admin/app/render/lab/<topic>/`, private) stays thin: it imports the
+  component and only holds fixtures, states and the theme toggle.
+- A change to a screen that already exists is made in that screen, without a lab, and shown with
+  `pnpm verify:ui`.
+- Never start from an existing lab, and never redraw in markup an element the app already has.
+  Details in `apps/ui/AGENTS.md` ("Labs et UI kit").
+
 # Verify in the app before calling it done
 
 Rerun has paying customers: a change that shows anywhere (a screen, a dialog, a button, a flow, an
