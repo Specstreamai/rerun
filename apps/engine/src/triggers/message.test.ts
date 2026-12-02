@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TriggerFireInput } from '@rerun/contracts'
-import { MAX_PAYLOAD_BYTES, buildTriggerMessage } from './message.js'
+import { MAX_PAYLOAD_BYTES, buildTriggerMessage, callerText } from './message.js'
 import type { Trigger } from './loader.js'
 
 const trigger: Trigger = {
@@ -70,5 +70,17 @@ describe('buildTriggerMessage', () => {
         const message = buildTriggerMessage(trigger, fire({ body, contentType: 'text/plain', bodyBytes: body.length }), receivedAt)
         expect(message).toContain('<\\/trigger_payload>')
         expect(message.match(/<\/trigger_payload>/g)).toHaveLength(1)
+    })
+})
+
+describe('callerText', () => {
+    it('is the query, decoded, then the body', () => {
+        expect(callerText(fire({ query: 'note=send%20it+now', body: '{"a":1}' }))).toBe('note=send it now\n{"a":1}')
+        expect(callerText(fire({ query: '', body: 'hello' }))).toBe('hello')
+        expect(callerText(fire({ query: '', body: '' }))).toBe('')
+    })
+
+    it('keeps a query that does not decode as it came', () => {
+        expect(callerText(fire({ query: 'q=100%', body: '' }))).toBe('q=100%')
     })
 })

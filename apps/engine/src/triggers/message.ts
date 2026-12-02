@@ -24,6 +24,20 @@ function truncate(text: string, totalBytes: number): { text: string; truncated: 
     return { text: `${cut}\n… [truncated, ${totalBytes} bytes total]`, truncated: true }
 }
 
+function decodedQuery(query: string): string {
+    try {
+        return decodeURIComponent(query.replace(/\+/g, ' '))
+    } catch {
+        return query
+    }
+}
+
+// What the caller wrote and the model reads, for the screening: the query, which a GET call carries
+// its whole payload in, then the body.
+export function callerText(fire: TriggerFireInput): string {
+    return [decodedQuery(fire.query), fire.body].filter(part => part.trim()).join('\n')
+}
+
 export function buildTriggerMessage(trigger: Trigger, fire: TriggerFireInput, receivedAt: string): string {
     const attrs = [
         `trigger="${attr(trigger.slug)}"`,

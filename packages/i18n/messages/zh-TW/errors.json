@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "此安裝版本無法向 {brand} 團隊提出請求。",
     "requestAlreadyAnswered": "此請求已經回覆過了。",
     "coworkerStillWorking": "同事仍在工作中，請稍後再試。",
+    "coworkerSwitchedOff": "這位同事已關閉，無法執行。",
+    "heldMessageRunFailed": "無法執行這則訊息，請稍後再試。",
     "accountNotFound": "找不到帳號",
     "templateNotFound": "找不到範本",
     "expertOnly": "僅限專家帳號使用",

@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "בקשות לצוות {brand} לא זמינות בהתקנה הזו.",
     "requestAlreadyAnswered": "כבר ניתנה תשובה לבקשה הזו.",
     "coworkerStillWorking": "העמית עדיין עובד. יש לנסות שוב בעוד רגע.",
+    "coworkerSwitchedOff": "העמית הזה כבוי ואינו יכול לעבוד.",
+    "heldMessageRunFailed": "לא ניתן להריץ את ההודעה הזו. יש לנסות שוב בעוד רגע.",
     "accountNotFound": "החשבון לא נמצא",
     "templateNotFound": "התבנית לא נמצאה",
     "expertOnly": "שמור לחשבונות מומחים",

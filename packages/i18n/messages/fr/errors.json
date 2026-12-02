@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "Les demandes à l'équipe {brand} ne sont pas disponibles sur cette installation.",
     "requestAlreadyAnswered": "Cette demande a déjà reçu une réponse.",
     "coworkerStillWorking": "Le coworker travaille encore. Réessayez dans un instant.",
+    "coworkerSwitchedOff": "Ce coworker est éteint et ne peut pas travailler.",
+    "heldMessageRunFailed": "Impossible de lancer ce message. Réessayez dans un instant.",
     "accountNotFound": "Compte introuvable",
     "templateNotFound": "Template introuvable",
     "expertOnly": "Réservé aux comptes experts",

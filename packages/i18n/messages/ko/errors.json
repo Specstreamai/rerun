@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "이 설치에서는 {brand} 팀에 요청할 수 없어요.",
     "requestAlreadyAnswered": "이미 답변한 요청이에요.",
     "coworkerStillWorking": "동료가 아직 작업 중이에요. 잠시 후 다시 시도하세요.",
+    "coworkerSwitchedOff": "이 동료는 꺼져 있어 실행할 수 없어요.",
+    "heldMessageRunFailed": "이 메시지를 실행하지 못했어요. 잠시 후 다시 시도하세요.",
     "accountNotFound": "계정을 찾을 수 없어요",
     "templateNotFound": "템플릿을 찾을 수 없어요",
     "expertOnly": "전문가 계정 전용이에요",

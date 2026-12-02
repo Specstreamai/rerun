@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "Las solicitudes al equipo de {brand} no están disponibles en esta instalación.",
     "requestAlreadyAnswered": "Esta solicitud ya fue respondida.",
     "coworkerStillWorking": "El coworker sigue trabajando. Inténtalo de nuevo en un momento.",
+    "coworkerSwitchedOff": "Este coworker está apagado y no puede trabajar.",
+    "heldMessageRunFailed": "No se pudo ejecutar este mensaje. Inténtalo de nuevo en un momento.",
     "accountNotFound": "Cuenta no encontrada",
     "templateNotFound": "Plantilla no encontrada",
     "expertOnly": "Reservado a las cuentas de experto",

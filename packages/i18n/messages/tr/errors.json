@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "{brand} ekibine talepler bu kurulumda kullanılamıyor.",
     "requestAlreadyAnswered": "Bu isteğe zaten yanıt verildi.",
     "coworkerStillWorking": "Coworker hâlâ çalışıyor. Birazdan tekrar deneyin.",
+    "coworkerSwitchedOff": "Bu coworker kapalı ve çalışamaz.",
+    "heldMessageRunFailed": "Bu mesaj çalıştırılamadı. Birazdan tekrar deneyin.",
     "accountNotFound": "Hesap bulunamadı",
     "templateNotFound": "Şablon bulunamadı",
     "expertOnly": "Uzman hesaplarına özel",

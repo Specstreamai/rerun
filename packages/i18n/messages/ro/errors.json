@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "Cererile către echipa {brand} nu sunt disponibile în această instalare.",
     "requestAlreadyAnswered": "Această cerere a primit deja un răspuns.",
     "coworkerStillWorking": "Coworkerul încă lucrează. Încercați din nou în câteva momente.",
+    "coworkerSwitchedOff": "Acest coworker este oprit și nu poate lucra.",
+    "heldMessageRunFailed": "Mesajul nu a putut fi rulat. Încercați din nou în câteva momente.",
     "accountNotFound": "Contul nu a fost găsit",
     "templateNotFound": "Șablonul nu a fost găsit",
     "expertOnly": "Rezervat conturilor de expert",

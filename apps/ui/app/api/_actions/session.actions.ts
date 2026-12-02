@@ -18,9 +18,14 @@ export async function acknowledgeSessionAlertAction(sessionId: string): Promise<
     await clearSessionAlert(sessionId)
 }
 
-// False when there was nothing left to run: another member ran it or marked it read first.
-export async function runHeldMessageAction(sessionId: string): Promise<boolean> {
-    return runHeldSessionMessage(sessionId)
+// `ran` is false when there was nothing left to run: another member ran it or marked it read first.
+export async function runHeldMessageAction(sessionId: string): Promise<{ ok: true; ran: boolean } | ActionFailure> {
+    try {
+        return { ok: true, ran: await runHeldSessionMessage(sessionId) }
+    } catch (err) {
+        if (err instanceof ApiError && err.code) return failure(err.code)
+        return failureOf(err)
+    }
 }
 
 export async function listAgentSessionsAction(agentId: string, filter: SessionHistoryFilter = 'all', before?: string): Promise<SessionHistoryPage> {

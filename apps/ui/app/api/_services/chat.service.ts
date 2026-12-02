@@ -4,7 +4,9 @@ import type { Database } from '@/app/api/database.types'
 import type { SessionStatus } from '@/lib/board/types'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { parseTriggerTarget } from '@/lib/triggers/trigger-path'
-import { decideSkillProposal, getRunSteps, listRuns, runHeldMessage } from '@/lib/engine/client'
+import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeldMessage } from '@/lib/engine/client'
+import { ApiError } from '@/lib/api-error'
+import { refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
 import { FOREMAN_AGENT_ID, agentKindPolicy, type AgentKind, type SessionKind, type Usage } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -260,7 +262,10 @@ export async function runHeldSessionMessage(sessionId: string, actor?: Actor): P
         return true
     } catch (err) {
         await updateSessionStatus(sessionId, 'awaiting_ack')
-        throw err
+        if (!(err instanceof EngineRequestError)) throw err
+        // The engine's own words name its route: the person reads why in theirs.
+        const code = err.status === 403 ? 'coworkerSwitchedOff' : err.status === 409 ? 'coworkerStillWorking' : 'heldMessageRunFailed'
+        throw new ApiError(err.status, refusal(code))
     }
 }
 

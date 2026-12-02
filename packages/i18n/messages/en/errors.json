@@ -133,6 +133,8 @@
     "featureRequestsUnavailable": "Requests to the {brand} team are not available on this install.",
     "requestAlreadyAnswered": "This request was already answered.",
     "coworkerStillWorking": "The coworker is still working. Try again in a moment.",
+    "coworkerSwitchedOff": "This coworker is switched off and cannot run.",
+    "heldMessageRunFailed": "Could not run this message. Try again in a moment.",
     "accountNotFound": "Account not found",
     "templateNotFound": "Template not found",
     "expertOnly": "Reserved for expert accounts",

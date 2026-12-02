@@ -20,6 +20,12 @@ describe('fireTrigger', () => {
         expect(await fireTrigger(conn, 'a1', 'hook', payload)).toMatchObject({ status, fired: true, runId: 'run-1', sessionId: 'session-1' })
     })
 
+    it.each([200, 202])('reads an engine %i that held the message: nothing fired, its conversation named', async status => {
+        engineAnswers(status, { runId: null, sessionId: 'session-1', triggerSlug: 'hook', held: true })
+
+        expect(await fireTrigger(conn, 'a1', 'hook', payload)).toEqual({ status, fired: false, held: true, sessionId: 'session-1' })
+    })
+
     it('does not count a success without a run id as fired', async () => {
         engineAnswers(200, {})
 

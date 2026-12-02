@@ -48,11 +48,14 @@ chatRoutes.post('/chat', async c => {
         const claim = sessionClaim(session.id)
         return c.json({ error: 'a run is already in flight on this session', code: 'run_in_flight', runId: holder, sessionId: session.id, startedAt: claim ? new Date(claim.claimedAt).toISOString() : null, authorId: claim?.authorId ?? null }, 409)
     }
-    // A message held by the screening reaches a model only when a person runs it anyway.
-    await dropHeldMessage(agentId, session.id).catch(err => {
-        releaseSession(runId)
-        throw err
-    })
+    // A message held by the screening reaches a model only when a person runs it anyway. Only a
+    // conversation a trigger opened can hold one.
+    if (session.source === 'trigger') {
+        await dropHeldMessage(agentId, session.id).catch(err => {
+            releaseSession(runId)
+            throw err
+        })
+    }
     if (body.replaceFrom) {
         const removed = await truncateSessionFrom(agentId, session.id, body.replaceFrom).catch(err => {
             releaseSession(runId)

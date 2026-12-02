@@ -50,6 +50,7 @@ import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestio
 import { refreshWorkspaceConnections, useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { useArriveByTop } from '@/hooks/useArriveByTop'
 import { useMemberProfiles } from '@/hooks/useMemberProfiles'
+import { useErrorText } from '@/hooks/useErrorText'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { useRunReconnect } from '@/hooks/useRunReconnect'
@@ -151,6 +152,7 @@ const NO_SIDE_COMMANDS: MentionSlashCommand[] = []
 export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threads, onOpenThread, composerPlaceholder, aboveComposer }: AgentChatProps) {
     const t = useTranslations('chat.agentChat')
     const tHitlCue = useTranslations('chat.hitlCue')
+    const errorText = useErrorText()
     const { workspace, user, organizationStaff } = useSession()
     const authorId = organizationStaff ? ORGANIZATION_AUTHOR_ID : user?.id
     const onSessionCreatedRef = useRef(onSessionCreated)
@@ -450,12 +452,14 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         if (!sessionId) return
         setRunningAnyway(true)
         try {
-            if (await runHeldMessageAction(sessionId)) onSessionStatusChange?.(sessionId, 'working')
-            else onSessionStatusChange?.(sessionId, 'idle')
+            const result = await runHeldMessageAction(sessionId)
+            // Refused (the coworker is off, the credit is out, a run is under way): the message stays held.
+            if (!result.ok) return void toast.error(errorText(result))
+            onSessionStatusChange?.(sessionId, result.ran ? 'working' : 'idle')
         } finally {
             setRunningAnyway(false)
         }
-    }, [sessionId, onSessionStatusChange])
+    }, [sessionId, onSessionStatusChange, errorText])
 
     // Usage of the session's last finished run, fetched on history load so the
     // context gauge shows immediately when reopening a conversation (the loaded

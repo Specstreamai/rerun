@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "Verzoeken aan het {brand}-team zijn niet beschikbaar op deze installatie.",
     "requestAlreadyAnswered": "Dit verzoek is al beantwoord.",
     "coworkerStillWorking": "De coworker is nog bezig. Probeer het zo opnieuw.",
+    "coworkerSwitchedOff": "Deze coworker staat uit en kan niet werken.",
+    "heldMessageRunFailed": "Dit bericht kon niet worden uitgevoerd. Probeer het zo opnieuw.",
     "accountNotFound": "Account niet gevonden",
     "templateNotFound": "Template niet gevonden",
     "expertOnly": "Alleen voor expert-accounts",

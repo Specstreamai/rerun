@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "Запити до команди {brand} недоступні в цьому встановленні.",
     "requestAlreadyAnswered": "На цей запит уже відповіли.",
     "coworkerStillWorking": "Колега ще працює. Спробуйте за мить.",
+    "coworkerSwitchedOff": "Цього колегу вимкнено, він не може працювати.",
+    "heldMessageRunFailed": "Не вдалося запустити це повідомлення. Спробуйте за мить.",
     "accountNotFound": "Акаунт не знайдено",
     "templateNotFound": "Шаблон не знайдено",
     "expertOnly": "Лише для акаунтів експертів",

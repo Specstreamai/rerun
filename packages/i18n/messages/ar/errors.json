@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "الطلبات إلى فريق {brand} غير متاحة في هذا التثبيت.",
     "requestAlreadyAnswered": "تمت الإجابة عن هذا الطلب بالفعل.",
     "coworkerStillWorking": "لا يزال الزميل يعمل. أعد المحاولة بعد قليل.",
+    "coworkerSwitchedOff": "هذا الزميل متوقف ولا يمكنه العمل.",
+    "heldMessageRunFailed": "تعذّر تشغيل هذه الرسالة. أعد المحاولة بعد قليل.",
     "accountNotFound": "الحساب غير موجود",
     "templateNotFound": "القالب غير موجود",
     "expertOnly": "مخصص لحسابات الخبراء",

@@ -1,7 +1,9 @@
+import type { ModelMessage } from 'ai'
 import { HELD_ALERT_FLAG } from '@rerun/contracts'
 import { automationModel } from '../agents/availability.js'
 import { getAgent } from '../agents/registry.js'
 import { appendMessage, listMessages, truncateSessionFrom } from '../db/repos/messages.js'
+import type { MessageRow } from '../db/schema.js'
 import { createSession } from '../db/repos/sessions.js'
 import { agentDisabled, budgetExhausted, notFound } from '../lib/errors.js'
 import { newId, nowIso } from '../lib/ids.js'
@@ -57,9 +59,10 @@ export async function holdTrigger(agentId: string, trigger: Trigger, message: st
     return { sessionId: session.id }
 }
 
-// The held message of a conversation, while nobody ran it nor wrote after it.
-export async function findHeldMessage(agentId: string, sessionId: string): Promise<{ id: string; text: string; slug: string } | null> {
-    for (const row of await listMessages(agentId, sessionId)) {
+type HeldMessage = { id: string; text: string; slug: string }
+
+function heldAmong(rows: MessageRow[]): HeldMessage | null {
+    for (const row of rows) {
         if (row.role !== 'user') continue
         const parts = JSON.parse(row.contentJson) as unknown
         if (!Array.isArray(parts)) continue
@@ -71,6 +74,11 @@ export async function findHeldMessage(agentId: string, sessionId: string): Promi
     return null
 }
 
+// The held message of a conversation, while nobody ran it nor wrote after it.
+export async function findHeldMessage(agentId: string, sessionId: string): Promise<HeldMessage | null> {
+    return heldAmong(await listMessages(agentId, sessionId))
+}
+
 // Before anything else is said in a conversation that holds a message: what nobody ran goes, so no
 // model ever reads it without a person asking for it.
 export async function dropHeldMessage(agentId: string, sessionId: string): Promise<void> {
@@ -78,9 +86,19 @@ export async function dropHeldMessage(agentId: string, sessionId: string): Promi
     if (held) await truncateSessionFrom(agentId, sessionId, held.id)
 }
 
+// A run that could not start leaves the conversation as it found it: what the failed start wrote
+// goes, the held message and its alert come back, still waiting on a person.
+async function holdAgain(agentId: string, sessionId: string, before: MessageRow[], taken: MessageRow[]): Promise<void> {
+    const kept = new Set(before.map(row => row.id))
+    const left = (await listMessages(agentId, sessionId)).find(row => !kept.has(row.id))
+    if (left) await truncateSessionFrom(agentId, sessionId, left.id)
+    for (const row of taken) await appendMessage(agentId, sessionId, { role: row.role, content: JSON.parse(row.contentJson) } as ModelMessage)
+}
+
 // A person read the held message and trusts it: it runs as the trigger would have run it.
 export async function runHeldTrigger(agentId: string, sessionId: string): Promise<{ runId: string }> {
-    const held = await findHeldMessage(agentId, sessionId)
+    const rows = await listMessages(agentId, sessionId)
+    const held = heldAmong(rows)
     if (!held) throw notFound('held message')
     if (!triggerExists(agentId, held.slug)) throw notFound('trigger')
     const agent = await getAgent(agentId)
@@ -88,8 +106,12 @@ export async function runHeldTrigger(agentId: string, sessionId: string): Promis
     const trigger = await readTrigger(agentId, held.slug)
     const override = await automationModel(agent, trigger, 'trigger')
     if (override.provider === 'rerun' && isBudgetLatched()) throw budgetExhausted()
+    const at = rows.findIndex(row => row.id === held.id)
     await truncateSessionFrom(agentId, sessionId, held.id)
-    const { runId } = await startHeadlessRun(agent, sessionId, held.text, override, { source: 'trigger', slug: trigger.slug, name: trigger.name })
+    const { runId } = await startHeadlessRun(agent, sessionId, held.text, override, { source: 'trigger', slug: trigger.slug, name: trigger.name }).catch(async err => {
+        await holdAgain(agentId, sessionId, rows.slice(0, at), rows.slice(at)).catch(restoreErr => logger.error({ agent: agentId, session: sessionId, err: String(restoreErr) }, 'held message not put back'))
+        throw err
+    })
     logger.info({ agent: agentId, trigger: trigger.slug, runId, session: sessionId }, 'held trigger run anyway')
     return { runId }
 }

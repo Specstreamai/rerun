@@ -52,6 +52,8 @@
     "featureRequestsUnavailable": "此安装不支持向 {brand} 团队发送请求。",
     "requestAlreadyAnswered": "此请求已被回复。",
     "coworkerStillWorking": "同事仍在工作，请稍后重试。",
+    "coworkerSwitchedOff": "这位同事已关闭，无法运行。",
+    "heldMessageRunFailed": "无法运行这条消息，请稍后重试。",
     "accountNotFound": "未找到账户",
     "templateNotFound": "未找到模板",
     "expertOnly": "仅限专家账户",

@@ -1,4 +1,5 @@
 import { screenRequestSchema, type ScreenRequest, type ScreenResponse } from '@rerun/contracts'
+import { after } from 'next/server'
 
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
@@ -56,6 +57,10 @@ export async function POST(req: Request): Promise<Response> {
 
     if (!claimScreening(engine.workspaceId, parsed.data.content)) return Response.json(UNAVAILABLE)
     const screened = await screenText(parsed.data.content)
-    if (screened.verdict === 'injection') await recordWithheld(engine.workspaceId, req.headers.get('x-rerun-agent'), parsed.data, screened)
+    // After the answer: the engine waits two seconds for it, and lets the text through past that.
+    if (screened.verdict === 'injection') {
+        const engineAgentId = req.headers.get('x-rerun-agent')
+        after(() => recordWithheld(engine.workspaceId, engineAgentId, parsed.data, screened))
+    }
     return Response.json(screened)
 }

@@ -29,9 +29,9 @@ The text sent for screening goes to the screening model through OpenRouter, for 
 A message that starts a coworker on its own (a webhook call, a WhatsApp or LinkedIn message the coworker answers) is screened the same way before anything runs. When it reads as orders planted for the coworker, nothing runs: its thread opens with the message in it, and the alert **Message held** waits in your inbox.
 
 - **Run anyway** runs it the way the trigger would have, when you trust who sent it.
-- **Mark as read** leaves it there. Nothing reads it until you run it, and writing in that thread takes it out first.
+- **Mark as read** files it: the message stays in the thread for you to read, and can no longer be run. No coworker reads it, and writing in that thread takes it out first.
 
-The caller still gets a `202`, without the ids of the thread, so it cannot tell its message was held. At most 20 messages are held per trigger and per hour; past that, a flood of them opens no more threads.
+The caller gets a `200` without the ids of the thread, where a call that started a run gets its `runId`. At most 20 messages are held per trigger and per hour; past that, a flood of them opens no more threads.
 
 ## What is not covered
 

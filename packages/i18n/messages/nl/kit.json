@@ -12,7 +12,10 @@
         },
         "alert": {
             "title": "Melding",
-            "markAsRead": "Markeren als gelezen"
+            "markAsRead": "Markeren als gelezen",
+            "heldTitle": "Bericht vastgehouden",
+            "heldMessage": "Dit bericht leest als opdrachten die voor de coworker zijn geplant, dus het is niet uitgevoerd. Lees het hierboven en voer het alleen uit als je de afzender vertrouwt.",
+            "runAnyway": "Toch uitvoeren"
         },
         "approval": {
             "title": "Goedkeuring nodig: {label}",
