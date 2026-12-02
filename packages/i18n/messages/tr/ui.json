@@ -7,25 +7,10 @@
         "title": "Komut paleti",
         "description": "Çalıştırılacak bir komut arayın..."
     },
-    "combobox": {
-        "placeholder": "Bir seçenek seçin",
-        "placeholderMultiple": "Seçenekleri seçin",
-        "search": "Ara…",
-        "empty": "Sonuç bulunamadı",
-        "selected": "Seçilenler",
-        "remove": "Kaldır: {option}",
-        "reorder": "Yeniden sırala: {option}"
-    },
-    "filter": {
-        "search": "Ara: {label}…",
-        "empty": "Eşleşme yok",
-        "clear": "Temizle"
-    },
     "phone": {
         "code": "Ülke telefon kodu, bir kod ya da ülke yazın",
         "noCountry": "Ülke bulunamadı"
     },
-    "intelligence": "Zekâ: {tier, select, light {Hafif} balanced {Dengeli} smart {Yüksek} other {En yüksek}} ({power}/{max})",
     "markdown": {
         "openEditor": "Tam düzenleyiciyi aç",
         "done": "Bitti"
@@ -37,7 +22,6 @@
         "failed": "Yükleme başarısız oldu",
         "finishing": "Tamamlanıyor",
         "waiting": "Bekliyor · {size}",
-        "progress": "Yükleme ilerlemesi",
         "uploadingFile": "Yükleniyor: {name}",
         "totalProgress": "Toplam yükleme ilerlemesi",
         "retry": "Yeniden dene",
@@ -48,16 +32,5 @@
         "headingDone": "{count, plural, one {# dosya yüklendi} other {# dosya yüklendi}}",
         "headingUploading": "Yükleniyor: {current}/{total}",
         "more": "+ {count} tane daha"
-    },
-    "waveform": {
-        "live": "Canlı ses dalga formu",
-        "processing": "Ses işleniyor",
-        "idle": "Ses dalga formu boşta"
-    },
-    "colorPicker": {
-        "saturationBrightness": "Doygunluk ve parlaklık",
-        "saturationBrightnessValue": "%{saturation} doygunluk, %{brightness} parlaklık",
-        "hue": "Ton",
-        "hex": "Hex renk kodu"
     }
 }

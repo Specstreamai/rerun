@@ -81,7 +81,12 @@
         "tour.roles.headOfGrowth": "Job title under the name of an invented teammate (Théo) on a cursor badge of the product tour. Short.",
         "tour.roles.accountExecutive": "Job title of an invented salesperson (Sofia) on a cursor badge of the product tour. Short.",
         "tour.roles.operationsSpecialist": "Job title of an invented teammate (Noah) on a cursor badge of the product tour. Short.",
-        "experts.skills.agentDesign": "Skills an AI automation expert offers, picked in their marketplace profile. Keep technical terms (RAG, MCP, API, CRM) as they are."
+        "experts.skills.agentDesign": "Skills an AI automation expert offers, picked in their marketplace profile. Keep technical terms (RAG, MCP, API, CRM) as they are.",
+        "forms.combobox.selected": "Heading of the group listing the options already picked.",
+        "forms.combobox.reorder": "Screen reader label of the handle that drags an option to change its order. {option} is the option.",
+        "forms.filter.search": "Placeholder of the search field of a filter. {label} is the name of the filter in lower case, such as 'status'.",
+        "primitives.intelligence": "Tooltip and screen reader label of the brain icon rating how capable an AI model is, on a scale of {max}. {tier} names the level: light, balanced, smart or smartest.",
+        "primitives.waveform.idle": "Screen reader label of a flat audio waveform while nothing is recorded."
     },
     "close": "Close",
     "chat": {
@@ -367,7 +372,27 @@
         "search": "Type to search…",
         "noResults": "No results",
         "dropFile": "Drop your file here",
-        "remove": "Remove {item}"
+        "remove": "Remove {item}",
+        "colorPicker": {
+            "saturationBrightness": "Saturation and brightness",
+            "saturationBrightnessValue": "{saturation}% saturation, {brightness}% brightness",
+            "hue": "Hue",
+            "hex": "Hex color"
+        },
+        "combobox": {
+            "placeholder": "Select an option",
+            "placeholderMultiple": "Select options",
+            "search": "Search…",
+            "empty": "No results found",
+            "selected": "Selected",
+            "remove": "Remove {option}",
+            "reorder": "Reorder {option}"
+        },
+        "filter": {
+            "search": "Search {label}…",
+            "empty": "No match",
+            "clear": "Clear"
+        }
     },
     "primitives": {
         "loading": "Loading",
@@ -377,7 +402,14 @@
             "previous": "Previous {label}",
             "next": "Next {label}",
             "goTo": "Go to {label} {index}"
-        }
+        },
+        "intelligence": "Intelligence: {tier, select, light {Light} balanced {Balanced} smart {Smart} other {Smartest}} ({power} of {max})",
+        "waveform": {
+            "live": "Live audio waveform",
+            "processing": "Processing audio",
+            "idle": "Audio waveform idle"
+        },
+        "uploadProgress": "Upload progress"
     },
     "monitoring": {
         "metrics": {

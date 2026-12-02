@@ -283,7 +283,27 @@
         "search": "اكتب للبحث…",
         "noResults": "لا توجد نتائج",
         "dropFile": "أفلت ملفك هنا",
-        "remove": "إزالة {item}"
+        "remove": "إزالة {item}",
+        "colorPicker": {
+            "saturationBrightness": "التشبع والسطوع",
+            "saturationBrightnessValue": "التشبع {saturation}%، السطوع {brightness}%",
+            "hue": "تدرج اللون",
+            "hex": "لون سداسي عشري"
+        },
+        "combobox": {
+            "placeholder": "اختر خيارًا",
+            "placeholderMultiple": "اختر خيارات",
+            "search": "بحث…",
+            "empty": "لا توجد نتائج",
+            "selected": "المحدد",
+            "remove": "إزالة {option}",
+            "reorder": "إعادة ترتيب {option}"
+        },
+        "filter": {
+            "search": "البحث في {label}…",
+            "empty": "لا تطابق",
+            "clear": "مسح"
+        }
     },
     "primitives": {
         "loading": "جارٍ التحميل",
@@ -293,7 +313,14 @@
             "previous": "{label} السابق",
             "next": "{label} التالي",
             "goTo": "الانتقال إلى {label} {index}"
-        }
+        },
+        "intelligence": "الذكاء: {tier, select, light {خفيف} balanced {متوازن} smart {عالٍ} other {الأعلى}} ({power} من {max})",
+        "waveform": {
+            "live": "موجة صوتية مباشرة",
+            "processing": "جارٍ معالجة الصوت",
+            "idle": "موجة صوتية خاملة"
+        },
+        "uploadProgress": "تقدم الرفع"
     },
     "monitoring": {
         "metrics": {

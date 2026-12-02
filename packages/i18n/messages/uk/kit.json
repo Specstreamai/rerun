@@ -283,7 +283,27 @@
         "search": "Почніть вводити…",
         "noResults": "Нічого не знайдено",
         "dropFile": "Перетягніть файл сюди",
-        "remove": "Прибрати {item}"
+        "remove": "Прибрати {item}",
+        "colorPicker": {
+            "saturationBrightness": "Насиченість і яскравість",
+            "saturationBrightnessValue": "Насиченість {saturation}%, яскравість {brightness}%",
+            "hue": "Відтінок",
+            "hex": "Колір HEX"
+        },
+        "combobox": {
+            "placeholder": "Виберіть варіант",
+            "placeholderMultiple": "Виберіть варіанти",
+            "search": "Пошук…",
+            "empty": "Нічого не знайдено",
+            "selected": "Вибрано",
+            "remove": "Прибрати {option}",
+            "reorder": "Змінити порядок: {option}"
+        },
+        "filter": {
+            "search": "Пошук: {label}…",
+            "empty": "Немає збігів",
+            "clear": "Очистити"
+        }
     },
     "primitives": {
         "loading": "Завантаження",
@@ -293,7 +313,14 @@
             "previous": "Попереднє: {label}",
             "next": "Наступне: {label}",
             "goTo": "Перейти: {label} {index}"
-        }
+        },
+        "intelligence": "Інтелект: {tier, select, light {Легкий} balanced {Збалансований} smart {Високий} other {Найвищий}} ({power} з {max})",
+        "waveform": {
+            "live": "Звукова хвиля наживо",
+            "processing": "Обробка аудіо",
+            "idle": "Звукова хвиля неактивна"
+        },
+        "uploadProgress": "Хід завантаження"
     },
     "monitoring": {
         "metrics": {

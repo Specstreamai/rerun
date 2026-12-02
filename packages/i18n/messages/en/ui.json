@@ -2,15 +2,10 @@
     "_context": {
         "back": "Screen reader label of the arrow that goes back to the previous panel.",
         "deleteConfirmTitle": "Default title of a delete confirmation. {label} is the label of the delete button, such as 'Delete skill'.",
-        "filter.search": "Placeholder of the search field of a filter. {label} is the name of the filter in lower case, such as 'status'.",
-        "combobox.selected": "Heading of the group listing the options already picked.",
-        "combobox.reorder": "Screen reader label of the handle that drags an option to change its order. {option} is the option.",
-        "intelligence": "Tooltip and screen reader label of the brain icon rating how capable an AI model is, on a scale of {max}. {tier} names the level: light, balanced, smart or smartest.",
         "phone.code": "Screen reader label of the field that holds the country calling code, such as +33.",
         "upload.waiting": "Status of a file waiting its turn to upload. {size} is its size, already formatted.",
         "upload.more": "Button that shows the rest of the upload list. {count} is the number of rows still hidden.",
-        "markdown.done": "Button that closes the full markdown editor and keeps the text.",
-        "waveform.idle": "Screen reader label of a flat audio waveform while nothing is recorded."
+        "markdown.done": "Button that closes the full markdown editor and keeps the text."
     },
     "close": "Close",
     "back": "Back",
@@ -20,25 +15,10 @@
         "title": "Command Palette",
         "description": "Search for a command to run..."
     },
-    "combobox": {
-        "placeholder": "Select an option",
-        "placeholderMultiple": "Select options",
-        "search": "Search…",
-        "empty": "No results found",
-        "selected": "Selected",
-        "remove": "Remove {option}",
-        "reorder": "Reorder {option}"
-    },
-    "filter": {
-        "search": "Search {label}…",
-        "empty": "No match",
-        "clear": "Clear"
-    },
     "phone": {
         "code": "Country calling code, type a code or a country",
         "noCountry": "No country found"
     },
-    "intelligence": "Intelligence: {tier, select, light {Light} balanced {Balanced} smart {Smart} other {Smartest}} ({power} of {max})",
     "markdown": {
         "openEditor": "Open the full editor",
         "done": "Done"
@@ -50,7 +30,6 @@
         "failed": "Upload failed",
         "finishing": "Finishing",
         "waiting": "Waiting · {size}",
-        "progress": "Upload progress",
         "uploadingFile": "Uploading {name}",
         "totalProgress": "Total upload progress",
         "retry": "Retry",
@@ -61,16 +40,5 @@
         "headingDone": "{count, plural, one {# file uploaded} other {# files uploaded}}",
         "headingUploading": "Uploading {current} of {total}",
         "more": "+ {count} more"
-    },
-    "waveform": {
-        "live": "Live audio waveform",
-        "processing": "Processing audio",
-        "idle": "Audio waveform idle"
-    },
-    "colorPicker": {
-        "saturationBrightness": "Saturation and brightness",
-        "saturationBrightnessValue": "{saturation}% saturation, {brightness}% brightness",
-        "hue": "Hue",
-        "hex": "Hex color"
     }
 }

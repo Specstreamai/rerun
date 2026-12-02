@@ -283,7 +283,27 @@
         "search": "입력해 검색…",
         "noResults": "결과 없음",
         "dropFile": "파일을 여기에 놓으세요",
-        "remove": "{item} 삭제"
+        "remove": "{item} 삭제",
+        "colorPicker": {
+            "saturationBrightness": "채도 및 밝기",
+            "saturationBrightnessValue": "채도 {saturation}%, 밝기 {brightness}%",
+            "hue": "색조",
+            "hex": "Hex 색상"
+        },
+        "combobox": {
+            "placeholder": "옵션 선택",
+            "placeholderMultiple": "옵션 선택",
+            "search": "검색…",
+            "empty": "결과가 없어요",
+            "selected": "선택됨",
+            "remove": "삭제: {option}",
+            "reorder": "순서 변경: {option}"
+        },
+        "filter": {
+            "search": "검색: {label}…",
+            "empty": "일치 항목 없음",
+            "clear": "지우기"
+        }
     },
     "primitives": {
         "loading": "불러오는 중",
@@ -293,7 +313,14 @@
             "previous": "이전 {label}",
             "next": "다음 {label}",
             "goTo": "{label} {index}번으로 이동"
-        }
+        },
+        "intelligence": "지능: {tier, select, light {가벼움} balanced {균형} smart {높음} other {최고}} ({power}/{max})",
+        "waveform": {
+            "live": "실시간 오디오 파형",
+            "processing": "오디오 처리 중",
+            "idle": "오디오 파형 대기 중"
+        },
+        "uploadProgress": "업로드 진행률"
     },
     "monitoring": {
         "metrics": {

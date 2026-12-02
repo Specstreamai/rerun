@@ -283,7 +283,27 @@
         "search": "Aramak için yazın…",
         "noResults": "Sonuç yok",
         "dropFile": "Dosyanızı buraya bırakın",
-        "remove": "Kaldır: {item}"
+        "remove": "Kaldır: {item}",
+        "colorPicker": {
+            "saturationBrightness": "Doygunluk ve parlaklık",
+            "saturationBrightnessValue": "%{saturation} doygunluk, %{brightness} parlaklık",
+            "hue": "Ton",
+            "hex": "Hex renk kodu"
+        },
+        "combobox": {
+            "placeholder": "Bir seçenek seçin",
+            "placeholderMultiple": "Seçenekleri seçin",
+            "search": "Ara…",
+            "empty": "Sonuç bulunamadı",
+            "selected": "Seçilenler",
+            "remove": "Kaldır: {option}",
+            "reorder": "Yeniden sırala: {option}"
+        },
+        "filter": {
+            "search": "Ara: {label}…",
+            "empty": "Eşleşme yok",
+            "clear": "Temizle"
+        }
     },
     "primitives": {
         "loading": "Yükleniyor",
@@ -293,7 +313,14 @@
             "previous": "Önceki: {label}",
             "next": "Sonraki: {label}",
             "goTo": "Şuraya git: {label} {index}"
-        }
+        },
+        "intelligence": "Zekâ: {tier, select, light {Hafif} balanced {Dengeli} smart {Yüksek} other {En yüksek}} ({power}/{max})",
+        "waveform": {
+            "live": "Canlı ses dalga formu",
+            "processing": "Ses işleniyor",
+            "idle": "Ses dalga formu boşta"
+        },
+        "uploadProgress": "Yükleme ilerlemesi"
     },
     "monitoring": {
         "metrics": {

@@ -283,7 +283,27 @@
         "search": "להקליד כדי לחפש…",
         "noResults": "אין תוצאות",
         "dropFile": "לשחרר את הקובץ כאן",
-        "remove": "להסיר את {item}"
+        "remove": "להסיר את {item}",
+        "colorPicker": {
+            "saturationBrightness": "רוויה ובהירות",
+            "saturationBrightnessValue": "רוויה {saturation}%, בהירות {brightness}%",
+            "hue": "גוון",
+            "hex": "צבע הקסדצימלי"
+        },
+        "combobox": {
+            "placeholder": "לבחור אפשרות",
+            "placeholderMultiple": "לבחור אפשרויות",
+            "search": "חיפוש…",
+            "empty": "לא נמצאו תוצאות",
+            "selected": "נבחרו",
+            "remove": "להסיר את {option}",
+            "reorder": "לשנות את המיקום של {option}"
+        },
+        "filter": {
+            "search": "חיפוש {label}…",
+            "empty": "אין התאמה",
+            "clear": "ניקוי"
+        }
     },
     "primitives": {
         "loading": "טוען",
@@ -293,7 +313,14 @@
             "previous": "{label}: הקודם",
             "next": "{label}: הבא",
             "goTo": "לעבור אל {label} {index}"
-        }
+        },
+        "intelligence": "אינטליגנציה: {tier, select, light {קלה} balanced {מאוזנת} smart {גבוהה} other {הגבוהה ביותר}} ({power} מתוך {max})",
+        "waveform": {
+            "live": "גל קול חי",
+            "processing": "מעבד את השמע",
+            "idle": "גל קול במנוחה"
+        },
+        "uploadProgress": "התקדמות ההעלאה"
     },
     "monitoring": {
         "metrics": {

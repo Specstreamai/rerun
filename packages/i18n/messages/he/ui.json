@@ -7,25 +7,10 @@
         "title": "לוח פקודות",
         "description": "לחפש פקודה להרצה..."
     },
-    "combobox": {
-        "placeholder": "לבחור אפשרות",
-        "placeholderMultiple": "לבחור אפשרויות",
-        "search": "חיפוש…",
-        "empty": "לא נמצאו תוצאות",
-        "selected": "נבחרו",
-        "remove": "להסיר את {option}",
-        "reorder": "לשנות את המיקום של {option}"
-    },
-    "filter": {
-        "search": "חיפוש {label}…",
-        "empty": "אין התאמה",
-        "clear": "ניקוי"
-    },
     "phone": {
         "code": "קידומת מדינה, להקליד קידומת או מדינה",
         "noCountry": "לא נמצאה מדינה"
     },
-    "intelligence": "אינטליגנציה: {tier, select, light {קלה} balanced {מאוזנת} smart {גבוהה} other {הגבוהה ביותר}} ({power} מתוך {max})",
     "markdown": {
         "openEditor": "לפתוח את העורך המלא",
         "done": "סיום"
@@ -37,7 +22,6 @@
         "failed": "ההעלאה נכשלה",
         "finishing": "מסיים",
         "waiting": "ממתין · {size}",
-        "progress": "התקדמות ההעלאה",
         "uploadingFile": "מעלה את {name}",
         "totalProgress": "התקדמות ההעלאה הכוללת",
         "retry": "לנסות שוב",
@@ -48,16 +32,5 @@
         "headingDone": "{count, plural, one {קובץ אחד הועלה} two {שני קבצים הועלו} other {# קבצים הועלו}}",
         "headingUploading": "מעלה {current} מתוך {total}",
         "more": "+ עוד {count}"
-    },
-    "waveform": {
-        "live": "גל קול חי",
-        "processing": "מעבד את השמע",
-        "idle": "גל קול במנוחה"
-    },
-    "colorPicker": {
-        "saturationBrightness": "רוויה ובהירות",
-        "saturationBrightnessValue": "רוויה {saturation}%, בהירות {brightness}%",
-        "hue": "גוון",
-        "hex": "צבע הקסדצימלי"
     }
 }

@@ -283,7 +283,27 @@
         "search": "输入以搜索…",
         "noResults": "无结果",
         "dropFile": "将文件拖放到此处",
-        "remove": "移除 {item}"
+        "remove": "移除 {item}",
+        "colorPicker": {
+            "saturationBrightness": "饱和度和亮度",
+            "saturationBrightnessValue": "饱和度 {saturation}%，亮度 {brightness}%",
+            "hue": "色相",
+            "hex": "十六进制颜色"
+        },
+        "combobox": {
+            "placeholder": "选择一个选项",
+            "placeholderMultiple": "选择选项",
+            "search": "搜索…",
+            "empty": "未找到结果",
+            "selected": "已选择",
+            "remove": "移除 {option}",
+            "reorder": "调整 {option} 的顺序"
+        },
+        "filter": {
+            "search": "搜索{label}…",
+            "empty": "没有匹配项",
+            "clear": "清除"
+        }
     },
     "primitives": {
         "loading": "加载中",
@@ -293,7 +313,14 @@
             "previous": "上一个{label}",
             "next": "下一个{label}",
             "goTo": "前往{label} {index}"
-        }
+        },
+        "intelligence": "智能：{tier, select, light {轻量} balanced {均衡} smart {高} other {最高}}（{power}/{max}）",
+        "waveform": {
+            "live": "实时音频波形",
+            "processing": "正在处理音频",
+            "idle": "音频波形空闲"
+        },
+        "uploadProgress": "上传进度"
     },
     "monitoring": {
         "metrics": {

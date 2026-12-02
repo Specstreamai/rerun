@@ -283,7 +283,27 @@
         "search": "Typ om te zoeken…",
         "noResults": "Geen resultaten",
         "dropFile": "Zet je bestand hier neer",
-        "remove": "{item} verwijderen"
+        "remove": "{item} verwijderen",
+        "colorPicker": {
+            "saturationBrightness": "Verzadiging en helderheid",
+            "saturationBrightnessValue": "{saturation}% verzadiging, {brightness}% helderheid",
+            "hue": "Tint",
+            "hex": "Hexkleur"
+        },
+        "combobox": {
+            "placeholder": "Kies een optie",
+            "placeholderMultiple": "Kies opties",
+            "search": "Zoeken…",
+            "empty": "Geen resultaten gevonden",
+            "selected": "Geselecteerd",
+            "remove": "{option} verwijderen",
+            "reorder": "{option} verplaatsen"
+        },
+        "filter": {
+            "search": "Zoek {label}…",
+            "empty": "Geen resultaat",
+            "clear": "Wissen"
+        }
     },
     "primitives": {
         "loading": "Laden…",
@@ -293,7 +313,14 @@
             "previous": "Vorige {label}",
             "next": "Volgende {label}",
             "goTo": "Naar {label} {index}"
-        }
+        },
+        "intelligence": "Intelligentie: {tier, select, light {Licht} balanced {Gebalanceerd} smart {Slim} other {Slimst}} ({power} van {max})",
+        "waveform": {
+            "live": "Live audiogolfvorm",
+            "processing": "Audio wordt verwerkt",
+            "idle": "Audiogolfvorm inactief"
+        },
+        "uploadProgress": "Uploadvoortgang"
     },
     "monitoring": {
         "metrics": {

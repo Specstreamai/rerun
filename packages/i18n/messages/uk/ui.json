@@ -7,25 +7,10 @@
         "title": "Палітра команд",
         "description": "Знайдіть команду для запуску..."
     },
-    "combobox": {
-        "placeholder": "Виберіть варіант",
-        "placeholderMultiple": "Виберіть варіанти",
-        "search": "Пошук…",
-        "empty": "Нічого не знайдено",
-        "selected": "Вибрано",
-        "remove": "Прибрати {option}",
-        "reorder": "Змінити порядок: {option}"
-    },
-    "filter": {
-        "search": "Пошук: {label}…",
-        "empty": "Немає збігів",
-        "clear": "Очистити"
-    },
     "phone": {
         "code": "Код країни, введіть код або країну",
         "noCountry": "Країну не знайдено"
     },
-    "intelligence": "Інтелект: {tier, select, light {Легкий} balanced {Збалансований} smart {Високий} other {Найвищий}} ({power} з {max})",
     "markdown": {
         "openEditor": "Відкрити повний редактор",
         "done": "Готово"
@@ -37,7 +22,6 @@
         "failed": "Не вдалося завантажити",
         "finishing": "Завершення",
         "waiting": "Очікування · {size}",
-        "progress": "Хід завантаження",
         "uploadingFile": "Завантаження {name}",
         "totalProgress": "Загальний хід завантаження",
         "retry": "Повторити",
@@ -48,16 +32,5 @@
         "headingDone": "{count, plural, one {# файл завантажено} few {# файли завантажено} many {# файлів завантажено} other {# файлу завантажено}}",
         "headingUploading": "Завантаження {current} з {total}",
         "more": "+ ще {count}"
-    },
-    "waveform": {
-        "live": "Звукова хвиля наживо",
-        "processing": "Обробка аудіо",
-        "idle": "Звукова хвиля неактивна"
-    },
-    "colorPicker": {
-        "saturationBrightness": "Насиченість і яскравість",
-        "saturationBrightnessValue": "Насиченість {saturation}%, яскравість {brightness}%",
-        "hue": "Відтінок",
-        "hex": "Колір HEX"
     }
 }

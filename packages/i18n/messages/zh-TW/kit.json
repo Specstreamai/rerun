@@ -283,7 +283,27 @@
         "search": "輸入以搜尋…",
         "noResults": "沒有結果",
         "dropFile": "將檔案拖放到這裡",
-        "remove": "移除 {item}"
+        "remove": "移除 {item}",
+        "colorPicker": {
+            "saturationBrightness": "飽和度與亮度",
+            "saturationBrightnessValue": "飽和度 {saturation}%，亮度 {brightness}%",
+            "hue": "色相",
+            "hex": "十六進位色碼"
+        },
+        "combobox": {
+            "placeholder": "選擇一個選項",
+            "placeholderMultiple": "選擇選項",
+            "search": "搜尋…",
+            "empty": "找不到結果",
+            "selected": "已選取",
+            "remove": "移除 {option}",
+            "reorder": "調整 {option} 的順序"
+        },
+        "filter": {
+            "search": "搜尋{label}…",
+            "empty": "沒有符合的項目",
+            "clear": "清除"
+        }
     },
     "primitives": {
         "loading": "載入中",
@@ -293,7 +313,14 @@
             "previous": "上一個{label}",
             "next": "下一個{label}",
             "goTo": "前往{label} {index}"
-        }
+        },
+        "intelligence": "智慧：{tier, select, light {輕量} balanced {均衡} smart {高} other {最高}}（{power}／{max}）",
+        "waveform": {
+            "live": "即時音訊波形",
+            "processing": "正在處理音訊",
+            "idle": "音訊波形閒置中"
+        },
+        "uploadProgress": "上傳進度"
     },
     "monitoring": {
         "metrics": {

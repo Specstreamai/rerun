@@ -7,25 +7,10 @@
         "title": "Paleta de comandos",
         "description": "Busca un comando para ejecutar..."
     },
-    "combobox": {
-        "placeholder": "Elige una opción",
-        "placeholderMultiple": "Elige opciones",
-        "search": "Buscar…",
-        "empty": "No hay resultados",
-        "selected": "Seleccionados",
-        "remove": "Quitar {option}",
-        "reorder": "Reordenar {option}"
-    },
-    "filter": {
-        "search": "Buscar {label}…",
-        "empty": "Sin coincidencias",
-        "clear": "Borrar"
-    },
     "phone": {
         "code": "Prefijo del país, escribe un prefijo o un país",
         "noCountry": "No se encontró ningún país"
     },
-    "intelligence": "Inteligencia: {tier, select, light {Ligera} balanced {Equilibrada} smart {Alta} other {Máxima}} ({power} de {max})",
     "markdown": {
         "openEditor": "Abrir el editor completo",
         "done": "Listo"
@@ -37,7 +22,6 @@
         "failed": "Error al subir",
         "finishing": "Finalizando",
         "waiting": "En espera · {size}",
-        "progress": "Progreso de la subida",
         "uploadingFile": "Subiendo {name}",
         "totalProgress": "Progreso total de la subida",
         "retry": "Reintentar",
@@ -48,16 +32,5 @@
         "headingDone": "{count, plural, one {# archivo subido} other {# archivos subidos}}",
         "headingUploading": "Subiendo {current} de {total}",
         "more": "+ {count} más"
-    },
-    "waveform": {
-        "live": "Onda de audio en directo",
-        "processing": "Procesando audio",
-        "idle": "Onda de audio inactiva"
-    },
-    "colorPicker": {
-        "saturationBrightness": "Saturación y brillo",
-        "saturationBrightnessValue": "{saturation} % de saturación, {brightness} % de brillo",
-        "hue": "Tono",
-        "hex": "Color hexadecimal"
     }
 }

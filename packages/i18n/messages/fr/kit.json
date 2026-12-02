@@ -283,7 +283,27 @@
         "search": "Tapez pour rechercher…",
         "noResults": "Aucun résultat",
         "dropFile": "Déposez votre fichier ici",
-        "remove": "Retirer {item}"
+        "remove": "Retirer {item}",
+        "colorPicker": {
+            "saturationBrightness": "Saturation et luminosité",
+            "saturationBrightnessValue": "{saturation} % de saturation, {brightness} % de luminosité",
+            "hue": "Teinte",
+            "hex": "Couleur hexadécimale"
+        },
+        "combobox": {
+            "placeholder": "Choisissez une option",
+            "placeholderMultiple": "Choisissez des options",
+            "search": "Rechercher…",
+            "empty": "Aucun résultat",
+            "selected": "Sélection",
+            "remove": "Retirer {option}",
+            "reorder": "Déplacer {option}"
+        },
+        "filter": {
+            "search": "Rechercher : {label}…",
+            "empty": "Aucun résultat",
+            "clear": "Effacer"
+        }
     },
     "primitives": {
         "loading": "Chargement",
@@ -293,7 +313,14 @@
             "previous": "Précédent : {label}",
             "next": "Suivant : {label}",
             "goTo": "Aller à {label} {index}"
-        }
+        },
+        "intelligence": "Intelligence : {tier, select, light {Légère} balanced {Équilibrée} smart {Élevée} other {Maximale}} ({power} sur {max})",
+        "waveform": {
+            "live": "Onde audio en direct",
+            "processing": "Traitement de l'audio",
+            "idle": "Onde audio inactive"
+        },
+        "uploadProgress": "Progression de l'import"
     },
     "monitoring": {
         "metrics": {

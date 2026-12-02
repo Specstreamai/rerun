@@ -283,7 +283,27 @@
         "search": "Scrieți pentru a căuta…",
         "noResults": "Niciun rezultat",
         "dropFile": "Plasați fișierul aici",
-        "remove": "Eliminați {item}"
+        "remove": "Eliminați {item}",
+        "colorPicker": {
+            "saturationBrightness": "Saturație și luminozitate",
+            "saturationBrightnessValue": "Saturație {saturation}%, luminozitate {brightness}%",
+            "hue": "Nuanță",
+            "hex": "Culoare hex"
+        },
+        "combobox": {
+            "placeholder": "Selectați o opțiune",
+            "placeholderMultiple": "Selectați opțiuni",
+            "search": "Căutați…",
+            "empty": "Niciun rezultat",
+            "selected": "Selectate",
+            "remove": "Eliminați {option}",
+            "reorder": "Reordonați {option}"
+        },
+        "filter": {
+            "search": "Căutați: {label}…",
+            "empty": "Nicio potrivire",
+            "clear": "Ștergeți"
+        }
     },
     "primitives": {
         "loading": "Se încarcă",
@@ -293,7 +313,14 @@
             "previous": "{label}: anterior",
             "next": "{label}: următor",
             "goTo": "Mergeți la {label} {index}"
-        }
+        },
+        "intelligence": "Inteligență: {tier, select, light {Ușoară} balanced {Echilibrată} smart {Ridicată} other {Maximă}} ({power} din {max})",
+        "waveform": {
+            "live": "Formă de undă audio în timp real",
+            "processing": "Se procesează sunetul",
+            "idle": "Formă de undă audio inactivă"
+        },
+        "uploadProgress": "Progresul încărcării"
     },
     "monitoring": {
         "metrics": {

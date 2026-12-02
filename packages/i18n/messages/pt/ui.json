@@ -7,25 +7,10 @@
         "title": "Paleta de comandos",
         "description": "Pesquise um comando para executar..."
     },
-    "combobox": {
-        "placeholder": "Selecione uma opção",
-        "placeholderMultiple": "Selecione opções",
-        "search": "Pesquisar…",
-        "empty": "Nenhum resultado encontrado",
-        "selected": "Selecionados",
-        "remove": "Remover {option}",
-        "reorder": "Reordenar {option}"
-    },
-    "filter": {
-        "search": "Pesquisar {label}…",
-        "empty": "Nenhum resultado",
-        "clear": "Limpar"
-    },
     "phone": {
         "code": "Código do país, digite um código ou um país",
         "noCountry": "Nenhum país encontrado"
     },
-    "intelligence": "Inteligência: {tier, select, light {Leve} balanced {Equilibrada} smart {Alta} other {Máxima}} ({power} de {max})",
     "markdown": {
         "openEditor": "Abrir o editor completo",
         "done": "Concluir"
@@ -37,7 +22,6 @@
         "failed": "Falha no envio",
         "finishing": "Finalizando",
         "waiting": "Aguardando · {size}",
-        "progress": "Progresso do envio",
         "uploadingFile": "Enviando {name}",
         "totalProgress": "Progresso total do envio",
         "retry": "Tentar de novo",
@@ -48,16 +32,5 @@
         "headingDone": "{count, plural, one {# arquivo enviado} other {# arquivos enviados}}",
         "headingUploading": "Enviando {current} de {total}",
         "more": "+ {count} a mais"
-    },
-    "waveform": {
-        "live": "Forma de onda do áudio ao vivo",
-        "processing": "Processando áudio",
-        "idle": "Forma de onda do áudio inativa"
-    },
-    "colorPicker": {
-        "saturationBrightness": "Saturação e brilho",
-        "saturationBrightnessValue": "{saturation}% de saturação, {brightness}% de brilho",
-        "hue": "Matiz",
-        "hex": "Cor hexadecimal"
     }
 }

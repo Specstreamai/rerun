@@ -7,25 +7,10 @@
         "title": "Paleta de comenzi",
         "description": "Căutați o comandă de executat..."
     },
-    "combobox": {
-        "placeholder": "Selectați o opțiune",
-        "placeholderMultiple": "Selectați opțiuni",
-        "search": "Căutați…",
-        "empty": "Niciun rezultat",
-        "selected": "Selectate",
-        "remove": "Eliminați {option}",
-        "reorder": "Reordonați {option}"
-    },
-    "filter": {
-        "search": "Căutați: {label}…",
-        "empty": "Nicio potrivire",
-        "clear": "Ștergeți"
-    },
     "phone": {
         "code": "Prefix de țară, introduceți un prefix sau o țară",
         "noCountry": "Nicio țară găsită"
     },
-    "intelligence": "Inteligență: {tier, select, light {Ușoară} balanced {Echilibrată} smart {Ridicată} other {Maximă}} ({power} din {max})",
     "markdown": {
         "openEditor": "Deschideți editorul complet",
         "done": "Gata"
@@ -37,7 +22,6 @@
         "failed": "Încărcare eșuată",
         "finishing": "Se finalizează",
         "waiting": "În așteptare · {size}",
-        "progress": "Progresul încărcării",
         "uploadingFile": "Se încarcă {name}",
         "totalProgress": "Progresul total al încărcării",
         "retry": "Reîncercați",
@@ -48,16 +32,5 @@
         "headingDone": "{count, plural, one {# fișier încărcat} few {# fișiere încărcate} other {# de fișiere încărcate}}",
         "headingUploading": "Se încarcă {current} din {total}",
         "more": "+ încă {count}"
-    },
-    "waveform": {
-        "live": "Formă de undă audio în timp real",
-        "processing": "Se procesează sunetul",
-        "idle": "Formă de undă audio inactivă"
-    },
-    "colorPicker": {
-        "saturationBrightness": "Saturație și luminozitate",
-        "saturationBrightnessValue": "Saturație {saturation}%, luminozitate {brightness}%",
-        "hue": "Nuanță",
-        "hex": "Culoare hex"
     }
 }
