@@ -68,3 +68,11 @@ describe('the machine sizes', () => {
     })
 })
 
+
+describe('dataKeyCallerMatches', () => {
+    it('takes every caller with the key of an engine for that engine', async () => {
+        const { dataKeyCallerMatches } = await import('./engines')
+        await expect(dataKeyCallerMatches(4, '198.51.100.1')).resolves.toBe(true)
+        await expect(dataKeyCallerMatches(4, 'unknown')).resolves.toBe(true)
+    })
+})

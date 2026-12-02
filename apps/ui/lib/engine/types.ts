@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { GettingStartedItem } from '@/lib/onboarding/getting-started'
 import {
+    engineSecretsHealthSchema,
     machineResourcesSchema,
     toolsSchema,
     toolDescriptorSchema,
@@ -220,6 +221,8 @@ export const engineHealthSchema = z.object({
     dataVersionTarget: z.number().optional(),
     // Absent on an engine that predates the resource monitor.
     resources: machineResourcesSchema.omit({ top: true }).optional(),
+    // Absent on an engine that predates sealed credentials.
+    secrets: engineSecretsHealthSchema.optional(),
 })
 export type EngineHealth = z.infer<typeof engineHealthSchema>
 

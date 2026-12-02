@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { engineSecretsHealthSchema } from './engine-data-key.js'
 
 // `capabilities` stays optional with an empty default: Boxes self-update on their own schedule, so
 // the UI keeps talking to engines that predate any given feature and has to detect them, not assume.
@@ -33,6 +34,8 @@ export const healthSchema = z.object({
     dataVersionTarget: z.number().optional(),
     // Absent on an engine that predates the resource monitor, or that cannot read its machine.
     resources: machineResourcesSchema.omit({ top: true }).optional(),
+    // Absent on an engine that predates sealed secrets.
+    secrets: engineSecretsHealthSchema.optional(),
 })
 export type Health = z.infer<typeof healthSchema>
 

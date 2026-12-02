@@ -70,3 +70,9 @@ export async function applyMachineSize(_workspaceId: number): Promise<void> {}
 export async function readMachinePressure(_workspaceId: number): Promise<MachinePressure | null> {
     return null
 }
+
+// A self-hosted hub has no record of the address its engines call from: every caller with the key of
+// an engine is that engine.
+export async function dataKeyCallerMatches(_workspaceId: number, _callerIp: string): Promise<boolean> {
+    return true
+}
