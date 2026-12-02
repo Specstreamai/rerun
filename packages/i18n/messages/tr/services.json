@@ -22,7 +22,9 @@
             "message_received": "Bir mesaj geldiğinde",
             "accepted_invitation": "Bir davet kabul edildiğinde",
             "invitation_received": "Bir davet alındığında"
-        }
+        },
+        "slackOwnApp": "Slack'te coworker, kendi adıyla ayrı bir uygulamadır. Onu Slack Pro'dan ekleyin.",
+        "slackOpen": "Slack Pro'yu aç"
     },
     "authMethod": {
         "label": {

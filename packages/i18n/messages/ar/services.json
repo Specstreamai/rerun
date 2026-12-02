@@ -22,7 +22,9 @@
             "message_received": "تصل رسالة",
             "accepted_invitation": "تُقبل دعوة",
             "invitation_received": "تُستلم دعوة"
-        }
+        },
+        "slackOwnApp": "في Slack، الزميل تطبيق مستقل باسمه. أضفه من Slack Pro.",
+        "slackOpen": "فتح Slack Pro"
     },
     "authMethod": {
         "label": {

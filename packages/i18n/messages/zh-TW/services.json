@@ -22,7 +22,9 @@
             "message_received": "收到訊息",
             "accepted_invitation": "邀請被接受",
             "invitation_received": "收到邀請"
-        }
+        },
+        "slackOwnApp": "在 Slack 中，同事是一個獨立的應用程式，使用自己的名字。請從 Slack Pro 新增。",
+        "slackOpen": "開啟 Slack Pro"
     },
     "authMethod": {
         "label": {

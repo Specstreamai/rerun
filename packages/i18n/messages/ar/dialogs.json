@@ -888,6 +888,42 @@
         "back": "رجوع",
         "backTo": "العودة إلى {page}"
     },
+    "slackPro": {
+        "description": "زملاؤك في Slack الخاص بك، كلٌّ باسمه.",
+        "connectedTo": "متصل بـ {team}.",
+        "tokenMissing": "الصق رمز Slack جديدًا لإضافة الزملاء أو إعادة تسميتهم أو إزالتهم. يواصل الموجودون في Slack العمل.",
+        "tokenRenew": "لصق رمز",
+        "allowed": "أصبح {name} في Slack.",
+        "notAllowed": "لم تتم إضافة الزميل إلى Slack.",
+        "token": {
+            "title": "ربط Slack الخاص بك",
+            "description": "مرة واحدة لكل Slack، يتولاها أحد مسؤوليه.",
+            "renew": "زملاؤك في {team}. الرمز الجديد يبقيهم هناك.",
+            "stepOpen": "افتح إعدادات تطبيقات Slack وأنت مسجّل الدخول إلى Slack الخاص بك.",
+            "stepGenerate": "في الأسفل، تحت Your App Configuration Tokens، انقر على Generate Token واختر Slack الخاص بك.",
+            "stepPaste": "انسخ Refresh Token (أو الرمزين معًا) والصقه أدناه.",
+            "label": "رمز Slack",
+            "helper": "محفوظ بشكل مشفّر. لا يفعل سوى إنشاء تطبيقات زملائك وتحديثها وإزالتها.",
+            "freePlan": "يتسع Slack المجاني لـ 10 تطبيقات، بما فيها تطبيقات Slack نفسه: احسب تطبيقًا لكل زميل.",
+            "save": "ربط Slack",
+            "saved": "تم ربط Slack."
+        },
+        "pick": {
+            "title": "إضافة زميل إلى Slack",
+            "description": "ينضم إلى Slack الخاص بك كتطبيق مستقل.",
+            "empty": "كل زملاء مساحة العمل هذه موجودون في Slack بالفعل.",
+            "creating": "جارٍ الإنشاء…",
+            "freePlan": "يمكن لأي شخص في Slack الخاص بك الإشارة إلى الزميل أو إرسال رسالة مباشرة إليه."
+        },
+        "allow": {
+            "header": "السماح في Slack",
+            "description": "نقرة واحدة في Slack، ثم ينضم الزميل.",
+            "title": "السماح لـ {name} في Slack",
+            "hint": "يطلب Slack ممن يضيف تطبيقًا أن يسمح به. انقر على Allow في الصفحة التي تُفتح.",
+            "open": "فتح Slack",
+            "waiting": "تتابع هذه الصفحة تلقائيًا بمجرد السماح لـ {name}. إذا كان Slack الخاص بك يطلب موافقة مسؤول على التطبيقات، فستنتظرها."
+        }
+    },
     "deleteWorkspace": {
         "title": "حذف {name}؟",
         "description": "لا يمكن التراجع عن هذا.",

@@ -22,7 +22,9 @@
             "message_received": "메시지가 왔을 때",
             "accepted_invitation": "초대가 수락됐을 때",
             "invitation_received": "초대를 받았을 때"
-        }
+        },
+        "slackOwnApp": "Slack에서 동료는 자기 이름을 가진 별도의 앱이에요. Slack Pro에서 추가하세요.",
+        "slackOpen": "Slack Pro 열기"
     },
     "authMethod": {
         "label": {

@@ -888,6 +888,42 @@
         "back": "Geri",
         "backTo": "Geri dön: {page}"
     },
+    "slackPro": {
+        "description": "Coworker'larınız Slack'inizde, her biri kendi adıyla.",
+        "connectedTo": "{team} ile bağlı.",
+        "tokenMissing": "Coworker eklemek, yeniden adlandırmak veya kaldırmak için yeni bir Slack token'ı yapıştırın. Zaten Slack'te olanlar çalışmaya devam eder.",
+        "tokenRenew": "Token yapıştır",
+        "allowed": "{name} Slack'te.",
+        "notAllowed": "Coworker Slack'e eklenmedi.",
+        "token": {
+            "title": "Slack'inizi bağlayın",
+            "description": "Her Slack için bir kez, o Slack'in bir yöneticisi tarafından.",
+            "renew": "Coworker'larınız {team} içinde. Yeni bir token onları orada tutar.",
+            "stepOpen": "Slack'inizde oturum açıkken Slack'in uygulama ayarlarını açın.",
+            "stepGenerate": "En altta, Your App Configuration Tokens bölümünde Generate Token'a tıklayın ve Slack'inizi seçin.",
+            "stepPaste": "Refresh Token'ı (veya iki token'ı da) kopyalayıp aşağıya yapıştırın.",
+            "label": "Slack token'ı",
+            "helper": "Şifreli saklanır. Yalnızca coworker'larınızın uygulamalarını oluşturur, günceller ve kaldırır.",
+            "freePlan": "Ücretsiz bir Slack, Slack'in kendi uygulamaları dahil 10 uygulama alır: her coworker için bir tane sayın.",
+            "save": "Slack'i bağla",
+            "saved": "Slack bağlandı."
+        },
+        "pick": {
+            "title": "Slack'e coworker ekle",
+            "description": "Slack'inize kendine ait bir uygulama olarak katılır.",
+            "empty": "Bu çalışma alanındaki tüm coworker'lar zaten Slack'te.",
+            "creating": "Oluşturuluyor…",
+            "freePlan": "Slack'inizdeki herkes coworker'dan bahsedebilir veya ona DM gönderebilir."
+        },
+        "allow": {
+            "header": "Slack'te izin ver",
+            "description": "Slack'te tek tıklama, ardından coworker hazır.",
+            "title": "Slack'te {name} için izin ver",
+            "hint": "Slack, uygulama ekleyen kişiden ona izin vermesini ister. Açılan sayfada Allow'a tıklayın.",
+            "open": "Slack'i aç",
+            "waiting": "{name} için izin verildiğinde bu sayfa kendiliğinden devam eder. Slack'iniz uygulamalar için yönetici onayı istiyorsa, bu onayı bekler."
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} silinsin mi?",
         "description": "Bu işlem geri alınamaz.",

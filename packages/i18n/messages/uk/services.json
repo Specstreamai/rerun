@@ -22,7 +22,9 @@
             "message_received": "Надходить повідомлення",
             "accepted_invitation": "Запрошення прийнято",
             "invitation_received": "Надходить запрошення"
-        }
+        },
+        "slackOwnApp": "У Slack колега є окремим застосунком під власним іменем. Додайте його через Slack Pro.",
+        "slackOpen": "Відкрити Slack Pro"
     },
     "authMethod": {
         "label": {

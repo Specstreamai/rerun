@@ -22,7 +22,9 @@
             "message_received": "Sosește un mesaj",
             "accepted_invitation": "O invitație este acceptată",
             "invitation_received": "Se primește o invitație"
-        }
+        },
+        "slackOwnApp": "În Slack, coworkerul este o aplicație proprie, cu numele lui. Adăugați-l din Slack Pro.",
+        "slackOpen": "Deschideți Slack Pro"
     },
     "authMethod": {
         "label": {

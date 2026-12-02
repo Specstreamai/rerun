@@ -888,6 +888,42 @@
         "back": "返回",
         "backTo": "返回 {page}"
     },
+    "slackPro": {
+        "description": "您的同事加入您的 Slack，各自使用自己的名字。",
+        "connectedTo": "已连接到 {team}。",
+        "tokenMissing": "粘贴新的 Slack 令牌，即可添加、重命名或移除同事。已在 Slack 中的同事会继续工作。",
+        "tokenRenew": "粘贴令牌",
+        "allowed": "{name} 已加入 Slack。",
+        "notAllowed": "同事未被添加到 Slack。",
+        "token": {
+            "title": "连接您的 Slack",
+            "description": "每个 Slack 只需一次，由其管理员操作。",
+            "renew": "您的同事在 {team} 中。新令牌可让它们继续留在那里。",
+            "stepOpen": "登录您的 Slack 后，打开 Slack 的应用设置。",
+            "stepGenerate": "在页面底部的 Your App Configuration Tokens 下，点击 Generate Token 并选择您的 Slack。",
+            "stepPaste": "复制 Refresh Token（或两个令牌），粘贴到下方。",
+            "label": "Slack 令牌",
+            "helper": "加密保存。它只用于创建、更新和移除您同事的应用。",
+            "freePlan": "免费版 Slack 最多容纳 10 个应用（包括 Slack 自带的应用）：每个同事算一个。",
+            "save": "连接 Slack",
+            "saved": "Slack 已连接。"
+        },
+        "pick": {
+            "title": "将同事添加到 Slack",
+            "description": "它会作为独立应用加入您的 Slack。",
+            "empty": "此工作区的所有同事都已在 Slack 中。",
+            "creating": "正在创建…",
+            "freePlan": "您 Slack 中的任何人都可以提及该同事，或给它发私信。"
+        },
+        "allow": {
+            "header": "在 Slack 中授权",
+            "description": "在 Slack 中点一下，同事就加入了。",
+            "title": "在 Slack 中授权 {name}",
+            "hint": "Slack 会请添加应用的人授权该应用。请在打开的页面上点击 Allow。",
+            "open": "打开 Slack",
+            "waiting": "{name} 获得授权后，此页面会自动继续。如果您的 Slack 需要管理员审批应用，则会等待管理员处理。"
+        }
+    },
     "deleteWorkspace": {
         "title": "删除 {name}？",
         "description": "此操作无法撤销。",

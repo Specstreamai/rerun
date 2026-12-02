@@ -22,7 +22,9 @@
             "message_received": "Llega un mensaje",
             "accepted_invitation": "Se acepta una invitación",
             "invitation_received": "Se recibe una invitación"
-        }
+        },
+        "slackOwnApp": "En Slack, el coworker es una app propia, con su nombre. Añádelo desde Slack Pro.",
+        "slackOpen": "Abrir Slack Pro"
     },
     "authMethod": {
         "label": {

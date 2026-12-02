@@ -888,6 +888,42 @@
         "back": "뒤로",
         "backTo": "{page} 화면으로 돌아가기"
     },
+    "slackPro": {
+        "description": "동료가 각자 자기 이름으로 내 Slack에 들어와요.",
+        "connectedTo": "{team}에 연결됐어요.",
+        "tokenMissing": "동료를 추가하거나 이름을 바꾸거나 삭제하려면 새 Slack 토큰을 붙여넣으세요. 이미 Slack에 있는 동료는 계속 일해요.",
+        "tokenRenew": "토큰 붙여넣기",
+        "allowed": "{name} 님이 Slack에 들어왔어요.",
+        "notAllowed": "동료가 Slack에 추가되지 않았어요.",
+        "token": {
+            "title": "내 Slack 연결",
+            "description": "Slack마다 한 번, 해당 Slack의 관리자가 해요.",
+            "renew": "동료가 {team}에 있어요. 새 토큰을 넣으면 계속 그곳에 있어요.",
+            "stepOpen": "내 Slack에 로그인한 상태로 Slack 앱 설정을 여세요.",
+            "stepGenerate": "맨 아래 Your App Configuration Tokens에서 Generate Token을 누르고 내 Slack을 고르세요.",
+            "stepPaste": "Refresh Token(또는 두 토큰 모두)을 복사해서 아래에 붙여넣으세요.",
+            "label": "Slack 토큰",
+            "helper": "암호화해서 보관해요. 동료의 앱을 만들고, 업데이트하고, 삭제하는 데만 써요.",
+            "freePlan": "무료 Slack에는 Slack 자체 앱을 포함해 앱을 10개까지 둘 수 있어요. 동료 한 명당 하나씩 세세요.",
+            "save": "Slack 연결",
+            "saved": "Slack이 연결됐어요."
+        },
+        "pick": {
+            "title": "Slack에 동료 추가",
+            "description": "동료가 별도의 앱으로 내 Slack에 들어가요.",
+            "empty": "이 워크스페이스의 동료가 모두 이미 Slack에 있어요.",
+            "creating": "만드는 중…",
+            "freePlan": "내 Slack의 누구나 동료를 멘션하거나 DM을 보낼 수 있어요."
+        },
+        "allow": {
+            "header": "Slack에서 허용",
+            "description": "Slack에서 한 번만 누르면 동료가 들어와요.",
+            "title": "Slack에서 {name} 님 허용",
+            "hint": "Slack은 앱을 추가하는 사람에게 허용을 요청해요. 열리는 페이지에서 Allow를 누르세요.",
+            "open": "Slack 열기",
+            "waiting": "{name} 님이 허용되면 이 페이지가 알아서 넘어가요. 내 Slack에서 관리자의 앱 승인이 필요하면 승인될 때까지 기다려요."
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} 워크스페이스를 삭제할까요?",
         "description": "되돌릴 수 없어요.",

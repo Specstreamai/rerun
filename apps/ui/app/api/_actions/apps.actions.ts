@@ -123,7 +123,9 @@ export async function cancelAppConnectAction(slug: AppSlug, connectionId: string
 
 export async function disconnectAppConnectionAction(slug: AppSlug, connectionId: string): Promise<Result<null>> {
     return runAsAdmin(slug, 'disconnectAccountFailed', async () => {
-        await disconnectConnection(slug, id.parse(connectionId))
+        // A coworker leaves Slack the way Slack Pro takes it out, which works without a configuration token.
+        if (slug === 'slack') await removeCoworkerFromSlack(id.parse(connectionId))
+        else await disconnectConnection(slug, id.parse(connectionId))
         return null
     })
 }
@@ -135,14 +137,14 @@ export async function getAgentAppAccountsAction(slug: AppSlug, agentId: string):
 // Picking an account is the coworker's whole sign-in for a paid app: its service goes active here.
 export async function attachAgentToConnectionAction(slug: AppSlug, agentId: string, connectionId: string): Promise<Result<null>> {
     return run(slug, 'attachAccountFailed', async () => {
-        await attachAgentToConnection(slug, agentRef.parse(agentId), id.parse(connectionId))
+        await attachAgentToConnection(linkupAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId))
         return null
     })
 }
 
 export async function detachAgentFromConnectionAction(slug: AppSlug, agentId: string, connectionId: string): Promise<Result<null>> {
     return run(slug, 'detachAccountFailed', async () => {
-        await detachAgentFromConnection(slug, agentRef.parse(agentId), id.parse(connectionId))
+        await detachAgentFromConnection(linkupAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId))
         return null
     })
 }

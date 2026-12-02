@@ -22,7 +22,9 @@
             "message_received": "מגיעה הודעה",
             "accepted_invitation": "הזמנה מתקבלת על ידי הנמען",
             "invitation_received": "מתקבלת הזמנה"
-        }
+        },
+        "slackOwnApp": "ב-Slack, העמית הוא אפליקציה נפרדת, בשם שלו. אפשר להוסיף אותו מ-Slack Pro.",
+        "slackOpen": "לפתוח את Slack Pro"
     },
     "authMethod": {
         "label": {

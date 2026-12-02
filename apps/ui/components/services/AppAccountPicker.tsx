@@ -175,7 +175,27 @@ function AccountCard({ slug, account, binding, isLast, disabled, onToggle, onWak
     )
 }
 
+// A coworker in Slack has no account to pick: it is its own app there, added from Slack Pro.
+function SlackCoworkerPicker({ title }: { title: string }) {
+    const t = useTranslations('services.appAccount')
+    const openApp = usePaidAppsStore(s => s.openApp)
+    return (
+        <div className="space-y-3">
+            <p className="text-sm font-medium">{title}</p>
+            <p className="text-xs text-pretty text-muted-foreground">{t('slackOwnApp')}</p>
+            <Button size="sm" onClick={() => openApp('slack')}>
+                {t('slackOpen')}
+            </Button>
+        </div>
+    )
+}
+
 export function AppAccountPicker({ slug, title, agentId, onAuthorized }: { slug: AppSlug; title: string; agentId: string; onAuthorized: () => void }) {
+    if (slug === 'slack') return <SlackCoworkerPicker title={title} />
+    return <LinkupAccountPicker slug={slug} title={title} agentId={agentId} onAuthorized={onAuthorized} />
+}
+
+function LinkupAccountPicker({ slug, title, agentId, onAuthorized }: { slug: AppSlug; title: string; agentId: string; onAuthorized: () => void }) {
     const t = useTranslations('services.appAccount')
     const errorText = useErrorText()
     const enabled = usePaidAppEnabled(slug)

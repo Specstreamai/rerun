@@ -6,6 +6,7 @@ import { addTestedVaultMcp, addVaultSecret, addVaultService, reconfigureVaultSer
 import { requireLightSessionActor } from '@/app/api/_auth/access'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts, type VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
 import { isAppSlug } from '@/lib/apps/types'
+import { isLinkupSlug } from '@/lib/apps/registry'
 import {
     attachVaultEntry,
     deleteVaultEntry,
@@ -114,7 +115,8 @@ export async function vaultPaidAccountsAction(): Promise<Result<VaultPaidAccount
 
 export async function attachVaultPaidAccountAction(slug: string, connectionId: string, agentId: string): Promise<Result<null>> {
     return attempt(async () => {
-        if (!isAppSlug(slug)) throw new Error('Unknown paid app')
+        // A coworker's Slack app is its own: no other coworker is put on it.
+        if (!isAppSlug(slug) || !isLinkupSlug(slug)) throw new Error('Unknown paid app')
         await attachVaultPaidAccount(slug, connectionId, agentId)
         return null
     })
@@ -122,7 +124,7 @@ export async function attachVaultPaidAccountAction(slug: string, connectionId: s
 
 export async function detachVaultPaidAccountAction(slug: string, connectionId: string, agentId: string): Promise<Result<null>> {
     return attempt(async () => {
-        if (!isAppSlug(slug)) throw new Error('Unknown paid app')
+        if (!isAppSlug(slug) || !isLinkupSlug(slug)) throw new Error('Unknown paid app')
         await detachVaultPaidAccount(slug, connectionId, agentId)
         return null
     })

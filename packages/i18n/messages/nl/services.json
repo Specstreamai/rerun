@@ -22,7 +22,9 @@
             "message_received": "Er komt een bericht binnen",
             "accepted_invitation": "Een uitnodiging wordt geaccepteerd",
             "invitation_received": "Er komt een uitnodiging binnen"
-        }
+        },
+        "slackOwnApp": "In Slack is de coworker een eigen app, onder zijn naam. Voeg hem toe via Slack Pro.",
+        "slackOpen": "Slack Pro openen"
     },
     "authMethod": {
         "label": {

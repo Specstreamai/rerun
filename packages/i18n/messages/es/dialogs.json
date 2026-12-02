@@ -888,6 +888,42 @@
         "back": "Atrás",
         "backTo": "Volver a {page}"
     },
+    "slackPro": {
+        "description": "Tus coworkers en tu Slack, cada uno con su propio nombre.",
+        "connectedTo": "Conectado a {team}.",
+        "tokenMissing": "Pega un nuevo token de Slack para añadir, renombrar o quitar coworkers. Los que ya están en Slack siguen trabajando.",
+        "tokenRenew": "Pegar un token",
+        "allowed": "{name} está en Slack.",
+        "notAllowed": "El coworker no se añadió a Slack.",
+        "token": {
+            "title": "Conecta tu Slack",
+            "description": "Una vez por Slack, lo hace uno de sus administradores.",
+            "renew": "Tus coworkers están en {team}. Un token nuevo los mantiene ahí.",
+            "stepOpen": "Abre la configuración de apps de Slack, con la sesión iniciada en tu Slack.",
+            "stepGenerate": "Abajo, en Your App Configuration Tokens, haz clic en Generate Token y elige tu Slack.",
+            "stepPaste": "Copia el Refresh Token (o los dos tokens) y pégalo abajo.",
+            "label": "Token de Slack",
+            "helper": "Se guarda cifrado. Solo crea, actualiza y elimina las apps de tus coworkers.",
+            "freePlan": "Un Slack gratuito admite 10 apps, incluidas las de Slack: cuenta una por coworker.",
+            "save": "Conectar Slack",
+            "saved": "Slack está conectado."
+        },
+        "pick": {
+            "title": "Añade un coworker a Slack",
+            "description": "Se une a tu Slack como una app propia.",
+            "empty": "Todos los coworkers de este workspace ya están en Slack.",
+            "creating": "Creando…",
+            "freePlan": "Cualquiera en tu Slack puede mencionar al coworker o enviarle un mensaje directo."
+        },
+        "allow": {
+            "header": "Autorizar en Slack",
+            "description": "Un clic en Slack y el coworker ya está dentro.",
+            "title": "Autoriza a {name} en Slack",
+            "hint": "Slack pide a quien añade una app que la autorice. Haz clic en Allow en la página que se abre.",
+            "open": "Abrir Slack",
+            "waiting": "Esta página avanza sola en cuanto se autorice la app de {name}. Si tu Slack pide a un administrador que apruebe las apps, espera a que lo haga."
+        }
+    },
     "deleteWorkspace": {
         "title": "¿Eliminar {name}?",
         "description": "No se puede deshacer.",

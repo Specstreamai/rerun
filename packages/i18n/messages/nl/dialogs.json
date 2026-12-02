@@ -888,6 +888,42 @@
         "back": "Terug",
         "backTo": "Terug naar {page}"
     },
+    "slackPro": {
+        "description": "Je coworkers in je Slack, elk onder een eigen naam.",
+        "connectedTo": "Gekoppeld aan {team}.",
+        "tokenMissing": "Plak een nieuwe Slack-token om coworkers toe te voegen, te hernoemen of te verwijderen. Wie al in Slack zit, blijft werken.",
+        "tokenRenew": "Token plakken",
+        "allowed": "{name} zit in Slack.",
+        "notAllowed": "De coworker is niet aan Slack toegevoegd.",
+        "token": {
+            "title": "Je Slack koppelen",
+            "description": "Eén keer per Slack, door een beheerder ervan.",
+            "renew": "Je coworkers zitten in {team}. Met een nieuwe token blijven ze daar.",
+            "stepOpen": "Open de app-instellingen van Slack, ingelogd in je Slack.",
+            "stepGenerate": "Klik onderaan, onder Your App Configuration Tokens, op Generate Token en kies je Slack.",
+            "stepPaste": "Kopieer de Refresh Token (of beide tokens) en plak hem hieronder.",
+            "label": "Slack-token",
+            "helper": "Versleuteld bewaard. Hij maakt, wijzigt en verwijdert alleen de apps van je coworkers.",
+            "freePlan": "Een gratis Slack heeft plek voor 10 apps, die van Slack zelf meegerekend: reken er één per coworker.",
+            "save": "Slack koppelen",
+            "saved": "Slack is gekoppeld."
+        },
+        "pick": {
+            "title": "Een coworker aan Slack toevoegen",
+            "description": "Hij komt in je Slack als een eigen app.",
+            "empty": "Elke coworker van deze workspace zit al in Slack.",
+            "creating": "Aanmaken…",
+            "freePlan": "Iedereen in je Slack kan de coworker noemen of een DM sturen."
+        },
+        "allow": {
+            "header": "Toestaan in Slack",
+            "description": "Eén klik in Slack, en de coworker is binnen.",
+            "title": "{name} toestaan in Slack",
+            "hint": "Slack vraagt wie een app toevoegt om die toe te staan. Klik op Allow op de pagina die opent.",
+            "open": "Slack openen",
+            "waiting": "Deze pagina werkt zichzelf bij zodra {name} is toegestaan. Als je Slack nieuwe apps door een beheerder laat goedkeuren, wacht hij daarop."
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} verwijderen?",
         "description": "Dit kan niet ongedaan worden gemaakt.",

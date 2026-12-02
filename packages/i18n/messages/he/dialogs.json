@@ -888,6 +888,42 @@
         "back": "חזרה",
         "backTo": "חזרה ל-{page}"
     },
+    "slackPro": {
+        "description": "העמיתים שלך ב-Slack שלך, כל אחד בשם שלו.",
+        "connectedTo": "מחובר ל-{team}.",
+        "tokenMissing": "כדי להוסיף, לשנות שם או להסיר עמיתים, יש להדביק טוקן Slack חדש. מי שכבר ב-Slack ממשיך לעבוד.",
+        "tokenRenew": "להדביק טוקן",
+        "allowed": "{name} נמצא ב-Slack.",
+        "notAllowed": "העמית לא נוסף ל-Slack.",
+        "token": {
+            "title": "לחבר את ה-Slack שלך",
+            "description": "פעם אחת לכל Slack, על ידי אדמין שלו.",
+            "renew": "העמיתים שלך נמצאים ב-{team}. טוקן חדש משאיר אותם שם.",
+            "stepOpen": "יש לפתוח את הגדרות האפליקציות של Slack, כשאתה מחובר ל-Slack שלך.",
+            "stepGenerate": "למטה, תחת Your App Configuration Tokens, יש ללחוץ על Generate Token ולבחור את ה-Slack שלך.",
+            "stepPaste": "יש להעתיק את ה-Refresh Token (או את שני הטוקנים) ולהדביק אותו למטה.",
+            "label": "טוקן Slack",
+            "helper": "נשמר מוצפן. הוא רק יוצר, מעדכן ומסיר את האפליקציות של העמיתים שלך.",
+            "freePlan": "ב-Slack חינמי יש מקום ל-10 אפליקציות, כולל אלה של Slack עצמו: צריך לספור אחת לכל עמית.",
+            "save": "לחבר את Slack",
+            "saved": "Slack מחובר."
+        },
+        "pick": {
+            "title": "להוסיף עמית ל-Slack",
+            "description": "הוא מצטרף ל-Slack שלך כאפליקציה נפרדת.",
+            "empty": "כל העמיתים בסביבת העבודה הזו כבר ב-Slack.",
+            "creating": "יוצר…",
+            "freePlan": "כל אחד ב-Slack שלך יכול לתייג את העמית או לשלוח לו הודעה ישירה."
+        },
+        "allow": {
+            "header": "לאשר ב-Slack",
+            "description": "לחיצה אחת ב-Slack, והעמית בפנים.",
+            "title": "לאשר את {name} ב-Slack",
+            "hint": "Slack מבקש ממי שמוסיף אפליקציה לאשר אותה. יש ללחוץ על Allow בדף שנפתח.",
+            "open": "לפתוח את Slack",
+            "waiting": "הדף הזה ימשיך מעצמו ברגע ש-{name} יאושר. אם ה-Slack שלך דורש אישור אדמין לאפליקציות, הוא ימתין לאישור."
+        }
+    },
     "deleteWorkspace": {
         "title": "למחוק את {name}?",
         "description": "אי אפשר לבטל את הפעולה הזו.",

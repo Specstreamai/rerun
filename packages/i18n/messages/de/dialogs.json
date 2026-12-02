@@ -888,6 +888,42 @@
         "back": "Zurück",
         "backTo": "Zurück zu {page}"
     },
+    "slackPro": {
+        "description": "Deine Coworker in deinem Slack, jeder unter eigenem Namen.",
+        "connectedTo": "Verbunden mit {team}.",
+        "tokenMissing": "Füge ein neues Slack-Token ein, um Coworker hinzuzufügen, umzubenennen oder zu entfernen. Coworker, die schon in Slack sind, arbeiten weiter.",
+        "tokenRenew": "Token einfügen",
+        "allowed": "{name} ist in Slack.",
+        "notAllowed": "Der Coworker wurde nicht zu Slack hinzugefügt.",
+        "token": {
+            "title": "Dein Slack verbinden",
+            "description": "Einmal pro Slack, durch einen seiner Admins.",
+            "renew": "Deine Coworker sind in {team}. Ein neues Token hält sie dort.",
+            "stepOpen": "Öffne die App-Einstellungen von Slack, angemeldet in deinem Slack.",
+            "stepGenerate": "Klicke unten unter Your App Configuration Tokens auf Generate Token und wähle dein Slack.",
+            "stepPaste": "Kopiere das Refresh Token (oder beide Tokens) und füge es unten ein.",
+            "label": "Slack-Token",
+            "helper": "Verschlüsselt gespeichert. Es erstellt, aktualisiert und entfernt nur die Apps deiner Coworker.",
+            "freePlan": "Ein kostenloses Slack fasst 10 Apps, die von Slack selbst eingeschlossen: rechne mit einer pro Coworker.",
+            "save": "Slack verbinden",
+            "saved": "Slack ist verbunden."
+        },
+        "pick": {
+            "title": "Coworker zu Slack hinzufügen",
+            "description": "Er kommt als eigene App in dein Slack.",
+            "empty": "Alle Coworker in diesem Workspace sind schon in Slack.",
+            "creating": "Wird erstellt…",
+            "freePlan": "Alle in deinem Slack können den Coworker erwähnen oder ihm eine Direktnachricht schicken."
+        },
+        "allow": {
+            "header": "In Slack zulassen",
+            "description": "Ein Klick in Slack, dann ist der Coworker drin.",
+            "title": "{name} in Slack zulassen",
+            "hint": "Slack bittet jeden, der eine App hinzufügt, sie zuzulassen. Klicke auf der Seite, die sich öffnet, auf Allow.",
+            "open": "Slack öffnen",
+            "waiting": "Diese Seite geht von selbst weiter, sobald {name} zugelassen ist. Wenn dein Slack Apps von einem Admin freigeben lässt, wartet sie darauf."
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} löschen?",
         "description": "Das kann nicht rückgängig gemacht werden.",

@@ -888,6 +888,42 @@
         "back": "返回",
         "backTo": "返回 {page}"
     },
+    "slackPro": {
+        "description": "您的同事會加入您的 Slack，各自使用自己的名字。",
+        "connectedTo": "已連結到 {team}。",
+        "tokenMissing": "貼上新的 Slack 權杖，即可新增、重新命名或移除同事。已在 Slack 中的同事會繼續運作。",
+        "tokenRenew": "貼上權杖",
+        "allowed": "{name} 已加入 Slack。",
+        "notAllowed": "同事未加入 Slack。",
+        "token": {
+            "title": "連結您的 Slack",
+            "description": "每個 Slack 只需設定一次，由該 Slack 的管理員進行。",
+            "renew": "您的同事在 {team} 中。新的權杖能讓它們繼續留在那裡。",
+            "stepOpen": "登入您的 Slack 後，開啟 Slack 的應用程式設定。",
+            "stepGenerate": "在頁面底部的 Your App Configuration Tokens 下方，按一下 Generate Token 並選擇您的 Slack。",
+            "stepPaste": "複製 Refresh Token（或兩個權杖），並貼到下方。",
+            "label": "Slack 權杖",
+            "helper": "加密保存。只會用來建立、更新和移除您同事的應用程式。",
+            "freePlan": "免費版 Slack 最多可容納 10 個應用程式（包含 Slack 自己的）：每位同事算一個。",
+            "save": "連結 Slack",
+            "saved": "Slack 已連結。"
+        },
+        "pick": {
+            "title": "將同事加入 Slack",
+            "description": "它會以獨立的應用程式加入您的 Slack。",
+            "empty": "這個工作區的所有同事都已在 Slack 中。",
+            "creating": "建立中…",
+            "freePlan": "您 Slack 中的任何人都能提及這位同事，或傳私訊給它。"
+        },
+        "allow": {
+            "header": "在 Slack 中允許",
+            "description": "在 Slack 中按一下，同事就加入了。",
+            "title": "在 Slack 中允許 {name}",
+            "hint": "Slack 會請新增應用程式的人允許該應用程式。請在開啟的頁面上按一下 Allow。",
+            "open": "開啟 Slack",
+            "waiting": "{name} 獲准後，這個頁面會自動繼續。如果您的 Slack 需要管理員核准應用程式，會等待管理員處理。"
+        }
+    },
     "deleteWorkspace": {
         "title": "要刪除 {name} 嗎？",
         "description": "此動作無法復原。",

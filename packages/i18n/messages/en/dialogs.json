@@ -980,6 +980,42 @@
         "back": "Back",
         "backTo": "Back to {page}"
     },
+    "slackPro": {
+        "description": "Your coworkers in your Slack, each under its own name.",
+        "connectedTo": "Connected to {team}.",
+        "tokenMissing": "Paste a new Slack token to add, rename or remove coworkers. Those already in Slack keep working.",
+        "tokenRenew": "Paste a token",
+        "allowed": "{name} is in Slack.",
+        "notAllowed": "The coworker was not added to Slack.",
+        "token": {
+            "title": "Connect your Slack",
+            "description": "Once per Slack, by an admin of it.",
+            "renew": "Your coworkers are in {team}. A new token keeps them there.",
+            "stepOpen": "Open Slack's app settings, signed in to your Slack.",
+            "stepGenerate": "At the bottom, under Your App Configuration Tokens, click Generate Token and pick your Slack.",
+            "stepPaste": "Copy the Refresh Token (or both tokens) and paste it below.",
+            "label": "Slack token",
+            "helper": "Kept encrypted. It only creates, updates and removes your coworkers' apps.",
+            "freePlan": "A free Slack holds 10 apps, Slack's own included: count one per coworker.",
+            "save": "Connect Slack",
+            "saved": "Slack is connected."
+        },
+        "pick": {
+            "title": "Add a coworker to Slack",
+            "description": "It joins your Slack as an app of its own.",
+            "empty": "Every coworker of this workspace is already in Slack.",
+            "creating": "Creating…",
+            "freePlan": "Anyone in your Slack can mention the coworker or send it a DM."
+        },
+        "allow": {
+            "header": "Allow in Slack",
+            "description": "One click in Slack, then the coworker is in.",
+            "title": "Allow {name} in Slack",
+            "hint": "Slack asks whoever adds an app to allow it. Click Allow on the page that opens.",
+            "open": "Open Slack",
+            "waiting": "This page follows on its own once {name} is allowed. If your Slack asks an admin to approve apps, it waits for them."
+        }
+    },
     "deleteWorkspace": {
         "title": "Delete {name}?",
         "description": "This cannot be undone.",

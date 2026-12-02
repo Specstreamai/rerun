@@ -888,6 +888,42 @@
         "back": "Înapoi",
         "backTo": "Înapoi la {page}"
     },
+    "slackPro": {
+        "description": "Coworkerii dvs. în Slack-ul dvs., fiecare cu propriul nume.",
+        "connectedTo": "Conectat la {team}.",
+        "tokenMissing": "Lipiți un token Slack nou pentru a adăuga, redenumi sau elimina coworkeri. Cei deja în Slack continuă să funcționeze.",
+        "tokenRenew": "Lipiți un token",
+        "allowed": "{name} este în Slack.",
+        "notAllowed": "Coworkerul nu a fost adăugat în Slack.",
+        "token": {
+            "title": "Conectați Slack-ul dvs.",
+            "description": "O singură dată pentru fiecare Slack, de către un administrator al acestuia.",
+            "renew": "Coworkerii dvs. sunt în {team}. Un token nou îi păstrează acolo.",
+            "stepOpen": "Deschideți setările aplicațiilor Slack, după ce v-ați conectat la Slack-ul dvs.",
+            "stepGenerate": "În partea de jos, la Your App Configuration Tokens, apăsați Generate Token și alegeți Slack-ul dvs.",
+            "stepPaste": "Copiați Refresh Token-ul (sau ambele token-uri) și lipiți-l mai jos.",
+            "label": "Token Slack",
+            "helper": "Păstrat criptat. Doar creează, actualizează și elimină aplicațiile coworkerilor dvs.",
+            "freePlan": "Un Slack gratuit are loc pentru 10 aplicații, inclusiv cele ale Slack: socotiți câte una pentru fiecare coworker.",
+            "save": "Conectați Slack",
+            "saved": "Slack este conectat."
+        },
+        "pick": {
+            "title": "Adăugați un coworker în Slack",
+            "description": "Intră în Slack-ul dvs. ca aplicație proprie.",
+            "empty": "Toți coworkerii acestui spațiu de lucru sunt deja în Slack.",
+            "creating": "Se creează…",
+            "freePlan": "Oricine din Slack-ul dvs. poate menționa coworkerul sau îi poate trimite un DM."
+        },
+        "allow": {
+            "header": "Permiteți în Slack",
+            "description": "Un clic în Slack și coworkerul a intrat.",
+            "title": "Permiteți accesul pentru {name} în Slack",
+            "hint": "Slack îi cere celui care adaugă o aplicație să o permită. Apăsați Allow pe pagina care se deschide.",
+            "open": "Deschideți Slack",
+            "waiting": "Această pagină continuă singură după ce accesul pentru {name} este permis. Dacă Slack-ul dvs. cere aprobarea unui administrator pentru aplicații, o așteaptă."
+        }
+    },
     "deleteWorkspace": {
         "title": "Ștergeți {name}?",
         "description": "Acțiunea nu poate fi anulată.",
