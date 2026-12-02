@@ -7,7 +7,10 @@ export type BuddyEyes = 'pill' | 'round' | 'happy' | 'googly' | 'visor' | 'sleep
 export type BuddyMouth = 'none' | 'smile' | 'open' | 'cat' | 'flat'
 export type BuddyMood = 'idle' | 'working' | 'error' | 'waiting' | 'asleep'
 export type BuddyMaterial = 'classic' | 'fluffy' | 'plush' | 'felt' | 'knit' | 'clay' | 'rubber' | 'glass' | 'chrome'
-export type BuddyLook = { eyes?: BuddyEyes; mouth?: BuddyMouth; color?: string; material?: BuddyMaterial }
+// A sticker ready to print: an icon comes as the SVG document the hub drew it into, an emoji and a
+// picture as the coworker wears them.
+export type BuddySticker = { kind: 'icon'; svg: string } | { kind: 'emoji'; emoji: string } | { kind: 'image'; src: string }
+export type BuddyLook = { eyes?: BuddyEyes; mouth?: BuddyMouth; color?: string; material?: BuddyMaterial; sticker?: BuddySticker }
 
 export const BUDDY_EYES: BuddyEyes[] = ['pill', 'round', 'happy', 'googly', 'visor', 'sleepy', 'wink', 'pixel', 'star', 'heart', 'dot', 'brows', 'cyclops', 'shades', 'glasses', 'sparkle', 'line']
 export const BUDDY_MOODS: BuddyMood[] = ['idle', 'working', 'waiting', 'error', 'asleep']

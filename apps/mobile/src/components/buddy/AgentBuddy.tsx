@@ -9,7 +9,8 @@ import { useTheme } from '@/theme/theme'
 
 import { BUDDY_FACE_CENTER, BuddyFace, buddyBlinks, buddyEyeLine, type FacePart } from './BuddyFace'
 import { BUDDY_GEOMETRY, boxTop, leftWallPlane, roundedDiamond, wallsOutline, type BoxGeometry, type Point } from './geometry'
-import { buddyColor, buddyEyes, buddyMaterial, buddyMouth, hashUnit, MATERIAL_RADIUS, MATERIAL_SIDE, shade, type BuddyEyes, type BuddyLook, type BuddyMaterial, type BuddyMood, type ChromeTint } from './look'
+import { BuddySticker } from './BuddySticker'
+import { buddyColor, buddyEyes, buddyMaterial, buddyMouth, hashUnit, MATERIAL_RADIUS, MATERIAL_SIDE, shade, type BuddyEyes, type BuddyLook, type BuddyMaterial, type BuddyMood, type BuddySticker as Sticker, type ChromeTint } from './look'
 import { useBuddyLookOf } from './looks'
 import { ChromeGlints, ChromeTopDefs, ChromeWalls, ClayDents, Fibres, fibresOf, GlassFloor, GlassGlint, KnitDefs, KnitTop, KnitWalls } from './material'
 import { useBlinkScale, useStretch, useSweep, type BuddyMotion } from './motion'
@@ -31,6 +32,8 @@ const SMALL_GEOMETRY: BoxGeometry = { ...BUDDY_GEOMETRY, depth: 30 }
 const SMALL_FACE_SCALE = 1.6
 // Eyes whose thin strokes do not survive a few pixels are drawn as their closest solid shape.
 const SMALL_EYES: Partial<Record<BuddyEyes, BuddyEyes>> = { glasses: 'round', shades: 'visor', line: 'pill', dot: 'round' }
+// Smaller, its sticker would be a speck of two or three points.
+const STICKER_MIN_SIZE = 18
 const MARGIN = 2
 
 const STATE_COLOR: Record<'working' | 'error' | 'waiting', string> = { working: '#f59e0b', error: '#ef4444', waiting: '#06b6d4' }
@@ -94,6 +97,7 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
         material,
         chromeTint,
         fibres: fibresOf(material, size / side),
+        sticker: look.sticker && size >= STICKER_MIN_SIZE ? { sticker: look.sticker, mirrored: facing === 'right', bold: small } : undefined,
     }
     const faceScale = small ? SMALL_FACE_SCALE : 1
     const motion: BuddyMotion | null = animated && !reducedMotion && mood !== 'asleep' ? { kind: mood === 'working' ? 'bob' : mood === 'error' ? 'shudder' : null, offset: hashUnit(agentId, 7) * 4, blinkOffset: hashUnit(agentId, 9) * 4.6 } : null
@@ -174,7 +178,7 @@ function BuddyLids({ viewBox, unit, centre, drawn, eyeLine, blinkOffset, childre
 
 // A thick, soft block: the rounded diamond swept down. The fold between the two visible walls is a
 // gradient, the way light turns around a rounded edge. Only the top moves; the walls stretch under it.
-type Box = { uid: string; geometry: BoxGeometry; color: string; top: string; topLight: number; rim: number; material: BuddyMaterial; chromeTint: ChromeTint; fibres?: ImageSourcePropType }
+type Box = { uid: string; geometry: BoxGeometry; color: string; top: string; topLight: number; rim: number; material: BuddyMaterial; chromeTint: ChromeTint; fibres?: ImageSourcePropType; sticker?: { sticker: Sticker; mirrored: boolean; bold: boolean } }
 
 function topDiamond(geometry: BoxGeometry) {
     return roundedDiamond(boxTop(geometry), geometry.halfW, geometry.halfH, geometry.radius)
@@ -227,7 +231,7 @@ function Walls({ uid, geometry, color, material, chromeTint, fibres }: Box) {
     )
 }
 
-function TopFace({ uid, geometry, color, top, topLight, rim, material, chromeTint, fibres }: Box) {
+function TopFace({ uid, geometry, color, top, topLight, rim, material, chromeTint, fibres, sticker }: Box) {
     const { d } = topDiamond(geometry)
     const glass = material === 'glass'
     const chrome = material === 'chrome'
@@ -257,6 +261,7 @@ function TopFace({ uid, geometry, color, top, topLight, rim, material, chromeTin
                 {chrome && <ChromeGlints uid={uid} geometry={geometry} />}
                 {glass && <GlassGlint geometry={geometry} />}
                 {fibres && <Fibres source={fibres} />}
+                {sticker && <BuddySticker geometry={geometry} {...sticker} />}
             </G>
         </>
     )
