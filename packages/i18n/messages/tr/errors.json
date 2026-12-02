@@ -128,6 +128,7 @@
     "slackNotAllowed": "Slack'te {name} için izin verilmedi.",
     "slackLinkExpired": "Bu Slack bağlantısının süresi doldu. Coworker'ı uygulamadan yeniden ekleyin.",
     "slackAllowedInOtherSlack": "{name} için izin, burada bağlı olandan farklı bir Slack'te verildi.",
+    "slackCoworkersOnly": "Slack'e yalnızca coworker'lar katılır. Uygulamada Chief of Staff ile konuşun.",
     "checkFields": "Alanları kontrol edip tekrar deneyin.",
     "adminOnlyPaidApps": "Ücretli uygulamaları yalnızca bir yönetici yönetebilir",
     "loadAppsFailed": "Uygulamalarınız yüklenemedi",

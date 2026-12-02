@@ -78,7 +78,7 @@ function workspace(rows: Record<string, Row[]>) {
 
 beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(assertAgentInWorkspace).mockImplementation(async agentId => ({ id: agentId, engine_agent_id: 'eng-1' }) as never)
+    vi.mocked(assertAgentInWorkspace).mockImplementation(async agentId => ({ id: agentId, kind: 'coworker', engine_agent_id: 'eng-1' }) as never)
     vi.mocked(readSlotState).mockResolvedValue({ subscription: null, lifetime: false } as never)
     vi.mocked(allowanceOf).mockReturnValue('free_slot')
     vi.mocked(freshConfigToken).mockResolvedValue('xoxe.xoxp-config')
@@ -146,6 +146,13 @@ describe('addCoworkerToSlack', () => {
         await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ code: 'slackAppRefused' })
         expect(tables.app_connections[0].status).toBe('deleted')
         expect(tables.app_connection_agents).toEqual([])
+    })
+
+    it('keeps the Chief of Staff out of Slack', async () => {
+        workspace({})
+        vi.mocked(assertAgentInWorkspace).mockResolvedValueOnce({ id: 'foreman-row', kind: 'foreman' } as never)
+        await expect(addCoworkerToSlack('foreman-row')).rejects.toMatchObject({ code: 'slackCoworkersOnly' })
+        expect(createApp).not.toHaveBeenCalled()
     })
 
     it('refuses a coworker already in Slack', async () => {

@@ -128,6 +128,7 @@
     "slackNotAllowed": "Slack에서 {name} 님을 허용하지 않았어요.",
     "slackLinkExpired": "이 Slack 링크가 만료됐어요. 앱에서 동료를 다시 추가하세요.",
     "slackAllowedInOtherSlack": "{name} 님은 여기 연결된 Slack이 아닌 다른 Slack에서 허용됐어요.",
+    "slackCoworkersOnly": "Slack에는 동료만 들어갈 수 있어요. Chief of Staff와는 앱에서 대화하세요.",
     "checkFields": "입력란을 확인하고 다시 시도하세요.",
     "adminOnlyPaidApps": "관리자만 유료 앱을 관리할 수 있어요",
     "loadAppsFailed": "앱을 불러오지 못했어요",

@@ -128,6 +128,7 @@
     "slackNotAllowed": "{name} לא קיבל אישור ב-Slack.",
     "slackLinkExpired": "התוקף של קישור ה-Slack הזה פג. יש להוסיף את העמית שוב מהאפליקציה.",
     "slackAllowedInOtherSlack": "{name} אושר ב-Slack אחר מזה שמחובר כאן.",
+    "slackCoworkersOnly": "רק עמיתים מצטרפים ל-Slack. אפשר לדבר עם ה-Chief of Staff באפליקציה.",
     "checkFields": "יש לבדוק את השדות ולנסות שוב.",
     "adminOnlyPaidApps": "רק מנהל יכול לנהל אפליקציות בתשלום",
     "loadAppsFailed": "לא ניתן היה לטעון את האפליקציות שלך",

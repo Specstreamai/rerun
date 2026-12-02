@@ -209,6 +209,7 @@
     "slackNotAllowed": "{name} was not allowed in Slack.",
     "slackLinkExpired": "This Slack link has expired. Add the coworker again from the app.",
     "slackAllowedInOtherSlack": "{name} was allowed in another Slack than the one connected here.",
+    "slackCoworkersOnly": "Only coworkers join Slack. Talk to the Chief of Staff in the app.",
     "checkFields": "Check the fields and try again.",
     "adminOnlyPaidApps": "Only an admin can manage paid apps",
     "loadAppsFailed": "Could not load your apps",

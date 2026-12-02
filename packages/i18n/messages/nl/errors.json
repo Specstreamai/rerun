@@ -128,6 +128,7 @@
     "slackNotAllowed": "{name} is niet toegestaan in Slack.",
     "slackLinkExpired": "Deze Slack-link is verlopen. Voeg de coworker opnieuw toe vanuit de app.",
     "slackAllowedInOtherSlack": "{name} is toegestaan in een andere Slack dan de Slack die hier gekoppeld is.",
+    "slackCoworkersOnly": "Alleen coworkers komen in Slack. Praat met de Chief of Staff in de app.",
     "checkFields": "Controleer de velden en probeer het opnieuw.",
     "adminOnlyPaidApps": "Alleen een admin kan betaalde apps beheren",
     "loadAppsFailed": "Kan je apps niet laden",

@@ -128,6 +128,7 @@
     "slackNotAllowed": "لم يُسمح لـ {name} بالدخول إلى Slack.",
     "slackLinkExpired": "انتهت صلاحية رابط Slack هذا. أضف الزميل مجددًا من التطبيق.",
     "slackAllowedInOtherSlack": "سُمح لـ {name} في Slack آخر غير المتصل هنا.",
+    "slackCoworkersOnly": "ينضم الزملاء فقط إلى Slack. تحدث إلى Chief of Staff في التطبيق.",
     "checkFields": "تحقق من الحقول وأعد المحاولة.",
     "adminOnlyPaidApps": "لا يمكن إدارة التطبيقات المدفوعة إلا للمسؤول",
     "loadAppsFailed": "تعذّر تحميل تطبيقاتك",

@@ -128,6 +128,7 @@
     "slackNotAllowed": "{name} 未獲准加入 Slack。",
     "slackLinkExpired": "這個 Slack 連結已過期。請在應用程式中重新新增同事。",
     "slackAllowedInOtherSlack": "{name} 獲准加入的是另一個 Slack，而不是這裡連結的 Slack。",
+    "slackCoworkersOnly": "只有同事可以加入 Slack。請在應用程式中與 Chief of Staff 交談。",
     "checkFields": "請檢查欄位後再試一次。",
     "adminOnlyPaidApps": "只有管理員可以管理付費 App",
     "loadAppsFailed": "無法載入您的 App",

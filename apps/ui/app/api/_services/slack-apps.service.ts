@@ -1,4 +1,5 @@
 import 'server-only'
+import { agentKindPolicy } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { assertAgentInWorkspace } from '@/app/api/_auth/access'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
@@ -133,6 +134,8 @@ export type AddToSlackOutcome = { connectionId: string; authorizeUrl: string }
  */
 export async function addCoworkerToSlack(agentId: string): Promise<AddToSlackOutcome> {
     const owned = await assertAgentInWorkspace(agentId, 'manage')
+    // A conversation from Slack is shared by everyone in the thread, which one held per member is not.
+    if (agentKindPolicy(owned.kind).conversations === 'per-member') throw new AppActionError('refused', 'slackCoworkersOnly')
     const { workspace, userId, supabase } = await requireWorkspaceContext()
     const coworker = await coworkerOf(supabase, owned.id)
 

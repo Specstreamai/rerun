@@ -128,6 +128,7 @@
     "slackNotAllowed": "L’app de {name} n’a pas été autorisée dans Slack.",
     "slackLinkExpired": "Ce lien Slack a expiré. Ajoutez de nouveau le coworker depuis l’app.",
     "slackAllowedInOtherSlack": "L’app de {name} a été autorisée dans un autre Slack que celui connecté ici.",
+    "slackCoworkersOnly": "Seuls les coworkers rejoignent Slack. Parlez au Chief of Staff dans l’app.",
     "checkFields": "Vérifiez les champs et réessayez.",
     "adminOnlyPaidApps": "Seul un admin peut gérer les apps payantes",
     "loadAppsFailed": "Impossible de charger vos apps",

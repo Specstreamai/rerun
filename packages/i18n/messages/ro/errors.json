@@ -128,6 +128,7 @@
     "slackNotAllowed": "Accesul în Slack nu a fost permis pentru {name}.",
     "slackLinkExpired": "Acest link Slack a expirat. Adăugați din nou coworkerul din aplicație.",
     "slackAllowedInOtherSlack": "Accesul pentru {name} a fost permis în alt Slack decât cel conectat aici.",
+    "slackCoworkersOnly": "Doar coworkerii intră în Slack. Vorbiți cu Chief of Staff în aplicație.",
     "checkFields": "Verificați câmpurile și încercați din nou.",
     "adminOnlyPaidApps": "Doar un administrator poate gestiona aplicațiile plătite",
     "loadAppsFailed": "Aplicațiile nu au putut fi încărcate",

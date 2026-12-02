@@ -128,6 +128,7 @@
     "slackNotAllowed": "У Slack не надано дозволу для {name}.",
     "slackLinkExpired": "Термін дії цього посилання Slack минув. Додайте колегу знову із застосунку.",
     "slackAllowedInOtherSlack": "Дозвіл для {name} надано в іншому Slack, а не в тому, що підключено тут.",
+    "slackCoworkersOnly": "До Slack приєднуються лише колеги. Говоріть із Chief of Staff у застосунку.",
     "checkFields": "Перевірте поля й спробуйте ще раз.",
     "adminOnlyPaidApps": "Лише адміністратор може керувати платними застосунками",
     "loadAppsFailed": "Не вдалося завантажити застосунки",
