@@ -62,7 +62,13 @@
             "followed": "Você segue as tarefas agendadas de {agentName}",
             "allActivity": "Você recebe toda a atividade de {agentName}",
             "everything": "Você recebe todas as execuções do workspace",
-            "workspace": "Isto é sobre o seu workspace"
+            "workspace": "Isto é sobre o seu workspace",
+            "mentioned": "Mencionaram você"
+        },
+        "mention": {
+            "title": "{name} mencionou você",
+            "body": "Em {agent} · {message}",
+            "reason": "{reason} · {box}"
         }
     },
     "settings": {
@@ -80,7 +86,7 @@
             },
             "needed": {
                 "label": "Só quando precisarem de mim",
-                "detail": "Perguntas, aprovações e erros nas minhas execuções. Uma execução concluída fica em silêncio."
+                "detail": "Perguntas, aprovações e erros nas minhas execuções, e menções. Uma execução concluída fica em silêncio."
             },
             "nothing": {
                 "label": "Nada",

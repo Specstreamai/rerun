@@ -70,7 +70,8 @@
         "followed": "{agentName}의 예약 작업을 팔로우하고 있어요.",
         "allActivity": "{agentName}의 모든 활동을 받고 있어요.",
         "everything": "워크스페이스의 모든 실행을 받고 있어요.",
-        "workspace": "내 워크스페이스에 관한 알림이에요."
+        "workspace": "내 워크스페이스에 관한 알림이에요.",
+        "mentioned": "팀원이 대화에서 나를 멘션했어요."
     },
     "signInCode": {
         "preview": "{brand} 코드: {code}",

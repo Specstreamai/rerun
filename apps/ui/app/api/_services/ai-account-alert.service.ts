@@ -19,6 +19,7 @@ import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-he
 import { adminsToAlert, resolveAlert, sendAlert } from './admin-alert.service'
 import { sendAccountSignedOutEmail } from './email.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
+import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 
 type Client = SupabaseClient<Database>
 
@@ -153,7 +154,7 @@ export async function releaseSignedOutSessions(workspaceId: number, provider: st
 
         const lastWord = new Map<string, { kind: string; metadata: unknown }>()
         for (const batch of inBatches(stopped)) {
-            const { data: notifications, error } = await selectAll(supabase, 'notifications', ['agent_id', 'engine_session_id', 'kind', 'metadata'] as const, { agent_id: [...new Set(batch.map(session => session.agent_id))], engine_session_id: batch.map(session => session.engine_session_id), kind: { neq: 'done' } }, { column: 'created_at', ascending: false })
+            const { data: notifications, error } = await selectAll(supabase, 'notifications', ['agent_id', 'engine_session_id', 'kind', 'metadata'] as const, { agent_id: [...new Set(batch.map(session => session.agent_id))], engine_session_id: batch.map(session => session.engine_session_id), kind: { neq: 'done' }, event: { neq: MEMBER_MENTIONED_EVENT } }, { column: 'created_at', ascending: false })
             if (error) return failedTo('read the notifications', error)
             for (const notification of notifications ?? []) {
                 const key = `${notification.agent_id}:${notification.engine_session_id}`

@@ -91,6 +91,9 @@ const notifications: Row<'notifications'>[] = [
     { id: 'n-chief-ada', agent_id: CHIEF, engine_session_id: 'eng-chief-ada', kind: 'question', message: 'Should I pause it until Monday?', metadata: { toolName: 'ask_user' }, recipients: { 'user-ada': 'mine' }, created_at: '2026-11-19T08:50:00.000Z' },
     { id: 'n-chief-grace', agent_id: CHIEF, engine_session_id: 'eng-chief-grace', kind: 'question', message: 'Which payroll month?', metadata: { toolName: 'ask_user' }, recipients: { 'user-grace': 'mine' }, created_at: '2026-11-19T08:55:00.000Z' },
     { id: 'n-skill', agent_id: AGENT, engine_session_id: 'eng-bakeries', kind: 'approval', message: 'Remember how to qualify a bakery?', metadata: { toolName: 'skill_propose' }, recipients: { 'user-ada': 'mine' }, created_at: '2026-11-19T08:41:00.000Z' },
+    // Grace mentioned Ada in the pricing conversation, and Ada mentioned Grace: only the first is Ada's.
+    { id: 'n-mention-ada', workspace_id: 7, agent_id: AGENT, engine_session_id: 'eng-pricing', event: 'member.mentioned', kind: 'info', message: '@ada can you check the price list?', metadata: { authorId: 'user-grace', authorName: 'Grace Hopper', agentName: 'Scout', boxName: 'Sales', conversationId: PRICING, messageId: 'engine-msg-m1' }, recipients: { 'user-ada': 'mentioned' }, read_at: null, created_at: '2026-11-19T08:45:00.000Z' },
+    { id: 'n-mention-grace', workspace_id: 7, agent_id: AGENT, engine_session_id: 'eng-pricing', event: 'member.mentioned', kind: 'info', message: '@grace look', metadata: { authorId: 'user-ada', authorName: 'Ada Lovelace', agentName: 'Scout', boxName: 'Sales', conversationId: PRICING, messageId: null }, recipients: { 'user-grace': 'mentioned' }, read_at: null, created_at: '2026-11-19T08:46:00.000Z' },
 ]
 
 const unseenRuns: Database['public']['Functions']['unseen_runs']['Returns'] = [
@@ -586,6 +589,14 @@ describe('a conversation in the mobile app', () => {
                 ],
                 running: 1,
             })
+        })
+
+        it('lists the mentions waiting for the caller, never one meant for someone else', async () => {
+            Object.assign(state.db!.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: id === 'user-grace' ? { id, email: 'grace@atelier-nord.fr', user_metadata: { full_name: 'Grace Hopper', avatar_url: 'https://cdn.rerun.build/avatars/grace.png' } } : null } }) } } })
+            const { GET } = await import('@/app/api/v1/inbox/mentions/route')
+            expect(await expectContract(mobileApi.listInboxMentions, await callRoute(GET, mobileApi.listInboxMentions))).toEqual([
+                { id: 'n-mention-ada', conversationId: PRICING, agentId: AGENT, agentName: 'Scout', authorName: 'Grace Hopper', authorAvatarUrl: 'https://cdn.rerun.build/avatars/grace.png', boxName: 'Sales', message: '@ada can you check the price list?', messageId: 'engine-msg-m1', createdAt: '2026-11-19T08:45:00.000Z' },
+            ])
         })
 
         it('marks the rows read', async () => {

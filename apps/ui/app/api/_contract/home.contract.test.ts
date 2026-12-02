@@ -81,6 +81,14 @@ describe('the Home of the mobile app', () => {
         ])
     })
 
+    it('lists the teammates a conversation can mention, the one the Box is closed to greyed out', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/mention-members/route')
+        expect(await expectContract(mobileApi.listMentionMembers, await callRoute(GET, mobileApi.listMentionMembers, { params: { id: 'agent-scout' } }))).toEqual([
+            { id: 'user-ada', name: 'Ada Lovelace', avatarUrl: 'https://cdn.rerun.build/avatars/ada.png', handle: 'ada', canSee: true },
+            { id: 'user-grace', name: 'Grace Hopper', avatarUrl: null, handle: 'grace', canSee: false },
+        ])
+    })
+
     it('reads the account and its workspace', async () => {
         const { GET } = await import('@/app/api/v1/me/route')
         const me = (await expectContract(mobileApi.getMe, await callRoute(GET, mobileApi.getMe))) as { user: { supportChatToken?: string | null }; workspace: { subscribed: boolean } }

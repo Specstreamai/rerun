@@ -85,7 +85,13 @@
             "followed": "You follow {agentName}'s scheduled tasks",
             "allActivity": "You get all activity from {agentName}",
             "everything": "You get every run in the workspace",
-            "workspace": "This is about your workspace"
+            "workspace": "This is about your workspace",
+            "mentioned": "You were mentioned"
+        },
+        "mention": {
+            "title": "{name} mentioned you",
+            "body": "In {agent} · {message}",
+            "reason": "{reason} · {box}"
         }
     },
     "settings": {
@@ -103,7 +109,7 @@
             },
             "needed": {
                 "label": "Only when I am needed",
-                "detail": "Questions, approvals and errors in my runs. A finished run stays quiet."
+                "detail": "Questions, approvals and errors in my runs, and mentions. A finished run stays quiet."
             },
             "nothing": {
                 "label": "Nothing",

@@ -62,7 +62,13 @@
             "followed": "Urmăriți sarcinile programate ale lui {agentName}",
             "allActivity": "Primiți toată activitatea de la {agentName}",
             "everything": "Primiți fiecare rulare din spațiul de lucru",
-            "workspace": "Privește spațiul dumneavoastră de lucru"
+            "workspace": "Privește spațiul dumneavoastră de lucru",
+            "mentioned": "Ați fost menționat"
+        },
+        "mention": {
+            "title": "{name} v-a menționat",
+            "body": "În {agent} · {message}",
+            "reason": "{reason} · {box}"
         }
     },
     "settings": {

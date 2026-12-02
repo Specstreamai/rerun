@@ -172,6 +172,15 @@ export async function POST(request: Request) {
         log: `agent=${agentId}`,
         preview: install ? null : text,
         sessionGone: sessionNotFound,
+        // Started now and not awaited: the response is the coworker's stream, which `after` would wait
+        // out, and the teammate has to hear of it while the coworker is still answering. Loaded here, so
+        // a message that mentions nobody never loads the members and push modules a mention needs.
+        recorded: async conversationId => {
+            if (install || !text.includes('@')) return
+            void import('@/app/api/_services/mention.service')
+                .then(({ notifyMentions }) => notifyMentions({ agentId, conversationId, target, senderId: actor.userId, author, text }))
+                .catch(err => console.error('[mention] failed to notify', err))
+        },
         // The agent's install already runs in another conversation: the chat opens that one rather
         // than a second install. Its row is mirrored here in case the run that opened it never got
         // that far.

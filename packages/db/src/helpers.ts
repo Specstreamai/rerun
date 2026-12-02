@@ -27,6 +27,8 @@ export type FilterValue<T> =
     | { ilike: string }
     | { notNull: true }
     | { isNull: true }
+    // A jsonb (or array) column holding at least this value: PostgREST `cs`.
+    | { contains: NonNullable<T> }
 
 // Columns listed inside `or` are combined with OR (the rest of the filters stay ANDed), e.g.
 // `{ enabled: true, or: { name: { ilike }, slug: { ilike } } }` → enabled AND (name OR slug).
@@ -80,6 +82,7 @@ function orCondition(column: string, value: unknown): string {
         if ('ilike' in value) return `${column}.ilike.${quoteOrValue(value.ilike)}`
         if ('notNull' in value) return `${column}.not.is.null`
         if ('isNull' in value) return `${column}.is.null`
+        if ('contains' in value) return `${column}.cs.${quoteOrValue(JSON.stringify(value.contains))}`
     }
     return `${column}.eq.${quoteOrValue(value)}`
 }
@@ -121,6 +124,8 @@ function applyFilters<T extends TableName>(query: any, filters: Filters<T>) {
                 query = query.not(key, 'is', null)
             } else if ('isNull' in value) {
                 query = query.is(key, null)
+            } else if ('contains' in value) {
+                query = query.contains(key, value.contains)
             }
         } else {
             // Simple equality
@@ -165,6 +170,8 @@ function applyJoinFilters<J extends Record<string, JoinConfig<any, any>>>(joinSe
                     filterParts.push(`${key}.like.${value.like}`)
                 } else if ('ilike' in value) {
                     filterParts.push(`${key}.ilike.${value.ilike}`)
+                } else if ('contains' in value) {
+                    filterParts.push(`${key}.cs.${JSON.stringify(value.contains)}`)
                 }
             } else {
                 filterParts.push(`${key}.eq.${value}`)
@@ -336,6 +343,8 @@ export async function selectManyWithJoins<T extends TableName, K extends keyof T
                         query = query.lte(filterKey, value.lte as any)
                     } else if ('like' in value) {
                         query = query.like(filterKey, value.like as string)
+                    } else if ('contains' in value) {
+                        query = query.contains(filterKey, value.contains as any)
                     } else if ('ilike' in value) {
                         query = query.ilike(filterKey, value.ilike as string)
                     }

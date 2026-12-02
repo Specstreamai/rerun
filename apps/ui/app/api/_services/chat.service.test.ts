@@ -348,7 +348,7 @@ describe('clearSkillProposalAttention', () => {
 
         await clearSkillProposalAttention('s1', 'a1', 'es1')
 
-        expect(mocks.selectMany.mock.calls[0][3]).toEqual({ agent_id: 'a1', engine_session_id: 'es1', kind: { neq: 'done' } })
+        expect(mocks.selectMany.mock.calls[0][3]).toEqual({ agent_id: 'a1', engine_session_id: 'es1', kind: { neq: 'done' }, event: { neq: 'member.mentioned' } })
         expect(mocks.sessionUpdate).toHaveBeenCalledWith('sessions', { status: 'idle' }, { id: 's1', status: 'awaiting_approval' })
     })
 

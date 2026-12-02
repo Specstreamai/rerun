@@ -9,9 +9,13 @@ export const FORMER_MEMBER: AuthorProfile = { id: 'gone', name: 'Former member' 
 // own ids never leave the hub, so no transcript, coworker or client can tell one person from another.
 export const ORGANIZATION_AUTHOR_ID = 'organization'
 
+export function firstNameOf(name: string): string {
+    return name.trim().split(/\s+/)[0]
+}
+
 /** How a bubble names its author: a person by their first name, a brand by the whole of it. */
 export function authorShortName(author: AuthorProfile): string {
-    return author.id === FORMER_MEMBER.id || author.id === ORGANIZATION_AUTHOR_ID ? author.name : author.name.split(' ')[0]
+    return author.id === FORMER_MEMBER.id || author.id === ORGANIZATION_AUTHOR_ID ? author.name : firstNameOf(author.name)
 }
 
 type PartLike = { type: string; text?: string }

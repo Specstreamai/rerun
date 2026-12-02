@@ -182,3 +182,23 @@ describe('wantsPush', () => {
         expect(wantsPush(prefs({ scope: 'nothing' }), 'workspace', 'error', null)).toBe(true)
     })
 })
+
+describe('a mention', () => {
+    const prefs = (patch: Partial<NotificationPrefs>): NotificationPrefs => ({ ...DEFAULT_NOTIFICATION_PREFS, ...patch })
+
+    it('rings through « Only what needs me » and a muted coworker, never through « Nothing »', () => {
+        expect(wantsPush(prefs({ scope: 'needed' }), 'mentioned', 'info', 'a1')).toBe(true)
+        expect(wantsPush(prefs({ coworkers: { a1: { mode: 'muted' } } }), 'mentioned', 'info', 'a1')).toBe(true)
+        expect(wantsPush(prefs({ scope: 'nothing' }), 'mentioned', 'info', 'a1')).toBe(false)
+    })
+
+    it('plays the sound in an open tab, and sends no email', () => {
+        expect(deliveryFor(prefs({}), 'mentioned', 'info', 'a1')).toBe('sound')
+        expect(deliveryFor(prefs({ sound: false }), 'mentioned', 'info', 'a1')).toBe('toast')
+        expect(wantsIncidentEmail(prefs({}), 'mentioned', 'info', 'a1')).toBe(false)
+    })
+
+    it('is read back from the row it is stored on', () => {
+        expect(recipientReason({ you: 'mentioned' }, 'you')).toBe('mentioned')
+    })
+})

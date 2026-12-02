@@ -2,7 +2,7 @@ import type { EmailTranslator } from '@rerun/emails/i18n'
 import type { NotificationReason } from './routing'
 
 // The `notifications.inbox.reasons` catalog.
-export type ReasonCopy = (key: 'mine' | 'participant' | 'followed' | 'allActivity' | 'everything' | 'workspace', values?: { agentName: string }) => string
+export type ReasonCopy = (key: 'mine' | 'participant' | 'followed' | 'allActivity' | 'everything' | 'workspace' | 'mentioned', values?: { agentName: string }) => string
 
 // The line under an inbox row: why this reached you.
 export function reasonSentence(reason: NotificationReason, agentName: string, t: ReasonCopy): string {
@@ -19,6 +19,8 @@ export function reasonSentence(reason: NotificationReason, agentName: string, t:
             return t('everything')
         case 'workspace':
             return t('workspace')
+        case 'mentioned':
+            return t('mentioned')
     }
 }
 
@@ -38,5 +40,7 @@ export function emailReasonSentence(reason: NotificationReason, agentName: strin
             return t('reasons.everything')
         case 'workspace':
             return t('reasons.workspace')
+        case 'mentioned':
+            return t('reasons.mentioned')
     }
 }

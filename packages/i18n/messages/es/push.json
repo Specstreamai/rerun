@@ -9,5 +9,9 @@
     },
     "subtitle": "{source} · {state}",
     "androidTitle": "{agent} · {subtitle}",
-    "fallbackAgent": "tu coworker"
+    "fallbackAgent": "tu coworker",
+    "mention": {
+        "title": "{name} te mencionó",
+        "body": "En {agent}: {message}"
+    }
 }

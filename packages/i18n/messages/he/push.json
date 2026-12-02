@@ -9,5 +9,9 @@
     },
     "subtitle": "{source} · {state}",
     "androidTitle": "{agent} · {subtitle}",
-    "fallbackAgent": "העמית שלך"
+    "fallbackAgent": "העמית שלך",
+    "mention": {
+        "title": "אזכור מאת {name}",
+        "body": "בשיחה עם {agent}: {message}"
+    }
 }

@@ -93,7 +93,8 @@
         "followed": "You follow {agentName}'s scheduled tasks.",
         "allActivity": "You get all activity from {agentName}.",
         "everything": "You get every run in the workspace.",
-        "workspace": "This is about your workspace."
+        "workspace": "This is about your workspace.",
+        "mentioned": "A teammate mentioned you in a conversation."
     },
     "signInCode": {
         "preview": "Your {brand} code is {code}",

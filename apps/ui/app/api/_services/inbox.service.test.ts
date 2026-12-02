@@ -1,6 +1,7 @@
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { visibleSpaceIds } from '@/app/api/_auth/access'
 import { markSessionsHandled } from '@/app/api/_services/conversation.service'
+import { markMentionsRead } from '@/app/api/_services/mention.service'
 import { createClient } from '@/supabase/server'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
@@ -12,6 +13,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectCount
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
 vi.mock('@/app/api/_services/conversation.service', () => ({ markSessionsHandled: vi.fn() }))
+vi.mock('@/app/api/_services/mention.service', () => ({ markMentionsRead: vi.fn() }))
 vi.mock('@/app/api/_auth/access', async importOriginal => {
     const actual = await importOriginal<typeof import('@/app/api/_auth/access')>()
     return { ...actual, visibleSpaceIds: vi.fn(actual.visibleSpaceIds) }
@@ -113,5 +115,23 @@ describe('markInboxRead', () => {
 
         expect(markSessionsHandled).toHaveBeenCalledWith(ctx, 'all')
         expect(db.writes('session_reads')[0].payload).toEqual([{ session_id: 's-chat', user_id: 'me' }])
+    })
+
+    it('reads a mention by its own id, and leaves the conversations alone when only mentions are marked', async () => {
+        const db = callerReturning([])
+
+        await markInboxRead(ctx, ['mention:n-1'])
+
+        expect(markMentionsRead).toHaveBeenCalledWith('me', 7, { ids: ['n-1'] })
+        expect(markSessionsHandled).not.toHaveBeenCalled()
+        expect(db.writes('session_reads')).toEqual([])
+    })
+
+    it('reads every mention on all', async () => {
+        callerReturning([])
+
+        await markInboxRead(ctx, 'all')
+
+        expect(markMentionsRead).toHaveBeenCalledWith('me', 7, { all: true })
     })
 })

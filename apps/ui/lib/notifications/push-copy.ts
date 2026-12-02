@@ -7,7 +7,7 @@ import type { StoredNotification } from '@/lib/notifications/inbound'
 export type PushCopy = { title: string; subtitle: string; androidTitle: string; body?: string; silent: boolean }
 
 // The `push` namespace, in the language of whoever receives it.
-export type PushTranslator = (key: `states.${NotificationKind}` | 'subtitle' | 'androidTitle', values?: Record<string, string>) => string
+export type PushTranslator = (key: `states.${NotificationKind}` | 'subtitle' | 'androidTitle' | 'mention.title' | 'mention.body', values?: Record<string, string>) => string
 
 const BODY_LIMIT = 180
 
@@ -59,4 +59,10 @@ export function pushCopyOf({ agentName, notification, t, tErrors }: { agentName:
         body: oneLine(bodyOf(notification, tErrors)),
         silent: notification.kind === 'done',
     }
+}
+
+// A teammate's mention reads as theirs, not the coworker's: who called, then where and what they wrote.
+export function mentionPushCopyOf({ authorName, agentName, message, t }: { authorName: string; agentName: string; message: string; t: PushTranslator }): PushCopy {
+    const title = t('mention.title', { name: authorName })
+    return { title, subtitle: agentName, androidTitle: title, body: oneLine(t('mention.body', { agent: agentName, message })), silent: false }
 }

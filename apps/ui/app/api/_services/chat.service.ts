@@ -13,6 +13,7 @@ import { isPlanLimited } from './capacity.service'
 import { participantIdOf, recordSessionParticipant, recordSessionRead, type MessageSender } from './notification-audience.service'
 import { recordSentMessage } from './session-preview.service'
 import { findWorkspaceEngine, NoEngineError, type WorkspaceEngine } from './workspace-engine.service'
+import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 
 export type AgentChatTarget = {
     engineAgentId: string
@@ -245,7 +246,7 @@ export async function clearSessionAlert(sessionId: string) {
 export async function clearSkillProposalAttention(sessionId: string, agentId: string, engineSessionId: string | null) {
     if (!engineSessionId) return
     const supabase = createServiceRoleClient()
-    const { data } = await selectMany(supabase, 'notifications', ['metadata'] as const, { agent_id: agentId, engine_session_id: engineSessionId, kind: { neq: 'done' } }, { column: 'created_at', ascending: false }, 1)
+    const { data } = await selectMany(supabase, 'notifications', ['metadata'] as const, { agent_id: agentId, engine_session_id: engineSessionId, kind: { neq: 'done' }, event: { neq: MEMBER_MENTIONED_EVENT } }, { column: 'created_at', ascending: false }, 1)
     const waitingOn = (data?.[0]?.metadata as { toolName?: unknown } | null | undefined)?.toolName
     if (waitingOn !== 'skill_propose') return
     await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).eq('status', 'awaiting_approval')

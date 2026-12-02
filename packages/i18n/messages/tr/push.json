@@ -9,5 +9,9 @@
     },
     "subtitle": "{source} · {state}",
     "androidTitle": "{agent} · {subtitle}",
-    "fallbackAgent": "coworker'ınız"
+    "fallbackAgent": "coworker'ınız",
+    "mention": {
+        "title": "{name} sizden bahsetti",
+        "body": "{agent} içinde: {message}"
+    }
 }

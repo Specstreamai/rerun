@@ -2,7 +2,9 @@
     "_context": {
         "states.connector": "A coworker needs an app (a connector) to be connected before it can go on.",
         "subtitle": "Second line of a push notification on a phone lock screen: the routine's name, then what happened to it.",
-        "androidTitle": "Title of a push notification on Android, which has no second line: the coworker's name, then the subtitle (what happened, and the routine's name if any)."
+        "androidTitle": "Title of a push notification on Android, which has no second line: the coworker's name, then the subtitle (what happened, and the routine's name if any).",
+        "mention.title": "Title of a push notification: a teammate ({name}) mentioned the reader with @ in a conversation.",
+        "mention.body": "Body of that push: {agent} is the coworker whose conversation it is, {message} what the teammate wrote."
     },
     "states": {
         "done": "Done",
@@ -14,5 +16,9 @@
     },
     "subtitle": "{source} · {state}",
     "androidTitle": "{agent} · {subtitle}",
-    "fallbackAgent": "your coworker"
+    "fallbackAgent": "your coworker",
+    "mention": {
+        "title": "{name} mentioned you",
+        "body": "In {agent}: {message}"
+    }
 }

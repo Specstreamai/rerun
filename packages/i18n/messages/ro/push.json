@@ -9,5 +9,9 @@
     },
     "subtitle": "{source} · {state}",
     "androidTitle": "{agent} · {subtitle}",
-    "fallbackAgent": "coworkerul dumneavoastră"
+    "fallbackAgent": "coworkerul dumneavoastră",
+    "mention": {
+        "title": "{name} v-a menționat",
+        "body": "În {agent}: {message}"
+    }
 }

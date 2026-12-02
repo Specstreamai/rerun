@@ -62,7 +62,13 @@
             "followed": "{agentName}의 예약 작업을 팔로우하고 있어요",
             "allActivity": "{agentName}의 모든 활동을 받고 있어요",
             "everything": "워크스페이스의 모든 실행을 받고 있어요",
-            "workspace": "내 워크스페이스에 관한 알림이에요"
+            "workspace": "내 워크스페이스에 관한 알림이에요",
+            "mentioned": "나를 멘션한 메시지예요"
+        },
+        "mention": {
+            "title": "{name}님이 나를 멘션했어요",
+            "body": "{agent} 대화 · {message}",
+            "reason": "{reason} · {box}"
         }
     },
     "settings": {
@@ -80,7 +86,7 @@
             },
             "needed": {
                 "label": "내가 필요할 때만",
-                "detail": "내 실행의 질문, 승인, 오류. 완료된 실행은 알리지 않아요."
+                "detail": "내 실행의 질문, 승인, 오류, 그리고 나를 멘션한 메시지. 완료된 실행은 알리지 않아요."
             },
             "nothing": {
                 "label": "받지 않음",

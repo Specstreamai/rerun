@@ -70,7 +70,8 @@
         "followed": "Vous suivez les tâches planifiées de {agentName}.",
         "allActivity": "Vous recevez toute l'activité de {agentName}.",
         "everything": "Vous recevez toutes les exécutions du workspace.",
-        "workspace": "Ceci concerne votre workspace."
+        "workspace": "Ceci concerne votre workspace.",
+        "mentioned": "Un membre de l'équipe vous a mentionné dans une conversation."
     },
     "signInCode": {
         "preview": "Votre code {brand} est {code}",

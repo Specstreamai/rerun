@@ -62,7 +62,13 @@
             "followed": "Ви стежите за запланованими завданнями {agentName}",
             "allActivity": "Ви отримуєте всю активність колеги {agentName}",
             "everything": "Ви отримуєте кожен запуск у робочому просторі",
-            "workspace": "Це стосується вашого робочого простору"
+            "workspace": "Це стосується вашого робочого простору",
+            "mentioned": "Вас згадали"
+        },
+        "mention": {
+            "title": "{name} згадує вас",
+            "body": "У {agent} · {message}",
+            "reason": "{reason} · {box}"
         }
     },
     "settings": {

@@ -9,5 +9,9 @@
     },
     "subtitle": "{source} · {state}",
     "androidTitle": "{agent} · {subtitle}",
-    "fallbackAgent": "زميلك"
+    "fallbackAgent": "زميلك",
+    "mention": {
+        "title": "أشار إليك {name}",
+        "body": "في {agent}: {message}"
+    }
 }

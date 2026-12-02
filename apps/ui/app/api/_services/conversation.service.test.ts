@@ -735,7 +735,7 @@ describe('listAgentConversations', () => {
             ['s1', 'Send the email to Malt?'],
             ['s2', null],
         ])
-        expect(vi.mocked(selectMany).mock.calls.find(call => call[1] === 'notifications')?.[3]).toEqual({ agent_id: { in: ['a'] }, engine_session_id: { in: ['engine-s1'] }, kind: { neq: 'done' } })
+        expect(vi.mocked(selectMany).mock.calls.find(call => call[1] === 'notifications')?.[3]).toEqual({ agent_id: { in: ['a'] }, engine_session_id: { in: ['engine-s1'] }, kind: { neq: 'done' }, event: { neq: 'member.mentioned' } })
     })
 
     it('leaves unseen out rather than failing when the read state cannot be fetched', async () => {

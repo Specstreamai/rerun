@@ -62,7 +62,13 @@
             "followed": "Du folgst den geplanten Aufgaben von {agentName}",
             "allActivity": "Du bekommst alle Aktivitäten von {agentName}",
             "everything": "Du bekommst jede Ausführung im Workspace",
-            "workspace": "Es geht um deinen Workspace"
+            "workspace": "Es geht um deinen Workspace",
+            "mentioned": "Du wurdest erwähnt"
+        },
+        "mention": {
+            "title": "{name} hat dich erwähnt",
+            "body": "In {agent} · {message}",
+            "reason": "{reason} · {box}"
         }
     },
     "settings": {
@@ -80,7 +86,7 @@
             },
             "needed": {
                 "label": "Nur wenn ich gebraucht werde",
-                "detail": "Fragen, Freigaben und Fehler in meinen Ausführungen. Eine fertige Ausführung bleibt still."
+                "detail": "Fragen, Freigaben und Fehler in meinen Ausführungen, dazu Erwähnungen. Eine fertige Ausführung bleibt still."
             },
             "nothing": {
                 "label": "Nichts",

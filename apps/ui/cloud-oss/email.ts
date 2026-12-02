@@ -23,6 +23,7 @@ export type PushContext = {
     notification: StoredNotification
     recipients: NotificationRecipients
     members: RoutedMember[]
+    mention?: { authorName: string; messageId: string | null }
 }
 
 // The mobile app talks to Rerun Cloud only, so a self-hosted hub has no device to push to.

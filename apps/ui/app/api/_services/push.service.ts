@@ -5,7 +5,7 @@ import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerPortraitUrl } from '@/lib/og/coworker-portrait'
 import { warmImage } from '@/lib/og/warm'
-import { pushCopyOf } from '@/lib/notifications/push-copy'
+import { mentionPushCopyOf, pushCopyOf } from '@/lib/notifications/push-copy'
 import { pushButtonsOf } from '@/lib/notifications/push-buttons'
 import { pushAllowed, pushWindowStart } from '@/lib/notifications/push-limits'
 import { wantsPush, type NotificationRecipients, type RoutedMember } from '@/lib/notifications/routing'
@@ -39,6 +39,9 @@ export type PushContext = {
     notification: StoredNotification
     recipients: NotificationRecipients
     members: RoutedMember[]
+    // A teammate's `@` rather than the coworker's news: their name heads the push, and the tap
+    // scrolls to the message they wrote.
+    mention?: { authorName: string; messageId: string | null }
 }
 
 // Beside the email, and just as best-effort: the notification is already stored, and a push that
@@ -84,10 +87,19 @@ async function pushToUser(supabase: SupabaseClient<Database>, userId: string, no
     const { notification } = context
     const [locale, brand] = await Promise.all([recipientLocale(supabase, userId, context.workspaceId), workspaceBrand(context.workspaceId)])
     const [t, tErrors] = await Promise.all([translatorFor(locale, 'push', brand.name), translatorFor(locale, 'chatErrors', brand.name)])
-    const { title, subtitle, androidTitle, body, silent } = pushCopyOf({ agentName: context.agentName, notification, t, tErrors })
-    const buttons = pushButtonsOf(notification, context.conversationId)
-    const sender: PushSender | null = portrait ? { name: context.agentName, image: portrait, state: subtitle } : null
-    const data: PushData = { workspaceId: context.workspaceId, agentId: context.agentId, conversationId: context.conversationId, kind: notification.kind, ...(buttons?.toolCallId ? { toolCallId: buttons.toolCallId } : {}), ...(sender ? { sender } : {}) }
+    const { mention } = context
+    const { title, subtitle, androidTitle, body, silent } = mention ? mentionPushCopyOf({ authorName: mention.authorName, agentName: context.agentName, message: notification.message, t }) : pushCopyOf({ agentName: context.agentName, notification, t, tErrors })
+    const buttons = mention ? null : pushButtonsOf(notification, context.conversationId)
+    const sender: PushSender | null = portrait && !mention ? { name: context.agentName, image: portrait, state: subtitle } : null
+    const data: PushData = {
+        workspaceId: context.workspaceId,
+        agentId: context.agentId,
+        conversationId: context.conversationId,
+        kind: mention ? 'mention' : notification.kind,
+        ...(buttons?.toolCallId ? { toolCallId: buttons.toolCallId } : {}),
+        ...(mention?.messageId ? { messageId: mention.messageId } : {}),
+        ...(sender ? { sender } : {}),
+    }
     const category = buttons ? { categoryId: buttons.categoryId } : {}
     // iOS wakes the app a moment for each push, which reads the crew again for its widgets. A mutable
     // push goes through the app's notification service first, which puts the portrait on it.

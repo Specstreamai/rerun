@@ -70,7 +70,8 @@
         "followed": "{agentName} adlı coworker'ın zamanlanmış görevlerini takip ediyorsunuz.",
         "allActivity": "{agentName} adlı coworker'ın tüm etkinliklerini alıyorsunuz.",
         "everything": "Çalışma alanındaki her çalıştırmayı alıyorsunuz.",
-        "workspace": "Bu, çalışma alanınızla ilgili."
+        "workspace": "Bu, çalışma alanınızla ilgili.",
+        "mentioned": "Bir ekip arkadaşınız bir sohbette sizden bahsetti."
     },
     "signInCode": {
         "preview": "{brand} kodunuz: {code}",

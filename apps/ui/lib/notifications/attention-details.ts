@@ -1,5 +1,6 @@
 import type { Json } from '@/app/api/database.types'
 import { chatErrorTitle, classifyChatError, stripErrorPrefix, type ChatErrorCopy } from '@/lib/chat-error'
+import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 import { recipientReason, type NotificationReason } from '@/lib/notifications/routing'
 
 export type AttentionDetail = { engineSessionId: string | null; title: string; message: string | null; updatedAt: string | null; reason: NotificationReason | 'legacy' | null }
@@ -12,10 +13,11 @@ export const ATTENTION_NOTIFICATION_COLUMNS = ['agent_id', 'engine_session_id', 
 
 // A cron that called notify_user ends with a "Schedule … completed" a few seconds later: a finished run
 // never says what waits on the user, and taking it would bury the heads-up under the same line every time.
+// A teammate's mention is not the coworker's word either.
 export function attentionNotificationsFilter(sessions: AttentionSessionRow[]) {
     const engineSessionIds = sessions.flatMap(s => (s.engine_session_id ? [s.engine_session_id] : []))
     const agentIds = [...new Set(sessions.map(s => s.agent_id))]
-    return engineSessionIds.length ? { agent_id: { in: agentIds }, engine_session_id: { in: engineSessionIds }, kind: { neq: 'done' as const } } : null
+    return engineSessionIds.length ? { agent_id: { in: agentIds }, engine_session_id: { in: engineSessionIds }, kind: { neq: 'done' as const }, event: { neq: MEMBER_MENTIONED_EVENT } } : null
 }
 
 /**

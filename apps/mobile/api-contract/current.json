@@ -3587,6 +3587,71 @@
                 "x-mobile-api": "connectMcpServer"
             }
         },
+        "/api/v1/agents/{id}/mention-members": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "properties": {
+                                            "avatarUrl": {
+                                                "nullable": true,
+                                                "type": "string"
+                                            },
+                                            "canSee": {
+                                                "type": "boolean"
+                                            },
+                                            "handle": {
+                                                "type": "string"
+                                            },
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "name",
+                                            "avatarUrl",
+                                            "handle",
+                                            "canSee"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listMentionMembers"
+            }
+        },
         "/api/v1/agents/{id}/model": {
             "put": {
                 "parameters": [
@@ -10048,6 +10113,84 @@
                     }
                 },
                 "x-mobile-api": "getInbox"
+            }
+        },
+        "/api/v1/inbox/mentions": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "properties": {
+                                            "agentId": {
+                                                "type": "string"
+                                            },
+                                            "agentName": {
+                                                "type": "string"
+                                            },
+                                            "authorAvatarUrl": {
+                                                "nullable": true,
+                                                "type": "string"
+                                            },
+                                            "authorName": {
+                                                "type": "string"
+                                            },
+                                            "boxName": {
+                                                "nullable": true,
+                                                "type": "string"
+                                            },
+                                            "conversationId": {
+                                                "type": "string"
+                                            },
+                                            "createdAt": {
+                                                "type": "string"
+                                            },
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "message": {
+                                                "type": "string"
+                                            },
+                                            "messageId": {
+                                                "nullable": true,
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "conversationId",
+                                            "agentId",
+                                            "agentName",
+                                            "authorName",
+                                            "authorAvatarUrl",
+                                            "boxName",
+                                            "message",
+                                            "messageId",
+                                            "createdAt"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listInboxMentions"
             }
         },
         "/api/v1/inbox/read": {

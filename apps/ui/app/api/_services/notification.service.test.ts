@@ -17,7 +17,8 @@ vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: vi.fn(),
 vi.mock('@/lib/foreman/checkin-thread', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/foreman/checkin-thread')>()), openCheckinThread: mocks.openCheckinThread }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: vi.fn(), resolveWorkspaceOwner: vi.fn() }))
 
-const { membersReachingBox, recordNotification } = await import('./notification.service')
+const { recordNotification } = await import('./notification.service')
+const { membersReachingBox } = await import('@/app/api/_auth/box-reach')
 
 const members = [
     { user_id: 'admin', role: 'admin' as const, box_scope: 'assigned' },

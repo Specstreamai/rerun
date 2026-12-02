@@ -9,5 +9,9 @@
     },
     "subtitle": "{source} · {state}",
     "androidTitle": "{agent} · {subtitle}",
-    "fallbackAgent": "동료"
+    "fallbackAgent": "동료",
+    "mention": {
+        "title": "{name}님이 나를 멘션했어요",
+        "body": "{agent} 대화: {message}"
+    }
 }

@@ -36,6 +36,13 @@ describe('filters', () => {
         ])
     })
 
+    it('reads a jsonb column holding a value with contains', async () => {
+        const db = fakeSupabase()
+        await selectMany(db.client, 'notifications', ['id'] as const, { recipients: { contains: { 'user-1': 'mentioned' } } })
+
+        expect(filtersOf(db.chains[0])).toEqual([['contains', 'recipients', { 'user-1': 'mentioned' }]])
+    })
+
     it('keeps both ends of a range', async () => {
         const db = fakeSupabase()
         await selectMany(db.client, 'agents', ['id'] as const, { created_at: { gte: '2026-01-01', lte: '2026-02-01' } })

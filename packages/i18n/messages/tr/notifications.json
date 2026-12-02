@@ -62,7 +62,13 @@
             "followed": "{agentName} adlı coworker'ın zamanlanmış görevlerini takip ediyorsunuz",
             "allActivity": "{agentName} adlı coworker'ın tüm etkinliğini alıyorsunuz",
             "everything": "Çalışma alanındaki her çalıştırmayı alıyorsunuz",
-            "workspace": "Bu, çalışma alanınızla ilgili"
+            "workspace": "Bu, çalışma alanınızla ilgili",
+            "mentioned": "Sizden bahsedildi"
+        },
+        "mention": {
+            "title": "{name} sizden bahsetti",
+            "body": "{agent} içinde · {message}",
+            "reason": "{reason} · {box}"
         }
     },
     "settings": {
@@ -80,7 +86,7 @@
             },
             "needed": {
                 "label": "Yalnızca bana ihtiyaç olduğunda",
-                "detail": "Çalıştırmalarımdaki sorular, onaylar ve hatalar. Biten bir çalıştırma bildirim göndermez."
+                "detail": "Çalıştırmalarımdaki sorular, onaylar ve hatalar, ayrıca bahsedilmeler. Biten bir çalıştırma bildirim göndermez."
             },
             "nothing": {
                 "label": "Hiçbir şey",

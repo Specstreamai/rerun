@@ -60,6 +60,9 @@ export const pushDataSchema = z.object({
     conversationId: z.string().regex(ROUTE_ID_PATTERN).nullable(),
     kind: z.string(),
     toolCallId: z.string().max(256).optional(),
+    // The message a teammate mentioned the person in, which the conversation scrolls to. Absent from
+    // any other push, and from a mention whose message could not be found.
+    messageId: z.string().max(256).optional(),
     // The coworker the push comes from, as the phone draws it: its name, the picture put at the left
     // of the push and what happened in a few words. Absent from a push of no coworker, and from a hub
     // older than the portraits. One a build cannot read is dropped: it only decorates the push, and

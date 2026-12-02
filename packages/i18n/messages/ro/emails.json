@@ -70,7 +70,8 @@
         "followed": "Urmăriți sarcinile programate ale coworkerului {agentName}.",
         "allActivity": "Primiți toată activitatea coworkerului {agentName}.",
         "everything": "Primiți fiecare rulare din spațiul de lucru.",
-        "workspace": "Acest mesaj privește spațiul dumneavoastră de lucru."
+        "workspace": "Acest mesaj privește spațiul dumneavoastră de lucru.",
+        "mentioned": "Un coleg de echipă v-a menționat într-o conversație."
     },
     "signInCode": {
         "preview": "Codul dumneavoastră {brand} este {code}",

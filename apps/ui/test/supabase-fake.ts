@@ -90,6 +90,7 @@ export function keeps(row: Row, { method, args }: SupabaseCall): boolean {
     if (method === 'lte') return (cell as string | number) <= (value as string | number)
     if (method === 'like') return typeof cell === 'string' && likePattern(String(value), '').test(cell)
     if (method === 'ilike') return typeof cell === 'string' && likePattern(String(value), 'i').test(cell)
+    if (method === 'contains') return !!cell && typeof cell === 'object' && Object.entries(value as Row).every(([key, part]) => (cell as Row)[key] === part)
     return true
 }
 

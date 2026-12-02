@@ -70,7 +70,8 @@
         "followed": "您追蹤了 {agentName} 的排程任務。",
         "allActivity": "您會收到 {agentName} 的所有動態。",
         "everything": "您會收到工作區中的每一次執行。",
-        "workspace": "這與您的工作區有關。"
+        "workspace": "這與您的工作區有關。",
+        "mentioned": "一位團隊成員在對話中提及了您。"
     },
     "signInCode": {
         "preview": "您的 {brand} 驗證碼是 {code}",

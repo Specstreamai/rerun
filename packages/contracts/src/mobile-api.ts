@@ -43,6 +43,7 @@ import {
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint } from './hub-endpoint.js'
 import { deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
+import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
 import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notifications.js'
 import { onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
@@ -191,6 +192,8 @@ export const mobileApi = {
     listAgentRoutines: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/routines', response: routinesViewSchema }),
     setAgentRoutineEnabled: hubEndpoint({ method: 'PATCH', path: '/api/v1/agents/{id}/routines/{kind}/{slug}', body: updateRoutineSchema, response: 'none' }),
     listAgentSkills: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/skills', response: skillSummariesViewSchema }),
+    // The members a conversation of this coworker can mention, the ones its Box is closed to included.
+    listMentionMembers: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/mention-members', response: z.array(mentionMemberSchema) }),
     getAgentModels: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/models', response: agentModelsSchema }),
     setAgentModel: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/model', body: setAgentModelSchema, response: 'none' }),
     getAgentKeys: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/keys', response: agentKeysListSchema }),
@@ -240,6 +243,8 @@ export const mobileApi = {
     revertBrainPage: hubEndpoint({ method: 'POST', path: '/api/v1/brain/pages/{slug}/revert', body: brainRevertRequestSchema, response: 'none', errors: { 409: hubErrorSchema } }),
 
     getInbox: hubEndpoint({ method: 'GET', path: '/api/v1/inbox', response: inboxSchema }),
+    // The teammates' mentions waiting for the caller, which the inbox lists among what needs them.
+    listInboxMentions: hubEndpoint({ method: 'GET', path: '/api/v1/inbox/mentions', response: z.array(inboxMentionSchema) }),
     markInboxRead: hubEndpoint({ method: 'POST', path: '/api/v1/inbox/read', body: markHandledSchema, response: 'none' }),
 
     listComputers: hubEndpoint({ method: 'GET', path: '/api/v1/computers', response: computersListSchema }),
