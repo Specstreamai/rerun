@@ -1,5 +1,6 @@
 'use client'
 
+import { Segmented } from '@/components/ui/segmented'
 import { TOOL_GROUPS, TOOL_LEVELS, type ApiKeyAccess, type ToolAccess, type ToolLevel } from '@/lib/mcp/key-access'
 import { cn } from '@/lib/utils'
 import { BorderBeam } from '@rerun/ui'
@@ -24,6 +25,7 @@ export function accessOf(type: KeyAccessType, levels: ToolAccess): ApiKeyAccess 
 // where a client signing in by OAuth gets its key.
 export function KeyAccessPicker({ type, onTypeChange, levels, onLevelsChange }: { type: KeyAccessType; onTypeChange: (type: KeyAccessType) => void; levels: ToolAccess; onLevelsChange: (levels: ToolAccess) => void }) {
     const t = useTranslations('dialogs.apiKeys')
+    const tLevel = useTranslations('dialogs.apiKeys.levels')
     return (
         <div className="space-y-4">
             <div role="radiogroup" aria-label={t('newKey.type')} className="space-y-2">
@@ -54,31 +56,11 @@ export function KeyAccessPicker({ type, onTypeChange, levels, onLevelsChange }: 
                     {TOOL_GROUPS.map(group => (
                         <div key={group} className="flex items-center justify-between gap-3 py-1.5 ps-3 pe-1.5">
                             <span className="truncate text-sm">{t(`groups.${group}`)}</span>
-                            <LevelSegmented label={t(`groups.${group}`)} value={levels[group]} onChange={level => onLevelsChange({ ...levels, [group]: level })} />
+                            <Segmented variant="compact" label={t(`groups.${group}`)} value={levels[group]} onChange={level => onLevelsChange({ ...levels, [group]: level })} options={TOOL_LEVELS.map(level => ({ value: level, label: tLevel(level) }))} />
                         </div>
                     ))}
                 </div>
             )}
-        </div>
-    )
-}
-
-function LevelSegmented({ label, value, onChange }: { label: string; value: ToolLevel; onChange: (level: ToolLevel) => void }) {
-    const t = useTranslations('dialogs.apiKeys.levels')
-    return (
-        <div role="radiogroup" aria-label={label} className="grid shrink-0 grid-cols-3 gap-0.5 rounded-md bg-muted p-0.5">
-            {TOOL_LEVELS.map(level => (
-                <button
-                    key={level}
-                    type="button"
-                    role="radio"
-                    aria-checked={value === level}
-                    onClick={() => onChange(level)}
-                    className={cn('h-6 min-w-12 rounded px-2 text-[11px] font-medium transition-colors', value === level ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
-                >
-                    {t(level)}
-                </button>
-            ))}
         </div>
     )
 }

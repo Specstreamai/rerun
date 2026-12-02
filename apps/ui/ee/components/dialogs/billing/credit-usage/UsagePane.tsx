@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
+import { Segmented } from '@/components/ui/segmented'
 import { Skeleton } from '@/components/ui/skeleton'
 import { dayLabel, runsOutOn, sourceKey, type CreditBalance, type CreditUsage } from '@/ee/lib/billing/credit-usage'
 import { shortDate } from '@/ee/lib/billing/dates'
@@ -17,18 +18,6 @@ import type { CreditUsageState } from './useCreditUsage'
 type Breakdown = 'source' | 'coworker'
 
 const DAY_MS = 86_400_000
-
-function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (value: T) => void }) {
-    return (
-        <div className="flex w-fit gap-0.5 rounded-lg bg-background/60 p-0.5 ring-1 ring-border">
-            {options.map(option => (
-                <button key={option.id} type="button" onClick={() => onChange(option.id)} className={cn('rounded-md px-2.5 py-1 text-xs transition-colors', value === option.id ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground')}>
-                    {option.label}
-                </button>
-            ))}
-        </div>
-    )
-}
 
 function BySource({ usage }: { usage: CreditUsage }) {
     const locale = useLocale()
@@ -185,11 +174,12 @@ export function UsagePane({ credit, onBack, backLabel }: { credit: CreditUsageSt
                         <p className="text-xs text-muted-foreground">{t('usage.pane.periodLeft', { start: shortDate(usage.period.start, locale), end: shortDate(usage.period.end, locale), left: formatCredits(balance.leftMicros, locale) })}</p>
                     </div>
                     <Segmented
+                        variant="compact"
                         value={mode}
                         onChange={setMode}
                         options={[
-                            { id: 'daily', label: t('usage.pane.perDay') },
-                            { id: 'cumulative', label: t('usage.pane.pace') },
+                            { value: 'daily', label: t('usage.pane.perDay') },
+                            { value: 'cumulative', label: t('usage.pane.pace') },
                         ]}
                     />
                 </div>
@@ -204,11 +194,12 @@ export function UsagePane({ credit, onBack, backLabel }: { credit: CreditUsageSt
                     <>
                         <div className="flex flex-col gap-4">
                             <Segmented
+                                variant="compact"
                                 value={breakdown}
                                 onChange={setBreakdown}
                                 options={[
-                                    { id: 'source', label: t('usage.pane.bySource') },
-                                    { id: 'coworker', label: t('usage.pane.byCoworker') },
+                                    { value: 'source', label: t('usage.pane.bySource') },
+                                    { value: 'coworker', label: t('usage.pane.byCoworker') },
                                 ]}
                             />
                             {breakdown === 'source' ? <BySource usage={usage} /> : <ByCoworker usage={usage} />}

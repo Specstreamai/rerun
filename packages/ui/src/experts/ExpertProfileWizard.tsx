@@ -7,7 +7,7 @@ import { ArrowLeft, Building2, Star, UserRoundIcon, type LucideIcon } from '../i
 
 import { BorderBeam } from '../BorderBeam'
 import { cn } from '../cn'
-import { Form, FormControl, FormField, FormItem, FormMessage, Input, MultiSelect, Select } from '../forms'
+import { Form, FormControl, FormField, FormItem, FormMessage, Input, MultiSelect, SelectField } from '../forms'
 import { Button, Icon, ScrollFade } from '../primitives'
 import { RichTextEditor } from '../rich-text-editor'
 import { Field } from '../forms'
@@ -280,7 +280,7 @@ export function ExpertProfileWizard({ expert, bannerOptions, uploadAvatar, uploa
                                         name="budget"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <Select label={t('experts.wizard.budget')} optional options={BUDGET_OPTIONS} value={field.value} onChange={field.onChange} placeholder={t('experts.wizard.budgetPlaceholder')} />
+                                                <SelectField label={t('experts.wizard.budget')} optional options={BUDGET_OPTIONS} value={field.value} onChange={field.onChange} placeholder={t('experts.wizard.budgetPlaceholder')} />
                                             </FormItem>
                                         )}
                                     />

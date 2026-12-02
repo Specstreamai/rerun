@@ -2,7 +2,7 @@
 
 import { DESKTOP_SHELL_PREVIEW_PARAM } from '@/lib/desktop-shell/preview'
 import type { DesktopShellPlatform } from '@rerun/contracts'
-import { SegmentedControl, SegmentedControlItem } from '@rerun/ui/primitives'
+import { Segmented } from '@rerun/ui/primitives'
 import { ThemeToggle } from '@rerun/ui/theme'
 import { useState } from 'react'
 
@@ -59,27 +59,9 @@ export default function DesktopShellLab() {
     return (
         <div className="flex min-h-dvh flex-col items-center gap-6 bg-muted/40 p-6">
             <div className="flex flex-wrap items-center justify-center gap-3">
-                <SegmentedControl value={platform} onValueChange={(value) => setPlatform(value as DesktopShellPlatform)}>
-                    {PLATFORMS.map((item) => (
-                        <SegmentedControlItem key={item.value} value={item.value}>
-                            {item.label}
-                        </SegmentedControlItem>
-                    ))}
-                </SegmentedControl>
-                <SegmentedControl value={path} onValueChange={setPath}>
-                    {PATHS.map((item) => (
-                        <SegmentedControlItem key={item} value={item}>
-                            {item}
-                        </SegmentedControlItem>
-                    ))}
-                </SegmentedControl>
-                <SegmentedControl value={size} onValueChange={setSize}>
-                    {SIZES.map((item) => (
-                        <SegmentedControlItem key={item.value} value={item.value}>
-                            {item.label}
-                        </SegmentedControlItem>
-                    ))}
-                </SegmentedControl>
+                <Segmented variant="floating" value={platform} onChange={setPlatform} options={PLATFORMS} />
+                <Segmented variant="floating" value={path} onChange={setPath} options={PATHS.map(item => ({ value: item, label: item }))} />
+                <Segmented variant="floating" value={size} onChange={setSize} options={SIZES} />
                 <ThemeToggle />
             </div>
             <div className="max-w-full overflow-auto">

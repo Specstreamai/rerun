@@ -8,7 +8,7 @@ import { Check, ChevronDown } from '../icons'
 import { Field } from './field'
 import { useKitTranslations } from '../locale'
 
-interface SelectProps {
+interface SelectFieldProps {
     options: readonly string[]
     value: string
     onChange: (value: string) => void
@@ -19,7 +19,7 @@ interface SelectProps {
     disabled?: boolean
 }
 
-export function Select({ options, value, onChange, label, optional, helperText, placeholder, disabled }: SelectProps) {
+export function SelectField({ options, value, onChange, label, optional, helperText, placeholder, disabled }: SelectFieldProps) {
     const t = useKitTranslations()
     const [open, setOpen] = React.useState(false)
 
