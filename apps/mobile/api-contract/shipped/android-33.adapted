@@ -1,0 +1,9 @@
+# This build parses a reasoning effort against low, medium and high. The hub sends it high instead of
+# xhigh, max or ultra until MOBILE_IOS_DEEP_EFFORT_BUILD / MOBILE_ANDROID_DEEP_EFFORT_BUILD:
+# apps/ui/app/api/v1/_lib/legacy-client.ts (agentViewForClient, agentModelsForClient), tested in legacy-client.test.ts.
+GET /api/v1/agents/{id} added the new `xhigh` enum value to the `detail/config/effort` response property for the response status `200`
+GET /api/v1/agents/{id} added the new `max` enum value to the `detail/config/effort` response property for the response status `200`
+GET /api/v1/agents/{id} added the new `ultra` enum value to the `detail/config/effort` response property for the response status `200`
+GET /api/v1/agents/{id}/models added the new `xhigh` enum value to the `pinned/effort` response property for the response status `200`
+GET /api/v1/agents/{id}/models added the new `max` enum value to the `pinned/effort` response property for the response status `200`
+GET /api/v1/agents/{id}/models added the new `ultra` enum value to the `pinned/effort` response property for the response status `200`
