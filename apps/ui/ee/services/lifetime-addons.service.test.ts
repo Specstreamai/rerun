@@ -66,25 +66,25 @@ describe('applyLifetimeAddonsSubscription', () => {
         const db = useDb({ stripe_addons_subscription_id: null, addons_current_period_end: null })
         await applyLifetimeAddonsSubscription(subscription(), { adopt: true })
         expect(db.updates()).toEqual([{ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO, machine_size: 'small', storage_packs: 0 }])
-        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 0 }, { periodAdvanced: true })
+        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, { periodAdvanced: true })
     })
 
     it('holds a slot given back mid-period until the renewal', async () => {
         const db = useDb({ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO })
         await applyLifetimeAddonsSubscription(subscription(), { adopt: false })
-        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 0 }, { periodAdvanced: false })
+        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, { periodAdvanced: false })
     })
 
     it('keeps the slots of a renewal Stripe is still retrying', async () => {
         const db = useDb({ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO })
         await applyLifetimeAddonsSubscription(subscription({ status: 'past_due' }), { adopt: false })
-        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 0 }, { periodAdvanced: false })
+        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, { periodAdvanced: false })
     })
 
     it('gives every slot back at once when the subscription is over', async () => {
         const db = useDb({ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO })
         await applyLifetimeAddonsSubscription(subscription({ status: 'canceled' }), { adopt: false })
-        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }, { periodAdvanced: true })
+        expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, { periodAdvanced: true })
     })
 
     it('ignores the lifecycle events of a subscription the workspace does not hold', async () => {
@@ -184,7 +184,7 @@ describe('getLifetimeBillingState', () => {
         useBillingRow({ stripe_customer_id: null, stripe_addons_subscription_id: null, addons_current_period_end: null })
 
         await expect(getLifetimeBillingState()).resolves.toEqual({
-            quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
+            quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
             periodEnd: null,
             nextInvoice: null,
             cancelAtPeriodEnd: false,
@@ -205,7 +205,7 @@ describe('getLifetimeBillingState', () => {
         vi.mocked(stripe.customers.retrieve).mockResolvedValue({ id: 'cus_1', name: 'Acme' } as never)
 
         const state = await getLifetimeBillingState()
-        expect(state).toMatchObject({ hasCustomer: true, business: { name: 'Acme' }, nextInvoice: null, quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 } })
+        expect(state).toMatchObject({ hasCustomer: true, business: { name: 'Acme' }, nextInvoice: null, quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 } })
     })
 
     it('reads the slots and the next invoice of a live add-ons subscription', async () => {
@@ -215,7 +215,7 @@ describe('getLifetimeBillingState', () => {
         m.readNextInvoice.mockResolvedValue({ at: PERIOD_END_ISO, amountCents: 2700 })
 
         await expect(getLifetimeBillingState()).resolves.toMatchObject({
-            quantities: { linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 0 },
+            quantities: { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 },
             periodEnd: PERIOD_END_ISO,
             nextInvoice: { at: PERIOD_END_ISO, amountCents: 2700 },
             cancelAtPeriodEnd: false,
@@ -238,7 +238,7 @@ describe('getLifetimeBillingState', () => {
         vi.mocked(stripe.customers.retrieve).mockResolvedValue({ id: 'cus_1' } as never)
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription({ status: 'canceled' }) as never)
 
-        await expect(getLifetimeBillingState()).resolves.toMatchObject({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }, periodEnd: null, nextInvoice: null, slotsCheckout: { trialDays: 0 } })
+        await expect(getLifetimeBillingState()).resolves.toMatchObject({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, periodEnd: null, nextInvoice: null, slotsCheckout: { trialDays: 0 } })
     })
 })
 

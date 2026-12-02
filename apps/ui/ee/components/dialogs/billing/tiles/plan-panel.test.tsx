@@ -14,7 +14,7 @@ vi.mock('../usePlanQuote', () => ({ usePlanQuote: () => null }))
 const ACTIVE: SubscriptionState = {
     entitled: true,
     status: 'active',
-    quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
+    quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
     interval: 'monthly',
     machineSize: 'small',
     machine: null,

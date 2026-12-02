@@ -58,19 +58,20 @@ export const BILLING_INTERVALS = ['monthly', 'yearly'] as const
 export type BillingInterval = (typeof BILLING_INTERVALS)[number]
 
 // The app slots and the storage packs: quantities of items on the plan subscription.
-export const ADDON_KEYS = ['linkedin_slot', 'whatsapp_slot', 'storage_pack'] as const
+export const ADDON_KEYS = ['linkedin_slot', 'whatsapp_slot', 'slack_slot', 'storage_pack'] as const
 
 export type AddonKey = (typeof ADDON_KEYS)[number]
 
 // Every price, per billing interval. An app slot carries no yearly discount: each one is an account
-// Rerun pays for by the month. Nor does a storage pack: the disk is rented by the month too.
+// Rerun pays for by the month. Nor does a storage pack: the disk is rented by the month too. A Slack
+// slot is one coworker in the customer's Slack, which costs Rerun no provider account.
 export const PLAN_PRICES_CENTS: Record<BillingInterval, Record<'base' | AddonKey, number>> = {
-    monthly: { base: 2900, linkedin_slot: 900, whatsapp_slot: 900, storage_pack: 1000 },
-    yearly: { base: 27600, linkedin_slot: 10800, whatsapp_slot: 10800, storage_pack: 12000 },
+    monthly: { base: 2900, linkedin_slot: 900, whatsapp_slot: 900, slack_slot: 300, storage_pack: 1000 },
+    yearly: { base: 27600, linkedin_slot: 10800, whatsapp_slot: 10800, slack_slot: 3600, storage_pack: 12000 },
 }
 
 // How many of each add-on one workspace may hold.
-export const ADDON_MAX_QUANTITIES: Record<AddonKey, number> = { linkedin_slot: 1000, whatsapp_slot: 1000, storage_pack: MAX_STORAGE_PACKS }
+export const ADDON_MAX_QUANTITIES: Record<AddonKey, number> = { linkedin_slot: 1000, whatsapp_slot: 1000, slack_slot: 1000, storage_pack: MAX_STORAGE_PACKS }
 
 // What a size above the included one adds to the plan, per billing interval: one item on the
 // subscription, whose price changes with the size. Yearly carries the plan's discount.
@@ -121,12 +122,13 @@ export const ORGANIZATION_CREDIT_MAX_USD = 10_000
 export const ADDONS: Record<AddonKey, { priceCents: number }> = {
     linkedin_slot: { priceCents: PLAN_PRICES_CENTS.monthly.linkedin_slot },
     whatsapp_slot: { priceCents: PLAN_PRICES_CENTS.monthly.whatsapp_slot },
+    slack_slot: { priceCents: PLAN_PRICES_CENTS.monthly.slack_slot },
     storage_pack: { priceCents: PLAN_PRICES_CENTS.monthly.storage_pack },
 }
 
 export type AddonQuantities = Record<AddonKey, number>
 
-export const ZERO_QUANTITIES: AddonQuantities = { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }
+export const ZERO_QUANTITIES: AddonQuantities = { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }
 
 // What one invoice of the interval bills, before tax and discounts.
 export function planPriceCents(quantities: AddonQuantities, interval: BillingInterval, machineSize: MachineSize = INCLUDED_MACHINE_SIZE): number {

@@ -327,6 +327,7 @@ export type Database = {
           pause_reason: string | null
           paused_until: string | null
           provider_account_id: string | null
+          provider_credentials: string | null
           provider_member_id: string | null
           provider_webhook_id: string | null
           provider_webhook_secret: string | null
@@ -344,6 +345,7 @@ export type Database = {
           pause_reason?: string | null
           paused_until?: string | null
           provider_account_id?: string | null
+          provider_credentials?: string | null
           provider_member_id?: string | null
           provider_webhook_id?: string | null
           provider_webhook_secret?: string | null
@@ -361,6 +363,7 @@ export type Database = {
           pause_reason?: string | null
           paused_until?: string | null
           provider_account_id?: string | null
+          provider_credentials?: string | null
           provider_member_id?: string | null
           provider_webhook_id?: string | null
           provider_webhook_secret?: string | null
@@ -3047,6 +3050,7 @@ export type Database = {
           agent_id: string
           archived_at: string | null
           automation_name: string | null
+          channel: string | null
           created_at: string
           engine_session_id: string
           first_message: string | null
@@ -3068,6 +3072,7 @@ export type Database = {
           agent_id: string
           archived_at?: string | null
           automation_name?: string | null
+          channel?: string | null
           created_at?: string
           engine_session_id: string
           first_message?: string | null
@@ -3089,6 +3094,7 @@ export type Database = {
           agent_id?: string
           archived_at?: string | null
           automation_name?: string | null
+          channel?: string | null
           created_at?: string
           engine_session_id?: string
           first_message?: string | null
@@ -4546,6 +4552,9 @@ export type Database = {
           app_slug: string
           created_at: string
           frozen_at: string | null
+          provider_credentials: string | null
+          provider_team_id: string | null
+          provider_team_name: string | null
           slots: number
           status: string
           trial_settled_at: string | null
@@ -4558,6 +4567,9 @@ export type Database = {
           app_slug: string
           created_at?: string
           frozen_at?: string | null
+          provider_credentials?: string | null
+          provider_team_id?: string | null
+          provider_team_name?: string | null
           slots?: number
           status?: string
           trial_settled_at?: string | null
@@ -4570,6 +4582,9 @@ export type Database = {
           app_slug?: string
           created_at?: string
           frozen_at?: string | null
+          provider_credentials?: string | null
+          provider_team_id?: string | null
+          provider_team_name?: string | null
           slots?: number
           status?: string
           trial_settled_at?: string | null

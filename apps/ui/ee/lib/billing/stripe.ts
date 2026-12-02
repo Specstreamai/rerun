@@ -14,11 +14,12 @@ type PlanPriceKey = 'base' | AddonKey
 // products/prices and prints these values). The prices carry metadata in Stripe; the
 // env mapping keeps the lookup cheap and avoids a round-trip on every checkout.
 const PRICE_ENV_NAMES: Record<BillingInterval, Record<PlanPriceKey, string>> = {
-    monthly: { base: 'STRIPE_PRICE_BASE', linkedin_slot: 'STRIPE_PRICE_LINKEDIN_SLOT', whatsapp_slot: 'STRIPE_PRICE_WHATSAPP_SLOT', storage_pack: 'STRIPE_PRICE_STORAGE_PACK' },
+    monthly: { base: 'STRIPE_PRICE_BASE', linkedin_slot: 'STRIPE_PRICE_LINKEDIN_SLOT', whatsapp_slot: 'STRIPE_PRICE_WHATSAPP_SLOT', slack_slot: 'STRIPE_PRICE_SLACK_SLOT', storage_pack: 'STRIPE_PRICE_STORAGE_PACK' },
     yearly: {
         base: 'STRIPE_PRICE_BASE_YEARLY',
         linkedin_slot: 'STRIPE_PRICE_LINKEDIN_SLOT_YEARLY',
         whatsapp_slot: 'STRIPE_PRICE_WHATSAPP_SLOT_YEARLY',
+        slack_slot: 'STRIPE_PRICE_SLACK_SLOT_YEARLY',
         storage_pack: 'STRIPE_PRICE_STORAGE_PACK_YEARLY',
     },
 }

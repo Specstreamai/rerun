@@ -37,12 +37,12 @@ describe('planBadge', () => {
     })
 
     it('shows a switch to monthly waiting for the renewal', () => {
-        expect(planBadge({ ...ACTIVE, interval: 'yearly', pendingSwitch: { selection: { quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'small' }, at: '2027-01-01' } })).toEqual({ kind: 'monthlyFrom', tone: 'yellow' })
+        expect(planBadge({ ...ACTIVE, interval: 'yearly', pendingSwitch: { selection: { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'small' }, at: '2027-01-01' } })).toEqual({ kind: 'monthlyFrom', tone: 'yellow' })
     })
 })
 
 describe('planBillCents', () => {
-    const quantities = { linkedin_slot: 1, whatsapp_slot: 0, storage_pack: 0 }
+    const quantities = { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }
 
     it('bills the base plan plus its slots', () => {
         expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 0, machineSize: 'small' }, quantities, 'monthly')).toBe(2900 + 900)
