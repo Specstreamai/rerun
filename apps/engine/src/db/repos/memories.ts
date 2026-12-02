@@ -98,13 +98,12 @@ export async function vectorRecall(agentId: string, embedding: number[], k: numb
     const { client } = await getSystemDb(agentId)
     const res = await client.execute({
         sql: `SELECT m.id, m.agent_id, m.path, m.content, m.kind, m.created_at, m.last_accessed_at, m.access_count, vector_distance_cos(m.embedding, vector32(?)) AS dist
-              FROM vector_top_k('memories_vec_idx', vector32(?), ?) AS v
-              JOIN memories m ON m.rowid = v.id
-              WHERE m.agent_id = ?
-              ORDER BY dist ASC`,
-        args: [vec(embedding), vec(embedding), k * 4, agentId],
+              FROM memories m
+              WHERE m.agent_id = ? AND m.embedding IS NOT NULL
+              ORDER BY dist ASC LIMIT ?`,
+        args: [vec(embedding), agentId, k],
     })
-    return res.rows.slice(0, k).map(r => {
+    return res.rows.map(r => {
         const similarity = 1 - Number(r.dist)
         return { ...toRow(r), score: similarity, similarity, coverage: 0 }
     })

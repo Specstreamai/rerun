@@ -126,3 +126,18 @@ describe('searchBrain by tag and by Box', () => {
         expect((await searchBrain('renewal meeting', { limit: 5, tags: ['nothing'] })).hits).toEqual([])
     })
 })
+
+describe('searchBrain by meaning within a filter', () => {
+    beforeAll(async () => {
+        for (let i = 0; i < 70; i++) {
+            await writePage(`price-list-${i}`, { title: `Price list ${i}`, type: 'note', content: filler('pricing grid'), sources: [], baseHash: null, author: 'seed' })
+        }
+        await writePage('billing-terms', { title: 'Billing terms', type: 'note', content: filler('tarif mensuel'), sources: [], baseHash: null, author: 'seed', tags: ['finance'] })
+        await embedPendingChunks()
+    })
+
+    it('finds the one page of a tag among many as close outside it, without a word in common', async () => {
+        const { hits } = await searchBrain('what do we charge', { limit: 3, tags: ['finance'] })
+        expect(hits.map(hit => hit.slug)).toEqual(['billing-terms'])
+    })
+})

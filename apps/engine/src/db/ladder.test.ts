@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -29,6 +29,14 @@ function recorder(log: number[], fail?: number): Step[] {
             log.push(version)
         },
     }))
+}
+
+function vectorLiteral(axis: number): string {
+    return `[${Array.from({ length: 1536 }, (_, i) => (i === axis ? 1 : 0)).join(',')}]`
+}
+
+async function vectorIndexes(client: ReturnType<typeof createClient>): Promise<string[]> {
+    return (await client.execute("SELECT name FROM sqlite_master WHERE name LIKE '%_vec_idx%' ORDER BY name")).rows.map(r => String(r.name))
 }
 
 async function columns(client: ReturnType<typeof createClient>, table: string): Promise<string[]> {
@@ -132,6 +140,10 @@ describe('sqlite ladders', () => {
               11,
               "member-instructions",
             ],
+            [
+              12,
+              "drop-memory-vector-index",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`
@@ -155,6 +167,10 @@ describe('sqlite ladders', () => {
             [
               3,
               "item-tags-and-box",
+            ],
+            [
+              4,
+              "drop-vector-index",
             ],
           ]
         `)
@@ -376,6 +392,25 @@ describe('system.db v10 to v11', () => {
     })
 })
 
+describe('system.db v11 to v12', () => {
+    it('drops the vector index of the memories, keeps them and their embeddings, and replays without harm', async () => {
+        const client = freshFile('v11-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 11), 'v11-system.db')
+        await client.execute(`INSERT INTO memories (id, agent_id, path, content, embedding, created_at) VALUES ('m1', 'a1', 'memory/m1.md', 'Invoices go out on the 5th.', vector32('${vectorLiteral(0)}'), '2026-11-30')`)
+        expect(await vectorIndexes(client)).toContain('memories_vec_idx')
+
+        await migrateSystemDb(client, 'v11-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[11].up(client)
+
+        expect(await vectorIndexes(client)).toEqual([])
+        const kept = await client.execute(`SELECT id, vector_distance_cos(embedding, vector32('${vectorLiteral(0)}')) AS dist FROM memories`)
+        expect(kept.rows).toHaveLength(1)
+        expect(kept.rows[0].id).toBe('m1')
+        expect(Number(kept.rows[0].dist)).toBeCloseTo(0)
+    })
+})
+
 describe('brain.db v1 to v2', () => {
     it('adds the headline and the highlights of a proposal, and leaves the ones already waiting without them', async () => {
         const client = freshFile('v1-brain')
@@ -406,7 +441,7 @@ describe('brain.db v2 to v3', () => {
         await client.execute("INSERT INTO brain_revisions (id, slug, title, content, hash, author, created_at) VALUES ('r1', 'pricing', 'Pricing', 'v1', 'h1', 'agent:scout', '2026-01-01')")
         await client.execute("INSERT INTO brain_revisions (id, slug, title, content, hash, author, created_at) VALUES ('r2', 'pricing', 'Pricing', 'v2', 'h2', 'user:alice', '2026-02-01')")
 
-        await migrateSqlite(client, BRAIN_DB_MIGRATIONS, 'v2-brain.db')
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 3), 'v2-brain.db')
         await BRAIN_DB_MIGRATIONS[2].up(client)
 
         expect(await sqliteVersion(client)).toBe(3)
@@ -419,5 +454,30 @@ describe('brain.db v2 to v3', () => {
             { slug: 'pricing', created_by: 'agent:scout', space_id: null, tags_json: null },
             { slug: 'team', created_by: 'seed', space_id: null, tags_json: null },
         ])
+    })
+})
+
+describe('brain.db v3 to v4', () => {
+    it('drops the vector index of the chunks, gives the room back, keeps the chunks and their embeddings, and replays', async () => {
+        const file = resolve(process.env.RERUN_DATA_DIR!, 'v3-brain.db')
+        const client = freshFile('v3-brain')
+        await client.execute('PRAGMA journal_mode = WAL')
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 3), 'v3-brain.db')
+        for (let i = 0; i < 40; i++) {
+            await client.execute(`INSERT INTO brain_chunks (id, slug, heading, ordinal, content, text_hash, embedding) VALUES ('c${i}', 'pricing', 'Pricing', ${i}, 'Starter is 49.', 'h${i}', vector32('${vectorLiteral(i)}'))`)
+        }
+        await client.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+        expect(await vectorIndexes(client)).toContain('brain_chunks_vec_idx')
+        const before = statSync(file).size
+
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS, 'v3-brain.db')
+        expect(await sqliteVersion(client)).toBe(4)
+        await BRAIN_DB_MIGRATIONS[3].up(client)
+
+        expect(await vectorIndexes(client)).toEqual([])
+        expect(statSync(file).size).toBeLessThan(before / 4)
+        const nearest = await client.execute(`SELECT id FROM brain_chunks ORDER BY vector_distance_cos(embedding, vector32('${vectorLiteral(7)}')) LIMIT 1`)
+        expect(nearest.rows[0].id).toBe('c7')
+        expect((await client.execute('SELECT count(*) AS n FROM brain_chunks')).rows[0].n).toBe(40)
     })
 })

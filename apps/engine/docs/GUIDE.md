@@ -486,7 +486,7 @@ The user prefers concise answers in English.
 ```
 
 - **Write** (`memory_write` or `POST /agents/:id/memories`): write the `.md` file, embed the text, and upsert a row into the `memories` table (vector + FTS), keeping the file path.
-- **Recall** (`memory_recall` or `POST /agents/:id/memories/recall`): embed the query, run libSQL `vector_top_k` KNN, merge with an FTS5 keyword search, dedupe, and re-read the canonical text from the `.md` files.
+- **Recall** (`memory_recall` or `POST /agents/:id/memories/recall`): embed the query, compare it with the embedding of every memory (cosine, exact, no vector index), merge with an FTS5 keyword search, dedupe, and re-read the canonical text from the `.md` files.
 - **Decay**: each memory has a strength that falls with time and rises when it is recalled. Below a threshold it is `dormant` and left out of recall unless asked for (`includeDormant`).
 - Relevant memories are also injected into the system prompt automatically at the start of each run.
 

@@ -4,6 +4,7 @@ import { drizzle, type LibSQLDatabase } from 'drizzle-orm/libsql'
 import { agentDataDir, systemDbPath } from '../config/paths.js'
 import { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals } from './schema.js'
 import { latestVersion, migrateSqlite, type SqliteMigration } from './ladder.js'
+import { dropVectorIndex } from './sqlStore.js'
 import { scheduleBackfillPaidSources } from '../paid-data/backfill.js'
 
 const schema = { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals }
@@ -356,6 +357,14 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
         up: async client => {
             await ensureColumns(client, 'members', MEMBER_INSTRUCTIONS_COLUMNS)
         },
+    },
+    {
+        // Same reason as brain.db step 4: the vector index weighed about 40 times the memories it
+        // indexed, and comparing the query with each embedding is exact and fast at this size. An
+        // older engine opening the file afterwards recalls by keywords only.
+        version: 12,
+        id: 'drop-memory-vector-index',
+        up: client => dropVectorIndex(client, 'memories_vec_idx'),
     },
 ]
 

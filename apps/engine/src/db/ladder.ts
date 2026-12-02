@@ -17,7 +17,8 @@ export async function migrateSqlite(client: Client, steps: SqliteMigration[], fi
     const current = await sqliteVersion(client)
     const target = latestVersion(steps)
     // An engine rolled back over a file a newer build already migrated. Refusing to open it would take
-    // the agent down on a plain revert, and every step so far only adds.
+    // the agent down on a plain revert, and every step so far only adds, except the vector indexes
+    // dropped by brain.db 4 and system.db 12: an older engine then searches by keywords only.
     if (current > target) {
         logger.warn({ file, current, target }, 'sqlite file is newer than this engine, leaving it as is')
         return

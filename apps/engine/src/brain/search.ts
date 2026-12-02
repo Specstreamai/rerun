@@ -24,8 +24,6 @@ const MAX_RELATED = 8
 // a page of the coworker's own Box over its neighbour, never over a page two ranks up or found in
 // one more list.
 const OWN_BOX_BOOST = 1.02
-// The vector index cannot be filtered, so a filtered search reads further down it.
-const FILTERED_OVERFETCH = 12
 
 // Unicode-aware on purpose: the brain of a French company is written in French, and stripping
 // everything outside a-z would turn "procédure" into "proc dure".
@@ -58,18 +56,19 @@ export async function searchBrain(query: string, options: BrainSearchOptions = {
     const limit = options.limit ?? 5
     const filter = pageFilter(options)
     const client = await getBrainDb()
-    const k = limit * (filter.sql ? FILTERED_OVERFETCH : 4)
+    const k = limit * 4
     const scores = new Map<string, number>()
 
+    // No vector index (see brain.db step 4): every embedding is compared with the query, which is
+    // exact and takes a few milliseconds for thousands of chunks.
     const embedding = await embedText(query).catch(() => null)
     if (embedding) {
-        const vec = `[${embedding.join(',')}]`
         const rs = await client
             .execute({
-                sql: `SELECT c.id FROM vector_top_k('brain_chunks_vec_idx', vector32(?), ?) AS v
-                      JOIN brain_chunks c ON c.rowid = v.id
-                      ORDER BY vector_distance_cos(c.embedding, vector32(?)) ASC`,
-                args: [vec, k, vec],
+                sql: `SELECT c.id FROM brain_chunks c${filter.sql ? ' JOIN brain_pages p ON p.slug = c.slug' : ''}
+                      WHERE c.embedding IS NOT NULL${filter.sql ? ` AND ${filter.sql}` : ''}
+                      ORDER BY vector_distance_cos(c.embedding, vector32(?)) ASC LIMIT ?`,
+                args: [...filter.args, `[${embedding.join(',')}]`, k],
             })
             .catch(() => null)
         if (rs) addRanked(scores, rs.rows.map(r => String(r.id)))

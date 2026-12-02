@@ -1,7 +1,7 @@
 import type { Client } from '@libsql/client'
 import { brainDbDir, brainDbPath } from '../config/paths.js'
 import { latestVersion, migrateSqlite, type SqliteMigration } from './ladder.js'
-import { openStore } from './sqlStore.js'
+import { dropVectorIndex, openStore } from './sqlStore.js'
 
 const STORE_KEY = 'brain'
 
@@ -129,6 +129,16 @@ export const BRAIN_DB_MIGRATIONS: SqliteMigration[] = [
                 );
             `)
         },
+    },
+    {
+        // The vector index weighed about 40 times the chunks it indexed (617 MB for 1,932 chunks),
+        // while comparing the query with every embedding takes a few milliseconds at that size and
+        // finds the exact nearest passages instead of approximate ones. A fresh file still gets the
+        // index from the baseline, empty, and loses it here. An older engine opening the file
+        // afterwards searches it by keywords only.
+        version: 4,
+        id: 'drop-vector-index',
+        up: client => dropVectorIndex(client, 'brain_chunks_vec_idx'),
     },
 ]
 

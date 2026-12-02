@@ -103,7 +103,9 @@ Rules:
    and `src/db/ladder.test.ts`, and the per-version `system.db` schema snapshot, fail when one is.
 3. A step must be re-runnable (a crash between the step and the version write replays it) and must
    not break the engine still running beside it: `rerun update` migrates before the restart. Add
-   first, remove in a later step.
+   first, remove in a later step. One exception so far: `brain.db` step 4 and `system.db` step 12
+   drop the vector indexes, and an older engine that opens those files (a `rerun rollback`) finds
+   no index, so its Brain search and memory recall fall back to keywords only.
 4. A step ships with a test that starts from the previous version.
 
 An engine older than the data-dir it finds leaves it untouched and boots; `/health` reports
@@ -230,10 +232,11 @@ own container (see the Dockerfile) so arbitrary shell stays contained.
 
 ## Memory recall
 
-`memory_recall` embeds the query (OpenAI `text-embedding-3-small`, 1536 dims) and runs libSQL
-`vector_top_k` KNN merged with FTS5 keyword search. The engine holds no embedding key: it POSTs
-the text to the app's `/api/embed` endpoint (reached at `RERUN_HUB_BASE_URL`, authenticated with
-`RERUN_API_KEY`), which owns the provider key. Without a reachable app, recall falls back to FTS
+`memory_recall` embeds the query (OpenAI `text-embedding-3-small`, 1536 dims), compares it with the
+embedding of every memory of the coworker (cosine, exact, no vector index) and merges that with FTS5
+keyword search. The engine holds no embedding key: it POSTs the text to the app's `/api/embed`
+endpoint (reached at `RERUN_HUB_BASE_URL`, authenticated with `RERUN_API_KEY`), which owns the
+provider key. Without a reachable app, recall falls back to FTS
 only.
 
 Every turn also recalls on its own, with the message it was sent, before the model is called. That

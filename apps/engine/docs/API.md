@@ -1067,7 +1067,7 @@ Returns `{ "id": "..." }` `201`. `kind` defaults to `note`.
 
 ### `POST /agents/:id/memories/recall`
 
-Hybrid recall: vector KNN (if embeddings are available) + FTS5 keyword, merged. `limit` defaults to
+Hybrid recall: exact cosine similarity against every memory's embedding (if embeddings are available) + FTS5 keyword, merged. `limit` defaults to
 5 (max 20); dormant memories are left out unless `includeDormant` is true. A recall through this
 route does not reinforce what it finds.
 
