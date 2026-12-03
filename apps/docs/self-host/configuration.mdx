@@ -147,7 +147,8 @@ Each one switches a feature on. Empty means the feature is off, and the rest of 
 | `COMPOSIO_USER_NAMESPACE` | `local` | Keeps the connected accounts of several installs apart when they share one Composio project. |
 | `FIRECRAWL_API_KEY` | empty | Reading websites through [Firecrawl](https://firecrawl.dev), including your company site when the Chief of Staff builds the Brain, and web search for the coworkers. |
 | `BRAVE_SEARCH_API_KEY` | empty | Web search for the coworkers, through the [Brave Search API](https://brave.com/search/api), when `FIRECRAWL_API_KEY` is empty, or when Firecrawl is out of credits or over its rate limit. |
-| `KEIROLABS_API_KEY` | empty | Web search for the coworkers, through [Keirolabs](https://keirolabs.cloud), when `BRAVE_SEARCH_API_KEY` is empty and Firecrawl has no key, is out of credits or is over its rate limit. One of the three keys is enough. |
+| `KEIROLABS_API_KEY` | empty | Web search for the coworkers, through [Keirolabs](https://keirolabs.cloud), when `BRAVE_SEARCH_API_KEY` is empty and Firecrawl has no key, is out of credits or is over its rate limit. |
+| `SPECSTREAM_API_KEY` | empty | Web search for the coworkers, through [SpecStream](https://specstream.ai), when `BRAVE_SEARCH_API_KEY` and `KEIROLABS_API_KEY` are empty and Firecrawl has no key, is out of credits or is over its rate limit. One of the four keys is enough. |
 | `RERUN_FIRECRAWL_BASE_URL` | `https://api.firecrawl.dev` | Another Firecrawl address, for a Firecrawl you host. |
 | `APIFY_TOKEN` | empty | LinkedIn and Google Maps research during onboarding, through [Apify](https://apify.com). |
 | `APIFY_LINKEDIN_ACTOR` | `apimaestro/linkedin-profile-detail` | The Apify actor that reads a LinkedIn profile. |

@@ -1,6 +1,7 @@
 import { searchBrave } from '@/lib/search/brave'
 import { searchFirecrawl } from '@/lib/search/firecrawl'
 import { searchKeirolabs } from '@/lib/search/keirolabs'
+import { searchSpecStream } from '@/lib/search/specstream'
 
 export type WebSearchResult = { title: string; url: string; snippet: string }
 
@@ -15,9 +16,10 @@ export const WEB_SEARCH_PAGE_SIZE = 20
 const FIRECRAWL_SPENT = [402, 429]
 
 // Returns null when no provider has a key. With several keys set, Firecrawl answers, then Brave, then
-// Keirolabs: the first one with a key is the only one paid, and any other failure is reported as it is.
+// Keirolabs, then SpecStream: the first one with a key is the only one paid, and any other failure is
+// reported as it is.
 export async function searchTheWeb(query: string, count: number): Promise<WebSearch | null> {
     const firecrawl = await searchFirecrawl(query, count)
     if (firecrawl && !FIRECRAWL_SPENT.includes(firecrawl.status ?? 0)) return firecrawl
-    return (await searchBrave(query, count)) ?? (await searchKeirolabs(query, count)) ?? firecrawl
+    return (await searchBrave(query, count)) ?? (await searchKeirolabs(query, count)) ?? (await searchSpecStream(query, count)) ?? firecrawl
 }

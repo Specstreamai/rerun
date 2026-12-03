@@ -223,9 +223,9 @@ The share link starts with `RERUN_HUB_BASE_URL`, and docker compose does not set
 
 ## Web search does not work
 
-Coworkers search the web through Firecrawl, Brave or Keirolabs. Set `FIRECRAWL_API_KEY`, `BRAVE_SEARCH_API_KEY` or `KEIROLABS_API_KEY` and run `docker compose up -d`.
+Coworkers search the web through Firecrawl, Brave, Keirolabs or SpecStream. Set `FIRECRAWL_API_KEY`, `BRAVE_SEARCH_API_KEY`, `KEIROLABS_API_KEY` or `SPECSTREAM_API_KEY` and run `docker compose up -d`.
 
-With several keys set, Firecrawl searches first. When it is out of credits or over its rate limit, Brave, then Keirolabs, takes over. Any other Firecrawl failure is reported to the coworker as it is, without trying another provider.
+With several keys set, Firecrawl searches first. When it is out of credits or over its rate limit, Brave, then Keirolabs, then SpecStream, takes over. Any other Firecrawl failure is reported to the coworker as it is, without trying another provider.
 
 ## The engine stops answering while coworkers work
 
